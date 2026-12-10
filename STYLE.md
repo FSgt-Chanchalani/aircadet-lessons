@@ -9,7 +9,14 @@ Every lesson has four parts, all in its folder `lessons/<level>/<ID>/` (the `pat
 | `game.html` | The review game. |
 | `official-guide.pdf` | The official instructional guide pages (already there when one exists). |
 
-The reference lesson is **`lessons/level-3/M336.04/`**. Open its `slides.html` and `game.html` and copy how they work. Do not copy their theme.
+**Every lesson is designed from scratch and looks different from every other lesson.** There is no visual template. Lessons share only:
+- `assets/fonts.css` (Barlow and Barlow Condensed; system fonts like Georgia or a monospace are also fine),
+- `assets/deck.js` (slide navigation only, no look),
+- `assets/teamgame.js` (game rules only, no look).
+
+Everything you can see (layout, colours, type treatment, backgrounds, how text appears, the navigation's look, the quick-check style, transitions, the game's world) is new for each lesson.
+
+Look at earlier lessons only to avoid repeating them. Before you design, read the `theme` field of every `ready` lesson in `lessons.json`, and open the last few lessons' `slides.html` to see their look. Then do something clearly different.
 
 ---
 
@@ -65,33 +72,35 @@ The reference lesson is **`lessons/level-3/M336.04/`**. Open its `slides.html` a
 
 ## 4. Presentation (`slides.html`)
 
-One self-contained HTML file. Load the shared fonts with `<link rel="stylesheet" href="../../../assets/fonts.css">`. Nothing else external: no images, libraries or CDNs. Everything is drawn in code.
+One self-contained HTML file. Load `<link rel="stylesheet" href="../../../assets/fonts.css">` and `<script src="../../../assets/deck.js"></script>`. Nothing else external: no images, libraries or CDNs. Everything is drawn in code (canvas, SVG or CSS).
 
-**Copy the engine from `lessons/level-3/M336.04/slides.html`.** Keep these parts as they are: the basics block, the drawing kit, the camera and controls (keys, click, swipe, wheel, `#s3` deep links, the section nav bar, fullscreen on F), reduced-motion handling, the text classes (`.eb`, `h1`, `p.l`, `p.s`, `.quiz` with answers revealed step by step, `.stack` with `data-only` steps), the wash behind the words, and the phone layout (words below the picture).
+**Design a world for this lesson.** Pick one strong idea that fits the topic and carries the whole deck. Ask: where does this subject live, and what would make a cadet lean in? Examples of the range we want (do not reuse these once used; check `theme` in `lessons.json`):
+- a top-down river trip, a hand-drawn trail journal, a night stadium with a jumbotron (already used by M103.01–03);
+- a parade square seen from a drone; a flight deck; an air traffic control radar screen; a cockpit instrument panel; a blueprint or engineering drawing; a museum exhibit with plaques; a comic book; a field notebook; a mission briefing board; a retro computer terminal; a space mission control; a weather station; a survival map with pins; a newspaper front page; a board game; a subway map; a pinball table; a puppet stage; an orienteering course; a workshop bench; a TV news broadcast; an arcade cabinet; a postage-stamp album; a seasonal forest; a hockey rink; a pilot's logbook.
+- Safety topics (air rifle, survival, first aid) get a calm, clear, serious world. Never show a person pointing a rifle at anyone.
 
-**Replace the world.** Each lesson gets its own idea:
-- Start the `<style>` block with the five-line comment, filled in for this lesson:
-  `VOICE`, `IDEA` (one world or journey that runs through the whole deck), `PICTURE` (what the scenes show), `COLOUR and TYPE`, `LAYOUT`.
-- The theme must fit the topic. Examples: drill on a parade square seen from above; navigation on a moving map; aircraft engines with cutaway parts turning; leadership as a team moving through a course; marksmanship on a range (safety-first, no people pointing rifles at anyone); space with orbits; aerodromes with a runway and tower; survival in a forest camp. Do not reuse the yellow glider and the sky unless the lesson is about weather or flight. Change the colour moods to suit the world.
-- **Every scene shows the idea working.** Animate the actual mechanism: the lift arrow growing, the piston moving, the flight forming up. Not decoration. Labels go on small white "pill" plates so they are always readable.
-- One short line per slide: an eyebrow (`.eb`, the section), a heading (`h1`, 2–6 words), one or two lines of `p.l`. Use colour words (`.t` heat/orange, `.w` water/blue, or two lesson-specific colours you define) to tie words to the picture.
-- Structure: title slide → why it matters → one section per teaching point (several slides each) → a "Quick check" quiz slide after each section (3 questions, answers revealed one at a time) → summary slide. The nav bar sections match the teaching points.
-- Animations loop smoothly, cycle every 8–17 seconds, and respect `prefers-reduced-motion`.
-- Must work on a projector (16:9), a laptop and a phone (portrait).
+**Make the world do the teaching.** Every slide's picture shows the idea working, animated: the crew switching sides together, the switchback climb, the knot untangling, the piston moving, the lift arrow growing. No decoration for its own sake.
+
+**Vary everything that can be varied** from lesson to lesson: layout (text left, bottom, on a card, on a screen, in a speech bubble, on a sign), the background (map, paper, dark screen, sky, blueprint), the navigation's look (dots, a gauge, a profile, a scoreboard, a progress strip, tabs), how text arrives, how the quick check looks (dock planks, taped notes, instant replay), and the colour palette and type treatment.
+
+**What every deck must still have** (function, not look):
+- Slides are `<section class="slide" data-id="...">` in order. `deck.js` adds the class `on` to the current one; your CSS decides how it looks and moves. Inside a slide, `data-s="n"` reveals an element from step n; `data-only="n"` shows it only at step n.
+- Arrow keys, click, swipe, wheel, F for fullscreen and `#s3` links work automatically through `deck.js`. Add your own visible navigation (clickable) using `Deck.go(i)`.
+- Structure: title → why it matters → one section per teaching point (several slides) → a quick check after each section (3 questions, answers revealed one at a time) → summary.
+- One short line per slide: a small label, a heading of 2–6 words, one or two lines of body text. Big, readable type: body at least about 3.4% of the screen height on a projector.
+- Start the `<style>` block with the five-line comment: `VOICE`, `IDEA`, `PICTURE`, `COLOUR and TYPE`, `LAYOUT`.
+- Works on a projector (16:9), a laptop and a phone held upright. Nothing important is cut off or covered. Labels drawn on canvas are kept inside the screen.
+- Animations loop smoothly and respect `prefers-reduced-motion` (`Deck.reduced`).
 
 ## 5. Review game (`game.html`)
 
-One self-contained HTML file, same fonts link. **Copy the engine from `lessons/level-3/M336.04/game.html`** and give it a new theme and name that fit the lesson (e.g. a parade-square march for drill, a navigation leg for map reading, a rocket climb for space). Right answers move the team forward or up; wrong answers set them back.
+One self-contained HTML file with the fonts and `<script src="../../../assets/teamgame.js"></script>`. **The game lives in the same world as its lesson** and uses the lesson's look: the river lesson's game is a canoe race on that river; the trail journal's game is a climb up the journal's mountain; the stadium lesson's game is a relay on the stadium track. Invent a race, climb, build, delivery or journey that fits the topic. Right answers move the team forward in that world; wrong answers set them back in a way that fits (the current pushes the canoe back, the climber slips, the baton drops). Answer buttons are styled as part of the world (paddles, trail signs, scoreboard tiles…).
 
-Must have:
-- Menu: **Solo** or **Two teams**; **20 seconds** or **No limit** per question.
-- 3 answer choices per question; the first option in the bank is correct and the order is shuffled in play.
-- A short explanation after every answer, from the guide.
-- **Pass and steal** (two teams): the team on turn can tap "Pass to Team 2" (or press P). The other team then gets the same question; right = full points, wrong = no loss. The stealing team cannot pass back, but can tap "Show answer". In solo, the button is "Show answer": no points lost, and it goes on the review list.
-- At least one hands-on task per section where it fits (slider, ordering, or tap-the-picture), built from the lesson's content.
-- Results screen: winner or score, correct by section, "Review these" list, "Practise missed questions".
-- At least 12 questions, covering every teaching point. One game never repeats the same fact twice.
-- Keyboard: up/down to choose, space to confirm, P to pass.
+`teamgame.js` runs the rules; you provide the markup and the look. Required markup (any style): `#menu` (a form with radios `name="pl"` values 1 and 2, `name="tm"` values 20 and 0, and submit button `#start`), `#play` (hidden) containing `#qb` (with an `h2`, a `p.who`, `#tm` with a `b` inside, and button `#pass`), `#opts`, `#task` and optionally `#scores`; `#fb` (hidden; `h2`, `p`, button); `#end` (hidden; `h1`, `p#sum`, `.res`, `#mw` with `ul#miss`, buttons `#again` and `#prac`). Then call `TeamGame.init({sections, right, wrong, taskPts, unit, scoreName, teamNames, on:{answer(ok, team, gain, item, gave), show(item, team), pass(from, to), end(teams)}})` and draw the world from `TeamGame.teams[i].score`. When `gave` is true (the answer was only shown), do not play the wrong-answer animation.
+
+The rules it gives you, which every game must keep: Solo or Two teams; 20 seconds or no limit; 3 choices (first in the bank is correct; shuffled in play); an explanation after every answer; **pass and steal** (the team on turn can pass; the other team answers the same question, right = full points, wrong = no loss; the stealing team cannot pass back but can show the answer; in solo the button is "Show answer"); one ordering task per section; results with correct by section, a review list and "Practise missed questions"; keys 1–3 and P.
+
+Question bank: at least 12 questions, covering every teaching point, all from the guide; never the same fact twice in one game (use the topic key).
 
 ## 6. Quality check before publishing
 
