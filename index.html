@@ -4,55 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Air Cadet Lessons</title>
-<meta name="description" content="Timed lesson plans, animated presentations, review games and the official instructional guides for every Royal Canadian Air Cadets proficiency level lesson.">
+<meta name="description" content="Timed lesson plans, animated presentations, review games and the official instructional guides for Royal Canadian Air Cadets lessons.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="splash">
-<div class="page">
-<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav><a href="lessons.html">All lessons</a></nav></header>
-
-<section class="s-hero">
- <h1><span><span>Air Cadet</span></span><span><span>Lessons</span></span></h1>
- <div class="flight" aria-hidden="true">
-  <svg viewBox="0 0 64 20" class="glider"><path d="M2 11 L22 9.6 L26 4 L28.5 4 L27 9.4 L44 9 C49 8.9 54 9.6 58 11 C54 12.2 49 12.6 44 12.4 L27 12 L28.5 17 L26 17 L22 12 L2 11 Z"/><path d="M50 9.2 L53 4.6 L55.5 4.6 L54.5 9.6 Z"/></svg>
- </div>
- <div class="intro">
-  <p class="small"><b id="c1">Loading</b><span id="c2"></span></p>
-  <div>
-   <p class="lead">A timed plan, an animated presentation, a review game and the official guide for every proficiency level lesson.</p>
-   <div class="do"><a class="main" href="lessons.html">Browse the lessons</a><a href="#kit">What every lesson includes</a></div>
+<div class="sp">
+ <header class="top page"><span class="brand">Air Cadet Lessons</span><nav><a href="lessons.html">Enter</a></nav></header>
+ <main class="page sp-main">
+  <h1><span><span>Air Cadet</span></span><span><span>Lessons</span></span></h1>
+  <div class="sp-row">
+   <p class="sp-count"><b id="n">0</b><span>lessons ready to teach</span></p>
+   <a class="sp-enter" href="lessons.html">Enter</a>
   </div>
- </div>
-</section>
-
-<section class="s-levels" aria-label="Levels">
- <div id="levels"></div>
-</section>
-
-<section class="s-kit" id="kit">
- <h2>In every lesson</h2>
- <div class="kit">
-  <div><h3>Timed plan</h3><p>A run sheet in plain language, with a time for every part that adds up to the official lesson time. Prints on one sheet.</p></div>
-  <div><h3>Animated presentation</h3><p>Designed for that lesson only. Works on a projector, a laptop or a phone.</p></div>
-  <div><h3>Review game</h3><p>Solo or two teams, set in the lesson's own world. A stuck team can pass and the other team can steal.</p></div>
-  <div><h3>Official guide</h3><p>The instructional guide pages for the EO, as a PDF, so you can check every fact.</p></div>
- </div>
-</section>
-
-<footer class="foot">
- <p>Powered by FSgt Chanchalani</p>
- <div><p>Content follows the official Royal Canadian Air Cadets instructional guides. Lessons marked Check were made automatically and should be compared with the guide before teaching.</p></div>
-</footer>
+ </main>
+ <div class="ticker" aria-hidden="true"><div class="track"><span>Timed plans</span><span>Animated presentations</span><span>Review games</span><span>Official guides</span><span>Level 1 to Level 4</span><span>Timed plans</span><span>Animated presentations</span><span>Review games</span><span>Official guides</span><span>Level 1 to Level 4</span></div></div>
+ <footer class="page sp-foot">Powered by FSgt Chanchalani</footer>
 </div>
 <script>
 {
-const $=s=>document.querySelector(s);
-fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const L=d.lessons,ready=L.filter(l=>l.status==='ready'),m=L.filter(l=>l.mandatory);
- $('#c1').textContent=`${ready.length} of ${L.length} lessons ready`;$('#c2').textContent=`${ready.filter(l=>l.mandatory).length} of ${m.length} mandatory lessons done`;
- const rows=[['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['Common','Every level']];
- $('#levels').innerHTML=rows.map(([k,n])=>{const ls=L.filter(l=>String(l.level)===k),r=ls.filter(l=>l.status==='ready').length;
-  return `<a class="lv-row" href="lessons.html?level=${k}"><span class="lv-n">${n}</span><span class="lv-c">${ls.length} lessons</span><span class="lv-r">${r?r+' ready to teach':'Coming soon'}</span></a>`}).join('');
-}).catch(()=>{$('#c1').textContent='Lesson count unavailable';});
+const el=document.getElementById('n'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const goal=d.lessons.filter(l=>l.status==='ready').length;
+ if(RM){el.textContent=goal;return}
+ const t0=performance.now()+500,dur=Math.min(2600,900+goal*12);
+ const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,4);el.textContent=Math.round(goal*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}).catch(()=>{el.parentNode.hidden=true});
 }
 </script>
 </body>
