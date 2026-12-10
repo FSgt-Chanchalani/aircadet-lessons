@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drafting Table</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M106.01, parts and characteristics of the Daisy 853C air rifle. Each team drafts the rifle on its own blueprint; right answers draw the next part. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: plain instructor wording.
+   IDEA: a drafting race on the lesson's blueprint; each team draws the air rifle on its own sheet.
+   PICTURE: every right answer inks the next part of the rifle in white; a wrong answer smudges the sheet and nothing is added; finish the drawing to win.
+   COLOUR and TYPE: blueprint blue, white linework, amber for what is new or chosen; Barlow Condensed capitals for drawing lettering, Barlow for questions.
+   LAYOUT: question and three answer cells on the left like a title block; the team sheets on the right; on a phone the sheets sit between the question and the answers. */
+:root{--bp:#174a86;--bp2:#0f3a6d;--line:#eaf3ff;--hi:#ffc93c;--dim:rgba(234,243,255,.6);--ok:#4fe08a;--no:#ff6b5b}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bp);color:var(--line);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--line);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--hi);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1;margin:0;text-wrap:balance}
+.box{border:1.5px solid var(--line);background:rgba(15,58,109,.9)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hi);margin:0 0 8px}
+.go{background:var(--hi);color:#10243d;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{background:#ffd76a}.go:disabled{background:#5b7aa3;color:#c8d6ea}
+.alt{border:1.5px solid var(--line);padding:13px 22px;min-height:50px}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(54px,9vw,92px)}#menu p{margin:.6em 0 1.2em;color:var(--dim)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:48px;border:1.5px solid var(--line);font:600 16px Barlow,sans-serif}.seg input:checked+span{background:var(--line);color:var(--bp2)}
+#menu small{display:block;margin-top:12px;color:var(--dim);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 20px 18px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em}
+#qb .who{margin:8px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hi)}
+#tm{height:4px;background:rgba(234,243,255,.2);margin-top:12px}#tm b{display:block;height:100%;background:var(--hi);transform-origin:left}
+#pass{margin-top:12px;border:1.5px solid var(--line);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--line);color:var(--bp2)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 14px);display:grid}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 58px;border:1.5px solid var(--line);margin-top:-1.5px;font-size:clamp(17px,min(1.7vw,3vh),24px);background:rgba(15,58,109,.9)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:44px;display:grid;place-items:center;border-right:1.5px solid var(--line);font:700 18px "Barlow Condensed",sans-serif;color:var(--hi)}
+.opt:hover:not(:disabled){background:var(--line);color:var(--bp2)}.opt.ok{background:var(--ok);color:#06301a;border-color:var(--ok)}.opt.no{background:var(--no);color:#3a0904;border-color:var(--no)}.opt:disabled{cursor:default}
+#task{gap:0}#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 54px;border:1.5px solid var(--line);margin-top:-1.5px;background:rgba(15,58,109,.9)}
+#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:42px;display:grid;place-items:center;border-right:1.5px solid var(--line);color:var(--hi);font:700 18px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--line);color:var(--bp2)}#task .check{margin-top:12px;justify-self:start;background:var(--hi);color:#10243d;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{background:#5b7aa3;color:#c8d6ea}
+#scores{position:absolute;right:3vw;top:4vh;display:flex}
+.team{border:1.5px solid var(--line);padding:6px 12px;min-width:120px;margin-left:-1.5px;font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.team b{display:block;font:700 24px "Barlow Condensed",sans-serif;color:var(--line);letter-spacing:.04em}.team.on{background:var(--line);color:var(--bp2)}.team.on b{color:var(--bp2)}
+#fb{position:fixed;z-index:4;left:3vw;bottom:4vh;width:min(42vw,640px);padding:16px 20px;border-left:8px solid var(--ok)}
+#fb.bad{border-left-color:var(--no)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--dim)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:22px;margin:24px 0 8px;color:var(--hi)}#sum{color:var(--dim)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;border:1px solid var(--line)}.res i b{display:block;height:100%;background:var(--hi)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--dim)}#miss b{display:block;color:var(--line)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.7;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh}
+ #scores{right:auto;left:3vw;top:calc(2vh + var(--qh,170px) + 8px)}.team{min-width:0}.team b{font-size:18px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M106.01 · Review game</p>
+ <h1>Drafting Table</h1>
+ <p>Each right answer draws the next part of the air rifle on your blueprint. A wrong answer smudges the sheet. Finish the drawing first. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Drafters</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start drafting</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Draft again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,abs}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const PQ='Which part is highlighted on the drawing?';
+const sections=[
+ {name:'Parts',k:7,pics:3,questions:[
+  [PQ,['Safety catch','Trigger','Sling bracket'],'The safety catch is on the trigger guard. It locks the trigger.','safety','p1'],
+  [PQ,['Bolt','Rear sight','Pump handle'],'The bolt opens and closes the mechanism.','bolt','p2'],
+  [PQ,['Small of the butt','Butt plate','Fore end'],'The small of the butt, or pistol grip, is where your trigger hand holds the rifle.','grip','p3'],
+  [PQ,['Pump handle','Barrel','Sling'],'The pump handle compresses the air that fires the pellet.','pump','p4'],
+  [PQ,['Feed track','Chamber','Muzzle'],'The feed track is where the pellet goes in.','feed','p5'],
+  [PQ,['Butt plate','Small of the butt','Spacers'],'The butt plate sits against your shoulder.','butt','p6'],
+  ['Which part sits against your shoulder?',['Butt plate','Fore end','Sling bracket'],'The butt plate is in direct contact with the marksman’s shoulder.',0,'q1'],
+  ['What do the spacers do?',['Change the length of the butt','Hold the pellets','Adjust the sight'],'Spacers are added or removed to change the length.',0,'q2'],
+  ['What does the safety catch do when it is ON?',['Locks the trigger so the rifle cannot fire','Opens the bolt','Holds the sling'],'Once engaged, it prevents the rifle from firing by locking the trigger.',0,'q3'],
+  ['The safety catch shows red. What does that mean?',['The rifle is ready to fire','The rifle is safe','The rifle is loaded'],'Red showing means ready to fire. Keep it ON, no red, unless firing.',0,'q4'],
+  ['Where is the pellet held just before firing?',['The chamber','The feed track','The muzzle'],'The chamber is where the pellet is held before firing.',0,'q5'],
+  ['The spiral grooves and lands inside the bore are called…',['Rifling','The feed track','The chamber'],'Together, the grooves and lands are called rifling.',0,'q6'],
+  ['What does the sling bracket also act as?',['A hand stop for your left hand','A safety catch','A sight'],'The sling bracket is also used as a hand stop.',0,'q7'],
+  ['How many pellets can the five-shot clip hold?',['Five at most','Ten','One'],'It holds a maximum of five pellets.',0,'q8']]},
+ {name:'Characteristics',k:6,questions:[
+  ['What type of action does the cadet air rifle have?',['Single pump pneumatic, straight pull-bolt','Spring piston, break barrel','Gas-operated, semi-automatic'],'Single pump pneumatic, straight pull-bolt.',0,'c1'],
+  ['What is its calibre?',['0.177 calibre (4.5 mm)','0.22 calibre (5.5 mm)','0.303 calibre'],'0.177 calibre, which is 4.5 mm.',0,'c2'],
+  ['What type of safety does it use?',['Manual crossbolt trigger block with red indicator','Automatic grip safety','No safety'],'A manual crossbolt trigger block with a red indicator.',0,'c3'],
+  ['What is its muzzle velocity?',['150.8 metres per second','15 metres per second','1,500 metres per second'],'150.8 metres per second.',0,'c4'],
+  ['How long is the cadet air rifle?',['97.8 cm','150 cm','50 cm'],'Total length is 97.8 cm.',0,'c5'],
+  ['How much does it weigh?',['2.5 kg','10 kg','0.5 kg'],'Total weight is 2.5 kg.',0,'c6'],
+  ['How is the Daisy 853C loaded?',['Single shot, or an auto-indexing 5-pellet clip','A 30-round magazine','Through the muzzle'],'Single shot or an auto-indexing 5-pellet clip.',0,'c7'],
+  ['Is the cadet air rifle treated as a firearm?',['Yes, the Military Police treat it as one','No, it is a toy','Only outdoors'],'It is not a firearm under federal law, but it is treated as one by the Military Police.',0,'c8']]}
+];
+sections[0].task=()=>({q:'Put these parts in order from the butt to the muzzle.',order:['Butt plate','Small of the butt','Trigger guard','Barrel weight'],why:'Butt plate, small of the butt, trigger guard, then the barrel weight near the muzzle.'});
+sections[1].task=()=>({q:'Put these in order from the muzzle back to the butt.',order:['Muzzle','Front sight','Feed track','Butt plate'],why:'From the front: muzzle, front sight, feed track, then the butt plate at the back.'});
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(clamp(n/FULL)*100)+'%',scoreName:'Drawing',teamNames:['Team 1','Team 2'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(it){cur=it.task?null:it.q[3]||null;fit()},end(){cur=null},menu(){cur=null}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const FULL=1300;let cur=null,T=0;const fx=[],shown=[0,0];
+/* ---------- the rifle drawing (same geometry as the lesson) ---------- */
+let S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+function path(p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath()}
+const P={butt:()=>path([[0,-5.5],[2,-5.5],[2,10.5],[0,10.5]]),
+ stockRear:()=>{g.beginPath();g.moveTo(X(2),Y(-5.5));g.lineTo(X(27),Y(-3.6));g.lineTo(X(29),Y(-2.6));g.quadraticCurveTo(X(31),Y(4),X(30.5),Y(12.6));g.lineTo(X(26.5),Y(12.6));g.quadraticCurveTo(X(25),Y(7),X(20),Y(5.8));g.quadraticCurveTo(X(10),Y(7.5),X(2),Y(10.5));g.closePath()},
+ grip:()=>{g.beginPath();g.moveTo(X(27),Y(-3.6));g.lineTo(X(29),Y(-2.6));g.quadraticCurveTo(X(31),Y(4),X(30.5),Y(12.6));g.lineTo(X(26.5),Y(12.6));g.quadraticCurveTo(X(25),Y(7),X(21),Y(5.9));g.lineTo(X(23),Y(-3.9));g.closePath()},
+ fore:()=>path([[40,1.2],[73,1.2],[73,3.4],[71,4.6],[40,4.6]]),receiver:()=>path([[29,-2.6],[31,-4.6],[46,-4.6],[46,1.2],[40,1.2],[40,4.6],[33,4.6],[30.5,3]]),
+ trigger:()=>{g.beginPath();g.moveTo(X(36),Y(4.6));g.quadraticCurveTo(X(36.8),Y(7),X(35.6),Y(8.6));g.lineTo(X(35.1),Y(8.2));g.quadraticCurveTo(X(35.9),Y(7),X(35.3),Y(4.6));g.closePath()},
+ guard:()=>{g.beginPath();g.moveTo(X(32.6),Y(4.6));g.quadraticCurveTo(X(32.2),Y(10.4),X(36),Y(10.4));g.lineTo(X(40.5),Y(10.4));g.quadraticCurveTo(X(41.4),Y(7),X(40.4),Y(4.6))},
+ safety:()=>path([[38.2,5.4],[39.8,5.4],[39.8,7],[38.2,7]]),
+ bolt:()=>{path([[33,-6.4],[40,-6.4],[40,-4.6],[33,-4.6]]);g.moveTo(X(36.5),Y(-6.4));g.lineTo(X(36.5),Y(-9.2));g.arc(X(36.5),Y(-10),.9*S,PI/2,PI/2+TAU)},
+ pump:()=>path([[41,4.6],[72,4.6],[72,6.5],[41,6.5]]),rail:()=>path([[30.5,-5.6],[45,-5.6],[45,-4.6],[30.5,-4.6]]),
+ rear:()=>{path([[32.5,-12.5],[37.5,-12.5],[37.5,-5.6],[32.5,-5.6]]);g.moveTo(X(36.2),Y(-10.5));g.arc(X(35),Y(-10.5),1.2*S,0,TAU)},
+ barrel:()=>path([[46,-3.6],[88,-3.6],[88,-0.8],[46,-0.8]]),weight:()=>path([[88,-4.4],[98,-4.4],[98,0],[88,0]]),
+ front:()=>{path([[91.5,-10.2],[96.5,-10.2],[96.5,-4.4],[91.5,-4.4]]);g.moveTo(X(95),Y(-7.3));g.arc(X(94),Y(-7.3),1*S,0,TAU)},
+ feed:()=>path([[40.5,-4.6],[44.5,-4.6],[44.5,-3.2],[40.5,-3.2]]),chamber:()=>path([[44.5,-3.4],[46.6,-3.4],[46.6,-1],[44.5,-1]]),bracket:()=>path([[60,4.6],[62.5,4.6],[62.5,7.4],[60,7.4]])};
+const ORDER=['butt','stockRear','receiver','grip','fore','guard','trigger','safety','pump','bracket','rail','rear','bolt','feed','chamber','barrel','weight','front'];
+function draw(frac,hi,ghost){g.lineJoin='round';g.lineCap='round';const n=frac*ORDER.length;
+ ORDER.forEach((k,i)=>{const f=clamp(n-i);P[k]();if(ghost){g.strokeStyle='rgba(234,243,255,.12)';g.lineWidth=1;g.stroke()}
+  if(f>0){const on=k===hi;g.globalAlpha=f;if(on){g.fillStyle='rgba(255,201,60,.3)';g.fill()}g.strokeStyle=on?'#ffc93c':(i===Math.ceil(n)-1&&f<1?'#ffc93c':'#eaf3ff');g.lineWidth=on?2.6:1.5;g.stroke();g.globalAlpha=1}})}
+function sheet(x,y,ww,hh,frac,label,active,f){g.strokeStyle=active?'#eaf3ff':'rgba(234,243,255,.45)';g.lineWidth=active?2:1;g.strokeRect(x,y,ww,hh);
+ S=min(ww/112,hh/34);OX=x+(ww-98*S)/2;OY=y+hh*.55;draw(frac,null,true);
+ if(f&&!f.ok){const k=(T-f.t)/1.6;if(k<1){g.globalAlpha=(1-k)*.55;g.fillStyle='#0b2b52';for(let i=0;i<5;i++){g.beginPath();g.ellipse(x+ww*(.3+i*.1),y+hh*(.5+sin(i)*.1),ww*.08,hh*.12,i,0,TAU);g.fill()}g.globalAlpha=1}}
+ g.font='600 13px "Barlow Condensed",sans-serif';g.fillStyle=active?'#ffc93c':'rgba(234,243,255,.6)';g.textAlign='left';g.textBaseline='top';g.fillText((label+'  '+Math.round(frac*100)+'% drawn').toUpperCase(),x+10,y+8)}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#174a86';g.fillRect(0,0,w,h);
+ for(let x=0;x<w;x+=20){g.fillStyle=x%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.1)';g.fillRect(x,0,1,h)}for(let y=0;y<h;y+=20){g.fillStyle=y%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.1)';g.fillRect(0,y,w,1)}
+ const G=TeamGame,teams=G.teams.length?G.teams:[{score:0,name:'Your sheet'}];teams.forEach((t,i)=>shown[i]+=((t.score||0)-shown[i])*.05);
+ let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.16;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.34;ah=h*.3}
+ const n=teams.length,showRef=cur&&G.phase==='q',refH=showRef?ah*(wide?.34:.4):0,gap=12,sh=(ah-refH-(showRef?gap:0)-gap*(n-1))/n;
+ if(showRef){g.fillStyle='rgba(15,58,109,.9)';g.fillRect(ax,ay,aw,refH);sheet(ax,ay,aw,refH,1,'Reference',true);S=min(aw/112,refH/34);OX=ax+(aw-98*S)/2;OY=ay+refH*.55;g.fillStyle='rgba(15,58,109,1)';g.fillRect(ax+1,ay+24,aw-2,refH-25);draw(1,cur,false)}
+ teams.forEach((t,i)=>{const y=ay+refH+(showRef?gap:0)+i*(sh+gap);sheet(ax,y,aw,sh,clamp(shown[i]/FULL),t.name||'Your sheet',G.cur===i&&G.phase!=='menu',fx.filter(e=>e.team===i).pop())});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

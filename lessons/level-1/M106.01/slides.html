@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint: The Daisy 853C Air Rifle</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M106.01, identify the parts and characteristics of the Daisy 853C air rifle. A technical blueprint: each part of the cadet air rifle is called out on the drawing, then the rifle's characteristics are listed on spec sheets.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a cadet instructor, calm and exact. One short line per stop.
+   IDEA: the lesson is one engineering blueprint of the cadet air rifle; each slide is a detail sheet that calls out a part.
+   PICTURE: a white line drawing of the rifle, muzzle always pointing down-range to the right; the part being taught lights up and a leader line runs to its label; the bolt slides, the pump opens, the safety catch shows its red.
+   COLOUR and TYPE: blueprint blue with a white grid, white linework, one amber highlight; Barlow Condensed capitals for drawing lettering, Barlow for the notes.
+   LAYOUT: the note sits top-left like a drawing note; the rifle runs across the lower sheet; the title block bottom-right is the navigation. */
+:root{--bp:#174a86;--bp2:#0f3a6d;--line:#eaf3ff;--hi:#ffc93c;--dim:rgba(234,243,255,.55)}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bp);color:var(--line);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.note{position:absolute;left:4.5vw;top:6vh;width:min(40vw,640px);padding:18px 22px 20px;border:1.5px solid var(--line);background:rgba(15,58,109,.72)}
+.note>*{opacity:0;transition:opacity .25s}.slide.on .note>*{opacity:1;transition:opacity .5s .25s}
+.slide.on .note>:nth-child(3){transition-delay:.4s}.slide.on .note>:nth-child(4){transition-delay:.55s}
+.eb{margin:0 0 .5em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--hi)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:.95;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(52px,min(8vw,14vh),130px)}h2{font-size:clamp(34px,min(4.4vw,8vh),70px)}
+.note p{margin:.25em 0;font-size:clamp(17px,min(1.9vw,3.4vh),28px);text-wrap:pretty}
+.note p.s{font-size:clamp(14px,min(1.35vw,2.4vh),19px);color:var(--dim)}
+b{color:#fff;font-weight:600}.hi{color:var(--hi)}
+.cover{position:absolute;left:4.5vw;top:9vh}
+.cover>*{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}.slide.on .cover>*{opacity:1;transform:none;transition:opacity .7s .2s,transform .8s .2s}
+.cover p{margin:.3em 0;font-size:clamp(17px,min(1.9vw,3.4vh),28px)}
+/* spec sheet table */
+.spec{width:100%;border-collapse:collapse;margin-top:6px;font-size:clamp(16px,min(1.7vw,3vh),25px)}
+.spec td{border:1px solid rgba(234,243,255,.45);padding:7px 10px;vertical-align:top}
+.spec td:first-child{font:600 .8em "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--hi);width:36%}
+.spec tr{opacity:0}.slide.on .spec tr{opacity:1;transition:opacity .4s}
+.slide.on .spec tr:nth-child(2){transition-delay:.25s}.slide.on .spec tr:nth-child(3){transition-delay:.5s}.slide.on .spec tr:nth-child(4){transition-delay:.75s}
+/* quick check */
+.qc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
+.qc li{border-top:1px solid rgba(234,243,255,.4);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:600 clamp(18px,min(2vw,3.5vh),30px)/1.15 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.qc .q::before{content:counter(q) ". ";color:var(--hi)}
+.qc .a{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;color:var(--hi);font-size:clamp(16px,min(1.7vw,3vh),25px)}
+.qc .a>span{overflow:hidden}.qc .a.in{grid-template-rows:1fr;opacity:1}
+/* title block navigation */
+#tb{position:fixed;right:2vw;bottom:3vh;display:grid;grid-template-columns:auto auto auto;border:1.5px solid var(--line);font:600 12px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:rgba(15,58,109,.85);z-index:5}
+#tb>div{border:1px solid rgba(234,243,255,.4);padding:6px 10px}
+#tb small{display:block;font-size:10px;color:var(--dim);letter-spacing:.14em}
+#tb b{font-size:16px;letter-spacing:.06em}
+#tb .secs{grid-column:1/-1;display:flex;padding:0}
+#tb .secs button{flex:1;appearance:none;border:0;border-right:1px solid rgba(234,243,255,.4);background:transparent;color:var(--dim);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:8px 12px;cursor:pointer}
+#tb .secs button:last-child{border-right:0}#tb .secs button.on{background:var(--line);color:var(--bp2)}
+#tb .secs button:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+.credit{position:fixed;left:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.7;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .note{left:4vw;right:4vw;width:auto;top:auto;bottom:16vh;padding:14px 16px}
+ .cover{left:6vw;top:8vh;right:6vw}
+ #tb{left:4vw;right:4vw;bottom:2vh;grid-template-columns:1fr 1fr 1fr}#tb .secs button{padding:7px 4px}
+}
+@media (prefers-reduced-motion:reduce){.note>*,.cover>*,.spec tr{transition:opacity .2s!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="cover"><p class="eb">EO M106.01 · Parts and characteristics</p><h1>Daisy 853C<br>air rifle</h1><p>The cadet air rifle, part by part.</p><p class="eb" style="margin-top:18px">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="note"><p class="eb">Introduction</p><h2>Why learn the parts?</h2><p>Know how the rifle <b>works</b>, and you can follow directions on the range <b>safely</b>.</p><p class="s">Every rifle in this lesson has been inspected and is safe to handle.</p></div></section>
+
+<section class="slide" data-id="butt"><div class="note"><p class="eb">Part 1 · Butt plate and spacers</p><h2>Butt plate</h2><p>The end of the butt. It sits <b>against your shoulder</b>.</p><p class="s">Spacers are plastic inserts. Add or remove them to change the length.</p></div></section>
+<section class="slide" data-id="grip"><div class="note"><p class="eb">Part 2 · Small of the butt</p><h2>Small of the butt</h2><p>Also called the <b>pistol grip</b>. Your trigger hand holds the rifle here.</p></div></section>
+<section class="slide" data-id="stock"><div class="note"><p class="eb">Part 3 · Stock and fore end</p><h2>Stock and fore end</h2><p>The <b>stock</b> is all the wood. The <b>fore end</b> is the wood in front of the trigger guard. It holds the barrel and mechanism.</p></div></section>
+<section class="slide" data-id="sling"><div class="note"><p class="eb">Part 4 · Sling and sling bracket</p><h2>Sling</h2><p>A nylon strap from the rifle to your <b>upper arm</b>. It holds most of the weight.</p><p class="s">The sling bracket clips it on. It is also a hand stop for your left hand.</p></div></section>
+<section class="slide" data-id="trigger"><div class="note"><p class="eb">Part 5 · Trigger and trigger guard</p><h2>Trigger</h2><p>Releases the mechanism to fire. The <b>trigger guard</b> is the metal band that protects it.</p><p class="s">Single stage. Its weight cannot be adjusted.</p></div></section>
+<section class="slide" data-id="safety"><div class="note"><p class="eb">Part 6 · Safety catch</p><h2>Safety catch</h2><p>Locks the trigger so the rifle <b>cannot fire</b>. It sits on the trigger guard.</p><p><b>Black</b> side showing: safe. <span class="hi">Red</span> showing: ready to fire.</p><p class="s">Keep it ON, with no red, unless you are firing.</p></div></section>
+<section class="slide" data-id="bolt"><div class="note"><p class="eb">Part 7 · Bolt</p><h2>Bolt</h2><p>Opens and closes the mechanism. It must be <b>closed to fire</b>.</p><p class="s">When the rifle is out of its case and not firing, keep the bolt open.</p></div></section>
+<section class="slide" data-id="pump"><div class="note"><p class="eb">Part 8 · Pump handle</p><h2>Pump handle</h2><p>Compresses the air that fires the pellet.</p><p class="s">In safe rifle status, leave it partially open.</p></div></section>
+<section class="slide" data-id="sights"><div class="note"><p class="eb">Part 9 · Sights</p><h2>Front and rear sights</h2><p>The <b>front sight</b> is a tube with aperture inserts. The <b>rear sight</b> adjusts for windage and elevation.</p><p class="s">The rear sight slides on a rail to set eye relief.</p></div></section>
+<section class="slide" data-id="barrel"><div class="note"><p class="eb">Part 10 · Muzzle, barrel and bore</p><h2>Barrel</h2><p>The steel tube the pellet travels through. The <b>muzzle</b> is the front end. A <b>barrel weight</b> keeps the rifle balanced.</p><p class="s">Inside, the bore has spiral grooves and lands. Together they are the rifling.</p></div></section>
+<section class="slide" data-id="feed"><div class="note"><p class="eb">Part 11 · Loading parts</p><h2>Feed track and chamber</h2><p>The <b>feed track</b> is where a pellet goes in. The <b>chamber</b> holds it before firing.</p><p class="s">Load with a single shot adapter, or a five-shot clip that holds up to five pellets. The feed track is delicate.</p></div></section>
+<section class="slide" data-id="q1"><div class="note"><p class="eb">Quick check · Name the part</p><ol class="qc">
+ <li><span class="q">Part 1 on the drawing?</span><div class="a" data-s="1"><span>Safety catch</span></div></li>
+ <li><span class="q">Part 2 on the drawing?</span><div class="a" data-s="2"><span>Bolt</span></div></li>
+ <li><span class="q">Part 3 on the drawing?</span><div class="a" data-s="3"><span>Small of the butt (pistol grip)</span></div></li></ol><p class="s" style="margin-top:12px">With real rifles: point to a part and have cadets name it.</p></div></section>
+
+<section class="slide" data-id="spec1"><div class="note"><p class="eb">Characteristics · Sheet 1</p><h2>How it works</h2><table class="spec"><tr><td>Action</td><td>Single pump pneumatic, straight pull-bolt</td></tr><tr><td>Calibre</td><td>0.177 calibre (4.5 mm)</td></tr><tr><td>Loading</td><td>Single shot, or auto-indexing 5-pellet clip</td></tr><tr><td>Safety</td><td>Manual crossbolt trigger block with red indicator</td></tr></table></div></section>
+<section class="slide" data-id="spec2"><div class="note"><p class="eb">Characteristics · Sheet 2</p><h2>Sights and stock</h2><table class="spec"><tr><td>Front sight</td><td>Global type with interchangeable aperture inserts</td></tr><tr><td>Rear sight</td><td>Fully adjustable peep sight, micrometer click adjustment</td></tr><tr><td>Stock</td><td>Full-length hardwood, adjustable length</td></tr><tr><td>Muzzle velocity</td><td>150.8 metres per second</td></tr></table></div></section>
+<section class="slide" data-id="size"><div class="note"><p class="eb">Characteristics · Sheet 3</p><h2>Size</h2><p>Total length <b>97.8 cm</b>. Total weight <b>2.5 kg</b>.</p></div></section>
+<section class="slide" data-id="law"><div class="note"><p class="eb">Characteristics · Note</p><h2>Treat it as a firearm</h2><p>Under federal law it is <b>not</b> a firearm. The Military Police <b>treat it as one</b>, and so do we.</p></div></section>
+<section class="slide" data-id="q2"><div class="note"><p class="eb">Quick check · Characteristics</p><ol class="qc">
+ <li><span class="q">What type of action does it have?</span><div class="a" data-s="1"><span>Single pump pneumatic, straight pull-bolt</span></div></li>
+ <li><span class="q">What is its calibre?</span><div class="a" data-s="2"><span>0.177 calibre (4.5 mm)</span></div></li>
+ <li><span class="q">What type of safety does it use?</span><div class="a" data-s="3"><span>Manual crossbolt trigger block with red indicator</span></div></li></ol></div></section>
+<section class="slide" data-id="end"><div class="note"><p class="eb">Sheet complete</p><h2>Know your rifle</h2><p>Knowing the parts helps you follow directions on the range and pass your <b>handling test</b>.</p></div></section>
+
+<div id="tb" aria-label="Title block"><div><small>Drawing</small><b>Cadet air rifle</b></div><div><small>EO</small><b>M106.01</b></div><div><small>Sheet</small><b id="sheet">1 of 20</b></div><nav class="secs" id="secs" aria-label="Sections"></nav></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,abs,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
+const LINE='#eaf3ff',HI='#ffc93c',DIM='rgba(234,243,255,.45)';
+let T=0,E=0,S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+/* ---------- the rifle, side view, muzzle to the right. Units: 0..100 long ---------- */
+const st={bolt:0,pump:0,safe:1};
+function path(pts,close=true){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));if(close)g.closePath()}
+const P={
+ butt:()=>path([[0,-5.5],[2,-5.5],[2,10.5],[0,10.5]]),
+ spacers:()=>{for(let i=0;i<3;i++)path([[-1.6-i*1.1,-5.3],[-0.6-i*1.1,-5.3],[-0.6-i*1.1,10.3],[-1.6-i*1.1,10.3]])},
+ stockRear:()=>{g.beginPath();g.moveTo(X(2),Y(-5.5));g.lineTo(X(27),Y(-3.6));g.lineTo(X(29),Y(-2.6));g.quadraticCurveTo(X(31),Y(4),X(30.5),Y(12.6));g.lineTo(X(26.5),Y(12.6));g.quadraticCurveTo(X(25),Y(7),X(20),Y(5.8));g.quadraticCurveTo(X(10),Y(7.5),X(2),Y(10.5));g.closePath()},
+ grip:()=>{g.beginPath();g.moveTo(X(27),Y(-3.6));g.lineTo(X(29),Y(-2.6));g.quadraticCurveTo(X(31),Y(4),X(30.5),Y(12.6));g.lineTo(X(26.5),Y(12.6));g.quadraticCurveTo(X(25),Y(7),X(21),Y(5.9));g.lineTo(X(23),Y(-3.9));g.closePath()},
+ fore:()=>path([[40,1.2],[73,1.2],[73,3.4],[71,4.6],[40,4.6]]),
+ receiver:()=>path([[29,-2.6],[31,-4.6],[46,-4.6],[46,1.2],[40,1.2],[40,4.6],[33,4.6],[30.5,3]]),
+ trigger:()=>{g.beginPath();g.moveTo(X(36),Y(4.6));g.quadraticCurveTo(X(36.8),Y(7),X(35.6),Y(8.6));g.lineTo(X(35.1),Y(8.2));g.quadraticCurveTo(X(35.9),Y(7),X(35.3),Y(4.6));g.closePath()},
+ guard:()=>{g.beginPath();g.moveTo(X(32.6),Y(4.6));g.quadraticCurveTo(X(32.2),Y(10.4),X(36),Y(10.4));g.lineTo(X(40.5),Y(10.4));g.quadraticCurveTo(X(41.4),Y(7),X(40.4),Y(4.6))},
+ safety:()=>path([[38.2,5.4],[39.8,5.4],[39.8,7],[38.2,7]]),
+ bolt:()=>{const o=st.bolt*4.5;path([[33+-o,-6.4],[40-o,-6.4],[40-o,-4.6],[33-o,-4.6]]);g.moveTo(X(36.5-o),Y(-6.4));g.lineTo(X(36.5-o),Y(-9.2));g.arc(X(36.5-o),Y(-10),.9*S,PI/2,PI/2+TAU)},
+ pump:()=>{const a=st.pump*.42;g.save();g.translate(X(72),Y(5.2));g.rotate(a);g.beginPath();g.rect(-31*S,-.6*S,31*S,1.9*S);g.restore()},
+ rail:()=>path([[30.5,-5.6],[45,-5.6],[45,-4.6],[30.5,-4.6]]),
+ rear:()=>{path([[32.5,-12.5],[37.5,-12.5],[37.5,-5.6],[32.5,-5.6]]);g.moveTo(X(36.2),Y(-10.5));g.arc(X(35),Y(-10.5),1.2*S,0,TAU)},
+ barrel:()=>path([[46,-3.6],[88,-3.6],[88,-0.8],[46,-0.8]]),
+ weight:()=>path([[88,-4.4],[98,-4.4],[98,0],[88,0]]),
+ front:()=>{path([[91.5,-10.2],[96.5,-10.2],[96.5,-4.4],[91.5,-4.4]]);g.moveTo(X(95),Y(-7.3));g.arc(X(94),Y(-7.3),1*S,0,TAU)},
+ muzzle:()=>path([[97,-4.4],[98,-4.4],[98,0],[97,0]]),
+ feed:()=>path([[40.5,-4.6],[44.5,-4.6],[44.5,-3.2],[40.5,-3.2]]),
+ chamber:()=>path([[44.5,-3.4],[46.6,-3.4],[46.6,-1],[44.5,-1]]),
+ bracket:()=>path([[60,4.6],[62.5,4.6],[62.5,7.4],[60,7.4]]),
+ sling:()=>{g.beginPath();g.moveTo(X(61.2),Y(7.4));g.bezierCurveTo(X(58),Y(26),X(44),Y(30),X(38),Y(28));g.bezierCurveTo(X(34),Y(26.5),X(33),Y(24),X(34),Y(22))}
+};
+const ORDER=['spacers','butt','stockRear','fore','receiver','rail','rear','bolt','feed','chamber','barrel','weight','front','guard','trigger','safety','pump','bracket'];
+function rifle(hi=[],o={}){g.lineJoin='round';g.lineCap='round';const draw=o.draw??1;
+ ORDER.forEach((k,i)=>{if(o.only&&!o.only.includes(k))return;if(k==='spacers'&&!o.spacers&&!hi.includes('spacers'))return;const f=clamp(draw*ORDER.length-i);if(f<=0)return;
+  const on=hi.includes(k);g.globalAlpha=f*(hi.length&&!on?.75:1);P[k]();if(on){g.fillStyle='rgba(255,201,60,.22)';g.fill()}g.strokeStyle=on?HI:LINE;g.lineWidth=on?2.6:1.5;g.stroke();g.globalAlpha=1});
+ if(o.sling||hi.includes('sling')){P.sling();g.strokeStyle=hi.includes('sling')?HI:LINE;g.lineWidth=hi.includes('sling')?4:2;g.stroke()}
+ /* wood grain hint */
+ g.globalAlpha=.25*clamp(draw*2);g.strokeStyle=LINE;g.lineWidth=.8;for(let i=0;i<3;i++){g.beginPath();g.moveTo(X(5),Y(2+i*2));g.quadraticCurveTo(X(15),Y(1+i*2),X(24),Y(1.5+i*1.5));g.stroke()}g.globalAlpha=1}
+function leader(px,py,lx,ly,label,n){const ax=X(px),ay=Y(py),bx=X(lx),by=Y(ly);g.strokeStyle=HI;g.lineWidth=1.4;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(bx+(lx>px?30:-30),by);g.stroke();
+ g.fillStyle=HI;g.beginPath();g.arc(ax,ay,3,0,TAU);g.fill();const f=max(13,S*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';
+ const tx=bx+(lx>px?36:-36);g.textAlign=lx>px?'left':'right';if(n){g.fillStyle=HI;const r=f*.72,cx=lx>px?bx+30+r:bx-30-r;g.fillRect(cx-r,by-r,r*2,r*2);g.fillStyle='#0f3a6d';g.textAlign='center';g.fillText(n,cx,by+1);g.textAlign=lx>px?'left':'right';g.fillStyle=HI;g.fillText(label,lx>px?cx+r+6:cx-r-6,by+1)}else{g.fillStyle=HI;g.fillText(label.toUpperCase(),tx,by+1)}}
+function dim(x1,x2,y,label){const a=X(x1),b=X(x2),yy=Y(y);g.strokeStyle=LINE;g.fillStyle=LINE;g.lineWidth=1;g.beginPath();g.moveTo(a,yy);g.lineTo(b,yy);g.moveTo(a,yy-8);g.lineTo(a,yy+8);g.moveTo(b,yy-8);g.lineTo(b,yy+8);g.stroke();
+ for(const[x,d]of[[a,1],[b,-1]]){g.beginPath();g.moveTo(x,yy);g.lineTo(x+d*10,yy-4);g.lineTo(x+d*10,yy+4);g.fill()}
+ const f=max(14,S*2.4);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(label).width+16;g.fillStyle='#174a86';g.fillRect((a+b)/2-tw/2,yy-f*.7,tw,f*1.4);g.fillStyle=LINE;g.fillText(label,(a+b)/2,yy+1)}
+function inset(cx,cy,r,title,fn){const x=X(cx),y=Y(cy),R=r*S;g.fillStyle='rgba(15,58,109,.9)';g.beginPath();g.arc(x,y,R,0,TAU);g.fill();g.strokeStyle=LINE;g.lineWidth=1.5;g.stroke();
+ g.save();g.beginPath();g.arc(x,y,R-2,0,TAU);g.clip();fn(x,y,R);g.restore();const f=max(12,S*1.8);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=LINE;g.textAlign='center';g.textBaseline='top';g.fillText(title.toUpperCase(),x,y+R+6)}
+const target=()=>{if(!wide)return;const x=X(112),y=Y(-2),r=S*4;for(let k=4;k>0;k--){g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(x,y,r*k/4,0,TAU);g.stroke()}g.fillStyle=DIM;g.beginPath();g.arc(x,y,r/4,0,TAU);g.fill()};
+/* ---------- each sheet ---------- */
+const SH={
+ title(){rifle([],{draw:RM?1:sm(.2,3.2,E)});if(E>2.6||RM){g.globalAlpha=RM?1:sm(2.6,3.4,E);dim(0,98,22,'97.8 cm');g.globalAlpha=1}},
+ why(){rifle([]);target();if(!wide)return;const f=max(14,S*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=DIM;g.textAlign='center';g.fillText('MUZZLE ALWAYS DOWN-RANGE',X(112),Y(8))},
+ butt(){rifle(['butt','spacers'],{spacers:1});leader(1,-5,-6,-16,'Butt plate',0);leader(-2.6,8,-8,20,'Spacers',0)},
+ grip(){rifle(['grip']);leader(28,8,18,22,'Small of the butt',0)},
+ stock(){rifle(['stockRear','fore','grip']);leader(14,0,10,-16,'Stock',0);leader(58,3,60,18,'Fore end',0)},
+ sling(){rifle(['sling','bracket'],{sling:1});leader(61.2,6,72,14,'Sling bracket',0);leader(46,29,60,32,'Sling',0)},
+ trigger(){rifle(['trigger','guard']);leader(35.8,7,30,20,'Trigger',0);leader(40.5,9,48,20,'Trigger guard',0)},
+ safety(){const t=E%6,on=t<3;rifle(['safety']);leader(39,6.2,50,18,'Safety catch',0);
+  inset(70,-24,10,on?'ON: no red, safe':'OFF: red, ready to fire',(x,y,R)=>{g.fillStyle='#2b2b2b';g.fillRect(x-R*.7,y-R*.2,R*1.4,R*.4);const off=on?0:R*.35;g.fillStyle='#111';g.fillRect(x-R*.5+off,y-R*.32,R*.6,R*.64);g.fillStyle='#d83a2a';g.fillRect(x-R*.5+off+R*.6,y-R*.32,on?0:R*.28,R*.64);g.strokeStyle='#eaf3ff';g.lineWidth=1;g.strokeRect(x-R*.5+off,y-R*.32,R*.6+(on?0:R*.28),R*.64)})},
+ bolt(){st.bolt=sm(0,.8,(E%5))*(1-sm(3,3.8,E%5));rifle(['bolt']);leader(36.5,-10,50,-13,st.bolt>.5?'Bolt open':'Bolt closed',0);st.bolt=0},
+ pump(){st.pump=sm(.5,1.6,E%6)*(1-sm(3.6,4.7,E%6));rifle(['pump']);leader(52,7+st.pump*8,48,22,'Pump handle',0);st.pump=0},
+ sights(){rifle(['front','rear','rail']);leader(94,-10,86,-16,'Front sight',0);leader(35,-12.5,20,-11,'Rear sight',0)},
+ barrel(){rifle(['barrel','weight','muzzle']);leader(66,-2.2,64,-16,'Barrel',0);leader(93,-2.2,88,12,'Barrel weight',0);leader(98,-2,104,-14,'Muzzle',0);
+  inset(78,-28,8.5,'Bore: lands and grooves',(x,y,R)=>{g.fillStyle='#0b2b52';g.beginPath();g.arc(x,y,R*.8,0,TAU);g.fill();for(let k=0;k<12;k++){const a=k/12*TAU+E*.6;g.fillStyle='#eaf3ff';g.beginPath();g.moveTo(x,y);g.arc(x,y,R*.8,a,a+.18);g.fill()}g.fillStyle='#174a86';g.beginPath();g.arc(x,y,R*.48,0,TAU);g.fill()})},
+ feed(){rifle(['feed','chamber']);leader(42.5,-4,52,-11,'Feed track',0);leader(45.6,-2,56,9,'Chamber',0);
+  inset(70,24,9,'Five-shot clip',(x,y,R)=>{g.strokeStyle='#eaf3ff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,R*.6,0,TAU);g.stroke();for(let k=0;k<5;k++){const a=k/5*TAU+E*.5;g.fillStyle=k<5?'#ffc93c':'#eaf3ff';g.beginPath();g.arc(x+cos(a)*R*.38,y+sin(a)*R*.38,R*.1,0,TAU);g.fill()}})},
+ q1(){rifle(['safety','bolt','grip']);leader(39,6.2,48,18,'',1);leader(36.5,-10,52,-12,'',2);leader(28,8,18,20,'',3)},
+ spec1(){rifle([]);dim(0,98,22,'Single pump pneumatic · 0.177 cal')},
+ spec2(){rifle(['front','rear'])},
+ size(){rifle([]);dim(0,98,22,'97.8 cm');const f=max(16,S*3);g.font=`700 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=HI;g.textAlign='center';g.fillText('2.5 kg',X(50),Y(-18))},
+ law(){rifle([]);target()},
+ q2(){rifle([],{draw:1})},
+ end(){rifle(['butt','grip','sling','bracket','trigger','guard','safety','bolt','pump','front','rear','barrel','weight','feed','chamber'],{sling:1})}
+};
+/* ---------- title block and frame ---------- */
+const secs=[['Intro','title'],['Parts','butt'],['Characteristics','spec1'],['End','end']].map(([n,k])=>({n,i:ids.indexOf(k)}));
+const sb=document.getElementById('secs');secs.forEach((s,j)=>{s.e=(secs[j+1]?secs[j+1].i:N)-1;const b=document.createElement('button');b.type='button';b.textContent=s.n;b.onclick=e=>{e.stopPropagation();Deck.go(s.i)};sb.appendChild(b);s.b=b});
+Deck.init({onChange(i){document.getElementById('sheet').textContent=(i+1)+' of '+N;secs.forEach(s=>s.b.classList.toggle('on',i>=s.i&&i<=s.e))}});
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#174a86';g.fillRect(0,0,w,h);
+ for(let x=0;x<w;x+=20){g.fillStyle=x%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(x,0,1,h)}for(let y=0;y<h;y+=20){g.fillStyle=y%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(0,y,w,1)}
+ g.strokeStyle='rgba(234,243,255,.6)';g.lineWidth=1.5;g.strokeRect(12,12,w-24,h-24);
+ const id=ids[Deck.i],cover=id==='title';
+ if(wide){S=min(w*(cover?.0075:.0068),h*.0105);OX=w*(cover?.36:.42)-50*S;OY=h*(cover?.76:.68)}else{S=w*.0078;OX=w*.5-49*S;OY=h*(cover?.6:.36)}
+ if(!wide&&['safety','barrel','feed'].includes(id))OY=h*.42;
+ SH[id]&&SH[id]();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
