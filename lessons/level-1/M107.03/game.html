@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Door</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.03, paying compliments. Each team's cadet works down a corridor of office doors; right answers open the next door. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: polite and crisp, like the lesson's instruction card.
+   IDEA: an office corridor. Each team's cadet works down a hallway of office doors, paying the right compliments at each one.
+   PICTURE: a row of numbered office doors per team, drawn in the lesson's navy pictogram style; a right answer opens the next door (orange) and moves the cadet along, a wrong answer shows a red WAIT sign on the door.
+   COLOUR and TYPE: warm white card, navy pictograms, signal orange for progress, red for wait. Barlow Condensed for door numbers and signs, Barlow for questions.
+   LAYOUT: question and answers on the left, navy-bordered like the card panels; the corridors on the right; on a phone the corridors sit between the question and the answers. */
+:root{--panel:#faf8f3;--inset:#ffffff;--txt:#1f2b4d;--eng:#6f6a60;--ok:#f2641c;--amb:#d62b2b;--no:#d62b2b;--edge:#1f2b4d}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #1f2b4d;background:#fff}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ff7a33}.go:disabled{background:#d9d3c6;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#efece4;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#efece4;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:2px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#efece4;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#efece4;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d9d3c6;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#efece4}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.03 · Review game</p>
+ <h1>Open Door</h1>
+ <p>Your cadet works down a corridor of office doors. Each right answer opens the next door. A wrong answer means WAIT. First to the end of the corridor wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Corridors</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">May I come in?</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New corridor</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1f2b4d',OR='#f2641c',RED='#d62b2b',GOLD='#c99a2e',CARD='#faf8f3',LINE='#d9d3c6',MUTE='#6f6a60';
+let T=0;
+/* ---------- pictogram figure: feet at (x,y), height s ---------- */
+function fig(x,y,s,o={}){const c=o.c||NAVY,u=s/10;g.save();g.translate(x,y);g.fillStyle=c;g.strokeStyle=c;g.lineCap='round';g.lineJoin='round';
+ /* legs */g.lineWidth=u*1.3;g.beginPath();if(o.walk){const k=sin(T*6)*u*1.2;g.moveTo(-u*.5,-u*4.4);g.lineTo(-u*.5-k,0);g.moveTo(u*.5,-u*4.4);g.lineTo(u*.5+k,0)}else{g.moveTo(-u*.55,-u*4.4);g.lineTo(-u*.55,0);g.moveTo(u*.55,-u*4.4);g.lineTo(u*.55,0)}g.stroke();
+ /* body */g.fillRect(-u*1.25,-u*7.6,u*2.5,u*3.4);
+ /* arms: left arm at side; right arm by pose (right side is +x as seen facing the viewer from the figure's left? keep: salute arm is the front-facing side +x) */
+ /* front view: the figure's right arm is on the viewer's left (-x); the salute is always with the right hand */
+ g.lineWidth=u*1;g.beginPath();g.moveTo(u*1.35,-u*7.2);g.lineTo(u*1.55,-u*4.4);g.stroke();
+ g.beginPath();if(o.salute){g.moveTo(-u*1.35,-u*7.2);g.lineTo(-u*2.3,-u*8.2);g.lineTo(-u*.9,-u*9.2)}else{g.moveTo(-u*1.35,-u*7.2);g.lineTo(-u*1.55,-u*4.4)}g.stroke();
+ /* head */g.beginPath();g.arc(o.turnHead?u*.35:0,-u*8.9,u*1.05,0,TAU);g.fill();
+ if(o.hat){g.fillRect(-u*1.1,-u*10.15,u*2.2,u*.55)}
+ if(o.nco){g.strokeStyle=CARD;g.lineWidth=u*.25;for(let i=0;i<2;i++){g.beginPath();g.moveTo(-u*1.25,-u*(6.9-i*.5));g.lineTo(-u*.8,-u*(6.6-i*.5));g.lineTo(-u*.35,-u*(6.9-i*.5));g.stroke()}}
+ if(o.officer){g.fillStyle=GOLD;g.fillRect(-u*1.25,-u*4.9,u*2.5,u*.35);g.fillRect(u*1.2,-u*7.6,u*.35,u*.6);g.fillRect(-u*1.55,-u*7.6,u*.35,u*.6)}
+ if(o.civ){g.fillStyle=CARD;g.fillRect(-u*.3,-u*7.6,u*.6,u*1.2)}
+ g.restore()}
+function leaf(cx,cy,r){g.fillStyle=RED;g.beginPath();const P=[[0,-1],[.18,-.62],[.42,-.72],[.34,-.36],[.8,-.4],[.66,-.12],[.95,0],[.42,.18],[.48,.45],[.1,.32],[.06,.9],[-.06,.9],[-.1,.32],[-.48,.45],[-.42,.18],[-.95,0],[-.66,-.12],[-.8,-.4],[-.34,-.36],[-.42,-.72],[-.18,-.62]];P.forEach((p,i)=>i?g.lineTo(cx+p[0]*r,cy+p[1]*r):g.moveTo(cx+p[0]*r,cy+p[1]*r));g.closePath();g.fill()}
+function bubble(x,y,txt,sz,col=NAVY){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(txt).width+sz;g.fillStyle='#fff';g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.rect(x-tw/2,y-sz*1.6,tw,sz*1.6);g.fill();g.stroke();g.beginPath();g.moveTo(x-sz*.4,y);g.lineTo(x-sz*.9,y+sz*.7);g.lineTo(x+sz*.1,y);g.fillStyle='#fff';g.fill();g.stroke();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,x,y-sz*.78)}
+function slash(x,y,r){g.strokeStyle=RED;g.lineWidth=max(3,r*.16);g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.beginPath();g.moveTo(x-r*.7,y-r*.7);g.lineTo(x+r*.7,y+r*.7);g.stroke()}
+function door(x,y,s){g.strokeStyle=NAVY;g.lineWidth=max(2,s*.03);g.strokeRect(x-s*.32,y-s*1.12,s*.64,s*1.12);g.fillStyle='rgba(31,43,77,.06)';g.fillRect(x-s*.32,y-s*1.12,s*.64,s*1.12);g.fillStyle=NAVY;g.beginPath();g.arc(x+s*.22,y-s*.55,s*.03,0,TAU);g.fill()}
+
+const sections=[
+ {name:'Addressing people',k:7,questions:[
+  ['A cadet NCO calls you over. You stand at…',['The position of attention','Ease','Any position'],'Stand at the position of attention.',0,'a1'],
+  ['Do you salute a cadet Flight Sergeant?',['No, cadet NCOs are not saluted','Yes, always','Only outdoors'],'Cadet NCOs do not hold a commission, so they are not saluted.',0,'a2'],
+  ['How do you address a cadet NCO?',['By rank and surname','By first name','As "hey"'],'Address them by rank and surname.',0,'a3'],
+  ['How do you dismiss yourself from a cadet NCO?',['Turn to the right','Turn to the left','Walk backward'],'Dismiss yourself by turning to the right.',0,'a4'],
+  ['Why are commissioned officers saluted?',['They hold a commission from the monarch','They are older','They wear gold'],'They hold a commission from the King.',0,'a5'],
+  ['When do you salute a commissioned officer you are addressing?',['After approaching, and again before dismissing','Only at the end','Never'],'Salute after you approach, and again before you dismiss yourself.',0,'a6'],
+  ['Is an officer cadet (OCdt) saluted?',['No, subordinate officers are not saluted','Yes','Only on parade'],'Subordinate officers do not hold a commission and are not saluted.',0,'a7'],
+  ['While talking to an officer, you stay at attention…',['Unless the officer tells you otherwise','For the first 10 seconds','Only if you want'],'Remain at attention unless otherwise directed by the officer.',0,'a8']]},
+ {name:'Buildings and occasions',k:7,questions:[
+  ['Do you salute in the hallway inside a building?',['No: turn your head and give a polite greeting','Yes, every officer','Only cadet NCOs'],'Inside, turn your head and offer a polite greeting in common areas.',0,'b1'],
+  ['When ARE salutes given inside a building?',['On parade, on ceremonial occasions, entering and leaving offices','In the cafeteria','In the washroom'],'Inside: on parade, ceremonial occasions, and entering and leaving offices.',0,'b2'],
+  ['Entering an office, you first…',['Stand at attention in the doorway','Walk straight in','Knock and leave'],'Stand at the position of attention in the doorway.',0,'b3'],
+  ['When do you salute in an office doorway?',['If wearing headdress and the occupant holds a commission','Always','Never'],'Salute if you are wearing headdress and the office occupant holds a commission.',0,'b4'],
+  ['After the doorway salute, entering an office, you…',['Politely ask permission to enter','Sit down','Turn right'],'Politely ask permission to enter the office.',0,'b5'],
+  ['Is headdress usually worn inside a building?',['No','Yes, always','Only in offices'],'It is not customary to wear headdress inside a building.',0,'b6'],
+  ['Another country’s national anthem is played. You…',['Pay compliments','Ignore it','Sit down'],'Compliments are paid for all national anthems.',0,'b7'],
+  ['You recognize an officer in civilian clothes. You…',['Pay compliments','Ignore them','Wave'],'Salute when recognizing a commissioned officer who is not in uniform.',0,'b8'],
+  ['The National Flag of Canada is being raised. You…',['Salute','Keep walking','Point at it'],'Salute when the flag is raised or lowered.',0,'b9'],
+  ['Boarding a Canadian navy ship, you pay compliments to…',['The quarterdeck','The engine room','The galley'],'Pay compliments to the quarterdeck.',0,'b10']]}
+];
+sections[0].task=()=>({q:'Put the steps for addressing a commissioned officer in order.',order:['Approach and stand at attention','Salute','Address by rank and surname','Salute again','Dismiss yourself'],why:'Attention, salute, address, salute again, dismiss.'});
+sections[1].task=()=>({q:'Put the steps for entering an office in order.',order:['Stand at attention in the doorway','Salute (if headdress on and occupant commissioned)','Politely ask permission to enter'],why:'Attention, salute if required, ask permission.'});
+const NDOOR=8,STEP=100;let pos=[0,0];const fx=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(NDOOR,max(0,floor(n/STEP)))+' of '+NDOOR+' doors',scoreName:'Doors',teamNames:['Cadet A','Cadet B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){pos=[0,0]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function corridor(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(NDOOR,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),wait=f&&!f.ok&&T-f.t<1.5;
+ pos[team]+=(n-pos[team])*.05;
+ g.fillStyle='#fff';g.fillRect(x,y,ww,hh);g.strokeStyle=active?OR:NAVY;g.lineWidth=active?4:2;g.strokeRect(x,y,ww,hh);
+ g.fillStyle=active?OR:NAVY;g.fillRect(x,y,ww,24);g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillStyle='#fff';g.fillText((label+(active?'  ·  your turn':'')).toUpperCase(),x+10,y+12);
+ g.textAlign='right';g.fillText(n===NDOOR?'END OF CORRIDOR':n+' / '+NDOOR+' DOORS',x+ww-10,y+12);
+ const floorY=y+hh-14,dw=(ww-30)/NDOOR,dh=min(hh-60,dw*1.6);g.strokeStyle=LINE;g.lineWidth=1;g.beginPath();g.moveTo(x+8,floorY);g.lineTo(x+ww-8,floorY);g.stroke();
+ for(let i=0;i<NDOOR;i++){const dx=x+15+i*dw+dw*.18,dwid=dw*.64,open=i<n;
+  g.fillStyle=open?'rgba(242,100,28,.12)':'#f3f1eb';g.fillRect(dx,floorY-dh,dwid,dh);g.strokeStyle=open?OR:NAVY;g.lineWidth=2;g.strokeRect(dx,floorY-dh,dwid,dh);
+  if(open){g.fillStyle=OR;g.beginPath();g.moveTo(dx,floorY-dh);g.lineTo(dx+dwid*.35,floorY-dh+dh*.06);g.lineTo(dx+dwid*.35,floorY-dh*.06);g.lineTo(dx,floorY);g.closePath();g.globalAlpha=.5;g.fill();g.globalAlpha=1}
+  else{g.fillStyle=NAVY;g.beginPath();g.arc(dx+dwid*.8,floorY-dh*.48,max(2,dwid*.05),0,TAU);g.fill()}
+  g.font=`700 ${max(10,dwid*.22)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=open?OR:NAVY;g.fillText(i+1,dx+dwid/2,floorY-dh-10);
+  if(wait&&i===n&&sin((T-f.t)*12)>-.3){g.fillStyle=RED;g.fillRect(dx-2,floorY-dh*.65,dwid+4,dh*.22);g.font=`700 ${max(10,dwid*.24)}px "Barlow Condensed",sans-serif`;g.fillStyle='#fff';g.textBaseline='middle';g.fillText('WAIT',dx+dwid/2,floorY-dh*.54)}}
+ /* the cadet walks to the next closed door */
+ const k=min(pos[team],NDOOR-0.001),fx2=x+15+min(NDOOR-1,k)*dw+dw*(k>=NDOOR-1?.85:.5)+ (k>=NDOOR-.5?dw*.3:0);
+ fig(x+15+k*dw+dw*.04,floorY,min(dh*.95,hh*.6),{hat:1,salute:n>0&&pos[team]>n-.05&&!wait,walk:Math.abs(n-pos[team])>.05})}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CARD;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,ch=min((ah-gap*(n-1))/n,wide?aw*.5:999);G.teams.forEach((t,i)=>corridor(ax,ay+i*(ch+gap),aw,ch,i,t.name||'Your cadet',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

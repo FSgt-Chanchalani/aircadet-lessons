@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliments Card: Observe Rules and Procedures for the Paying of Compliments</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.03, observe rules and procedures for the paying of compliments. Styled like a fold-out pictogram instruction card: addressing cadet NCOs and subordinate officers, addressing and saluting commissioned officers, compliments inside a building, entering and leaving an office, and other occasions such as national anthems and the flag.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an instruction card. Numbered, short, no extra words.
+   IDEA: an airline-style safety card for courtesy. Every procedure is a strip of numbered pictogram panels you can follow without reading.
+   PICTURE: flat navy pictogram figures (cadet, cadet NCO with chevrons, officer with gold braid) acting out each step inside numbered panels; a red circle-slash marks what you do not do; the active panel lights up in signal orange.
+   COLOUR and TYPE: warm white card stock, navy pictograms, signal orange for the current step, red for "don't", gold only on officers. Barlow Condensed for panel numbers and captions, Barlow for sentences.
+   LAYOUT: rules on the left; the panel strip on the right in a 2 x 2 or 3 x 2 grid; a perforated tab strip along the bottom is the navigation. */
+:root{--card:#faf8f3;--navy:#1f2b4d;--orange:#f2641c;--red:#d62b2b;--gold:#c99a2e;--mute:#6f6a60;--line:#d9d3c6}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--card);color:var(--navy);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .15s}
+.tag{margin:0 0 .8em;display:flex;gap:10px;align-items:center;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.tag b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;background:var(--navy);color:var(--card);letter-spacing:0}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(54px,min(7.2vw,12.5vh),120px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.8vw,6.8vh),62px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}.no{color:var(--red)}.yes{color:var(--orange)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(4px,1vh,12px);font-size:clamp(15px,min(1.55vw,2.75vh),23px);counter-reset:n}
+.ls li{position:relative;padding-left:2.2em;counter-increment:n;transition:opacity .3s}
+.ls li::before{content:counter(n);position:absolute;left:0;top:.08em;width:1.6em;height:1.6em;display:grid;place-items:center;background:var(--navy);color:var(--card);font:700 .8em "Barlow Condensed",sans-serif}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}.ls li.now::before{background:var(--orange)}
+.ls.dot li::before{content:"";width:.5em;height:.5em;top:.5em;left:.3em}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:2px solid var(--navy);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:"Q" counter(q) "  ";color:var(--orange)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),22px);color:var(--mute)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#tabs{position:fixed;left:4.5vw;right:4.5vw;bottom:3.5vh;display:flex;z-index:5;border-top:2px dashed var(--line);padding-top:8px}
+#tabs button{appearance:none;flex:1;height:22px;border:0;border-right:1px solid var(--line);background:none;font:700 11px "Barlow Condensed",sans-serif;color:var(--mute);cursor:pointer;padding:0}
+#tabs button.done{color:var(--navy)}#tabs button.cur{background:var(--orange);color:#fff}
+#tabs button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ #tabs{bottom:2.4vh;padding-top:5px}#tabs button{height:16px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-p="att,salute,doorAsk,flag"><div class="col"><p class="tag"><b>M107.03</b>30 min</p><h1>Compliments card</h1><p>Who to salute, who not to, and how to address everyone with respect.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-p="speak,salute"><div class="col"><p class="tag"><b>!</b>Why</p><h2>You'll use this every week</h2><p>Cadets address cadet NCOs, subordinate officers and commissioned officers, and pay compliments, all the time.</p><p>Get the steps right and they become natural.</p></div></section>
+
+<section class="slide" data-id="nco" data-steps="4" data-p="att,noSalute,speak,turnR"><div class="col"><p class="tag"><b>1</b>Cadet NCOs and subordinate officers · 10 min</p><h2>Attention. No salute.</h2><ol class="ls" data-steps="4">
+ <li data-s="1">Stand at the position of <b>attention</b>.</li>
+ <li data-s="2"><b class="no">Do not salute.</b> Cadet NCOs and subordinate officers do not hold a commission.</li>
+ <li data-s="3">Address them by <b>rank and surname</b>. Stay at attention the whole time.</li>
+ <li data-s="4">When you are done, dismiss yourself by <b>turning to the right</b>.</li></ol></div></section>
+<section class="slide" data-id="act1" data-p="att,speak,turnR"><div class="col"><p class="tag"><b>A</b>Practise in pairs</p><h2>Your turn</h2><ol class="ls"><li>One of you is the cadet NCO or subordinate officer.</li><li>The other approaches and addresses them.</li><li>The NCO dismisses the cadet.</li><li>Swap roles.</li></ol></div></section>
+<section class="slide" data-id="q1" data-p="noSalute"><div class="col"><ol class="qc">
+ <li><span class="q">Do cadet NCOs and subordinate officers hold a commission?</span><div class="ans" data-s="1"><span>No.</span></div></li>
+ <li><span class="q">So are they saluted?</span><div class="ans" data-s="2"><span>No, they are not saluted.</span></div></li>
+ <li><span class="q">Name one thing you do while addressing them.</span><div class="ans" data-s="3"><span>Stand at attention, use rank and surname, dismiss yourself properly.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="off" data-steps="5" data-p="attO,salute,speakO,salute,turnR"><div class="col"><p class="tag"><b>2</b>Commissioned officers · 5 min</p><h2>Same steps, plus a salute</h2><ol class="ls" data-steps="5">
+ <li data-s="1">Approach and stand at the position of <b>attention</b>.</li>
+ <li data-s="2"><b class="yes">Salute.</b></li>
+ <li data-s="3">Address the officer by <b>rank and surname</b>. Stay at attention unless the officer tells you otherwise.</li>
+ <li data-s="4">When you are done, <b class="yes">salute again</b>.</li>
+ <li data-s="5">Dismiss yourself.</li></ol><p class="s" style="margin-top:auto">Why salute? Commissioned officers hold a commission from the monarch (the King).</p></div></section>
+<section class="slide" data-id="act2" data-p="attO,salute,turnR"><div class="col"><p class="tag"><b>A</b>Practise in pairs</p><h2>Your turn</h2><ol class="ls"><li>One of you is the commissioned officer.</li><li>The other approaches, salutes and addresses them.</li><li>The officer dismisses the cadet.</li><li>Swap roles.</li></ol></div></section>
+<section class="slide" data-id="q2" data-p="salute"><div class="col"><ol class="qc">
+ <li><span class="q">Do you salute commissioned officers? Why?</span><div class="ans" data-s="1"><span>Yes. They hold a commission from the monarch.</span></div></li>
+ <li><span class="q">When do you salute them?</span><div class="ans" data-s="2"><span>After you approach the officer, and again before you dismiss yourself.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="inside" data-steps="3" data-p="indoor,hall,noHat"><div class="col"><p class="tag"><b>3</b>Inside a building · 5 min</p><h2>Indoors, mostly no salute</h2><ul class="ls dot" data-steps="3">
+ <li data-s="1">No salutes inside, <b>except</b> on parade, on ceremonial occasions, and when entering and leaving offices.</li>
+ <li data-s="2">Meeting an officer in a common area? <b>Turn your head</b> and give a <b>polite greeting</b>.</li>
+ <li data-s="3">Headdress is not usually worn inside a building.</li></ul></div></section>
+<section class="slide" data-id="enter" data-steps="3" data-p="doorAtt,doorSalute,doorAsk"><div class="col"><p class="tag"><b>3</b>Entering an office</p><h2>Entering</h2><ol class="ls" data-steps="3">
+ <li data-s="1">Stand at <b>attention</b> in the doorway.</li>
+ <li data-s="2"><b>Salute</b> if you are wearing headdress <b>and</b> the person in the office holds a commission.</li>
+ <li data-s="3">Politely <b>ask permission</b> to enter.</li></ol></div></section>
+<section class="slide" data-id="leave" data-steps="3" data-p="doorAtt,doorSalute,doorLeave"><div class="col"><p class="tag"><b>3</b>Leaving an office</p><h2>Leaving</h2><ol class="ls" data-steps="3">
+ <li data-s="1">Stand at <b>attention</b> in the doorway.</li>
+ <li data-s="2"><b>Salute</b> if you are wearing headdress and the person holds a commission.</li>
+ <li data-s="3"><b>Depart.</b></li></ol></div></section>
+<section class="slide" data-id="act3" data-p="doorAtt,doorAsk,doorLeave"><div class="col"><p class="tag"><b>A</b>Practise in pairs</p><h2>The office door</h2><ol class="ls"><li>One of you is “in” the office. The other enters and leaves.</li><li>Swap roles.</li></ol><p style="margin-top:.8em"><b>Check:</b> name two times or places you pay compliments inside a building.</p><p class="s">On the parade square, on ceremonial occasions, entering and leaving offices.</p></div></section>
+
+<section class="slide" data-id="other" data-steps="4" data-p="anthem,civvies,flag,ship"><div class="col"><p class="tag"><b>4</b>Other occasions · 5 min</p><h2>You also salute…</h2><ol class="ls" data-steps="4">
+ <li data-s="1">When the Canadian <b>or another country's</b> national anthem is played.</li>
+ <li data-s="2">When you recognize a commissioned officer who is <b>not in uniform</b>.</li>
+ <li data-s="3">When the National Flag of Canada is being <b>raised or lowered</b>.</li>
+ <li data-s="4">When boarding or leaving one of His Majesty's Canadian Ships, or a foreign navy's ship: pay compliments to the <b>quarterdeck</b>.</li></ol></div></section>
+<section class="slide" data-id="q4" data-p="civvies,anthem"><div class="col"><ol class="qc">
+ <li><span class="q">Do you salute a commissioned officer you recognize out of uniform?</span><div class="ans" data-s="1"><span>Yes, compliments are paid.</span></div></li>
+ <li><span class="q">Do you pay compliments if the U.S. anthem (The Star-Spangled Banner) is played?</span><div class="ans" data-s="2"><span>Yes. Compliments are paid for all national anthems.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-p="speak,salute,doorAsk,hall"><div class="col"><p class="tag"><b>✓</b>Card complete</p><h2>Awkward at first, natural with practice</h2><p>These steps are part of a disciplined military culture.</p><p>They are key ways to show <b>respect</b> for senior cadets and superiors.</p></div></section>
+
+<nav id="tabs" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const NAVY='#1f2b4d',OR='#f2641c',RED='#d62b2b',GOLD='#c99a2e',CARD='#faf8f3',LINE='#d9d3c6',MUTE='#6f6a60';
+let T=0,E=0;
+/* ---------- pictogram figure: feet at (x,y), height s ---------- */
+function fig(x,y,s,o={}){const c=o.c||NAVY,u=s/10;g.save();g.translate(x,y);g.fillStyle=c;g.strokeStyle=c;g.lineCap='round';g.lineJoin='round';
+ /* legs */g.lineWidth=u*1.3;g.beginPath();if(o.walk){const k=sin(T*6)*u*1.2;g.moveTo(-u*.5,-u*4.4);g.lineTo(-u*.5-k,0);g.moveTo(u*.5,-u*4.4);g.lineTo(u*.5+k,0)}else{g.moveTo(-u*.55,-u*4.4);g.lineTo(-u*.55,0);g.moveTo(u*.55,-u*4.4);g.lineTo(u*.55,0)}g.stroke();
+ /* body */g.fillRect(-u*1.25,-u*7.6,u*2.5,u*3.4);
+ /* arms: left arm at side; right arm by pose (right side is +x as seen facing the viewer from the figure's left? keep: salute arm is the front-facing side +x) */
+ /* front view: the figure's right arm is on the viewer's left (-x); the salute is always with the right hand */
+ g.lineWidth=u*1;g.beginPath();g.moveTo(u*1.35,-u*7.2);g.lineTo(u*1.55,-u*4.4);g.stroke();
+ g.beginPath();if(o.salute){g.moveTo(-u*1.35,-u*7.2);g.lineTo(-u*2.3,-u*8.2);g.lineTo(-u*.9,-u*9.2)}else{g.moveTo(-u*1.35,-u*7.2);g.lineTo(-u*1.55,-u*4.4)}g.stroke();
+ /* head */g.beginPath();g.arc(o.turnHead?u*.35:0,-u*8.9,u*1.05,0,TAU);g.fill();
+ if(o.hat){g.fillRect(-u*1.1,-u*10.15,u*2.2,u*.55)}
+ if(o.nco){g.strokeStyle=CARD;g.lineWidth=u*.25;for(let i=0;i<2;i++){g.beginPath();g.moveTo(-u*1.25,-u*(6.9-i*.5));g.lineTo(-u*.8,-u*(6.6-i*.5));g.lineTo(-u*.35,-u*(6.9-i*.5));g.stroke()}}
+ if(o.officer){g.fillStyle=GOLD;g.fillRect(-u*1.25,-u*4.9,u*2.5,u*.35);g.fillRect(u*1.2,-u*7.6,u*.35,u*.6);g.fillRect(-u*1.55,-u*7.6,u*.35,u*.6)}
+ if(o.civ){g.fillStyle=CARD;g.fillRect(-u*.3,-u*7.6,u*.6,u*1.2)}
+ g.restore()}
+function leaf(cx,cy,r){g.fillStyle=RED;g.beginPath();const P=[[0,-1],[.18,-.62],[.42,-.72],[.34,-.36],[.8,-.4],[.66,-.12],[.95,0],[.42,.18],[.48,.45],[.1,.32],[.06,.9],[-.06,.9],[-.1,.32],[-.48,.45],[-.42,.18],[-.95,0],[-.66,-.12],[-.8,-.4],[-.34,-.36],[-.42,-.72],[-.18,-.62]];P.forEach((p,i)=>i?g.lineTo(cx+p[0]*r,cy+p[1]*r):g.moveTo(cx+p[0]*r,cy+p[1]*r));g.closePath();g.fill()}
+function bubble(x,y,txt,sz,col=NAVY){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(txt).width+sz;g.fillStyle='#fff';g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.rect(x-tw/2,y-sz*1.6,tw,sz*1.6);g.fill();g.stroke();g.beginPath();g.moveTo(x-sz*.4,y);g.lineTo(x-sz*.9,y+sz*.7);g.lineTo(x+sz*.1,y);g.fillStyle='#fff';g.fill();g.stroke();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,x,y-sz*.78)}
+function slash(x,y,r){g.strokeStyle=RED;g.lineWidth=max(3,r*.16);g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.beginPath();g.moveTo(x-r*.7,y-r*.7);g.lineTo(x+r*.7,y+r*.7);g.stroke()}
+function door(x,y,s){g.strokeStyle=NAVY;g.lineWidth=max(2,s*.03);g.strokeRect(x-s*.32,y-s*1.12,s*.64,s*1.12);g.fillStyle='rgba(31,43,77,.06)';g.fillRect(x-s*.32,y-s*1.12,s*.64,s*1.12);g.fillStyle=NAVY;g.beginPath();g.arc(x+s*.22,y-s*.55,s*.03,0,TAU);g.fill()}
+function scene(type,x,y,ww,hh){const gy=y+hh*.86,s=hh*.62,sz=max(11,hh*.075);
+ g.strokeStyle=LINE;g.lineWidth=1;g.beginPath();g.moveTo(x+ww*.08,gy);g.lineTo(x+ww*.92,gy);g.stroke();
+ const L=x+ww*.36,R=x+ww*.66;
+ switch(type){
+  case'att':fig(L,gy,s,{hat:1});fig(R,gy,s,{nco:1,hat:1,flip:1});break;
+  case'noSalute':fig(L,gy,s,{hat:1,salute:1});fig(R,gy,s,{nco:1,hat:1,flip:1});slash(L-s*.07,gy-s*.86,s*.15);break;
+  case'speak':fig(L,gy,s,{hat:1});fig(R,gy,s,{nco:1,hat:1,flip:1});bubble(L+ww*.1,gy-s*1.08,'SERGEANT SMITH',sz);break;
+  case'turnR':{fig(x+ww/2,gy,s,{hat:1});g.strokeStyle=OR;g.lineWidth=max(3,s*.035);g.beginPath();g.arc(x+ww/2,gy-s*.04,s*.3,PI*.15,PI*.85,true);g.stroke();const ax=x+ww/2+cos(PI*.15)*s*.3,ay=gy-s*.04+sin(PI*.15)*s*.3;g.fillStyle=OR;g.beginPath();g.moveTo(ax+s*.06,ay-s*.02);g.lineTo(ax-s*.05,ay-s*.06);g.lineTo(ax-s*.02,ay+s*.06);g.fill();g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=OR;g.fillText('TURN RIGHT',x+ww/2,y+hh*.12);break}
+  case'attO':fig(L,gy,s,{hat:1});fig(R,gy,s,{officer:1,hat:1,flip:1});break;
+  case'salute':fig(L,gy,s,{hat:1,salute:sin(T*2)>-.6});fig(R,gy,s,{officer:1,hat:1,flip:1});break;
+  case'speakO':fig(L,gy,s,{hat:1});fig(R,gy,s,{officer:1,hat:1,flip:1});bubble(L+ww*.1,gy-s*1.08,'CAPTAIN JONES',sz);break;
+  case'indoor':fig(L,gy,s,{hat:1,salute:1});fig(R,gy,s,{officer:1,flip:1});slash(L-s*.07,gy-s*.86,s*.15);g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=MUTE;g.fillText('INDOORS',x+ww/2,y+hh*.12);break;
+  case'hall':fig(L,gy,s,{turnHead:1,walk:1});fig(R,gy,s,{officer:1,flip:1,walk:1});bubble(L+ww*.08,gy-s*1.08,'GOOD EVENING',sz);break;
+  case'noHat':{const cx=x+ww/2,cy=y+hh*.45;g.fillStyle=NAVY;g.fillRect(cx-s*.25,cy-s*.08,s*.5,s*.14);g.beginPath();g.moveTo(cx-s*.25,cy-s*.08);g.lineTo(cx-s*.15,cy-s*.18);g.lineTo(cx+s*.25,cy-s*.08);g.fill();slash(cx,cy,s*.32);g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=MUTE;g.fillText('NO HEADDRESS INSIDE (USUALLY)',cx,y+hh*.9);break}
+  case'doorAtt':door(L,gy,s);fig(L,gy,s*.95,{hat:1});fig(R+ww*.08,gy,s,{officer:1,flip:1});break;
+  case'doorSalute':door(L,gy,s);fig(L,gy,s*.95,{hat:1,salute:1});fig(R+ww*.08,gy,s,{officer:1,flip:1});break;
+  case'doorAsk':door(L,gy,s);fig(L,gy,s*.95,{hat:1});fig(R+ww*.08,gy,s,{officer:1,flip:1});bubble(L+ww*.12,gy-s*1.15,'MAY I COME IN?',sz);break;
+  case'doorLeave':{door(R,gy,s);const k=(E*.25)%1;fig(mix(R,x+ww*.12,k),gy,s*.95,{hat:1,walk:1,flip:1});break}
+  case'anthem':fig(L,gy,s,{hat:1,salute:1});g.fillStyle=OR;for(let i=0;i<3;i++){const nx=R+i*ww*.07,ny=gy-s*(.7+.12*sin(T*3+i));g.beginPath();g.ellipse(nx,ny,s*.045,s*.032,-.4,0,TAU);g.fill();g.fillRect(nx+s*.035,ny-s*.22,s*.015,s*.22)}g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=MUTE;g.fillText('ANY NATIONAL ANTHEM',x+ww/2,y+hh*.12);break;
+  case'civvies':fig(L,gy,s,{hat:1,salute:1});fig(R,gy,s,{civ:1,flip:1,c:'#3d5a8a'});bubble(R,gy-s*1.1,'OFFICER',sz,MUTE);break;
+  case'flag':{fig(L,gy,s,{hat:1,salute:1});const px=R+ww*.08;g.strokeStyle=NAVY;g.lineWidth=max(2,s*.025);g.beginPath();g.moveTo(px,gy);g.lineTo(px,gy-s*1.15);g.stroke();const fy=gy-s*mix(.3,1.12,(sin(T*.8)+1)/2);g.fillStyle=RED;g.fillRect(px,fy,s*.36,s*.2);g.fillStyle='#fff';g.fillRect(px+s*.09,fy,s*.18,s*.2);leaf(px+s*.18,fy+s*.1,s*.06);break}
+  case'ship':{g.fillStyle=NAVY;g.beginPath();g.moveTo(x+ww*.5,gy-s*.25);g.lineTo(x+ww*.94,gy-s*.25);g.lineTo(x+ww*.88,gy);g.lineTo(x+ww*.56,gy);g.closePath();g.fill();g.fillRect(x+ww*.64,gy-s*.45,ww*.12,s*.2);g.strokeStyle=NAVY;g.lineWidth=2;g.beginPath();g.moveTo(x+ww*.3,gy);g.lineTo(x+ww*.52,gy-s*.25);g.stroke();fig(x+ww*.36,gy-s*.06,s*.8,{hat:1,salute:1});g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=MUTE;g.fillText('TO THE QUARTERDECK',x+ww*.72,y+hh*.12);break}}}
+function panels(list,step,stepped){const n=list.length,cols=n<=2?2:n===3?3:n===4?2:3,rows=Math.ceil(n/cols);
+ let ax,ay,aw,ah;if(wide){ax=w*.47;aw=w*.49;ay=h*.08;ah=h*.78}else{ax=w*.04;aw=w*.92;ay=h*.03;ah=h*.38}
+ const gap=10,pw=(aw-gap*(cols-1))/cols,ph=min((ah-gap*(rows-1))/rows,pw*.95),oy=ay+(ah-(ph*rows+gap*(rows-1)))/2;
+ list.forEach((t,i)=>{const x=ax+(i%cols)*(pw+gap),y=oy+floor(i/cols)*(ph+gap),now=stepped&&i===step-1,seen=!stepped||i<step,alpha=seen?1:.28;
+  g.globalAlpha=alpha;g.fillStyle='#fff';g.fillRect(x,y,pw,ph);g.strokeStyle=now?OR:LINE;g.lineWidth=now?4:1.5;g.strokeRect(x,y,pw,ph);
+  g.fillStyle=now?OR:NAVY;g.fillRect(x,y,30,26);g.font='700 15px "Barlow Condensed",sans-serif';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,x+15,y+13);
+  g.save();g.beginPath();g.rect(x,y,pw,ph);g.clip();scene(t,x,y+ph*.04,pw,ph*.96);g.restore();g.globalAlpha=1})}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CARD;g.fillRect(0,0,w,h);
+ const sec=secs[Deck.i],list=(sec.dataset.p||'').split(',').filter(Boolean),stepped=!!sec.dataset.steps;
+ if(list.length)panels(list,Deck.step,stepped);
+ document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step));
+ requestAnimationFrame(frame)}
+const tb=document.getElementById('tabs');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tb.appendChild(b)});
+Deck.init({onChange(i){[...tb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
