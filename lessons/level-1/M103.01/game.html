@@ -3,438 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>River Crew</title>
-<meta name="claude:search" content="Review game for Air Cadets lesson EO M103.01, the responsibilities of a follower in a team. Teams fly a floatplane through the correct answer and unscramble the responsibilities. Solo or two teams, with pass and steal.">
+<title>Canoe Race</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M103.01, the responsibilities of a follower in a team. Two canoe crews race down a northern river; right answers paddle forward, wrong answers drift back. Solo or two teams, with pass and steal.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
 /* VOICE: plain instructor wording.
-   IDEA: a floatplane flight over the river; right answers climb, wrong ones sink.
-   PICTURE: the canoe scenes from the lesson; answers are hoops to fly through; tasks rebuild the scrambled responsibilities.
-   COLOUR and TYPE: navy plates on river skies; Barlow Condensed and Barlow.
-   LAYOUT: question on top, plane left, answers right; the same stack on a phone. */
-
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow:hidden;background:#12304f;color:#0f2740;font:500 18px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-canvas{position:fixed;inset:0;width:100%;height:100%}#c2{pointer-events:none;z-index:3}
-h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-button{font:700 18px/1.2 Barlow,sans-serif;color:#0f2740;cursor:pointer;border:0;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:4px solid #ffc91f;outline-offset:3px}
-.go{background:#ffc91f;border-radius:14px;padding:15px 30px;min-height:52px;font-size:20px}.go:hover{background:#ffd75a}.go:disabled{background:#c9d3dc;color:#4b5f72;cursor:default}
-.alt{background:#dfeaf4;border-radius:14px;padding:15px 24px;min-height:52px}
-.plate{background:#0f2740;color:#fff;border-radius:18px}
-.sheet{background:#fff;border-radius:22px;padding:clamp(20px,3.4vw,38px)}
-.full{position:fixed;inset:0;z-index:5;overflow:auto;display:grid;place-items:center;padding:20px}
-#menu .sheet{width:min(600px,100%)}#menu h1{font-size:clamp(44px,8vw,68px)}#menu p{margin:.5em 0 1.1em}
-fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom:8px;padding:0}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative;display:block}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:50px;border-radius:12px;background:#e6eef5;font-weight:700;text-align:center;padding:6px}.seg input:checked+span{background:#0f2740;color:#fff}.seg input:focus-visible+span{outline:4px solid #ffc91f;outline-offset:2px}
-#play{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;padding:max(12px,1.8vh) max(14px,3vw) max(16px,3vh);gap:max(10px,1.6vh);overflow:hidden}
-#hud{display:flex;gap:10px;align-items:stretch;justify-content:space-between;flex:none}
-#leg{padding:8px 16px;display:grid;align-content:center;flex:0 1 420px;font-weight:700;font-size:16px;line-height:1.2}
-#leg i{display:block;height:5px;border-radius:3px;background:#3c546e;margin-top:7px;overflow:hidden}#leg i b{display:block;height:100%;background:#ffc91f;width:0;transition:width .5s}
-#sc{display:flex;gap:8px;flex:none}.team{flex:none;white-space:nowrap;padding:7px 15px;text-align:right;font-size:14px;line-height:1.15;font-weight:700;opacity:.62;border:3px solid transparent}.team.on{opacity:1;border-color:#ffc91f}.team:nth-child(2).on{border-color:#7fd0ff}.team .num{font-size:25px;white-space:nowrap}
-#top{flex:none;display:flex;gap:14px;align-items:stretch;justify-content:center;transition:opacity .3s}
-#qb{padding:clamp(12px,2.2vh,24px) clamp(16px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;flex:0 1 980px}
-#qb h2{font-size:clamp(25px,min(3.5vw,5.6vh),50px)}#qb p{margin:.35em 0 0;font-size:16px;color:#c8d9ea}
-#pass{align-self:flex-start;margin-top:12px;padding:9px 18px;min-height:44px;font-size:16px}#pass:hover{background:#fff}
-#tm{height:6px;border-radius:3px;background:#3c546e;margin-top:14px;overflow:hidden}#tm b{display:block;height:100%;background:#7fd0ff;transform-origin:left}
-#pic{flex:0 0 min(44vw,62vh);height:38vh}
-#lanes{flex:1;display:grid;grid-template-rows:repeat(3,1fr);gap:max(8px,1.4vh);min-height:0;will-change:transform}
-.lane{justify-self:end;align-self:center;width:min(48vw,700px);min-height:min(100%,62px);max-height:100%;background:#fff;border-radius:0 20px 20px 0;padding:10px 20px 10px 58px;text-align:left;position:relative;font-size:clamp(17px,min(2vw,3.6vh),29px)}
-.lane::before{content:"";position:absolute;left:-26px;top:50%;width:52px;height:min(calc(100% + 22px),var(--hh,200px));min-height:min(84px,var(--hh,84px));transform:translateY(-50%);border:9px solid #e2402b;border-radius:50%;background:rgba(255,255,255,.25)}
-.lane.sel::before{border-color:#ffc91f}.lane.sel{background:#fff3c4}.lane.ok{background:#c9f2cf}.lane.no{background:#ffd5cc}
-#lab{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;align-items:center}
-#lpic{flex:1;width:min(1000px,100%);min-height:60px}
-#ctl{flex:none;width:min(1000px,100%);background:#fff;border-radius:18px;padding:14px 20px;display:flex;gap:20px;align-items:center}
-#ctl label{flex:1;font-weight:700}#ctl output{float:right}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:#1573d6;cursor:pointer;display:block;touch-action:none}
-#ord{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}#ord button{background:#e6eef5;border-radius:12px;padding:10px 12px 10px 50px;min-height:56px;text-align:left;position:relative;font-size:17px}#ord button::before{content:attr(data-n);position:absolute;left:10px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;display:grid;place-items:center}#ord button.in{background:#cfe6fb}#ord button.in::before{background:#1573d6;color:#fff}
-#fb{position:fixed;z-index:4;left:50%;bottom:max(16px,4vh);transform:translateX(-50%);width:min(820px,calc(100vw - 28px));display:flex;gap:22px;align-items:center;justify-content:space-between;padding:20px 26px;border-top:9px solid #2f9e4f}
-#fb.bad{border-color:#e2402b}#fb h2{font-size:30px}#fb p{margin:5px 0 0;font-size:18px}#fb .go{flex:none}
-#end .sheet{width:min(880px,100%)}#end h1{font-size:clamp(38px,6vw,60px)}#end h2{font-size:26px;margin:24px 0 10px}
-.res{display:grid;gap:9px}.res div{display:grid;grid-template-columns:minmax(0,15em) 1fr 3.4em;gap:12px;align-items:center}.res i{height:14px;border-radius:7px;background:#e0e9f1;overflow:hidden}.res i b{display:block;height:100%;background:#1573d6}.res span:last-child{text-align:right;font-weight:700}
-#miss{margin:0;padding:0;list-style:none;display:grid;gap:12px}#miss b{display:block}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-@media (max-aspect-ratio:105/100){
- #top{flex-direction:column;align-items:stretch}#pic{flex:none;width:100%;height:27vh;order:-1}#qb{flex:none}
- .lane{width:68vw;padding-left:44px;font-size:clamp(16px,4.5vw,24px)}.lane::before{width:44px;left:-22px;border-width:7px}
- #leg{font-size:15px;padding:8px 12px}.team{padding:6px 10px}.team .num{font-size:21px}
- #ctl{flex-direction:column;align-items:stretch;gap:10px}#ctl label{flex:none}#fb{flex-direction:column;align-items:stretch;gap:14px;padding:18px 20px}
- .res div{grid-template-columns:minmax(0,9.5em) 1fr 3em;font-size:16px}
-}
-@media (max-height:480px){#qb{padding:8px 18px}#tm{margin-top:7px}#qb p{display:none}.lane{min-height:42px;padding-block:4px}#lanes{--hh:46px}.lane{min-height:38px}.lane::before{width:34px;left:-17px;border-width:6px}#pic{height:30vh}#leg,.team{padding-block:3px}#ord{grid-template-columns:repeat(4,1fr)}#ord button{font-size:15px;padding:6px 8px 6px 42px}#ord button::before{left:6px}#menu .sheet{padding:16px 26px}#menu h1{font-size:38px}#menu p{margin:.3em 0 .6em;font-size:16px}fieldset{margin-bottom:10px}#fb{padding:10px 20px}#ctl{padding:6px 16px}.go{min-height:44px;padding:9px 22px}}
+   IDEA: a canoe race down the lesson's river, seen from above; each team is a canoe crew.
+   PICTURE: right answers make the crew dig in and surge downstream; wrong answers spin the canoe and the current pushes it back; the finish is a flag on the lake.
+   COLOUR and TYPE: spruce, river teal, birchbark panels, answers carved on paddle blades; Barlow Condensed and Barlow.
+   LAYOUT: river fills the screen; question on a birchbark strip at the top; three paddles to choose from at the bottom. */
+:root{--bark:#f3ead8;--ink:#2b2118}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#123a2c;color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:700 18px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:4px solid #ffc04d;outline-offset:3px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.bark{background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(60,40,20,.07) 23px 25px),radial-gradient(ellipse 18px 3px at 20% 30%,rgba(40,25,10,.3),transparent),radial-gradient(ellipse 22px 3px at 78% 70%,rgba(40,25,10,.25),transparent),var(--bark);border-radius:6px 14px 8px 16px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.wood{background:repeating-linear-gradient(90deg,#8a5a2e 0 3px,#93623a 3px 9px,#7f512a 9px 11px);color:#fff4dc}
+.go{background:#ffc04d;border-radius:12px;padding:14px 30px;min-height:52px;font-size:20px;box-shadow:0 4px 0 #b9821b}.go:active{transform:translateY(2px);box-shadow:0 2px 0 #b9821b}
+.go:disabled{background:#d8ccb6;box-shadow:none;color:#6e604c;cursor:default}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .card{width:min(600px,100%);padding:clamp(22px,3.4vw,40px);border-radius:14px;transform:rotate(-.6deg)}
+#menu h1{font-size:clamp(52px,9vw,84px);text-shadow:0 3px 0 rgba(0,0,0,.3)}#menu p{margin:.4em 0 1.2em;color:#ffe9c4}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom:8px;color:#ffd99a}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;border-radius:10px;background:rgba(255,244,220,.16);font-weight:700;color:#fff4dc}.seg input:checked+span{background:#f3ead8;color:var(--ink)}
+#menu small{display:block;margin-top:14px;color:#ffe9c4;font-size:15px}
+#play{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,2vh) max(12px,2.4vw) max(14px,2.4vh);pointer-events:none}
+#play>*{pointer-events:auto}
+#qb{align-self:center;width:min(940px,100%);padding:clamp(12px,2vh,22px) clamp(18px,2.4vw,32px);transform:rotate(-.5deg)}
+#qb h2{font-size:clamp(24px,min(3.4vw,5.4vh),46px)}
+#qb .who{margin:.3em 0 0;font-size:15px;font-weight:700;color:#7a5b37;letter-spacing:.04em}
+#tm{height:7px;border-radius:4px;background:#e3d6bb;margin-top:12px;overflow:hidden}#tm b{display:block;height:100%;background:#0d6b78;transform-origin:left}
+#pass{margin-top:12px;background:#2b2118;color:#f3ead8;border-radius:10px;padding:9px 18px;min-height:44px;font-size:16px}
+#scores{position:fixed;left:max(12px,2.4vw);top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:3}
+.team{padding:8px 14px;border-radius:10px;background:rgba(10,30,24,.6);color:#fff;font-weight:700;border:3px solid transparent;min-width:130px}
+.team b{display:block;font:700 26px "Barlow Condensed",sans-serif}.team.on{border-color:#ffc04d}.team:nth-child(2).on{border-color:#7fd0ff}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);width:min(1100px,100%);align-self:center}
+.opt{position:relative;min-height:clamp(76px,13vh,120px);padding:14px 16px 14px 18px;border-radius:44% 44% 16px 16px / 30% 30% 16px 16px;background:linear-gradient(180deg,#b5824c,#8f5f2e);color:#fff7e6;font-size:clamp(16px,min(1.8vw,3vh),24px);text-align:center;box-shadow:0 8px 0 #5d3a17,0 14px 26px rgba(0,0,0,.35);text-wrap:balance}
+.opt::before{content:attr(data-n);position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#f3ead8;color:var(--ink);font-size:15px;display:grid;place-items:center}
+.opt:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-3px)}.opt.ok{background:linear-gradient(180deg,#3fbf7f,#2a8d5a)}.opt.no{background:linear-gradient(180deg,#d9573a,#a83a22)}.opt:disabled{cursor:default}
+#task{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(900px,100%);align-self:center}
+#task .piece{position:relative;min-height:62px;padding:10px 14px 10px 52px;text-align:left;border-radius:8px;background:repeating-linear-gradient(0deg,#9a6a3c 0 2px,#a8773f 2px 7px,#94643a 7px 9px);color:#fff7e6;box-shadow:0 6px 0 #5d3a17}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:#f3ead8;color:var(--ink);display:grid;place-items:center}
+#task .piece.in{background:repeating-linear-gradient(0deg,#0d6b78 0 2px,#11798a 2px 7px,#0d6b78 7px 9px)}
+#task .check{grid-column:1/-1;justify-self:center;background:#ffc04d;border-radius:12px;padding:12px 34px;min-height:50px;box-shadow:0 4px 0 #b9821b}#task .check:disabled{background:#d8ccb6;box-shadow:none}
+#fb{position:fixed;z-index:4;left:50%;bottom:max(14px,3vh);transform:translateX(-50%) rotate(-.6deg);width:min(820px,calc(100vw - 24px));display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 24px;border-left:10px solid #3fbf7f}
+#fb.bad{border-left-color:#d9573a}#fb h2{font-size:30px}#fb p{margin:4px 0 0}
+#end .card{width:min(860px,100%);padding:clamp(22px,3.4vw,40px)}#end h1{font-size:clamp(40px,6vw,64px)}#end h2{font-size:26px;margin:22px 0 8px}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:14px;border-radius:7px;background:#e3d6bb;overflow:hidden}.res i b{display:block;height:100%;background:#0d6b78}.res span:last-child{text-align:right;font-weight:700}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px}#miss b{display:block}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.alt{background:#e3d6bb;border-radius:12px;padding:14px 24px;min-height:52px}
+@media (max-aspect-ratio:105/100){#opts{grid-template-columns:1fr;gap:10px}.opt{min-height:58px;border-radius:30px 30px 12px 12px}#scores{top:auto;bottom:auto;transform:none;position:static;display:flex;justify-content:center;order:-1;margin-bottom:8px}#task{grid-template-columns:1fr}#fb{flex-direction:column;align-items:stretch}.team{min-width:0;padding:4px 10px}.team b{font-size:20px}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-hidden="true"></canvas><canvas id="c2" aria-hidden="true"></canvas>
-<main id="menu" class="full"><form class="sheet">
- <h1>River Crew</h1>
- <p>Fly the floatplane through the correct answer. Right answers gain altitude, wrong answers lose it. Each section ends with a scrambled responsibility to put back in order.</p>
- <fieldset><legend>Players</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="card wood">
+ <h1>Canoe Race</h1>
+ <p>Race your canoe down the river. Right answers paddle you forward. Wrong answers let the current push you back. Stuck? Pass the question to the other crew.</p>
+ <fieldset><legend>Crews</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
  <fieldset><legend>Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
- <button class="go" id="start" type="submit">Start</button>
- <p style="margin:16px 0 0;font-size:16px">Tap an answer to line up with it, then tap it again to fly. On a keyboard, use the up and down arrows, then space. Press P to pass.</p>
-</form></main>
+ <button class="go" id="start" type="submit">Launch</button>
+ <small>Tap a paddle to answer, or press 1, 2 or 3. Press P to pass.</small>
+</div></form>
 <main id="play" hidden>
- <div id="hud"><div id="leg" class="plate"><span></span><i><b></b></i></div><div id="sc"></div></div>
- <div id="top"><div id="qb" class="plate"><h2></h2><p></p><div id="tm"><b></b></div><button id="pass" class="alt" type="button" hidden></button></div><div id="pic"></div></div>
- <div id="lanes"></div>
- <div id="lab"><div id="lpic"></div><div id="ctl"></div></div>
+ <div id="qb" class="bark"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
 </main>
-<div id="fb" class="sheet" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
-<main id="end" class="full" hidden><div class="sheet"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New game</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></main>
+<div id="fb" class="bark" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="card bark"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Race again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
 <script>
 {
-/* ---------- basics ---------- */
-const cv=document.getElementById('c');let g=cv.getContext('2d');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TAU=Math.PI*2,PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,max=Math.max,min=Math.min,floor=Math.floor;
-const clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
-const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-let sd=7;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const R=Array.from({length:600},()=>[rnd(),rnd(),rnd(),rnd(),rnd()]);
-const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const css=(a,o)=>o===undefined?`rgb(${a[0]|0},${a[1]|0},${a[2]|0})`:`rgba(${a[0]|0},${a[1]|0},${a[2]|0},${o})`;
-const mixc=(a,b,p)=>[mix(a[0],b[0],p),mix(a[1],b[1],p),mix(a[2],b[2],p)];
-/* one heat scale for the whole deck: blue is cold, orange is hot */
-const HC=['#1f7fe8','#8ab8f0','#ffc98a','#ff5a1f'].map(rgb);
-const heatA=p=>{p=clamp(p)*3;const i=min(2,floor(p));return mixc(HC[i],HC[i+1],p-i)},heat=(p,o)=>css(heatA(p),o);
-
-let w,h,dpr,base,wide;
-function resize(){dpr=min(devicePixelRatio||1,2);if(innerWidth*innerHeight*dpr*dpr>6e6)dpr=Math.sqrt(6e6/(innerWidth*innerHeight));w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;base=wide?min(w*.6/104,h/86):min(w/104,h*.5/84)}
-addEventListener('resize',resize);resize();
-
-/* ---------- moods: the sky changes with the lesson ---------- */
-const mood=(sky,hill,gr,tree,cl,st,dk)=>({v:[...sky,...hill,...gr,tree,...cl].flatMap(rgb).concat(st),dk});
-const MD={
- dawn:mood(['#1d3f78','#5b7fb4','#ffb98a'],['#6d78a8','#4a5f8c'],['#3d6b5e','#1f4347'],'#234a4c',['#ffe9d6','#d9bccb','#8d8fb8'],.25,1),
- day:mood(['#79c3ee','#a9dcf6','#e8f7fb'],['#a5cfd2','#7cb7a4'],['#73b85c','#3d8a4c'],'#2f7a4b',['#ffffff','#eaf5fb','#b6d3e6'],0,0),
- hot:mood(['#8fcdee','#bfe3f2','#fff0cf'],['#c9cfae','#a9b880'],['#b9ad57','#7d7f3a'],'#5d7f3d',['#ffffff','#f6f3ea','#cfd3d6'],0,0),
- air:mood(['#8ecbef','#b9e1f6','#dcf1fa'],['#b4d8e4','#93c6cf'],['#8cc3a0','#5d9f85'],'#3d8a6a',['#ffffff','#eef7fc','#c0daea'],0,0),
- meadow:mood(['#9dcbe0','#c4e2e6','#f5efd8'],['#a9cbc6','#86b7a3'],['#69a861','#37794a'],'#2f7148',['#ffffff','#eef4f3','#c3d4d8'],0,0),
- cool:mood(['#12477d','#1c62a0','#3f8ac2'],['#1f5c92','#1b4f7f'],['#22597c','#123a5c'],'#163f63',['#d8ecfb','#8fbde0','#4a82b4'],.2,1),
- dayD:mood(['#154f8c','#2670ae','#8cc2de'],['#4d8fb0','#34769a'],['#4f9a52','#25653f'],'#215c3e',['#ffffff','#d6e8f4','#90b5d2'],0,1),
- night:mood(['#050d26','#0c1c42','#233c6b'],['#162a54','#101f43'],['#17363f','#0a1c2a'],'#0b2230',['#5d729f','#3a4f80','#22345f'],1,1),
- space:mood(['#03040f','#060a20','#0b1230'],['#0b1230','#0b1230'],['#0b1a30','#060d1c'],'#0b1a30',['#31406f','#202c55','#141d40'],1,1),
- rain:mood(['#22364c','#38536b','#6d8b9c'],['#466377','#375468'],['#3a6350','#1c3c38'],'#1d4238',['#8da3b2','#637c8f','#3d5468'],0,1),
- storm:mood(['#141c30','#26324e','#5d6478'],['#333f58','#283349'],['#3a5242','#1a2c2c'],'#1b332f',['#78849c','#4b5772','#2a3450'],0,1),
- mist:mood(['#b4c6cf','#ccd9de','#e6ecec'],['#b2c4c8','#98b0b2'],['#86a58d','#587d6c'],'#557a6b',['#f4f7f8','#dbe4e8','#aebfc8'],0,0),
- winter:mood(['#274a75','#416d9c','#a9c8e0'],['#7c9fc2','#5f86ae'],['#eef5fb','#b7cfe4'],'#2b5566',['#e6eef6','#b4c8dc','#7f9cbc'],0,1),
- polar:mood(['#16386b','#33639b','#f3c7b0'],['#8aa4c8','#6b8ab4'],['#e8f0fa','#a9bfdc'],'#2a4d68',['#fbe9e2','#c9cde0','#8fa5c8'],.15,1),
- gold:mood(['#2a3a78','#7a6aa0','#ffb070'],['#7b6b98','#57557f'],['#4d6a50','#26433f'],'#2a4a44',['#ffe6c8','#e6b3a8','#9a83ac'],.1,1)};
-const mm=(a,b,p)=>({v:a.v.map((q,i)=>mix(q,b.v[i],p)),dk:a.dk});
-let Mv=MD.dawn.v.slice();const mc=i=>[Mv[i*3],Mv[i*3+1],Mv[i*3+2]];/*0-2 sky,3-4 hill,5-6 ground,7 tree,8-10 cloud,30 stars*/
-
-/* ---------- the world ---------- */
-const GY=28,GAP=260,HI=-230;
-const ids=[...document.querySelectorAll('.slide')].map(s=>s.dataset.id),N=ids.length,AX={};ids.forEach((k,i)=>AX[k]=i*GAP);
-const land=x=>{const d=abs(((x+GAP/2)%GAP+GAP)%GAP-GAP/2),m=smooth(58,100,d);return GY-m*(3+3.5*sin(x*.047)+2.5*sin(x*.019+1))};
-const trees=[];for(let i=0;i<N;i++)for(let k=0;k<9;k++){const x=i*GAP+mix(66,194,(k+rnd()*.8)/9);trees.push([x,4+rnd()*5,rnd()>.5?1:0])}
-
-/* ---------- drawing kit (units: scene units, SA is the scene alpha) ---------- */
-let T=0,E=0,ZS=1,SA=1,ST=0,SE=9,DK=1;
-const al=a=>{g.globalAlpha=clamp(SA*a)};
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,abs,min,max}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+let sd=5;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const R=Array.from({length:600},()=>[rnd(),rnd(),rnd(),rnd()]);
 const dot=(c,x,y,r)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
-const ell=(c,x,y,a,b,r=0)=>{if(a<=0||b<=0)return;g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,TAU);g.fill()};
-const poly=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
-const line=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
-const rr=(x,y,a,b,r)=>{g.beginPath();r=min(r,abs(a/2),abs(b/2));g.moveTo(x+r,y);g.arcTo(x+a,y,x+a,y+b,r);g.arcTo(x+a,y+b,x,y+b,r);g.arcTo(x,y+b,x,y,r);g.arcTo(x,y,x+a,y,r);g.closePath()};
-const box=(c,x,y,a,b,r=0)=>{if(a<=0||b<=0)return;rr(x,y,a,b,r);g.fillStyle=c;g.fill()};
-const lg=(x0,y0,x1,y1,...s)=>{const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q};
-const rg=(x,y,r,...s)=>{const q=g.createRadialGradient(x,y,0,x,y,r);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q};
-const ink=()=>DK?'#ffffff':'#0f2740';
-function fpx(s){return max(wide?14:11.5,s*ZS)}
-function txt(s,x,y,z,c,o={}){const f=fpx(z);g.save();g.translate(x,y);g.scale(1/ZS,1/ZS);g.font=`700 ${f}px ${o.h?'"Barlow Condensed","Arial Narrow"':'Barlow'},sans-serif`;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillStyle=c||ink();g.fillText(s,0,f*.04);g.restore()}
-/* label on a small plate, always readable */
-let pill=function(s,x,y,o={}){const f=fpx(o.z||2.7);g.save();g.translate(x,y);g.scale(1/ZS,1/ZS);g.font=`700 ${f}px Barlow,sans-serif`;const tw=g.measureText(s).width,pw=tw+f*1.3,ph=f*1.75,x0=o.a==='left'?0:o.a==='right'?-pw:-pw/2;
- rr(x0,-ph/2,pw,ph,ph/2);g.fillStyle=o.bg||'#ffffff';g.fill();g.fillStyle=o.c||'#0f2740';g.textAlign='left';g.textBaseline='middle';g.fillText(s,x0+f*.65,f*.05);g.restore();return pw/ZS}
-function arrow(x0,y0,x1,y1,lw,c){const d=Math.hypot(x1-x0,y1-y0);if(d<.5||lw<.1)return;const a=Math.atan2(y1-y0,x1-x0),hd=min(d*.6,lw*1.9);g.save();g.translate(x0,y0);g.rotate(a);g.fillStyle=c;g.beginPath();g.moveTo(0,-lw*.35);g.lineTo(d-hd,-lw/2);g.lineTo(d-hd,-lw*1.15);g.lineTo(d,0);g.lineTo(d-hd,lw*1.15);g.lineTo(d-hd,lw/2);g.lineTo(0,lw*.35);g.closePath();g.fill();g.restore()}
-/* heat leaving the ground: a wriggling wave that fades as it climbs */
-function wave(x,y0,y1,ph,c,lw=.9){const n=26,f=(T*.28+ph)%1,ya=mix(y0,y1,f),L=(y0-y1)*.34;g.lineCap='round';g.strokeStyle=c;g.lineWidth=lw;const k=sin(PI*clamp(f*1.05));const a0=g.globalAlpha;g.globalAlpha=a0*k;g.beginPath();for(let i=0;i<=n;i++){const y=min(y0,ya+L*(i/n));const xx=x+sin(y*.75+ph*9)*1.5;i?g.lineTo(xx,y):g.moveTo(xx,y)}g.stroke();poly(c,[[x+sin(ya*.75+ph*9)*1.5-1.5*lw,ya+.4],[x+sin(ya*.75+ph*9)*1.5+1.5*lw,ya+.4],[x+sin(ya*.75+ph*9)*1.5,ya-2.6*lw]]);g.globalAlpha=a0;g.lineCap='butt'}
-function sun(x,y,r){const a0=g.globalAlpha;g.fillStyle=rg(x,y,r*4.2,'rgba(255,226,130,.75)','rgba(255,214,110,.16)','rgba(255,210,110,0)');g.beginPath();g.arc(x,y,r*4.2,0,TAU);g.fill();for(let i=0;i<12;i++){const a=i/12*TAU+T*.06,l=r*(1.45+.14*sin(T*1.6+i*2));line('#ffd35c',r*.11,x+cos(a)*r*1.2,y+sin(a)*r*1.2,x+cos(a)*l,y+sin(a)*l)}dot('#ffc53d',x,y,r);dot('#ffe08a',x-r*.14,y-r*.14,r*.78);g.globalAlpha=a0}
-function moon(x,y,r){g.fillStyle=rg(x,y,r*4,'rgba(200,220,255,.4)','rgba(200,220,255,0)');g.beginPath();g.arc(x,y,r*4,0,TAU);g.fill();dot('#e9effc',x,y,r);dot('#cfd9ee',x+r*.3,y-r*.2,r*.22);dot('#cfd9ee',x-r*.35,y+r*.3,r*.16);dot('#cfd9ee',x+r*.1,y+r*.5,r*.12)}
+/* ---------- questions: first option is correct ---------- */
+const RQ='Which responsibility is this?';
+const sections=[
+ {name:'Four responsibilities',k:6,questions:[
+  ['What is constructive criticism?',['Ideas on how to do a task better','Telling someone they failed','Complaining about the leader'],'Constructive criticism is observations or thoughts about ways to improve how a task was done.',0,'cc'],
+  ['Who often gives constructive criticism to team members?',['Leaders','Nobody','Only parents'],'Leaders often give it to help members grow as team members, and one day as leaders.',0,'cc'],
+  ['What should you do with constructive criticism?',['Use it to improve','Ignore it','Argue about it'],'Members must learn to take it and use it in a helpful way.',0,'cc'],
+  ['You made a mistake on a team task. What should you do?',['Admit it and learn from it','Hide it','Blame someone else'],'Admitting mistakes and learning from them makes the team stronger.',0,'am'],
+  ['Admitting mistakes makes the team…',['Stronger','Weaker','Slower'],'When members own their mistakes and learn, the team gets stronger.',0,'am'],
+  ['Why cooperate with others?',['Together you get much more done','So you can do less work','So the leader is happy'],'Through cooperation, a team gets a great deal more done than working alone.',0,'co'],
+  ['As a follower, whose views should you respect?',['The leader’s and your teammates’','Only the leader’s','Only your own'],'Respect what the leader asks and the views of the other team members.',0,'re'],
+  ['The leader calls “switch sides” and everyone does it right away. '+RQ,['Respect the leader and team','Be prepared','Accept others'],'Listening to the leader and acting together shows respect.',0,'re'],
+  ['One crew paddles in sync and goes far; the other spins in circles. '+RQ,['Cooperate with others','Be honest','Assume responsibility'],'Cooperation gets far more done.',0,'co']]},
+ {name:'Five more responsibilities',k:6,questions:[
+  ['The leader gives you a job. What should you do?',['Be ready and willing to take it','Say it is not your job','Wait for someone else'],'Leaders hand out duties and rely on members to be ready to take them on.',0,'ar'],
+  ['Why is honesty important in a team?',['Teams need trust to finish the job','So you never get in trouble','It is not important'],'Most people want to work with someone they trust.',0,'ho'],
+  ['Accepting team members for who they are helps the team…',['Talk and work together','Win every time','Avoid each other'],'Accepting differences lets the group communicate and cooperate.',0,'ac'],
+  ['A good follower knows the team’s…',['Goals','Secrets','Birthdays'],'A good follower knows the group’s goals and is organized and prepared.',0,'pr'],
+  ['Communication works in how many directions?',['Two: listening and speaking','One: speaking','None'],'Communication goes both ways.',0,'cm'],
+  ['Why is listening so important?',['You get the right information','It is polite, nothing more','So you can talk next'],'Listening is how you get correct information to carry out the plan.',0,'cm'],
+  ['You notice the canoe is leaking and tell the crew right away. '+RQ,['Be honest','Admit mistakes','Communicate clearly'],'Telling the truth builds trust.',0,'ho'],
+  ['Before the trip you check your life jacket, paddle, map and water. '+RQ,['Know the job and be prepared','Assume responsibility','Be honest'],'Being organized and ready is being prepared.',0,'pr'],
+  ['The leader asks who can navigate, and you take the map. '+RQ,['Assume responsibility','Be prepared','Cooperate'],'Being ready and willing to take on a job is assuming responsibility.',0,'ar']]}
+];
+const PHR=[[['Respect the','leader and','other team','members'],['Admit','mistakes and','learn from','experience']],[['Accept other','team members','for who','they are'],['Know','the job','and be','prepared'],['Communicate','clearly','with','others']]];
+sections.forEach((s,l)=>s.task=()=>{const p=PHR[l][Math.floor(Math.random()*PHR[l].length)];return{q:'Unscramble this responsibility. Tap the pieces in order.',order:p,why:'It is one of the nine responsibilities of a follower in a team.'}});
+const COURSE=1400; /* metres to the finish */
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Yellow crew','Blue crew'],
+ on:{answer(ok,team){fx.push({t:performance.now()/1000,ok,team})},show(){},end(){}}});
 
-/* clouds */
-const CS=Array.from({length:7},(_,k)=>{const L=[];const n=5+k%3;for(let i=0;i<n;i++){const u=i/(n-1)*2-1;L.push([u*.74,-.06-(1-u*u)*(.16+rnd()*.2),.2+(1-u*u)*.2+rnd()*.06])}for(let i=0;i<3;i++)L.push([(i-1)*.34+rnd()*.1,-.4-rnd()*.14,.2+rnd()*.1]);
- const p=new Path2D();L.forEach(q=>{p.moveTo(q[0]+q[2],q[1]);p.arc(q[0],q[1],q[2],0,TAU)});p.rect(-.76,-.12,1.52,.25);return{p,L}});
-function cloud(x,y,s,k,a=1,tone){if(a<.01||s<.05)return;const C=CS[k%7];let t=tone||[mc(8),mc(9),mc(10)];if(a<.999){t=t.map(c=>mixc(mc(1),c,.35+.65*a));a=min(1,a*2.5)}g.save();g.translate(x,y);g.scale(s,s);g.globalAlpha*=a;g.save();g.clip(C.p);g.fillStyle=css(t[1]);g.fillRect(-1.3,-1.1,2.6,1.5);
- C.L.forEach(q=>{const b=sin(T*.5+q[0]*5)*.012;dot(css(t[0]),q[0]-q[2]*.16,q[1]-q[2]*.2+b,q[2]*.86)});g.fillStyle=lg(0,-.28,0,.14,css(t[2],0),css(t[2],.95));g.fillRect(-1.3,-.28,2.6,.6);g.restore();g.restore()}
-
-/* water in its forms */
-function mol(x,y,s,r){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);dot('#ffffff',-.8,.62,.52);dot('#ffffff',.8,.62,.52);dot('#1573d6',0,0,1);dot('#5db4ff',-.28,-.3,.42);g.restore()}
-function ball(x,y,r,c0='#8fd6ff',c1='#1b7be0'){g.fillStyle=rg(x-r*.3,y-r*.35,r*1.35,c0,c1);g.beginPath();g.arc(x,y,r,0,TAU);g.fill();const a=g.globalAlpha;g.globalAlpha=a*.8;ell('#fff',x-r*.36,y-r*.4,r*.22,r*.14,-.6);g.globalAlpha=a}
-function flake(x,y,r,rot,c='#ffffff',lw=.09,d=3){g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle=c;g.lineWidth=r*lw;g.lineCap='round';g.beginPath();for(let i=0;i<6;i++){const a=i*PI/3,ca=cos(a),sa=sin(a);g.moveTo(0,0);g.lineTo(ca*r,sa*r);for(let k=1;k<=d;k++){const q=r*(.2+.22*k),l=r*(.34-.07*k);for(const s of[-1,1]){const b=a+s*PI/3;g.moveTo(ca*q,sa*q);g.lineTo(ca*q+cos(b)*l,sa*q+sin(b)*l)}}}g.stroke();g.lineCap='butt';g.restore()}
-/* instruments */
-function thermo(x,y,H,p,o={}){const r=o.r||1.7,W=r*1.15;box('rgba(15,39,64,.25)',x-W-.55,y-.55+.5,W*2+1.1,H+1,W+.5);dot('rgba(15,39,64,.25)',x,y+H+r*1.2+.5,r*2.1);box('#fff',x-W-.5,y-.5,W*2+1,H+1,W+.5);dot('#fff',x,y+H+r*1.2,r*2.05);box('#dfe9f2',x-W*.6,y+.6,W*1.2,H,W*.6);const c=heat(p),H2=H*clamp(p,.03,1);box(c,x-W*.6,y+H-H2+.6,W*1.2,H2+r,W*.6);dot(c,x,y+H+r*1.2,r*1.55);dot('rgba(255,255,255,.55)',x-r*.5,y+H+r*.75,r*.4);for(let i=1;i<10;i++)line('#5d7892',.22,x+W+.5-(i%5?1:1.7),y+H*i/10,x+W+.4,y+H*i/10)}
-function ring(x,y,r,p,o={}){dot('rgba(255,255,255,.94)',x,y,r*1.28);g.lineWidth=r*.26;g.strokeStyle='#d3e3f1';g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.strokeStyle='#1573d6';g.lineCap='round';g.beginPath();g.arc(x,y,r,-PI/2,-PI/2+TAU*clamp(p,.004,.9999));g.stroke();g.lineCap='butt';txt(Math.round(p*100)+'%',x,y,r*.62,'#0f2740',{h:1})}
-/* yellow glider, nose to the right; s is its length */
-function glider(x,y,s,ang=0,dir=1,o={}){g.save();g.translate(x,y);g.scale(s*dir,s);g.rotate(ang);const Y='#ffc91f',Yd='#e09a00',K='#22354d';const ws=o.prop?.74:1;
- poly(Yd,[[.17,-.05],[.02,-.05],[-.02,-.5*ws],[.05,-.5*ws]]);poly('#e2402b',[[.034,-.42*ws],[-.013,-.42*ws],[-.02,-.5*ws],[.05,-.5*ws]]);
- poly(Yd,[[-.43,-.03],[-.5,-.03],[-.52,-.14],[-.48,-.14]]);
- g.fillStyle=Y;g.beginPath();g.moveTo(.5,.015);g.bezierCurveTo(.44,-.085,.22,-.1,.08,-.085);g.lineTo(-.5,-.035);g.lineTo(-.5,.01);g.lineTo(.05,.075);g.bezierCurveTo(.25,.1,.45,.08,.5,.015);g.fill();
- g.fillStyle=Yd;g.beginPath();g.moveTo(.5,.015);g.bezierCurveTo(.4,.05,.2,.045,-.5,-.005);g.lineTo(-.5,.01);g.lineTo(.05,.075);g.bezierCurveTo(.25,.1,.45,.08,.5,.015);g.fill();
- g.fillStyle=K;g.beginPath();g.moveTo(.43,-.04);g.bezierCurveTo(.36,-.13,.22,-.13,.15,-.086);g.lineTo(.17,-.03);g.closePath();g.fill();g.fillStyle='#8fd9ff';g.beginPath();g.moveTo(.4,-.045);g.bezierCurveTo(.35,-.11,.25,-.115,.19,-.08);g.lineTo(.2,-.045);g.closePath();g.fill();
- poly('#e2402b',[[-.38,-.04],[-.5,-.035],[-.56,-.2],[-.47,-.2]]);
- poly(Y,[[.2,-.01],[.02,-.01],[-.17,.52*ws],[-.08,.52*ws]]);poly('#ffe07a',[[.2,-.01],[.15,-.01],[-.1,.52*ws],[-.08,.52*ws]]);poly('#e2402b',[[-.058,.44*ws],[-.142,.44*ws],[-.17,.52*ws],[-.08,.52*ws]]);
- poly(Y,[[-.42,0],[-.5,0],[-.56,.13],[-.51,.13]]);
- if(o.prop){dot(K,.5,.015,.03);g.globalAlpha*=.35;ell('#fff',.53,.015,.02,.2);g.globalAlpha/=.35;const b=sin(T*40)*.19;line(K,.018,.53,.015-b,.53,.015+b)}g.restore()}
-function tree(x,y,s,k,c,sn){if(k){for(let i=0;i<3;i++){const q=s*(.42-.1*i),yy=y-s*(.14+.27*i);poly(css(mixc(c,[255,255,255],.05*i)),[[x-q,yy],[x+q,yy],[x,yy-s*.46]]);if(sn>.02){const a=g.globalAlpha;g.globalAlpha=a*sn;poly('#fff',[[x-q*.46,yy-s*.25],[x+q*.46,yy-s*.25],[x,yy-s*.46]]);g.globalAlpha=a}}line('#4c4038',s*.08,x,y,x,y-s*.14)}
- else{line('#4c4038',s*.1,x,y+.2,x,y-s*.45);dot(css(c),x,y-s*.65,s*.36);dot(css(c),x-s*.22,y-s*.48,s*.26);dot(css(c),x+s*.24,y-s*.5,s*.25);dot(css(mixc(c,[255,255,255],.14+.6*sn)),x-s*.08,y-s*.74,s*.22)}}
-function house(x,y,s,lit){box('#f1e6d6',x-s*.5,y-s*.55,s,s*.56);poly('#b5483a',[[x-s*.62,y-s*.53],[x+s*.62,y-s*.53],[x+s*.34,y-s*.95],[x-s*.34,y-s*.95]]);box('#7b4a3a',x+s*.1,y-s*.34,s*.2,s*.35);const wc=css(mixc([140,180,205],[255,214,110],lit));box(wc,x-s*.34,y-s*.4,s*.28,s*.2,.2);if(lit>.1){const a=g.globalAlpha;g.globalAlpha=a*lit*.5;g.fillStyle=rg(x-s*.2,y-s*.3,s*.7,'rgba(255,214,110,.8)','rgba(255,214,110,0)');g.fillRect(x-s*.9,y-s,s*1.4,s*1.4);g.globalAlpha=a}}
-function cadet(x,y,s,o={}){/* blue uniform or yellow raincoat */const c=o.coat||'#2b4f86';line('#1a2c48',s*.1,x-s*.08,y-s*.3,x-s*.09,y);line('#1a2c48',s*.1,x+s*.08,y-s*.3,x+s*.09,y);box('#111d31',x-s*.17,y-s*.05,s*.15,s*.06,s*.02);box('#111d31',x+s*.03,y-s*.05,s*.15,s*.06,s*.02);poly(c,[[x-s*.13,y-s*.7],[x+s*.13,y-s*.7],[x+s*.2,y-s*.26],[x-s*.2,y-s*.26]]);dot('#e0ab83',x,y-s*.82,s*.12);if(o.coat){g.fillStyle=c;g.beginPath();g.arc(x,y-s*.83,s*.15,PI*.9,TAU+.2);g.fill()}else poly('#23406f',[[x-s*.14,y-s*.87],[x+s*.14,y-s*.87],[x+s*.08,y-s*1],[x-s*.1,y-s*.96]]);
- const ax=o.up?.2:.2,ay=o.up?-.92:-.4;line(c,s*.085,x+s*.1,y-s*.64,x+s*ax,y+s*ay);line(c,s*.085,x-s*.1,y-s*.64,x-s*.2,y-s*.4)}
-/* magnifier with whatever fn draws inside */
-function lens(x,y,r,fn,bg){g.save();g.rotate(0);line('#1c3350',r*.2,x+r*.72,y+r*.72,x+r*1.22,y+r*1.22);g.restore();g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=bg||'#123a66';g.fill();g.clip();fn();g.restore();g.strokeStyle='#ffffff';g.lineWidth=r*.075;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.strokeStyle='rgba(15,39,64,.3)';g.lineWidth=r*.02;g.beginPath();g.arc(x,y,r*1.045,0,TAU);g.stroke()}
-/* falling things across the whole scene; quieter behind the words */
-function fall(n,sp,wind,fn,o=0){for(let i=0;i<n;i++){const q=R[(i+o)%600],d=.4+.6*q[2],H=84,f=((q[1]+T*sp*d/H)%1),y=-54+f*H,x=mix(-125,70,((q[0]+q[4]*.13+f*wind*.01)%1+1)%1);if(y>GY)continue;al((wide&&x<-50?.3:1)*(.35+.65*d));fn(x,y,d,q,f)}al(1)}
-const snowG=(a,x0=-130,x1=130)=>{if(a<.01)return;al(a);g.fillStyle=lg(0,GY,0,GY+30,'#f3f8fd','#bcd2e6');g.beginPath();g.moveTo(x0,GY+200);for(let x=x0;x<=x1;x+=5)g.lineTo(x,landL(x)-.2);g.lineTo(x1,GY+200);g.fill();al(1)};
-/* a layer of air that fades out before it reaches the words */
-function band(y0,y1,f){g.fillStyle=f;const a=g.globalAlpha;for(let i=0;i<9;i++){g.globalAlpha=a*(i+1)/10;g.fillRect(-58+i*2,y0,2,y1-y0)}g.globalAlpha=a;g.fillRect(-40,y0,190,y1-y0)}
-let LX=0;const landL=x=>land(x+LX);
-function groundPatch(c0,c1,x0,x1,soft){g.save();g.beginPath();for(let x=x0;x<=x1;x+=3)g.lineTo(x,landL(x)-.1);g.lineTo(x1,GY+200);g.lineTo(x0,GY+200);g.closePath();g.fillStyle=lg(0,GY,0,GY+26,c0,c1);g.fill();g.restore()}
-function sea(x0,x1,y){g.fillStyle=lg(0,y,0,y+26,'#2f8fd0','#0e4a86');g.beginPath();g.moveTo(x0-3,y+200);g.lineTo(x0-6,y+9);g.quadraticCurveTo(x0-2,y+1,x0+4,y);for(let x=x0+4;x<=x1;x+=1.5)g.lineTo(x,y+sin(x*.6+T*1.7)*.35+sin(x*.23-T)*.3);g.lineTo(x1,y+200);g.fill();for(let i=0;i<16;i++){const q=R[i+40],yy=y+2+q[1]*15,xx=x0+6+((q[0]+T*.008)%1)*(x1-x0-12);al(.35*(.5+.5*sin(T*1.3+i)));line('#d6f1ff',.35,xx,yy,xx+3+q[2]*4,yy)}al(1)}
-
-/* ---------- scenes: each draws in its own units, about 100 wide and 80 tall, ground at y = 28 ---------- */
-const S={};
-const cyc=(d,o=0)=>((E+o)%d);
-/* ---------- the river world: a canoe crew, a leader in the stern ---------- */
-MD.river=mood(['#6fb6e6','#a6d8f2','#e6f5fb'],['#8fbfa9','#5f9d84'],['#4f8f55','#2f6a43'],'#24603f',['#ffffff','#eaf5fb','#b6d3e6'],0,0);
-MD.riverD=mood(['#1d5a8c','#3a7fb4','#9cc9e2'],['#4b8a8a','#356f70'],['#3b7a4a','#1f5236'],'#1d4f38',['#ffffff','#d6e8f4','#90b5d2'],0,1);
-MD.dusk=mood(['#283e78','#80699f','#ffb47a'],['#6e6794','#4f557c'],['#3d5f4f','#213f39'],'#22433b',['#ffe6c8','#e6b3a8','#9a83ac'],.15,1);
-const WY=GY+3; /* water line */
-const JACK=['#ff8a2b','#ffc91f','#36b37e','#5aa9ff','#e2402b','#b07cff'];
-function water(y=WY,x0=-140,x1=140){g.fillStyle=lg(0,y,0,y+30,'#3f9ad6','#14548f');g.beginPath();g.moveTo(x0,y+80);for(let x=x0;x<=x1;x+=2)g.lineTo(x,y+sin(x*.5+T*1.6)*.3+sin(x*.17-T*.8)*.25);g.lineTo(x1,y+80);g.fill();
- for(let i=0;i<22;i++){const q=R[i+300],yy=y+2+q[1]*16,xx=x0+((q[0]+T*.012*(1+q[2]))%1)*(x1-x0);al(.3*(.5+.5*sin(T*1.3+i)));line('#d6f1ff',.35,xx,yy,xx+3+q[2]*5,yy)}al(1)}
-/* one seated paddler: s is height, a is the paddle angle, side 1 or -1 for which side of the canoe */
-function paddler(x,y,s,c,a,o={}){const hx=x,hy=y-s*1.02;
- if(o.cap)poly('#0f2740',[[hx-s*.16,hy-s*.05],[hx+s*.16,hy-s*.05],[hx+s*.1,hy-s*.2],[hx-s*.12,hy-s*.17]]);
- poly(o.shirt||'#2b4f86',[[x-s*.17,y-s*.08],[x+s*.17,y-s*.08],[x+s*.13,y-s*.78],[x-s*.13,y-s*.78]]);
- poly(c,[[x-s*.19,y-s*.2],[x+s*.19,y-s*.2],[x+s*.15,y-s*.74],[x-s*.15,y-s*.74]]);
- dot(o.skin||'#e0ab83',hx,hy,s*.15);if(o.cap){g.fillStyle=o.capc||'#ffc91f';g.beginPath();g.arc(hx,hy-s*.03,s*.16,PI,TAU);g.fill();poly(o.capc||'#ffc91f',[[hx,hy-s*.04],[hx+s*.28,hy-s*.02],[hx+s*.1,hy+s*.03]])}
- if(o.noPaddle)return;
- const gx=x+s*.05,gy=y-s*.95,L=s*1.55,ex=gx+sin(a)*L,ey=gy+cos(a)*L;line('#7a4a22',s*.06,gx,gy,ex,ey);
- g.save();g.translate(mix(gx,ex,.82),mix(gy,ey,.82));g.rotate(-a);ell('#a8692e',0,0,s*.075,s*.24);g.restore();
- line(c,s*.08,x+s*.1,y-s*.66,mix(gx,ex,.12),mix(gy,ey,.12));line(c,s*.08,x-s*.1,y-s*.62,mix(gx,ex,.45),mix(gy,ey,.45));
- if(o.splash&&ey>WY-.5){al(.8);for(let i=0;i<4;i++)dot('#d6f1ff',ex+(i-1.5)*s*.12,WY-.3-abs(sin(T*9+i))*s*.15,s*.045);al(1)}}
-/* the canoe, nose to the right; crew is a list of seats from bow to stern */
-function canoe(x,y,L,crew,o={}){g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);
- const top=-L*.07,h=L*.12;
- g.fillStyle='rgba(10,40,80,.25)';g.beginPath();g.ellipse(0,h*.75,L*.5,h*.35,0,0,TAU);g.fill();
- crew.forEach((p,i)=>{if(!p)return;const px=mix(L*.32,-L*.34,crew.length>1?i/(crew.length-1):.5),rate=o.rate||2.4,ph=(o.sync===false?R[i+9][0]*TAU*1.7+i:0)+(p.ph||0),a=p.a!==undefined?p.a:.35+.45*sin(T*rate+ph);
-  paddler(px,top+h*.2,L*.2*(p.s||1),p.c||JACK[i%6],a,{cap:p.lead,capc:p.capc,shirt:p.shirt,skin:p.skin,splash:a>.6,noPaddle:p.noPaddle})});
- g.fillStyle=o.hull||'#c8452c';g.beginPath();g.moveTo(L*.5,top-h*.55);g.quadraticCurveTo(L*.44,top,L*.3,top+h*.15);g.lineTo(-L*.3,top+h*.15);g.quadraticCurveTo(-L*.44,top,-L*.5,top-h*.55);g.quadraticCurveTo(-L*.42,h*.95,0,h);g.quadraticCurveTo(L*.42,h*.95,L*.5,top-h*.55);g.fill();
- line('#7b2414',L*.012,-L*.47,top-h*.2,-L*.3,top+h*.15,L*.3,top+h*.15,L*.47,top-h*.2);
- g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.moveTo(-L*.38,top+h*.4);g.quadraticCurveTo(0,top+h*.55,L*.38,top+h*.4);g.lineTo(L*.34,top+h*.55);g.quadraticCurveTo(0,top+h*.7,-L*.34,top+h*.55);g.fill();
- g.restore()}
-/* speech bubble: tail points to (tx,ty) */
-function say(s,x,y,tx,ty,o={}){const f=fpx(o.z||2.8);g.save();g.translate(x,y);g.scale(1/ZS,1/ZS);g.font=`700 ${f}px Barlow,sans-serif`;const pw=g.measureText(s).width+f*1.3,ph=f*1.8;
- let dx=(tx-x)*ZS,dy=(ty-y)*ZS;const d=Math.hypot(dx,dy)||1,k=min(d,ph/2+f*1.4)/d;dx*=k;dy*=k;const nx=-dy/d*ZS*0+(-dy/Math.hypot(dx,dy))*f*.45,ny=(dx/Math.hypot(dx,dy))*f*.45;
- g.fillStyle=o.bg||'#fff';g.beginPath();g.moveTo(nx,ny);g.lineTo(dx,dy);g.lineTo(-nx,-ny);g.fill();rr(-pw/2,-ph/2,pw,ph,ph*.45);g.fill();
- g.fillStyle=o.c||'#0f2740';g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,f*.05);g.restore()}
-function tick2(x,y,s,c='#2f9e4f'){g.lineCap='round';g.lineJoin='round';line(c,s*.22,x-s*.5,y,x-s*.12,y+s*.38,x+s*.55,y-s*.45);g.lineCap='butt';g.lineJoin='miter'}
-function flag(x,y,s,c='#e2402b'){line('#e8eef4',s*.06,x,y,x,y-s);const w=i=>sin(i*.9-T*4)*s*.03;g.fillStyle=c;g.beginPath();for(let i=0;i<=8;i++)g.lineTo(x+i/8*s*.6,y-s+w(i));for(let i=8;i>=0;i--)g.lineTo(x+i/8*s*.6,y-s*.62+w(i));g.fill()}
-/* floatplane: the glider with a propeller, standing on floats */
-function floatplane(x,y,s,ang=0,dir=1){g.save();g.translate(x,y);g.scale(dir,1);g.rotate(ang);line('#22354d',s*.018,s*.05,s*.06,-s*.02,s*.15);line('#22354d',s*.018,s*.26,s*.05,s*.22,s*.15);
- g.fillStyle='#e8eef4';g.beginPath();g.moveTo(s*.42,s*.15);g.quadraticCurveTo(s*.46,s*.19,s*.38,s*.2);g.lineTo(-s*.14,s*.2);g.lineTo(-s*.1,s*.15);g.fill();g.restore();
- glider(x,y,s,ang,dir,{prop:1})}
-const TRANSIT=floatplane;
-const crew5=(o={})=>[{},{},{},{},{lead:1,capc:'#ffc91f',c:'#ff8a2b'}].map((p,i)=>Object.assign(p,o[i]||{}));
-
-/* title and end: the river runs through the forest */
-function riverPanorama(end){
- [[96,44,40,'#6f8fb0','#577597'],[60,32,30,'#7c9cbc','#6180a1']].forEach(([x,H,W,a,b])=>{poly(a,[[x-W,GY+2],[x,GY-H*.8],[x+W,GY+2]]);poly(b,[[x,GY-H*.8],[x+W,GY+2],[x+W*.15,GY+2]])});
- for(let i=0;i<14;i++){const q=R[i+200];tree(-70+i*11+q[0]*5,GY+1,8+q[1]*7,1,mc(7),0)}
- water();
- const u=end?.5:((T*.03)%1.4)-.2,x=mix(-70,90,u);canoe(x,WY+1,34,crew5(),{rate:2.6});
- if(end){flag(48,WY-2,16);pill('Team goal',56,WY-21,{z:3})}}
-S.title={z:.62,c:1,dy:-14,m:'dawn',bg:()=>sun(-24,GY-10-smooth(0,9,E)*10,7),d:()=>riverPanorama(0)};
-S.end={z:.62,c:1,dy:-14,m:'dusk',d:()=>riverPanorama(1)};
-
-/* why: one paddler alone barely moves; the crew together gets there */
-S.why={m:'river',d(){water();flag(36,WY-1,15);pill('Goal',42,WY-19,{z:3});
- const t=cyc(10)/10;canoe(mix(-36,20,smooth(0,1,t)),WY-4,30,crew5(),{rate:2.6});
- canoe(-30+sin(T)*1.2,WY+9,20,[null,{c:'#5aa9ff'},null],{rate:1.6});pill('Alone',-12,WY+11,{z:2.8,a:'left'});pill('As a team',mix(-36,20,smooth(0,1,t)),WY-20,{z:2.8,bg:'#ffc91f'})}};
-
-/* 1 respect: the leader calls, everyone listens and switches together */
-S.respect={m:'river',d(){water();const t=cyc(6),sw=t>2.2?-1:1;
- canoe(2,WY,52,crew5({4:{lead:1}}),{rate:2.6});
- if(t>.6&&t<2.4)say('Switch sides!',-24,2,-16,13,{bg:'#ffc91f'});
- if(t>2.4&&t<5.6){for(let i=0;i<4;i++){const px=mix(2+52*.32,2-52*.34,i/4);al(smooth(2.4,2.8,t)*(1-smooth(5.2,5.6,t)));say('OK',px,4-(i%2)*4,px,13,{z:2.4})}al(1)}
- pill('Leader',-16,WY+14,{z:2.8,bg:'#ffc91f'});pill('Team members',22,WY+14,{z:2.8})}};
-
-/* 2 cooperate: out of sync spins, in sync goes far */
-S.coop={m:'meadow',d(){water(WY-16);
- const t=T;canoe(-14,WY-18,30,crew5(),{sync:false,rot:sin(t*.9)*.35,rate:3.1});pill('Out of sync: going in circles',-14,WY-33,{z:2.6,bg:'#ffd5cc'});
- const u=(t*.07)%1;canoe(mix(-46,52,u),WY+5,30,crew5(),{rate:2.6});pill('In sync: far and fast',4,WY+15,{z:2.6,bg:'#c9f2cf'})}};
-
-/* 3 admit mistakes: a missed stroke, a raised hand, then strong strokes */
-S.mistake={m:'river',d(){water();const t=cyc(9),miss=t>1.5&&t<3,hand=t>3&&t<6;
- const crew=crew5();crew[1]=miss?{c:'#5aa9ff',a:-.9+sin(T*8)*.2}:hand?{c:'#5aa9ff',noPaddle:1}:{c:'#5aa9ff'};
- canoe(0,WY,54,crew,{rate:2.6});
- if(miss){al(.9);for(let i=0;i<8;i++)dot('#d6f1ff',12+i*1.6,WY-4-abs(sin(T*7+i))*5,.7);al(1);pill('Missed stroke',12,0,{z:2.8,bg:'#ffd5cc'})}
- if(hand){const px=0+54*.32-54*.66/4;line('#5aa9ff',1.2,px+1,WY-13,px+2.5,WY-21);dot('#e0ab83',px+2.6,WY-22,1.1);say('My mistake. I’ll fix it.',px+6,-6,px+3,6)}
- if(t>6){pill('Lesson learned',8,0,{z:2.8,bg:'#c9f2cf'})}}};
-
-/* 4 constructive criticism: a tip from the leader, a longer stroke, more speed */
-S.critic={m:'meadow',d(){water();const t=cyc(10),k=smooth(4,6,t)*(1-smooth(9.4,10,t));
- const crew=crew5();crew[0]={c:'#36b37e',a:mix(.4+.15*sin(T*2.6),.35+.6*sin(T*2.6),k)};
- canoe(0,WY,54,crew,{rate:2.6});
- if(t>1&&t<4.2)say('Try reaching further forward.',-10,2,-16,13,{bg:'#ffc91f'});
- if(t>4.4&&t<6.4)say('Thanks, I will.',32,2,24,13);
- pill('Speed',-20,-16,{a:'left',z:2.6});box('rgba(255,255,255,.7)',-20,-12,40,3,1.5);box('#2f9e4f',-20,-12,mix(14,36,k),3,1.5)}};
-
-
-/* ---------- quick check banner, towed by a floatplane ---------- */
-const quiz=m=>({y:HI,c:1,m,d(v){const y=v.sy(wide?.1:.12)+sin(T*.9)*1,x=wide?30:33,k=wide?1:1.1;
- cloud(-72,52,28,1,.8);cloud(70,54,32,4,.8);cloud(76,-22,13,2,.7);cloud(-72,-26,15,5,.7);
- const L=46*k,H=9*k,x1=x-13*k,n=40,W=i=>sin(i*.32-T*4)*(.3+i*.028);line(ink(),.25,x-8*k,y,x1,y);
- g.beginPath();for(let i=0;i<=n;i++)g.lineTo(x1-i/n*L,y-H/2+W(i));g.lineTo(x1-L-3,y-H/4+W(n));g.lineTo(x1-L+.5,y+W(n));g.lineTo(x1-L-3,y+H/4+W(n));for(let i=n;i>=0;i--)g.lineTo(x1-i/n*L,y+H/2+W(i));g.closePath();g.fillStyle='#e2402b';g.fill();
- const s='Quick check',f=6.6*k*ZS;g.save();g.font=`700 ${f}px "Barlow Condensed","Arial Narrow",sans-serif`;g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';const tw=g.measureText(s).width/ZS;let cx=x1-L/2-tw/2;for(const ch of s){const cw=g.measureText(ch).width/ZS,i=(x1-cx-cw/2)/L*n;g.save();g.translate(cx,y+W(i)+.4);g.scale(1/ZS,1/ZS);g.fillText(ch,0,0);g.restore();cx+=cw}g.restore();
- floatplane(x,y,19*k,-.02+sin(T*.9)*.02,1)}});
-S.q1=quiz('river');S.q2=quiz('riverD');
-
-/* 5 assume responsibility: the leader passes the map forward, a member takes it */
-S.resp={m:'river',d(){water();const t=cyc(9),k=smooth(1.5,4,t)*(1-smooth(8.4,9,t));
- const crew=crew5();crew[2]={c:'#ffc91f',noPaddle:k>.95};canoe(0,WY,54,crew,{rate:2.6});
- const sx=-54*.34,dx=54*.32-54*.66/2,mx=mix(sx+1,dx+2,k),my=WY-14-sin(PI*k)*8;
- box('#f3e6c4',mx-3,my-2.2,6,4.4,.6);line('#b5793f',.3,mx-2,my-.8,mx+2,my-.8);line('#b5793f',.3,mx-2,my+.6,mx+1,my+.6);
- if(t>4.2)say('I’ve got the map.',dx+8,-4,dx+2,9);if(t>1&&t<4)say('Can you navigate?',-24,0,sx,12,{bg:'#ffc91f'})}};
-
-/* 6 honesty: a leak is reported, fixed, and trust goes up */
-S.honest={m:'riverD',d(){water();const t=cyc(11),leak=t>1&&t<6,fixed=t>6,tr=fixed?smooth(6,8,t):.45;
- canoe(0,WY,54,crew5(),{rate:leak?1.4:2.6});
- if(leak){for(let i=0;i<5;i++){const f=(T*1.4+i/5)%1;al(1-f);dot('#86e6ff',8+i*.6,WY-1+f*3,.6)}al(1)}
- if(t>2&&t<6)say('We have a leak back here.',24,0,14,13);
- if(t>6&&t<8.5)say('Thanks for telling us.',-22,0,-16,13,{bg:'#ffc91f'});
- pill('Trust',-20,-16,{a:'left',z:2.6});box('rgba(255,255,255,.7)',-20,-12,40,3,1.5);box('#ffc91f',-20,-12,40*tr,3,1.5)}};
-
-/* 7 accept others: different people, different strengths, one crew */
-S.accept={m:'meadow',d(){water();
- const crew=[{c:'#5aa9ff',s:.85,skin:'#8d5524'},{c:'#36b37e',s:1.15,skin:'#e0ab83'},{c:'#b07cff',s:.95,skin:'#c68642'},{c:'#ff8a2b',s:1,skin:'#f1c27d'},{lead:1,c:'#e2402b',skin:'#a86b3c'}];
- canoe(0,WY,56,crew,{rate:2.6});
- const L=['Quick','Strong','Steady','Calm','Leads'];L.forEach((s,i)=>{const px=mix(56*.32,-56*.34,i/4);pill(s,px,WY+8+(i%2)*5,{z:2.5})});
- pill('Different people, one team',0,-8,{z:3,bg:'#ffc91f'})}};
-
-/* 8 know the job and be prepared: the shore checklist ticks off */
-S.prep={m:'river',d(){water(WY+6,-140,140);g.fillStyle='#b9a173';g.beginPath();g.moveTo(-140,WY+6);g.lineTo(-10,WY+6);g.quadraticCurveTo(-2,WY+7,0,WY+12);g.lineTo(-140,WY+12);g.fill();
- canoe(28,WY+7,40,[{noPaddle:1,c:'#ff8a2b'},null,null,{noPaddle:1,lead:1,c:'#ff8a2b'}],{rate:0});
- const t=cyc(10),items=['Life jacket on','Paddle','Map and route','Water and snack','Know the plan'];
- box('rgba(255,255,255,.92)',-38,-34,40,36,3);txt('Checklist',-18,-29,3.4,'#0f2740',{h:1});
- items.forEach((s,i)=>{const y=-22+i*5.6;box('#e6eef5',-35,y-1.6,3.2,3.2,.6);if(t>1+i*1.3)tick2(-33.4,y,2.4);txt(s,-30,y,2.7,'#0f2740',{a:'left'})})}};
-
-/* 9 communicate: speaking and listening, both ways */
-S.comm={m:'riverD',d(){water();canoe(0,WY,54,crew5(),{rate:2.6});const t=cyc(8);
- const ax=-54*.34,bx=54*.32;
- if(t<4){say('Rock ahead, steer left.',bx-2,2,bx,13);arrow(bx-6,-7,ax+8,-7,1.3,'#ffc91f');pill('Speak',bx,-15,{z:2.6})}
- else{say('Got it. Steering left.',ax+2,2,ax,13,{bg:'#ffc91f'});arrow(ax+8,-7,bx-6,-7,1.3,'#ffffff');pill('Listen and answer',ax+2,-15,{z:2.6})}
- dot('#6b6b6b',58,WY-1,4);dot('#8a8a8a',57,WY-2,3)}};
-
-/* ---------- questions: first option is correct; order is shuffled in play ---------- */
-const LEG=[{n:'Four responsibilities',m:'river',k:6},{n:'Five more responsibilities',m:'meadow',k:6}];
-const RQ='Which responsibility is this crew showing?';
-/* [question, [options], explanation, scene to show, topic key so one game never asks the same thing twice] */
-const BANK=[[
- ['What is constructive criticism?',['Ideas on how to do a task better','Telling someone they failed','Complaining about the leader'],'Constructive criticism is observations or thoughts about ways to improve how a task was done.',,'cc'],
- ['Who often gives constructive criticism to team members?',['Leaders','Nobody','Only parents'],'Leaders often give constructive criticism to help members grow as team members, and one day as leaders.',,'cc'],
- ['What should you do with constructive criticism?',['Use it to improve','Ignore it','Argue about it'],'Members must learn to take it and use it in a helpful way.',,'cc'],
- ['You made a mistake on a team task. What should you do?',['Admit it and learn from it','Hide it','Blame someone else'],'Admitting mistakes and learning from them makes the team stronger and the outcome better.',,'am'],
- ['Admitting mistakes makes the team…',['Stronger','Weaker','Slower'],'When members own their mistakes and learn, the team gets stronger.',,'am'],
- ['Why cooperate with others?',['Together you get much more done','So you can do less work','So the leader is happy'],'Through cooperation, a team gets a great deal more done than working alone.',,'co'],
- ['As a follower, whose opinions should you respect?',['The leader’s and your teammates’','Only the leader’s','Only your own'],'Respect what the leader asks, and respect the views of the other team members.',,'re'],
- [RQ,['Respect the leader and team','Be prepared','Accept others'],'The leader calls “switch sides” and everyone listens. That is respecting the leader and the team.','respect','re'],
- [RQ,['Cooperate with others','Be honest','Assume responsibility'],'The crew paddling in sync goes far. The crew out of sync goes in circles.','coop','co'],
- [RQ,['Admit mistakes and learn','Accept others','Communicate clearly'],'The paddler misses a stroke, says so, and fixes it.','mistake','am'],
- [RQ,['Accept constructive criticism','Be honest','Respect the leader'],'The leader gives a tip, the paddler uses it, and the canoe goes faster.','critic','cc']
-],[
- ['The leader gives you a job. What should you do?',['Be ready and willing to take it','Say it is not your job','Wait for someone else'],'Leaders hand out duties and rely on members to be prepared and willing to take them on.',,'ar'],
- ['Why is honesty important in a team?',['Teams need trust to finish the job','So you never get in trouble','It is not important'],'Most people want to work with someone they trust. Team members must trust each other.',,'ho'],
- ['Accepting team members for who they are helps the team…',['Talk and work together','Win every time','Avoid each other'],'Accepting individual differences lets the group communicate and cooperate.',,'ac'],
- ['A good follower knows the team’s…',['Goals','Secrets','Birthdays'],'A good follower knows the group’s goals and is organized and prepared.',,'pr'],
- ['Communication works in how many directions?',['Two: listening and speaking','One: speaking','None'],'Communication goes both ways: you listen and you speak.',,'cm'],
- ['Why is listening so important?',['You get the right information','It is polite, nothing more','So you can talk next'],'Listening is how you get correct information and carry out the team’s plan.',,'cm'],
- [RQ,['Assume responsibility','Be prepared','Cooperate'],'The leader asks for a navigator, and a member takes the map.','resp','ar'],
- [RQ,['Be honest','Admit mistakes','Communicate clearly'],'A member reports the leak right away. Trust goes up.','honest','ho'],
- [RQ,['Accept others for who they are','Cooperate','Be prepared'],'Different people with different strengths make one crew.','accept','ac'],
- [RQ,['Know the job and be prepared','Assume responsibility','Be honest'],'Life jacket, paddle, map, water, and knowing the plan: all ready before the trip.','prep','pr'],
- [RQ,['Communicate clearly','Respect the leader','Admit mistakes'],'One person speaks, the other listens and answers back. Both ways.','comm','cm']
-]];
-
-/* ---------- the tasks: put a scrambled responsibility back in order ---------- */
-const PHR=[[['Respect the','leader and','other team','members'],['Admit','mistakes and','learn from','experience'],['Cooperate','with others','to get','more done']],
- [['Accept other','team members','for who','they are'],['Know','the job','and be','prepared'],['Communicate','clearly','with','others']]];
-const mkLab=l=>{const p=pick(PHR[l]);return{q:'Unscramble this responsibility: tap the pieces in the right order.',ord:p,a:p.join(' '),why:'This is one of the nine responsibilities of a follower in a team.',m:l?'meadow':'river',
- draw(r){water();canoe(r?mix(-10,30,smooth(0,2,T%4)):-10,WY,50,crew5(),{rate:r?2.6:0});pill(r?p.join(' '):'Put the words in order',0,-30,{z:3.2,bg:r?'#c9f2cf':'#fff'})}}};
-const PLAYER=floatplane;
-
-/* ---------- setup ---------- */
-const $=q=>document.querySelector(q),c2=$('#c2'),G1=g,G2=c2.getContext('2d');
-const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=a=>a[floor(Math.random()*a.length)],ft=n=>(typeof UNIT==='function'?UNIT(n):Math.round(n).toLocaleString('en-CA')+' ft');
-function rs2(){c2.width=cv.width;c2.height=cv.height}addEventListener('resize',rs2);rs2();
-let phase='menu',ph0=0,items=[],ix=0,teams=[],it=null,lane=1,opts=[],qT0=0,limit=20,val=0,seq=[],result=null,gy=0,gx=0,off=0,left=0,lift=0,camA=1000,npl=1,steal=null;
-const tnow=()=>performance.now()/1000,set=p=>{phase=p;ph0=tnow()};
-
-/* ---------- game flow ---------- */
-function build(){items=[];LEG.forEach((L,l)=>{const used=new Set(),got=[],pool=sh(BANK[l]);let need=l===1||l===4?2:0;
-  const take=(want)=>{for(const q of pool){if(got.length>=L.k||got.includes(q)||(q[4]&&used.has(q[4])))continue;if(want&&!want(q))continue;got.push(q);if(q[4])used.add(q[4]);if(want&&--need<=0)return}};
-  if(need)take(q=>q[3]);take(need||l===1||l===4?null:null);sh(got).forEach(q=>items.push({l,q}));items.push({l,lab:1})})}
-function begin(list){npl=+document.querySelector('[name=pl]:checked').value;limit=+document.querySelector('[name=tm]:checked').value;if(list)items=list;else build();if(list)npl=1;
- teams=Array.from({length:npl},(_,i)=>({n:npl>1?'Team '+(i+1):(typeof SCORE_NAME==='string'?SCORE_NAME:'Altitude'),a:1000,s:1000,ok:0,n2:0}));ix=0;camA=1000;$('#menu').hidden=$('#end').hidden=true;$('#play').hidden=false;
- $('#sc').replaceChildren(...teams.map(t=>{const d=document.createElement('div');d.className='team plate';d.innerHTML='<span></span><div class="num"></div>';d.firstChild.textContent=t.n;t.el=d;return d}));show()}
-const who=()=>teams[steal!==null?steal:ix%npl];
-/* st: index of the team stealing a passed question; null for a normal turn */
-function show(st=null){it=items[ix];steal=st;result=null;off=0;lane=1;seq=[];$('#fb').hidden=true;const t=who();teams.forEach(q=>q.el.classList.toggle('on',q===t));
- $('#leg span').textContent=LEG[it.l].n;$('#leg b').style.width=ix/items.length*100+'%';const lab=!!it.lab;if(lab&&st===null)it.d=mkLab(it.l);
- $('#qb h2').textContent=lab?it.d.q:it.q[0];$('#qb p').textContent=[npl>1?t.n:'',steal!==null?'Steal: right gains altitude, wrong costs nothing':'',lab?'Task':''].filter(Boolean).join(' · ');
- const pb=$('#pass');pb.hidden=false;pb.textContent=npl>1&&steal===null?'Pass to '+teams[(ix+1)%npl].n:'Show answer';$('#qb p').hidden=!$('#qb p').textContent;$('#tm').hidden=lab||!limit;$('#pic').hidden=lab||!it.q[3];$('#lanes').hidden=lab;$('#lab').hidden=!lab;$('#top').style.opacity=1;
- if(lab){const d=it.d,c=$('#ctl');c.replaceChildren();const b=document.createElement('button');b.className='go';b.type='button';b.textContent='Check';b.onclick=()=>answer(d.ord?seq.every((v,i)=>v===i):d.ok(val));
-  if(d.ord){const o=document.createElement('div');o.id='ord';const draw=()=>{[...o.children].forEach(e=>{const i=seq.indexOf(+e.dataset.i);e.dataset.n=i<0?'':i+1;e.classList.toggle('in',i>=0)});b.disabled=seq.length<4};sh([0,1,2,3]).forEach(i=>{const e=document.createElement('button');e.type='button';e.textContent=d.ord[i];e.dataset.i=i;e.onclick=()=>{if(phase!=='lab')return;const p=seq.indexOf(i);p<0?seq.push(i):seq.splice(p,1);draw()};o.append(e)});c.append(o);draw()}
-  else{val=d.v;const l=document.createElement('label'),out=document.createElement('output'),r=document.createElement('input');l.append(d.lab,out);Object.assign(r,{type:'range',min:d.min,max:d.max,step:d.st});r.value=val;out.textContent=d.f(val);r.setAttribute('aria-valuetext',d.f(val));r.oninput=()=>{val=+r.value;out.textContent=d.f(val);r.setAttribute('aria-valuetext',d.f(val))};l.append(r);c.append(l)}
-  c.append(b);set('lab')}
- else{opts=sh([0,1,2]);$('#lanes').replaceChildren(...opts.map((o,i)=>{const b=document.createElement('button');b.type='button';b.className='lane';b.textContent=it.q[1][o];b.onclick=()=>{if(phase!=='gate')return;lane===i&&b.dataset.t?fly():steer(i)};return b}));$('#lanes').style.transform='translateX(110vw)';steer(1,1);left=limit;set('gate')}}
-function steer(i,init){lane=clamp(i,0,2);[...$('#lanes').children].forEach((b,j)=>{b.classList.toggle('sel',j===lane);if(j===lane&&!init)b.dataset.t=1;else delete b.dataset.t})}
-function fly(){if(phase!=='gate')return;set('rush');it.bonus=limit?Math.round(clamp(left/limit)*4)*50:0;const ok=opts[lane]===0;[...$('#lanes').children].forEach((b,j)=>{if(opts[j]===0)b.classList.add('ok');else if(j===lane)b.classList.add('no')});it.hit=ok}
-function answer(ok,gave){if(phase==='fb')return;const t=who(),d=it.d,gain=ok?(it.lab?800:500+(it.bonus||0)):(gave||steal!==null)?0:-300;const a0=t.a;t.a=max(0,t.a+gain);t.n2++;if(ok)t.ok++;it.res=ok;lift=ok?1:gave?0:-1;result=ok;$('#pass').hidden=true;
- $('#ctl').querySelectorAll('button,input').forEach(e=>e.disabled=true);const f=$('#fb');f.classList.toggle('bad',!ok);f.querySelector('h2').textContent=gave?'Answer shown':ok?(steal!==null?'Stolen! +':'Correct, +')+ft(t.a-a0):gain?'Not quite, −'+ft(a0-t.a):'Not quite, no altitude lost';f.querySelector('p').textContent=(ok?'':'Answer: '+(it.lab?d.a:it.q[1][0]).replace(/^./,c=>c.toUpperCase())+'. ')+(it.lab?d.why:it.q[2]);f.querySelector('button').textContent=ix+1<items.length?'Next':'See results';
- f.hidden=false;if(!it.lab)$('#lanes').style.visibility='hidden';else{/* keep the picture clear of the message */$('#ctl').hidden=true;$('#play').style.paddingBottom=innerHeight-f.getBoundingClientRect().top+12+'px'}set('fb');f.querySelector('button').focus({preventScroll:true})}
-function nextQ(){if(phase!=='fb')return;$('#lanes').style.visibility=$('#play').style.paddingBottom='';$('#ctl').hidden=false;if(++ix<items.length)show();else finish()}
-function finish(){set('end');$('#fb').hidden=true;$('#play').hidden=true;$('#end').hidden=false;$('#end').scrollTop=0;const ok=items.filter(i=>i.res).length,n=items.length;
- const[a,b]=teams;$('#end h1').textContent=npl>1?(a.a===b.a?'Tie at '+ft(a.a):(a.a>b.a?'Team 1':'Team 2')+' wins'):(typeof SCORE_NAME==='string'?'Final '+SCORE_NAME.toLowerCase():'Final altitude')+': '+ft(a.a);
- $('#sum').textContent=npl>1?teams.map(t=>`${t.n}: ${ft(t.a)}, ${t.ok} of ${t.n2} correct`).join('. ')+'.':`${ok} of ${n} correct.`;
- $('.res').replaceChildren(...LEG.map((L,l)=>{const s=items.filter(i=>i.l===l);if(!s.length)return'';const k=s.filter(i=>i.res).length,d=document.createElement('div');d.innerHTML='<span></span><i><b></b></i><span></span>';d.children[0].textContent=L.n;d.querySelector('b').style.width=k/s.length*100+'%';d.children[2].textContent=`${k}/${s.length}`;return d}).filter(Boolean));
- const miss=items.filter(i=>!i.res);$('#mw').hidden=$('#prac').hidden=!miss.length;$('#miss').replaceChildren(...miss.map(i=>{const e=document.createElement('li'),b=document.createElement('b');b.textContent=i.lab?i.d.q:i.q[0];e.append(b,i.lab?i.d.why:(i.q[3]?i.q[2]:i.q[1][0]+'. '+i.q[2]));return e}));$('#again').focus({preventScroll:true})}
-/* stuck? pass it to the other team to steal; on a steal or in solo play, show the answer instead */
-function passQ(){if(phase!=='gate'&&phase!=='lab')return;if(npl>1&&steal===null)show((ix+1)%npl);else answer(false,1)}
-$('#pass').onclick=passQ;addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)passQ()});
-$('#menu form').onsubmit=e=>{e.preventDefault();begin()};$('#fb button').onclick=nextQ;$('#again').onclick=()=>{$('#end').hidden=true;$('#menu').hidden=false;set('menu')};$('#prac').onclick=()=>begin(sh(items.filter(i=>!i.res).map(i=>i.lab?{l:i.l,lab:1}:{l:i.l,q:i.q})));
-addEventListener('keydown',e=>{if(phase!=='gate'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();document.activeElement.blur();steer(lane+(k==='ArrowUp'?-1:1))}else if('123'.includes(k))steer(+k-1);else if((k===' '||k==='Enter'||k==='ArrowRight')&&!(e.target.closest&&e.target.closest('button')&&k!=='ArrowRight')){e.preventDefault();if(!e.repeat&&tnow()-ph0>.6)fly()}});
-
-/* ---------- drawing ---------- */
-const pillO=pill;let hush=0;pill=(...a)=>hush?0:pillO(...a);
-function ground(W,hz,x0,z,pz){for(let j=0;j<2;j++){g.fillStyle=css(mc(3+j));g.beginPath();g.moveTo(-2,hz+900);for(let sx=-2;sx<=W+8;sx+=8){const v=sx/pz+x0*(j?.5:.25),A=j?9:17;g.lineTo(sx,hz-pz*A*(.42+.3*sin(v*.045+j*2)+.2*sin(v*.107+j)+.08*sin(v*.23)))}g.lineTo(W+8,hz+900);g.fill()}}
-/* a framed picture: sky, ground and one scene from the lesson */
-function frameIn(el,md,fn,sky){const b=el.getBoundingClientRect();if(b.width<20||b.height<20)return;const bw=min(b.width,b.height*2.1),r={left:b.left+(b.width-bw)/2,top:b.top,width:bw,height:b.height};const keep=Mv,dk=DK,z=min(r.width/106,r.height/84);Mv=md.v;DK=md.dk;g.save();g.beginPath();rr(r.left,r.top,r.width,r.height,18);g.fillStyle='#fff';g.fill();g.clip();g.translate(r.left,r.top);const hz=r.height/2+GY*z;g.fillStyle=lg(0,0,0,hz,css(mc(0)),css(mc(1)),css(mc(2)));g.fillRect(0,0,r.width,r.height);
- if(!sky){ground(r.width,hz,40,z,z);g.fillStyle=lg(0,hz,0,hz+20*z,css(mc(5)),css(mc(6)));g.fillRect(0,hz,r.width,r.height)}
- g.translate(r.width/2,r.height/2);g.scale(z,z);ZS=z;SA=1;LX=0;g.globalAlpha=1;fn();g.restore();g.globalAlpha=1;g.setLineDash([]);Mv=keep;DK=dk;g.strokeStyle='#fff';g.lineWidth=5;rr(r.left,r.top,r.width,r.height,18);g.stroke()}
-const clouds=Array.from({length:11},(_,i)=>[rnd(),rnd(),rnd(),i]);let last=0,roll=0;
-function tick(ms){const t=ms/1000,dt=min(.05,max(0,t-last));last=t;T=t;const pt=t-ph0,md=MD[phase==='menu'||phase==='end'?'dayD':LEG[it.l].m];for(let i=0;i<Mv.length;i++)Mv[i]+=(md.v[i]-Mv[i])*min(1,dt*2);DK=md.dk;
- const tm=teams.length&&phase!=='menu'?who()||teams[0]:null;if(tm)camA+=(tm.a-camA)*min(1,dt*1.8);teams.forEach(q=>{q.s+=(q.a-q.s)*min(1,dt*3);if(abs(q.s-q.a)<3)q.s=q.a;const v=ft(Math.round(q.s/10)*10);const e=q.el.lastChild;if(e.textContent!==v)e.textContent=v});
- const fast=phase==='rush'?1:0;roll+=dt*(RM?4:14+fast*110);g=G1;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;SA=1;const pz=min(w,h)/90,hz=h*(.86+clamp(camA/14000)*.3);
- g.fillStyle=lg(0,0,0,h,css(mc(0)),css(mc(1)),css(mc(2)));g.fillRect(0,0,w,h);
- for(const q of clouds){const W=w+70*pz,px=((q[0]*W-roll*pz*(.2+q[2]*.4))%W+W)%W-35*pz,py=((q[1]*h*1.2+camA*.03*(.4+q[2]))%(h*1.1));cloud(px,py,(7+q[2]*11)*pz,q[3],1,[8,9,10].map(i=>mixc(mc(1),mc(i),.3+.35*q[2])))}
- ground(w,hz,roll,pz,pz);g.fillStyle=lg(0,hz,0,hz+40*pz,css(mc(5)),css(mc(6)));g.beginPath();g.moveTo(-2,h+2);for(let sx=-2;sx<=w+8;sx+=8)g.lineTo(sx,hz+pz*1.5*sin((sx/pz+roll)*.05));g.lineTo(w+8,h+2);g.fill();
- {const sp=26,n=Math.ceil(w/pz/sp)+2,b=floor(roll/sp);for(let i=-1;i<n;i++){const k=b+i,q=R[((k%600)+600)%600],x=(k*sp+q[0]*18-roll)*pz;tree(x,hz+pz*1.5*sin((x/pz+roll)*.05)+2,(6+q[1]*6)*pz,q[2]>.5?1:0,mc(7),LEG[it?it.l:0].m==='winter'&&phase!=='menu'&&phase!=='end'?1:0)}}
- /* pictures */
- if(phase!=='menu'&&phase!=='end'){if(it.lab)frameIn($('#lpic'),MD[it.d.m],()=>it.d.draw(result!==null));else if(it.q[3]){const s=S[it.q[3]];hush=result===null&&1;E=pt+(phase==='gate'?6:30);if(phase!=='gate')E=t-qT0+6;else qT0=ph0;frameIn($('#pic'),s.mf?s.mf():MD[s.m],()=>s.d({}),s.y);hush=0}}
- /* answers drift in, then rush past */
- if(phase==='gate'){const u=RM?1:ease(clamp(pt/.8));if(limit){left=max(0,limit-max(0,pt-.8));$('#tm b').style.transform=`scaleX(${left/limit})`}const cr=limit?(1-left/limit)*w*.06:0;off=mix(w*1.1,0,u)-cr;$('#lanes').style.transform=`translateX(${off}px)`;if(limit&&left<=0)fly()}
- if(phase==='rush'){const D=RM?.5:1.25,u=clamp(pt/D);$('#lanes').style.transform=`translateX(${off-u*u*w*1.15}px)`;if(u>=1)answer(it.hit)}
- /* glider on the top layer */
- g=G2;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);const gates=phase==='gate'||phase==='rush'||(phase==='fb'&&!it.lab);if(gates){const b=$('#lanes').children[lane],L=$('#lanes').getBoundingClientRect(),ty=phase==='fb'?mix(L.top+L.height*.25,L.top+L.height*.5,lift<0?1:0):b?b.getBoundingClientRect().top+b.offsetHeight/2:h/2,s=wide?min(w*.15,h*.25,190):min(w*.25,120);gx=wide?w*.2:w*.145;if(!gy)gy=ty;const dy=ty-gy;gy+=dy*min(1,dt*7);ZS=1;SA=1;
-  if(phase==='fb'&&!RM&&lift){for(let i=0;i<20;i++){const q=R[i],f=(q[1]+t*.8)%1;al(sin(PI*f)*.9*(1-smooth(2,3.2,pt)));const x=gx+(q[0]-.5)*s*1.3,y=gy+(lift>0?.6-f*1.4:-.8+f*1.4)*s;dot('#fff',x,y,7);dot(lift>0?'#ff6a2b':'#1f7fe8',x,y,5.5)}al(1)}
-  const c=teams.indexOf(tm);(typeof PLAYER==='function'?PLAYER:glider)(gx,gy+sin(t*1.6)*3,s,clamp(dy*.004,-.35,.35)+(phase==='fb'?-lift*.16*(1-smooth(1.5,2.6,pt)):0)+(phase==='fb'&&lift<0&&!RM?sin(t*22)*.05*(1-smooth(0,1,pt)):0));if(npl>1){g.globalAlpha=1;pillO('Team '+(c+1),gx,gy+s*.64,{z:15,bg:c?'#7fd0ff':'#ffc91f'})}}else gy=0;
- if(phase==='menu'&&w>1000){ZS=1;(typeof PLAYER==='function'?PLAYER:glider)(w*.14,h*.3+sin(t*.8)*14,min(w*.17,210),cos(t*.8)*-.05)}
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
+/* ---------- the race, drawn from above: river runs up the screen, finish at the top ---------- */
+const fx=[];let T=0,shown=[0,0];
+const cxAt=y=>sin(y*.0035)*.12+sin(y*.0011+1)*.08; /* river centre as a fraction of width, by metre */
+function canoe(x,y,L,ang,hull,o={}){g.save();g.translate(x,y);g.rotate(ang);
+ if(o.wake){g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=L*.014;for(let k=0;k<4;k++){const f=((T*1.4*o.wake)+k/4)%1;g.globalAlpha=.7*(1-f);g.beginPath();g.moveTo(-L*.1,-L*.4+f*L*1.3);g.lineTo(-L*.2-f*L*.35,-L*.25+f*L*1.3);g.moveTo(L*.1,-L*.4+f*L*1.3);g.lineTo(L*.2+f*L*.35,-L*.25+f*L*1.3);g.stroke()}g.globalAlpha=1}
+ g.fillStyle=hull;g.beginPath();g.moveTo(0,-L*.5);g.bezierCurveTo(L*.17,-L*.3,L*.17,L*.3,0,L*.5);g.bezierCurveTo(-L*.17,L*.3,-L*.17,-L*.3,0,-L*.5);g.fill();
+ g.fillStyle='#f0d7a8';g.beginPath();g.moveTo(0,-L*.44);g.bezierCurveTo(L*.13,-L*.27,L*.13,L*.27,0,L*.44);g.bezierCurveTo(-L*.13,L*.27,-L*.13,-L*.27,0,-L*.44);g.fill();
+ const J=['#ff8a2b','#3fbf7f','#56a8ff','#b07cff','#e2402b'],rate=o.rate||2.6;for(let i=0;i<5;i++){const py=mix(-L*.3,L*.32,i/4),s=L*.075,side=i%2?-1:1,a=sin(T*rate+i*(o.sync===false?1.9:0));
+  g.strokeStyle='#6b4a2a';g.lineWidth=L*.016;g.beginPath();g.moveTo(side*L*.02,py);g.lineTo(side*L*.24,py+a*L*.15);g.stroke();g.fillStyle='#8b5e34';g.beginPath();g.ellipse(side*L*.27,py+a*L*.15,L*.022,L*.055,0,0,TAU);g.fill();
+  dot(J[i],0,py,s*1.15);dot('#e0ab83',0,py-s*.15,s*.62)}g.restore()}
+function frame(ms){T=ms/1000;const dt=1/60;g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame,teams=G.teams.length?G.teams:[{score:0}],n=teams.length;teams.forEach((t,i)=>shown[i]+=((t.score||0)-shown[i])*min(1,dt*2.2));
+ const top=wide?h*.3:h*.34,bot=wide?h*.68:h*.6,yOf=m=>mix(bot,top,clamp(m/COURSE)),mOf=y=>(bot-y)/(bot-top)*COURSE;
+ g.fillStyle='#2f6b45';g.fillRect(0,0,w,h);
+ const hw=wide?w*.2:w*.36,band=(pad,fill)=>{g.fillStyle=fill;g.beginPath();for(let y=-10;y<=h+10;y+=8)g.lineTo(w*(.5+cxAt(mOf(y)))-hw-pad,y);for(let y=h+10;y>=-10;y-=8)g.lineTo(w*(.5+cxAt(mOf(y)))+hw+pad,y);g.fill()};
+ band(w*.02,'#c9b27c');band(w*.008,'#8fb7a8');band(0,'#177a8d');
+ g.strokeStyle='rgba(220,250,255,.25)';g.lineWidth=2;for(let k=0;k<70;k++){const q=R[k],y=((q[0]*h+T*30)%h),x=w*(.5+cxAt(mOf(y)))+(q[1]*2-1)*hw*.85;g.beginPath();g.moveTo(x,y);g.lineTo(x+1,y+12+q[2]*18);g.stroke()}
+ for(let k=0;k<160;k++){const q=R[k+100],y=q[0]*h,side=q[1]<.5?-1:1,x=w*(.5+cxAt(mOf(y)))+side*(hw+w*.03+q[2]*q[2]*w*.3),s=8+q[3]*14;g.fillStyle=q[3]<.4?'#1d4d33':'#245c3b';g.beginPath();for(let j=0;j<14;j++){const a=j/14*TAU,r=j%2?s*.55:s;g.lineTo(x+cos(a)*r,y+sin(a)*r)}g.fill()}
+ /* start and finish lines, distance marks */
+ const cx=y=>w*(.5+cxAt(mOf(y)));g.lineWidth=6;g.setLineDash([14,10]);g.strokeStyle='#fff';g.beginPath();g.moveTo(cx(top)-hw,top);g.lineTo(cx(top)+hw,top);g.stroke();g.setLineDash([]);
+ for(let i=0;i<8;i++){g.fillStyle=i%2?'#fff':'#111';g.fillRect(cx(top)-hw+i*hw/4,top-10,hw/4,6)}
+ g.font='700 14px Barlow,sans-serif';g.fillStyle='rgba(255,255,255,.75)';g.textAlign='left';for(let m=200;m<COURSE;m+=200){const y=yOf(m);g.fillRect(cx(y)+hw-14,y,10,2);g.fillText(m+' m',cx(y)+hw+6,y+5)}
+ /* canoes */
+ const L=min(h*.12,wide?w*.06:w*.13);teams.forEach((t,i)=>{const m=shown[i],y=yOf(m),lane=n>1?(i?.45:-.45):0,x=cx(y)+lane*hw;const f=fx.filter(e=>e.team===i&&T-e.t<2.2).pop();
+  let ang=0,wake=.5,rate=1.6;if(f){const k=T-f.t;if(f.ok){wake=2.2;rate=4}else{ang=sin(k*6)*.5*(1-k/2.2);rate=1}}canoe(x,y,L,ang,i?'#2b78c9':'#e0a11b',{wake,rate});
+  if(f&&!f.ok){g.globalAlpha=1-(T-f.t)/2.2;for(let k=0;k<3;k++){g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.beginPath();g.arc(x,y,L*(.4+k*.15+(T-f.t)*.2),0,TAU);g.stroke()}g.globalAlpha=1}});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 }
 </script>
 </body>
