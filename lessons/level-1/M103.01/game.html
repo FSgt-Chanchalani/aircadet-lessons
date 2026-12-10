@@ -111,7 +111,7 @@ const PHR=[[['Respect the','leader and','other team','members'],['Admit','mistak
 sections.forEach((s,l)=>s.task=()=>{const p=PHR[l][Math.floor(Math.random()*PHR[l].length)];return{q:'Unscramble this responsibility. Tap the pieces in order.',order:p,why:'It is one of the nine responsibilities of a follower in a team.'}});
 const COURSE=1400; /* metres to the finish */
 TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Yellow crew','Blue crew'],
- on:{answer(ok,team){fx.push({t:performance.now()/1000,ok,team})},show(){},end(){}}});
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:performance.now()/1000,ok,team})},show(){},end(){}}});
 
 /* ---------- the race, drawn from above: river runs up the screen, finish at the top ---------- */
 const fx=[];let T=0,shown=[0,0];
