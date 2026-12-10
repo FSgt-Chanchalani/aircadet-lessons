@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skywriters</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.04, aim and motto of the air cadet program. Each team's plane skywrites ADVANCE one smoke letter per right answer. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: warm and proud, like the lesson.
+   IDEA: each team is a skywriting aircraft. Right answers write ADVANCE across their patch of evening sky, one smoke letter at a time.
+   PICTURE: one band of indigo-to-rose sky per team; a right answer sends the plane across to puff out the next smoke letter of ADVANCE; a wrong answer shows TURBULENCE and a wobble.
+   COLOUR and TYPE: indigo, rose and gold sky, white smoke, gold for progress. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left on dark glassless panels; the sky bands on the right; on a phone the bands sit between the question and the answers. */
+:root{--panel:#23255e;--inset:rgba(31,34,96,.86);--txt:#ffffff;--eng:#d7cbe6;--ok:#ffd37a;--amb:#ff8c7a;--no:#ff8c7a;--edge:rgba(255,255,255,.55)}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1px solid rgba(255,255,255,.55);background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#2a1a00;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ffe2a6}.go:disabled{background:rgba(255,255,255,.3);color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:rgba(255,255,255,.12);border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:rgba(255,255,255,.12);margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:rgba(31,34,96,.86);font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#2a1a00}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#3a0a04}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:rgba(31,34,96,.86)}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#2a1a00}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#2a1a00;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:rgba(255,255,255,.3);color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:rgba(255,255,255,.12)}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.04 · Review game</p>
+ <h1>Skywriters</h1>
+ <p>Your team flies a skywriting plane. Each right answer writes the next smoke letter of ADVANCE. A wrong answer hits turbulence. First team to finish the word wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Planes</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Take off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Mission and vision',k:5,questions:[
+  ['The mission is to prepare youth for…',['The transition to adulthood','Joining the military','Final exams'],'The mission: development and preparation of youth for the transition to adulthood.',0,'m1'],
+  ['The mission helps youth meet the challenges of…',['Modern society','Space travel','The weekend'],'Enabling them to meet the challenges of modern society.',0,'m2'],
+  ['The mission is delivered through a…',['Dynamic, community-based program','Online course','Summer camp only'],'Through a dynamic, community-based program.',0,'m3'],
+  ['The vision is to prepare youth to become…',['The leaders of tomorrow','Pilots only','Famous'],'Preparing them to become the leaders of tomorrow.',0,'v1'],
+  ['The vision describes activities that are fun, challenging, well organized and…',['Safe','Easy','Expensive'],'Fun, challenging, well organized and safe activities.',0,'v2'],
+  ['The vision calls the program the program of choice for…',['Canada’s youth','Adults','Officers only'],'Offering the program of choice for Canada’s youth.',0,'v3']]},
+ {name:'Aim and motto',k:8,questions:[
+  ['Which is part of the aim of the cadet program?',['Promote physical fitness','Win competitions','Earn money'],'The aim includes promoting physical fitness.',0,'a1'],
+  ['The aim develops the attributes of good citizenship and…',['Leadership','Marksmanship','Music'],'Develop in youth the attributes of good citizenship and leadership.',0,'a2'],
+  ['The aim stimulates interest in the sea, land and air activities of…',['The Canadian Forces','The Olympics','Airlines'],'The sea, land and air activities of the Canadian Forces.',0,'a3'],
+  ['Fitness activities help build…',['Resiliency','Rank','Uniforms'],'Positive attitudes and behaviours that build resiliency.',0,'a4'],
+  ['What is the air cadet motto?',['To Learn – To Serve – To Advance','To Fly – To Win','Ready, Aye, Ready'],'To Learn – To Serve – To Advance.',0,'mo1'],
+  ['"To Serve" means serving…',['In your community and your squadron','Only at camp','Food at the mess'],'Serve in the community and within your local squadron.',0,'mo2'],
+  ['"To Advance" means gaining knowledge, then…',['Passing it on to other cadets','Keeping it secret','Leaving cadets'],'Advance by gaining knowledge and passing it on to other cadets.',0,'mo3'],
+  ['"To Learn" means learning from…',['Qualified people from many fields','Only your friends','Only books'],'Learn new things from qualified people from various fields of expertise.',0,'mo4'],
+  ['What makes sea, army and air cadets unique from other youth programs?',['Their links with CF and civilian maritime, adventure and aviation communities','Their uniforms only','Nothing'],'These experiences give each cadet organization its unique identity.',0,'mo5']]}
+];
+sections[1].task=()=>({q:'Put the motto in order.',order:['To Learn','To Serve','To Advance'],why:'To Learn – To Serve – To Advance.'});
+sections[0].task=()=>({q:'Put the three parts of the aim in the order the guide lists them.',order:['Citizenship and leadership','Physical fitness','Sea, land and air activities of the CF'],why:'Citizenship and leadership; physical fitness; sea, land and air activities.'});
+const WORD='ADVANCE',NL=WORD.length,STEP=100;const cache={};
+function sample(ch){if(cache[ch])return cache[ch];const oc=document.createElement('canvas'),H=120;const c2=oc.getContext('2d');c2.font=`700 ${H}px "Barlow Condensed",sans-serif`;const W=Math.ceil(c2.measureText(ch).width)+8;oc.width=W;oc.height=H*1.15;c2.font=`700 ${H}px "Barlow Condensed",sans-serif`;c2.textBaseline='middle';c2.fillText(ch,4,H*.6);const d=c2.getImageData(0,0,W,oc.height).data,pts=[];for(let x=0;x<W;x+=6)for(let y=0;y<oc.height;y+=6)if(d[(y*W+x)*4+3]>120)pts.push({x:x/W,y:y/oc.height,j:random()});return cache[ch]={pts,aspect:W/oc.height}}
+document.fonts.ready.then(()=>{for(const k in cache)delete cache[k]});
+let T=0;const born=[[],[]],fx=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(NL,max(0,floor(n/STEP)))+' of '+NL+' letters',scoreName:'Letters',teamNames:['Plane 1','Plane 2'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){born[0]=[];born[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function plane(x,y,s,a){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#fff';g.beginPath();g.moveTo(s,0);g.lineTo(-s*.6,-s*.18);g.lineTo(-s*.7,0);g.lineTo(-s*.6,s*.18);g.closePath();g.fill();g.beginPath();g.moveTo(s*.1,0);g.lineTo(-s*.25,-s*.75);g.lineTo(-s*.4,-s*.75);g.lineTo(-s*.25,0);g.lineTo(-s*.4,s*.75);g.lineTo(-s*.25,s*.75);g.closePath();g.fill();g.restore()}
+function band(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(NL,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),turb=f&&!f.ok&&T-f.t<1.4;
+ const b=born[team];while(b.length<n)b.push(T);b.length=n;
+ const gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#2a2a6e');gr.addColorStop(.6,'#7b3f8c');gr.addColorStop(1,'#e0727a');g.fillStyle=gr;g.fillRect(x,y,ww,hh);
+ g.strokeStyle=active?'#ffd37a':'rgba(255,255,255,.4)';g.lineWidth=active?3:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?'#ffd37a':'#fff';g.fillText((label+(active?'  ·  cleared to write':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle=n===NL?'#ffd37a':turb?'#ff8c7a':'#fff';g.fillText(n===NL?'WORD COMPLETE':turb?'TURBULENCE':n+' / '+NL,x+ww-10,y+8);
+ const lh=min(hh*.62,(ww-40)/NL*1.55),lw=[...WORD].map(c=>sample(c).aspect*lh),tot=lw.reduce((a,b)=>a+b,0),gap=lh*.05;let lx=x+(ww-tot-gap*(NL-1))/2;const ly=y+hh*.22+(hh*.7-lh)/2,shake=turb?sin(T*40)*3:0;
+ let px=lx-20,py=ly+lh*.5;
+ [...WORD].forEach((c,i)=>{const s=sample(c);if(i<n){const k=clamp((T-b[i])/1.1),r=max(2,lh*.05);for(const p of s.pts){if(p.x>k)continue;const age=T-b[i]-p.x*1.1,dr=min(age,6)*.5;g.globalAlpha=clamp(age*3)*.8;g.fillStyle='#fff';g.beginPath();g.arc(lx+p.x*lw[i]+sin(p.j*7+age*.4)*dr,ly+p.y*lh-dr*.4+shake,r*(1+min(age,4)*.1)*(.8+p.j*.5),0,TAU);g.fill()}g.globalAlpha=1;if(k<1){px=lx+k*lw[i];py=ly+lh*.5}else{px=lx+lw[i]+gap;py=ly+lh*.5}}
+  else{g.font=`700 ${lh}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='middle';g.fillStyle='rgba(255,255,255,.1)';g.fillText(c,lx,ly+lh*.6)}
+  lx+=lw[i]+gap});
+ plane(px+16,py+shake+sin(T*2)*3,max(12,lh*.18),turb?sin(T*30)*.3:0)}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1f2260');gr.addColorStop(.6,'#5b3a86');gr.addColorStop(1,'#c4587a');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,bh=min((ah-gap*(n-1))/n,wide?aw*.42:999);G.teams.forEach((t,i)=>band(ax,ay+i*(bh+gap),aw,bh,i,t.name||'Your plane',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

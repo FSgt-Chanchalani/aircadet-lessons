@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Written in the Sky: The Aim and Motto of the Air Cadet Program</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.04, state the aim and motto of the air cadet program. A small aircraft skywrites each key word across an evening sky: the mission and vision of the cadet program, the three parts of the aim (citizenship and leadership, physical fitness, sea, land and air activities), and the motto To Learn, To Serve, To Advance.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: warm and proud, but short. These are big statements: say them, then ask what they mean to you.
+   IDEA: skywriting. The program's big words are written across the sky in smoke by a small aircraft, one word per idea, so the class watches each idea appear.
+   PICTURE: an evening sky from deep indigo to rose to gold; a small aircraft trails white smoke that forms the slide's key word (MISSION, VISION, AIM, LEARN, SERVE, ADVANCE); the smoke slowly drifts and softens.
+   COLOUR and TYPE: indigo, rose and gold sky, white smoke and white text, gold for the key phrases. Barlow Condensed for labels, Barlow for statements.
+   LAYOUT: the sky word across the top; the statement in a wide block underneath; small contrail dashes along the bottom are the navigation. */
+:root{--ink:#ffffff;--gold:#ffd37a;--deep:#23255e}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:47vh;bottom:12vh;width:min(62vw,1000px);display:flex;flex-direction:column;text-shadow:0 1px 2px rgba(35,37,94,.35)}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .6s .5s}
+.k{margin:0 0 .6em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(46px,min(6vw,10vh),100px)}h2{font-size:clamp(28px,min(3.2vw,5.6vh),52px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.75vw,3.1vh),27px);text-wrap:pretty;max-width:46em}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);opacity:.85}
+.st{font-size:clamp(18px,min(2.05vw,3.6vh),32px)!important;line-height:1.35}
+.st span{transition:color .4s}.st span.in{color:var(--gold)}
+b{font-weight:600}.g{color:var(--gold)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:6px;border-top:2px solid rgba(255,255,255,.8)}
+.three div{padding:10px 14px 10px 0;opacity:.35;transition:opacity .4s;font-size:clamp(14px,min(1.4vw,2.5vh),21px)}
+.three div.in{opacity:1}.three b{display:block;font:700 clamp(20px,min(2.2vw,3.9vh),34px)/1 "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:6px}
+.qc{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q;grid-template-columns:1fr 1fr}
+.qc li{border-top:2px solid rgba(255,255,255,.8);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(18px,min(1.85vw,3.2vh),28px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--gold)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.4vw,2.5vh),20px);color:var(--gold)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#trail{position:fixed;left:5vw;right:5vw;bottom:4vh;display:flex;gap:6px;z-index:5;align-items:center}
+#trail button{appearance:none;flex:1;max-width:44px;height:6px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}
+#trail button.done{background:rgba(255,255,255,.75)}#trail button.cur{background:var(--gold);height:10px}
+#trail button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:33vh;bottom:8vh;overflow:hidden}
+ .qc{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three div{padding:6px 0}
+ #trail{bottom:3vh;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-sky="AIR CADETS"><div class="col"><p class="k">EO M107.04 · 30 min</p><h1>Written in the sky</h1><p>The mission, vision, aim and motto of the cadet program.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-sky="WHY"><div class="col"><p class="k">Why this matters</p><h2>Know what you belong to</h2><p>Every cadet should know the aim and motto of the program.</p><p>They show how cadets can help you grow, as a cadet and as a person.</p></div></section>
+
+<section class="slide" data-id="mission" data-sky="MISSION" data-steps="3"><div class="col"><p class="k">1 · The mission · 5 min</p><p class="st">The mission of the cadet program is <span data-s="1">to contribute to the development and preparation of youth for the transition to adulthood</span>, <span data-s="2">enabling them to meet the challenges of modern society</span>, <span data-s="3">through a dynamic, community-based program</span>.</p></div></section>
+<section class="slide" data-id="qm" data-sky="YOU"><div class="col"><p class="k">Check</p><h2>What does the mission mean to you?</h2><p>In your own words: how could cadets help get you ready for adulthood?</p><p class="s">There's no wrong answer. Hear from a few cadets.</p></div></section>
+<section class="slide" data-id="vision" data-sky="VISION" data-steps="3"><div class="col"><p class="k">2 · The vision · 5 min</p><p class="st">The vision of the cadet program is <span data-s="1">a relevant, credible and proactive youth development organization</span>, offering the program of choice for Canada's youth, <span data-s="2">preparing them to become the leaders of tomorrow</span> through a set of <span data-s="3">fun, challenging, well organized and safe activities</span>.</p></div></section>
+<section class="slide" data-id="qv" data-sky="TOMORROW"><div class="col"><p class="k">Check</p><h2>What does the vision mean to you?</h2><p>Which part matters most to you: fun, challenging, well organized, or safe?</p></div></section>
+
+<section class="slide" data-id="aim" data-sky="AIM" data-steps="3"><div class="col"><p class="k">3 · The aim · 10 min</p><h2>Three parts</h2><div class="three"><div data-s="1"><b>Citizenship and leadership</b>Develop in youth the attributes of good citizenship and leadership.</div><div data-s="2"><b>Physical fitness</b>Promote physical fitness.</div><div data-s="3"><b>Sea, land and air</b>Stimulate the interest of youth in the sea, land and air activities of the Canadian Forces.</div></div></div></section>
+<section class="slide" data-id="lead" data-sky="LEAD"><div class="col"><p class="k">Aim · Part 1</p><h2>Good citizens and leaders</h2><p><b>Citizenship and community service</b> help you value being part of your communities: cadet, local, regional, provincial, national and global. Your involvement makes local communities stronger.</p><p><b>Leadership</b> activities build people skills, and teach you to take responsibility as a team member, leader and coach, and to act ethically and responsibly.</p></div></section>
+<section class="slide" data-id="fit" data-sky="FIT"><div class="col"><p class="k">Aim · Part 2</p><h2>Physical fitness</h2><p>You learn the benefits of fitness and a healthy lifestyle.</p><p>Together with regular fitness activities, that builds positive attitudes and <b>resiliency</b>, so you can meet challenges.</p></div></section>
+<section class="slide" data-id="sla" data-sky="SEA LAND AIR"><div class="col"><p class="k">Aim · Part 3</p><h2>Sea, land and air</h2><p>Cadets are introduced to the sea, land and air activities of the Canadian Forces, and build skills by meeting their CF community.</p><p>The program also connects you with civilian <b>maritime, adventure and aviation</b> communities. This is what makes sea, army and air cadets unique, and different from other youth programs.</p></div></section>
+<section class="slide" data-id="qa" data-sky="AIM"><div class="col"><ol class="qc">
+ <li><span class="q">What is the aim of the cadet program?</span><div class="ans" data-s="1"><span>Develop citizenship and leadership, promote physical fitness, and stimulate interest in the sea, land and air activities of the CF.</span></div></li>
+ <li><span class="q">How does it develop good citizens and leaders?</span><div class="ans" data-s="2"><span>Through citizenship and community service activities, and leadership activities.</span></div></li>
+ <li><span class="q">How does it promote physical fitness?</span><div class="ans" data-s="3"><span>By teaching the benefits of fitness and a healthy lifestyle, with regular fitness activities.</span></div></li>
+ <li><span class="q">How does it stimulate interest in sea, land and air activities?</span><div class="ans" data-s="4"><span>By introducing cadets to their CF community and to civilian maritime, adventure and aviation communities.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="motto" data-sky="LEARN|SERVE|ADVANCE" data-steps="3"><div class="col"><p class="k">4 · The motto · 5 min</p><h2>To Learn · To Serve · To Advance</h2><div class="three"><div data-s="1"><b>To Learn</b>You learn new things from qualified people from many fields of expertise.</div><div data-s="2"><b>To Serve</b>You learn how to serve in your community and in your squadron.</div><div data-s="3"><b>To Advance</b>You move up through the program by gaining knowledge, then passing it on to other cadets.</div></div></div></section>
+<section class="slide" data-id="qmo" data-sky="MOTTO"><div class="col"><ol class="qc">
+ <li><span class="q">What is the air cadet motto?</span><div class="ans" data-s="1"><span>To Learn – To Serve – To Advance.</span></div></li>
+ <li><span class="q">What does “To Learn” mean?</span><div class="ans" data-s="2"><span>Learning new things from qualified people in many fields.</span></div></li>
+ <li><span class="q">What does “To Serve” mean?</span><div class="ans" data-s="3"><span>Serving in the community and in your squadron.</span></div></li>
+ <li><span class="q">What does “To Advance” mean?</span><div class="ans" data-s="4"><span>Advancing by gaining knowledge and passing it on to other cadets.</span></div></li></ol><p class="s" style="margin-top:.6em">Each part can mean something different to each cadet.</p></div></section>
+<section class="slide" data-id="end" data-sky="PROUD"><div class="col"><p class="k">Closing</p><h2>Proud to be an air cadet</h2><p>The aim and motto show what it means to be an air cadet, and give you a reason to be proud of belonging.</p></div></section>
+
+<nav id="trail" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+/* sample a word into smoke points (normalized to 0..1 width) */
+const cache={};
+function sample(word){if(cache[word])return cache[word];const oc=document.createElement('canvas'),H=140;const cx=oc.getContext('2d');cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;const W=Math.ceil(cx.measureText(word).width)+20;oc.width=W;oc.height=H*1.2;
+ cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;cx.fillStyle='#000';cx.textBaseline='middle';cx.fillText(word,10,H*.62);const d=cx.getImageData(0,0,W,oc.height).data,pts=[],st=7;
+ for(let x=0;x<W;x+=st)for(let y=0;y<oc.height;y+=st){if(d[(y*W+x)*4+3]>120)pts.push({x:x/W,y:(y/oc.height),j:random()})}
+ const r={pts,aspect:W/oc.height};cache[word]=r;return r}
+let T=0,E=0,word='',wordT=0;
+function sky(){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1f2260');gr.addColorStop(.45,'#5b3a86');gr.addColorStop(.75,'#c4587a');gr.addColorStop(1,'#f3a45c');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ /* sun low on the horizon */const sx=w*.82,sy=h*1.02;const sg=g.createRadialGradient(sx,sy,0,sx,sy,h*.5);sg.addColorStop(0,'rgba(255,220,150,.75)');sg.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=sg;g.fillRect(0,0,w,h);
+ for(let i=0;i<60;i++){const a=clamp(.6-(i*13%100)/100);g.fillStyle=`rgba(255,255,255,${a*.6})`;g.fillRect((i*211)%w,(i*67)%(h*.35),1.5,1.5)}}
+function plane(x,y,s,a){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#fff';g.beginPath();g.moveTo(s,0);g.lineTo(-s*.6,-s*.18);g.lineTo(-s*.7,0);g.lineTo(-s*.6,s*.18);g.closePath();g.fill();
+ g.beginPath();g.moveTo(s*.1,0);g.lineTo(-s*.25,-s*.75);g.lineTo(-s*.4,-s*.75);g.lineTo(-s*.25,0);g.lineTo(-s*.4,s*.75);g.lineTo(-s*.25,s*.75);g.closePath();g.fill();
+ g.beginPath();g.moveTo(-s*.55,0);g.lineTo(-s*.8,-s*.32);g.lineTo(-s*.88,-s*.32);g.lineTo(-s*.78,0);g.lineTo(-s*.88,s*.32);g.lineTo(-s*.8,s*.32);g.closePath();g.fill();g.restore()}
+function write(text,t){const lines=text.split('|');let ax,ay,aw,ah;if(wide){ax=w*.05;aw=w*.9;ay=h*.05;ah=h*.36}else{ax=w*.05;aw=w*.9;ay=h*.04;ah=h*.25}
+ const lh=ah/lines.length;let total=0;const L=lines.map(l=>{const s=sample(l);const hh=min(lh*.95,aw/s.aspect),ww=hh*s.aspect;return{s,ww,hh}});
+ const dur=RM?0:2.4;let px=ax,py=ay+ah*.5,pa=0,drew=false;
+ L.forEach((o,li)=>{const ox=ax+(aw-o.ww)/2+(lines.length>1?(li-1)*aw*.0:0),oy=ay+li*lh+(lh-o.hh)/2;const t0=li*dur,k=dur?clamp((t-t0)/dur):1;
+  const r=max(3,o.hh*.045);for(const p of o.s.pts){if(p.x>k)continue;const age=dur?(t-t0-p.x*dur):9,drift=min(age,8)*.9;
+   const x=ox+p.x*o.ww+sin(p.j*9+age*.3)*drift*.6,y=oy+p.y*o.hh-drift*.5,rr=r*(1+min(age,6)*.12)*(.8+p.j*.5);
+   g.globalAlpha=clamp(.55-min(age,20)*.012)*clamp(age*3);g.fillStyle='#fff';g.beginPath();g.arc(x,y,rr,0,TAU);g.fill()}
+  g.globalAlpha=1;if(k>0&&k<1){px=ox+k*o.ww;py=oy+o.hh*(.5+.38*sin(k*o.s.pts.length*.02));pa=0;drew=true}});
+ if(drew)plane(px+14,py,max(14,ah*.07),pa);
+ else if(t<.3)plane(ax+(t/.3)*20,ay+ah*.5,max(14,ah*.07),0);
+ else{const k=clamp((t-L.length*dur)/2.2);if(k<1)plane(ax+aw*(.5+k*.6)+L[L.length-1].ww/2*0,ay+ah*(.5-k*.5),max(14,ah*.07)*(1-k*.4),-k*.5)}}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);sky();
+ const sec=secs[Deck.i];let text=sec.dataset.sky||'';
+ if(sec.dataset.id==='motto'){text=['TO LEARN','LEARN','SERVE','ADVANCE'][Deck.step]||'ADVANCE';if(Deck.step===0)text='MOTTO'}
+ if(text!==word){word=text;wordT=T}
+ g.font='700 10px "Barlow Condensed",sans-serif';write(word,T-wordT);
+ requestAnimationFrame(frame)}
+const tr=document.getElementById('trail');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tr.appendChild(b)});
+Deck.init({onChange(i){[...tr.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+document.fonts.ready.then(()=>{for(const k in cache)delete cache[k]});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
