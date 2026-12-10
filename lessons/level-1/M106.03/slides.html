@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Study: Apply Basic Marksmanship Techniques</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M106.03, apply basic marksmanship techniques. A motion study of the marksman, shown as numbered frames on a measured grid: the prone position, holding, aiming, loading and firing on the command Relay, load, commence firing, and unloading on Relay, unload and prepare for inspection. Dry fire only.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a coach beside the mat. Short, physical instructions: put this here, keep that straight.
+   IDEA: a 19th-century motion study. The marksman's skills are broken into numbered frames, photographed against a measured grid, so every step can be seen and copied.
+   PICTURE: a black plate with a white measuring grid, drawn in chalk-white lines: an overhead and side view of the prone marksman, the sights seen through the eye, and the rifle moving frame by frame through loading, firing and unloading. RSO commands appear as red title cards.
+   COLOUR and TYPE: warm card mount, near-black plate, chalk white lines, range-flag red for commands and the step in motion, brass for measurements. Barlow Condensed for frame numbers and commands, Barlow for steps.
+   LAYOUT: steps on the mount at left; the plate at right; a strip of frame numbers along the bottom is the navigation. */
+:root{--mount:#d9d1c0;--ink:#1b1714;--plate:#141311;--chalk:#f1ece0;--red:#cf2a1f;--brass:#c79a3b;--mute:#6d6356}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mount);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:7vh;bottom:13vh;width:min(37vw,600px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateX(-10px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .5s .15s,transform .5s .15s}
+.fr{margin:0 0 .7em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.fr b{color:var(--red);font-weight:700}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(54px,min(7.4vw,13vh),128px);text-transform:uppercase}h2{font-size:clamp(32px,min(4vw,7vh),66px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.75vw,3.1vh),26px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:600}
+.st{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:clamp(3px,.8vh,9px);font-size:clamp(15px,min(1.5vw,2.75vh),23px)}
+.st li{position:relative;padding-left:2.3em;transition:opacity .35s,color .35s}
+.st li::before{content:attr(data-n);position:absolute;left:0;top:.1em;width:1.7em;text-align:center;font:700 .82em/1.45 "Barlow Condensed",sans-serif;background:var(--ink);color:var(--mount)}
+.st[data-steps] li{opacity:.38}.st[data-steps] li.in{opacity:1}
+.st li.now::before{background:var(--red);color:#fff}
+.dot{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:clamp(16px,min(1.6vw,2.9vh),24px)}
+.dot li{padding-left:1.1em;position:relative}.dot li::before{content:"";position:absolute;left:0;top:.5em;width:.45em;height:.45em;background:var(--ink)}
+.dot[data-steps] li{opacity:.38;transition:opacity .35s}.dot[data-steps] li.in{opacity:1}
+.card{position:absolute;inset:0;display:grid;place-items:center;padding:0 6vw}
+.card>div{background:var(--red);color:#fff;padding:clamp(26px,5vh,60px) clamp(26px,5vw,70px);max-width:1100px;opacity:0;transform:scaleX(.96);transition:opacity .2s,transform .2s}
+.slide.on .card>div{opacity:1;transform:none;transition:opacity .5s .1s,transform .6s .1s}
+.card .fr{color:rgba(255,255,255,.75)}.card h1{font-size:clamp(46px,min(8vw,14vh),140px);text-transform:none;margin:0}
+.card p{margin:.7em 0 0;font-size:clamp(17px,min(1.8vw,3.2vh),28px)}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:2px solid var(--ink);padding-top:10px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--red)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.6vw,2.8vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.tag{display:inline-block;margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--mount);padding:6px 12px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#strip{position:fixed;left:4.5vw;right:4.5vw;bottom:3.6vh;display:flex;gap:3px;z-index:5;align-items:stretch}
+#strip button{appearance:none;border:0;flex:1;max-width:46px;height:26px;padding:0;background:var(--plate);color:#8c8577;font:700 11px "Barlow Condensed",sans-serif;cursor:pointer}
+#strip button.done{color:var(--chalk)}#strip button.cur{background:var(--red);color:#fff}
+#strip button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:9vh;max-height:56vh;overflow:hidden}
+ .st{gap:2px}#strip{bottom:2.6vh;gap:2px}#strip button{height:18px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){.col>*,.card>div{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="fr">EO M106.03 · Plate 1</p><h1>Motion study</h1><p>Apply basic marksmanship techniques, one frame at a time.</p><p class="s">Dry fire only. No pellets in this lesson.</p><span class="tag">Powered by FSgt Chanchalani</span></div></section>
+<section class="slide" data-id="review"><div class="col"><p class="fr">Review · M106.02</p><h2>Before we start</h2><ol class="qc">
+ <li><span class="q">Why do we do individual safety precautions?</span><div class="ans" data-s="1"><span>To confirm a rifle is safe.</span></div></li>
+ <li><span class="q">What does the safety catch do?</span><div class="ans" data-s="2"><span>It stops the rifle from firing by locking the trigger in place.</span></div></li></ol></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="fr">Introduction</p><h2>All four, together</h2><p>Position, hold, aim, fire. These skills work <b>in harmony</b>.</p><p>Getting better at one while ignoring another will not give the best results.</p><p style="margin-top:.6em"><b>Practice makes perfect.</b></p></div></section>
+
+<section class="slide" data-id="prone" data-steps="4"><div class="col"><p class="fr"><b>Frame 1</b> · The prone position · 5 min</p><h2>Find a comfortable position</h2><p>Lie flat, <b>directly behind the rifle</b>, with a very slight angle between your body and the rifle, in line with the target.</p><p class="s">The prone position is the most stable firing position. Your position should be:</p><ul class="dot" data-steps="4"><li data-s="1">natural</li><li data-s="2">without strain</li><li data-s="3">comfortable</li><li data-s="4">stable</li></ul></div></section>
+<section class="slide" data-id="stable" data-steps="6"><div class="col"><p class="fr"><b>Frame 1</b> · Seen from above</p><h2>What makes it stable</h2><ol class="st" data-steps="6">
+ <li data-n="1" data-s="1">Your <b>body</b> forms an angle with the line of sight.</li>
+ <li data-n="2" data-s="2">Your <b>spine</b> stays straight.</li>
+ <li data-n="3" data-s="3">Your <b>left leg</b> is parallel with your spine.</li>
+ <li data-n="4" data-s="4">Your <b>right foot</b> turns out and points to the right.</li>
+ <li data-n="5" data-s="5">Your <b>left foot</b> is straight or points to the right.</li>
+ <li data-n="6" data-s="6">Your <b>right knee</b> forms an angle with your left leg.</li></ol><p class="s" style="margin-top:auto">Half the group copies you, half watches. Then swap.</p></div></section>
+
+<section class="slide" data-id="hold" data-steps="8"><div class="col"><p class="fr"><b>Frame 2</b> · Holding the rifle · 5 min</p><h2>Hold it still, stay relaxed</h2><ol class="st" data-steps="8">
+ <li data-n="1" data-s="1"><b>Left elbow</b> slightly to the left of the rifle.</li>
+ <li data-n="2" data-s="2"><b>Left hand</b> rests firmly against the sling swivel. Fingers relaxed, not gripping the fore end.</li>
+ <li data-n="3" data-s="3"><b>Right hand</b> grips the small of the butt lightly, with constant pressure.</li>
+ <li data-n="4" data-s="4"><b>Right thumb</b> on the stock behind the rear sight, or around the small of the butt.</li>
+ <li data-n="5" data-s="5"><b>Right elbow</b> rests where it falls: not too close, not too far.</li>
+ <li data-n="6" data-s="6"><b>Shoulders</b> straight, at right angles to the spine.</li>
+ <li data-n="7" data-s="7"><b>Butt plate</b> firmly in the hollow of the right shoulder.</li>
+ <li data-n="8" data-s="8"><b>Head</b> rests comfortably on the butt and stays straight.</li></ol></div></section>
+
+<section class="slide" data-id="align" data-steps="3"><div class="col"><p class="fr"><b>Frame 3</b> · Aiming · 5 min</p><h2>Sight alignment</h2><p>Line up three things: your <b>eye</b>, the <b>rear sight</b> and the <b>front sight</b>.</p><ul class="dot" data-steps="3"><li data-s="1">Bring your eye <b>5 to 15 cm</b> from the rear sight. You can see all of the front sight through the small hole.</li><li data-s="2">Centre the front sight tube in the rear sight.</li><li data-s="3">You see light all around the tube. This is the <b>line of white</b>.</li></ul></div></section>
+<section class="slide" data-id="picture" data-steps="2"><div class="col"><p class="fr"><b>Frame 3</b> · Aiming</p><h2>Sight picture</h2><p>Now add the <b>bull's-eye</b> in the innermost ring.</p><p>Keep the sight alignment while the bull stays <b>centred</b> in the front sight.</p><ul class="dot" data-steps="2" style="margin-top:.6em"><li data-s="1">Aiming starts with a <b>comfortable position</b>…</li><li data-s="2">…and your <b>body lined up</b> with the target.</li></ul></div></section>
+<section class="slide" data-id="q1"><div class="col"><p class="fr">Check · Aiming</p><ol class="qc">
+ <li><span class="q">What are the two critical elements of aiming?</span><div class="ans" data-s="1"><span>A comfortable position, and your body lined up with the target.</span></div></li>
+ <li><span class="q">Sight alignment is made of which three things?</span><div class="ans" data-s="2"><span>The eye, the rear sight and the front sight.</span></div></li>
+ <li><span class="q">What is added to the innermost ring for a sight picture?</span><div class="ans" data-s="3"><span>A bull's-eye.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="cmdLoad"><div class="card"><div><p class="fr">Frame 4 · RSO command · 15 min · Dry fire</p><h1>“Relay, load, commence firing”</h1><p>Watch the whole skill, then each step. Then you try it.</p></div></div></section>
+<section class="slide" data-id="load" data-steps="6"><div class="col"><p class="fr"><b>Frame 4</b> · On “Relay load”</p><h2>Loading</h2><ol class="st" data-steps="6">
+ <li data-n="1" data-s="1">Pick up the rifle with the <b>left hand</b>.</li>
+ <li data-n="2" data-s="2">Make sure the <b>safety catch is ON</b>.</li>
+ <li data-n="3" data-s="3"><b>Pump</b> the rifle. Pause <b>3 seconds</b> with the pump handle fully extended.</li>
+ <li data-n="4" data-s="4">Bring the pump handle back to <b>closed</b>.</li>
+ <li data-n="5" data-s="5"><b>Simulate loading a pellet</b>, or load a five-pellet clip into the feed track.</li>
+ <li data-n="6" data-s="6"><b>Close the bolt.</b></li></ol></div></section>
+<section class="slide" data-id="pump" data-steps="3"><div class="col"><p class="fr"><b>Frame 4</b> · Pumping</p><h2>Three ways to pump</h2><ul class="dot" data-steps="3">
+ <li data-s="1"><b>Option 1.</b> Right hand on the pistol grip, left hand on the pump handle. Push down to fully extended, wait a few seconds, bring it back to the stock. The rifle stays still and points at the targets.</li>
+ <li data-s="2"><b>Option 2.</b> Same, with the butt under your right arm or shoulder for support. The rifle always points at the targets.</li>
+ <li data-s="3"><b>Option 3.</b> Point the rifle in a safe direction and ask a coach to pump it. Last resort only.</li></ul><p style="margin-top:.7em"><b style="color:var(--red)">Pump only once per shot.</b> The rifle is built for the pressure of one pump stroke.</p></div></section>
+<section class="slide" data-id="fire" data-steps="7"><div class="col"><p class="fr"><b>Frame 5</b> · On “Fire”</p><h2>Firing</h2><ol class="st" data-steps="7">
+ <li data-n="1" data-s="1">When the RSO gives the command, put the <b>safety catch OFF</b>.</li>
+ <li data-n="2" data-s="2"><b>Aim</b> at the target.</li>
+ <li data-n="3" data-s="3"><b>Squeeze</b> the trigger.</li>
+ <li data-n="4" data-s="4">Open the bolt, pump, re-load, aim and fire.</li>
+ <li data-n="5" data-s="5">Repeat step 4 until firing is complete.</li>
+ <li data-n="6" data-s="6">When done: <b>safety catch ON</b>, open the bolt, partially open the pump lever.</li>
+ <li data-n="7" data-s="7"><b>Lay the rifle down.</b></li></ol></div></section>
+
+<section class="slide" data-id="cmdUnload"><div class="card"><div><p class="fr">Frame 6 · RSO command · 20 min · Dry fire</p><h1>“Relay, unload and prepare for inspection”</h1><p>Thirteen steps. Watch, then copy each one.</p></div></div></section>
+<section class="slide" data-id="un1" data-steps="7"><div class="col"><p class="fr"><b>Frame 6</b> · Unloading · 1 to 7</p><h2>Unload</h2><ol class="st" data-steps="7">
+ <li data-n="1" data-s="1">Pick up the air rifle.</li>
+ <li data-n="2" data-s="2">Remove the five-pellet clip (if used).</li>
+ <li data-n="3" data-s="3">Pump the rifle: hold <b>3 seconds</b>, then close.</li>
+ <li data-n="4" data-s="4">Move the bolt forward. <b>Do not insert a pellet.</b></li>
+ <li data-n="5" data-s="5">Put the safety catch <b>OFF</b>.</li>
+ <li data-n="6" data-s="6">Aim the rifle at the target.</li>
+ <li data-n="7" data-s="7">Squeeze the trigger.</li></ol></div></section>
+<section class="slide" data-id="un2" data-steps="6"><div class="col"><p class="fr"><b>Frame 6</b> · Prepare for inspection · 8 to 13</p><h2>Prepare for inspection</h2><ol class="st" data-steps="6">
+ <li data-n="8" data-s="1">Open the bolt.</li>
+ <li data-n="9" data-s="2">Put the safety catch <b>ON</b>.</li>
+ <li data-n="10" data-s="3">Open the pump lever <b>5 to 8 cm</b>.</li>
+ <li data-n="11" data-s="4">Rifle on the shoulder, <b>muzzle pointed down range</b>.</li>
+ <li data-n="12" data-s="5"><b>Wait</b> to be cleared by the RSO.</li>
+ <li data-n="13" data-s="6">Lay the rifle down.</li></ol></div></section>
+
+<section class="slide" data-id="confirm"><div class="col"><p class="fr">End of lesson check</p><h2>Run the whole study</h2><p>Split into two groups, or as many groups as there are rifles.</p><p>One group does <b>every frame</b>: position, hold, aim, load, fire, unload. The other group watches.</p><p><b>Then swap.</b></p></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="fr">Final plate</p><h2>Comfort first</h2><p>The first principle of marksmanship is a <b>comfortable firing position</b>. It lets you fire safely and with much better results.</p><p class="s">You will be tested on these skills in the air rifle handling test.</p></div></section>
+
+<nav id="strip" aria-label="Frames"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,abs,min,max,floor,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
+const CH='#f1ece0',RED='#cf2a1f',BR='#c79a3b',DIM='rgba(241,236,224,.32)',MOUNT='#d9d1c0',PL='#141311';
+let T=0,E=0,px,py,pw,ph;
+/* ---------- plate ---------- */
+function plateRect(){if(wide){px=w*.47;py=h*.07;pw=w*.49;ph=h*.8}else{px=w*.05;py=h*.04;pw=w*.9;ph=h*.33}}
+function plate(label){g.fillStyle=PL;g.fillRect(px,py,pw,ph);
+ const step=max(18,min(pw,ph)/12);g.lineWidth=1;g.strokeStyle='rgba(241,236,224,.09)';g.beginPath();
+ for(let x=px+step;x<px+pw;x+=step){g.moveTo(x,py);g.lineTo(x,py+ph)}for(let y=py+step;y<py+ph;y+=step){g.moveTo(px,y);g.lineTo(px+pw,y)}g.stroke();
+ g.font='600 10px "Barlow Condensed",sans-serif';g.fillStyle='rgba(241,236,224,.3)';g.textAlign='center';g.textBaseline='top';let k=1;for(let x=px+step;x<px+pw-4;x+=step)g.fillText(k++,x,py+4);
+ if(label){g.font='700 13px "Barlow Condensed",sans-serif';g.fillStyle=CH;g.textAlign='left';g.textBaseline='bottom';g.fillText(label.toUpperCase(),px+10,py+ph-8)}}
+function txt(s,x,y,sz,c=CH,al='center',bl='middle',wt=600){g.font=`${wt} ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline=bl;g.fillText(s,x,y)}
+function line(pts,c=CH,lw=2){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.stroke()}
+function callout(x,y,tx,ty,label,on,sz){const c=on?RED:DIM;g.fillStyle=c;g.beginPath();g.arc(x,y,on?5:3.5,0,TAU);g.fill();line([[x,y],[tx,ty]],c,on?2:1);
+ g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(label).width+12,al=tx>=x?'left':'right',bx=al==='left'?tx:tx-tw;
+ g.fillStyle=on?RED:'rgba(20,19,17,.9)';g.fillRect(bx,ty-sz*.75,tw,sz*1.5);g.strokeStyle=on?RED:DIM;g.lineWidth=1;g.strokeRect(bx+.5,ty-sz*.75+.5,tw-1,sz*1.5-1);txt(label,bx+6,ty+1,sz,on?'#fff':'rgba(241,236,224,.6)','left')}
+/* ---------- rifle (white line drawing; units, muzzle +x) ---------- */
+function rifle(cx,cy,S,ang,v){g.save();g.translate(cx,cy);g.rotate(ang);const X=a=>a*S,Y=a=>a*S;
+ const P=(p,fill)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.fillStyle=fill||PL;g.fill();g.strokeStyle=CH;g.lineWidth=1.6;g.stroke()};
+ const R=(x,y,a,b,f)=>P([[x,y],[x+a,y],[x+a,y+b],[x,y+b]],f);
+ g.translate(-36*S,0);
+ /* pump lever pivots at the fore end tip; partly open ~.16 rad, fully extended ~.62 */
+ g.save();g.translate(X(72),Y(5.2));g.rotate(-v.pump);g.beginPath();g.rect(-31*S,-.4*S,31*S,1.8*S);g.fillStyle=v.pump>.4?'rgba(207,42,31,.35)':PL;g.fill();g.strokeStyle=v.pump>.4?RED:CH;g.lineWidth=1.6;g.stroke();g.restore();
+ P([[0,-5],[2,-5],[27,-3.4],[29,-2.4],[31,4],[30.5,12],[26.5,12],[25,7],[20,5.6],[10,7],[2,10],[0,10]]);
+ P([[29,-2.4],[31,-4.4],[46,-4.4],[46,1.2],[73,1.2],[73,3.4],[71,4.6],[33,4.6],[30.5,3]]);
+ g.beginPath();g.moveTo(X(32.6),Y(4.6));g.quadraticCurveTo(X(32.2),Y(10.4),X(36),Y(10.4));g.lineTo(X(40.5),Y(10.4));g.quadraticCurveTo(X(41.4),Y(7),X(40.4),Y(4.6));g.strokeStyle=CH;g.lineWidth=1.6;g.stroke();
+ g.save();g.translate(X(35.6),Y(4.6));g.rotate(-v.trig*.35);P([[.4,0],[1.2,2.4],[0,4],[-.5,3.6],[.3,2.4],[-.3,0]].map(q=>[q[0]+35.6,q[1]+4.6].map((n,i)=>n)).map(q=>[q[0]-35.6,q[1]-4.6]),CH);g.restore();
+ R(38.2,5.2,1.8,1.8,'#000');if(!v.catchOn)R(37.4,5.2,.8,1.8,RED);
+ R(46,-3.6,42,2.8);R(88,-4.4,10,4.4);R(91.5,-10,5,5.6);R(32.5,-12,5,6.4);R(40.5,-4.4,4,1.4,'#000');
+ if(v.clip>.02){g.globalAlpha=clamp(v.clip);R(40.8,-9.2+(1-v.clip)*-4,3.4,4.8,BR);g.globalAlpha=1}
+ if(v.pellet>.02){g.globalAlpha=clamp(v.pellet);g.fillStyle=BR;g.beginPath();g.arc(X(42.5),Y(-3.7),.9*S,0,TAU);g.fill();g.globalAlpha=1}
+ const bo=v.bolt*4.5;R(33-bo,-6.2,7,1.8,'#2a2723');g.beginPath();g.moveTo(X(36.5-bo),Y(-6.2));g.lineTo(X(36.5-bo),Y(-9));g.strokeStyle=CH;g.lineWidth=2;g.stroke();g.beginPath();g.arc(X(36.5-bo),Y(-9.8),.9*S,0,TAU);g.fillStyle=CH;g.fill();
+ g.restore()}
+/* ---------- target ---------- */
+function target(x,y,r,bull=1){g.fillStyle=CH;g.fillRect(x-r*1.25,y-r*1.25,r*2.5,r*2.5);for(let i=5;i>=1;i--){g.beginPath();g.arc(x,y,r*i/5,0,TAU);g.fillStyle=i<=3*bull?'#141311':CH;g.fill();g.strokeStyle=i<=3*bull?CH:'#141311';g.lineWidth=1;g.stroke()}}
+/* ---------- overhead marksman ---------- */
+function limb(pts,wd,hl){line(pts,hl?RED:CH,wd+3);line(pts,hl?'#4a1712':'#2b2823',wd)}
+function overhead(cx,cy,S,step){const X=a=>cx+(a+11)*S,Y=a=>cy+(a+6)*S,on=k=>step===k,seen=k=>step>=k,sz=max(11,S*2.3),P=p=>[X(p[0]),Y(p[1])];
+ const ang=.2,d=[cos(PI+ang),sin(PI+ang)],r=[d[1],-d[0]],add=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k];
+ const N=[-4,-4.4],H=add(N,d,24),ls=add(N,r,-6.5),rs=add(N,r,6.5);
+ /* line of sight and target */
+ g.setLineDash([6,6]);line([P([-6,0]),P([41,0])],on(1)?RED:DIM,1.5);g.setLineDash([]);target(X(46),Y(0),S*4.4,1);
+ /* spine extended to meet the line of sight */
+ const meet=add(N,d,N[1]/d[1]);if(seen(1)){g.setLineDash([3,5]);line([P(N),P(meet)],on(1)?RED:DIM,1.2);g.setLineDash([]);g.beginPath();g.arc(X(meet[0]),Y(0),S*12,PI,PI+ang,false);g.strokeStyle=on(1)?RED:DIM;g.lineWidth=on(1)?2.6:1.2;g.stroke()}
+ /* legs */
+ const lh=add(H,r,-2.4),lf=add(lh,d,26),rh=add(H,r,2.4),rk=add(add(rh,d,12),r,8),rf=add(add(rk,d,13),r,1.5);
+ limb([P(lh),P(lf)],S*3.4,on(3));limb([P(lf),P(add(add(lf,d,3),r,1.5))],S*2.4,on(5));
+ limb([P(rh),P(rk),P(rf)],S*3.4,on(6));limb([P(rf),P(add(add(rf,r,4),d,.5))],S*2.4,on(4));
+ /* torso */
+ g.beginPath();[add(N,r,-6.5),add(N,r,6.5),add(H,r,4.6),add(H,r,-4.6)].forEach((p,i)=>i?g.lineTo(...P(p)):g.moveTo(...P(p)));g.closePath();g.fillStyle='#2b2823';g.fill();g.strokeStyle=CH;g.lineWidth=2;g.stroke();
+ if(seen(2))line([P(N),P(H)],on(2)?RED:DIM,on(2)?3:1.2);
+ /* rifle and arms */
+ line([P([-5,0]),P([30,0])],CH,max(3,S*1.3));
+ limb([P(ls),P([6,-8]),P([14,-.8])],S*2.5,false);limb([P(rs),P([-1,8]),P([3,.8])],S*2.5,false);
+ g.beginPath();g.arc(...P(add(N,d,-3.2)),S*3.3,0,TAU);g.fillStyle='#2b2823';g.fill();g.strokeStyle=CH;g.lineWidth=2;g.stroke();
+ const fe=add(add(rf,r,4),d,.5);
+ const L=[[1,[meet[0]-12*cos(ang/2),-12*sin(ang/2)],[10,12],'ANGLE TO LINE OF SIGHT'],[2,add(N,d,12),[-8,-20],'SPINE STRAIGHT'],[3,add(lh,d,13),[-34,-26],'LEFT LEG PARALLEL'],[4,fe,[-60,12],'RIGHT FOOT OUT'],[5,lf,[-58,-26],'LEFT FOOT'],[6,rk,[-36,12],'RIGHT KNEE ANGLE']];
+ for(const l of L)if(seen(l[0]))callout(X(l[1][0]),Y(l[1][1]),X(l[2][0]),Y(l[2][1]),l[3],on(l[0]),sz)}
+function side(cx,cy,S,step){const X=a=>cx+(a-1)*S,Y=a=>cy+a*S,on=k=>step===k,seen=k=>step>=k,sz=max(11,S*2.3),P=p=>[X(p[0]),Y(p[1])];
+ g.fillStyle='rgba(199,154,59,.22)';g.fillRect(X(-68),Y(14),120*S,2*S);line([P([-68,14]),P([52,14])],BR,1);txt('MAT',X(-66),Y(17.4),max(10,S*1.8),BR,'left');
+ g.setLineDash([5,6]);line([P([20,-9.4]),P([60,-9.4])],DIM,1);g.setLineDash([]);target(X(64),Y(-9.4),S*3.6,1);
+ /* far-side leg and left arm first */
+ limb([P([-30,11]),P([-46,12.4]),P([-63,12.6])],S*3.6,false);
+ limb([P([-2,0]),P([16,13]),P([30,-.8])],S*2.6,on(1)||on(2));
+ /* torso, raised on the elbows */
+ g.beginPath();[[-30,6.4],[-6,-5],[-2,3.2],[-30,13.6]].forEach((p,i)=>i?g.lineTo(...P(p)):g.moveTo(...P(p)));g.closePath();g.fillStyle='#2b2823';g.fill();g.strokeStyle=CH;g.lineWidth=2;g.stroke();
+ limb([P([-30,10.4]),P([-64,12.4])],S*3.8,false);
+ if(on(6))line([P([-6,-5]),P([-2,3.2])],RED,4);
+ rifle(X(18.6),Y(-4),S*.6,0,{catchOn:1,bolt:0,pump:0,trig:0,clip:0,pellet:0});
+ limb([P([-5,1]),P([2,13]),P([13.8,-1.4])],S*2.6,on(3)||on(5));
+ g.beginPath();g.arc(...P([2.4,-9.8]),S*3.4,0,TAU);g.fillStyle='#2b2823';g.fill();g.strokeStyle=on(8)?RED:CH;g.lineWidth=on(8)?3:2;g.stroke();
+ if(on(7)){g.beginPath();g.arc(...P([-2.6,-2]),S*2.4,0,TAU);g.strokeStyle=RED;g.lineWidth=2.5;g.stroke()}
+ if(on(4)){g.beginPath();g.arc(...P([15.8,-6]),S*1.6,0,TAU);g.strokeStyle=RED;g.lineWidth=2.5;g.stroke()}
+ const L=[[1,[16,13],[22,24],'LEFT ELBOW'],[2,[30,-.8],[40,24],'LEFT HAND AT SLING SWIVEL'],[3,[13.8,-1.4],[16,-24],'RIGHT HAND GRIP'],[4,[15.8,-6.6],[36,-24],'RIGHT THUMB'],[5,[2,13],[-4,24],'RIGHT ELBOW'],[6,[-4,-1],[-30,24],'SHOULDERS SQUARE'],[7,[-2.6,-2.2],[-18,-24],'BUTT PLATE IN SHOULDER'],[8,[2.4,-13.2],[0,-24],'HEAD STRAIGHT']];
+ for(const l of L)if(seen(l[0]))callout(X(l[1][0]),Y(l[1][1]),X(l[2][0]),Y(l[2][1]),l[3],on(l[0]),sz)}
+/* ---------- sights ---------- */
+function sights(cx,cy,r,mode,step){/* mode align: step 1 eye line, 2 centred, 3 line of white; picture: bull */
+ const ctr=mode==='picture'?1:sm(0,1,step>=2?1:0);
+ g.save();g.beginPath();g.arc(cx,cy,r,0,TAU);g.fillStyle='rgba(241,236,224,.88)';g.fill();g.clip();
+ const off=(1-vis.centre)*r*.35;
+ if(mode==='picture'){g.beginPath();g.arc(cx,cy,r*.4,0,TAU);g.fillStyle='#141311';g.fill()}
+ g.lineWidth=r*.13;g.strokeStyle='#141311';g.beginPath();g.arc(cx+off,cy-off*.6,r*.68,0,TAU);g.stroke();
+ g.restore();
+ g.lineWidth=r*.16;g.strokeStyle='#2a2723';g.beginPath();g.arc(cx,cy,r+r*.08,0,TAU);g.stroke();
+ const lw=step>=3||mode==='picture';
+ if(lw){g.beginPath();g.arc(cx,cy,r*.76,0,TAU);g.setLineDash([4,5]);g.strokeStyle=RED;g.lineWidth=1.5;g.stroke();g.setLineDash([]);
+  if(r>70)callout(cx+r*.53,cy-r*.53,cx+r*1.15,cy-r*.95,'LINE OF WHITE',mode==='align',max(11,r*.11))}
+ if(mode==='picture'&&r>70)callout(cx-r*.2,cy+r*.25,cx-r*1.2,cy+r*.95,"BULL CENTRED",true,max(11,r*.11))}
+function eyeLine(x0,y,len,step){const sz=max(11,len*.035),on=k=>step===k;
+ g.beginPath();g.ellipse(x0,y,len*.03,len*.02,0,0,TAU);g.strokeStyle=CH;g.lineWidth=1.6;g.stroke();g.beginPath();g.arc(x0+len*.006,y,len*.008,0,TAU);g.fillStyle=CH;g.fill();
+ const rs=x0+len*.22,fs=x0+len*.92;g.strokeStyle=CH;g.lineWidth=2;g.strokeRect(rs-3,y-len*.05,6,len*.1);g.strokeRect(fs-len*.03,y-len*.04,len*.06,len*.08);
+ g.setLineDash([5,5]);line([[x0,y],[x0+len,y]],step>=1?RED:DIM,1.5);g.setLineDash([]);
+ txt('EYE',x0,y+len*.07,sz,CH);txt('REAR SIGHT',rs,y+len*.09,sz,CH);txt('FRONT SIGHT',fs,y+len*.09,sz,CH);
+ if(step===1){g.strokeStyle=BR;g.lineWidth=1.5;line([[x0,y-len*.07],[rs,y-len*.07]],BR,1.5);txt('5–15 CM',(x0+rs)/2,y-len*.1,sz,BR)}}
+/* ---------- rifle state machines ---------- */
+const BASE={catchOn:1,bolt:1,pump:.16,trig:0,clip:0,pellet:0,pose:0,aim:0,hold3:0,wait:0,cycle:0};
+const LOAD=[{},{pose:1},{catchOn:1,hl:'catch'},{pump:.62,hold3:1},{pump:0,hold3:0},{pellet:1},{bolt:0,pellet:0}];
+const FIRE0={catchOn:1,bolt:0,pump:0,pose:1};
+const FIRE=[{},{catchOn:0,hl:'catch'},{aim:1},{trig:1},{trig:0,cycle:1},{cycle:2},{cycle:0,catchOn:1,bolt:1,pump:.16,aim:0},{pose:0}];
+const UN0={catchOn:1,bolt:1,pump:.16,pose:0,clip:1};
+const UN=[{},{pose:1},{clip:0},{pump:.62,hold3:1,pumpclose:1},{bolt:0,hold3:0,pumpclose:0,pump:0},{catchOn:0,hl:'catch'},{aim:1},{trig:1},
+ {trig:0,bolt:1,aim:0},{catchOn:1,hl:'catch'},{pump:.16},{pose:2},{wait:1},{wait:0,pose:0}];
+function build(list,base,s){const o={...BASE,...base};for(let i=1;i<=s&&i<list.length;i++){Object.assign(o,list[i]);if(i<s)delete o.hl}if(o.hl&&!list[s]?.hl)delete o.hl;return o}
+function stateFor(id,s){if(id==='load')return build(LOAD,{},s);if(id==='fire')return build(FIRE,FIRE0,s);if(id==='un1')return build(UN,UN0,s);if(id==='un2'){const st=build(UN,UN0,7+s);if(s===0)st.trig=0;return st}
+ if(id==='pump')return{...BASE,pose:s===2?1:1,pump:.62*sm(0,.4,(E%4)/4)*(1-sm(.6,.9,(E%4)/4)),bolt:1};return{...BASE,pose:1,bolt:0,pump:0}}
+const vis={...BASE,centre:0};
+function rifleScene(st){const tx=px+pw*.86,ty=py+ph*.4,tr=min(pw,ph)*.055;
+ /* cycle: open bolt, pump, reload, aim, fire loop */
+ let v={...st};if(st.cycle){const c=(E%5)/5;v.bolt=c<.18?sm(0,.08,c):c<.62?1:1-sm(.55,.62,c);v.pump=c>.15&&c<.5?.62*sm(.15,.25,c)*(1-sm(.38,.48,c)):0;v.pellet=c>.48&&c<.6?1:0;v.trig=c>.82&&c<.9?1:0;v.aim=c>.65?1:0}
+ if(st.pumpclose){const c=(E%5)/5;v.pump=.62*(1-sm(.75,.9,c))}
+ for(const k of['bolt','pump','trig','clip','pellet','pose','aim'])vis[k]+=((v[k]??0)-vis[k])*(RM?1:.12);
+ target(tx,ty,tr,1);txt('TARGET',tx,ty+tr*1.25+12,max(11,tr*.22),DIM);
+ const S=min(pw/150,ph/48),cx=px+pw*.36,matY=py+ph*.78;line([[px+pw*.05,matY+S*14],[px+pw*.7,matY+S*14]],DIM,1);
+ const pose=vis.pose,cy=pose<=1?mix(matY,ty,pose):ty+(pose-1)*S*2,ang=pose<=1?0:-(pose-1)*.16;
+ if(vis.aim>.05){g.setLineDash([6,6]);g.globalAlpha=vis.aim;line([[cx-S*2,cy-S*8],[tx,ty]],RED,1.5);g.setLineDash([]);g.globalAlpha=1}
+ rifle(cx,cy,S,ang,{...vis,catchOn:v.catchOn});
+ if(vis.trig>.5){g.globalAlpha=vis.trig;txt('CLICK',cx+S*2,cy+S*14,max(12,S*3.2),RED,'center','middle',700);g.globalAlpha=1;g.beginPath();g.arc(cx,cy+S*6,S*3,0,TAU);g.strokeStyle=RED;g.lineWidth=2;g.stroke()}
+ if(st.hl==='catch'){const r=S*3.6+sin(E*5)*S*.5;g.beginPath();g.arc(cx+S*3.1,cy+S*6.1,r,0,TAU);g.strokeStyle=RED;g.lineWidth=2;g.stroke();txt(v.catchOn?'SAFETY ON · NO RED':'SAFETY OFF · RED SEEN',cx+S*3.1,cy+S*6.1+r+14,max(12,S*2.6),RED,'center','middle',700)}
+ if(st.hold3){const k=E%5,n=k<3?3-floor(k):0;txt(n?n+' s':'CLOSE',cx-S*8,cy+S*26,max(18,S*6),BR,'center','middle',700);txt('PUMP HANDLE FULLY EXTENDED',cx-S*8,cy+S*31,max(11,S*2.4),BR)}
+ if(st.wait){txt('WAIT FOR THE RSO',px+pw*.5,py+ph*.14,max(16,S*5),RED,'center','middle',700)}
+ if(pose===2||st.pose===2){txt('MUZZLE DOWN RANGE',px+pw*.56,py+ph*.14,max(12,S*3),BR)}}
+/* ---------- title: chronophotograph of a shot ---------- */
+function shotFrames(){const cols=wide?2:4,rows=wide?2:1,gw=(pw-30)/cols,gh=(ph-50)/rows;
+ for(let i=0;i<4;i++){const x=px+15+(i%cols)*gw,y=py+26+floor(i/cols)*gh,fw=gw-8,hh=gh-22;g.strokeStyle=i===floor(E/1.2)%4?RED:DIM;g.lineWidth=1.5;g.strokeRect(x,y,fw,hh);
+  txt('FRAME '+(i+1),x+4,y-8,11,CH,'left');g.save();g.beginPath();g.rect(x,y,fw,hh);g.clip();
+  const rs=min(fw/128,hh/30),cyy=y+hh*.56;target(x+fw-6-4.6*rs,cyy-5*rs,rs*4,1);
+  const st=[{...BASE,bolt:1,pump:.62},{...BASE,bolt:0,pump:0},{...BASE,bolt:0,pump:0,catchOn:0,aim:1},{...BASE,bolt:0,pump:0,catchOn:0,trig:1}][i];
+  if(i>=2){g.setLineDash([4,5]);line([[x+6+33*rs,cyy-9*rs],[x+fw-6-4.6*rs,cyy-5*rs]],RED,1.2);g.setLineDash([])}
+  rifle(x+6+36*rs,cyy,rs,0,st);if(i===3)txt('CLICK',x+6+38*rs,cyy+16*rs,max(11,rs*3.4),RED,'center','middle',700);
+  txt(['PUMP','CLOSE THE BOLT','SAFETY OFF · AIM','SQUEEZE'][i],x+8,y+hh-12,max(10,rs*2.6),DIM,'left');g.restore()}}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=MOUNT;g.fillRect(0,0,w,h);plateRect();
+ const id=ids[Deck.i],s=Deck.step;
+ if(id==='cmdLoad'||id==='cmdUnload'){requestAnimationFrame(frame);return}
+ const lab={title:'Plate 1 · Chronophotograph',review:'Plate 2 · Review',why:'Plate 3 · Four skills',prone:'Frame 1 · Prone, seen from above',stable:'Frame 1 · Prone, seen from above',hold:'Frame 2 · Holding, side view',align:'Frame 3 · Sight alignment',picture:'Frame 3 · Sight picture',q1:'Frame 3 · Sight picture',load:'Frame 4 · Relay load · Dry fire',pump:'Frame 4 · Pumping',fire:'Frame 5 · Fire · Dry fire',un1:'Frame 6 · Unload · Dry fire',un2:'Frame 6 · Prepare for inspection',confirm:'All frames',end:'Final plate'}[id];
+ plate(lab);g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();
+ const U=min(pw/150,ph/60);
+ if(id==='title'||id==='end')shotFrames();
+ else if(id==='why'||id==='confirm'){const n=4,fw=(pw-24)/n,names=['POSITION','HOLD','AIM','FIRE'];for(let i=0;i<n;i++){const x=px+12+i*fw,y=py+ph*.22,hh=ph*.5,lit=id==='confirm'?((E*.8)%4)|0:i;g.strokeStyle=lit===i?RED:DIM;g.lineWidth=lit===i?2:1;g.strokeRect(x+4,y,fw-8,hh);txt(names[i],x+fw/2,y+hh+18,max(12,fw*.1),lit===i?CH:DIM,'center','middle',700);
+  g.save();g.beginPath();g.rect(x+4,y,fw-8,hh);g.clip();const S=min(fw,hh)/60;
+  const k1=min(fw/105,hh/40);if(i===0)overhead(x+fw/2,y+hh/2,k1,0);else if(i===1)side(x+fw/2,y+hh/2,min(fw/120,hh/34),0);else if(i===2){vis.centre=1;sights(x+fw/2,y+hh/2,min(fw,hh)*.3,'picture',3)}else{rifle(x+fw*.5,y+hh*.55,S*.7,0,{...BASE,bolt:0,pump:0,catchOn:0,trig:sin(E*3)>.6?1:0})}g.restore()}}
+ else if(id==='prone'||id==='stable'){const k=min(pw/132,ph/50);overhead(px+pw/2,py+ph*.47,k,id==='prone'?0:s)}
+ else if(id==='hold'){const k=min(pw/138,ph/58);side(px+pw/2,py+ph*.5,k,s)}
+ else if(id==='align'){vis.centre+=((s>=2?1:0)-vis.centre)*(RM?1:.08);eyeLine(px+pw*.08,py+ph*.2,pw*.84,s);sights(px+pw*.5,py+ph*.62,min(pw,ph)*.22,'align',s)}
+ else if(id==='picture'||id==='q1'){vis.centre=1;sights(px+pw*.5,py+ph*.5,min(pw,ph)*.3,'picture',3)}
+ else if(id==='review'){rifleScene({...BASE,pose:1,bolt:1,pump:.16,catchOn:1,hl:'catch'})}
+ else rifleScene(stateFor(id,s));
+ g.restore();
+ /* mark the current list item */
+ document.querySelectorAll('.slide.on .st li').forEach(li=>li.classList.toggle('now',+li.dataset.s===s));
+ requestAnimationFrame(frame)}
+const sb=document.getElementById('strip');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};sb.appendChild(b)});
+Deck.init({onChange(i){[...sb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});const st=stateFor(ids[i],Deck.step);if(RM)Object.assign(vis,st)}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tight Group</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M106.03, apply basic marksmanship techniques. Each team has a paper target on a measured plate; right answers put shots in the bull, wrong answers throw flyers. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a coach on the firing point: short and calm.
+   IDEA: the lesson's motion-study plates become each team's target card. Shoot a tight group.
+   PICTURE: each team has a paper target pinned on a black measured plate; a right answer puts a shot hole in the bull, a wrong answer throws a flyer into the white; the group is measured as it tightens.
+   COLOUR and TYPE: warm card mount, near-black plate, chalk white, range-flag red for hits and the active team, brass for measurements. Barlow Condensed for frame numbers, Barlow for questions.
+   LAYOUT: question and answers on the left; the team plates on the right; on a phone the plates sit between the question and the answers. */
+:root{--panel:#d9d1c0;--inset:#141311;--txt:#f1ece0;--eng:#a69d8d;--ok:#cf2a1f;--amb:#c79a3b;--no:#7d7466;--edge:#4a443c}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:0;background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#e0392d}.go:disabled{background:#4a443c;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2b2823;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#2b2823;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid #1d1b18;background:#1d1b18;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#2b2823;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#141311}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#1d1b18}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#2b2823;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#4a443c;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2b2823}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M106.03 · Review game</p>
+ <h1>Tight Group</h1>
+ <p>Every right answer puts a shot in the bull on your target. A wrong answer throws a flyer into the white. Score the most and shoot the tightest group. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Firing points</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Commence firing</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass. Dry fire review only.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New targets</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,sqrt,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Position and hold',k:6,questions:[
+  ['What is the most stable firing position?',['The prone position','Kneeling','Standing'],'The prone position is the most stable firing position.',0,'p1'],
+  ['What is the first principle of marksmanship?',['Find a comfortable firing position','Pump twice for power','Aim at the outer ring'],'The first principle is a comfortable firing position.',0,'p2'],
+  ['In the prone position, where are you compared to the rifle?',['Directly behind it, with a very slight angle','Beside it, at right angles','In front of it'],'Lie flat, directly behind the rifle, with a very slight angle between your body and the rifle.',0,'p3'],
+  ['In a stable prone position, your spine is…',['Straight','Curved to the left','Twisted'],'The spine should remain straight.',0,'p4'],
+  ['Your left leg should be…',['Parallel with your spine','Crossed over the right leg','Bent up to your chest'],'The left leg should be parallel with the spine.',0,'p5'],
+  ['Which way does your right foot point?',['Turned out, to the right','Straight up','Under your left leg'],'The right foot turns out and points to the right.',0,'p6'],
+  ['Where does your left hand rest?',['Firmly against the sling swivel, fingers relaxed','Gripping the fore end tightly','On the trigger'],'Rest firmly against the sling swivel; fingers relaxed, not gripping the fore end.',0,'h1'],
+  ['How does your right hand hold the small of the butt?',['A slight grip with constant pressure','As tight as possible','It does not touch it'],'A slight grip with constant pressure.',0,'h2'],
+  ['Where is the butt plate?',['Firmly in the hollow of the right shoulder','On top of the shoulder','Under the arm'],'Keep the butt plate firmly in the hollow of the right shoulder.',0,'h3'],
+  ['How do your shoulders sit?',['Straight, at right angles to the spine','Rolled forward','One much higher than the other'],'Shoulders straight, forming right angles with the spine.',0,'h4']]},
+ {name:'Aiming',k:4,questions:[
+  ['Sight alignment lines up which three things?',['Eye, rear sight, front sight','Eye, target, trigger','Bolt, pump, barrel'],'Sight alignment is the eye, the rear sight and the front sight.',0,'a1'],
+  ['How far is your eye from the rear sight?',['5 to 15 cm','1 cm','50 cm'],'Bring your eye 5 to 15 cm from the rear sight.',0,'a2'],
+  ['The light you see around the front sight tube is called…',['The line of white','The bull','The sight picture'],'Light all around the tube is the "line of white".',0,'a3'],
+  ['What is added to the innermost ring for a sight picture?',["A bull's-eye",'The rear sight','A second tube'],"A bull's-eye is simply added to the innermost ring.",0,'a4'],
+  ['What are the two critical elements of aiming?',['A comfortable position and body lined up with the target','Fast trigger and strong grip','Pumping and loading'],'Adopt a comfortable position and make sure your body is lined up with the target.',0,'a5']]},
+ {name:'Load, fire, unload',k:6,questions:[
+  ['On "Relay load", how do you pick up the rifle?',['With the left hand','With the right hand on the trigger','By the barrel'],'Pick up the rifle with the left hand.',0,'l1'],
+  ['How long do you pause with the pump handle fully extended?',['3 seconds','10 seconds','No pause'],'Pause for three seconds with the pump handle fully extended.',0,'l2'],
+  ['How many times do you pump per shot?',['Once','Twice','Three times'],'Never more than once per shot. The rifle is built for one pump stroke.',0,'l3'],
+  ['When do you put the safety catch OFF?',['When the RSO gives the command to fire','When you pick up the rifle','While loading'],'Only when the RSO gives the command.',0,'l4'],
+  ['When firing is complete, what do you do?',['Safety ON, open the bolt, partially open the pump lever','Leave the bolt closed','Hand the rifle to a friend'],'Safety catch ON, open the bolt, partially open the pump lever, then lay the rifle down.',0,'l5'],
+  ['Unloading: when you move the bolt forward, you…',['Do not insert a pellet','Insert one pellet','Insert the clip'],'Move the bolt forward: do not insert a pellet.',0,'u1'],
+  ['Unloading: how far do you open the pump lever?',['5 to 8 cm','All the way','Not at all'],'Open the pump lever 5 to 8 cm.',0,'u2'],
+  ['Unloading: where do you hold the rifle while you wait?',['On the shoulder, muzzle pointed down range','Pointed at the ground behind you','Across your lap'],'Place it on the shoulder, muzzle pointed down range, and wait to be cleared by the RSO.',0,'u3'],
+  ['Pumping Option 3 means…',['Point it in a safe direction and ask a coach to pump','Pump it twice','Skip pumping'],'A coach pumps it. Use it only as a last resort.',0,'u4']]}
+];
+sections[2].task=()=>({q:'Put the loading steps in order.',order:['Pick up the rifle with the left hand','Safety catch ON','Pump, pause 3 seconds, then close','Load (or simulate) a pellet','Close the bolt'],why:'Pick up, safety ON, pump and close, load, close the bolt.'});
+sections[1].task=()=>({q:'Put the firing steps in order.',order:['Safety catch OFF on the command','Aim at the target','Squeeze the trigger','Safety ON, open bolt, pump lever partly open','Lay the rifle down'],why:'Safety OFF, aim, squeeze; when done, safety ON, bolt open, pump partly open; lay it down.'});
+const STEP=100;let T=0;const holes=[[],[]],seen=[0,0],fx=[];
+function rnd(seed){const x=sin(seed*127.1+311.7)*43758.5453;return x-floor(x)}
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>max(0,n)+' pts',scoreName:'Score',teamNames:['Lane 1','Lane 2'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;const n=holes[team].length+1,a=rnd(n*7+team*31)*TAU,r=ok?rnd(n*13+team)*.38:.62+rnd(n*3+team*5)*.3;holes[team].push({a,r,ok,t:T});fx.push({t:T,team,ok})},show(){fit()},end(){},menu(){holes[0]=[];holes[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function plate(x,y,ww,hh,team,label,active){g.fillStyle='#141311';g.fillRect(x,y,ww,hh);
+ const st=max(16,min(ww,hh)/10);g.strokeStyle='rgba(241,236,224,.09)';g.lineWidth=1;g.beginPath();for(let gx=x+st;gx<x+ww;gx+=st){g.moveTo(gx,y);g.lineTo(gx,y+hh)}for(let gy=y+st;gy<y+hh;gy+=st){g.moveTo(x,gy);g.lineTo(x+ww,gy)}g.stroke();
+ if(active){g.strokeStyle='#cf2a1f';g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,ww-3,hh-3)}
+ const G=TeamGame,sc=G.teams[team]?.score||0;seen[team]+=(sc-seen[team])*.08;
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?'#cf2a1f':'#f1ece0';g.fillText((label+(active?'  ·  on the firing point':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle='#f1ece0';g.fillText(Math.round(seen[team])+' PTS',x+ww-10,y+8);
+ /* target card */
+ const R=min(ww*.3,(hh-40)*.42),cx=wide?x+ww*.36:x+ww*.3,cy=y+hh/2+8;
+ g.fillStyle='#f1ece0';g.fillRect(cx-R*1.2,cy-R*1.2,R*2.4,R*2.4);
+ for(let i=5;i>=1;i--){g.beginPath();g.arc(cx,cy,R*i/5,0,TAU);g.fillStyle=i<=3?'#141311':'#f1ece0';g.fill();g.strokeStyle=i<=3?'#f1ece0':'#141311';g.lineWidth=1;g.stroke()}
+ const hs=holes[team],f=fx.filter(e=>e.team===team).pop();
+ hs.forEach((p,i)=>{const k=clamp((T-p.t)/.25),hx=cx+cos(p.a)*p.r*R,hy=cy+sin(p.a)*p.r*R,hr=max(3,R*.06);
+  if(k<1){g.beginPath();g.arc(hx,hy,hr*(1+(1-k)*4),0,TAU);g.strokeStyle=p.ok?'rgba(207,42,31,'+(1-k)+')':'rgba(199,154,59,'+(1-k)+')';g.lineWidth=2;g.stroke()}
+  g.beginPath();g.arc(hx,hy,hr,0,TAU);g.fillStyle=p.ok?'#cf2a1f':'#c79a3b';g.fill();g.strokeStyle=p.ok?'#f1ece0':'#141311';g.lineWidth=1.2;g.stroke()});
+ /* readout: hits, flyers, group size */
+ const hits=hs.filter(p=>p.ok),fly=hs.length-hits.length;let grp=0;for(const a of hits)for(const b of hits){const d=hypot(cos(a.a)*a.r-cos(b.a)*b.r,sin(a.a)*a.r-sin(b.a)*b.r);if(d>grp)grp=d}
+ const rx=wide?x+ww*.7:x+ww*.62,fs=max(12,min(22,hh*.07));
+ const rows=[['HITS',hits.length],['FLYERS',fly],['GROUP',hits.length>1?Math.round(grp*45)+' mm':'—']];
+ rows.forEach((r,i)=>{const yy=cy-fs*2.4+i*fs*2.1;g.textAlign='left';g.textBaseline='middle';g.font=`600 ${fs*.6}px "Barlow Condensed",sans-serif`;g.fillStyle='#a69d8d';g.fillText(r[0],rx,yy);g.font=`700 ${fs*1.2}px "Barlow Condensed",sans-serif`;g.fillStyle=i===1&&f&&!f.ok&&T-f.t<1.2?'#c79a3b':'#f1ece0';g.fillText(String(r[1]),rx,yy+fs*.9)});
+ if(f&&T-f.t<1){g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=f.ok?'#cf2a1f':'#c79a3b';g.globalAlpha=1-clamp((T-f.t-.6)/.4);g.fillText(f.ok?'IN THE BULL':'FLYER',cx,cy+R*1.2+fs*.9);g.globalAlpha=1}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#d9d1c0';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=10,ph=(ah-gap*(n-1))/n;G.teams.forEach((t,i)=>plate(ax,ay+i*(ph+gap),aw,min(ph,wide?aw*.75:9999),i,t.name||'Your lane',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
