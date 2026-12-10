@@ -1,2 +1,18 @@
-# aircadet-lessons
-Lessons resources for every lesson taught is RCAC. Includes animated slideshows, lesson plans, and interactive game.
+# Air Cadet Lessons
+
+Lesson plans, animated presentations and review games for the Royal Canadian Air Cadets proficiency levels, one set for every EO, with the official instructional guide for each.
+
+**Website:** https://fsgt-chanchalani.github.io/aircadet-lessons/
+
+## What each lesson has
+
+- **Lesson plan**: super simple language, with a time for every part, adding up to the official lesson time. Printable.
+- **Presentation**: an animated slideshow made for that topic. Works on a projector, laptop or phone. Arrow keys, click or swipe to move; F for fullscreen.
+- **Review game**: solo or two teams, with pass and steal.
+- **Official guide**: the instructional guide pages for that EO, as a PDF.
+
+Lessons marked **Check** were made automatically. Check them against the official guide before teaching.
+
+## How it is built
+
+New lessons are made and published automatically every night, mandatory lessons first (Level 1, common lessons, then Levels 2–4), then complementary ones. See `AUTOMATION.md` for the nightly procedure and `STYLE.md` for the rules every lesson follows. Progress is tracked in `lessons.json`.

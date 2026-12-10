@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="noprint"><a href="./">← All lessons</a></p>
+ <p id="meta" style="font-weight:700"></p>
+ <h1 id="title">Loading…</h1>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const id=new URLSearchParams(location.search).get('id')||'';
+const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const list=(a,cls='')=>a&&a.length?`<ul class="${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+Promise.all([fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()),fetch(`lessons/${encodeURIComponent(id)}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p])=>{
+ const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='Lesson not found';return}
+ document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
+ $('#meta').textContent=`EO ${l.eo} · ${l.level==='Common'?'All levels':'Level '+l.level} · PO ${l.po} · ${l.mandatory?'Mandatory':'Complementary'}${l.minutes?' · '+l.minutes+' min':''}`;
+ const base=`lessons/${encodeURIComponent(id)}/`;
+ let h=`<div class="acts">${l.status==='ready'?`<a class="btn" href="${base}slides.html">▶ Presentation</a><a class="btn" href="${base}game.html">★ Review game</a>`:''}${l.official_ig?`<a class="btn alt" href="ig/${encodeURIComponent(id)}.pdf">Official guide (PDF)</a>`:''}${p?'<button class="btn alt" type="button" onclick="print()">Print plan</button>':''}</div>`;
+ if(l.review)h+=`<p class="flag">Made automatically. Check it against the official guide before you teach it.</p>`;
+ if(!l.official_ig)h+=`<p class="flag">There is no official instructional guide for this lesson, so this one was written from scratch. Check it with your Training Officer.</p>`;
+ if(!p){h+=`<div class="card"><h2>Coming soon</h2><p>This lesson has not been made yet. New lessons are added every night.</p></div>`}
+ else{
+  h+=`<div class="card"><h2>Goal</h2><p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}</div>`;
+  if(p.before?.length||p.bring?.length)h+=`<div class="card"><h2>Before the lesson</h2>${list(p.before)}${p.bring?.length?`<p class="lab" style="font-weight:700;margin:.8em 0 .2em">Bring</p>${list(p.bring)}`:''}</div>`;
+  let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div class="clock">${clock(a)}–${clock(t)}<small>${x.minutes} min</small></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<p class="lab">Do</p>${list(x.do)}`:''}${x.points?.length?`<p class="lab">Teach</p>${list(x.points)}`:''}${x.say?.length?`<p class="lab">Say</p>${list(x.say,'say')}`:''}</div></div>`}).join('');
+  h+=`<div class="card"><h2>The lesson</h2>${parts}<div class="tot"><span>Total</span><span>${t} min</span></div></div>`;
+  if(p.check?.length)h+=`<div class="card"><h2>Check questions</h2><dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl></div>`;
+  if(p.safety?.length)h+=`<div class="card"><h2>Safety</h2>${list(p.safety)}</div>`;
+  if(p.notes)h+=`<div class="card"><h2>Notes</h2><p>${esc(p.notes)}</p></div>`;
+ }
+ $('#main').innerHTML=h;$('#foot').textContent=l.official_ig?'Source: official Royal Canadian Air Cadets instructional guide for this EO.':'';
+}).catch(()=>{$('#title').textContent='Could not load this lesson'});
+}
+</script>
+</body>
+</html>

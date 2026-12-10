@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Cadet Lessons</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <h1>Air Cadet Lessons</h1>
+ <p id="sum">Loading lessons…</p>
+ <div class="bar" aria-hidden="true"><b id="prog" style="width:0"></b></div>
+</div></header>
+<main class="wrap">
+ <div class="tools" role="group" aria-label="Filters">
+  <span id="lv"></span>
+  <button class="chip" id="mand" type="button" aria-pressed="false">Mandatory only</button>
+  <button class="chip" id="rdy" type="button" aria-pressed="false">Ready only</button>
+  <input type="search" id="q" placeholder="Search lessons, e.g. M336.04 or weather" aria-label="Search lessons">
+ </div>
+ <div id="list"></div>
+</main>
+<footer class="wrap">Every lesson has a plan with timings, an animated presentation, a review game, and the official instructional guide. New lessons are added every night. Lessons marked “Check” were made automatically: check them against the official guide before teaching.</footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LV=['All','1','2','3','4','Common'];let D=[],lv='All',mand=false,rdy=false;
+const st=(()=>{try{return JSON.parse(localStorage.getItem('acl')||'{}')}catch(e){return{}}})();lv=st.lv||'All';mand=!!st.mand;rdy=!!st.rdy;
+const save=()=>{try{localStorage.setItem('acl',JSON.stringify({lv,mand,rdy}))}catch(e){}};
+$('#lv').replaceWith(...LV.map(l=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l==='All'||l==='Common'?l:'Level '+l;b.dataset.l=l;b.onclick=()=>{lv=l;save();draw()};return b}));
+$('#mand').onclick=()=>{mand=!mand;save();draw()};$('#rdy').onclick=()=>{rdy=!rdy;save();draw()};$('#q').oninput=draw;
+function draw(){document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lv));
+ $('#mand').classList.toggle('on',mand);$('#mand').setAttribute('aria-pressed',mand);$('#rdy').classList.toggle('on',rdy);$('#rdy').setAttribute('aria-pressed',rdy);
+ const q=$('#q').value.trim().toLowerCase();
+ const show=D.filter(l=>(lv==='All'||String(l.level)===lv)&&(!mand||l.mandatory)&&(!rdy||l.status==='ready')&&(!q||(l.id+' '+l.title+' '+l.po_title).toLowerCase().includes(q)));
+ const g=new Map();show.forEach(l=>{const k=l.level+'|'+l.po;if(!g.has(k))g.set(k,[]);g.get(k).push(l)});
+ const ord=l=>({1:0,Common:1,2:2,3:3,4:4})[l];
+ const keys=[...g.keys()].sort((a,b)=>{const[x,p]=a.split('|'),[y,r]=b.split('|');return ord(x)-ord(y)||p.localeCompare(r)});
+ $('#list').innerHTML=keys.length?keys.map(k=>{const ls=g.get(k).sort((a,b)=>(b.mandatory-a.mandatory)||a.eo.localeCompare(b.eo)),f=ls[0];
+  return `<section class="po"><h2><small>${f.level==='Common'?'All levels':'Level '+f.level} · PO ${esc(f.po)}</small>${esc(f.po_title)}</h2>${ls.map(l=>{const r=l.status==='ready',tag=r?(l.review?'<span class="tag rev">Check</span>':'<span class="tag ready">Ready</span>'):'<span class="tag">Coming</span>',m=[l.mandatory?'Mandatory':'Complementary',l.minutes?l.minutes+' min':''].filter(Boolean).join(' · ');
+   const inner=`<span class="id">${esc(l.eo)}</span><span class="t">${esc(l.title)}<span class="m">${m}</span></span>${tag}`;
+   return r?`<a class="eo" href="lesson.html?id=${encodeURIComponent(l.id)}">${inner}</a>`:`<div class="eo">${inner}</div>`}).join('')}</section>`}).join(''):'<p class="empty">No lessons match.</p>'}
+fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.lessons;const m=D.filter(l=>l.mandatory),rm=m.filter(l=>l.status==='ready').length,ra=D.filter(l=>l.status==='ready').length;
+ $('#sum').textContent=`${ra} of ${D.length} lessons ready · ${rm} of ${m.length} mandatory`;$('#prog').style.width=(ra/D.length*100)+'%';draw()}).catch(()=>{$('#sum').textContent='Could not load the lesson list.'});
+}
+</script>
+</body>
+</html>
