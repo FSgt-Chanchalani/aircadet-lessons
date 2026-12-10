@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Range Clear</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M106.04, follow rules and commands on an air rifle range. Each team flips its own split-flap row to RANGE CLEAR with right answers. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the RSO. Short and firm.
+   IDEA: the lesson's split-flap command board becomes the scoreboard. Each team flips its own row to RANGE CLEAR.
+   PICTURE: one split-flap row per team; each right answer flips the next letter of RANGE CLEAR into place; a wrong answer flips the whole row to red HOLD for a moment.
+   COLOUR and TYPE: range-plan paper, black board, signal-yellow letters, red for hold. Barlow Condensed on the board, Barlow for questions.
+   LAYOUT: question and answers on the left; the team rows on the right; on a phone the rows sit between the question and the answers. */
+:root{--panel:#efeee9;--inset:#121212;--txt:#f4f2ea;--eng:#9b998f;--ok:#ffd23f;--amb:#e3412b;--no:#e3412b;--edge:#3a3a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:0;background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#121212;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ffe07a}.go:disabled{background:#3a3a3a;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2a2a2a;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ok)}
+#tm{height:4px;background:#2a2a2a;margin-top:12px}#tm b{display:block;height:100%;background:var(--ok);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#1c1c1c;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#2a2a2a;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#121212}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#1c1c1c}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#2a2a2a;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#121212}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#121212;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#3a3a3a;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2a2a2a}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M106.04 · Review game</p>
+ <h1>Range Clear</h1>
+ <p>Each right answer flips the next letter of RANGE CLEAR on your team's row. A wrong answer puts your row on HOLD. First row to read RANGE CLEAR wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Relays</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Cover off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Change relays</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,PI,min,max,floor}=Math,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Range rules',k:6,questions:[
+  ['When must a rifle be proved safe?',['When picked up, handed to or received from someone','Only at the end of the day','Only when the RSO asks'],'Prove it safe when it is picked up, handed to or received from another person.',0,'r1'],
+  ['When can a rifle be pointed at a person?',['Never','When it is not loaded','When the safety is ON'],'Rifles are never pointed at any person.',0,'r2'],
+  ['Rifles not in use on the range need…',['A safety rod in the barrel','A pellet in the chamber','The bolt closed and cocked'],'Safety rods go in the barrels of rifles not in use on the range.',0,'r3'],
+  ['When is horseplay allowed on the range?',['Never, it is forbidden','During breaks','After firing'],'Horseplay is forbidden on the range.',0,'r4'],
+  ['Which way do rifles point, loaded or not?',['Down range, always','At the floor behind you','Up at the ceiling'],'Rifles, loaded or not, always point down range.',0,'r5'],
+  ['Where is eating allowed?',['Not on or near the range, or around the pellets','Only on the mats','Anywhere on the range'],'No eating on or near the range or around the pellets.',0,'r6'],
+  ['Who must read or be briefed on the Range Standing Orders?',['Everyone','Only the RSO','Only new cadets'],'All personnel read or are briefed on the Range Standing Orders.',0,'r7'],
+  ['When are the RSO’s orders obeyed?',['At all times','Only when firing','Only if you agree'],'The RSO’s directions and orders are obeyed at all times.',0,'r8'],
+  ['What causes most marksmanship incidents?',['Not knowing the procedures, or mishandling','Bad weather','Old targets'],'Most incidents come from ignorance of proper procedures or mishandling.',0,'r9']]},
+ {name:'Range commands',k:7,questions:[
+  ['"Cover off your firing point." You…',['Stand up, move behind the firing point and wait','Lie down on the mat','Walk down to the targets'],'Stand up, move behind the firing point and await further commands.',0,'c1'],
+  ['"Place your equipment down and stand back." You…',['Lay the equipment on the mat and stand back','Pick up the rifle','Hand your rifle to the RSO'],'Lay the equipment down on the mat and stand back when finished.',0,'c2'],
+  ['"Adopt the prone position." You also put on…',['Eye protection (and hearing protection if used)','Your jacket','Gloves'],'Adopt the prone position, pick up the rifle, ready equipment, and put on eye and hearing protection.',0,'c3'],
+  ['"Relay 1, ten metres, five rounds, grouping" tells you…',['The range and type of firing','To cease fire','To change targets'],'That command gives information about the range and type of firing.',0,'c4'],
+  ['"Relay, cease fire." You…',['Stop firing, safety ON, lay the rifle down','Fire your last shot quickly','Stand up and leave'],'Stop firing immediately, safety catch ON, lay the rifle down.',0,'c5'],
+  ['"Relay, resume fire." You…',['Safety OFF and continue the practice','Unload the rifle','Change targets'],'Put the safety OFF and continue the practice.',0,'c6'],
+  ['"Relay, stand up." You…',['Stand up and leave the equipment on the ground','Stand up holding the rifle','Pack your equipment'],'Stand up and leave the equipment on the ground.',0,'c7'],
+  ['"Change targets." You…',['Walk down the lane, replace the targets, return','Shoot at new targets','Swap rifles'],'Move forward, walk down the lane, replace the targets, return to the firing point.',0,'c8'],
+  ['"Change relays." The new relay…',['Covers off behind the firing point','Lies down right away','Goes to change targets'],'Cadets who fired move off with their equipment; the new relay covers off behind the firing point.',0,'c9'],
+  ['"Relay, unload and prepare for inspection." While you wait for the RSO, the rifle is…',['On the shoulder, muzzle down range','On the mat, bolt closed','Handed to a friend'],'Place the rifle on the shoulder, muzzle pointed down range, and wait to be cleared by the RSO.',0,'c10'],
+  ['At the end of unloading you remove…',['Your eye (and hearing) protection','The safety rod','The targets'],'The last step is to remove hearing (if applicable) and eye protection.',0,'c11']]}
+];
+sections[1].task=()=>({q:'Put these commands in the order you hear them.',order:['Cover off your firing point','Place your equipment down and stand back','Adopt the prone position','Relay, load, commence firing','Relay, unload and prepare for inspection'],why:'Cover off, equipment down, prone, load and commence firing, then unload and prepare for inspection.'});
+sections[0].task=()=>({q:'Put the start of "Relay, load, commence firing" in order.',order:['Pick up the rifle with the left hand','Safety catch ON','Pump, pause 3 seconds','Pump handle closed','Load the pellet','Close the bolt'],why:'Pick up, safety ON, pump and pause, close the pump, load, close the bolt.'});
+const WORD='RANGE CLEAR',LET=[...WORD].filter(c=>c!==' ').length,STEP=100,CHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let T=0;const flips=[[],[]],fx=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(LET,max(0,floor(n/STEP)))+' of '+LET+' letters',scoreName:'Letters',teamNames:['Relay 1','Relay 2'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){flips[0]=[];flips[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function row(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(LET,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),hold=f&&!f.ok&&T-f.t<1.4;
+ const fl=flips[team];while(fl.length<n)fl.push(T);while(fl.length>n)fl.pop();
+ g.fillStyle='#121212';g.fillRect(x,y,ww,hh);if(active){g.fillStyle='#ffd23f';g.fillRect(x,y,6,hh)}
+ const fs=max(11,min(15,hh*.12));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';g.textAlign='left';g.fillStyle=active?'#ffd23f':'#9b998f';g.fillText((label+(active?'  ·  on the firing point':'')).toUpperCase(),x+16,y+10);
+ g.textAlign='right';g.fillStyle=n===LET?'#ffd23f':hold?'#e3412b':'#9b998f';g.fillText(n===LET?'RANGE CLEAR':hold?'HOLD':n+' / '+LET,x+ww-12,y+10);
+ const cells=WORD.length,pad=14,gap=4,cw=min((ww-pad*2-gap*(cells-1))/cells,(hh-fs-34)/1.35),chh=cw*1.35,sx=x+(ww-(cw*cells+gap*(cells-1)))/2,sy=y+fs+18+(hh-fs-24-chh)/2;
+ let li=0;for(let i=0;i<cells;i++){const c=WORD[i],cx=sx+i*(cw+gap);if(c===' ')continue;const idx=li++;
+  g.fillStyle=hold?'#3a1410':'#1f1f1f';g.fillRect(cx,sy,cw,chh);g.fillStyle='#000';g.fillRect(cx,sy+chh/2-1,cw,2);
+  let ch='',col='#ffd23f';if(idx<n){const k=(T-fl[idx])/.06;ch=k<6?CHS[floor(Math.random()*26)]:c;col=k<6?'#b89b2e':'#ffd23f'}
+  if(hold&&idx>=n){ch='HOLD'[idx%4]||'';col='#e3412b';if(sin((T-f.t)*16)<0)ch=''}
+  if(ch){g.font=`700 ${chh*.72}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(ch,cx+cw/2,sy+chh*.53)}}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#efeee9';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.6}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=10,rh=min((ah-gap*(n-1))/n,wide?h*.26:999);G.teams.forEach((t,i)=>row(ax,ay+i*(rh+gap),aw,rh,i,t.name||'Your relay',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
