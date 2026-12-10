@@ -4,56 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Air Cadet Lessons</title>
-<meta name="description" content="Lesson plans, presentations, review games and official instructional guides for every Royal Canadian Air Cadets proficiency level lesson.">
+<meta name="description" content="Timed lesson plans, animated presentations, review games and the official instructional guides for every Royal Canadian Air Cadets proficiency level lesson.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="splash">
 <div class="page">
-<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav id="tabs" aria-label="Level"></nav></header>
-<section class="hero">
- <h1>Air Cadet Lessons</h1>
+<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav><a href="lessons.html">All lessons</a></nav></header>
+
+<section class="s-hero">
+ <h1><span><span>Air Cadet</span></span><span><span>Lessons</span></span></h1>
+ <div class="flight" aria-hidden="true">
+  <svg viewBox="0 0 64 20" class="glider"><path d="M2 11 L22 9.6 L26 4 L28.5 4 L27 9.4 L44 9 C49 8.9 54 9.6 58 11 C54 12.2 49 12.6 44 12.4 L27 12 L28.5 17 L26 17 L22 12 L2 11 Z"/><path d="M50 9.2 L53 4.6 L55.5 4.6 L54.5 9.6 Z"/></svg>
+ </div>
  <div class="intro">
-  <p class="small"><b id="count">Loading lessons</b><span id="count2"></span></p>
-  <p class="lead">A timed plan, an animated presentation, a review game and the official guide for every proficiency level lesson.</p>
+  <p class="small"><b id="c1">Loading</b><span id="c2"></span></p>
+  <div>
+   <p class="lead">A timed plan, an animated presentation, a review game and the official guide for every proficiency level lesson.</p>
+   <div class="do"><a class="main" href="lessons.html">Browse the lessons</a><a href="#kit">What every lesson includes</a></div>
+  </div>
  </div>
 </section>
-<div class="bar">
- <label><input type="checkbox" id="mand"> Mandatory only</label>
- <label><input type="checkbox" id="rdy"> Ready to teach only</label>
- <input type="search" id="q" placeholder="Search by EO or topic" aria-label="Search lessons">
- <span class="n" id="shown"></span>
-</div>
-<main id="list" aria-live="polite"></main>
+
+<section class="s-levels" aria-label="Levels">
+ <div id="levels"></div>
+</section>
+
+<section class="s-kit" id="kit">
+ <h2>In every lesson</h2>
+ <div class="kit">
+  <div><h3>Timed plan</h3><p>A run sheet in plain language, with a time for every part that adds up to the official lesson time. Prints on one sheet.</p></div>
+  <div><h3>Animated presentation</h3><p>Designed for that lesson only. Works on a projector, a laptop or a phone.</p></div>
+  <div><h3>Review game</h3><p>Solo or two teams, set in the lesson's own world. A stuck team can pass and the other team can steal.</p></div>
+  <div><h3>Official guide</h3><p>The instructional guide pages for the EO, as a PDF, so you can check every fact.</p></div>
+ </div>
+</section>
+
 <footer class="foot">
- <p><b>Air Cadet Lessons</b></p>
- <div><p>* Mandatory lesson.</p><p><span class="clip">Check</span>: made automatically. Compare it with the official guide before you teach it.</p><p>Grey lessons are not built yet. Their official guide is already here.</p></div>
+ <p>Powered by FSgt Chanchalani</p>
+ <div><p>Content follows the official Royal Canadian Air Cadets instructional guides. Lessons marked Check were made automatically and should be compared with the guide before teaching.</p></div>
 </footer>
 </div>
 <script>
 {
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LV=[['all','All'],['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['Common','Every level']];
-const lvName=l=>l==='Common'?'Every level':'Level '+l;
-let D=[],st={lv:'all',mand:false,rdy:false};try{Object.assign(st,JSON.parse(localStorage.getItem('acl3')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('acl3',JSON.stringify(st))}catch(e){}};
-$('#tabs').append(...LV.map(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.k=k;b.onclick=()=>{st.lv=k;save();draw()};return b}));
-$('#mand').checked=st.mand;$('#rdy').checked=st.rdy;
-$('#mand').onchange=e=>{st.mand=e.target.checked;save();draw()};$('#rdy').onchange=e=>{st.rdy=e.target.checked;save();draw()};$('#q').oninput=draw;
-function row(l){const ready=l.status==='ready',p=l.path,link=`lesson.html?id=${encodeURIComponent(l.id)}`;
- const acts=(ready?`<a href="${link}">Plan</a><a href="${p}/slides.html">Slides</a><a href="${p}/game.html">Game</a>`:'')+(l.official_ig?`<a href="${p}/official-guide.pdf">Guide</a>`:'')+(ready&&l.review?'<span class="clip">Check</span>':'');
- return `<div class="strip${l.mandatory?' mand':''}${ready?'':' todo'}"><div class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></div><div class="title">${ready?`<a href="${link}">${esc(l.title)}</a>`:`<span class="t">${esc(l.title)}</span>`}<small>${l.mandatory?'Mandatory':'Complementary'}${l.official_ig?'':', no official guide'}</small></div><div class="acts">${acts}</div></div>`}
-function draw(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
- const q=$('#q').value.trim().toLowerCase();
- const show=D.filter(l=>(st.lv==='all'||String(l.level)===st.lv)&&(!st.mand||l.mandatory)&&(!st.rdy||l.status==='ready')&&(!q||(l.id+' '+l.title+' '+l.po_title+' po '+l.po).toLowerCase().includes(q)));
- $('#shown').textContent=`${show.length} shown`;
- const order=['1','Common','2','3','4'],byL=new Map();show.forEach(l=>{const k=String(l.level);if(!byL.has(k))byL.set(k,new Map());const m=byL.get(k);if(!m.has(l.po))m.set(l.po,[]);m.get(l.po).push(l)});
- let h='';order.filter(k=>byL.has(k)).forEach(k=>{const m=byL.get(k),n=[...m.values()].reduce((a,b)=>a+b.length,0);
-  h+=`<div class="lvl"><h2>${lvName(k)}</h2><span>${n} lesson${n===1?'':'s'}</span></div>`;
-  [...m.keys()].sort().forEach(po=>{const ls=m.get(po).sort((a,b)=>(b.mandatory-a.mandatory)||a.eo.localeCompare(b.eo));h+=`<section class="bay"><h3><b>PO ${esc(po)}</b>${esc(ls[0].po_title)}</h3><div class="rack">${ls.map(row).join('')}</div></section>`})});
- $('#list').innerHTML=h||'<p class="none">No lessons match. Clear the search or turn off a filter.</p>'}
-fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.lessons;const ready=D.filter(l=>l.status==='ready'),m=D.filter(l=>l.mandatory);
- $('#count').textContent=`${ready.length} of ${D.length} lessons ready`;$('#count2').textContent=`${ready.filter(l=>l.mandatory).length} of ${m.length} mandatory lessons done`;draw()})
- .catch(()=>{$('#count').textContent='The lesson list did not load. Refresh the page to try again.'});
+const $=s=>document.querySelector(s);
+fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const L=d.lessons,ready=L.filter(l=>l.status==='ready'),m=L.filter(l=>l.mandatory);
+ $('#c1').textContent=`${ready.length} of ${L.length} lessons ready`;$('#c2').textContent=`${ready.filter(l=>l.mandatory).length} of ${m.length} mandatory lessons done`;
+ const rows=[['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['Common','Every level']];
+ $('#levels').innerHTML=rows.map(([k,n])=>{const ls=L.filter(l=>String(l.level)===k),r=ls.filter(l=>l.status==='ready').length;
+  return `<a class="lv-row" href="lessons.html?level=${k}"><span class="lv-n">${n}</span><span class="lv-c">${ls.length} lessons</span><span class="lv-r">${r?r+' ready to teach':'Coming soon'}</span></a>`}).join('');
+}).catch(()=>{$('#c1').textContent='Lesson count unavailable';});
 }
 </script>
 </body>

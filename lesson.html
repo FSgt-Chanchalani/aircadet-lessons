@@ -8,13 +8,14 @@
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav><a href="./">All lessons</a></nav></header>
+<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav><a href="lessons.html">All lessons</a></nav></header>
 <section class="l-hero">
  <h1 id="title">Loading the lesson</h1>
  <div class="l-meta"><dl class="facts" id="facts"></dl><div class="do" id="do"></div></div>
 </section>
 <main class="sheet" id="sheet"></main>
 <p class="src" id="src"></p>
+<footer class="foot"><p>Powered by FSgt Chanchalani</p><div></div></footer>
 </div>
 <script>
 {
@@ -24,7 +25,7 @@ const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const list=(a,c='')=>a&&a.length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 const sec=(t,body)=>`<section><h2>${t}</h2><div>${body}</div></section>`;
 fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
- const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='No lesson with that EO number';$('#sheet').innerHTML=sec('Next step','<p>Go back to <a href="./"><u>all lessons</u></a> and pick one from the list.</p>');return}
+ const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='No lesson with that EO number';$('#sheet').innerHTML=sec('Next step','<p>Go back to <a href="lessons.html"><u>all lessons</u></a> and pick one from the list.</p>');return}
  const p=await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
  document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
  const F=[['EO',l.eo],['Level',l.level==='Common'?'Every level':l.level],['PO',l.po+', '+l.po_title],['Time',l.minutes?l.minutes+' minutes':'Varies'],['Type',l.mandatory?'Mandatory':'Complementary']];
