@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score Book</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M106.05, marksmanship familiarization. Each team keeps a score book; right answers are pencilled in as 10s, wrong answers as X. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the scorer at the end of the firing point: quick and fair.
+   IDEA: the lesson's target card becomes each team's score book. Every answer is a shot that gets scored.
+   PICTURE: a printed score book per team with rows of score boxes; a right answer pencils a red 10 into the next box, a wrong answer pencils an X; running totals at the end of each row.
+   COLOUR and TYPE: card white on printer's green, green print, scorer's red pencil. Barlow Condensed for printed labels and pencilled numbers, Barlow for questions.
+   LAYOUT: question and answers on the left; the score books on the right; on a phone the books sit between the question and the answers. */
+:root{--panel:#17744a;--inset:#fbfbf6;--txt:#121212;--eng:#5c6b62;--ok:#17744a;--amb:#d4232c;--no:#d4232c;--edge:#17744a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:0;background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#1f8a59}.go:disabled{background:#c9d8cf;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e7f0ea;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e7f0ea;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e7f0ea;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--amb)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e7f0ea;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#c9d8cf;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e7f0ea}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M106.05 · Review game</p>
+ <h1>Score Book</h1>
+ <p>Every answer is a shot. Right answers are pencilled in as a 10. Wrong answers get an X. Highest total wins. Stuck? Pass the question to the other team. Good for relays waiting their turn.</p>
+ <fieldset><legend class="lab">Shooters</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start scoring</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New score book</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,min,max,floor}=Math,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Safety review',k:5,questions:[
+  ['Why do we follow safety regulations?',['To prevent accidents with the air rifle','To shoot higher scores','To finish faster'],'We follow safety regulations to prevent accidents with the cadet air rifle.',0,'s1'],
+  ['How do you check the safety catch is ON?',['No red can be seen','A red mark shows','The bolt is forward'],'When the safety is ON, no red can be seen.',0,'s2'],
+  ['In ACTS, A stands for…',['Assume every firearm is loaded','Aim carefully','Always pump twice'],'A: Assume every firearm is loaded.',0,'s3'],
+  ['In ACTS, C stands for…',['Control the muzzle direction at all times','Close the bolt','Clean the rifle'],'C: Control the muzzle direction at all times.',0,'s4'],
+  ['In ACTS, T stands for…',['Trigger finger off the trigger and out of the guard','Target first','Take a breath'],'T: Trigger finger must be kept off the trigger and out of the trigger guard.',0,'s5'],
+  ['In ACTS, S stands for…',['See that the firearm is unloaded: prove it safe','Safety glasses on','Stand up'],'S: See that the firearm is unloaded. Prove it safe.',0,'s6']]},
+ {name:'Range day',k:7,questions:[
+  ['What must every cadet pass before firing pellets on a range?',['The Air Rifle Handling Test','A fitness test','A written exam'],'Each cadet must complete the Air Rifle Handling Test before firing pellets or felt cleaning pellets.',0,'d1'],
+  ['Who normally gives the range safety briefing?',['The Range Safety Officer (RSO)','The youngest cadet','The parents'],'The RSO, because the safety of the range is their responsibility.',0,'d2'],
+  ['The range briefing tells you about out-of-bounds and danger areas. Which part is that?',['The range layout','The scoring','The relays'],'The range layout covers out-of-bounds and danger areas, facilities and routes.',0,'d3'],
+  ['The number of rounds and how they are fired is part of…',['The course of fire','First aid','Hygiene'],'The activity and course of fire covers the type, distance, targets, rounds and scoring.',0,'d4'],
+  ['What does the briefing say about the cease fire command?',['When to use it, who can call it, what to do','Nothing','Only the time it starts'],'It covers when to use it, who can call it, and the action on hearing it.',0,'d5'],
+  ['What do you do after handling ammunition or rifles?',['Wash your hands','Eat a snack','Nothing'],'Personal hygiene: wash your hands after handling ammunition or rifles.',0,'d6'],
+  ['What is the last part of the range briefing?',['Your chance to ask questions','Firing','Changing targets'],'The briefing ends with an opportunity for cadets to ask questions.',0,'d7'],
+  ['How many safety glasses or goggles are needed?',['One per firing lane, plus range staff','One for the RSO','None'],'One per firing lane and for range staff.',0,'d8'],
+  ['Which tool helps score a target?',['A scoring magnifier','A safety rod','A sling'],'The scorer uses a scoring template, a scoring magnifier and a scoring plug.',0,'d9'],
+  ['Marksmanship is competitive at which levels?',['Provincial, regional and national','Only in your squadron','It is never competitive'],'It has developed into competitive levels: provincial, regional and national.',0,'d10']]}
+];
+sections[1].task=()=>({q:'Put range day in order.',order:['Range briefing','Air rifle handling test','Marksmanship familiarization (firing)','Wash your hands'],why:'Briefing, handling test, firing, then wash your hands.'});
+sections[0].task=()=>({q:'Put ACTS in order.',order:['Assume every firearm is loaded','Control the muzzle direction at all times','Trigger finger off the trigger and out of the guard','See that the firearm is unloaded: prove it safe'],why:'A, C, T, S.'});
+let T=0;const marks=[[],[]];
+TeamGame.init({sections,right:10,wrong:0,taskPts:20,unit:n=>max(0,n)+' points',scoreName:'Total',teamNames:['Shooter A','Shooter B'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;marks[team].push({v:ok?(item&&item.task?20:10):0,ok,t:T})},show(){fit()},end(){},menu(){marks[0]=[];marks[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function book(x,y,ww,hh,team,label,active){g.fillStyle='#fbfbf6';g.fillRect(x,y,ww,hh);
+ g.fillStyle='#17744a';g.fillRect(x,y,ww,26);g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillStyle='#fff';g.fillText(('SCORE BOOK · '+label+(active?'  ·  ON THE FIRING POINT':'')).toUpperCase(),x+10,y+13);
+ if(active){g.strokeStyle='#d4232c';g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,ww-3,hh-3)}
+ const G=TeamGame,total=G.teams[team]?.score||0,m=marks[team],per=10,rowsN=2,top=y+36,bot=y+hh-10,rh=(bot-top)/rowsN,tw=min(70,ww*.14),bw=(ww-20-tw)/per;
+ for(let r=0;r<rowsN;r++){const ry=top+r*rh,bh=rh-10;let sum=0;
+  for(let c=0;c<per;c++){const bx=x+10+c*bw,k=r*per+c+(m.length>per*rowsN?floor((m.length-1)/per-1)*per:0),mk=m[k];
+   g.strokeStyle='#17744a';g.lineWidth=1.2;g.strokeRect(bx,ry,bw,bh);g.font=`600 ${max(9,min(11,bw*.2))}px "Barlow Condensed",sans-serif`;g.fillStyle='#17744a';g.textAlign='left';g.textBaseline='top';g.fillText(k+1,bx+3,ry+3);
+   if(mk){sum+=mk.v;const a=clamp((T-mk.t)/.35);g.globalAlpha=a;g.save();g.translate(bx+bw/2,ry+bh*.56);g.rotate(-.06);g.font=`700 ${min(bh*.55,bw*.6)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=mk.ok?'#d4232c':'#585b57';g.fillText(mk.ok?String(mk.v):'X',0,0);g.restore();g.globalAlpha=1}}
+  const tx=x+10+per*bw;g.fillStyle='#e7f0ea';g.fillRect(tx+4,ry,tw-14,bh);g.strokeStyle='#17744a';g.strokeRect(tx+4,ry,tw-14,bh);g.fillStyle='#17744a';g.font='600 10px "Barlow Condensed",sans-serif';g.textAlign='left';g.textBaseline='top';g.fillText('ROW',tx+7,ry+3);
+  g.font=`700 ${min(bh*.45,22)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#121212';g.fillText(sum,tx+4+(tw-14)/2,ry+bh*.58)}
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textAlign='right';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('TOTAL '+total,x+ww-10,y+13)}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#17744a';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.7}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,bh=min((ah-gap*(n-1))/n,wide?h*.3:999);G.teams.forEach((t,i)=>book(ax,ay+i*(bh+gap),aw,bh,i,t.name||'Your book',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
