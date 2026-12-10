@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Green</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M106.02, safety precautions on the cadet air rifle. Each team has a pre-fire checklist panel of twelve lights; right answers turn the next light green. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: calm range-officer wording.
+   IDEA: the lesson's pre-fire checklist panel, now one per team. Get every light green.
+   PICTURE: a grid of twelve square checklist lights per team, each engraved with a safety check from the lesson; a right answer turns the next one green, a wrong answer flashes the panel amber HOLD.
+   COLOUR and TYPE: matte graphite, white engraving, green for safe, amber for hold; Barlow Condensed engraving, Barlow for questions.
+   LAYOUT: question screen and answer keys on the left; the team panels on the right; on a phone the panels sit between the question and the answers. */
+:root{--panel:#23292e;--inset:#151a1d;--txt:#eef2f4;--eng:#98a4ac;--ok:#39d98a;--amb:#ffb020;--no:#ff4d3d;--edge:#4a545b}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1px solid #3a4248;background:var(--inset);box-shadow:inset 0 0 0 4px #1b2023}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#06301a;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#5ee8a2}.go:disabled{background:#3a4248;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2d353a;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 8px var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#2d353a;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#1b2023;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#2d353a;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#06301a;box-shadow:0 0 12px var(--ok)}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#3b2600}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#1b2023}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#2d353a;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#06301a}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#06301a;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#3a4248;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2d353a}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M106.02 · Review game</p>
+ <h1>All Green</h1>
+ <p>Each right answer turns the next light on your checklist panel green. A wrong answer puts the panel on HOLD. First panel all green wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Panels</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start checks</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Run the checks again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,PI,min,max,floor}=Math,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Safe rifle status',k:7,questions:[
+  ['What does the arrow on the rifle case show?',['The direction of the rifle inside','Which way to carry the case','Where the pellets are'],'The arrow shows which way the rifle inside is pointing.',0,'a1'],
+  ['Where do you put the case before you open it?',['On a flat surface, arrow pointing in a safe direction','On your lap','Standing on its end'],'Flat surface, with the arrow pointing in a safe direction.',0,'a2'],
+  ['When do you take the safety rod out?',['When you are on the firing line','As soon as the case is open','Before you open the case'],'Remove the safety rod when you are on the firing line.',0,'a3'],
+  ['How do you know the safety catch is ON?',['It is pushed right and no red can be seen','A red mark shows','The bolt is forward'],'ON: pushed to the right, no red can be seen.',0,'a4'],
+  ['A red mark shows on the safety catch. What does it mean?',['It is OFF: the rifle can fire','It is ON: the rifle is safe','The rifle is broken'],'Red seen means OFF. Keep it ON until the rifle is ready for firing.',0,'a5'],
+  ['In the rifle case, where is the bolt?',['Forward','To the rear','Removed'],'In the case: bolt forward, action not cocked.',0,'a6'],
+  ['In the rifle case, where is the safety rod?',['In the case, but not in the barrel','In the barrel','On the firing line'],'In the case the safety rod is in the case but not in the barrel.',0,'a7'],
+  ['In the case, how far open is the pump lever?',['Partially open, 5 to 8 cm','Fully closed','Fully open'],'In the case the pump lever stays partly open, 5 to 8 cm.',0,'a8'],
+  ['On the firing line, where is the bolt?',['To the rear','Forward','Half way'],'On the firing line: safety catch ON, bolt to the rear, pump lever partially open.',0,'a9'],
+  ['Off the firing line, how do you see the safety rod?',['Its red tip shows in the feed track','It sticks out of the butt','You cannot see it'],'The safety rod is in the barrel, visible in the feed track.',0,'a10'],
+  ['The safety rod goes into the barrel from which end?',['The muzzle end','The bolt end','The butt'],'It is inserted from the muzzle end.',0,'a11']]},
+ {name:'Individual precautions',k:3,questions:[
+  ['When do you do individual safety precautions?',['When you receive a rifle or are not sure it is safe','Only at the end of the day','Only when told to fire'],'On receiving a rifle, or when safe rifle status is uncertain.',0,'b1'],
+  ['Individual safety precautions: the bolt is…',['Open fully to the rear','Closed and forward','Taken out'],'The bolt is open fully to the rear.',0,'b2'],
+  ['Individual safety precautions: the pump lever is…',['Left partially open','Fully closed','Pumped once'],'The pump lever is left partially open.',0,'b3'],
+  ['Even when a rifle is presumably safe, you…',['Check it again','Skip the check','Hand it on'],'Even when a rifle is presumably safe, it is checked again.',0,'b4']]},
+ {name:'Safety regulations',k:5,questions:[
+  ['Why do we follow safety regulations?',['To help prevent accidents with the air rifle','To shoot faster','To save pellets'],'They help prevent accidents with the air rifle.',0,'c1'],
+  ['How do you hold the rifle moving to and from the firing point?',['Vertically','Pointed at the floor in front','Across your shoulders'],'Hold the rifle vertically.',0,'c2'],
+  ['When do your fingers go on the trigger?',['Only when you are ready to fire','When you pick up the rifle','When you walk to the firing point'],'Leave fingers off the trigger until ready to fire.',0,'c3'],
+  ['What do you do after every practice?',['Wash your hands','Pump the rifle','Close the bolt and fire'],'Hygiene on the range: wash your hands after every practice.',0,'c4'],
+  ['What do you wear on the range?',['Safety glasses or goggles','Ear tags','Gloves only'],'Wear safety glasses or goggles.',0,'c5'],
+  ['In ACTS, what does A stand for?',['Assume every firearm is loaded','Aim at the target','Always pump twice'],'A: Assume every firearm is loaded.',0,'c6'],
+  ['In ACTS, what does C stand for?',['Control the muzzle direction at all times','Close the case','Check the sights'],'C: Control the muzzle direction at all times.',0,'c7'],
+  ['In ACTS, what does T stand for?',['Trigger finger off the trigger and out of the guard','Treat the target with care','Take the rod out'],'T: Trigger finger must be kept off the trigger and out of the trigger guard.',0,'c8'],
+  ['In ACTS, what does S stand for?',['See that the firearm is unloaded: prove it safe','Safety glasses on','Sling the rifle'],'S: See that the firearm is unloaded. Prove it safe.',0,'c9']]}
+];
+sections[0].task=()=>({q:'Put the first four steps for removing a rifle from its case in order.',order:['Case flat, arrow pointing in a safe direction','Open the case','Cock the action (bolt to the rear)','Confirm the safety catch is ON'],why:'Case flat and pointed safely, open it, cock the action, then confirm the safety catch is ON.'});
+sections[1].task=()=>({q:'Put the individual safety precautions in order.',order:['Bolt open fully to the rear','Safety catch ON','Pump lever partially open','Safety rod in the barrel'],why:'Bolt fully to the rear, safety catch ON, pump lever partially open, safety rod in the barrel.'});
+const STEP=100,LIGHTS=['SAFETY CATCH ON','BOLT TO REAR','PUMP PARTLY OPEN','ROD IN BARREL','CASE ARROW SAFE','MUZZLE DOWN-RANGE','FINGER OFF TRIGGER','GLASSES ON','CARRY VERTICAL','ASSUME LOADED','PROVE IT SAFE','HANDS WASHED'],N=LIGHTS.length;
+let T=0,cur=null;const fx=[],shown=[0,0],lit=[0,0],litAt=[[],[]];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>Math.min(N,Math.max(0,floor(n/STEP)))+' of '+N+' green',scoreName:'Lights',teamNames:['Panel A','Panel B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){lit[0]=lit[1]=0;litAt[0]=[];litAt[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function panel(x,y,ww,hh,team,label,active){const G=TeamGame,f=fx.filter(e=>e.team===team).pop(),hold=f&&!f.ok&&T-f.t<1.6;
+ g.fillStyle='#1b2023';g.fillRect(x,y,ww,hh);g.strokeStyle=active?'#eef2f4':'#3a4248';g.lineWidth=active?2:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ const n=min(N,max(0,floor((G.teams[team]?.score||0)/STEP)));
+ while(lit[team]<n){litAt[team][lit[team]]=T;lit[team]++}while(lit[team]>n){lit[team]--;litAt[team][lit[team]]=null}
+ const hd=min(30,hh*.16);g.font=`600 ${min(14,hd*.5)}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';g.fillStyle=active?'#eef2f4':'#98a4ac';g.fillText((label+(active?'  ·  your turn':'')).toUpperCase(),x+12,y+hd/2+4);
+ g.textAlign='right';g.fillStyle=n===N?'#39d98a':hold?'#ffb020':'#98a4ac';g.fillText(n===N?'ALL GREEN':hold?'HOLD':n+' / '+N,x+ww-12,y+hd/2+4);
+ const cols=4,rows=N/cols,pad=10,gx=6,cw=(ww-pad*2-gx*(cols-1))/cols,ch=(hh-hd-pad*1.5-gx*(rows-1))/rows;
+ for(let i=0;i<N;i++){const cx=x+pad+(i%cols)*(cw+gx),cy=y+hd+floor(i/cols)*(ch+gx);const on=i<n,a=on?clamp((T-(litAt[team][i]||0))/.35):0;
+  g.fillStyle='#151a1d';g.fillRect(cx,cy,cw,ch);
+  if(on){g.fillStyle=`rgba(57,217,138,${.18+.1*a})`;g.fillRect(cx,cy,cw,ch);g.shadowColor='#39d98a';g.shadowBlur=14*a;g.strokeStyle='#39d98a';g.lineWidth=1.5;g.strokeRect(cx+.75,cy+.75,cw-1.5,ch-1.5);g.shadowBlur=0}
+  else if(hold&&sin((T-f.t)*18)>0){g.fillStyle='rgba(255,176,32,.22)';g.fillRect(cx,cy,cw,ch);g.strokeStyle='#ffb020';g.lineWidth=1;g.strokeRect(cx+.5,cy+.5,cw-1,ch-1)}
+  else{g.strokeStyle='#3a4248';g.lineWidth=1;g.strokeRect(cx+.5,cy+.5,cw-1,ch-1)}
+  const fs=min(15,ch*.24,cw*.095);if(fs>=6){g.font=`600 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=on?'#eafff3':'#6b767e';const words=LIGHTS[i].split(' '),half=Math.ceil(words.length/2),l1=words.slice(0,half).join(' '),l2=words.slice(half).join(' ');
+   if(l2){g.fillText(l1,cx+cw/2,cy+ch/2-fs*.6);g.fillText(l2,cx+cw/2,cy+ch/2+fs*.6)}else g.fillText(l1,cx+cw/2,cy+ch/2)}}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#23292e';g.fillRect(0,0,w,h);
+ g.strokeStyle='#1a1f22';g.lineWidth=2;g.strokeRect(10,10,w-20,h-20);
+ for(const[x,y]of[[22,22],[w-22,22],[22,h-22],[w-22,h-22]]){g.fillStyle='#3a434a';g.beginPath();g.arc(x,y,5,0,PI*2);g.fill();g.strokeStyle='#1a1f22';g.beginPath();g.moveTo(x-3,y);g.lineTo(x+3,y);g.stroke()}
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){
+  const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.88}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const optTop=h-h*.03-(document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200);ah=max(60,optTop-ay-10)}
+  const n=G.teams.length,gap=12,ph=min((ah-gap*(n-1))/n,wide?aw*.62:9999);
+  G.teams.forEach((t,i)=>panel(ax,ay+i*(ph+gap),aw,ph,i,t.name||'Your panel',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

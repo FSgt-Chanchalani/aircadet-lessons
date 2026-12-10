@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Fire Checklist: Safety Precautions on the Cadet Air Rifle</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M106.02, carry out safety precautions on the cadet air rifle. A pre-fire checklist panel with status lights for the safety catch, bolt, pump lever and safety rod: removing a rifle from its case, safe rifle status, individual safety precautions, safety regulations and ACTS.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: calm, exact, serious. Short lines. Every step is said the way the guide says it.
+   IDEA: an aircraft-style pre-fire checklist panel: before anything happens, every light must be green.
+   PICTURE: a rifle schematic, muzzle always pointing down-range, with four status lights under it (safety catch, bolt, pump lever, safety rod); the lights and the rifle change as each step is taught.
+   COLOUR and TYPE: matte graphite panel, white engraved lettering, green for safe, amber for not yet, red only for the safety catch's red mark. Barlow Condensed capitals for engraving, Barlow for the steps.
+   LAYOUT: the checklist screen on the left, the rifle and status lights on the right; a row of small lights along the bottom is the navigation. */
+:root{--panel:#23292e;--inset:#151a1d;--txt:#eef2f4;--eng:#98a4ac;--ok:#39d98a;--amb:#ffb020;--red:#ff4d3d}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.scr{position:absolute;left:4vw;top:7vh;bottom:12vh;width:min(42vw,680px);padding:clamp(18px,2.6vh,30px) clamp(18px,2vw,30px);background:var(--inset);border:1px solid #3a4248;box-shadow:inset 0 0 0 4px #1b2023;display:flex;flex-direction:column}
+.scr>*{opacity:0;transition:opacity .2s}.slide.on .scr>*{opacity:1;transition:opacity .45s .2s}
+.eb{margin:0 0 .6em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(50px,min(7vw,12vh),118px)}h2{font-size:clamp(30px,min(3.8vw,6.6vh),62px)}
+.scr p{margin:.25em 0;font-size:clamp(17px,min(1.8vw,3.2vh),27px);text-wrap:pretty}
+.scr p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--eng)}
+b{font-weight:600;color:#fff}.g{color:var(--ok)}.r{color:var(--red)}.a{color:var(--amb)}
+.chk{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(4px,.9vh,10px);font-size:clamp(16px,min(1.6vw,2.9vh),24px);counter-reset:c}
+.chk li{position:relative;padding-left:2.9em;counter-increment:c}
+.chk li::before{content:counter(c);position:absolute;left:0;width:1.3em;top:.15em;font:600 .8em "Barlow Condensed",sans-serif;color:var(--eng);text-align:right}
+.chk li i{position:absolute;left:1.65em;top:.32em;width:.8em;height:.8em;background:#2d353a;border:1px solid #4a545b}
+.chk li.in i,.chk.all li i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px rgba(57,217,138,.7)}
+.chk[data-steps] li{opacity:.42}.chk[data-steps] li.in{opacity:1}
+.chk.all li{opacity:0;animation:on .35s forwards}.chk.all li:nth-child(2){animation-delay:.25s}.chk.all li:nth-child(3){animation-delay:.5s}.chk.all li:nth-child(4){animation-delay:.75s}.chk.all li:nth-child(5){animation-delay:1s}.chk.all li:nth-child(6){animation-delay:1.25s}
+.slide:not(.on) .chk.all li{animation:none}
+@keyframes on{to{opacity:1}}
+.acts{display:grid;gap:8px;margin-top:6px}
+.acts div{display:grid;grid-template-columns:clamp(44px,4.4vw,64px) 1fr;gap:14px;align-items:center;font-size:clamp(16px,min(1.6vw,2.9vh),24px)}
+.acts .k{display:grid;place-items:center;aspect-ratio:1;background:var(--ok);color:#06301a;font:700 clamp(28px,3vw,44px) "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:1px solid #3a4248;padding-top:10px;counter-increment:q}
+.qc .q{display:block;font:600 clamp(18px,min(1.9vw,3.3vh),28px)/1.15 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.qc .q::before{content:counter(q) "  ";color:var(--amb)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;color:var(--ok);font-size:clamp(15px,min(1.6vw,2.8vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#lights{position:fixed;left:4vw;right:4vw;bottom:3.4vh;display:flex;gap:6px;align-items:center;z-index:5}
+#lights button{appearance:none;border:1px solid #4a545b;background:#2d353a;width:22px;height:14px;padding:0;cursor:pointer}
+#lights button.done{background:#2f6e52;border-color:#2f6e52}#lights button.cur{background:var(--amb);border-color:var(--amb);box-shadow:0 0 10px rgba(255,176,32,.8)}
+#lights button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#lights span{margin-left:auto;font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng)}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .scr{left:4vw;right:4vw;width:auto;top:auto;bottom:8vh;height:auto;max-height:58vh;overflow:hidden}
+ #lights{bottom:2.6vh;gap:4px}#lights button{width:14px;height:10px}#lights span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chk.all li{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="scr"><p class="eb">EO M106.02 · Safety precautions on the cadet air rifle</p><h1>Pre-fire checklist</h1><p>Every light green, every time.</p><p class="eb" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="scr"><p class="eb">Introduction</p><h2>Check it every time</h2><p>Safety precautions keep <b>everyone</b> on the range safe.</p><p>Check the rifle when you <b>receive</b> it, <b>hand it over</b> or <b>return</b> to it.</p><p class="s">Even when a rifle is presumably safe, it is checked again.</p></div></section>
+
+<section class="slide" data-id="case" data-steps="8"><div class="scr"><p class="eb">Safe rifle status · 1</p><h2>Removing a rifle from the case</h2><ul class="chk" data-steps="8">
+ <li data-s="1"><i></i>Place the case on a flat surface. The <b>arrow</b> points in a safe direction.</li>
+ <li data-s="2"><i></i>Open the case.</li>
+ <li data-s="3"><i></i>Cock the action (leave the <b>bolt to the rear</b>).</li>
+ <li data-s="4"><i></i>Confirm the <b>safety catch is ON</b>.</li>
+ <li data-s="5"><i></i>Confirm the <b>pumping lever is partially open</b>.</li>
+ <li data-s="6"><i></i>Slide the <b>safety rod</b> toward the bolt until you see it in the feed track.</li>
+ <li data-s="7"><i></i>Remove the rifle from the case.</li>
+ <li data-s="8"><i></i>Remove the safety rod when you are <b>on the firing line</b>.</li></ul></div></section>
+<section class="slide" data-id="catch"><div class="scr"><p class="eb">Safe rifle status · 2</p><h2>The safety catch</h2><p>It locks the trigger so the rifle <b>cannot fire</b>. It sits just in front of the trigger.</p><p><b class="g">ON:</b> pushed to the <b>right</b>. No red can be seen.</p><p><b class="r">OFF:</b> pushed to the <b>left</b>. A red mark shows.</p><p class="s">Keep it ON until the rifle is ready for firing.</p></div></section>
+<section class="slide" data-id="rod"><div class="scr"><p class="eb">Safe rifle status · 3</p><h2>The safety rod</h2><p>A T-shaped rod that goes in the barrel from the <b>muzzle</b>.</p><p>Its <span class="r">red tip</span> shows in the feed track when the bolt is fully to the rear.</p><p class="s">It makes sure no rifle leaves the firing point or is stored with a pellet in it.</p></div></section>
+<section class="slide" data-id="sCase"><div class="scr"><p class="eb">Safe rifle status · In the case</p><h2>In the rifle case</h2><ul class="chk all"><li><i></i>Safety catch is ON.</li><li><i></i>Bolt is forward.</li><li><i></i>Action is not cocked.</li><li><i></i>Safety rod is in the case but not in the barrel.</li><li><i></i>Pump lever is partially open (5–8 cm).</li></ul></div></section>
+<section class="slide" data-id="sOn"><div class="scr"><p class="eb">Safe rifle status · On the firing line</p><h2>On the firing line</h2><ul class="chk all"><li><i></i>Safety catch is ON.</li><li><i></i>The bolt is to the rear.</li><li><i></i>The pump lever is partially open.</li></ul></div></section>
+<section class="slide" data-id="sOff"><div class="scr"><p class="eb">Safe rifle status · Off the firing line</p><h2>Off the firing line</h2><ul class="chk all"><li><i></i>The safety catch is on.</li><li><i></i>The bolt is to the rear.</li><li><i></i>The safety rod is in the barrel (visible in the feed track).</li><li><i></i>The pump lever is partially open.</li></ul></div></section>
+
+<section class="slide" data-id="isp" data-steps="4"><div class="scr"><p class="eb">Individual safety precautions</p><h2>Prove it safe</h2><p class="s">Do this when you receive a rifle, or any time you are not sure it is safe.</p><ul class="chk" data-steps="4">
+ <li data-s="1"><i></i>The bolt is open <b>fully to the rear</b>.</li>
+ <li data-s="2"><i></i>The safety catch is in the <b>ON</b> position.</li>
+ <li data-s="3"><i></i>The pump lever is left <b>partially open</b>.</li>
+ <li data-s="4"><i></i>A <b>safety rod</b> is placed in the barrel.</li></ul></div></section>
+<section class="slide" data-id="q1"><div class="scr"><p class="eb">Quick check</p><ol class="qc">
+ <li><span class="q">Where is the safety catch, and how do you know it is ON?</span><div class="ans" data-s="1"><span>Just in front of the trigger. ON: pushed right, no red can be seen.</span></div></li>
+ <li><span class="q">Safe rifle status on the firing line?</span><div class="ans" data-s="2"><span>Safety catch ON, bolt to the rear, pump lever partially open.</span></div></li>
+ <li><span class="q">The four individual safety precautions?</span><div class="ans" data-s="3"><span>Bolt fully to the rear, safety catch ON, pump lever partially open, safety rod in the barrel.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="regs"><div class="scr"><p class="eb">Safety regulations</p><h2>Common sense rules</h2><ul class="chk all"><li><i></i>Treat the air rifle as if it is <b>loaded</b>.</li><li><i></i><b>Never</b> point the air rifle at anyone.</li><li><i></i>Hold the rifle <b>vertically</b> when moving to and from the firing point.</li><li><i></i>Keep fingers <b>off the trigger</b> until ready to fire.</li><li><i></i>Wear <b>safety glasses</b> or goggles.</li><li><i></i><b>Wash your hands</b> after every practice.</li></ul><p class="s" style="margin-top:12px">They help prevent accidents with the air rifle.</p></div></section>
+<section class="slide" data-id="acts"><div class="scr"><p class="eb">Safety regulations · The vital four</p><h2>ACTS</h2><div class="acts"><div><b class="k">A</b><span><b>Assume</b> every firearm is loaded.</span></div><div><b class="k">C</b><span><b>Control</b> the muzzle direction at all times.</span></div><div><b class="k">T</b><span><b>Trigger</b> finger must be kept off the trigger and out of the trigger guard.</span></div><div><b class="k">S</b><span><b>See</b> that the firearm is unloaded. Prove it safe.</span></div></div></div></section>
+<section class="slide" data-id="q2"><div class="scr"><p class="eb">Final check</p><ol class="qc">
+ <li><span class="q">What does the arrow on the rifle case show?</span><div class="ans" data-s="1"><span>The direction of the rifle inside the case.</span></div></li>
+ <li><span class="q">How do we know the safety catch is ON?</span><div class="ans" data-s="2"><span>No red can be seen.</span></div></li>
+ <li><span class="q">What are the vital four ACTS?</span><div class="ans" data-s="3"><span>Assume every firearm is loaded. Control the muzzle direction. Trigger finger off the trigger and out of the guard. See that it is unloaded: prove it safe.</span></div></li></ol></div></section>
+<section class="slide" data-id="end"><div class="scr"><p class="eb">Checklist complete</p><h2>Safe, every time</h2><p>These steps let you work safely on the range, follow directions, and pass your <b>handling test</b>.</p></div></section>
+
+<nav id="lights" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,abs,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
+const OK='#39d98a',AMB='#ffb020',RED='#ff4d3d',LN='#c9d2d8',ENG='#98a4ac';
+let T=0,E=0;
+/* rifle state: catch on/off, bolt 0 forward..1 rear, pump 0 closed..1 partly open, rod 0 out..1 in barrel, inCase */
+let cur={catchOn:1,bolt:0,pump:1,rod:0,inCase:1},vis={...cur};
+const ST={
+ title:()=>({catchOn:1,bolt:1,pump:1,rod:1,inCase:0}),why:()=>({catchOn:1,bolt:1,pump:1,rod:1,inCase:0}),
+ case:s=>({inCase:s<7?1:0,lid:s>=2?1:0,catchOn:1,bolt:s>=3?1:0,pump:1,rod:s>=6&&s<8?1:0,arrow:1}),
+ catch:()=>({catchOn:floor(E/3)%2===0?1:0,bolt:1,pump:1,rod:0,zoom:'catch'}),
+ rod:()=>({catchOn:1,bolt:1,pump:1,rod:sm(.5,3,E%6)*(1-sm(5.2,6,E%6)),zoom:'rod'}),
+ sCase:()=>({inCase:1,lid:1,catchOn:1,bolt:0,pump:1,rod:0,rodInCase:1}),
+ sOn:()=>({catchOn:1,bolt:1,pump:1,rod:0}),sOff:()=>({catchOn:1,bolt:1,pump:1,rod:1}),
+ isp:s=>({catchOn:s>=2?1:0,bolt:s>=1?1:0,pump:s>=3?1:0,rod:s>=4?1:0}),
+ q1:()=>({catchOn:1,bolt:1,pump:1,rod:1}),regs:()=>({catchOn:1,bolt:1,pump:1,rod:1,vertical:1}),acts:()=>({catchOn:1,bolt:1,pump:1,rod:1}),
+ q2:()=>({catchOn:1,bolt:1,pump:1,rod:1}),end:()=>({catchOn:1,bolt:1,pump:1,rod:1})};
+/* ---------- drawing ---------- */
+let S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+function rect(x,y,a,b,fill,stroke,lw=1.5){g.beginPath();g.rect(X(x),Y(y),a*S,b*S);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+function poly(p,fill,stroke,lw=1.5){g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+function txt(s,x,y,sz,c=ENG,al='center'){g.font=`600 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)}
+function rifle(v){/* schematic in units 0..100, muzzle right */
+ poly([[0,-5],[2,-5],[27,-3.4],[29,-2.4],[31,4],[30.5,12],[26.5,12],[25,7],[20,5.6],[10,7],[2,10],[0,10]],'#3a434a',LN);
+ poly([[29,-2.4],[31,-4.4],[46,-4.4],[46,1.2],[73,1.2],[73,3.4],[71,4.6],[33,4.6],[30.5,3]],'#3a434a',LN);
+ g.beginPath();g.moveTo(X(32.6),Y(4.6));g.quadraticCurveTo(X(32.2),Y(10.4),X(36),Y(10.4));g.lineTo(X(40.5),Y(10.4));g.quadraticCurveTo(X(41.4),Y(7),X(40.4),Y(4.6));g.strokeStyle=LN;g.lineWidth=1.5;g.stroke();
+ poly([[36,4.6],[36.8,7],[35.6,8.6],[35.1,8.2],[35.9,7],[35.3,4.6]],LN);
+ /* safety catch: red mark shows when OFF */
+ rect(38.2,5.2,1.8,1.8,'#111',LN,1);if(!v.catchOn)rect(37.4,5.2,.8,1.8,RED);
+ rect(46,-3.6,42,2.8,'#3a434a',LN);rect(88,-4.4,10,4.4,'#3a434a',LN);rect(91.5,-10,5,5.6,null,LN);rect(32.5,-12,5,6.4,null,LN);
+ /* feed track window */
+ rect(40.5,-4.4,4,1.4,'#111',LN,1);
+ /* bolt: slides back when open */
+ const bo=v.bolt*4.5;rect(33-bo,-6.2,7,1.8,'#56626b',LN);g.beginPath();g.moveTo(X(36.5-bo),Y(-6.2));g.lineTo(X(36.5-bo),Y(-9));g.strokeStyle=LN;g.lineWidth=2;g.stroke();g.beginPath();g.arc(X(36.5-bo),Y(-9.8),.9*S,0,TAU);g.fillStyle=LN;g.fill();
+ /* pump lever, partly open angle */
+ g.save();g.translate(X(72),Y(5.2));g.rotate(v.pump*.16);g.beginPath();g.rect(-31*S,-.4*S,31*S,1.8*S);g.fillStyle='#56626b';g.fill();g.strokeStyle=LN;g.lineWidth=1.5;g.stroke();g.restore();
+ /* safety rod in the barrel from the muzzle, red tip in the feed track */
+ if(v.rod>0){const tip=mix(98,41,v.rod);g.strokeStyle='#e9dcc0';g.lineWidth=max(2,S*.9);g.beginPath();g.moveTo(X(108),Y(-2.2));g.lineTo(X(tip),Y(-2.2));g.stroke();g.beginPath();g.moveTo(X(108),Y(-6));g.lineTo(X(108),Y(1.6));g.lineWidth=max(3,S*1.2);g.stroke();
+  g.strokeStyle=RED;g.lineWidth=max(3,S*1.1);g.beginPath();g.moveTo(X(tip),Y(-2.2));g.lineTo(X(tip+2.2),Y(-2.2));g.stroke()}}
+function light(x,y,ww,hh,label,val,good){g.fillStyle=good?'rgba(57,217,138,.16)':'rgba(255,176,32,.14)';g.fillRect(x,y,ww,hh);g.strokeStyle=good?OK:AMB;g.lineWidth=1.5;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.shadowColor=good?OK:AMB;g.shadowBlur=12;g.fillStyle=good?OK:AMB;g.fillRect(x+10,y+hh/2-5,10,10);g.shadowBlur=0;
+ const f=max(11,hh*.24);txt(label,x+28,y+hh*.34,f,ENG,'left');txt(val,x+28,y+hh*.7,f*1.25,'#fff','left')}
+function caseBox(v,x,y,ww,hh){g.fillStyle='#2c3338';g.fillRect(x,y,ww,hh);g.strokeStyle=LN;g.lineWidth=1.5;g.strokeRect(x,y,ww,hh);
+ /* arrow on the case: points down-range */
+ const ay=y+hh*.5;g.strokeStyle=OK;g.lineWidth=3;g.beginPath();g.moveTo(x+ww*.3,ay);g.lineTo(x+ww*.7,ay);g.stroke();g.fillStyle=OK;g.beginPath();g.moveTo(x+ww*.72,ay);g.lineTo(x+ww*.66,ay-8);g.lineTo(x+ww*.66,ay+8);g.fill()}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#23292e';g.fillRect(0,0,w,h);
+ /* panel seams and screws */
+ g.strokeStyle='#1a1f22';g.lineWidth=2;g.strokeRect(10,10,w-20,h-20);for(const[x,y]of[[22,22],[w-22,22],[22,h-22],[w-22,h-22]]){g.fillStyle='#3a434a';g.beginPath();g.arc(x,y,5,0,TAU);g.fill();g.strokeStyle='#1a1f22';g.beginPath();g.moveTo(x-3,y);g.lineTo(x+3,y);g.stroke()}
+ const id=ids[Deck.i],tgt=ST[id]?ST[id](Deck.step):cur;
+ for(const k of['catchOn','bolt','pump','rod']){const t=tgt[k]??0;vis[k]+=(t-vis[k])*(RM?1:.12)}const v={...vis,catchOn:tgt.catchOn};
+ /* area */
+ let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.46;ay=h*.08;ah=h*.78}else{ax=w*.04;aw=w*.92;ay=h*.06;ah=h*.3}
+ const zoom=tgt.zoom;
+ S=aw/(zoom==='catch'?40:118);OX=ax+(zoom==='catch'?-20*S+aw*.08:aw*.04);OY=ay+ah*(wide?.36:.42);
+ if(zoom==='catch'){OY=ay+ah*.36}
+ g.save();g.beginPath();g.rect(ax-4,ay-4,aw+8,ah+8);g.clip();
+ if(tgt.inCase){caseBox(v,ax,ay+ah*.12,aw,ah*.42);if(!tgt.lid){txt('RIFLE CASE: ARROW POINTS DOWN-RANGE',ax+aw/2,ay+ah*.08,max(12,aw*.025),ENG)}else{rifle(v);if(tgt.rodInCase){g.strokeStyle='#e9dcc0';g.lineWidth=3;g.beginPath();g.moveTo(X(10),Y(16));g.lineTo(X(60),Y(16));g.stroke();g.strokeStyle=RED;g.beginPath();g.moveTo(X(8),Y(16));g.lineTo(X(10),Y(16));g.stroke()}}}
+ else rifle(v);
+ g.restore();
+ if(!wide&&zoom==='catch'){}
+ /* status lights */
+ const lights=[['Safety catch',v.catchOn?'ON':'OFF',!!v.catchOn],['Bolt',vis.bolt>.5?'Rear':'Forward',tgt.inCase&&id==='sCase'?vis.bolt<.5:vis.bolt>.5],['Pump lever',vis.pump>.5?'Partly open':'Closed',vis.pump>.5],['Safety rod',tgt.rodInCase?'In case':vis.rod>.5?'In barrel':'Out',tgt.rodInCase||vis.rod>.5||id==='sOn']];
+ const lw=aw/2-6,lh=wide?min(64,ah*.11):min(46,h*.055),ly=ay+ah-(lh*2+8);
+ if(id!=='case'||Deck.step>=2)lights.forEach((L,i)=>light(ax+(i%2)*(lw+12),ly+floor(i/2)*(lh+8),lw,lh,L[0].toUpperCase(),L[1].toUpperCase(),L[2]));
+ if(id==='regs'||id==='acts'||id==='why'||id==='title'){txt('MUZZLE DOWN-RANGE',X(112),Y(-12),max(11,S*2.6),OK,'center');g.strokeStyle=OK;g.lineWidth=2;g.beginPath();g.moveTo(X(104),Y(-8));g.lineTo(X(116),Y(-8));g.stroke()}
+ requestAnimationFrame(frame)}
+const lb=document.getElementById('lights');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};lb.appendChild(b)});
+const cap=document.createElement('span');lb.appendChild(cap);
+Deck.init({onChange(i){[...lb.querySelectorAll('button')].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});cap.textContent='Step '+(i+1)+' of '+N}});
+size();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
