@@ -61,6 +61,16 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font:700 15px Barlow,sans-ser
  #opts,#task{left:4vw;right:4vw;width:auto;top:auto;bottom:3vh}#opts::before{display:none}#opts{padding-left:0;gap:10px}.opt{min-height:54px;margin-left:0!important}
  #fb{flex-direction:column;align-items:stretch}#scores{display:none}
 }
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+@media (min-aspect-ratio:105/100){#fb{left:4vw!important;transform:none!important}}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
 </style>
 </head>
 <body>
@@ -72,6 +82,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font:700 15px Barlow,sans-ser
  <fieldset><legend>Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
  <button class="go" id="start" type="submit">Start climbing</button>
  <small>Tap a sign to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
 </div></form>
 <main id="play" hidden>
  <div id="qb" class="note"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
@@ -80,6 +91,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font:700 15px Barlow,sans-ser
 </main>
 <div id="fb" class="note" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
 <div id="end" class="full" hidden><div class="note"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Climb again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {

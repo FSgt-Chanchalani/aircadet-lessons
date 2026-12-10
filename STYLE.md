@@ -92,9 +92,13 @@ One self-contained HTML file. Load `<link rel="stylesheet" href="../../../assets
 - Works on a projector (16:9), a laptop and a phone held upright. Nothing important is cut off or covered. Labels drawn on canvas are kept inside the screen.
 - Animations loop smoothly and respect `prefers-reduced-motion` (`Deck.reduced`).
 
+**Credit:** every presentation and game shows "Powered by FSgt Chanchalani" small in the bottom-right corner (`<div class="credit">` with the shared style used in earlier lessons) and again on the title slide or game menu.
+
 ## 5. Review game (`game.html`)
 
 One self-contained HTML file with the fonts and `<script src="../../../assets/teamgame.js"></script>`. **The game lives in the same world as its lesson** and uses the lesson's look: the river lesson's game is a canoe race on that river; the trail journal's game is a climb up the journal's mountain; the stadium lesson's game is a relay on the stadium track. Invent a race, climb, build, delivery or journey that fits the topic. Right answers move the team forward in that world; wrong answers set them back in a way that fits (the current pushes the canoe back, the climber slips, the baton drops). Answer buttons are styled as part of the world (paddles, trail signs, scoreboard tiles…).
+
+**Game interface look:** square and sharp, like the website. No rounded corners, no pill or circle buttons, no tilted cards, no heavy shadows or bevels. Flat, minimal panels and buttons, but keep the lesson's colours: colourful is good, decorated is not.
 
 `teamgame.js` runs the rules; you provide the markup and the look. Required markup (any style): `#menu` (a form with radios `name="pl"` values 1 and 2, `name="tm"` values 20 and 0, and submit button `#start`), `#play` (hidden) containing `#qb` (with an `h2`, a `p.who`, `#tm` with a `b` inside, and button `#pass`), `#opts`, `#task` and optionally `#scores`; `#fb` (hidden; `h2`, `p`, button); `#end` (hidden; `h1`, `p#sum`, `.res`, `#mw` with `ul#miss`, buttons `#again` and `#prac`). Then call `TeamGame.init({sections, right, wrong, taskPts, unit, scoreName, teamNames, on:{answer(ok, team, gain, item, gave), show(item, team), pass(from, to), end(teams)}})` and draw the world from `TeamGame.teams[i].score`. When `gave` is true (the answer was only shown), do not play the wrong-answer animation.
 

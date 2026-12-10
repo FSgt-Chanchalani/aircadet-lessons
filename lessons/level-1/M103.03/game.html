@@ -55,6 +55,15 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;letter-spacin
 .res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;border-radius:2px;background:#1b2440;overflow:hidden}.res i b{display:block;height:100%;background:var(--led);box-shadow:0 0 8px var(--led)}.res span:last-child{text-align:right;font-weight:700}
 #miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#dfe6fa}#miss b{display:block;color:#fff}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media (max-aspect-ratio:105/100){#qb{width:100%}#opts{grid-template-columns:1fr;gap:8px}.opt{min-height:54px}#task{grid-template-columns:1fr}#fb{flex-direction:column;align-items:stretch}#scores{right:auto;left:50%;transform:translateX(-50%);top:calc(max(12px,2vh) + var(--qh,170px) + 8px)}}
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
 </style>
 </head>
 <body>
@@ -66,6 +75,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;letter-spacin
  <fieldset><legend>Shot clock</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
  <button class="go" id="start" type="submit">On your marks</button>
  <small>Tap a tile to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
 </div></form>
 <main id="play" hidden>
  <div id="qb" class="led"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
@@ -74,6 +84,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;letter-spacin
 </main>
 <div id="fb" class="led" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
 <div id="end" class="full" hidden><div class="led"><h1 class="glow"></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Run it again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {

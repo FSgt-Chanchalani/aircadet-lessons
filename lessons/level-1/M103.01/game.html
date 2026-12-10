@@ -56,6 +56,15 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom
 #miss{margin:0;padding:0;list-style:none;display:grid;gap:10px}#miss b{display:block}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .alt{background:#e3d6bb;border-radius:12px;padding:14px 24px;min-height:52px}
 @media (max-aspect-ratio:105/100){#opts{grid-template-columns:1fr;gap:10px}.opt{min-height:58px;border-radius:30px 30px 12px 12px}#scores{top:auto;bottom:auto;transform:none;position:static;display:flex;justify-content:center;order:-1;margin-bottom:8px}#task{grid-template-columns:1fr}#fb{flex-direction:column;align-items:stretch}.team{min-width:0;padding:4px 10px}.team b{font-size:20px}}
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
 </style>
 </head>
 <body>
@@ -67,6 +76,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom
  <fieldset><legend>Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
  <button class="go" id="start" type="submit">Launch</button>
  <small>Tap a paddle to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
 </div></form>
 <main id="play" hidden>
  <div id="qb" class="bark"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
@@ -75,6 +85,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom
 </main>
 <div id="fb" class="bark" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
 <div id="end" class="full" hidden><div class="card bark"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Race again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {
