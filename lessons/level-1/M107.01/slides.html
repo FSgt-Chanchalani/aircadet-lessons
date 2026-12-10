@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year One Line Map: Discuss Year One Training</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.01, discuss year one training. A transit-style line map where every Level One performance objective (PO 100 to 190) is a station, grouped on three coloured lines, with a dashed branch for squadron optional training such as band, drill team, sports, ground school, biathlon and marksmanship.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly guide on a first-day tour. "Here's where you're going this year."
+   IDEA: year one as a transit map. Every performance objective is a station; the training year is the journey; optional training is a dashed branch line you can choose to ride.
+   PICTURE: a clean schematic line map with thick coloured lines, 45-degree bends and round stations; a small train runs the line being taught and the stations being discussed grow and get named.
+   COLOUR and TYPE: white map, three bold line colours (signal red, transit blue, field green) and a violet dashed branch, black lettering. Barlow Condensed for station numbers and line names, Barlow for descriptions.
+   LAYOUT: the map fills the right side; the stop being taught sits in a white legend panel at left; the route indicator at the bottom is the navigation. */
+:root{--paper:#ffffff;--ink:#111;--red:#e2231a;--blue:#0067b1;--green:#00965e;--violet:#7a3fb0;--mute:#767676;--rule:#e4e4e4}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4vw;top:8vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .15s}
+.ln{display:inline-flex;align-items:center;gap:10px;margin:0 0 .8em;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ln i{display:block;width:34px;height:8px;background:var(--c,var(--ink))}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(54px,min(7vw,12.5vh),120px)}h2{font-size:clamp(30px,min(3.6vw,6.5vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}
+.st{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:clamp(6px,1.3vh,14px)}
+.st li{display:grid;grid-template-columns:3.1em 1fr;gap:12px;align-items:start;transition:opacity .35s;font-size:clamp(14px,min(1.4vw,2.5vh),20px)}
+.st li b.n{display:grid;place-items:center;height:2.1em;border:4px solid var(--c);border-radius:999px;font:700 1em "Barlow Condensed",sans-serif;background:#fff;color:var(--ink)}
+.st li span strong{display:block;font:700 1.15em/1.1 "Barlow Condensed",sans-serif;margin-bottom:2px}
+.st[data-steps] li{opacity:.25}.st[data-steps] li.in{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{padding:6px 10px;border:2px solid var(--c,var(--violet));font:700 clamp(14px,min(1.4vw,2.5vh),20px) "Barlow Condensed",sans-serif;opacity:.2;transition:opacity .3s}
+.chips span.in{opacity:1}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:3px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--red)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.45vw,2.6vh),21px);color:var(--mute)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.fill{display:grid;margin-top:8px;border-top:2px solid var(--ink)}
+.fill div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:clamp(15px,min(1.5vw,2.7vh),22px)}
+.fill span{font:700 .8em "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.fill i{border-bottom:1px dashed var(--mute)}
+#route{position:fixed;left:4vw;right:4vw;bottom:4vh;height:22px;z-index:5;display:flex;align-items:center}
+#route::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--ink)}
+#route button{appearance:none;position:relative;flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer}
+#route button::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;border:3px solid var(--ink);border-radius:999px}
+#route button.done::after{background:var(--ink)}#route button.cur::after{width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--red);border-color:var(--ink)}
+#route button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:9vh;max-height:52vh;overflow:hidden}
+ .st{gap:5px}#route{bottom:3vh}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-line=""><div class="col"><p class="ln" style="--c:var(--red)"><i></i>EO M107.01 · 30 min</p><h1>Year One line map</h1><p>Every stop on your first year of cadets, and the side trips you can choose.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-line=""><div class="col"><p class="ln"><i></i>Why look at the map</p><h2>See the whole trip</h2><p>Knowing what is coming this year gets you ready for it.</p><p>You can see how the training <b>fits together</b>, and spot what <b>interests you</b>.</p></div></section>
+<section class="slide" data-id="pos" data-line=""><div class="col"><p class="ln"><i></i>How training works · 15 min</p><h2>Stations are POs</h2><p>Cadet training is made of <b>subject areas</b>.</p><p>Each one is taught as a <b>performance objective</b>, or <b>PO</b>. Each PO has a number.</p><p class="s">On this map, every PO is a station. The lines just group them so they are easier to remember.</p></div></section>
+
+<section class="slide" data-id="red1" data-line="red" data-steps="4"><div class="col"><p class="ln" style="--c:var(--red)"><i></i>Red line · Cadet life</p><ol class="st" data-steps="4" style="--c:var(--red)">
+ <li data-s="1"><b class="n">100</b><span><strong>Positive Social Relations for Youth</strong>Get along in the cadet community, make good choices, take responsibility, deal with conflict, and ask for help when you need it.</span></li>
+ <li data-s="2"><b class="n">101</b><span><strong>Citizenship</strong>Simple everyday acts that make life better for others in your community.</span></li>
+ <li data-s="3"><b class="n">102</b><span><strong>Community Service</strong>Take part in a community service activity.</span></li>
+ <li data-s="4"><b class="n">103</b><span><strong>Leadership</strong>What makes a good follower, setting personal goals, team building.</span></li></ol></div></section>
+<section class="slide" data-id="red2" data-line="red" data-steps="2"><div class="col"><p class="ln" style="--c:var(--red)"><i></i>Red line · Cadet life</p><ol class="st" data-steps="2" style="--c:var(--red)">
+ <li data-s="1"><b class="n">107</b><span><strong>General Cadet Knowledge</strong>Training opportunities (this lesson!), knowing and addressing squadron members, wearing the uniform.</span></li>
+ <li data-s="2"><b class="n">108</b><span><strong>Drill and Ceremonial</strong>Basic movements at the halt and on the march, so you can take part in squadron parades.</span></li></ol></div></section>
+<section class="slide" data-id="blue" data-line="blue" data-steps="3"><div class="col"><p class="ln" style="--c:var(--blue)"><i></i>Blue line · Active</p><ol class="st" data-steps="3" style="--c:var(--blue)">
+ <li data-s="1"><b class="n">104</b><span><strong>Personal Fitness and Healthy Living</strong>Find activities for a healthy lifestyle and make your own activity plan.</span></li>
+ <li data-s="2"><b class="n">105</b><span><strong>Physical Activities</strong>Take part in all kinds of physical activities.</span></li>
+ <li data-s="3"><b class="n">106</b><span><strong>Air Rifle Marksmanship</strong>Safe handling and firing of the cadet air rifle.</span></li></ol></div></section>
+<section class="slide" data-id="green1" data-line="green" data-steps="4"><div class="col"><p class="ln" style="--c:var(--green)"><i></i>Green line · Air and space</p><ol class="st" data-steps="4" style="--c:var(--green)">
+ <li data-s="1"><b class="n">120</b><span><strong>CF Familiarization</strong>The Canadian Forces: its mission and objectives, and the air force's role in it.</span></li>
+ <li data-s="2"><b class="n">121</b><span><strong>Aviation community familiarization</strong>Canadian aviation, aerospace, aerodrome operations and aircraft manufacturing and maintenance activities.</span></li>
+ <li data-s="3"><b class="n">129</b><span><strong>Radio Communication</strong>The phonetic alphabet and numbers.</span></li>
+ <li data-s="4"><b class="n">130</b><span><strong>Aviation</strong>Military, civilian and cadet aircraft, the main parts of an airplane, aviation history.</span></li></ol></div></section>
+<section class="slide" data-id="green2" data-line="green" data-steps="4"><div class="col"><p class="ln" style="--c:var(--green)"><i></i>Green line · Air and space</p><ol class="st" data-steps="4" style="--c:var(--green)">
+ <li data-s="1"><b class="n">140</b><span><strong>Aerospace</strong>Big moments in space history, and build a model rocket.</span></li>
+ <li data-s="2"><b class="n">160</b><span><strong>Aerodrome Operations</strong>Build a model aerodrome: its main parts and the features of a runway.</span></li>
+ <li data-s="3"><b class="n">170</b><span><strong>Aircraft Manufacturing and Maintenance</strong>How aircraft are built and maintained, and a tour of a local maintenance facility.</span></li>
+ <li data-s="4"><b class="n">190</b><span><strong>Aircrew Survival</strong>An overnight aircrew survival exercise.</span></li></ol></div></section>
+<section class="slide" data-id="q1" data-line="all" data-steps="17"><div class="col"><p class="ln"><i></i>Check · Go around the room</p><h2>Name one subject</h2><p class="s">Each cadet names one. Click to light it up. Keep going until all are named.</p><div class="chips">
+ <span data-s="1" style="--c:var(--red)">Positive Social Relations</span><span data-s="2" style="--c:var(--red)">Citizenship</span><span data-s="3" style="--c:var(--red)">Community Service</span><span data-s="4" style="--c:var(--red)">Leadership</span><span data-s="5" style="--c:var(--blue)">Fitness and Healthy Living</span><span data-s="6" style="--c:var(--blue)">Physical Activities</span><span data-s="7" style="--c:var(--blue)">Air Rifle Marksmanship</span><span data-s="8" style="--c:var(--red)">General Cadet Knowledge</span><span data-s="9" style="--c:var(--red)">Drill and Ceremonial</span><span data-s="10" style="--c:var(--green)">CF Familiarization</span><span data-s="11" style="--c:var(--green)">Aviation Community Familiarization</span><span data-s="12" style="--c:var(--green)">Radio Communication</span><span data-s="13" style="--c:var(--green)">Aviation</span><span data-s="14" style="--c:var(--green)">Aerospace</span><span data-s="15" style="--c:var(--green)">Aerodrome Operations</span><span data-s="16" style="--c:var(--green)">Manufacturing and Maintenance</span><span data-s="17" style="--c:var(--green)">Aircrew Survival</span></div></div></section>
+
+<section class="slide" data-id="opt" data-line="violet" data-steps="9"><div class="col"><p class="ln" style="--c:var(--violet)"><i></i>Branch line · Optional training · 10 min</p><h2>Extra trips you can choose</h2><p>On top of mandatory training, the squadron may offer extra activities called <b>optional training</b>. For example:</p><div class="chips">
+ <span data-s="1">Band</span><span data-s="2">Drill team</span><span data-s="3">Sports teams</span><span data-s="4">Interest clubs</span><span data-s="5">Ground school</span><span data-s="6">Biathlon</span><span data-s="7">Marksmanship</span><span data-s="8">Trips and tours</span><span data-s="9">Special events</span></div></div></section>
+<section class="slide" data-id="ours" data-line="violet"><div class="col"><p class="ln" style="--c:var(--violet)"><i></i>Branch line · Our squadron</p><h2>What we offer</h2><p class="s">Your instructor fills this in for our squadron. Cadets or staff from each activity may give a short talk.</p><div class="fill"><div><span>Activity</span><i>&nbsp;</i></div><div><span>Days</span><i>&nbsp;</i></div><div><span>Times</span><i>&nbsp;</i></div><div><span>How to join</span><i>&nbsp;</i></div><div><span>Commitment</span><i>&nbsp;</i></div></div><p style="margin-top:.7em"><b>Which one interests you most?</b></p></div></section>
+<section class="slide" data-id="q2" data-line="all"><div class="col"><p class="ln"><i></i>End of lesson check</p><ol class="qc">
+ <li><span class="q">Name five subjects taught in Year One.</span><div class="ans" data-s="1"><span>Any five, e.g. Citizenship, Leadership, Air Rifle Marksmanship, Drill and Ceremonial, Aviation, Aerospace, Radio Communication, Aircrew Survival…</span></div></li>
+ <li><span class="q">Name one optional activity our squadron offers.</span><div class="ans" data-s="2"><span>Go around the room until the main ones are covered.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-line="all"><div class="col"><p class="ln" style="--c:var(--violet)"><i></i>Next stop</p><h2>Get on board</h2><p>There is a wide variety of training in level one. Look for activities that interest you.</p><p>The more you get involved, the more you will <b>enjoy</b> and <b>get out of</b> cadets.</p><p class="s">Check the squadron training calendar for optional activities.</p></div></section>
+
+<nav id="route" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id),N=ids.length;
+const COL={red:'#e2231a',blue:'#0067b1',green:'#00965e',violet:'#7a3fb0'};
+/* lines in map units (100 x 64); each station sits on a path point */
+const LINES={
+ red:{path:[[6,10],[44,10],[52,18],[74,18]],st:[['100',8,10,'Social Relations'],['101',20,10,'Citizenship'],['102',32,10,'Community Service'],['103',44,10,'Leadership'],['107',60,18,'Cadet Knowledge'],['108',72,18,'Drill']]},
+ blue:{path:[[6,32],[34,32],[42,40],[48,40]],st:[['104',8,32,'Fitness'],['105',20,32,'Physical Activities'],['106',32,32,'Marksmanship']]},
+ green:{path:[[6,54],[44,54],[54,44],[86,44],[94,36]],st:[['120',8,54,'CF Familiarization'],['121',20,54,'Aviation Community'],['129',32,54,'Radio'],['130',44,54,'Aviation'],['140',60,44,'Aerospace'],['160',72,44,'Aerodromes'],['170',84,44,'Manufacturing'],['190',94,36,'Aircrew Survival']]},
+ violet:{path:[[64,18],[68,22],[102,22]],dash:1,st:['Band','Drill team','Sports teams','Interest clubs','Ground school','Biathlon','Marksmanship','Trips and tours','Special events'].map((n,i)=>['',69.5+i*4,22,n])}};
+/* step to highlighted station mapping */
+const HL={red1:['red',[0,1,2,3]],red2:['red',[4,5]],blue:['blue',[0,1,2]],green1:['green',[0,1,2,3]],green2:['green',[4,5,6,7]]};
+let T=0,E=0,S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+function plen(p){let L=0;for(let i=1;i<p.length;i++)L+=hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
+function pat(p,d){for(let i=1;i<p.length;i++){const l=hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d<=l){const k=d/l;return[mix(p[i-1][0],p[i][0],k),mix(p[i-1][1],p[i][1],k),Math.atan2(p[i][1]-p[i-1][1],p[i][0]-p[i-1][0])]}d-=l}const q=p[p.length-1];return[q[0],q[1],0]}
+function drawLine(key,alpha,draw){const L=LINES[key],c=COL[key];g.globalAlpha=alpha;g.strokeStyle=c;g.lineWidth=max(5,S*1.5);g.lineJoin='round';g.lineCap='round';if(L.dash)g.setLineDash([S*2,S*1.4]);
+ g.beginPath();const tot=plen(L.path),lim=tot*draw;let acc=0;g.moveTo(X(L.path[0][0]),Y(L.path[0][1]));
+ for(let i=1;i<L.path.length;i++){const a=L.path[i-1],b=L.path[i],l=hypot(b[0]-a[0],b[1]-a[1]);if(acc+l<=lim){g.lineTo(X(b[0]),Y(b[1]));acc+=l}else{const k=(lim-acc)/l;g.lineTo(X(mix(a[0],b[0],k)),Y(mix(a[1],b[1],k)));break}}
+ g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function station(key,i,alpha,big,named,lit){const s=LINES[key].st[i],c=COL[key],r=big?S*2.2:S*1.35;g.globalAlpha=alpha;
+ g.beginPath();g.arc(X(s[1]),Y(s[2]),r,0,TAU);g.fillStyle=lit?c:'#fff';g.fill();g.lineWidth=max(2.5,S*.55);g.strokeStyle=lit?'#111':c;g.stroke();
+ if(s[0]&&(big||S>5)){g.font=`700 ${big?r*.85:max(9,r*.8)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=lit?'#fff':'#111';if(big||S>7)g.fillText(s[0],X(s[1]),Y(s[2])+1)}
+ if(named){g.save();g.translate(X(s[1])+r*.6,Y(s[2])-r*.9);g.rotate(key==='violet'?-1:-.7);g.font=`700 ${max(10,S*(key==='violet'?1.25:1.5))}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='bottom';g.fillStyle='#111';g.fillText(s[3].toUpperCase(),0,0);g.restore()}
+ g.globalAlpha=1}
+const vis={red:0,blue:0,green:0,violet:0};
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ let ax,ay,aw,ah;if(wide){ax=w*.4;aw=w*.585;ay=h*.08;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.03;ah=h*.36}
+ S=min(aw/106,ah/62);OX=ax+(aw-106*S)/2+2*S;OY=ay+(ah-62*S)/2+6*S;
+ const id=ids[Deck.i],sec=secs[Deck.i],line=sec.dataset.line,s=Deck.step;
+ /* draw-in on the title, then all visible */
+ const tgt={red:1,blue:1,green:1,violet:['opt','ours','q2','end'].includes(id)||id==='title'?1:0};
+ for(const k in vis){vis[k]+=(tgt[k]-vis[k])*(RM?1:.05);if(id==='title'&&!RM)vis[k]=k==='violet'?clamp((E-1.2)/1):clamp(E/1.4-(k==='blue'?.2:k==='green'?.4:0))}
+ const act=k=>!line||line==='all'||line===k||(line==='red'&&k==='violet'&&false);
+ for(const k of['violet','green','blue','red'])drawLine(k,act(k)?1:.16,clamp(vis[k]));
+ /* stations */
+ const hl=HL[id];
+ for(const k of['green','blue','red','violet']){const L=LINES[k];L.st.forEach((st,i)=>{if(clamp(vis[k])<1&&k!=='red'&&id==='title')return;
+  let big=false,named=false,lit=false,alpha=act(k)?1:.16;
+  if(hl&&hl[0]===k){const j=hl[1].indexOf(i);if(j>=0){lit=s>j;big=lit||j===s;named=lit}}
+  if(id==='q1'){const order={red:[1,2,3,4,8,9],blue:[5,6,7],green:[10,11,12,13,14,15,16,17]}[k];if(order){lit=s>=order[i];big=lit;named=lit&&S>6}}
+  if(k==='violet'&&(id==='opt'||id==='ours'))named=true,lit=id==='opt'?s>i:true;
+  if(line==='all'&&id!=='q1')named=S>6&&k!=='violet';
+  station(k,i,alpha,big,named,lit)})}
+ /* line names */
+ g.font=`700 ${max(11,S*1.8)}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
+ [['red','CADET LIFE',6,14.5],['blue','ACTIVE',6,36.5],['green','AIR AND SPACE',6,58.5],['violet','OPTIONAL',70,26.5]].forEach(([k,t,x,y])=>{g.globalAlpha=act(k)?1:.25;g.fillStyle=COL[k];g.fillRect(X(x),Y(y)-S*.9,S*3,S*1.8);g.fillStyle='#111';g.fillText(t,X(x)+S*4,Y(y));g.globalAlpha=1});
+ /* the train runs the active line */
+ const runKey=hl?hl[0]:(line&&line!=='all'?line:'red');const p=LINES[runKey].path,tot=plen(p);let d;
+ if(hl){const stx=LINES[runKey].st[hl[1][min(s,hl[1].length-1)]];let best=0,bd=1e9;for(let q=0;q<=200;q++){const pt=pat(p,tot*q/200),dd=hypot(pt[0]-stx[1],pt[1]-stx[2]);if(dd<bd){bd=dd;best=tot*q/200}}d=best}else d=(E*8)%tot;
+ const [tx,ty,ta]=pat(p,d);g.save();g.translate(X(tx),Y(ty));g.rotate(ta);g.fillStyle='#111';g.fillRect(-S*2.6,-S*1.15,S*5.2,S*2.3);g.fillStyle='#fff';g.fillRect(S*1.4,-S*.6,S*.8,S*1.2);g.restore();
+ requestAnimationFrame(frame)}
+const rt=document.getElementById('route');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};rt.appendChild(b)});
+Deck.init({onChange(i){[...rt.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

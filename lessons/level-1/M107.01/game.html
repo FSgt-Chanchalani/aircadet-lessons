@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Stations</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.01, discuss year one training. Two trains race along transit lines whose stations are Level One subjects; right answers move a team to the next station. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly conductor: "next stop".
+   IDEA: the lesson's line map becomes a race between two trains. Each team rides its own line through year one.
+   PICTURE: two coloured lines on a white transit map, twelve stations each, named after Level One subjects; a right answer moves the team's train to the next station, a wrong answer shows a red DELAY signal; the first train to reach the terminal wins.
+   COLOUR and TYPE: white map, signal red and transit blue for the two teams, green for correct, black lettering. Barlow Condensed for station names, Barlow for questions.
+   LAYOUT: question and answers on the left with thick black borders like map signage; the map on the right; on a phone the map sits between the question and the answers. */
+:root{--panel:#ffffff;--inset:#ffffff;--txt:#111111;--eng:#767676;--ok:#00965e;--amb:#e2231a;--no:#e2231a;--edge:#111111}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:3px solid #111;background:#fff}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#00b06e}.go:disabled{background:#d0d0d0;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#f0f0f0;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#f0f0f0;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:3px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#fff;border:3px solid var(--edge);border-radius:999px;font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#f0f0f0;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d0d0d0;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#f0f0f0}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.01 · Review game</p>
+ <h1>All Stations</h1>
+ <p>Your team rides its own line through year one. Each right answer moves your train to the next station. A wrong answer means a delay. First train to the terminal wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Trains</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">All aboard</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Ride again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,min,max,floor,hypot,atan2,PI}=Math,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const Q=(n,name,desc,w1,w2)=>['Which PO is '+name+'?',[n,w1,w2],n+' is '+name+': '+desc,0,'po'+n];
+const sections=[
+ {name:'Level One subjects',k:8,questions:[
+  ['Which subject is about getting along, good choices and asking for help?',['Positive Social Relations for Youth','Aerospace','Drill and Ceremonial'],'PO 100, Positive Social Relations for Youth.',0,'s100'],
+  ['Which subject has you do small everyday acts to help your community?',['Citizenship','Radio Communication','Aviation'],'PO 101, Citizenship.',0,'s101'],
+  ['Which subject covers setting personal goals and team building?',['Leadership','Physical Activities','Aerodrome Operations'],'PO 103, Leadership.',0,'s103'],
+  ['Where do you make a personal activity plan?',['Personal Fitness and Healthy Living','Citizenship','Aerospace'],'PO 104, Personal Fitness and Healthy Living.',0,'s104'],
+  ['Which subject teaches safe handling of the cadet air rifle?',['Air Rifle Marksmanship','CF Familiarization','Community Service'],'PO 106, Air Rifle Marksmanship.',0,'s106'],
+  ['Wearing the uniform and addressing squadron members is part of…',['General Cadet Knowledge','Leadership','Aviation'],'PO 107, General Cadet Knowledge.',0,'s107'],
+  ['Basic movements at the halt and on the march are…',['Drill and Ceremonial','Physical Activities','Aerospace'],'PO 108, Drill and Ceremonial.',0,'s108'],
+  ['Learning the mission of the Canadian Forces and the air force’s role is…',['CF Familiarization','Citizenship','Radio Communication'],'PO 120, CF Familiarization.',0,'s120'],
+  ['Where do you learn the phonetic alphabet?',['Radio Communication','Aviation','Drill and Ceremonial'],'PO 129, Radio Communication.',0,'s129'],
+  ['Where do you build a model rocket?',['Aerospace','Aerodrome Operations','Leadership'],'PO 140, Aerospace.',0,'s140'],
+  ['Where do you build a model aerodrome?',['Aerodrome Operations','Aircraft Manufacturing and Maintenance','Aviation'],'PO 160, Aerodrome Operations.',0,'s160'],
+  ['Which subject includes an overnight exercise?',['Aircrew Survival','Physical Activities','Citizenship'],'PO 190, Aircrew Survival.',0,'s190'],
+  ['Identifying military, civilian and cadet aircraft is part of…',['Aviation','Aerospace','Radio Communication'],'PO 130, Aviation.',0,'s130'],
+  ['Touring a local aviation maintenance facility is part of…',['Aircraft Manufacturing and Maintenance','Community Service','Aerodrome Operations'],'PO 170, Aircraft Manufacturing and Maintenance.',0,'s170']]},
+ {name:'Training at the squadron',k:5,questions:[
+  ['Cadet subject areas are taught as…',['Performance objectives (POs)','Exams','Clubs'],'Each subject area is delivered as a performance objective, or PO.',0,'t1'],
+  ['Extra activities on top of mandatory training are called…',['Optional training','Homework','Ceremonial'],'They are called optional training.',0,'t2'],
+  ['Which of these can be optional training?',['Band, drill team, biathlon','Only Leadership','Only Citizenship'],'Bands, drill teams, sports teams, clubs, ground school, biathlon, marksmanship, trips and tours, special events.',0,'t3'],
+  ['Where do you find information on optional activities?',['The squadron training calendar','A cadet’s phone','Nowhere'],'The squadron training calendar has information on optional activities.',0,'t4'],
+  ['The more activities you get involved in…',['The more you enjoy and benefit from cadets','The less time you have to have fun','Nothing changes'],'The more activities cadets get involved in, the more they enjoy and benefit from the program.',0,'t5'],
+  ['Why look at the whole year of training?',['To see how it fits together and spot your interests','To skip lessons','To pick your rank'],'An overview prepares you for the year, shows how training fits together, and helps you find areas of interest.',0,'t6']]}
+];
+sections[0].task=()=>({q:'Put these POs in number order.',order:['Citizenship (101)','Leadership (103)','Air Rifle Marksmanship (106)','Drill and Ceremonial (108)','Aviation (130)','Aircrew Survival (190)'],why:'101, 103, 106, 108, 130, 190.'});
+const STOPS=['Social Relations','Citizenship','Community Service','Leadership','Fitness','Activities','Marksmanship','Cadet Knowledge','Drill','CF Fam','Radio','Aviation','Aerospace','Terminal'];
+const NS=STOPS.length-1,STEP=100,TC=['#e2231a','#0067b1'];
+let T=0;const pos=[0,0],fx=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(NS,max(0,floor(n/STEP)))+' of '+NS+' stations',scoreName:'Stations',teamNames:['Red line','Blue line'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function route(x,y,ww,hh,k){/* a zig-zag schematic line inside the box, returns station points */
+ const pts=[],cols=wide?7:7,rowsN=2,rowH=hh/rowsN;for(let i=0;i<=NS;i++){const r=floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;pts.push([x+ww*(.06+.78*cc/(cols-1)),y+rowH*(r+.6)])}return pts}
+function line(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(NS,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),delay=f&&!f.ok&&T-f.t<1.4;
+ pos[team]+=(n-pos[team])*.06;const c=TC[team],P=route(x,y+18,ww,hh-24,team);
+ g.fillStyle='#fff';g.fillRect(x,y,ww,hh);g.strokeStyle='#111';g.lineWidth=active?4:2;g.strokeRect(x,y,ww,hh);
+ g.font='700 14px "Barlow Condensed",sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillStyle=c;g.fillRect(x+10,y+12,26,7);g.fillStyle='#111';g.fillText((label+(active?'  ·  your turn':'')).toUpperCase(),x+44,y+16);
+ g.textAlign='right';g.fillStyle=n===NS?'#00965e':delay?'#e2231a':'#767676';g.fillText(n===NS?'ARRIVED':delay?'DELAY':n+' / '+NS,x+ww-10,y+16);
+ const lw=max(6,min(ww,hh)*.035);g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='#e8e8e8';g.lineWidth=lw;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ /* travelled part */
+ const pp=pos[team],k=floor(pp),fr=pp-k;g.strokeStyle=c;g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<=k;i++)g.lineTo(P[i][0],P[i][1]);if(k<NS)g.lineTo(mix(P[k][0],P[k+1][0],fr),mix(P[k][1],P[k+1][1],fr));g.stroke();
+ const fs=max(9,min(13,ww*.022)),r=lw*.9;
+ P.forEach((p,i)=>{const done=i<=n;g.beginPath();g.arc(p[0],p[1],i===NS?r*1.4:r,0,PI*2);g.fillStyle=done?c:'#fff';g.fill();g.lineWidth=3;g.strokeStyle='#111';g.stroke();
+  g.save();g.translate(p[0],p[1]-r-4);g.rotate(-.6);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='bottom';g.fillStyle=done?'#111':'#9a9a9a';g.fillText(STOPS[i].toUpperCase(),0,0);g.restore()});
+ /* train */
+ const tx=mix(P[k][0],P[min(NS,k+1)][0],fr),ty=mix(P[k][1],P[min(NS,k+1)][1],fr),a=k<NS?atan2(P[k+1][1]-P[k][1],P[k+1][0]-P[k][0]):0;
+ g.save();g.translate(tx,ty);g.rotate(a);g.fillStyle='#111';g.fillRect(-r*2.2,-r*1.1,r*4.4,r*2.2);g.fillStyle=delay&&sin((T-f.t)*16)>0?'#e2231a':'#fff';g.fillRect(r*1.1,-r*.55,r*.7,r*1.1);g.restore()}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,lh=min((ah-gap*(n-1))/n,wide?aw*.55:999);G.teams.forEach((t,i)=>line(ax,ay+i*(lh+gap),aw,lh,i,t.name||'Your line',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
