@@ -8,6 +8,7 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 - `source/<level>/<ID>.txt`: the text of the official instructional guide for that EO. Your only source of facts.
 - `lessons/<level>/<ID>/` (the entry's `path`): the lesson folder. `official-guide.pdf` is already there; you add `plan.json`, `slides.html` and `game.html`.
 - `lessons/level-3/M336.04/`: the reference lesson. Copy its engine and quality, not its theme.
+- `tools/build_lesson.py` and `tools/template/`: assemble a lesson's slides and game from its parts.
 - `tools/check.py`: the quality check.
 - **Never add QSP documents or QSP text to this repository.**
 
@@ -17,8 +18,13 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 2. **For each lesson, one at a time:**
    1. Read `source/<level>/<ID>.txt` in full (if it exists). Note the total time, each teaching point and its time, the confirmation questions, activities, resources and safety notes.
    2. Plan the presentation: pick the world/theme (`IDEA`) that fits this topic and is different from the lessons before it in the same PO. List the slides: title, why, sections with their slides and a quick check after each, summary.
-   3. Write `<path>/slides.html`, starting from a copy of `lessons/level-3/M336.04/slides.html`: keep the engine, replace the words, slides, moods, scenes and section list.
-   4. Write `<path>/game.html`, starting from a copy of `lessons/level-3/M336.04/game.html`: keep the engine (menu, lanes, pass and steal, results), keep the element IDs (`#menu`, `#start`, `#qb`, `#pass`, `#lanes`, `#fb`, `#end`, `[name=pl]`, `[name=tm]`), give it a name and look that fit the lesson, and replace the question bank, sections and tasks.
+   3. Write the lesson's parts in `<path>/build/`, using `lessons/level-3/M336.04/build/` as the model (read every file there first, and the header of `tools/build_lesson.py`, which explains each part):
+      - `meta.json`: titles, search text, the section list, the game's name and intro.
+      - `style-comment.txt` and `game-style-comment.txt`: the VOICE / IDEA / PICTURE / COLOUR and TYPE / LAYOUT comments.
+      - `sections.html`: the slides.
+      - `scenes.js`: this lesson's world: extra moods (`MD.name=mood(...)`), drawing helpers, one `S.<slide id>` scene per slide, the quiz banner, and `TRANSIT(x,y,s,ang,dir)` for the sprite that crosses between slides. Shared by the slides and the game.
+      - `game.js`: `LEG` (sections), `BANK` (questions), `mkLab` (hands-on tasks), plus `PLAYER(x,y,s,ang)`, `UNIT(n)` and `SCORE_NAME` for the game's theme.
+   4. Run `python3 tools/build_lesson.py <ID>`. It puts the parts into the shared engine (`tools/template/`) and writes `<path>/slides.html` and `<path>/game.html`. Never edit those two files by hand; edit the parts and rebuild. Keep the game's element IDs (`#menu`, `#start`, `#qb`, `#pass`, `#lanes`, `#fb`, `#end`, `[name=pl]`, `[name=tm]`); the template already has them.
    5. Write `<path>/plan.json` following `STYLE.md` section 3. Minutes must add up exactly. Slide numbers must match.
    6. Run `python3 tools/check.py <ID>`. Fix every problem and run it again until it says PASS. Look at the screenshots in `/tmp/check/<ID>/` with the Read tool and fix overlaps, cut-off text and unreadable labels.
    7. In `lessons.json`, set that entry's `status` to `"ready"` and `review` to `true`, and set the top-level `updated` to today's date (YYYY-MM-DD).

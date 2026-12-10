@@ -19,6 +19,8 @@ The reference lesson is **`lessons/level-3/M336.04/`**. Open its `slides.html` a
 - **No guide?** (`official_ig: false` in `lessons.json`.) Write the lesson from the EO title and PO, at a cadet level, using well-established facts only. These are mostly activities (tours, presentations, sports, citizenship, CAF familiarization). Make the plan a practical activity plan: brief, activity, debrief. Keep claims general. Never invent squadron-specific details, names, dates or rules.
 - **Safety lessons are copied, not created.** For marksmanship, air rifle, survival, field craft, first aid, fire and anything with a safety procedure, give the procedure exactly as the guide gives it: same steps, same order, same words for commands. Do not simplify safety rules away. Add the guide's safety notes to `plan.json`.
 - **Drill commands are written exactly as in the guide.**
+- **Known errors in the guides are corrected.** Where a guide uses a wrong or outdated term, use the correct one and add a line to the plan's `notes` saying what the guide says and what the lesson uses instead. Known so far:
+  - Gas straight to solid (frost, snow, ice crystals forming from vapour) is **deposition**. **Sublimation** is solid straight to gas. Several guides call gas-to-solid "sublimation" (e.g. M336.04, C436.02); always teach deposition.
 - Never put cadet names, photos or personal information anywhere.
 
 ## 2. Language: super simple
