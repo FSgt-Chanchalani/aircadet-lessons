@@ -7,40 +7,44 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
- <p class="noprint"><a href="./">← All lessons</a></p>
- <p id="meta" style="font-weight:700"></p>
- <h1 id="title">Loading…</h1>
+<body class="lesson">
+<header class="band" id="band"><div class="wrap">
+ <a class="back" href="./">All lessons</a>
+ <h1 id="title">Loading the lesson</h1>
+ <dl class="facts" id="facts"></dl>
+ <div class="do" id="do"></div>
 </div></header>
-<main class="wrap" id="main"></main>
-<footer class="wrap" id="foot"></footer>
+<main class="sheet" id="sheet"></main>
+<p class="src" id="src"></p>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const id=new URLSearchParams(location.search).get('id')||'';
 const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
-const list=(a,cls='')=>a&&a.length?`<ul class="${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-Promise.all([fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()),]).then(async([d])=>{
- const l=d.lessons.find(x=>x.id===id);const p=l?await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null):null;if(!l){$('#title').textContent='Lesson not found';return}
- document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
- $('#meta').textContent=`EO ${l.eo} · ${l.level==='Common'?'All levels':'Level '+l.level} · PO ${l.po} · ${l.mandatory?'Mandatory':'Complementary'}${l.minutes?' · '+l.minutes+' min':''}`;
- const base=l.path+'/';
- let h=`<div class="acts">${l.status==='ready'?`<a class="btn" href="${base}slides.html">▶ Presentation</a><a class="btn" href="${base}game.html">★ Review game</a>`:''}${l.official_ig?`<a class="btn alt" href="${base}official-guide.pdf">Official guide (PDF)</a>`:''}${p?'<button class="btn alt" type="button" onclick="print()">Print plan</button>':''}</div>`;
- if(l.review)h+=`<p class="flag">Made automatically. Check it against the official guide before you teach it.</p>`;
- if(!l.official_ig)h+=`<p class="flag">There is no official instructional guide for this lesson, so this one was written from scratch. Check it with your Training Officer.</p>`;
- if(!p){h+=`<div class="card"><h2>Coming soon</h2><p>This lesson has not been made yet. New lessons are added every night.</p></div>`}
+const list=(a,c='')=>a&&a.length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
+ const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='No lesson with that EO number';$('#sheet').innerHTML='<p>Go back to <a href="./">all lessons</a> and pick one from the list.</p>';return}
+ const p=await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ document.title=`${l.eo} ${l.title}`;$('#band').classList.add(l.level==='Common'?'lvc':'lv'+l.level);$('#title').textContent=l.title;
+ const F=[['EO',l.eo],['Level',l.level==='Common'?'Every level':l.level],['PO',l.po+' '+l.po_title],['Time',l.minutes?l.minutes+' minutes':'Varies'],['Type',l.mandatory?'Mandatory':'Complementary']];
+ $('#facts').innerHTML=F.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+ const ready=l.status==='ready';
+ $('#do').innerHTML=(ready?`<a class="main" href="${l.path}/slides.html">Open the presentation</a><a href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(p?'<button type="button" onclick="print()">Print the plan</button>':'');
+ let h='';
+ if(l.review)h+='<p class="warn">This lesson was made automatically. Compare it with the official guide before you teach it.</p>';
+ if(!l.official_ig)h+='<p class="warn">There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.</p>';
+ if(!p){h+='<section><h2>Not built yet</h2><p>The plan, presentation and game for this lesson are on the way. New lessons are added regularly.</p>'+(l.official_ig?'<p>The official guide is ready now.</p>':'')+'</section>'}
  else{
-  h+=`<div class="card"><h2>Goal</h2><p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}</div>`;
-  if(p.before?.length||p.bring?.length)h+=`<div class="card"><h2>Before the lesson</h2>${list(p.before)}${p.bring?.length?`<p class="lab" style="font-weight:700;margin:.8em 0 .2em">Bring</p>${list(p.bring)}`:''}</div>`;
-  let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div class="clock">${clock(a)}–${clock(t)}<small>${x.minutes} min</small></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<p class="lab">Do</p>${list(x.do)}`:''}${x.points?.length?`<p class="lab">Teach</p>${list(x.points)}`:''}${x.say?.length?`<p class="lab">Say</p>${list(x.say,'say')}`:''}</div></div>`}).join('');
-  h+=`<div class="card"><h2>The lesson</h2>${parts}<div class="tot"><span>Total</span><span>${t} min</span></div></div>`;
-  if(p.check?.length)h+=`<div class="card"><h2>Check questions</h2><dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl></div>`;
-  if(p.safety?.length)h+=`<div class="card"><h2>Safety</h2>${list(p.safety)}</div>`;
-  if(p.notes)h+=`<div class="card"><h2>Notes</h2><p>${esc(p.notes)}</p></div>`;
+  h+=`<section><h2>Goal</h2><p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}</section>`;
+  if(p.before?.length||p.bring?.length)h+=`<section class="two"><div><h2>Before the lesson</h2>${list(p.before)}</div>${p.bring?.length?`<div><h2>Bring</h2>${list(p.bring)}</div>`:''}</section>`;
+  let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div><time>${clock(a)}–${clock(t)}</time><span class="len">${x.minutes} min</span></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<h4>Do</h4>${list(x.do)}`:''}${x.points?.length?`<h4>Teach</h4>${list(x.points)}`:''}${x.say?.length?`<h4>Say</h4>${list(x.say,'say')}`:''}</div></div>`}).join('');
+  h+=`<section><h2>Run sheet</h2><div class="run">${parts}</div><div class="total"><span>Total</span><span>${t} minutes</span></div></section>`;
+  if(p.check?.length)h+=`<section><h2>Check questions</h2><dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl></section>`;
+  if(p.safety?.length)h+=`<section><h2>Safety</h2>${list(p.safety)}</section>`;
+  if(p.notes)h+=`<section><h2>Notes</h2><p>${esc(p.notes)}</p></section>`;
  }
- $('#main').innerHTML=h;$('#foot').textContent=l.official_ig?'Source: official Royal Canadian Air Cadets instructional guide for this EO.':'';
-}).catch(()=>{$('#title').textContent='Could not load this lesson'});
+ $('#sheet').innerHTML=h;$('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':'';
+}).catch(()=>{$('#title').textContent='The lesson did not load';$('#sheet').innerHTML='<p>Refresh the page to try again.</p>'});
 }
 </script>
 </body>
