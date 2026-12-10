@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climb the Ranks: Identify Air Cadet and RCAF Officer Ranks</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.02, identify air cadet and RCAF officer ranks. Each rank is a flight level on an altimeter tape and its badge is drawn on a uniform sleeve swatch: Air Cadet to Warrant Officer First Class, then Officer Cadet to General with gold braid and general officer epaulettes.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: proud and plain. Each rank: what it looks like, how you get there.
+   IDEA: promotion as a climb. Every rank is a flight level on an altimeter tape; the sky deepens as the ranks rise.
+   PICTURE: an altimeter tape at the right edge with an aircraft marker climbing to the current rank; in the middle, a close-up swatch of uniform cloth with that rank's badge stitched or braided on it.
+   COLOUR and TYPE: sky that darkens from pale morning blue to deep upper-air blue, white text and tape, air force blue cloth, pale embroidered chevrons, gold braid. Barlow Condensed for rank names and the tape, Barlow for sentences.
+   LAYOUT: text at left; the cloth swatch in the middle-right; the altimeter tape on the far right; a row of tick marks at the bottom is the navigation. */
+:root{--sky1:#9ec3e6;--sky2:#0b2550;--txt:#ffffff;--gold:#d8ae3e;--cloth:#4c628d;--pale:#c8d6ea}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#244a80;color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .5s .15s,transform .5s .15s}
+.fl{margin:0 0 .7em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(56px,min(7.6vw,13vh),128px);text-transform:uppercase}h2{font-size:clamp(34px,min(4.4vw,7.6vh),72px)}
+.ab{display:inline-block;margin:0 0 .5em;padding:4px 10px;border:2px solid #fff;font:700 clamp(16px,1.6vw,22px) "Barlow Condensed",sans-serif;letter-spacing:.08em;align-self:flex-start}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);opacity:.8}
+b{font-weight:600}.g{color:var(--gold)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(4px,1vh,12px);font-size:clamp(15px,min(1.55vw,2.75vh),23px)}
+.ls li{padding-left:1.1em;position:relative;transition:opacity .3s}.ls li::before{content:"";position:absolute;left:0;top:.55em;width:.5em;height:2px;background:#fff}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li b.r{font-family:"Barlow Condensed",sans-serif;font-size:1.15em}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:2px solid rgba(255,255,255,.7);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--gold)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),22px);color:var(--gold)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#ticks{position:fixed;left:5vw;right:5vw;bottom:4vh;display:flex;gap:4px;z-index:5;align-items:flex-end}
+#ticks button{appearance:none;flex:1;max-width:30px;height:12px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+#ticks button.done{background:rgba(255,255,255,.7)}#ticks button.cur{height:24px;background:var(--gold)}
+#ticks button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ #ticks{bottom:2.6vh;gap:2px}#ticks button{height:8px}#ticks button.cur{height:16px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-r="FSGT"><div class="col"><p class="fl">EO M107.02 · 30 min</p><h1>Climb the ranks</h1><p>Air cadet ranks and RCAF officer ranks: what they look like, and how cadets climb.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-r="none"><div class="col"><p class="fl">Why ranks matter</p><h2>Know who you're talking to</h2><p>Knowing ranks lets you pay the proper <b>marks of respect</b>.</p><p>Calling people by their correct rank is a matter of <b>courtesy</b>.</p></div></section>
+<section class="slide" data-id="cad" data-r="none"><div class="col"><p class="fl">Air cadet ranks · 5 min</p><h2>Every cadet has a rank</h2><p>A rank shows a cadet's <b>experience</b> and <b>responsibility</b>.</p><p class="s">Watch the badge, and what it takes to get there.</p></div></section>
+<section class="slide" data-id="AC" data-r="AC"><div class="col"><p class="fl">Cadet rank 1</p><span class="ab">AC</span><h2>Air Cadet</h2><p>Where everyone starts, on <b>enrolment</b>.</p><p>There is <b>no badge</b> for this rank.</p></div></section>
+<section class="slide" data-id="LAC" data-r="LAC"><div class="col"><p class="fl">Cadet rank 2</p><span class="ab">LAC</span><h2>Leading Air Cadet</h2><p>Badge: a <b>propeller</b>.</p><p>You may be recommended after <b>five months</b> of training.</p><p class="s">On the jacket: upper sleeves, centred midway between the shoulder seam and the point of the elbow.</p></div></section>
+<section class="slide" data-id="CPL" data-r="CPL"><div class="col"><p class="fl">Cadet rank 3</p><span class="ab">Cpl</span><h2>Corporal</h2><p>Badge: <b>two chevrons</b>.</p><p>You may be recommended after passing <b>Proficiency Level One</b>.</p><p class="s">Upper sleeves, like the LAC badge.</p></div></section>
+<section class="slide" data-id="FCPL" data-r="FCPL"><div class="col"><p class="fl">Cadet rank 4</p><span class="ab">FCpl</span><h2>Flight Corporal</h2><p>Badge: <b>two chevrons and a crown</b>.</p><p>After <b>six months as a Corporal</b> and passing <b>Proficiency Level Two</b>.</p></div></section>
+<section class="slide" data-id="SGT" data-r="SGT"><div class="col"><p class="fl">Cadet rank 5</p><span class="ab">Sgt</span><h2>Sergeant</h2><p>Badge: <b>three chevrons</b>.</p><p>After <b>six months as a Flight Corporal</b> and passing <b>Proficiency Level Three</b>.</p></div></section>
+<section class="slide" data-id="FSGT" data-r="FSGT"><div class="col"><p class="fl">Cadet rank 6</p><span class="ab">FSgt</span><h2>Flight Sergeant</h2><p>Badge: <b>three chevrons and a crown</b>.</p><p>After <b>six months as a Sergeant</b> and passing <b>Proficiency Level Four</b>.</p></div></section>
+<section class="slide" data-id="WO2" data-r="WO2"><div class="col"><p class="fl">Cadet rank 7</p><span class="ab">WO II</span><h2>Warrant Officer Second Class</h2><p>Badge: a <b>crown in a wreath</b>.</p><p>After <b>six months</b> as a substantive Flight Sergeant, and being picked through the <b>merit review board</b>.</p><p class="s">Worn on the <b>lower</b> sleeves, midway between the bottom of the cuff and the point of the elbow.</p></div></section>
+<section class="slide" data-id="WO1" data-r="WO1"><div class="col"><p class="fl">Cadet rank 8 · The top</p><span class="ab">WO I</span><h2>Warrant Officer First Class</h2><p>The <b>highest rank</b> a cadet can reach.</p><p>Badge: the <b>Canadian Coat of Arms</b>.</p><p class="s">After six months as a substantive WO II and the merit review board. Lower sleeves.</p></div></section>
+<section class="slide" data-id="slip" data-r="slip"><div class="col"><p class="fl">Also worn as</p><h2>Slip-ons</h2><p>Ranks are also worn as <b>slip-ons</b> on the all-season jacket and the short sleeve shirt.</p><p>Slip-ons go on <b>both shoulders</b>.</p></div></section>
+<section class="slide" data-id="q1" data-r="none"><div class="col"><p class="fl">Check</p><ol class="qc">
+ <li><span class="q">What is the highest rank a cadet can reach?</span><div class="ans" data-s="1"><span>Warrant Officer First Class.</span></div></li>
+ <li><span class="q">Which rank has three chevrons?</span><div class="ans" data-s="2"><span>Sergeant.</span></div></li>
+ <li><span class="q">Which rank can you be promoted to after five months of training?</span><div class="ans" data-s="3"><span>Leading Air Cadet.</span></div></li></ol></div></section>
+<section class="slide" data-id="act1" data-r="none" data-steps="5"><div class="col"><p class="fl">Activity · 5 min</p><h2>What's on my back?</h2><ol class="ls" data-steps="5">
+ <li data-s="1">A cadet rank slip-on is taped to your back. Don't peek.</li>
+ <li data-s="2">Walk around and ask yes-or-no questions. <b>“Do I have two chevrons?”</b></li>
+ <li data-s="3">Only <b>one question</b> per person. Talk to lots of people.</li>
+ <li data-s="4">Worked it out? Find others with the same rank.</li>
+ <li data-s="5">Each group presents the rank they think they are.</li></ol></div></section>
+
+<section class="slide" data-id="off" data-r="none"><div class="col"><p class="fl">RCAF officer ranks · 10 min</p><h2>Officers wear gold braid</h2><p>At the squadron you will mostly meet <b>officer cadets</b> and <b>junior officers</b>.</p><p class="s">You usually won't meet senior or general officers there, but some larger squadrons have a Major as the commanding officer.</p></div></section>
+<section class="slide" data-id="OCDT" data-r="OCDT"><div class="col"><p class="fl">Subordinate officer</p><span class="ab">OCdt</span><h2>Officer Cadet</h2><p><b>One thin</b> gold braid.</p><p class="s">The lowest rank an air officer can hold.</p></div></section>
+<section class="slide" data-id="junior" data-r="junior" data-steps="3"><div class="col"><p class="fl">Junior officers</p><h2>Commissioned</h2><p class="s">From Second Lieutenant up, an officer holds a commission: they are recognized by the monarch to serve as an officer.</p><ul class="ls" data-steps="3">
+ <li data-s="1"><b class="r">Second Lieutenant (2Lt)</b>: one <b>thick</b> braid.</li>
+ <li data-s="2"><b class="r">Lieutenant (Lt)</b>: one thick braid, with one <b>thin</b> braid on top.</li>
+ <li data-s="3"><b class="r">Captain (Capt)</b>: <b>two thick</b> braids.</li></ul></div></section>
+<section class="slide" data-id="senior" data-r="senior" data-steps="3"><div class="col"><p class="fl">Senior officers</p><h2>More braid</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b class="r">Major (Maj)</b>: two thick braids with one <b>thin</b> braid in between.</li>
+ <li data-s="2"><b class="r">Lieutenant Colonel (LCol)</b>: <b>three thick</b> braids.</li>
+ <li data-s="3"><b class="r">Colonel (Col)</b>: <b>four thick</b> braids.</li></ul></div></section>
+<section class="slide" data-id="general" data-r="general" data-steps="4"><div class="col"><p class="fl">General officers</p><h2>Count the maple leaves</h2><p class="s">One extra-thick braid on the dress uniform sleeve. On the epaulettes: a crown over a crossed sabre and baton, and maple leaves under the swords.</p><ul class="ls" data-steps="4">
+ <li data-s="1"><b class="r">Brigadier General (BGen)</b>: one maple leaf.</li>
+ <li data-s="2"><b class="r">Major General (MGen)</b>: two maple leaves.</li>
+ <li data-s="3"><b class="r">Lieutenant General (LGen)</b>: three, in a triangle.</li>
+ <li data-s="4"><b class="r">General (Gen)</b>: four, in a diamond.</li></ul></div></section>
+<section class="slide" data-id="q2" data-r="none"><div class="col"><p class="fl">Check</p><ol class="qc">
+ <li><span class="q">What is the lowest rank an air officer can hold?</span><div class="ans" data-s="1"><span>Officer Cadet.</span></div></li>
+ <li><span class="q">Which rank has two thick gold braids?</span><div class="ans" data-s="2"><span>Captain.</span></div></li>
+ <li><span class="q">What braids does a Lieutenant wear?</span><div class="ans" data-s="3"><span>One thick and one thin.</span></div></li></ol></div></section>
+<section class="slide" data-id="act2" data-r="none" data-steps="4"><div class="col"><p class="fl">Activity · 5 min</p><h2>Rank trade</h2><ol class="ls" data-steps="4">
+ <li data-s="1">Everyone gets one RCAF officer slip-on.</li>
+ <li data-s="2">Introduce your rank to another cadet, hear theirs, then <b>trade</b>. Trade with three different cadets.</li>
+ <li data-s="3">Form groups by the rank you are holding.</li>
+ <li data-s="4">Groups line up in order, <b>lowest to highest</b>.</li></ol></div></section>
+<section class="slide" data-id="end" data-r="none"><div class="col"><p class="fl">Top of climb</p><h2>The first step in the chain of command</h2><p>Everyone in the squadron has a rank. Recognizing ranks lets you show the proper respect.</p><p>Practise rank recognition, and get to know the officers at your squadron.</p></div></section>
+
+<nav id="ticks" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,round}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id),N=ids.length;
+const GOLD='#d8ae3e',PALE='#c8d6ea',CLOTH='#4c628d';
+const CAD=['AC','LAC','CPL','FCPL','SGT','FSGT','WO2','WO1'],CADN=['AC','LAC','Cpl','FCpl','Sgt','FSgt','WO II','WO I'];
+const OFF=['OCDT','2LT','LT','CAPT','MAJ','LCOL','COL','BGEN','MGEN','LGEN','GEN'],OFFN=['OCdt','2Lt','Lt','Capt','Maj','LCol','Col','BGen','MGen','LGen','Gen'];
+let T=0,E=0,alt=0,tape='cad';
+function rankFor(id,s){const r=secs[ids.indexOf(id)].dataset.r;
+ if(r==='junior')return['2LT','LT','CAPT'][max(0,s-1)];if(r==='senior')return['MAJ','LCOL','COL'][max(0,s-1)];if(r==='general')return['BGEN','MGEN','LGEN','GEN'][max(0,s-1)];return r}
+/* ---------- cloth and badges ---------- */
+function cloth(x,y,ww,hh){g.fillStyle=CLOTH;g.fillRect(x,y,ww,hh);g.globalAlpha=.08;g.strokeStyle='#000';g.lineWidth=1;for(let i=-hh;i<ww;i+=5){g.beginPath();g.moveTo(x+i,y+hh);g.lineTo(x+i+hh,y);g.stroke()}g.globalAlpha=1;
+ g.strokeStyle='rgba(255,255,255,.18)';g.setLineDash([4,4]);g.strokeRect(x+8,y+8,ww-16,hh-16);g.setLineDash([])}
+function chevrons(cx,cy,s,n){g.lineJoin='miter';for(let i=0;i<n;i++){const y=cy+i*s*.42;g.beginPath();g.moveTo(cx-s,y-s*.42);g.lineTo(cx,y+s*.1);g.lineTo(cx+s,y-s*.42);g.lineTo(cx+s,y-s*.24);g.lineTo(cx,y+s*.28);g.lineTo(cx-s,y-s*.24);g.closePath();g.fillStyle=PALE;g.fill();g.strokeStyle='#2c3a57';g.lineWidth=1.5;g.stroke()}}
+function crown(cx,cy,s,col=PALE){g.fillStyle=col;g.strokeStyle='#2c3a57';g.lineWidth=1.2;
+ g.beginPath();g.moveTo(cx-s*.5,cy+s*.25);g.lineTo(cx-s*.55,cy-s*.15);g.quadraticCurveTo(cx-s*.3,cy-s*.05,cx-s*.25,cy-s*.35);g.quadraticCurveTo(cx-s*.1,cy-s*.1,cx,cy-s*.45);g.quadraticCurveTo(cx+s*.1,cy-s*.1,cx+s*.25,cy-s*.35);g.quadraticCurveTo(cx+s*.3,cy-s*.05,cx+s*.55,cy-s*.15);g.lineTo(cx+s*.5,cy+s*.25);g.closePath();g.fill();g.stroke();
+ g.fillRect(cx-s*.52,cy+s*.22,s*1.04,s*.14);g.strokeRect(cx-s*.52,cy+s*.22,s*1.04,s*.14);
+ g.beginPath();g.arc(cx,cy-s*.55,s*.09,0,TAU);g.fill();g.stroke()}
+function propeller(cx,cy,s){g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1.5;for(const d of[-1,1]){g.beginPath();g.moveTo(cx,cy-s*.08);g.quadraticCurveTo(cx+d*s*.5,cy-s*.22,cx+d*s*1.1,cy-s*.06);g.quadraticCurveTo(cx+d*s*1.15,cy+s*.05,cx+d*s*1.05,cy+s*.1);g.quadraticCurveTo(cx+d*s*.5,cy+s*.14,cx,cy+s*.08);g.closePath();g.fill();g.stroke()}g.beginPath();g.arc(cx,cy,s*.15,0,TAU);g.fill();g.stroke()}
+function wreath(cx,cy,s){g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1;for(const d of[-1,1])for(let i=0;i<8;i++){const a=PI/2+d*(.35+i*.3),x=cx+cos(a)*s,y=cy+sin(a)*s*.95;g.save();g.translate(x,y);g.rotate(a+d*PI/2);g.beginPath();g.ellipse(0,0,s*.16,s*.07,0,0,TAU);g.fill();g.stroke();g.restore()}}
+function arms(cx,cy,s){/* simplified shield with a crown: a stand-in, not a reproduction */g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-s*.5,cy-s*.35);g.lineTo(cx+s*.5,cy-s*.35);g.lineTo(cx+s*.5,cy+s*.1);g.quadraticCurveTo(cx+s*.45,cy+s*.5,cx,cy+s*.7);g.quadraticCurveTo(cx-s*.45,cy+s*.5,cx-s*.5,cy+s*.1);g.closePath();g.fill();g.stroke();
+ g.strokeStyle='#2c3a57';g.beginPath();g.moveTo(cx,cy-s*.35);g.lineTo(cx,cy+s*.65);g.moveTo(cx-s*.5,cy+s*.12);g.lineTo(cx+s*.5,cy+s*.12);g.stroke();crown(cx,cy-s*.75,s*.55);
+ for(const d of[-1,1]){g.beginPath();g.ellipse(cx+d*s*.82,cy,s*.2,s*.5,d*.2,0,TAU);g.fill();g.stroke()}}
+function leaf(cx,cy,s,col=GOLD){g.fillStyle=col;g.strokeStyle='#5a4510';g.lineWidth=1;g.beginPath();const P=[[0,-1],[.18,-.62],[.42,-.72],[.34,-.36],[.8,-.4],[.66,-.12],[.95,0],[.42,.18],[.48,.45],[.1,.32],[.06,.9],[-.06,.9],[-.1,.32],[-.48,.45],[-.42,.18],[-.95,0],[-.66,-.12],[-.8,-.4],[-.34,-.36],[-.42,-.72],[-.18,-.62]];P.forEach((p,i)=>i?g.lineTo(cx+p[0]*s,cy+p[1]*s):g.moveTo(cx+p[0]*s,cy+p[1]*s));g.closePath();g.fill();g.stroke()}
+function braids(x,y,ww,hh,spec){/* spec list from bottom: 't' thick, 'n' thin, 'x' extra thick */const th=hh*.11,tn=hh*.04,gap=hh*.05;let yy=y+hh*.82;
+ for(const b of spec){const bh=b==='x'?hh*.2:b==='t'?th:tn;yy-=bh;g.fillStyle=GOLD;g.fillRect(x+ww*.06,yy,ww*.88,bh);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x+ww*.06,yy,ww*.88,max(1,bh*.18));g.fillStyle='rgba(0,0,0,.15)';for(let i=x+ww*.06;i<x+ww*.94;i+=6)g.fillRect(i,yy,1,bh);yy-=gap}
+ g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,y+hh*.86,ww,hh*.14);g.font=`700 ${max(10,hh*.045)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.75)';g.textAlign='center';g.textBaseline='middle';g.fillText('CUFF',x+ww/2,y+hh*.93)}
+function epaulette(x,y,ww,hh,n){/* general officer shoulder board */const cx=x+ww/2;g.fillStyle='#22314f';g.beginPath();g.moveTo(cx-ww*.28,y+hh*.95);g.lineTo(cx-ww*.28,y+hh*.18);g.quadraticCurveTo(cx,y+hh*.02,cx+ww*.28,y+hh*.18);g.lineTo(cx+ww*.28,y+hh*.95);g.closePath();g.fill();g.strokeStyle=GOLD;g.lineWidth=2;g.stroke();
+ const s=ww*.16;crown(cx,y+hh*.26,s,GOLD);
+ g.strokeStyle=GOLD;g.lineWidth=max(2,s*.12);g.lineCap='round';g.beginPath();g.moveTo(cx-s*.7,y+hh*.36);g.lineTo(cx+s*.7,y+hh*.52);g.moveTo(cx+s*.7,y+hh*.36);g.lineTo(cx-s*.7,y+hh*.52);g.stroke();g.lineCap='butt';
+ const ls=s*.42,ly=y+hh*.72,pos={1:[[0,0]],2:[[0,-1],[0,1]],3:[[0,-1],[-.9,.7],[.9,.7]],4:[[0,-1.3],[-1,0],[1,0],[0,1.3]]}[n]||[];pos.forEach(p=>leaf(cx+p[0]*ls*1.1,ly+p[1]*ls*1.15,ls))}
+function badge(rank,x,y,ww,hh,k){g.save();g.globalAlpha=k;cloth(x,y,ww,hh);const cx=x+ww/2,cy=y+hh*.48,s=min(ww,hh)*.26;
+ const lbl=(t)=>{g.font=`700 ${max(11,hh*.05)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.8)';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cx,y+hh*.9)};
+ switch(rank){
+  case'AC':g.font=`700 ${hh*.07}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.55)';g.textAlign='center';g.textBaseline='middle';g.fillText('NO BADGE',cx,cy);lbl('AIR CADET');break;
+  case'LAC':propeller(cx,cy,s*1.1);lbl('UPPER SLEEVE');break;
+  case'CPL':chevrons(cx,cy-s*.1,s,2);lbl('UPPER SLEEVE');break;
+  case'FCPL':crown(cx,cy-s*.75,s*.75);chevrons(cx,cy+s*.05,s,2);lbl('UPPER SLEEVE');break;
+  case'SGT':chevrons(cx,cy-s*.3,s,3);lbl('UPPER SLEEVE');break;
+  case'FSGT':crown(cx,cy-s*.95,s*.75);chevrons(cx,cy-s*.15,s,3);lbl('UPPER SLEEVE');break;
+  case'WO2':wreath(cx,cy,s*.85);crown(cx,cy+s*.05,s*.85);lbl('LOWER SLEEVE');break;
+  case'WO1':arms(cx,cy,s*.9);lbl('LOWER SLEEVE · CANADIAN COAT OF ARMS (SIMPLIFIED)');break;
+  case'slip':{for(const d of[-1,1]){const sx=cx+d*ww*.22;g.fillStyle='#22314f';g.fillRect(sx-ww*.11,y+hh*.18,ww*.22,hh*.62);g.strokeStyle='rgba(255,255,255,.4)';g.strokeRect(sx-ww*.11,y+hh*.18,ww*.22,hh*.62);chevrons(sx,y+hh*.45,ww*.08,2)}lbl('BOTH SHOULDERS');break}
+  case'OCDT':braids(x,y,ww,hh,['n']);break;case'2LT':braids(x,y,ww,hh,['t']);break;case'LT':braids(x,y,ww,hh,['t','n']);break;case'CAPT':braids(x,y,ww,hh,['t','t']);break;
+  case'MAJ':braids(x,y,ww,hh,['t','n','t']);break;case'LCOL':braids(x,y,ww,hh,['t','t','t']);break;case'COL':braids(x,y,ww,hh,['t','t','t','t']);break;
+  case'BGEN':epaulette(x,y,ww,hh,1);break;case'MGEN':epaulette(x,y,ww,hh,2);break;case'LGEN':epaulette(x,y,ww,hh,3);break;case'GEN':epaulette(x,y,ww,hh,4);break}
+ g.restore()}
+/* ---------- sky and altimeter tape ---------- */
+function sky(level){const a=clamp(level);const top=`rgb(${mix(46,6,a)|0},${mix(98,22,a)|0},${mix(160,62,a)|0})`,bot=`rgb(${mix(92,24,a)|0},${mix(140,58,a)|0},${mix(196,112,a)|0})`;const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(0,0,w,h);
+ /* a few thin cloud bands low down, fading as you climb */g.globalAlpha=.25*(1-a);g.fillStyle='#fff';for(let i=0;i<4;i++){const y=h*(.7+i*.06),off=(T*8*(i+1))%w;g.fillRect(-w+off,y,w*.6,2);g.fillRect(off,y,w*.5,2)}g.globalAlpha=1;
+ if(a>.6){g.fillStyle='#fff';for(let i=0;i<40;i++){g.globalAlpha=(a-.6)*1.5*((i*37)%10)/10;g.fillRect((i*197)%w,(i*89)%(h*.6),1.5,1.5)}g.globalAlpha=1}}
+function tapeDraw(list,names,idx){const x=w-64,y0=h*.1,y1=h*.86,step=(y1-y0)/(list.length-1);
+ g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x-6,y0-20,64,y1-y0+40);g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y0-12);g.lineTo(x,y1+12);g.stroke();
+ list.forEach((r,i)=>{const y=y1-i*step,on=i===idx;g.beginPath();g.moveTo(x,y);g.lineTo(x+(on?14:8),y);g.stroke();g.font=`700 ${on?14:11}px "Barlow Condensed",sans-serif`;g.fillStyle=on?GOLD:'rgba(255,255,255,.75)';g.textAlign='left';g.textBaseline='middle';g.fillText(names[i].toUpperCase(),x+18,y)});
+ if(idx>=0){const ty=y1-alt*step;g.save();g.translate(x-14,ty);g.fillStyle=GOLD;g.beginPath();g.moveTo(10,0);g.lineTo(-6,-7);g.lineTo(-3,0);g.lineTo(-6,7);g.closePath();g.fill();g.restore()}}
+let lastRank=null,born=0;
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
+ const id=ids[Deck.i],rank=rankFor(id,Deck.step);
+ const ci=CAD.indexOf(rank),oi=OFF.indexOf(rank);
+ if(oi>=0||['off','q2','act2','end'].includes(id))tape='off';else tape='cad';
+ const list=tape==='cad'?CAD:OFF,names=tape==='cad'?CADN:OFFN,idx=tape==='cad'?ci:oi;
+ const level=idx>=0?idx/(list.length-1):(id==='end'?1:Deck.i/N*.6);
+ alt+=((idx>=0?idx:0)-alt)*(RM?1:.06);
+ sky(tape==='off'?.35+level*.65:level*.7);
+ if(wide)tapeDraw(list,names,idx);
+ if(rank!==lastRank){lastRank=rank;born=T}
+ const k=RM?1:clamp((T-born)/.4);
+ if(rank&&rank!=='none'){let bx,by,bw,bh;if(wide){bw=min(w*.3,h*.62);bh=bw*1.05;bx=w*.47+(w*.43-90-bw)/2+40;by=(h-bh)/2-h*.02}else{bw=min(w*.7,h*.33);bh=bw*.9;bx=(w-bw)/2;by=h*.05}
+  g.save();g.translate(0,(1-k)*16);badge(rank,bx,by,bw,bh,k);g.restore();
+  if(!wide){g.font='700 14px "Barlow Condensed",sans-serif';g.fillStyle='#fff';g.textAlign='center';g.fillText((tape==='cad'?CADN[ci]:OFFN[oi])||'',w/2,by+bh+16)}}
+ requestAnimationFrame(frame)}
+const tk=document.getElementById('ticks');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tk.appendChild(b)});
+Deck.init({onChange(i){[...tk.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

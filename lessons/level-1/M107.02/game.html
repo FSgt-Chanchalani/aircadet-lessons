@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promotion Board</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.02, identify air cadet and RCAF officer ranks. Each team climbs from Air Cadet to Warrant Officer First Class; right answers stitch on the next rank badge. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a promotion board: formal, encouraging.
+   IDEA: the lesson's climb through the ranks. Each team is a cadet going up for promotion; right answers earn the next rank.
+   PICTURE: each team has a uniform sleeve swatch showing its current rank badge, beside a small altimeter tape from AC to WO I; a right answer stitches on the next badge and climbs the tape; a wrong answer stamps NOT YET.
+   COLOUR and TYPE: air force sky blues, white text, gold for promotions, pale embroidered chevrons. Barlow Condensed for ranks, Barlow for questions.
+   LAYOUT: question and answers on the left; the team sleeves on the right; on a phone the sleeves sit between the question and the answers. */
+:root{--panel:#1d3f70;--inset:#132c52;--txt:#ffffff;--eng:#a9bedc;--ok:#d8ae3e;--amb:#ff7a6b;--no:#ff7a6b;--edge:#5d7aa6}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1px solid #5d7aa6;background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#1a1406;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#e7c25c}.go:disabled{background:#4a6694;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#24467a;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#24467a;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#1a3866;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#24467a;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#1a1406}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#3a0a04}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#1a3866}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#24467a;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#1a1406}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#1a1406;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#4a6694;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#24467a}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.02 · Review game</p>
+ <h1>Promotion Board</h1>
+ <p>Each team starts as an Air Cadet. Every right answer earns the next rank, all the way to Warrant Officer First Class. A wrong answer gets a NOT YET. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Candidates</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Board is in session</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New board</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const GOLD='#d8ae3e',PALE='#c8d6ea',CLOTH='#4c628d';
+/* ---------- cloth and badges ---------- */
+function cloth(x,y,ww,hh){g.fillStyle=CLOTH;g.fillRect(x,y,ww,hh);g.globalAlpha=.08;g.strokeStyle='#000';g.lineWidth=1;for(let i=-hh;i<ww;i+=5){g.beginPath();g.moveTo(x+i,y+hh);g.lineTo(x+i+hh,y);g.stroke()}g.globalAlpha=1;
+ g.strokeStyle='rgba(255,255,255,.18)';g.setLineDash([4,4]);g.strokeRect(x+8,y+8,ww-16,hh-16);g.setLineDash([])}
+function chevrons(cx,cy,s,n){g.lineJoin='miter';for(let i=0;i<n;i++){const y=cy+i*s*.42;g.beginPath();g.moveTo(cx-s,y-s*.42);g.lineTo(cx,y+s*.1);g.lineTo(cx+s,y-s*.42);g.lineTo(cx+s,y-s*.24);g.lineTo(cx,y+s*.28);g.lineTo(cx-s,y-s*.24);g.closePath();g.fillStyle=PALE;g.fill();g.strokeStyle='#2c3a57';g.lineWidth=1.5;g.stroke()}}
+function crown(cx,cy,s,col=PALE){g.fillStyle=col;g.strokeStyle='#2c3a57';g.lineWidth=1.2;
+ g.beginPath();g.moveTo(cx-s*.5,cy+s*.25);g.lineTo(cx-s*.55,cy-s*.15);g.quadraticCurveTo(cx-s*.3,cy-s*.05,cx-s*.25,cy-s*.35);g.quadraticCurveTo(cx-s*.1,cy-s*.1,cx,cy-s*.45);g.quadraticCurveTo(cx+s*.1,cy-s*.1,cx+s*.25,cy-s*.35);g.quadraticCurveTo(cx+s*.3,cy-s*.05,cx+s*.55,cy-s*.15);g.lineTo(cx+s*.5,cy+s*.25);g.closePath();g.fill();g.stroke();
+ g.fillRect(cx-s*.52,cy+s*.22,s*1.04,s*.14);g.strokeRect(cx-s*.52,cy+s*.22,s*1.04,s*.14);
+ g.beginPath();g.arc(cx,cy-s*.55,s*.09,0,TAU);g.fill();g.stroke()}
+function propeller(cx,cy,s){g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1.5;for(const d of[-1,1]){g.beginPath();g.moveTo(cx,cy-s*.08);g.quadraticCurveTo(cx+d*s*.5,cy-s*.22,cx+d*s*1.1,cy-s*.06);g.quadraticCurveTo(cx+d*s*1.15,cy+s*.05,cx+d*s*1.05,cy+s*.1);g.quadraticCurveTo(cx+d*s*.5,cy+s*.14,cx,cy+s*.08);g.closePath();g.fill();g.stroke()}g.beginPath();g.arc(cx,cy,s*.15,0,TAU);g.fill();g.stroke()}
+function wreath(cx,cy,s){g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1;for(const d of[-1,1])for(let i=0;i<8;i++){const a=PI/2+d*(.35+i*.3),x=cx+cos(a)*s,y=cy+sin(a)*s*.95;g.save();g.translate(x,y);g.rotate(a+d*PI/2);g.beginPath();g.ellipse(0,0,s*.16,s*.07,0,0,TAU);g.fill();g.stroke();g.restore()}}
+function arms(cx,cy,s){/* simplified shield with a crown: a stand-in, not a reproduction */g.fillStyle=PALE;g.strokeStyle='#2c3a57';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-s*.5,cy-s*.35);g.lineTo(cx+s*.5,cy-s*.35);g.lineTo(cx+s*.5,cy+s*.1);g.quadraticCurveTo(cx+s*.45,cy+s*.5,cx,cy+s*.7);g.quadraticCurveTo(cx-s*.45,cy+s*.5,cx-s*.5,cy+s*.1);g.closePath();g.fill();g.stroke();
+ g.strokeStyle='#2c3a57';g.beginPath();g.moveTo(cx,cy-s*.35);g.lineTo(cx,cy+s*.65);g.moveTo(cx-s*.5,cy+s*.12);g.lineTo(cx+s*.5,cy+s*.12);g.stroke();crown(cx,cy-s*.75,s*.55);
+ for(const d of[-1,1]){g.beginPath();g.ellipse(cx+d*s*.82,cy,s*.2,s*.5,d*.2,0,TAU);g.fill();g.stroke()}}
+function leaf(cx,cy,s,col=GOLD){g.fillStyle=col;g.strokeStyle='#5a4510';g.lineWidth=1;g.beginPath();const P=[[0,-1],[.18,-.62],[.42,-.72],[.34,-.36],[.8,-.4],[.66,-.12],[.95,0],[.42,.18],[.48,.45],[.1,.32],[.06,.9],[-.06,.9],[-.1,.32],[-.48,.45],[-.42,.18],[-.95,0],[-.66,-.12],[-.8,-.4],[-.34,-.36],[-.42,-.72],[-.18,-.62]];P.forEach((p,i)=>i?g.lineTo(cx+p[0]*s,cy+p[1]*s):g.moveTo(cx+p[0]*s,cy+p[1]*s));g.closePath();g.fill();g.stroke()}
+function braids(x,y,ww,hh,spec){/* spec list from bottom: 't' thick, 'n' thin, 'x' extra thick */const th=hh*.11,tn=hh*.04,gap=hh*.05;let yy=y+hh*.82;
+ for(const b of spec){const bh=b==='x'?hh*.2:b==='t'?th:tn;yy-=bh;g.fillStyle=GOLD;g.fillRect(x+ww*.06,yy,ww*.88,bh);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x+ww*.06,yy,ww*.88,max(1,bh*.18));g.fillStyle='rgba(0,0,0,.15)';for(let i=x+ww*.06;i<x+ww*.94;i+=6)g.fillRect(i,yy,1,bh);yy-=gap}
+ g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,y+hh*.86,ww,hh*.14);g.font=`700 ${max(10,hh*.045)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.75)';g.textAlign='center';g.textBaseline='middle';g.fillText('CUFF',x+ww/2,y+hh*.93)}
+function epaulette(x,y,ww,hh,n){/* general officer shoulder board */const cx=x+ww/2;g.fillStyle='#22314f';g.beginPath();g.moveTo(cx-ww*.28,y+hh*.95);g.lineTo(cx-ww*.28,y+hh*.18);g.quadraticCurveTo(cx,y+hh*.02,cx+ww*.28,y+hh*.18);g.lineTo(cx+ww*.28,y+hh*.95);g.closePath();g.fill();g.strokeStyle=GOLD;g.lineWidth=2;g.stroke();
+ const s=ww*.16;crown(cx,y+hh*.26,s,GOLD);
+ g.strokeStyle=GOLD;g.lineWidth=max(2,s*.12);g.lineCap='round';g.beginPath();g.moveTo(cx-s*.7,y+hh*.36);g.lineTo(cx+s*.7,y+hh*.52);g.moveTo(cx+s*.7,y+hh*.36);g.lineTo(cx-s*.7,y+hh*.52);g.stroke();g.lineCap='butt';
+ const ls=s*.42,ly=y+hh*.72,pos={1:[[0,0]],2:[[0,-1],[0,1]],3:[[0,-1],[-.9,.7],[.9,.7]],4:[[0,-1.3],[-1,0],[1,0],[0,1.3]]}[n]||[];pos.forEach(p=>leaf(cx+p[0]*ls*1.1,ly+p[1]*ls*1.15,ls))}
+function badge(rank,x,y,ww,hh,k){g.save();g.globalAlpha=k;cloth(x,y,ww,hh);const cx=x+ww/2,cy=y+hh*.48,s=min(ww,hh)*.26;
+ const lbl=(t)=>{g.font=`700 ${max(11,hh*.05)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.8)';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cx,y+hh*.9)};
+ switch(rank){
+  case'AC':g.font=`700 ${hh*.07}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.55)';g.textAlign='center';g.textBaseline='middle';g.fillText('NO BADGE',cx,cy);lbl('AIR CADET');break;
+  case'LAC':propeller(cx,cy,s*1.1);lbl('UPPER SLEEVE');break;
+  case'CPL':chevrons(cx,cy-s*.1,s,2);lbl('UPPER SLEEVE');break;
+  case'FCPL':crown(cx,cy-s*.75,s*.75);chevrons(cx,cy+s*.05,s,2);lbl('UPPER SLEEVE');break;
+  case'SGT':chevrons(cx,cy-s*.3,s,3);lbl('UPPER SLEEVE');break;
+  case'FSGT':crown(cx,cy-s*.95,s*.75);chevrons(cx,cy-s*.15,s,3);lbl('UPPER SLEEVE');break;
+  case'WO2':wreath(cx,cy,s*.85);crown(cx,cy+s*.05,s*.85);lbl('LOWER SLEEVE');break;
+  case'WO1':arms(cx,cy,s*.9);lbl('LOWER SLEEVE · CANADIAN COAT OF ARMS (SIMPLIFIED)');break;
+  case'slip':{for(const d of[-1,1]){const sx=cx+d*ww*.22;g.fillStyle='#22314f';g.fillRect(sx-ww*.11,y+hh*.18,ww*.22,hh*.62);g.strokeStyle='rgba(255,255,255,.4)';g.strokeRect(sx-ww*.11,y+hh*.18,ww*.22,hh*.62);chevrons(sx,y+hh*.45,ww*.08,2)}lbl('BOTH SHOULDERS');break}
+  case'OCDT':braids(x,y,ww,hh,['n']);break;case'2LT':braids(x,y,ww,hh,['t']);break;case'LT':braids(x,y,ww,hh,['t','n']);break;case'CAPT':braids(x,y,ww,hh,['t','t']);break;
+  case'MAJ':braids(x,y,ww,hh,['t','n','t']);break;case'LCOL':braids(x,y,ww,hh,['t','t','t']);break;case'COL':braids(x,y,ww,hh,['t','t','t','t']);break;
+  case'BGEN':epaulette(x,y,ww,hh,1);break;case'MGEN':epaulette(x,y,ww,hh,2);break;case'LGEN':epaulette(x,y,ww,hh,3);break;case'GEN':epaulette(x,y,ww,hh,4);break}
+ g.restore()}
+
+const sections=[
+ {name:'Cadet ranks',k:7,questions:[
+  ['Which badge has two chevrons?',['Corporal','Sergeant','Leading Air Cadet'],'Corporal: two chevrons.',0,'c1'],
+  ['Which badge has three chevrons?',['Sergeant','Corporal','Flight Corporal'],'Sergeant: three chevrons.',0,'c2'],
+  ['Which badge is a propeller?',['Leading Air Cadet','Air Cadet','Flight Corporal'],'Leading Air Cadet: a propeller.',0,'c3'],
+  ['Three chevrons and a crown is…',['Flight Sergeant','Sergeant','Warrant Officer Second Class'],'Flight Sergeant: three chevrons and a crown.',0,'c4'],
+  ['Two chevrons and a crown is…',['Flight Corporal','Corporal','Flight Sergeant'],'Flight Corporal: two chevrons and a crown.',0,'c5'],
+  ['A crown in a wreath is…',['Warrant Officer Second Class','Warrant Officer First Class','Flight Sergeant'],'Warrant Officer Second Class: a crown encircled by a wreath.',0,'c6'],
+  ['What is the highest rank a cadet can reach?',['Warrant Officer First Class','Flight Sergeant','Captain'],'Warrant Officer First Class, whose badge is the Canadian Coat of Arms.',0,'c7'],
+  ['What badge does an Air Cadet wear?',['None','A propeller','One chevron'],'There is no badge for the rank of Air Cadet.',0,'c8'],
+  ['When can you be recommended for Leading Air Cadet?',['After five months of training','After Level Four','On enrolment'],'After five months of training.',0,'c9'],
+  ['When can you be recommended for Corporal?',['After passing Proficiency Level One','After one month','After Level Three'],'After successfully completing Proficiency Level One.',0,'c10'],
+  ['Where are warrant officer badges worn on the jacket?',['Lower sleeves','Upper sleeves','On the collar'],'WO II and WO I badges go on the lower sleeves.',0,'c11'],
+  ['Where are slip-ons worn?',['On both shoulders','On the hat','On one cuff'],'Slip-ons are worn on both shoulders.',0,'c12']]},
+ {name:'Officer ranks',k:7,questions:[
+  ['One thin gold braid is…',['Officer Cadet','Second Lieutenant','Captain'],'Officer Cadet: one thin braid.',0,'o1'],
+  ['One thick gold braid is…',['Second Lieutenant','Officer Cadet','Lieutenant'],'Second Lieutenant: one thick braid.',0,'o2'],
+  ['One thick braid with one thin braid on top is…',['Lieutenant','Major','Second Lieutenant'],'Lieutenant: one thick braid, one thin braid on top.',0,'o3'],
+  ['Two thick gold braids is…',['Captain','Lieutenant Colonel','Major'],'Captain: two thick braids.',0,'o4'],
+  ['Two thick braids with a thin braid between is…',['Major','Captain','Colonel'],'Major: two thick, one thin in between.',0,'o5'],
+  ['Three thick gold braids is…',['Lieutenant Colonel','Colonel','Captain'],'Lieutenant Colonel: three thick braids.',0,'o6'],
+  ['Four thick gold braids is…',['Colonel','General','Lieutenant Colonel'],'Colonel: four thick braids.',0,'o7'],
+  ['How do you tell general officer ranks apart?',['The number of maple leaves on the epaulettes','The colour of the hat','The number of chevrons'],'Count the maple leaves under the crossed sabre and baton.',0,'o8'],
+  ['Four maple leaves in a diamond is…',['General','Brigadier General','Colonel'],'General: four maple leaves in a diamond.',0,'o9'],
+  ['From which rank does an officer hold a commission?',['Second Lieutenant','Officer Cadet','Major'],'From Second Lieutenant, an officer is a commissioned member of the CF.',0,'o10']]}
+];
+sections[0].task=()=>({q:'Put these cadet ranks in order, lowest first.',order:['Air Cadet','Leading Air Cadet','Corporal','Sergeant','Warrant Officer Second Class'],why:'AC, LAC, Cpl, Sgt, WO II.'});
+sections[1].task=()=>({q:'Put these officer ranks in order, lowest first.',order:['Officer Cadet','Second Lieutenant','Captain','Major','Colonel'],why:'OCdt, 2Lt, Capt, Maj, Col.'});
+const CAD=['AC','LAC','CPL','FCPL','SGT','FSGT','WO2','WO1'],CADN=['Air Cadet','Leading Air Cadet','Corporal','Flight Corporal','Sergeant','Flight Sergeant','WO Second Class','WO First Class'],TOP=CAD.length-1,STEP=100;
+let T=0;const fx=[],seen=[0,0],at=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>CADN[min(TOP,max(0,floor(n/STEP)))],scoreName:'Rank',teamNames:['Candidate A','Candidate B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){seen[0]=seen[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function panel(x,y,ww,hh,team,label,active){const G=TeamGame,r=min(TOP,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop();
+ if(r!==seen[team]){seen[team]=r;at[team]=T}
+ g.fillStyle='#132c52';g.fillRect(x,y,ww,hh);g.strokeStyle=active?GOLD:'#5d7aa6';g.lineWidth=active?3:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?GOLD:'#a9bedc';g.fillText((label+(active?'  ·  before the board':'')).toUpperCase(),x+12,y+10);
+ g.textAlign='right';g.fillStyle='#fff';g.fillText(CADN[r].toUpperCase(),x+ww-12,y+10);
+ const top=y+32,ih=hh-44,sw=min(ih*1.0,ww*.5),sx=x+12,k=clamp((T-at[team])/.45);
+ badge(CAD[r],sx,top,sw,ih,1);
+ if(k<1){g.globalAlpha=1-k;g.strokeStyle=GOLD;g.lineWidth=4;g.strokeRect(sx-k*10,top-k*10,sw+k*20,ih+k*20);g.globalAlpha=1}
+ if(f&&!f.ok&&T-f.t<1.4){g.save();g.translate(sx+sw/2,top+ih/2);g.rotate(-.2);g.globalAlpha=1-clamp((T-f.t-.9)/.5);g.strokeStyle='#ff7a6b';g.lineWidth=4;const fs=min(sw*.18,40);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText('NOT YET').width;g.strokeRect(-tw/2-10,-fs*.7,tw+20,fs*1.4);g.fillStyle='#ff7a6b';g.textAlign='center';g.textBaseline='middle';g.fillText('NOT YET',0,0);g.restore()}
+ /* altimeter tape */
+ const tx=sx+sw+30,ty0=top+8,ty1=top+ih-8,st=(ty1-ty0)/TOP;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(tx,ty0);g.lineTo(tx,ty1);g.stroke();
+ const fs2=max(10,min(13,st*.6));CAD.forEach((c,i)=>{const yy=ty1-i*st,on=i===r;g.beginPath();g.moveTo(tx,yy);g.lineTo(tx+(on?14:7),yy);g.stroke();g.font=`700 ${on?fs2+2:fs2}px "Barlow Condensed",sans-serif`;g.fillStyle=on?GOLD:i<r?'#fff':'#6f87ad';g.textAlign='left';g.textBaseline='middle';g.fillText(CADN[i].toUpperCase(),tx+18,yy)});
+ const py=ty1-mix(r-1<0?0:r-1,r,k)*st;g.save();g.translate(tx-12,py);g.rotate(-PI/2);g.fillStyle=GOLD;g.beginPath();g.moveTo(10,0);g.lineTo(-6,-7);g.lineTo(-3,0);g.lineTo(-6,7);g.closePath();g.fill();g.restore()}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#173560');gr.addColorStop(1,'#2e5891');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,ph=min((ah-gap*(n-1))/n,wide?aw*.6:999);G.teams.forEach((t,i)=>panel(ax,ay+i*(ph+gap),aw,ph,i,t.name||'Candidate',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
