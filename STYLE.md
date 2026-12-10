@@ -1,21 +1,21 @@
 # Lesson style guide
 
-Every lesson has four parts, all in `lessons/<ID>/` except the guide:
+Every lesson has four parts, all in its folder `lessons/<level>/<ID>/` (the `path` field in `lessons.json`; `<level>` is `level-1` to `level-4`, or `common`):
 
 | File | What it is |
 |---|---|
 | `plan.json` | The lesson plan. `lesson.html?id=<ID>` turns it into the printable plan page. |
 | `slides.html` | The animated presentation. |
 | `game.html` | The review game. |
-| `ig/<ID>.pdf` | The official instructional guide pages (already in the repo when one exists). |
+| `official-guide.pdf` | The official instructional guide pages (already there when one exists). |
 
-The reference lesson is **`lessons/M336.04/`**. Open its `slides.html` and `game.html` and copy how they work. Do not copy their theme.
+The reference lesson is **`lessons/level-3/M336.04/`**. Open its `slides.html` and `game.html` and copy how they work. Do not copy their theme.
 
 ---
 
 ## 1. Content: get it right first
 
-- **Teach only what the official guide says.** The guide text for each EO is in `source/<ID>.txt`. Every fact, number, step and answer comes from there.
+- **Teach only what the official guide says.** The guide text for each EO is in `source/<level>/<ID>.txt`. Every fact, number, step and answer comes from there.
 - **No guide?** (`official_ig: false` in `lessons.json`.) Write the lesson from the EO title and PO, at a cadet level, using well-established facts only. These are mostly activities (tours, presentations, sports, citizenship, CAF familiarization). Make the plan a practical activity plan: brief, activity, debrief. Keep claims general. Never invent squadron-specific details, names, dates or rules.
 - **Safety lessons are copied, not created.** For marksmanship, air rifle, survival, field craft, first aid, fire and anything with a safety procedure, give the procedure exactly as the guide gives it: same steps, same order, same words for commands. Do not simplify safety rules away. Add the guide's safety notes to `plan.json`.
 - **Drill commands are written exactly as in the guide.**
@@ -63,9 +63,9 @@ The reference lesson is **`lessons/M336.04/`**. Open its `slides.html` and `game
 
 ## 4. Presentation (`slides.html`)
 
-One self-contained HTML file. Load the shared fonts with `<link rel="stylesheet" href="../../assets/fonts.css">`. Nothing else external: no images, libraries or CDNs. Everything is drawn in code.
+One self-contained HTML file. Load the shared fonts with `<link rel="stylesheet" href="../../../assets/fonts.css">`. Nothing else external: no images, libraries or CDNs. Everything is drawn in code.
 
-**Copy the engine from `lessons/M336.04/slides.html`.** Keep these parts as they are: the basics block, the drawing kit, the camera and controls (keys, click, swipe, wheel, `#s3` deep links, the section nav bar, fullscreen on F), reduced-motion handling, the text classes (`.eb`, `h1`, `p.l`, `p.s`, `.quiz` with answers revealed step by step, `.stack` with `data-only` steps), the wash behind the words, and the phone layout (words below the picture).
+**Copy the engine from `lessons/level-3/M336.04/slides.html`.** Keep these parts as they are: the basics block, the drawing kit, the camera and controls (keys, click, swipe, wheel, `#s3` deep links, the section nav bar, fullscreen on F), reduced-motion handling, the text classes (`.eb`, `h1`, `p.l`, `p.s`, `.quiz` with answers revealed step by step, `.stack` with `data-only` steps), the wash behind the words, and the phone layout (words below the picture).
 
 **Replace the world.** Each lesson gets its own idea:
 - Start the `<style>` block with the five-line comment, filled in for this lesson:
@@ -79,7 +79,7 @@ One self-contained HTML file. Load the shared fonts with `<link rel="stylesheet"
 
 ## 5. Review game (`game.html`)
 
-One self-contained HTML file, same fonts link. **Copy the engine from `lessons/M336.04/game.html`** and give it a new theme and name that fit the lesson (e.g. a parade-square march for drill, a navigation leg for map reading, a rocket climb for space). Right answers move the team forward or up; wrong answers set them back.
+One self-contained HTML file, same fonts link. **Copy the engine from `lessons/level-3/M336.04/game.html`** and give it a new theme and name that fit the lesson (e.g. a parade-square march for drill, a navigation leg for map reading, a rocket climb for space). Right answers move the team forward or up; wrong answers set them back.
 
 Must have:
 - Menu: **Solo** or **Two teams**; **20 seconds** or **No limit** per question.

@@ -21,12 +21,12 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
 const id=new URLSearchParams(location.search).get('id')||'';
 const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const list=(a,cls='')=>a&&a.length?`<ul class="${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-Promise.all([fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()),fetch(`lessons/${encodeURIComponent(id)}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p])=>{
- const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='Lesson not found';return}
+Promise.all([fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()),]).then(async([d])=>{
+ const l=d.lessons.find(x=>x.id===id);const p=l?await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null):null;if(!l){$('#title').textContent='Lesson not found';return}
  document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
  $('#meta').textContent=`EO ${l.eo} · ${l.level==='Common'?'All levels':'Level '+l.level} · PO ${l.po} · ${l.mandatory?'Mandatory':'Complementary'}${l.minutes?' · '+l.minutes+' min':''}`;
- const base=`lessons/${encodeURIComponent(id)}/`;
- let h=`<div class="acts">${l.status==='ready'?`<a class="btn" href="${base}slides.html">▶ Presentation</a><a class="btn" href="${base}game.html">★ Review game</a>`:''}${l.official_ig?`<a class="btn alt" href="ig/${encodeURIComponent(id)}.pdf">Official guide (PDF)</a>`:''}${p?'<button class="btn alt" type="button" onclick="print()">Print plan</button>':''}</div>`;
+ const base=l.path+'/';
+ let h=`<div class="acts">${l.status==='ready'?`<a class="btn" href="${base}slides.html">▶ Presentation</a><a class="btn" href="${base}game.html">★ Review game</a>`:''}${l.official_ig?`<a class="btn alt" href="${base}official-guide.pdf">Official guide (PDF)</a>`:''}${p?'<button class="btn alt" type="button" onclick="print()">Print plan</button>':''}</div>`;
  if(l.review)h+=`<p class="flag">Made automatically. Check it against the official guide before you teach it.</p>`;
  if(!l.official_ig)h+=`<p class="flag">There is no official instructional guide for this lesson, so this one was written from scratch. Check it with your Training Officer.</p>`;
  if(!p){h+=`<div class="card"><h2>Coming soon</h2><p>This lesson has not been made yet. New lessons are added every night.</p></div>`}

@@ -21,7 +21,7 @@ def check_plan(lid, problems):
     entry = next((l for l in lessons if l["id"] == lid), None)
     if not entry:
         problems.append(f"{lid} is not in lessons.json"); return None, 0
-    path = os.path.join(ROOT, "lessons", lid, "plan.json")
+    path = os.path.join(ROOT, entry["path"], "plan.json")
     if not os.path.exists(path):
         problems.append("plan.json is missing"); return entry, 0
     try:
@@ -47,6 +47,8 @@ async def run(lid):
     from playwright.async_api import async_playwright
     problems = []
     entry, top_slide = check_plan(lid, problems)
+    if not entry: return problems
+    L = entry["path"]
     out = f"/tmp/check/{lid}"; os.makedirs(out, exist_ok=True)
     port = free_port()
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "-d", ROOT, "-b", "127.0.0.1"],
@@ -69,27 +71,27 @@ async def run(lid):
 
                 # slides
                 for f in ("slides.html", "game.html"):
-                    if not os.path.exists(os.path.join(ROOT, "lessons", lid, f)): problems.append(f"{f} is missing")
-                await pg.goto(f"{base}/lessons/{lid}/slides.html"); await pg.wait_for_timeout(1200)
+                    if not os.path.exists(os.path.join(ROOT, L, f)): problems.append(f"{f} is missing")
+                await pg.goto(f"{base}/{L}/slides.html"); await pg.wait_for_timeout(1200)
                 n = await pg.evaluate("document.querySelectorAll('section.slide').length")
                 if size == "desktop":
                     if n < 6: problems.append(f"only {n} slides")
                     if top_slide > n: problems.append(f"plan refers to slide {top_slide} but there are {n}")
                 shots = {0, n // 4, n // 2, (3 * n) // 4, n - 1}
                 for i in range(n):
-                    await pg.goto(f"{base}/lessons/{lid}/slides.html#s{i+1}-9"); await pg.wait_for_timeout(250 if i not in shots else 2600)
+                    await pg.goto(f"{base}/{L}/slides.html#s{i+1}-9"); await pg.wait_for_timeout(250 if i not in shots else 2600)
                     if i in shots: await pg.screenshot(path=f"{out}/{size}-slide{i+1:02d}.png")
                     on = await pg.evaluate("[...document.querySelectorAll('section.slide')].findIndex(s=>s.classList.contains('on'))")
                     if on != i: problems.append(f"{size}: slide {i+1} did not show (deep link #s{i+1})"); break
                 # keyboard walk from the start
-                await pg.goto(f"{base}/lessons/{lid}/slides.html#s1"); await pg.wait_for_timeout(500)
+                await pg.goto(f"{base}/{L}/slides.html#s1"); await pg.wait_for_timeout(500)
                 for _ in range(n * 6):
                     await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(15)
                 last = await pg.evaluate("[...document.querySelectorAll('section.slide')].findIndex(s=>s.classList.contains('on'))")
                 if last != n - 1: problems.append(f"{size}: arrow keys stopped at slide {last+1} of {n}")
 
                 # game
-                await pg.goto(f"{base}/lessons/{lid}/game.html"); await pg.wait_for_timeout(800)
+                await pg.goto(f"{base}/{L}/game.html"); await pg.wait_for_timeout(800)
                 await pg.screenshot(path=f"{out}/{size}-game-menu.png")
                 for need in ("#menu", "#start", "#pass", "#fb", "[name=pl][value='2']", "[name=tm][value='0']", "#qb h2"):
                     if not await pg.query_selector(need): problems.append(f"game is missing {need}")
