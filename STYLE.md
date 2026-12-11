@@ -116,6 +116,15 @@ Question bank: at least 12 questions, covering every teaching point, all from th
 
 Run `python3 tools/check.py <ID>`. It opens the slides and game in a headless browser at desktop and phone sizes, steps through every slide, starts both game modes, tests pass and steal, checks the plan's minutes, and fails on any console error. Fix everything it reports. Then look at the screenshots it saves in `/tmp/check/<ID>/` and fix anything that overlaps, is cut off, or is hard to read.
 
+**No visual interference.** Graphics must never overlap in a way that looks sloppy or makes anything unclear: no drawing running under the text column or a text card, no label on top of another label or a line, no leader line crossing a label, no tag spilling into the next row, no label cut off at the screen edge, no colour on colour that is hard to read (for example red text on brown). Place labels where there is room (above, outside, or clamped inside the picture), shrink or move the drawing to clear the text, and fade out or remove things that are finished (dropped boosters, earlier callouts). Check every slide at every step, not only the last step.
+
+Review tools (all write to `/tmp`):
+- `python3 tools/contact_sheet.py <ID>` and `python3 tools/contact_sheet.py <ID> phone`: every slide on one sheet.
+- `python3 tools/shots.py level-x/<ID> s4-2,s9`: close-ups of chosen slides and steps.
+- `python3 tools/gameshot.py level-x/<ID> 300 800`: the game menu and a round after one pick, desktop and phone.
+- `python3 tools/motion.py <ID>`: how much each slide moves on its own (near 0 means static: add life).
+- `python3 tools/wordcount.py 40`: slides with too many words.
+
 ## Game variety
 
 Every game mixes round types, not only three-choice questions. Use TeamGame's `rounds` on a section:
