@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mix: Select a Leadership Approach</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.02, select a leadership approach. A recording studio mixing console: transactional and transformational leadership as two channels, the leader's focus as two faders (goal and team members) that produce chaos, good times, low morale or teamwork, and the control, coach and empower approaches as presets chosen by turning the knobs for task simplicity, safety, experience and motivation.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a senior cadet in the producer's chair: confident, practical, a little showbiz.
+   IDEA: leading a team is mixing a track. You balance the goal against the people, and you pick the right preset (control, coach or empower) for the song you're recording.
+   PICTURE: a dark studio mixing console with live LED level meters, faders, rotary knobs, preset buttons and an amber LCD read-out. Faders slide and knobs turn as each idea is revealed, signal pulses flow one way or two ways between leader and team, and the meters always dance.
+   COLOUR and TYPE: console charcoal and brushed steel, LED green, amber and red, cyan for signal. Barlow Condensed for panel labels and the LCD, Barlow for sentences.
+   LAYOUT: text on the left like a producer's notes; the console fills the right; the navigation is a row of small channel LEDs along the bottom. */
+:root{--bg:#121316;--panel:#1d1f24;--steel:#9aa1ab;--txt:#eef0f3;--amber:#ffb000;--green:#35e07a;--red:#ff4d4d;--cyan:#36d6e7;--mute:#8a909a}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:13vh;width:min(38vw,620px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateX(-14px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .5s .12s,transform .5s .12s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(60px,min(8.5vw,14vh),140px);text-transform:uppercase;letter-spacing:.02em}h2{font-size:clamp(32px,min(3.8vw,6.6vh),62px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(2vw,3.5vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(8px,1.8vh,20px);font-size:clamp(16px,min(1.8vw,3.1vh),27px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.38em;width:.62em;height:.62em;background:#2b2e35;border:2px solid var(--mute)}
+.ls li.in::before{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid #3a3e47;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.2vw,3.8vh),34px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--amber)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.6vw,2.8vh),24px);color:var(--green)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#leds{position:fixed;left:5vw;right:5vw;bottom:3.6vh;display:flex;gap:7px;z-index:5;align-items:center}
+#leds button{appearance:none;width:16px;height:8px;border:1px solid #3a3e47;padding:0;background:#24272d;cursor:pointer}
+#leds button.done{background:#1f7a46;border-color:#1f7a46}#leds button.cur{background:var(--amber);border-color:var(--amber);box-shadow:0 0 10px var(--amber)}
+#leds button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--amber);font-size:1.08em}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#leds{bottom:2.6vh;gap:4px}#leds button{width:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-sc="mix"><div class="col"><p class="k">EO M403.02 · 60 min</p><h1>The mix</h1><p>Select the right <b>leadership approach</b> for the team and the task.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-sc="mix"><div class="col"><p class="k">Why it matters</p><h2>Every job needs a different mix</h2><p>A good leader picks the approach that helps the team <b>reach the goal</b>.</p></div></section>
+
+<section class="slide" data-id="tA" data-sc="trans" data-solo="0" data-steps="3"><div class="col"><p class="k">Part 1 · Two kinds of leadership · 5 min</p><h2>Transactional</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b>Rewards</b> in exchange for doing what was agreed.</li>
+ <li data-s="2"><b>Task-oriented</b>: the leader sets the rules, the team follows them.</li>
+ <li data-s="3">Gets things done. <b>Takes charge</b>.</li></ul></div></section>
+<section class="slide" data-id="tB" data-sc="trans" data-solo="1" data-steps="3"><div class="col"><p class="k">Part 1 · Two kinds of leadership</p><h2>Transformational</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Helps followers <b>become leaders</b>.</li>
+ <li data-s="2">Values <b>everyone's input</b> before deciding.</li>
+ <li data-s="3"><b>Shares</b> leadership.</li></ul></div></section>
+<section class="slide" data-id="tC" data-sc="trans" data-solo="2"><div class="col"><p class="k">Part 1 · Two kinds of leadership</p><h2>Doing vs being</h2><p>Transactional: <b>doing</b> leadership tasks.</p><p>Transformational: <b>being</b> a leader.</p><p class="s" style="margin-top:.8em">The cadet program is designed to create <b>transformational</b> leaders.</p></div></section>
+<section class="slide" data-id="q1" data-sc="trans" data-solo="2"><div class="col"><ol class="qc">
+ <li><span class="q">Describe transactional leadership.</span><div class="ans" data-s="1"><span><b>Rewards</b> in exchange for the team keeping agreements.</span></div></li>
+ <li><span class="q">What does transformational leadership focus on?</span><div class="ans" data-s="2"><span>Helping followers <b>become leaders</b>.</span></div></li>
+ <li><span class="q">Which kind is the cadet program designed to create?</span><div class="ans" data-s="3"><span><b>Transformational.</b></span></div></li></ol></div></section>
+
+<section class="slide" data-id="focus" data-sc="focus" data-steps="4"><div class="col"><p class="k">Part 2 · The leader's focus · 10 min</p><h2>Two faders: goal and team</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Neither? <b>Chaos.</b></li>
+ <li data-s="2">Team only? <b>Good times</b>, nothing done.</li>
+ <li data-s="3">Goal only? <b>Low morale.</b></li>
+ <li data-s="4">Both? <b>Teamwork.</b></li></ul><p class="s" style="margin-top:1em">After each one, ask: why? Seen it happen?</p></div></section>
+<section class="slide" data-id="q2" data-sc="focus" data-fx="4"><div class="col"><ol class="qc">
+ <li><span class="q">The two things a team leader focuses on?</span><div class="ans" data-s="1"><span>The <b>team members</b> and the <b>goal</b>.</span></div></li>
+ <li><span class="q">Focus on neither. The outcome?</span><div class="ans" data-s="2"><span><b>Chaos.</b></span></div></li>
+ <li><span class="q">Cadet leadership is designed to create?</span><div class="ans" data-s="3"><span><b>Teamwork.</b></span></div></li></ol></div></section>
+
+<section class="slide" data-id="ap1" data-sc="ap" data-ap="0"><div class="col"><p class="k">Part 3 · Leadership approaches · 15 min</p><h2>Preset 1: Control</h2><ul class="ls"><li>The leader <b>defines roles</b> and tasks.</li><li>Clear direction, <b>close supervision</b>.</li><li>Communication: <b>one-way</b>.</li></ul></div></section>
+<section class="slide" data-id="ap2" data-sc="ap" data-ap="1"><div class="col"><p class="k">Part 3 · Leadership approaches</p><h2>Preset 2: Coach</h2><ul class="ls"><li>The leader <b>asks for ideas</b>.</li><li>The team helps solve problems; the <b>leader decides</b>.</li><li>Communication: <b>two-way</b>.</li></ul></div></section>
+<section class="slide" data-id="ap3" data-sc="ap" data-ap="2"><div class="col"><p class="k">Part 3 · Leadership approaches</p><h2>Preset 3: Empower</h2><ul class="ls"><li>The team <b>decides and acts</b> where it has experience.</li><li>Works <b>independently</b>, asks for help when needed.</li><li>Communication: <b>two-way</b>.</li></ul></div></section>
+<section class="slide" data-id="sel1" data-sc="knobs" data-set="0" data-steps="4"><div class="col"><p class="k">Part 3 · Selecting · The assignment</p><h2>Turn the knobs: task and risk</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Complicated, some risk: <b>control</b>.</li>
+ <li data-s="2">Simple, some risk: <b>coach</b>.</li>
+ <li data-s="3">Complicated, no risk: <b>coach</b>.</li>
+ <li data-s="4">Simple, no risk: <b>empower</b>.</li></ul><p class="s" style="margin-top:1em">Ask for examples of each.</p></div></section>
+<section class="slide" data-id="sel2" data-sc="knobs" data-set="1" data-steps="4"><div class="col"><p class="k">Part 3 · Selecting · The team</p><h2>Turn the knobs: experience and motivation</h2><ul class="ls" data-steps="4">
+ <li data-s="1">New task, uninspired team: <b>control</b>.</li>
+ <li data-s="2">Experienced, uninspired: <b>coach</b>.</li>
+ <li data-s="3">New task, inspired team: <b>coach</b>.</li>
+ <li data-s="4">Experienced and inspired: <b>empower</b>.</li></ul><p class="s" style="margin-top:1em">Ask for examples of each.</p></div></section>
+<section class="slide" data-id="q3" data-sc="ap" data-ap="-1"><div class="col"><ol class="qc">
+ <li><span class="q">The three approaches?</span><div class="ans" data-s="1"><span><b>Control</b>, <b>coach</b>, <b>empower</b>.</span></div></li>
+ <li><span class="q">Which one is one-way communication?</span><div class="ans" data-s="2"><span><b>Control.</b></span></div></li>
+ <li><span class="q">The four factors to consider?</span><div class="ans" data-s="3"><span>Task <b>simplicity</b>, <b>safety</b>, team <b>capability</b>, team <b>motivation</b>.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="act" data-sc="cards" data-steps="3"><div class="col"><p class="k">Part 4 · Activity · 20 min</p><h2>Your scenario, your mix</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Read your scenario: <b>2 minutes</b>.</li>
+ <li data-s="2">Pick an approach. <b>Explain why</b>, using the four factors.</li>
+ <li data-s="3">Everyone else <b>comments</b>. Next cadet.</li></ul></div></section>
+<section class="slide" data-id="end" data-sc="end"><div class="col"><p class="k">Closing</p><h2>Find the right mix</h2><p>Pick the approach that keeps a <b>good relationship</b> with your team and <b>gets the task done</b>.</p><p class="s">It's a skill for life.</p></div></section>
+
+<nav id="leds" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const AMB='#ffb000',GRN='#35e07a',RED='#ff4d4d',CYN='#36d6e7',TXT='#eef0f3',MUTE='#8a909a';
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1;
+/* eased values, keyed by name */const V={};function ease(k,t,dt,rate=4){if(V[k]===undefined)V[k]=t;V[k]+=(t-V[k])*(RM?1:1-exp(-dt*rate));return V[k]}
+function lab(x,y,t,col,sz,al='center',wt=700){g.font=`${wt} ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function screw(x,y,r){g.fillStyle='#3a3e46';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.strokeStyle='#22252b';g.lineWidth=1.5;g.beginPath();g.moveTo(x-r*.6,y-r*.6);g.lineTo(x+r*.6,y+r*.6);g.stroke()}
+function panel(x,y,ww,hh){const gr=g.createLinearGradient(x,y,x,y+hh);gr.addColorStop(0,'#24272d');gr.addColorStop(1,'#1a1c20');g.fillStyle=gr;g.fillRect(x,y,ww,hh);g.strokeStyle='#33373f';g.lineWidth=1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.strokeStyle='rgba(255,255,255,.025)';for(let i=0;i<ww;i+=3){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i,y+hh);g.stroke()}const r=max(3,min(ww,hh)*.012);[[x+r*2.5,y+r*2.5],[x+ww-r*2.5,y+r*2.5],[x+r*2.5,y+hh-r*2.5],[x+ww-r*2.5,y+hh-r*2.5]].forEach(([a,b])=>screw(a,b,r))}
+function meter(x,y,ww,hh,lvl,dim){const n=16,gap=2,sh=(hh-gap*(n-1))/n;for(let i=0;i<n;i++){const on=i/n<lvl,yy=y+hh-(i+1)*sh-i*gap,c=i>=n-2?RED:i>=n-5?AMB:GRN;g.fillStyle=on&&!dim?c:'#2a2d33';if(on&&!dim){g.shadowColor=c;g.shadowBlur=6}g.fillRect(x,yy,ww,sh);g.shadowBlur=0}}
+function fader(x,y,hh,val,label,lit,u){g.fillStyle='#0c0d0f';g.fillRect(x-u*.5,y,u,hh);for(let i=0;i<=10;i++){g.fillStyle='#4a4f58';g.fillRect(x-u*2.4,y+hh*i/10,u*1.2,1)}
+ const cy=y+hh*(1-val),cw=u*5,ch=u*2.6;const gr=g.createLinearGradient(0,cy-ch/2,0,cy+ch/2);gr.addColorStop(0,'#d9dde3');gr.addColorStop(.5,'#8d939c');gr.addColorStop(1,'#c4c9d0');g.fillStyle=gr;g.fillRect(x-cw/2,cy-ch/2,cw,ch);g.fillStyle=lit?AMB:'#1a1c20';g.fillRect(x-cw/2,cy-1,cw,2);
+ if(label)lab(x,y+hh+u*3.4,label,lit?AMB:MUTE,max(12,u*2.4))}
+function knob(x,y,r,val,label,lit,ends){/* val 0..1 sweeps 270 degrees */g.strokeStyle='#33373f';g.lineWidth=r*.18;g.beginPath();g.arc(x,y,r*1.25,PI*.75,PI*2.25);g.stroke();g.strokeStyle=lit?AMB:'#6a707a';g.beginPath();g.arc(x,y,r*1.25,PI*.75,PI*.75+PI*1.5*val);g.stroke();
+ const gr=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);gr.addColorStop(0,'#5a606a');gr.addColorStop(1,'#25282e');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();const a=PI*.75+PI*1.5*val;g.strokeStyle='#fff';g.lineWidth=max(2,r*.12);g.beginPath();g.moveTo(x+cos(a)*r*.3,y+sin(a)*r*.3);g.lineTo(x+cos(a)*r*.85,y+sin(a)*r*.85);g.stroke();
+ if(label)lab(x,y+r*(ends?2.3:2.1),label,lit?TXT:MUTE,max(13,r*.42));if(ends){lab(x-r*.95,y+r*1.62,ends[0],MUTE,max(11,r*.27),'center',600);lab(x+r*.95,y+r*1.62,ends[1],MUTE,max(11,r*.27),'center',600)}}
+function lcd(x,y,ww,hh,t,col,sub){g.fillStyle='#0b0d07';g.fillRect(x,y,ww,hh);g.strokeStyle='#3a3e46';g.lineWidth=2;g.strokeRect(x,y,ww,hh);g.fillStyle='rgba(255,176,0,.04)';for(let i=0;i<hh;i+=3)g.fillRect(x,y+i,ww,1);
+ let sz=hh*(sub?.42:.55);g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;while(g.measureText(t).width>ww*.9&&sz>10){sz-=1;g.font=`700 ${sz}px "Barlow Condensed",sans-serif`}g.shadowColor=col;g.shadowBlur=14;lab(x+ww/2,y+hh*(sub?.4:.52),t,col,sz);g.shadowBlur=0;if(sub)lab(x+ww/2,y+hh*.78,sub,'rgba(255,176,0,.6)',hh*.17,'center',600)}
+function preset(x,y,ww,hh,t,on,u){g.fillStyle=on?'#3a2a00':'#24272d';g.fillRect(x,y,ww,hh);g.strokeStyle=on?AMB:'#3a3e46';g.lineWidth=2;g.strokeRect(x,y,ww,hh);if(on){g.shadowColor=AMB;g.shadowBlur=18}lab(x+ww/2,y+hh/2,t,on?AMB:MUTE,max(14,hh*.38));g.shadowBlur=0}
+/* fake audio: smooth noise per channel */const NZ=[...Array(12)].map(()=>random()*100);function level(i,base=.65,amp=.3){const t=T*3+NZ[i];return clamp(base+amp*(.5*sin(t*2.1)+.3*sin(t*5.3+1)+.2*sin(t*11.7+2)))}
+const OUT=['CHAOS','GOOD TIMES · NOTHING DONE','LOW MORALE','TEAMWORK'],OUTC=[RED,AMB,AMB,GRN];
+const FOC=[[.5,.5],[.08,.1],[.1,.9],[.9,.12],[.92,.9]];/* [goal, team] per step */
+const SEL=[[[.5,.5],[.85,.85],[.15,.85],[.85,.15],[.15,.15]],[[.5,.5],[.15,.15],[.85,.15],[.15,.85],[.85,.85]]];
+const SELOUT=[-1,0,1,1,2],APN=['CONTROL','COACH','EMPOWER'];
+const SCEN=['One hour of team-building games for first year cadets','Set up two classrooms. Class starts in 10 minutes.','Run the canteen at breaks. Ready in two weeks.','Put away the flags, poles and dais after the CO’s parade','Take attendance of all 13-year-olds before everyone leaves','Lights off and inner doors locked every parade night','Tutor first year cadets on wearing their uniform','Run one sports activity next parade night'];
+const pulses=[];
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const d=secs[Deck.i].dataset,sc=d.sc,st=Deck.step,E=T-Deck.t0;
+ g.setTransform(dpr,0,0,dpr,0,0);const bg=g.createRadialGradient(w*.72,h*.5,0,w*.72,h*.5,max(w,h)*.8);bg.addColorStop(0,'#1c1e23');bg.addColorStop(1,'#0c0d0f');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const B=wide?{x:w*.46,y:h*.07,w:w*.5,h:h*.82}:{x:w*.03,y:h*.03,w:w*.94,h:h*.4},u=min(B.w,B.h)/100;
+ panel(B.x,B.y,B.w,B.h);
+ const top=B.y+u*5,lcdH=B.h*.15,lcdW=B.w*.6,lx=B.x+(B.w-lcdW)/2;
+ if(sc==='mix'||sc==='end'){/* eight channel strips */const n=8,cw=(B.w-u*8)/n,names=['LEAD','TEAM','GOAL','TASK','SAFETY','SKILL','DRIVE','MIX'];
+  lcd(lx,top,lcdW,lcdH,sc==='end'?'TEAMWORK':'THE MIX',sc==='end'?GRN:AMB);
+  for(let i=0;i<n;i++){const x=B.x+u*4+cw*(i+.5),lv=sc==='end'?level(i,.72,.12):level(i);knob(x,top+lcdH+u*8,u*2.6,.3+.4*sin(T*.3+i)*.5+.2,'',false);meter(x-u*1.4,top+lcdH+u*15,u*2.8,B.h*.32,lv,false);
+   fader(x,B.y+B.h*.66,B.h*.22,sc==='end'?ease('fe'+i,.85,dt,2):.45+.25*sin(T*.4+i*1.3),names[i],sc==='end',u)}}
+ else if(sc==='trans'){const solo=+d.solo;const names=['TRANSACTIONAL','TRANSFORMATIONAL'],sub=['DOING','BEING'];
+  lcd(lx,top,lcdW,lcdH,solo===2?'DOING  vs  BEING':names[solo],solo===1||solo===2?CYN:AMB,solo===2?'CADETS: TRANSFORMATIONAL':null);
+  [0,1].forEach(i=>{const on=solo===i||solo===2,x=B.x+B.w*(i?.7:.3),k=ease('tr'+i,on?1:.25,dt);meter(x-u*9,top+lcdH+u*8,u*4,B.h*.45,level(i,.4+.4*k,.25*k),!on&&solo!==2);meter(x-u*3.5,top+lcdH+u*8,u*4,B.h*.45,level(i+4,.4+.4*k,.25*k),!on&&solo!==2);
+   fader(x+u*7,top+lcdH+u*8,B.h*.45,k*.85,'',on,u);lab(x,B.y+B.h*.86,names[i],on?(i?CYN:AMB):MUTE,max(14,u*3.4));lab(x,B.y+B.h*.92,sub[i],MUTE,max(12,u*2.4),'center',600);
+   const bt=st>0&&solo===i?st:0;for(let k2=0;k2<3;k2++){const bx=x-u*9+k2*u*6.5,by=top+lcdH+u*3.2;g.fillStyle=k2<bt?(i?CYN:AMB):'#2a2d33';g.fillRect(bx,by,u*5,u*2)}})}
+ else if(sc==='focus'){const s=d.fx!==undefined?+d.fx:st,[tg,tt]=FOC[s];const fg=ease('fg',tg,dt,2.5),ft=ease('ft',tt,dt,2.5);const out=s>0?s-1:-1;
+  const chaos=out===0;lcd(lx,top,lcdW,lcdH,out<0?'SET THE FADERS':OUT[out],out<0?MUTE:OUTC[out]);
+  [['GOAL',fg],['TEAM MEMBERS',ft]].forEach(([n,v],i)=>{const x=B.x+B.w*(i?.66:.34);fader(x,top+lcdH+u*10,B.h*.5,v,n,true,u*1.5);
+   const jit=chaos?(random()-.5)*.4:0;meter(x+u*9,top+lcdH+u*10,u*3,B.h*.5,clamp(v*.9+jit+level(i,0,.08)),false)});
+  if(out===3){/* teamwork: notes float up */for(let k=0;k<6;k++){const p=((T*.3+k/6)%1);g.globalAlpha=1-p;lab(B.x+B.w*(.2+k*.12),B.y+B.h*(.92-p*.25),'♪',GRN,u*4);g.globalAlpha=1}}}
+ else if(sc==='ap'){const ap=+d.ap;lcd(lx,top,lcdW,lcdH,ap<0?'3 PRESETS':APN[ap],ap===0?AMB:ap===1?CYN:GRN,ap<0?null:ap===0?'ONE-WAY':'TWO-WAY');
+  const pw=B.w*.22,ph=u*7,py=top+lcdH+u*5;APN.forEach((n,i)=>preset(B.x+B.w*(.14+i*.25),py,pw,ph,n,ap===i,u));
+  /* signal flow: leader node and team nodes */const L={x:B.x+B.w*.5,y:py+ph+u*12},R=u*3.2,TM=[0,1,2,3,4].map(i=>({x:B.x+B.w*(.16+i*.17),y:B.y+B.h*.83}));
+  if(Math.random()<dt*(ap===2?3:5)&&ap>=0){const i=floor(random()*5);pulses.push({t:T,i,dir:ap===0?1:(random()<.5?1:-1),peer:ap===2&&random()<.5})}
+  TM.forEach((p,i)=>{g.strokeStyle='#2f333b';g.lineWidth=2;g.beginPath();g.moveTo(L.x,L.y);g.lineTo(p.x,p.y);g.stroke()});if(ap===2){g.strokeStyle='#2f333b';g.beginPath();g.moveTo(TM[0].x,TM[0].y);g.lineTo(TM[4].x,TM[4].y);g.stroke()}
+  for(let k=pulses.length-1;k>=0;k--){const pl=pulses[k],a=(T-pl.t)/1.1;if(a>1||ap<0){pulses.splice(k,1);continue}const p=TM[pl.i];let x,y;if(pl.peer){const q=TM[(pl.i+1)%5];x=mix(p.x,q.x,a);y=p.y}else{const f=pl.dir>0?a:1-a;x=mix(L.x,p.x,f);y=mix(L.y,p.y,f)}g.fillStyle=pl.dir>0?AMB:CYN;g.shadowColor=g.fillStyle;g.shadowBlur=12;g.beginPath();g.arc(x,y,u*.9,0,TAU);g.fill();g.shadowBlur=0}
+  g.fillStyle=AMB;g.beginPath();g.arc(L.x,L.y,R*1.2,0,TAU);g.fill();lab(L.x,L.y-R*2.2,'LEADER',TXT,max(13,u*2.6));TM.forEach(p=>{g.fillStyle=ap===2?GRN:'#5a606a';g.beginPath();g.arc(p.x,p.y,R,0,TAU);g.fill()});lab(B.x+B.w*.5,B.y+B.h*.93,'TEAM',MUTE,max(13,u*2.6))}
+ else if(sc==='knobs'){const set=+d.set,[a,b]=SEL[set][min(st,4)],ka=ease('ka',a,dt,3),kb=ease('kb',b,dt,3),o=SELOUT[min(st,4)];
+  const names=set?[['EXPERIENCE',['NEW','EXPERIENCED']],['MOTIVATION',['UNINSPIRED','INSPIRED']]]:[['TASK',['COMPLICATED','SIMPLE']],['RISK',['SOME','NONE']]];
+  lcd(lx,top,lcdW,lcdH,o<0?(set?'THE TEAM':'THE ASSIGNMENT'):APN[o],o<0?MUTE:o===0?AMB:o===1?CYN:GRN);
+  names.forEach(([n,e],i)=>knob(B.x+B.w*(i?.7:.3),top+lcdH+B.h*.22,B.h*.1,i?kb:ka,n,true,e));
+  const pw=B.w*.22,ph=u*7,py=B.y+B.h*.8;APN.forEach((n,i)=>preset(B.x+B.w*(.14+i*.25),py,pw,ph,n,o===i,u))}
+ else if(sc==='cards'){const i=floor(E/4)%SCEN.length,k=clamp((E%4)/.5);lcd(lx,top,lcdW,lcdH,'SCENARIO '+(i+1),AMB);
+  const cw=B.w*.7,chh=B.h*.36,cx=B.x+(B.w-cw)/2,cy=top+lcdH+u*8+(1-k)*u*10;for(let j=2;j>0;j--){g.fillStyle='#e9e4d6';g.globalAlpha=.25*j;g.fillRect(cx+j*u*1.2,cy+j*u*1.2,cw,chh)}g.globalAlpha=k;g.fillStyle='#f4efe2';g.fillRect(cx,cy,cw,chh);
+  g.fillStyle='#121316';g.font=`600 ${max(15,u*3.4)}px Barlow,sans-serif`;g.textAlign='left';g.textBaseline='top';const words=SCEN[i].split(' ');let line='',yy=cy+u*4;words.forEach(wd=>{if(g.measureText(line+wd).width>cw-u*8){g.fillText(line,cx+u*4,yy);line='';yy+=u*5}line+=wd+' '});g.fillText(line,cx+u*4,yy);g.globalAlpha=1;
+  const pw=B.w*.22,ph=u*7,py=B.y+B.h*.8,sel=floor(E/4+1.4)%3;APN.forEach((n,j)=>preset(B.x+B.w*(.14+j*.25),py,pw,ph,n,(E%4)>2.2&&j===sel,u))}
+ /* soft glow behind the text column */if(wide){const sg=g.createLinearGradient(0,0,w*.45,0);sg.addColorStop(0,'rgba(12,13,15,.6)');sg.addColorStop(1,'rgba(12,13,15,0)');g.fillStyle=sg;g.fillRect(0,0,w*.45,h)}
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('leds');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

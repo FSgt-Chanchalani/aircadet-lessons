@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Check</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M403.02, selecting a leadership approach. Each team is a channel on a mixing console; right answers push the fader up until the channel goes live. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a producer running a sound check: quick, upbeat, encouraging.
+   IDEA: the lesson's mixing console. Each team is a channel; every right answer pushes its fader up a notch and its meter gets hotter.
+   PICTURE: a dark console with one channel strip per team: a live LED meter, a fader that climbs with the score, and an amber LCD with the team name; a wrong answer makes the channel clip red for a moment; at full level the LCD reads LIVE.
+   COLOUR and TYPE: console charcoal, LED green, amber and red. Barlow Condensed small capitals, Barlow for questions.
+   LAYOUT: question and answers on the left; the channel strips on the right; on a phone the strips sit between the question and the answers. */
+:root{--panel:#1d1f24;--inset:#121316;--txt:#eef0f3;--eng:#8a909a;--ok:#35e07a;--amb:#ffb000;--no:#ff4d4d;--edge:#eef0f3}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid #3a3e47;background:#17181c}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#0c0d0f;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#5ff09a}.go:disabled{background:#3a3e47;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#24272d;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#24272d;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#17181c;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#24272d;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#17181c}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#24272d;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#0c0d0f;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#3a3e47;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#24272d}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M403.02 · Review game</p>
+ <h1>Sound Check</h1>
+ <p>Each team is a channel on the desk. Every right answer pushes your fader up a notch. A wrong answer clips red and drops you back. Eight notches and you're <b>live</b>. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Channels</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the sound check</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Run it again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const AMB='#ffb000',GRN='#35e07a',RED='#ff4d4d',MUTE='#8a909a';
+const sections=[
+ {name:'Transactional and transformational',k:4,questions:[
+  ['Leaders exchange rewards for agreements kept. Which kind of leadership?',['Transactional','Transformational','Empower'],'Transactional: rewards and benefits in exchange for fulfilling agreements. Task-oriented.',0,'t1'],
+  ['Helping followers become leaders is…',['Transformational leadership','Transactional leadership','The control approach'],'Transformational leadership helps team members transform from followers into leaders.',0,'t2'],
+  ['The cadet program is designed to create which kind of leadership?',['Transformational','Transactional','Neither'],'Cadet leadership is designed to create transformational leadership.',0,'t3'],
+  ['"Doing leadership tasks" vs "being a leader". Which one is transactional?',['Doing leadership tasks','Being a leader','Both'],'Transactional is doing the tasks; transformational is being a leader.',0,'t4'],
+  ['Which shares leadership (group power)?',['Transformational','Transactional','Control'],'Transformational shares leadership; transactional takes charge (personal power).',0,'t5']]},
+ {name:'The leader’s focus',k:4,questions:[
+  ['The two things a team leader focuses on?',['The goal and the team members','Rank and dress','Speed and noise'],'Focus on the team members and on the goal.',0,'f1'],
+  ['Focused on neither the goal nor the team. The outcome?',['Chaos','Teamwork','Low morale'],'Not focused on either usually leads to chaos.',0,'f2'],
+  ['High concern for the team, none for the goal?',['Good times, but nothing gets done','Teamwork','Chaos'],'Good times, but nothing gets accomplished.',0,'f3'],
+  ['High concern for the goal, none for the team?',['Low morale','Teamwork','Good times'],'Goal only may lead to low morale.',0,'f4'],
+  ['Every cadet leadership opportunity is designed to create…',['Teamwork','Competition','Good times'],'Every leadership opportunity is designed to create teamwork.',0,'f5']]},
+ {name:'The three approaches',k:5,questions:[
+  ['Which approach uses mainly one-way communication?',['Control','Coach','Empower'],'Control: communication is mainly one-way.',0,'a1'],
+  ['The leader asks for ideas, the team helps solve problems, the leader decides.',['Coach','Control','Empower'],'That is the coach approach.',0,'a2'],
+  ['The team decides and acts where it has experience.',['Empower','Coach','Control'],'Empower: team members operate independently and ask for help when needed.',0,'a3'],
+  ['Which approach gives clear direction and close supervision?',['Control','Empower','Coach'],'Control: defined roles, clear direction, close supervision.',0,'a4'],
+  ['Which of the three approaches is best?',['Each can be equally effective','Always control','Always empower'],'Each approach may be equally effective; pick it for the assignment and the team.',0,'a5'],
+  ['The four factors for choosing an approach?',['Task simplicity, safety, capability, motivation','Rank, age, size, time','Weather, place, date, uniform'],'Simplicity of the task, safety of cadets, capability of cadets, motivation of cadets.',0,'a6']]},
+ {name:'Select the approach',k:6,questions:[
+  ['Complicated task, some risk.',['Control','Coach','Empower'],'Complicated with some risk: control, for better supervision.',0,'s1'],
+  ['Simple task, no risk.',['Empower','Control','Coach'],'Simple and no risk: empower.',0,'s2'],
+  ['Simple task, but some risk.',['Coach','Empower','Control'],'Simple with some risk: coach.',0,'s3'],
+  ['New task, uninspired team.',['Control','Empower','Coach'],'New or difficult task with an uninspired team: control.',0,'s4'],
+  ['Experienced and inspired team.',['Empower','Control','Coach'],'Experience plus inspiration: empower.',0,'s5'],
+  ['New task, but an inspired team.',['Coach','Control','Empower'],'New task with an inspired team: coach.',0,'s6'],
+  ['Experienced team, but uninspired.',['Coach','Empower','Control'],'Experienced but uninspired: coach.',0,'s7']]}
+];
+sections[1].rounds=[{type:'custom',make:()=>{const T=floor(random()*4),N=['Chaos','Good times, nothing done','Low morale','Teamwork'],need=[[0,0],[0,1],[1,0],[1,1]][T];return{q:'Set the faders to get: '+N[T]+'.',why:'Neither: chaos. Team only: good times. Goal only: low morale. Both: teamwork.',answer:'Goal '+(need[0]?'HIGH':'LOW')+', team '+(need[1]?'HIGH':'LOW'),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=[0,0],L=['Goal','Team members'];const bs=L.map((l,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]^=1;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Play the mix';go.style.gridColumn='1 / -1';const draw=()=>bs.forEach((b,i)=>{b.textContent=L[i]+' fader: '+(st[i]?'HIGH':'LOW');b.dataset.n=st[i]?'▲':'▼'});
+  go.onclick=()=>done(st[0]===need[0]&&st[1]===need[1],st[0]===need[0]&&st[1]===need[1]?1:0);box.replaceChildren(...bs,go);draw()}}}}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each approach to what it sounds like.',pairs:[['Control','One-way: clear direction'],['Coach','Two-way: leader decides'],['Empower','Two-way: team decides']],why:'Control, coach and empower.'})}];
+sections[3].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Simple task, no risk: empower',true],['Complicated task, some risk: empower',false],['New task, uninspired team: control',true],['Control uses two-way communication',false],['Coach: the leader still makes the final decision',true],['Only one approach is ever effective',false],['Experienced, inspired team: empower',true]],secs:25,why:'Selecting a leadership approach.'})}];
+const LV=8,STEP=100;let T=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(LV,max(0,floor(n/STEP)))+' of '+LV+' notches',scoreName:'Level',teamNames:['Channel A','Channel B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function lab(x,y,t,col,sz,al='center'){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function strip(x,y,ww,hh,team,label,active){const G=TeamGame,sc=G.teams[team]?.score||0,n=min(LV,max(0,floor(sc/STEP))),f=fx.filter(e=>e.team===team).pop(),clip=f&&!f.ok&&T-f.t<1,hit=f&&f.ok&&T-f.t<1;pos[team]+=(min(LV,max(0,sc/STEP))-pos[team])*.08;
+ const gr=g.createLinearGradient(x,y,x,y+hh);gr.addColorStop(0,'#24272d');gr.addColorStop(1,'#18191d');g.fillStyle=gr;g.fillRect(x,y,ww,hh);g.strokeStyle=active?AMB:'#33373f';g.lineWidth=active?2.5:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ const lh=min(52,hh*.1);g.fillStyle='#0b0d07';g.fillRect(x+10,y+10,ww-20,lh);const live=n===LV;g.shadowColor=live?GRN:AMB;g.shadowBlur=10;lab(x+ww/2,y+10+lh/2,live?'LIVE':label.toUpperCase(),live?GRN:active?AMB:'rgba(255,176,0,.6)',lh*.5);g.shadowBlur=0;
+ const my=y+lh+28,mh=hh-lh-80,lvl=clamp(pos[team]/LV*.85+(hit?.15:0)+.06*sin(T*9+team*3)+.04*sin(T*23));const nn=20,sh=(mh-2*(nn-1))/nn,mx=x+ww*.25,mw=ww*.16;
+ for(let k=0;k<2;k++)for(let i=0;i<nn;i++){const on=i/nn<lvl,c=clip?RED:i>=nn-2?RED:i>=nn-5?AMB:GRN;g.fillStyle=on||clip&&i>nn-4?c:'#2a2d33';g.fillRect(mx+k*(mw+4),my+mh-(i+1)*sh-i*2,mw,sh)}
+ const fxp=x+ww*.72,fy=my+mh*(1-pos[team]/LV);g.fillStyle='#0c0d0f';g.fillRect(fxp-3,my,6,mh);for(let i=0;i<=LV;i++){g.fillStyle=i<=n?AMB:'#4a4f58';g.fillRect(fxp-16,my+mh*(1-i/LV),8,2)}g.fillStyle='#c9ced5';g.fillRect(fxp-14,fy-9,28,18);g.fillStyle=AMB;g.fillRect(fxp-14,fy-1,28,2);
+ lab(x+ww/2,y+hh-22,(active?'YOUR TURN · ':'')+n+' / '+LV,active?AMB:MUTE,13)}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#121316';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,sw=n===2?(aw-gap)/2:min(aw,ah*.7),sx=n===2?ax:ax+(aw-sw)/2;G.teams.forEach((t,i)=>strip(sx+i*(sw+gap),ay,sw,ah,i,n===2?t.name:'Your channel',n===2&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
