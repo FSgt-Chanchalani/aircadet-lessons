@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tending the Team: Describe Needs and Expectations of Team Members</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.01, describe needs and expectations of team members. A botanical plate: the leader as gardener. Four needs of team members (acceptance of and by others, acceptance and understanding of leaders, approval of leaders, opportunities to try different tasks and roles) help a plant grow; three expectations of a team leader (good leadership, effective communication, effective supervision) are the stakes that hold it up.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a senior cadet coaching future team leaders. Calm, thoughtful, practical.
+   IDEA: the team leader as a gardener. Team members grow when their needs are met, and they lean on the leader the way a plant leans on its stakes.
+   PICTURE: a 19th-century botanical plate on warm paper: a potted plant drawn in green ink grows a new part for each need (roots, water, light, new branches); three labelled bamboo stakes appear for the three expectations; plate numbers and Latin-style captions in the margins.
+   COLOUR and TYPE: warm botanical paper, deep ink green, leaf green, terracotta for the pot and highlights. Barlow Condensed in small capitals for plate labels, Barlow for sentences.
+   LAYOUT: text on the left; the plate on the right with its border and caption; small seedlings along the bottom are the navigation. */
+:root{--paper:#f3eddc;--ink:#22352a;--leaf:#3f7c4f;--terra:#bf5f36;--mute:#6f7466}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:13vh;width:min(40vw,620px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(54px,min(7vw,12.5vh),118px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}.t{color:var(--terra)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.2vh,14px);font-size:clamp(15px,min(1.45vw,2.6vh),21px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.35em;width:.7em;height:.7em;background:var(--leaf);clip-path:ellipse(50% 30% at 50% 50%);transform:rotate(-35deg)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.12em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--terra)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.45vw,2.6vh),21px);color:var(--leaf)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#seeds{position:fixed;left:5vw;right:5vw;bottom:3.6vh;display:flex;gap:6px;z-index:5;align-items:flex-end;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+#seeds button{appearance:none;flex:1;max-width:34px;height:12px;border:0;padding:0;background:none;cursor:pointer;position:relative}
+#seeds button::before{content:"";position:absolute;left:50%;bottom:0;width:2px;height:8px;background:var(--mute);transform:translateX(-50%)}
+#seeds button.done::before{background:var(--leaf);height:12px}#seeds button.cur::before{background:var(--terra);height:18px;width:3px}
+#seeds button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ #seeds{bottom:2.6vh}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-g="7"><div class="col"><p class="k">EO M403.01 · 30 min</p><h1>Tending the team</h1><p>What team members need, and what they expect from you as their team leader.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-g="0"><div class="col"><p class="k">Why it matters</p><h2>Leaders help people grow</h2><p>To be an effective team leader, you need to know what your team members <b>need</b> and <b>expect</b>, and work to satisfy it.</p><p class="s">It is part of the cadet program's aim: developing good leadership in youth.</p></div></section>
+
+<section class="slide" data-id="n1" data-gb="0" data-steps="2"><div class="col"><p class="k">Part 1 · The needs of team members · 5 min</p><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>Acceptance of and by other team members</strong>People differ in age, gender, race and opinion, but each member should appreciate the others, and feel accepted in turn. Once they feel acknowledged and understood, they work to make teamwork possible.</li>
+ <li data-s="2"><strong>Acceptance and understanding of leaders</strong>Members need to know the leader welcomes them. Build a sense of belonging, and show compassion and sensitivity to their opinions and feelings.</li></ul></div></section>
+<section class="slide" data-id="n2" data-gb="2" data-steps="2"><div class="col"><p class="k">Part 1 · The needs of team members</p><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>Approval of leaders</strong>Members need to know the leader appreciates them and what they contribute. Show <b>respect</b> and give <b>praise</b>.</li>
+ <li data-s="2"><strong>Opportunities to try different tasks and roles</strong>So they can practise using their skills and knowledge.</li></ul></div></section>
+<section class="slide" data-id="q1" data-g="4"><div class="col"><ol class="qc">
+ <li><span class="q">What are the needs of team members?</span><div class="ans" data-s="1"><span>Acceptance of and by other members; acceptance and understanding of leaders; approval of leaders; opportunities to try different tasks and roles.</span></div></li>
+ <li><span class="q">Once members feel acknowledged and understood, what may happen?</span><div class="ans" data-s="2"><span>They work to make teamwork possible.</span></div></li>
+ <li><span class="q">How do team leaders show approval?</span><div class="ans" data-s="3"><span>By giving team members respect and praise.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="act" data-g="4" data-stakes="0"><div class="col"><p class="k">Part 2 · Activity · 10 min</p><h2>Three corners, three headings</h2><ul class="ls"><li>Three groups, one flip chart each, in three corners of the room.</li><li>Each group writes one heading: <b>Good Leadership</b>, <b>Effective Communication</b> or <b>Effective Supervision</b>.</li><li>Three minutes: brainstorm what team members expect under your heading.</li><li>One cadet from each group presents.</li></ul></div></section>
+<section class="slide" data-id="e1" data-g="5" data-stakes="1" data-steps="3"><div class="col"><p class="k">Expectations · 1 · Good leadership</p><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>Lead by example</strong>Anything members are asked to do, the leader can do too. Model the correct behaviour.</li>
+ <li data-s="2"><strong>Put the team's needs first</strong>Ahead of your own: accept, approve, understand, and give opportunities to try new tasks and roles.</li>
+ <li data-s="3"><strong>Be sensitive to cultural and gender differences</strong>Each member is unique. Understanding differences helps everyone feel included and appreciated.</li></ul></div></section>
+<section class="slide" data-id="e2" data-g="6" data-stakes="2" data-steps="4"><div class="col"><p class="k">Expectations · 2 · Effective communication</p><ul class="ls" data-steps="4">
+ <li data-s="1"><strong>Say what is expected</strong>Give the basic information about what they are to accomplish.</li>
+ <li data-s="2"><strong>Explain changes</strong>Keep members informed and give new directions when the situation changes.</li>
+ <li data-s="3"><strong>Ask for help, don't just order</strong>Members cooperate more when asked, and feel needed.</li>
+ <li data-s="4"><strong>Use concrete examples</strong>Connect ideas to real life and what members already know.</li></ul></div></section>
+<section class="slide" data-id="e3" data-g="7" data-stakes="3" data-steps="3"><div class="col"><p class="k">Expectations · 3 · Effective supervision</p><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>A safe environment</strong>Every team leader cares about the team's safety and well-being at all times.</li>
+ <li data-s="2"><strong>No over-supervision</strong>Show confidence in them. Few people like a leader always looking over their shoulder.</li>
+ <li data-s="3"><strong>Recognize good performance</strong>Praise when things go well: in words, or with certificates and awards.</li></ul></div></section>
+
+<section class="slide" data-id="talk" data-g="7" data-stakes="3"><div class="col"><p class="k">Part 3 · Group discussion · 10 min</p><h2>In a circle</h2><p class="s">Listen respectfully, one speaker at a time, disagree with ideas not people. You can pass.</p><ul class="ls" style="margin-top:.4em"><li>When have you seen a team leader satisfy their team's needs?</li><li>How could a team leader satisfy those needs, or meet the team's expectations?</li><li>When have you seen a team leader miss them?</li></ul></div></section>
+<section class="slide" data-id="q2" data-g="7" data-stakes="3"><div class="col"><ol class="qc">
+ <li><span class="q">What are the needs of team members?</span><div class="ans" data-s="1"><span>Acceptance of and by others; acceptance and understanding of leaders; approval of leaders; opportunities to try different tasks and roles.</span></div></li>
+ <li><span class="q">What three things do team members expect of the team leader?</span><div class="ans" data-s="2"><span>Good leadership, effective communication and effective supervision.</span></div></li>
+ <li><span class="q">How might a team leader meet them?</span><div class="ans" data-s="3"><span>Answers will vary.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-g="8" data-stakes="3"><div class="col"><p class="k">Closing</p><h2>Know what they need. Meet what they expect.</h2><p>Effective team leaders satisfy the needs and meet the expectations of their team members.</p><p class="s">You'll get the Needs and Expectations of Team Members handout to keep.</p></div></section>
+
+<nav id="seeds" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#22352a',LEAF='#3f7c4f',LEAF2='#6fa36b',TERRA='#bf5f36',PAPER='#f3eddc',MUTE='#6f7466',BAMBOO='#b8a060';
+let T=0,E=0,G=0,ST=0;
+/* growth stages: 1 roots (acceptance by others), 2 water (leaders accept and understand), 3 light (approval), 4 new branches (different tasks and roles), 5-7 stakes appear as expectations are taught, 8 blossom */
+function plate(px,py,pw,ph){g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(px,py,pw,ph);g.lineWidth=.8;g.strokeRect(px+6,py+6,pw-12,ph-12);
+ g.font='600 12px "Barlow Condensed",sans-serif';g.fillStyle=MUTE;g.textAlign='left';g.textBaseline='top';g.fillText('PLATE '+(Deck.i+1),px+14,py+14);g.textAlign='right';g.fillText('M403.01',px+pw-14,py+14)}
+function leaf(x,y,len,ang,col,k){if(k<=0)return;g.save();g.translate(x,y);g.rotate(ang);g.scale(k,k);g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(len*.5,-len*.32,len,0);g.quadraticCurveTo(len*.5,len*.32,0,0);g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(len*.9,0);g.strokeStyle='rgba(34,53,42,.5)';g.stroke();g.restore()}
+function cap(x,y,t,on){g.font=`600 ${max(11,min(w,h)*.016)}px "Barlow Condensed",sans-serif`;g.fillStyle=on?TERRA:MUTE;g.textAlign='left';g.textBaseline='middle';g.fillText(t.toUpperCase(),x,y)}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+ /* paper grain */g.fillStyle='rgba(34,53,42,.035)';for(let i=0;i<300;i++)g.fillRect((i*733)%w,(i*421)%h,2,1);
+ const sec=secs[Deck.i];const tg=sec.dataset.g!==undefined?+sec.dataset.g:(+sec.dataset.gb+Deck.step);G+=(tg-G)*(RM?1:.06);ST+=((+sec.dataset.stakes||0)-ST)*(RM?1:.06);
+ let px,py,pw,ph;if(wide){px=w*.5;py=h*.07;pw=w*.44;ph=h*.8}else{px=w*.05;py=h*.03;pw=w*.9;ph=h*.4}
+ plate(px,py,pw,ph);
+ const u=min(pw,ph)/100,cx=px+pw*.5,base=py+ph*.78;
+ /* soil line and pot */g.fillStyle=TERRA;g.beginPath();g.moveTo(cx-u*16,base);g.lineTo(cx+u*16,base);g.lineTo(cx+u*12,base+u*16);g.lineTo(cx-u*12,base+u*16);g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();g.fillRect(cx-u*17,base-u*3,u*34,u*3.5);g.strokeRect(cx-u*17,base-u*3,u*34,u*3.5);
+ /* 1 roots, seen through a cut-away */const kR=clamp(G);if(kR>0){g.save();g.beginPath();g.rect(cx-u*12,base+u*.5,u*24,u*15);g.clip();g.strokeStyle='rgba(34,53,42,.75)';g.lineWidth=1.1;for(let i=0;i<7;i++){const a=-.9+i*.3;g.beginPath();g.moveTo(cx,base+u);g.quadraticCurveTo(cx+sin(a)*u*6,base+u*6*kR,cx+sin(a)*u*11*kR,base+u*14*kR);g.stroke()}g.restore();cap(cx+u*20,base+u*9,'Acceptance of and by others',G>.5&&G<1.6)}
+ /* stem grows with the needs */const hS=u*mix(8,52,clamp(G/4)),stemTop=base-u*3-hS;g.strokeStyle=LEAF;g.lineWidth=max(2,u*1.1);g.beginPath();g.moveTo(cx,base-u*3);g.quadraticCurveTo(cx-u*3,base-u*3-hS*.5,cx,stemTop);g.stroke();
+ /* leaves along the stem */const nL=floor(2+G*1.6);for(let i=0;i<nL;i++){const t=(i+1)/(nL+1),y=base-u*3-hS*t,side=i%2?1:-1,k=clamp(G*1.6-i*.6);leaf(cx+(side>0?1:-1)*u*.5,y,u*(9-t*3),side>0?-.5:PI+.5,i%3?LEAF:LEAF2,k)}
+ /* 2 water drops (leaders accept and understand) */if(G>1.2){const k=clamp(G-1.2);for(let i=0;i<4;i++){const yy=py+ph*.2+((T*30+i*40)%(base-py-ph*.24));g.globalAlpha=k*.7;g.fillStyle='#4f86a8';g.beginPath();g.ellipse(cx-u*24+i*u*3,yy,u*.7,u*1.2,0,0,TAU);g.fill()}g.globalAlpha=1;cap(cx-u*44,py+ph*.18,'Understanding of leaders',G>1.5&&G<2.6)}
+ /* 3 light (approval) */if(G>2.2){const k=clamp(G-2.2);g.globalAlpha=k;g.strokeStyle='#d9a43a';g.lineWidth=1.5;g.beginPath();g.arc(px+pw*.86,py+ph*.16,u*5,0,TAU);g.stroke();for(let i=0;i<10;i++){const a=i/10*TAU+T*.2;g.beginPath();g.moveTo(px+pw*.86+cos(a)*u*7,py+ph*.16+sin(a)*u*7);g.lineTo(px+pw*.86+cos(a)*u*10,py+ph*.16+sin(a)*u*10);g.stroke()}g.globalAlpha=1;cap(px+pw*.62,py+ph*.27,'Approval of leaders',G>2.5&&G<3.6)}
+ /* 4 branches (different tasks and roles) */if(G>3.2){const k=clamp(G-3.2);[-1,1].forEach((s,i)=>{const sy=stemTop+hS*(.35+i*.15);g.strokeStyle=LEAF;g.lineWidth=max(1.5,u*.7);g.beginPath();g.moveTo(cx,sy);g.lineTo(cx+s*u*14*k,sy-u*9*k);g.stroke();leaf(cx+s*u*14*k,sy-u*9*k,u*7,s>0?-.9:PI+.9,LEAF2,k)});cap(cx+u*18,stemTop+hS*.2,'Try different tasks and roles',G>3.5&&G<4.6)}
+ /* stakes: expectations */const names=['Good leadership','Effective communication','Effective supervision'];names.forEach((n,i)=>{const k=clamp(ST-i);if(k<=0)return;const sx=cx+(i-1)*u*9,top=base-u*3-u*58*k;g.strokeStyle=BAMBOO;g.lineWidth=max(3,u*1.2);g.beginPath();g.moveTo(sx,base-u*2);g.lineTo(sx+(i-1)*u*2,top);g.stroke();
+  g.strokeStyle=INK;g.lineWidth=.8;for(let y=base-u*10;y>top;y-=u*12){g.beginPath();g.moveTo(sx-u,y);g.lineTo(sx+u,y);g.stroke()}
+  /* tie to stem */g.strokeStyle=TERRA;g.lineWidth=1;g.beginPath();g.moveTo(sx,top+u*10);g.lineTo(cx,top+u*12);g.stroke();
+  g.save();g.translate(sx+(i-1)*u*2,top-u*2);g.font=`700 ${max(11,u*2.2)}px "Barlow Condensed",sans-serif`;g.fillStyle=k>=1&&Math.round(ST)===i+1?TERRA:INK;g.textAlign=['right','center','left'][i];g.textBaseline='bottom';g.fillText(n.toUpperCase(),(i-1)*u*1.5,-[u*0,u*4.2,u*0][i]);g.restore()});
+ /* blossom at the end */if(G>7.3){const k=clamp(G-7.3);for(let i=0;i<6;i++){const a=i/6*TAU+T*.1;g.fillStyle='#d9806a';g.beginPath();g.ellipse(cx+cos(a)*u*3*k,stemTop+sin(a)*u*3*k,u*2.6*k,u*1.5*k,a,0,TAU);g.fill()}g.fillStyle='#d9a43a';g.beginPath();g.arc(cx,stemTop,u*1.4*k,0,TAU);g.fill()}
+ /* Latin-style caption */g.font=`italic 400 ${max(12,u*2.4)}px Barlow,sans-serif`;g.fillStyle=MUTE;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(G>7.3?'Turma florens: a team in bloom':'Turma crescens: a growing team',cx,py+ph-14);
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('seeds');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

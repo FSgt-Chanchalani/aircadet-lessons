@@ -14,10 +14,10 @@
     if (host && host.isConnected) host.remove();
     host = document.createElement(tag());
     host.setAttribute('data-noclick', '');
-    host.setAttribute('style', 'all:initial!important;position:fixed!important;right:10px!important;bottom:8px!important;z-index:2147483646!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;mix-blend-mode:normal!important;transform:none!important;clip-path:none!important;filter:none!important');
+    host.setAttribute('style', 'all:initial!important;position:fixed!important;right:6px!important;bottom:6px!important;z-index:2147483646!important;display:block!important;visibility:visible!important;opacity:.9!important;pointer-events:none!important;mix-blend-mode:normal!important;transform:none!important;clip-path:none!important;filter:none!important');
     var r = host.attachShadow({ mode: 'closed' });
     var s = document.createElement('span'); s.textContent = T;
-    s.setAttribute('style', 'font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;text-shadow:0 0 2px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.5)');
+    s.setAttribute('style', 'font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;display:inline-block;background:rgba(17,17,17,.62);padding:4px 7px');
     r.appendChild(s); host._s = s; host._r = r;
     document.documentElement.appendChild(host);
   }
