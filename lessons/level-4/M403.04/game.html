@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approach Control</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M403.04, provide feedback to team members. On the lesson's radar scope each team is a controller talking its aircraft down an approach. Every answer is the call you make: a good call moves your aircraft one fix closer to the runway, a poor call sends it wide. Solo or two teams, pass and steal, rapid fire, match-up, put the five steps in order, and a sender-or-receiver sorting challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm controller: short, exact calls.
+   IDEA: the lesson's radar. Each team is the controller for one aircraft (a team member). Every answer is your call on the radio; good feedback brings your aircraft one fix closer to the runway, poor feedback makes it drift wide.
+   PICTURE: the dark green scope with the turning sweep; two approach paths, one from each side, eight fixes each, meeting at the runway in the centre.
+   COLOUR and TYPE: scope black-green, phosphor green, amber tags, muted red for poor calls, flight-strip buff for the panels' edges. Barlow Condensed for calls and labels, Barlow for answers.
+   LAYOUT: the call and choices on a console panel on the left; the scope on the right; on a phone the scope sits between them. */
+:root{--bg:#040e0a;--panel:#0a1a12;--txt:#dff5e7;--mute:#7fa892;--green:#46f08c;--amber:#ffb547;--red:#ff6b5b;--strip:#e9dfc3}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{border:1px solid rgba(70,240,140,.35);border-left:5px solid var(--strip);background:var(--panel)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.go{background:var(--green);color:#03170c;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#6ff7a6}.go:disabled{background:#1b3527;color:var(--mute)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--green);color:var(--green)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(52px,9vw,96px);text-transform:uppercase;color:var(--green)}#menu p{margin:.6em 0 1.2em;color:var(--mute)}#menu p b{color:var(--green)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid rgba(223,245,231,.45);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:9px;height:9px;border:1px solid var(--txt);transform:rotate(45deg)}
+.seg input:checked+span{border-color:var(--green);color:var(--green)}.seg input:checked+span::before{background:var(--green);border-color:var(--green)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(43vw,650px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),39px)}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+#tm{height:4px;background:#13301f;margin-top:12px}#tm b{display:block;height:100%;background:var(--amber);transform-origin:left}
+#pass{margin-top:12px;border:1px solid rgba(223,245,231,.6);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amber);color:var(--amber)}
+#opts,#task{position:absolute;left:3vw;width:min(43vw,650px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 58px;border:1px solid rgba(70,240,140,.35);background:#071710;font-size:clamp(17px,min(1.6vw,2.8vh),22px)}
+.opt::before{content:attr(data-n);position:absolute;left:14px;top:50%;width:24px;height:24px;margin-top:-12px;display:grid;place-items:center;border:1.5px solid var(--green);color:var(--green);font:700 14px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--green);background:#0c2418}
+.opt.ok{border-color:var(--green);color:var(--green)}.opt.ok::before{background:var(--green);color:#03170c}
+.opt.no{border-color:var(--red);color:var(--red)}.opt.no::before{background:var(--red);border-color:var(--red);color:#1a0806}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:48px;padding:9px 14px 9px 52px;border:1px solid rgba(70,240,140,.35);background:#071710}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;border:1.5px solid var(--mute);color:var(--mute);font:700 14px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--amber)}#task .piece.in::before{background:var(--amber);border-color:var(--amber);color:#1a1205}
+#task .check{margin-top:6px;justify-self:start;background:var(--green);color:#03170c;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#1b3527;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(43vw,650px);padding:16px 22px;border-left:6px solid var(--green)}
+#fb.bad{border-left-color:var(--red)}#fb h2{font-size:30px;text-transform:uppercase}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,64px);text-transform:uppercase}#end h2{font:600 14px "Barlow Condensed",sans-serif;margin:24px 0 10px;color:var(--amber);letter-spacing:.18em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#13301f}.res i b{display:block;height:100%;background:var(--green)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}#task .piece{min-height:42px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M403.04 · Review game</p>
+ <h1>Approach Control</h1>
+ <p>You are the controller. Your aircraft is a team member. Every answer is the <b>call</b> you make: good feedback brings it one fix closer to the runway; poor feedback sends it wide. First to land wins. Stuck? Pass to the other controller.</p>
+ <fieldset><legend class="lab">Controllers</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per call</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the frequency</button>
+ <small>Tap a call, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New approach</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,min,max,floor,abs,random,exp,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const GREEN='#46f08c',AMBER='#ffb547',RED='#ff6b5b';
+const sections=[
+ {name:'Principles',k:4,questions:[
+  ['Feedback is what kind of communication?',['Reactive: a response to an action','Random','Written only'],'Feedback is a reactive form of communication: a response to some kind of action or input.',0,'react'],
+  ['What does frequent feedback mean?',['Giving feedback often','Giving it once a year','Giving it only when asked'],'Frequent means occurring often. Team leaders should give feedback often.',0,'freq'],
+  ['You gave feedback, but your team member is not using it. You…',['Say it again in a different way','Give up','Say it louder'],'If feedback is not being used, it may need to be restated in a different way.',0,'restate'],
+  ['What does accurate feedback mean?',['Truthful and fact-based','Kind but untrue','Long and detailed'],'Accurate feedback is truthful and fact-based: correct, balanced and appropriate.',0,'acc'],
+  ['Your feedback is often wrong or unfair. What can happen?',['Your team may lose respect for you','Nothing at all','They will work harder'],'Every instance of feedback affects trust; inaccurate feedback can cost the team’s respect.',0,'trust'],
+  ['What does specific feedback mean?',['Detailed and clear-cut','Short and vague','About everything at once'],'Specific feedback is detailed and clear-cut, with exact steps to improve.',0,'spec'],
+  ['How do you help a team member find the steps to improve?',['Ask reflective questions','Tell them they are wrong','Wait for them to ask'],'Asking reflective questions lets team members generate their own suggestions.',0,'refq'],
+  ['When does feedback have the most impact?',['Soon after the performance','Weeks later','Before the task starts'],'Timely feedback: the closer it follows the performance, the more impact it has.',0,'timely'],
+  ['Feedback must be based on…',['Behaviour and performance','The person’s personality','How you feel that day'],'Feedback must be based on behaviour and/or performance, not the person or their personality.',0,'beh']],
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Quick calls.',items:[['Feedback can be given to the whole team',true],['Feedback can be given to one team member',true],['Good feedback is frequent, accurate, specific and timely',true],['Telling someone they did it wrong is specific enough',false],['Specific feedback sets concrete goals and deadlines',true],['Timely feedback is given a month later',false],['Feedback is about the person, not the behaviour',false]],secs:25,why:'Good feedback is frequent, accurate, specific and timely, and about behaviour.'})}]},
+ {name:'Ground rules',k:5,questions:[
+  ['A team member looks at their boots while you talk. Your call:',['"You should be looking here."','"Pay attention."','"You never listen."'],'Focus on what is observed: say what you see, not what you guess.',0,'obs'],
+  ['A team member slouches against the wall. Your call:',['"Stand up straight."','"Don’t be lazy."','"You are always lazy."'],'Focus on behaviour, not the person or personality.',0,'behv'],
+  ['A team member arrives late again. Your call:',['"You have been late three times in the past two months."','"You are late a lot."','"You don’t care about us."'],'Keep it neutral: a statement of fact, no judgment.',0,'neut'],
+  ['At inspection, the team’s boots are below standard. Your call:',['"Our team’s boots are not meeting inspection standard."','"Everyone needs to work on their boots."','Say nothing'],'Use it to inform: let team members decide what to do.',0,'inform'],
+  ['A team member led a good activity that could be even better. Your call:',['"Your activity went well. Let’s chat about making it even better."','"I want to talk to you about that activity."','"That could have been better."'],'Make it supportive: start positive, then offer to discuss improvements.',0,'supp'],
+  ['A cadet’s inspection had many mistakes. Your call:',['"We will start with your uniform."','List every mistake at once','"You look bad."'],'Keep it simple: one or two major points at a time.',0,'simple'],
+  ['Why base feedback on what you see?',['It is factual; a guess may be wrong','It is faster','It sounds stronger'],'What you see is factual. An interpretation may be wrong.',0,'why'],
+  ['How many pieces of information can people usually take in at once?',['One or two','Six or seven','Ten'],'People can usually process only one or two pieces of information at a time.',0,'count']],
+  rounds:[{type:'match',make:()=>({q:'Match each ground rule to the call that follows it.',pairs:[['Focus on what is observed','"You should be looking here."'],['Focus on behaviour','"Stand up straight."'],['Keep it neutral','"Late three times in two months."'],['Keep it simple','"We will start with your uniform."'],['Make it supportive','"It went well. Let’s make it even better."']],why:'The six ground rules for providing feedback.'})}]},
+ {name:'Giving and receiving',k:4,questions:[
+  ['When should a team leader give feedback?',['When members meet their commitments and when they don’t','Only when something goes wrong','Only at the end of the year'],'Give feedback when team members meet or exceed commitments, and when they do not.',0,'when'],
+  ['You planned your own ideas to help the team member improve. When do you share them?',['Only if they can’t come up with ideas themselves','Right at the start','Never'],'Have suggestions ready, but give them only if the team member cannot generate their own.',0,'ideas'],
+  ['Why give clear examples of the behaviour?',['Vague examples can cause anxiety','Examples waste time','So they feel bad'],'Unclear or vague examples may cause anxiety: they don’t know what to change.',0,'ex'],
+  ['You have discussed the feedback. Your team member looks disappointed. Next you…',['Motivate them to reach their goals','End the talk','Give more feedback'],'After discussion, motivate: encourage and stimulate them to reach their goals.',0,'mot'],
+  ['You received feedback you don’t understand. You…',['Ask for more information','Nod and leave','Argue'],'Ask for more information so you understand the sender’s intent.',0,'ask'],
+  ['Feedback makes you uncomfortable. You…',['Say honestly how it affects you, without taking it personally','Get angry','Hide it'],'Be honest about how the feedback affects you; try not to get emotional or take it personally.',0,'hon'],
+  ['How should you see each feedback session?',['As a learning opportunity','As a punishment','As a waste of time'],'Each session is a learning opportunity: ideas are generated to improve.',0,'learn'],
+  ['Every feedback session has…',['A sender and a receiver','Only a sender','A written test'],'In every feedback session there must be a sender and a receiver.',0,'sr']],
+  task:()=>({q:'Put the five steps for giving feedback in order.',order:['Plan what to say','Give examples of the behaviour','Allow time for discussion','Motivate','Set a timeline and follow up'],why:'Plan, examples, discussion time, motivate, then a timeline for action and follow-up.'}),
+  rounds:[{type:'custom',make:()=>{const all=[['Plan what to say','S'],['Set a timeline and follow up','S'],['Give examples of the behaviour','S'],['Listen actively','R'],['Ask for more information','R'],['Stay open-minded','R']];let list,val={};return{q:'Who does it? Tap each one: S for the sender (giving) or R for the receiver.',why:'Senders plan, give examples, allow time, motivate and follow up. Receivers learn, listen, ask, are honest and stay open-minded.',answer:all.map(a=>a[0]+': '+(a[1]==='S'?'sender':'receiver')).join('; '),
+   mount(box,done){list=all.slice().sort(()=>random()-.5);val={};box.style.gridTemplateColumns='1fr 1fr';const bs=list.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=t;b.onclick=()=>{val[i]=val[i]==='S'?'R':'S';draw()};return b});
+    const chk=document.createElement('button');chk.type='button';chk.className='check';chk.style.gridColumn='1 / -1';chk.textContent='Read back';
+    const draw=()=>{bs.forEach((b,i)=>{b.dataset.n=val[i]||'?';b.classList.toggle('in',!!val[i])});chk.disabled=Object.keys(val).length<list.length};
+    chk.onclick=()=>{let good=0;list.forEach((a,i)=>{if(val[i]===a[1])good++});done(good===list.length,good/list.length,good+' of '+list.length+' right')};box.replaceChildren(...bs,chk);draw()},stop(){}}}}]}
+];
+const FIX=8,STEP=100,ac=[{p:0,fx:[]},{p:0,fx:[]}];let T=0,lt=0,ang=0;const pulses=[];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>{const f=Math.round(n/STEP*10)/10;return f+(abs(f)===1?' fix':' fixes')},scoreName:'Fixes flown',teamNames:['Controller A','Controller B'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;const good=ok||gain>0;ac[team].fx.push({t:T,ok:good});pulses.push({t:T,team,col:good?GREEN:RED})},show(){fit()},menu(){ac.forEach(a=>{a.p=0;a.fx=[]})}}});
+document.getElementById('start').addEventListener('click',()=>ac.forEach(a=>{a.p=0;a.fx=[]}));
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* two approach paths: from the left and from the right, curving onto the runway */
+function path(side,p){const a=side?mix(-.75,0,p*(2-p)):mix(PI+.75,PI,p*(2-p)),r=mix(.92,.1,p);return[cos(a)*r,sin(a)*r*.95]}
+function tag(t,x,y,col,al,minx){const S=min(w,h);g.font=`600 ${max(11,min(15,S*.02))}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';const m=g.measureText(t).width;if(al==='left'&&x+m>w-6)x=w-6-m;if(al==='right'&&x-m<minx)x=minx+m;if(al==='center')x=clamp(x,minx+m/2,w-6-m/2);g.fillText(t,x,y)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#040e0a';g.fillRect(0,0,w,h);
+ const G=TeamGame;let ax,ay,aw,ah;const playing=G.phase&&G.phase!=='menu'&&G.teams.length;
+ if(!playing){ax=0;ay=0;aw=w;ah=h}else if(wide){ax=w*.48;aw=w*.5;ay=h*.04;ah=h*.92}else{const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;ax=0;aw=w;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+ const R=min(aw*.46,ah*.46),CX=ax+aw/2,CY=ay+ah/2,U=(x,y)=>[CX+x*R,CY+y*R];
+ const fg=g.createRadialGradient(CX,CY,R*.1,CX,CY,R*1.05);fg.addColorStop(0,'#0b2a1c');fg.addColorStop(1,'#051510');g.fillStyle=fg;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.fill();
+ g.strokeStyle='rgba(70,240,140,.15)';g.lineWidth=1;for(let k=1;k<=4;k++){g.beginPath();g.arc(CX,CY,R*k/4,0,TAU);g.stroke()}
+ g.strokeStyle='rgba(70,240,140,.5)';g.lineWidth=2;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.stroke();
+ ang+=dt*(RM?0:1.3);if(g.createConicGradient){const cg=g.createConicGradient(ang-.75,CX,CY);cg.addColorStop(0,'rgba(70,240,140,0)');cg.addColorStop(.119,'rgba(70,240,140,.26)');cg.addColorStop(.1194,'rgba(70,240,140,0)');g.fillStyle=cg;g.beginPath();g.moveTo(CX,CY);g.arc(CX,CY,R,ang-.75,ang+.01);g.closePath();g.fill()}
+ g.strokeStyle='rgba(70,240,140,.7)';g.lineWidth=2;g.beginPath();g.moveTo(CX,CY);g.lineTo(CX+cos(ang)*R,CY+sin(ang)*R);g.stroke();
+ g.save();g.translate(CX,CY);g.rotate(PI*.5);g.fillStyle='rgba(223,245,231,.6)';g.fillRect(-R*.014,-R*.1,R*.028,R*.2);g.restore();
+ if(playing){const n=G.teams.length,minx=wide?w*.47:4;
+  G.teams.forEach((tm,i)=>{const side=n===2?i:1,a=ac[i],tgt=clamp((tm.score||0)/STEP/FIX);a.p+=(tgt-a.p)*(RM?1:1-exp(-dt*1.2));const col=i?'#7fd3ff':GREEN;
+   g.setLineDash([3,6]);g.strokeStyle=i?'rgba(127,211,255,.35)':'rgba(70,240,140,.35)';g.lineWidth=1.2;g.beginPath();for(let k=0;k<=40;k++){const [sx,sy]=U(...path(side,k/40));k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([]);
+   for(let k=0;k<FIX;k++){const [sx,sy]=U(...path(side,k/FIX)),done=tgt>=k/FIX+.001;g.strokeStyle=done?AMBER:'rgba(255,181,71,.4)';g.lineWidth=1.3;g.beginPath();g.moveTo(sx-5,sy);g.lineTo(sx,sy-5);g.lineTo(sx+5,sy);g.lineTo(sx,sy+5);g.closePath();g.stroke();if(done){g.fillStyle='rgba(255,181,71,.5)';g.fill()}}
+   const last=a.fx[a.fx.length-1],age=last?T-last.t:9,bad=last&&!last.ok&&age<2;const wide2=bad?sin(age*PI/2)*.14:0;
+   const [x0,y0]=path(side,a.p),[x1,y1]=path(side,min(1,a.p+.02)),nx=-(y1-y0),ny=x1-x0,nl=Math.hypot(nx,ny)||1;const mx=x0+nx/nl*wide2*(side?1:-1),my=y0+ny/nl*wide2*(side?1:-1);const [MX,MY]=U(mx,my);const hd=atan2(y1-y0,x1-x0)+(bad?sin(age*6)*.6:0);
+   g.save();g.translate(MX,MY);g.rotate(hd);g.fillStyle=bad?RED:col;const s=max(7,R*.045);g.beginPath();g.moveTo(s,0);g.lineTo(-s*.7,-s*.65);g.lineTo(-s*.3,0);g.lineTo(-s*.7,s*.65);g.closePath();g.fill();g.restore();
+   const act=n===2&&G.cur===i&&G.phase==='q',lbl=(n===2?tm.name.replace('Controller ','AIRCRAFT '):'YOUR AIRCRAFT')+(act?' · YOUR CALL':'');const right=MX>CX;tag(lbl,right?MX+12:MX-12,MY-s*1.6,act?AMBER:'rgba(223,245,231,.85)',right?'left':'right',minx);
+   if(tgt>=1)tag('LANDED',CX,CY+(i?R*.2:-R*.2),col,'center',minx);
+   for(let k=pulses.length-1;k>=0;k--){const p=pulses[k];if(p.team!==i)continue;const q=(T-p.t)/1;if(q>1){pulses.splice(k,1);continue}const [px,py]=U(mx*q,my*q);g.strokeStyle=p.col;g.globalAlpha=1-q*.6;g.lineWidth=2;g.beginPath();g.arc(px,py,R*.03+q*R*.02,0,TAU);g.stroke();g.globalAlpha=1}
+  })}
+ g.fillStyle=GREEN;g.beginPath();g.arc(CX,CY,3,0,TAU);g.fill();
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

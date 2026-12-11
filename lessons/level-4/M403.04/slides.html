@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On Frequency: Provide Feedback</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.04, provide feedback to team members. An air traffic control radar scope: the team leader is the controller and team members are aircraft. Frequent, accurate, specific and timely calls keep them on course; vague, judging or overloaded calls make them drift. The five steps for giving feedback and five for receiving it (readback, say again) guide one aircraft from the edge of the scope to a landing.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm air traffic controller: short, clear, exact. Say what you see.
+   IDEA: giving feedback is like talking aircraft onto the runway. Good calls are frequent, accurate, specific and timely, about what you see, never about the pilot. Good pilots read back and say "say again" when unsure.
+   PICTURE: a dark radar scope with a turning sweep and phosphor glow. Team members are aircraft blips with data tags. Each call is a pulse from the centre; a poor call makes the blip wander, a good one puts it back on the approach line. One aircraft flies in from the edge over the whole deck and lands at the end.
+   COLOUR and TYPE: scope black-green, phosphor green, data-tag amber, a muted red for poor calls, flight-strip buff for navigation. Barlow Condensed for headings and tags, Barlow for sentences.
+   LAYOUT: the controller's notes on the left; the scope on the right. Navigation is a rack of buff flight strips along the bottom. */
+:root{--bg:#040e0a;--txt:#dff5e7;--mute:#7fa892;--green:#46f08c;--amber:#ffb547;--red:#ff6b5b;--strip:#e9dfc3}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:14vh;width:min(37vw,600px);display:flex;flex-direction:column}
+.col>*{opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .2s}.slide.on .col>*{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .3s,clip-path .7s steps(14)}
+.slide.on .col>*:nth-child(2){transition-delay:.15s}.slide.on .col>*:nth-child(3){transition-delay:.3s}.slide.on .col>*:nth-child(4){transition-delay:.45s}
+.k{margin:0 0 .9em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .4em;text-wrap:balance;text-transform:uppercase;letter-spacing:.02em}
+h1{font-size:clamp(58px,min(8vw,13.5vh),132px);color:var(--green)}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.col p b,.col li b,.qc .ans b{color:var(--green);font-size:1.08em}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.3vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .4s}
+.ls li::before{content:"";position:absolute;left:0;top:.38em;width:.55em;height:.55em;border:1.5px solid var(--mute);transform:rotate(45deg)}
+.ls li.in::before{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green)}
+.ls[data-steps] li{opacity:.25}.ls[data-steps] li.in{opacity:1}
+.ls.tight{gap:clamp(3px,.8vh,10px);font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+.say{display:grid;gap:clamp(8px,1.6vh,16px);margin-top:.6em}
+.say div{opacity:.15;transition:opacity .4s;border-left:4px solid var(--mute);padding:.25em 0 .25em .8em;font-size:clamp(17px,min(1.9vw,3.3vh),29px)}
+.say div.in{opacity:1}.say .no.in{border-color:var(--red)}.say .yes.in{border-color:var(--green)}
+.say small{display:block;font:600 .55em/1.2 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.say .no.in small{color:var(--red)}.say .yes.in small{color:var(--green)}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(10px,2vh,18px);counter-reset:q}
+.qc li{counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.qc .q::before{content:"Q" counter(q) "  ";color:var(--amber)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .4s;font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+.qc .ans>span{overflow:hidden}.qc .ans>span::before{content:"READBACK · ";font:600 .7em "Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--green)}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#rack{position:fixed;left:5vw;bottom:3vh;display:flex;gap:4px;z-index:5;max-width:min(60vw,760px);flex-wrap:wrap}
+#rack button{appearance:none;width:26px;height:12px;border:0;border-left:4px solid #6b6450;padding:0;background:rgba(233,223,195,.18);cursor:pointer}
+#rack button.done{background:rgba(233,223,195,.55)}#rack button.cur{background:var(--strip);border-left-color:var(--green);width:40px}
+#rack button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-aspect-ratio:105/100){
+ .col{left:6vw;right:6vw;width:auto;top:auto;bottom:8vh;max-height:50vh;overflow:hidden}
+ h1{font-size:clamp(44px,13vw,70px)}.ls,.ls.tight{font-size:clamp(14px,3.8vw,18px);gap:5px}.say div{font-size:clamp(15px,4.2vw,19px)}
+ #rack{bottom:2.4vh;left:4vw;right:4vw;max-width:none;gap:3px}#rack button{width:12px;height:9px;border-left-width:2px}#rack button.cur{width:18px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;clip-path:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-sc="idle"><div class="col"><p class="k">EO M403.04 · 60 min</p><h1>On Frequency</h1><p>Give your team <b>feedback</b> that keeps them on course.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="review" data-sc="idle"><div class="col"><p class="k">Review · Level Three</p><h2>Feedback is a response</h2><p>It reacts to an action or input. It may:</p><ul class="ls tight"><li><b>answer</b> a question or a request for information</li><li><b>reply</b> to a point in a discussion</li><li>suggest a <b>revision</b> during a task</li><li><b>evaluate</b> how a task or job was done</li></ul></div></section>
+<section class="slide" data-id="why" data-sc="idle"><div class="col"><p class="k">Why it matters</p><h2>An essential leader skill</h2><p>Feedback helps team members <b>improve</b>.</p><p>Done right, it gives them <b>regular guidance</b> to finish their tasks.</p></div></section>
+
+<section class="slide" data-id="brain" data-sc="groups"><div class="col"><p class="k">Part 1 · Activity · 5 min</p><h2>When should feedback happen?</h2><p>Two groups. One flip chart each.</p><p>List every <b>opportunity</b> to give feedback. One cadet shares your list.</p></div></section>
+
+<section class="slide" data-id="fast" data-sc="fast" data-steps="4"><div class="col"><p class="k">Part 2 · Principles · 10 min</p><h2>Good feedback is…</h2><ul class="ls" data-steps="4"><li data-s="1"><b>Frequent</b></li><li data-s="2"><b>Accurate</b></li><li data-s="3"><b>Specific</b></li><li data-s="4"><b>Timely</b></li></ul><p class="s" style="margin-top:1em">For the whole team or for one member.</p></div></section>
+<section class="slide" data-id="fa" data-sc="fa" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2"><li data-s="1"><b>Frequent</b>: give it <b>often</b>. Not working? Say it a different way.</li><li data-s="2"><b>Accurate</b>: <b>truthful</b> and based on facts. Correct, balanced, fair. It keeps their <b>trust</b>.</li></ul></div></section>
+<section class="slide" data-id="st" data-sc="st" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2"><li data-s="1"><b>Specific</b>: <b>detailed</b> and clear-cut. Ask questions so they find the steps. Set goals and deadlines.</li><li data-s="2"><b>Timely</b>: at the <b>right time</b>. The sooner after the action, the bigger the impact.</li></ul></div></section>
+<section class="slide" data-id="beh" data-sc="beh"><div class="col"><p class="k">Part 2 · Always</p><h2>The action, not the person</h2><p>Base feedback on <b>behaviour</b> and <b>performance</b>.</p><p>Never on who they are or their <b>personality</b>.</p><p class="s" style="margin-top:1em">Ask: when did you get feedback like this?</p></div></section>
+<section class="slide" data-id="q2" data-sc="idle"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
+ <li><span class="q">Accurate feedback?</span><div class="ans" data-s="1"><span><b>Truthful</b> and fact-based.</span></div></li>
+ <li><span class="q">Specific feedback?</span><div class="ans" data-s="2"><span><b>Detailed</b> and clear-cut.</span></div></li>
+ <li><span class="q">Timely feedback?</span><div class="ans" data-s="3"><span>Given at the <b>right time</b>.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="r1" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 1 of 6 · 10 min</p><h2>Say what you see</h2><p>Facts, not guesses.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Pay attention."</div><div class="yes" data-s="2"><small>Say</small>"You should be looking here."</div></div></div></section>
+<section class="slide" data-id="r2" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 2 of 6</p><h2>Focus on behaviour</h2><p>Not the person.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Don't be lazy."</div><div class="yes" data-s="2"><small>Say</small>"Stand up straight."</div></div></div></section>
+<section class="slide" data-id="r3" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 3 of 6</p><h2>Keep it neutral</h2><p>No judgments. Just facts.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"You are late a lot."</div><div class="yes" data-s="2"><small>Say</small>"You have been late three times in the past two months."</div></div></div></section>
+<section class="slide" data-id="r4" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 4 of 6</p><h2>Use it to inform</h2><p>Let them decide what to do.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Everyone needs to work on their boots."</div><div class="yes" data-s="2"><small>Say</small>"Our team's boots are not meeting inspection standard."</div></div></div></section>
+<section class="slide" data-id="r5" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 5 of 6</p><h2>Make it supportive</h2><p>Reassuring, not a threat. Mind your <b>tone</b>.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"I want to talk to you about that activity."</div><div class="yes" data-s="2"><small>Say</small>"Your activity went well. Let's chat about making it even better."</div></div></div></section>
+<section class="slide" data-id="r6" data-sc="simple" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 6 of 6</p><h2>Keep it simple</h2><p>People take in <b>one or two</b> things at a time.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"You look bad, you started at their backs, your comments made no sense."</div><div class="yes" data-s="2"><small>Say</small>"We will start with your uniform."</div></div></div></section>
+<section class="slide" data-id="pairs" data-sc="pairs"><div class="col"><p class="k">Part 3 · Partner activity · 5 min</p><h2>Your turn on the radio</h2><ul class="ls tight"><li>Find a partner.</li><li>Earliest birthday: say <b>one</b> ground rule.</li><li>Latest birthday: say <b>another</b>.</li><li>Take turns until all <b>six</b> are said.</li></ul></div></section>
+<section class="slide" data-id="q3" data-sc="idle"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
+ <li><span class="q">"Don't be lazy." Which rule does it break?</span><div class="ans" data-s="1"><span>Focus on <b>behaviour</b>, not the person.</span></div></li>
+ <li><span class="q">Why base feedback on what you see?</span><div class="ans" data-s="2"><span>It is <b>factual</b>. A guess may be wrong.</span></div></li>
+ <li><span class="q">How many points at once?</span><div class="ans" data-s="3"><span><b>One or two</b> major points.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="give" data-sc="give" data-steps="5"><div class="col"><p class="k">Part 4 · Giving feedback · 10 min</p><h2>Five steps</h2><ul class="ls tight" data-steps="5"><li data-s="1"><b>Plan</b> what to say</li><li data-s="2">Give <b>examples</b> of the behaviour</li><li data-s="3">Allow <b>time</b> to discuss</li><li data-s="4"><b>Motivate</b></li><li data-s="5">Set a <b>timeline</b> and follow up</li></ul><p class="s" style="margin-top:.8em">Give feedback when they <b>meet</b> commitments too.</p></div></section>
+<section class="slide" data-id="recv" data-sc="recv" data-steps="5"><div class="col"><p class="k">Part 4 · Receiving feedback</p><h2>Five things to do</h2><ul class="ls tight" data-steps="5"><li data-s="1">See it as a <b>learning</b> chance</li><li data-s="2"><b>Listen</b> actively</li><li data-s="3">Not clear? <b>Ask</b> for more</li><li data-s="4">Be <b>honest</b> about how you feel. Don't take it personally.</li><li data-s="5">Stay <b>open-minded</b> about future feedback</li></ul></div></section>
+<section class="slide" data-id="q4" data-sc="idle"><div class="col"><p class="k">Check · Part 4</p><ol class="qc">
+ <li><span class="q">Two steps for giving feedback?</span><div class="ans" data-s="1"><span>For example: <b>plan</b> what to say, give <b>examples</b>.</span></div></li>
+ <li><span class="q">Two things to do when receiving?</span><div class="ans" data-s="2"><span>For example: <b>listen</b> actively, <b>ask</b> for more.</span></div></li>
+ <li><span class="q">After you motivate, what is the last step?</span><div class="ans" data-s="3"><span>Set a <b>timeline</b> and follow up.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="scen" data-sc="scen"><div class="col"><p class="k">Part 5 · Practise · 15 min</p><h2>Your scenario</h2><ul class="ls tight"><li>Read your scenario. <b>1 minute</b> to make notes.</li><li>A volunteer reads it out, then gives the <b>feedback</b>.</li><li>Repeat until everyone has had a turn.</li></ul><p class="s" style="margin-top:.8em">Use the six ground rules and the five steps.</p></div></section>
+
+<section class="slide" data-id="end" data-sc="land"><div class="col"><p class="k">Landed</p><h2>Talk them home</h2><p>Feedback is an essential <b>team leader</b> skill.</p><p>It helps your team <b>improve</b> and guides them through every task.</p></div></section>
+
+<nav id="rack" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id),N=ids.length;
+const GREEN='#46f08c',AMBER='#ffb547',RED='#ff6b5b',TXT='#dff5e7';
+let T=0,lt=0,last=-1,lastStep=-1,stepT=0,slideT=0,P=-1,drift=0,ang=0;
+const pulses=[];/* {t, to:[x,y] in unit scope coords or 'm', col, back} */
+/* traffic: other team members circling in the scope; unit coords -1..1 */
+const traffic=[...Array(5)].map((_,i)=>({r:.45+.1*(i%3),a:i/5*TAU,v:(i%2?1:-1)*.05,tag:'TM-'+(i+2),wob:0,ok:1}));
+/* the main aircraft's approach: from the edge to the runway at the centre */
+function path(p){const a=mix(-2.3,PI*.5,p),r=mix(.92,.0,p*p*.9+p*.1);return[cos(a)*r*1.05,sin(a)*r*.95-(p>.94?0:0)]}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ const i=Deck.i,d=secs[i].dataset,sc=d.sc,st=Deck.step,id=d.id;
+ if(i!==last){last=i;lastStep=-1;slideT=T}
+ if(st!==lastStep){lastStep=st;stepT=T;cue(sc,st,id)}
+ const E=T-slideT,SE=T-stepT;
+ const tp=i/(N-1);if(P<0)P=tp;P+=(tp-P)*(RM?1:1-exp(-dt*.9));
+ /* drift: a poor call pushes the main aircraft off its line; a good call brings it back */
+ const tgtDrift=(sc==='rule'||sc==='simple')&&st===1?1:0;drift+=(tgtDrift-drift)*(RM?1:1-exp(-dt*1.6));
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#040e0a';g.fillRect(0,0,w,h);
+ const X0=wide?w*.42:0,PW=w-X0,PH=wide?h:h*.47,R=min(PW*.46,PH*.44),CX=X0+PW*.52,CY=wide?h*.5:PH*.53;
+ const U=(x,y)=>[CX+x*R,CY+y*R];
+ /* scope face */const fg=g.createRadialGradient(CX,CY,R*.1,CX,CY,R*1.05);fg.addColorStop(0,'#0b2a1c');fg.addColorStop(1,'#051510');g.fillStyle=fg;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.fill();
+ g.strokeStyle='rgba(70,240,140,.16)';g.lineWidth=1;for(let k=1;k<=4;k++){g.beginPath();g.arc(CX,CY,R*k/4,0,TAU);g.stroke()}
+ for(let k=0;k<12;k++){const a=k/12*TAU;g.beginPath();g.moveTo(CX+cos(a)*R*.08,CY+sin(a)*R*.08);g.lineTo(CX+cos(a)*R,CY+sin(a)*R);g.stroke()}
+ g.strokeStyle='rgba(70,240,140,.5)';g.lineWidth=2;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.stroke();
+ for(let k=0;k<72;k++){const a=k/72*TAU,l=k%6?R*.025:R*.05;g.beginPath();g.moveTo(CX+cos(a)*R*1.02,CY+sin(a)*R*1.02);g.lineTo(CX+cos(a)*(R*1.02-l),CY+sin(a)*(R*1.02-l));g.stroke()}
+ /* runway at the centre, approach line */g.save();g.translate(CX,CY);g.rotate(PI*.5);g.fillStyle='rgba(223,245,231,.55)';g.fillRect(-R*.012,-R*.09,R*.024,R*.18);g.restore();
+ g.setLineDash([4,6]);g.strokeStyle='rgba(255,181,71,.35)';g.lineWidth=1.2;g.beginPath();for(let k=0;k<=40;k++){const [x,y]=path(k/40);const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([]);
+ /* sweep with phosphor trail */ang+=dt*(RM?0:1.3);if(g.createConicGradient){const cg=g.createConicGradient(ang-.75,CX,CY);cg.addColorStop(0,'rgba(70,240,140,0)');cg.addColorStop(.119,'rgba(70,240,140,.28)');cg.addColorStop(.1194,'rgba(70,240,140,0)');cg.addColorStop(1,'rgba(70,240,140,0)');g.fillStyle=cg;g.beginPath();g.moveTo(CX,CY);g.arc(CX,CY,R,ang-.75,ang+.01);g.closePath();g.fill()}g.strokeStyle='rgba(70,240,140,.7)';g.lineWidth=2;g.beginPath();g.moveTo(CX,CY);g.lineTo(CX+cos(ang)*R,CY+sin(ang)*R);g.stroke()
+ const lit=(x,y)=>{const a=((atan2(y,x)-ang)%TAU+TAU)%TAU;return .35+.65*exp(-(TAU-a)*1.2)};
+ /* groups for the brainstorm */if(sc==='groups'){[[-.45,-.25,'GROUP A'],[.45,.25,'GROUP B']].forEach(([gx,gy,l])=>{const [sx,sy]=U(gx,gy);g.strokeStyle='rgba(255,181,71,.6)';g.setLineDash([3,5]);g.beginPath();g.arc(sx,sy,R*.26,0,TAU);g.stroke();g.setLineDash([]);tag(l,sx,sy-R*.3,AMBER,'center')})}
+ /* traffic */traffic.forEach((t,k)=>{let tx,ty;
+  if(sc==='groups'){const gx=k%2?.45:-.45,gy=k%2?.25:-.25,a=T*.3+k*2.1;tx=gx+cos(a)*.13;ty=gy+sin(a)*.13}
+  else{t.a+=t.v*dt*(RM?0:1);tx=cos(t.a)*t.r;ty=sin(t.a)*t.r*.92}
+  t.x=tx;t.y=ty;const [sx,sy]=U(tx,ty),al=lit(tx,ty);
+  if(sc==='land'){t.x=t.x*.9}
+  g.fillStyle=`rgba(70,240,140,${al})`;g.fillRect(sx-3,sy-3,6,6);
+  if(sc!=='fast'&&sc!=='give'&&sc!=='recv'&&sc!=='rule'&&sc!=='simple')tag(t.tag,sx+8,sy-8,`rgba(255,181,71,${al*.8})`)});
+ /* the main aircraft */const [mx0,my0]=path(P);const wob=drift*.12,mx=mx0+sin(T*1.3)*wob+wob*.8,my=my0+cos(T*1.1)*wob*.6-wob*.4;const [MX,MY]=U(mx,my);
+ const hd=path(min(1,P+.02));const ha=atan2(hd[1]-my0,hd[0]-mx0)+sin(T*2)*drift*.6;
+ if(sc!=='land'||E<6||true){g.save();g.translate(MX,MY);g.rotate(ha);g.fillStyle=drift>.5?RED:GREEN;g.beginPath();g.moveTo(R*.05,0);g.lineTo(-R*.035,-R*.032);g.lineTo(-R*.016,0);g.lineTo(-R*.035,R*.032);g.closePath();g.fill();g.restore();
+  g.strokeStyle=drift>.5?RED:GREEN;g.lineWidth=1;g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+cos(ha)*R*.12,MY+sin(ha)*R*.12);g.stroke();
+  const tl=tagLine(sc,st,id,SE);const lx=MX>CX?MX-R*.06:MX+R*.06,al=MX>CX?'right':'left';tag('TM-1'+(tl?'  '+tl:''),lx,MY-R*.07,drift>.5?RED:AMBER,al)}
+ /* calls: pulses travel from the controller to an aircraft (or back) */
+ for(let k=pulses.length-1;k>=0;k--){const p=pulses[k],a=(T-p.t)/1.1;if(a>1){pulses.splice(k,1);continue}if(a<0)continue;
+  let tx=p.to==='m'?mx:p.to.x!==undefined?p.to.x:p.to[0],ty=p.to==='m'?my:p.to.y!==undefined?p.to.y:p.to[1];let [x0,y0]=[0,0];if(p.back){[x0,y0]=[tx,ty];tx=0;ty=0}
+  const [ax,ay]=U(mix(x0,tx,a),mix(y0,ty,a));g.strokeStyle=p.col;g.globalAlpha=1-a*.6;g.lineWidth=2;g.beginPath();g.arc(ax,ay,R*.03+a*R*.02,0,TAU);g.stroke();g.beginPath();g.arc(ax,ay,R*.012,0,TAU);g.fillStyle=p.col;g.fill();g.globalAlpha=1;
+  if(p.scatter&&a>.55){for(let j=0;j<6;j++){const an=j/6*TAU+p.t,rr=(a-.55)*R*.25;g.fillStyle=p.col;g.fillRect(ax+cos(an)*rr-1.5,ay+sin(an)*rr-1.5,3,3)}}}
+ /* a lock box on the aircraft for "accurate", heading vector for "specific", fix for "timely" */
+ if(sc==='fast'&&st===2||sc==='fa'&&st===2){const s=R*(.06+.03*exp(-SE*2));g.strokeStyle=GREEN;g.lineWidth=1.5;g.strokeRect(MX-s,MY-s,s*2,s*2)}
+ if(sc==='fast'&&st===3||sc==='st'&&st===1){g.strokeStyle=GREEN;g.lineWidth=2;g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+cos(ha)*R*.3,MY+sin(ha)*R*.3);g.stroke()}
+ if(sc==='fast'&&st===4||sc==='st'&&st===2){const [fx,fy]=U(...path(min(1,P+.03)));g.strokeStyle=AMBER;g.lineWidth=1.5;g.beginPath();g.moveTo(fx-R*.03,fy);g.lineTo(fx,fy-R*.03);g.lineTo(fx+R*.03,fy);g.lineTo(fx,fy+R*.03);g.closePath();g.stroke()}
+ /* the person, not just the blip: behaviour slide shows a dashed box around the track, not the aircraft */
+ if(sc==='beh'){g.strokeStyle='rgba(70,240,140,.8)';g.setLineDash([5,4]);g.lineWidth=1.5;g.beginPath();for(let k=0;k<=10;k++){const [x,y]=path(max(0,P-.12+k*.012));const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([])}
+ /* simple: six overlapping tags vs one */if(sc==='simple'&&st===1){['UNIFORM','BOOTS','ORDER','COMMENTS','TONE','POSTURE'].forEach((l,k)=>tag(l,MX+(k%2?R*.05:-R*.05),MY+R*.05+k*R*.035,`rgba(255,107,91,${.5+.5*sin(T*6+k)})`,MX>CX?'right':'left'))}
+ /* give: timeline ring for follow-up */if(sc==='give'&&st>=5){const p=(SE/4)%1;g.strokeStyle=AMBER;g.lineWidth=2;g.beginPath();g.arc(MX,MY,R*.09,-PI/2,-PI/2+TAU*p);g.stroke()}
+ if(sc==='give'&&st===4||sc==='give'&&st>=4){const gl=R*.08*(1+.2*sin(T*4));const gr=g.createRadialGradient(MX,MY,1,MX,MY,gl);gr.addColorStop(0,'rgba(70,240,140,.45)');gr.addColorStop(1,'rgba(70,240,140,0)');g.fillStyle=gr;g.beginPath();g.arc(MX,MY,gl,0,TAU);g.fill()}
+ if(sc==='give'&&st>=1){g.setLineDash([2,4]);g.strokeStyle='rgba(70,240,140,.7)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<=12;k++){const [x,y]=path(min(1,P+k*.02));const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([])}
+ /* land: a short rollout flash on the runway */if(sc==='land'&&P>.97){const f=.5+.5*sin(T*3);g.fillStyle=`rgba(70,240,140,${.25*f})`;g.beginPath();g.arc(CX,CY,R*.15,0,TAU);g.fill();tag('LANDED',CX,CY+R*.2,GREEN,'center')}
+ /* controller's centre mark */g.fillStyle=GREEN;g.beginPath();g.arc(CX,CY,3,0,TAU);g.fill();
+ /* glass glare */const gg=g.createLinearGradient(CX-R,CY-R,CX+R,CY+R);gg.addColorStop(0,'rgba(255,255,255,.05)');gg.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gg;g.beginPath();g.arc(CX,CY,R,0,TAU);g.fill();
+ /* periodic calls between clicks so the scope never sits still */if(!RM&&E>1.2&&floor((T-slideT)/2.6)!==floor((T-slideT-dt)/2.6))idleCall(sc,st);
+ requestAnimationFrame(frame)}
+function tag(t,x,y,col,al){const S=min(w,h);g.font=`600 ${max(10,min(15,S*.019))}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';const m=g.measureText(t).width;const minx=wide?w*.44:4;if(al==='left'&&x+m>w-6)x=w-6-m;if(al==='right'&&x-m<minx)x=minx+m;if(al==='center')x=clamp(x,minx+m/2,w-6-m/2);g.fillText(t,x,y)}
+function tagLine(sc,st,id,SE){if(sc==='rule'||sc==='simple')return st===1?'OFF COURSE':st===2?'ON COURSE':'';if(sc==='land')return'';if(sc==='fast')return['','FREQUENT','ACCURATE','SPECIFIC','TIMELY'][st];if(sc==='fa')return['','FREQUENT','ACCURATE'][st];if(sc==='st')return['','HDG 270','NOW'][st];if(sc==='give')return['','PLAN','EXAMPLES','DISCUSS','MOTIVATE','FOLLOW-UP'][st];if(sc==='recv')return['','LEARN','LISTENING','SAY AGAIN','HONEST','OPEN'][st];return''}
+function cue(sc,st,id){if(RM)return;const t=T;
+ if(sc==='rule'||sc==='simple'){if(st===1)pulses.push({t,to:'m',col:RED,scatter:1});if(st===2)pulses.push({t,to:'m',col:GREEN})}
+ if(sc==='fast'||sc==='fa'||sc==='st'){if(st>=1){const n=(sc==='fast'&&st===1)||(sc==='fa'&&st===1)?3:1;for(let k=0;k<n;k++)pulses.push({t:t+k*.35,to:'m',col:GREEN})}}
+ if(sc==='give'&&st>=1){pulses.push({t,to:'m',col:GREEN});if(st===3)pulses.push({t:t+.9,to:'m',col:AMBER,back:1})}
+ if(sc==='recv'&&st>=1){pulses.push({t,to:'m',col:AMBER,back:1});if(st===3)pulses.push({t:t+1,to:'m',col:GREEN})}}
+function idleCall(sc,st){const t=T;if(sc==='pairs'){const a=traffic[floor(t)%5],b=traffic[(floor(t)+2)%5];pulses.push({t,to:a,col:GREEN},{t:t+.6,to:b,col:AMBER,back:1})}
+ else if(sc==='scen'){pulses.push({t,to:traffic[floor(t*.7)%5],col:GREEN})}
+ else if(sc==='idle'||sc==='beh'||sc==='groups'||(sc==='fa'||sc==='st'||sc==='fast')&&st===0)pulses.push({t,to:'m',col:GREEN});
+ else if(sc==='rule'&&st===2||sc==='simple'&&st===2)pulses.push({t,to:'m',col:GREEN})}
+const nb=document.getElementById('rack');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
