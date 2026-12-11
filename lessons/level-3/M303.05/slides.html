@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.05 Supervise Cadets</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.05, supervise cadets. A building site: a team of cadets builds a three-storey building while the team leader in an orange vest supervises the whole time; each purpose and responsibility of supervision happens on site (hard hats and a barrier for safety, water break, encouragement, extra responsibility, keeping on task, fixing a crooked beam, reporting up the chain of command, the completion checklist); the finished building becomes the squadron, with the places cadets must be supervised.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a site foreman on the first day: clear, steady, all about the team.
+   IDEA: supervising is running a building site. The structure only goes up safely and well if the leader is on site for the entire task: protecting, supporting, checking quality. The finished building is the squadron.
+   PICTURE: a side view of a site in a framed window. The crane always swings, workers carry beams, the supervisor in an orange vest never stops walking the site; floors rise slide by slide; each responsibility happens on site; at the end the building becomes the squadron with its stairways, hallways, classrooms and canteen.
+   COLOUR and TYPE: pale concrete, steel navy, safety yellow, vest orange for key words. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: notes on the left, the site on the right; on a phone the site is on top. Navigation is a row of small bricks. */
+:root{--conc:#eceae4;--steel:#22324a;--yel:#f2b705;--org:#e2571e;--mute:#6b6e72}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--conc);color:var(--steel);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a6a00}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.4vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.3em;width:.8em;height:.55em;background:#c9c5bb}
+.ls li.in::before{background:var(--yel)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--steel);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--org)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:#4a5a70}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--org);font-size:1.08em}
+#bricks{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:4px;z-index:5}
+#bricks button{appearance:none;width:16px;height:9px;border:0;padding:0;background:#d3cfc6;cursor:pointer}
+#bricks button.done{background:#8d97a5}#bricks button.cur{background:var(--org)}
+#bricks button:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#bricks{bottom:2.6vh;gap:3px}#bricks button{width:11px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M303.05 · 60 min</p><h1 class="lt">Supervise Cadets</h1><p>Lead the team <b>through the whole task</b>.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Part of leading</h2><p>Effective supervision is a <b>fundamental element</b> of becoming a leader.</p><p>At Level Three you'll supervise your team on <b>leadership assignments</b>.</p></div></section>
+
+<section class="slide" data-id="purp" data-steps="3"><div class="col"><p class="k">Part 1 · Purposes · 10 min</p><h2>Three purposes</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>Protection</strong><b>Safety</b> and well-being. Unsafe? <b>Stop it</b> immediately.</li>
+ <li data-s="2"><strong>Support</strong>Everyone is <b>assisted</b>, provided for and <b>encouraged</b>.</li>
+ <li data-s="3"><strong>Quality assurance</strong>Outcomes <b>meet expectations</b> for the task.</li></ul></div></section>
+<section class="slide" data-id="micro"><div class="col"><p class="k">Part 1 · A caution</p><h2>Don't hover</h2><p>No one likes to be <b>over-supervised</b>.</p><p>Don't <b>micromanage</b> your team.</p></div></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">The purposes of supervision?</span><div class="ans" data-s="1"><span><b>Protection</b>, <b>support</b>, <b>quality assurance</b>.</span></div></li>
+ <li><span class="q">How does it provide support?</span><div class="ans" data-s="2"><span>Everyone is assisted, provided for and <b>encouraged</b> during tasks.</span></div></li>
+ <li><span class="q">How does it provide quality assurance?</span><div class="ans" data-s="3"><span>Outcomes <b>meet expectations</b> for the task.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="when"><div class="col"><p class="k">Part 2 · How to supervise · 10 min</p><h2>The entire task</h2><p>Supervision happens <b>during the entire task</b>, not just at the start or the end.</p></div></section>
+<section class="slide" data-id="rA" data-steps="4"><div class="col"><p class="k">Part 2 · Responsibilities 1 to 4</p><h2>Team leaders…</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><strong>Ensure safety</strong>The <b>primary concern</b> of all members.</li>
+ <li data-s="2"><strong>Ensure well-being</strong>Cadets' <b>welfare</b> comes first.</li>
+ <li data-s="3"><strong>Encourage cadets</strong>Inspire results through <b>praise</b>.</li>
+ <li data-s="4"><strong>Adjust responsibilities</strong><b>Experienced</b> cadets may get extra.</li></ul></div></section>
+<section class="slide" data-id="rB" data-steps="4"><div class="col"><p class="k">Part 2 · Responsibilities 5 to 8</p><h2>…and they</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><strong>Maintain control</strong>Keep cadets <b>on task</b> and focused.</li>
+ <li data-s="2"><strong>Correct errors</strong>Say what's wrong; <b>revise</b> and <b>remedy</b>.</li>
+ <li data-s="3"><strong>Report misconduct</strong>Up the <b>chain of command</b>.</li>
+ <li data-s="4"><strong>Ensure completion</strong>Every <b>delegated</b> task gets done.</li></ul></div></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">When does supervision take place?</span><div class="ans" data-s="1"><span>During the <b>entire task</b>.</span></div></li>
+ <li><span class="q">The responsibilities?</span><div class="ans" data-s="2"><span>Safety, well-being, encourage, adjust, control, correct, report, ensure completion.</span></div></li>
+ <li><span class="q">Everyone's primary concern?</span><div class="ans" data-s="3"><span>Every situation is carried out <b>safely</b>.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="d1" data-steps="4"><div class="col"><p class="k">Part 3 · Group discussion · 15 min</p><h2>Talk supervision</h2><ul class="ls" data-steps="4">
+ <li data-s="1">What does an <b>effective supervisor</b> do?</li>
+ <li data-s="2">Which responsibility matters <b>most</b>? Why?</li>
+ <li data-s="3">Which is used the <b>least</b>? Why?</li>
+ <li data-s="4"><b>Examples</b> of leaders using them?</li></ul></div></section>
+<section class="slide" data-id="sq" data-steps="6"><div class="col"><p class="k">Part 4 · At the squadron · 15 min</p><h2>Where we supervise</h2><p>To protect, support and check quality in:</p><ul class="ls" data-steps="6">
+ <li data-s="1"><b>Stairways</b></li><li data-s="2"><b>Doorways</b></li><li data-s="3"><b>Hallways</b></li><li data-s="4"><b>Classrooms</b></li><li data-s="5">The <b>canteen</b></li><li data-s="6">The <b>parade square</b></li></ul></div></section>
+<section class="slide" data-id="d2" data-steps="4"><div class="col"><p class="k">Part 4 · Discussion</p><h2>Your squadron</h2><ul class="ls" data-steps="4">
+ <li data-s="1">How will you supervise <b>these areas</b>?</li>
+ <li data-s="2">Different in the rest of the building? <b>Outside</b> it?</li>
+ <li data-s="3">How can you <b>encourage</b> cadets?</li>
+ <li data-s="4">What <b>misconduct</b> would you report?</li></ul></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="k">Closing</p><h2>Supervisors lead</h2><p>Successful supervisors are usually <b>successful leaders</b>.</p><p>They <b>safeguard</b>, <b>encourage</b> and <b>empower</b> others.</p></div></section>
+
+<nav id="bricks" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const STEEL='#22324a',YEL='#f2b705',ORG='#e2571e',CONC='#cfcbc2';
+const BUILD={title:.12,why:.22,purp:.3,micro:.36,q1:.42,when:.5,rA:.6,rB:.72,q2:.86,d1:.93,sq:1,d2:1,end:1};
+/* workers: x as share of the box; the supervisor walks */
+const crew=[{x:.12,hx:.12},{x:.22,hx:.22},{x:.74,hx:.74},{x:.82,hx:.82}];
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1,build=0,supX=.5,supDir=1,hats=0,room=0;
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){const jump=last<0||abs(Deck.i-last)>1;last=Deck.i;lastStep=-1;if(jump)build=BUILD[ids[Deck.i]]}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const id=ids[Deck.i],st=Deck.step,SE=RM?9:T-stepT,K=r=>RM?1:1-exp(-dt*r);
+ build+=(BUILD[id]-build)*K(1.2);const ord=ids.indexOf(id),af=n=>ord>ids.indexOf(n);
+ hats+=(((id==='purp'&&st>=1)||(id==='rA'&&st>=1)||af('rA'))?1:0-hats)*0;hats=((id==='purp'&&st>=1)||(id==='rA'&&st>=1)||af('rA')||(af('purp')&&id!=='rA'))?min(1,hats+dt*3):max(0,hats-dt*3);
+ room+=(((id==='sq'||id==='d2'||id==='end')?1:0)-room)*K(1.5);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#eceae4';g.fillRect(0,0,w,h);
+ const B=wide?{x:w*.45,y:h*.07,w:w*.51,h:h*.8}:{x:w*.03,y:h*.03,w:w*.94,h:h*.4},u=min(B.w,B.h)/100,P=(fx,fy)=>[B.x+B.w*fx,B.y+B.h*fy];
+ g.save();g.beginPath();g.rect(B.x,B.y,B.w,B.h);g.clip();
+ const sg=g.createLinearGradient(0,B.y,0,B.y+B.h);sg.addColorStop(0,'#bcd3e3');sg.addColorStop(1,'#eef1f2');g.fillStyle=sg;g.fillRect(B.x,B.y,B.w,B.h);
+ g.fillStyle='rgba(255,255,255,.8)';for(let c=0;c<3;c++){const cx=B.x+((c*.37+T*.01)%1.2-.1)*B.w,cy=B.y+B.h*(.14+c*.06);g.beginPath();g.ellipse(cx,cy,B.w*.06,B.h*.022,0,0,TAU);g.fill()}
+ const gy=B.y+B.h*.86;g.fillStyle='#b9a98e';g.fillRect(B.x,gy,B.w,B.h);g.fillStyle='#a39477';g.fillRect(B.x,gy,B.w,u*.8);
+ /* the parade square at left, once it is the squadron */if(room>.02){g.globalAlpha=room;g.fillStyle='#9fa3a8';g.fillRect(B.x,gy,B.w*.26,u*2);g.strokeStyle=STEEL;g.lineWidth=2;g.beginPath();g.moveTo(B.x+B.w*.06,gy);g.lineTo(B.x+B.w*.06,gy-B.h*.3);g.stroke();g.fillStyle=ORG;g.fillRect(B.x+B.w*.06,gy-B.h*.3,B.w*.05,B.h*.035+sin(T*3)*u*.2);g.globalAlpha=1}
+ /* the building: 3 floors, frame then walls, then roof */const bx0=B.x+B.w*.31,bx1=B.x+B.w*.69,fh=B.h*.19,pieces=build*7;
+ for(let f=0;f<3;f++){const y1=gy-fh*f,y0=y1-fh,fr=clamp(pieces-f*2),wl=clamp(pieces-f*2-1);if(fr<=0)break;
+  if(wl>0){g.fillStyle=room>.5?'#f6f3ec':'#d9d4ca';g.globalAlpha=wl;g.fillRect(bx0,y0,bx1-bx0,fh);g.globalAlpha=1}
+  g.strokeStyle=STEEL;g.lineWidth=max(2,u*.8);const cols=4;for(let c=0;c<=cols;c++){const x=mix(bx0,bx1,c/cols),hh=fh*clamp(fr*1.6-c*.12);g.beginPath();g.moveTo(x,y1);g.lineTo(x,y1-hh);g.stroke()}
+  if(fr>.6){g.beginPath();g.moveTo(bx0,y0);g.lineTo(mix(bx0,bx1,clamp((fr-.6)/.4)),y0);g.stroke()}}
+ if(pieces>6){g.fillStyle=STEEL;g.globalAlpha=clamp(pieces-6);g.fillRect(bx0-u*2,gy-fh*3-u*2,bx1-bx0+u*4,u*2);g.globalAlpha=1}
+ /* squadron rooms */const RM_=[['STAIRWAY',2,0,1],['DOORWAY',0,0,1],['HALLWAY',1,1,2],['CLASSROOM',2,2,2],['CANTEEN',0,1,2],['PARADE SQUARE',-1]];
+ if(room>.02){const sh=id==='sq'?st:6;const cw=(bx1-bx0)/4;
+  /* stairs in the right column across floors */g.strokeStyle='rgba(34,50,74,.6)';g.lineWidth=2;for(let f=0;f<3;f++){const y1=gy-fh*f;g.beginPath();for(let k=0;k<=5;k++){g.lineTo(bx1-cw+cw*k/5,y1-fh*k/5)}g.stroke()}
+  /* door */g.fillStyle='#7a5a36';g.fillRect(bx0+cw*.3,gy-fh*.6,cw*.4,fh*.6);
+  RM_.forEach(([n,fl,c0,span],k)=>{if(k>=sh&&id==='sq')return;const cur=id==='sq'&&k===st-1;let x,y;if(fl<0){x=B.x+B.w*.14;y=gy+B.h*.06}else{x=n==='STAIRWAY'?bx1-cw/2:n==='DOORWAY'?bx0+cw/2:bx0+cw*(c0+span/2);y=n==='DOORWAY'?gy-fh*.78:gy-fh*fl-fh*.5}if(n==='STAIRWAY')y=gy-fh*1.5;
+   const fs=clamp(u*2.6,11,20);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(n).width;g.globalAlpha=room*(cur?1:.9);g.fillStyle=cur?ORG:STEEL;g.fillRect(x-tw/2-fs*.35,y-fs*.7,tw+fs*.7,fs*1.4);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+fs*.05);g.globalAlpha=1})}
+ /* crane, always swinging */const cx=B.x+B.w*.93,ct=B.y+B.h*.17;g.strokeStyle=YEL;g.lineWidth=max(2,u*.9);g.beginPath();g.moveTo(cx,gy);g.lineTo(cx,ct);g.moveTo(B.x+B.w*.42,ct);g.lineTo(B.x+B.w*1.02,ct);g.stroke();g.lineWidth=1;for(let y=ct;y<gy;y+=u*4){g.beginPath();g.moveTo(cx-u,y);g.lineTo(cx+u,y+u*4);g.stroke()}
+ const park=room>.5||['timeline','radio','list'].includes(evt(id,st)),hk=park?.95:.5+.5*sin(T*.5),hx=mix(B.x+B.w*.5,B.x+B.w*.86,hk),hy=park?ct+B.h*.06:mix(ct+B.h*.08,ct+B.h*.25,.5+.5*sin(T*.5+1));g.strokeStyle=STEEL;g.beginPath();g.moveTo(hx,ct);g.lineTo(hx,hy);g.stroke();if(room<.5){g.fillStyle=STEEL;g.fillRect(hx-u*5,hy,u*10,u*1.2)}
+ /* events in the world */const ev=evt(id,st);
+ if(ev==='barrier'||(hats>.5&&af('rA'))||(id==='purp'&&st>=1)||(id==='rA'&&st>=1)){/* safety barrier on the open top floor */const top=gy-fh*min(3,pieces>=1?floor((pieces-1)/2)+1:0),k=ev==='barrier'?clamp(SE*2):1;g.globalAlpha=k*(room>.5?0:1);for(let i=0;i<8;i++){g.fillStyle=i%2?ORG:'#fff';g.fillRect(bx0+(bx1-bx0)*i/8,top-u*3,(bx1-bx0)/8,u*1.4)}g.globalAlpha=1}
+ if(ev==='water'){const x=B.x+B.w*.17;g.fillStyle='#4b90c8';g.fillRect(x-u*2,gy-u*7,u*4,u*5);g.fillStyle='#fff';g.fillRect(x-u*2.6,gy-u*2,u*5.2,u*2);g.fillStyle='rgba(75,144,200,.6)';for(let d=0;d<3;d++){const p=((T*1.2+d/3)%1);g.beginPath();g.arc(x,gy-u*2-p*u*0,u*.5,0,TAU);g.fill()}}
+ if(ev==='level'){const lx=mix(bx0,bx1,.5),ly=gy-fh*.5;g.fillStyle=YEL;g.fillRect(lx-u*8,ly-u*1.2,u*16,u*2.4);g.fillStyle='#c6f0c0';g.fillRect(lx-u*2,ly-u*.8,u*4,u*1.6);g.fillStyle='#3a8a3a';g.beginPath();g.arc(lx+sin(T*2)*u*1.4*exp(-SE*.8),ly,u*.6,0,TAU);g.fill()}
+ if(ev==='timeline'){const y=B.y+B.h*.32,x0=B.x+B.w*.08,x1=B.x+B.w*.84;g.fillStyle='rgba(34,50,74,.15)';g.fillRect(x0,y,x1-x0,u*2);const p=(T*.12)%1;g.fillStyle=ORG;g.fillRect(x0,y,(x1-x0)*p,u*2);label('START',x0,y+u*5,STEEL,'left');label('END',x1,y+u*5,STEEL,'right');label('SUPERVISING',x0+(x1-x0)*p,y-u*3,ORG,'center')}
+ if(ev==='crooked'){const k=clamp((SE-1)/1.2),ang=mix(.22,0,k*k),bx=mix(bx0,bx1,.5),by=gy-fh*2.5;g.save();g.translate(bx,by);g.rotate(ang);g.fillStyle=k>=1?STEEL:'#b0402a';g.fillRect(-(bx1-bx0)*.3,-u*.8,(bx1-bx0)*.6,u*1.6);g.restore()}
+ if(ev==='radio'){const x=supX*B.w+B.x,y=gy-u*14;for(let r=0;r<3;r++){const p=((T*.8+r/3)%1);g.strokeStyle=`rgba(226,87,30,${1-p})`;g.lineWidth=2;g.beginPath();g.arc(x,y,u*(2+p*10),-PI*.8,-PI*.2);g.stroke()}const lx=B.x+B.w*.15,ly=B.y+B.h*.42;for(let k=0;k<3;k++){g.fillStyle=STEEL;g.fillRect(lx-u*6+k*0,ly-k*u*4,u*12,u*3)}label('CHAIN OF COMMAND',lx,ly+u*5,STEEL,'center')}
+ if(ev==='list'){const x=B.x+B.w*.08,y=B.y+B.h*.22;g.fillStyle='#fff';g.fillRect(x,y,B.w*.18,B.h*.3);g.strokeStyle=STEEL;g.lineWidth=2;g.strokeRect(x,y,B.w*.18,B.h*.3);for(let r=0;r<4;r++){const yy=y+B.h*(.05+r*.065),on=SE>r*.5+.3;g.strokeRect(x+u*2,yy-u*1.2,u*2.4,u*2.4);if(on){g.strokeStyle='#2e8b57';g.beginPath();g.moveTo(x+u*2.4,yy);g.lineTo(x+u*3.2,yy+u*.9);g.lineTo(x+u*4.6,yy-u*1.4);g.stroke();g.strokeStyle=STEEL}g.fillStyle='#c9c5bb';g.fillRect(x+u*6,yy-u*.4,B.w*.18-u*8,u*.8)}}
+ /* crew */const sit=ev==='wander';crew.forEach((c,i)=>{let tx=c.hx;if(ev==='wander'&&i===1){const p=(SE%5)/5;tx=p<.4?mix(c.hx,.02,p/.4):p<.6?.02:mix(.02,c.hx,(p-.6)/.4)}c.x+=(tx-c.x)*K(3);const mv=abs(tx-c.x)>.003;
+  person(B.x+B.w*c.x,gy,u,'#4a5f7d',hats,mv?T*9+i:sin(T*3+i)*.3,i===2&&ev==='star',false,(i%2===0)&&room<.5)});
+ if(ev==='wander'){const x=B.x+B.w*.12;g.setLineDash([u,u]);g.strokeStyle=ORG;g.lineWidth=1.5;g.beginPath();g.moveTo(B.x+B.w*.22,gy+u*3);g.lineTo(B.x+B.w*.04,gy+u*3);g.stroke();g.setLineDash([])}
+ /* supervisor: never stops walking the site, except where an event needs them */let tgt=null;if(ev==='hover')tgt=crew[0].x+.04;else if(ev==='water')tgt=.24;else if(ev==='praise')tgt=.68;else if(ev==='star')tgt=.68;
+ if(tgt==null){supX+=supDir*dt*.06*(RM?0:1);if(supX>.88){supDir=-1}if(supX<.06){supDir=1}}else supX+=(tgt-supX)*K(2.5);
+ const sx=B.x+B.w*supX;person(sx,gy,u,ORG,hats,T*8,false,true,false);
+ if(ev==='hover'){g.fillStyle='rgba(75,144,200,.8)';for(let d=0;d<3;d++){const p=(T+d/3)%1;g.beginPath();g.arc(B.x+B.w*crew[0].x+u*2,gy-u*11+p*u*4,u*.5,0,TAU);g.fill()}}
+ if(ev==='praise'){const k=clamp(SE*3);g.globalAlpha=k;const tx='GOOD WORK!',fs=clamp(u*2.6,12,22);g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(tx).width;const bx=sx-tw/2-fs*.4,by=gy-u*19;g.fillStyle='#fff';g.fillRect(bx,by,tw+fs*.8,fs*1.5);g.strokeStyle=STEEL;g.lineWidth=2;g.strokeRect(bx,by,tw+fs*.8,fs*1.5);g.fillStyle=ORG;g.textAlign='center';g.textBaseline='middle';g.fillText(tx,sx,by+fs*.78);g.globalAlpha=1}
+ if(ev==='star'){const x=B.x+B.w*crew[2].x;g.fillStyle=YEL;g.fillRect(x-u*3,gy-u*16-sin(T*3)*u*.5,u*6,u*1.4);g.fillRect(x-u*3,gy-u*18-sin(T*3)*u*.5,u*6,u*1.4)}
+ /* banner */const lab=banner(id,st);if(lab){const kk=clamp(SE*2.5);let fs=clamp(u*4.2,16,34);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;let tw=g.measureText(lab).width;if(tw>B.w*.8){fs*=B.w*.8/tw;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;tw=g.measureText(lab).width}g.globalAlpha=kk;g.fillStyle=STEEL;g.fillRect(B.x+B.w*.44-tw/2-fs*.5,B.y+B.h*.035,tw+fs,fs*1.6);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,B.x+B.w*.44,B.y+B.h*.035+fs*.82);g.globalAlpha=1}
+ g.restore();g.strokeStyle=STEEL;g.lineWidth=2;g.strokeRect(B.x+1,B.y+1,B.w-2,B.h-2);
+ function label(t,x,y,c,al){const fs=clamp(u*2.4,11,18);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+ requestAnimationFrame(frame)}
+function person(x,y,u,col,hat,ph,star,vest,carry){const s=u*1.35,leg=sin(ph)*s*.8,hy=y-s*6.2;g.strokeStyle='#2b2b2b';g.lineWidth=max(2,s*.55);g.lineCap='round';g.beginPath();g.moveTo(x,y-s*2.8);g.lineTo(x+leg,y);g.moveTo(x,y-s*2.8);g.lineTo(x-leg,y);g.stroke();g.lineCap='butt';
+ g.fillStyle=col;g.fillRect(x-s*.9,hy+s*.9,s*1.8,s*2.6);if(vest){g.fillStyle=YEL;g.fillRect(x-s*.9,hy+s*2,s*1.8,s*.35)}g.fillStyle='#e7b893';g.beginPath();g.arc(x,hy,s*.85,0,TAU);g.fill();
+ if(hat>.02){g.fillStyle=YEL;g.globalAlpha=hat;g.beginPath();g.arc(x,hy-s*.2,s*1,PI,TAU);g.fill();g.fillRect(x-s*1.3,hy-s*.3,s*2.6,s*.3);g.globalAlpha=1}
+ if(carry){g.fillStyle='#8d6e4a';g.fillRect(x-s*3,hy+s*.4,s*6,s*.6)}}
+function evt(id,st){return({purp:['','barrier','water','level'][st],micro:'hover',when:'timeline',rA:['','barrier','water','praise','star'][st],rB:['','wander','crooked','radio','list'][st]})[id]||''}
+function banner(id,st){return({purp:['','PROTECTION','SUPPORT','QUALITY ASSURANCE'][st],micro:'TOO CLOSE',rA:['','1 · SAFETY','2 · WELL-BEING','3 · ENCOURAGE','4 · ADJUST RESPONSIBILITIES'][st],rB:['','5 · CONTROL','6 · CORRECT ERRORS','7 · REPORT MISCONDUCT','8 · ENSURE COMPLETION'][st]})[id]||''}
+const nb=document.getElementById('bricks');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
