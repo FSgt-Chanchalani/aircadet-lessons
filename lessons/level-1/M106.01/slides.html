@@ -183,6 +183,8 @@ function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
  const id=ids[Deck.i],cover=id==='title';
  if(wide){S=min(w*(cover?.0075:.0068),h*.0105);OX=w*(cover?.36:.42)-50*S;OY=h*(cover?.76:.68)}else{S=w*.0078;OX=w*.5-49*S;OY=h*(cover?.6:.36)}
  if(!wide&&['safety','barrel','feed'].includes(id))OY=h*.42;
+ /* keep the drawing clear of the text panel: sit it below the panel, shrinking if needed */
+ if(wide&&!cover){const n=document.querySelector('section.slide.on .note');if(n){const r=n.getBoundingClientRect(),top=r.bottom+18,bot=h*.84,need=34;if(OY-19*S<top){const sB=min(S,(bot-top)/need),sR=min(S,(w-r.right-60)/104,(h*.8)/need);if(sR>sB){S=sR;OX=r.right+30;OY=max(h*.42,r.top+19*S)}else{S=sB;OX=w*.47-50*S;OY=top+19*S}}}}
  SH[id]&&SH[id]();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }

@@ -156,7 +156,7 @@ function plate(label){g.fillStyle=PL;g.fillRect(px,py,pw,ph);
 function txt(s,x,y,sz,c=CH,al='center',bl='middle',wt=600){g.font=`${wt} ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline=bl;g.fillText(s,x,y)}
 function line(pts,c=CH,lw=2){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.stroke()}
 function callout(x,y,tx,ty,label,on,sz){const c=on?RED:DIM;g.fillStyle=c;g.beginPath();g.arc(x,y,on?5:3.5,0,TAU);g.fill();line([[x,y],[tx,ty]],c,on?2:1);
- g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(label).width+12,al=tx>=x?'left':'right',bx=al==='left'?tx:tx-tw;
+ g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(label).width+12,al=tx>=x?'left':'right',bx=min(max(al==='left'?tx:tx-tw,px+8),px+pw-tw-8);ty=min(max(ty,py+sz+6),py+ph-sz*2.4);
  g.fillStyle=on?RED:'rgba(20,19,17,.9)';g.fillRect(bx,ty-sz*.75,tw,sz*1.5);g.strokeStyle=on?RED:DIM;g.lineWidth=1;g.strokeRect(bx+.5,ty-sz*.75+.5,tw-1,sz*1.5-1);txt(label,bx+6,ty+1,sz,on?'#fff':'rgba(241,236,224,.6)','left')}
 /* ---------- rifle (white line drawing; units, muzzle +x) ---------- */
 function rifle(cx,cy,S,ang,v){g.save();g.translate(cx,cy);g.rotate(ang);const X=a=>a*S,Y=a=>a*S;
@@ -205,7 +205,7 @@ function side(cx,cy,S,step){const X=a=>cx+(a-1)*S,Y=a=>cy+a*S,on=k=>step===k,see
  g.setLineDash([5,6]);line([P([20,-9.4]),P([60,-9.4])],DIM,1);g.setLineDash([]);target(X(64),Y(-9.4),S*3.6,1);
  /* far-side leg and left arm first */
  limb([P([-30,11]),P([-46,12.4]),P([-63,12.6])],S*3.6,false);
- limb([P([-2,0]),P([16,13]),P([30,-.8])],S*2.6,on(1)||on(2));
+ g.globalAlpha=on(1)||on(2)?1:.45;limb([P([-2,0]),P([16,13]),P([30,-.8])],S*2.2,on(1)||on(2));g.globalAlpha=1;
  /* torso, raised on the elbows */
  g.beginPath();[[-30,6.4],[-6,-5],[-2,3.2],[-30,13.6]].forEach((p,i)=>i?g.lineTo(...P(p)):g.moveTo(...P(p)));g.closePath();g.fillStyle='#2b2823';g.fill();g.strokeStyle=CH;g.lineWidth=2;g.stroke();
  limb([P([-30,10.4]),P([-64,12.4])],S*3.8,false);
@@ -215,7 +215,10 @@ function side(cx,cy,S,step){const X=a=>cx+(a-1)*S,Y=a=>cy+a*S,on=k=>step===k,see
  g.beginPath();g.arc(...P([2.4,-9.8]),S*3.4,0,TAU);g.fillStyle='#2b2823';g.fill();g.strokeStyle=on(8)?RED:CH;g.lineWidth=on(8)?3:2;g.stroke();
  if(on(7)){g.beginPath();g.arc(...P([-2.6,-2]),S*2.4,0,TAU);g.strokeStyle=RED;g.lineWidth=2.5;g.stroke()}
  if(on(4)){g.beginPath();g.arc(...P([15.8,-6]),S*1.6,0,TAU);g.strokeStyle=RED;g.lineWidth=2.5;g.stroke()}
- const L=[[1,[16,13],[22,24],'LEFT ELBOW'],[2,[30,-.8],[40,24],'LEFT HAND AT SLING SWIVEL'],[3,[13.8,-1.4],[16,-24],'RIGHT HAND GRIP'],[4,[15.8,-6.6],[36,-24],'RIGHT THUMB'],[5,[2,13],[-4,24],'RIGHT ELBOW'],[6,[-4,-1],[-30,24],'SHOULDERS SQUARE'],[7,[-2.6,-2.2],[-18,-24],'BUTT PLATE IN SHOULDER'],[8,[2.4,-13.2],[0,-24],'HEAD STRAIGHT']];
+ const L=[[1,[16,13],[20,24],'LEFT ELBOW'],[2,[30,-.8],[44,24],'LEFT HAND AT SWIVEL'],[3,[13.8,-1.4],[22,-24],'RIGHT HAND GRIP'],[4,[15.8,-6.6],[46,-24],'RIGHT THUMB'],[5,[2,13],[-6,24],'RIGHT ELBOW'],[6,[-4,-1],[-34,24],'SHOULDERS SQUARE'],[7,[-2.6,-2.2],[-36,-24],'BUTT PLATE IN SHOULDER'],[8,[2.4,-13.2],[-6,-24],'HEAD STRAIGHT']];
+ /* only the current step's callout is drawn in full; earlier ones shrink to a dot so labels never pile up */
+ for(const l of L)if(seen(l[0])&&!on(l[0])){g.fillStyle=DIM;g.beginPath();g.arc(X(l[1][0]),Y(l[1][1]),3,0,TAU);g.fill()}
+ for(const l of L)if(on(l[0])||step>=9)callout(X(l[1][0]),Y(l[1][1]),X(l[2][0]),Y(l[2][1]),l[3],on(l[0]),sz);if(false)
  for(const l of L)if(seen(l[0]))callout(X(l[1][0]),Y(l[1][1]),X(l[2][0]),Y(l[2][1]),l[3],on(l[0]),sz)}
 /* ---------- sights ---------- */
 function sights(cx,cy,r,mode,step){/* mode align: step 1 eye line, 2 centred, 3 line of white; picture: bull */
@@ -228,8 +231,8 @@ function sights(cx,cy,r,mode,step){/* mode align: step 1 eye line, 2 centred, 3 
  g.lineWidth=r*.16;g.strokeStyle='#2a2723';g.beginPath();g.arc(cx,cy,r+r*.08,0,TAU);g.stroke();
  const lw=step>=3||mode==='picture';
  if(lw){g.beginPath();g.arc(cx,cy,r*.76,0,TAU);g.setLineDash([4,5]);g.strokeStyle=RED;g.lineWidth=1.5;g.stroke();g.setLineDash([]);
-  if(r>70)callout(cx+r*.53,cy-r*.53,cx+r*1.15,cy-r*.95,'LINE OF WHITE',mode==='align',max(11,r*.11))}
- if(mode==='picture'&&r>70)callout(cx-r*.2,cy+r*.25,cx-r*1.2,cy+r*.95,"BULL CENTRED",true,max(11,r*.11))}
+  if(r>70)callout(cx+r*.53,cy-r*.53,cx+r*1.32,cy-r*1.05,'LINE OF WHITE',mode==='align',max(11,r*.11))}
+ if(mode==='picture'&&r>70)callout(cx-r*.2,cy+r*.25,cx-r*1.32,cy+r*1.05,"BULL CENTRED",true,max(11,r*.11))}
 function eyeLine(x0,y,len,step){const sz=max(11,len*.035),on=k=>step===k;
  g.beginPath();g.ellipse(x0,y,len*.03,len*.02,0,0,TAU);g.strokeStyle=CH;g.lineWidth=1.6;g.stroke();g.beginPath();g.arc(x0+len*.006,y,len*.008,0,TAU);g.fillStyle=CH;g.fill();
  const rs=x0+len*.22,fs=x0+len*.92;g.strokeStyle=CH;g.lineWidth=2;g.strokeRect(rs-3,y-len*.05,6,len*.1);g.strokeRect(fs-len*.03,y-len*.04,len*.06,len*.08);
@@ -285,7 +288,7 @@ function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillS
  else if(id==='prone'||id==='stable'){const k=min(pw/132,ph/50);overhead(px+pw/2,py+ph*.47,k,id==='prone'?0:s)}
  else if(id==='hold'){const k=min(pw/138,ph/58);side(px+pw/2,py+ph*.5,k,s)}
  else if(id==='align'){vis.centre+=((s>=2?1:0)-vis.centre)*(RM?1:.08);eyeLine(px+pw*.08,py+ph*.2,pw*.84,s);sights(px+pw*.5,py+ph*.62,min(pw,ph)*.22,'align',s)}
- else if(id==='picture'||id==='q1'){vis.centre=1;sights(px+pw*.5,py+ph*.5,min(pw,ph)*.3,'picture',3)}
+ else if(id==='picture'||id==='q1'){vis.centre=1;sights(px+pw*.5,py+ph*.48,min(pw,ph)*.25,'picture',3)}
  else if(id==='review'){rifleScene({...BASE,pose:1,bolt:1,pump:.16,catchOn:1,hl:'catch'})}
  else rifleScene(stateFor(id,s));
  g.restore();
