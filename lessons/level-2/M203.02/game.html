@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripple Effect</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M203.02, principles of leadership. Each team drops stones in a pond; right answers send ripples that make lily pads bloom. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a senior cadet hosting a quick review: upbeat and encouraging.
+   IDEA: the lesson's pond: influence spreads like ripples. Each team drops stones into its own pond.
+   PICTURE: one pond per team seen from above, ringed by eight lily pads; a right answer drops a stone whose ripples make the next pad bloom; a wrong answer sends out a murky ochre ring.
+   COLOUR and TYPE: deep pond teal, pale ripple mint, lily green, coral blooms, ochre for wrong answers. Barlow Condensed small capitals, Barlow for questions.
+   LAYOUT: question and answers on the left; the ponds on the right; on a phone the ponds sit between the question and the answers. */
+:root{--panel:#12363d;--inset:#0d2a30;--txt:#e9f7f2;--eng:#86a8a6;--ok:#8cc084;--amb:#ff8f6b;--no:#e0a85a;--edge:#cfeee6}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid #cfeee6;background:#0d2a30}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#0d2a30;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#a6d39e}.go:disabled{background:#3f6b70;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#174750;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#174750;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#0d2a30;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#174750;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#0d2a30}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#174750;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#0d2a30;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#3f6b70;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#174750}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M203.02 · Review game</p>
+ <h1>Ripple Effect</h1>
+ <p>Each team has a pond ringed with eight lily pads. Every right answer drops a stone, and the ripples make the next pad bloom. A wrong answer sends a murky ripple and costs a little. Most blooms wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Ponds</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Drop the first stone</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Play again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const DEEP='#0d2a30',MINT='#cfeee6',LILY='#8cc084',CORAL='#ff8f6b',MUD='#e0a85a',MUTE='#86a8a6';
+const sections=[
+ {name:'The principles of leadership',k:6,questions:[
+  ['Leadership is a demonstrable skill. What does that mean?',['It can be displayed and observed','Only adults can do it','It is something you are born with'],'Leadership can be displayed and observed, by you and by others.',0,'p1'],
+  ['Can leadership be learned?',['Yes, and it improves with practice','No, you have it or you don’t','Only by officers'],'Leadership can be learned, and the skills improve with practice.',0,'p2'],
+  ['Which is a principle of leadership?',['Leadership is influence','Leadership is rank','Leadership is being loud'],'The three: leadership is influence; influence can be positive or negative; leadership can create opportunities in life.',0,'p3'],
+  ['Who influences others?',['Everyone influences someone','Only famous people','Only leaders with a title'],'Everyone influences someone, and is influenced in turn.',0,'p4'],
+  ['Influence can be…',['Positive or negative','Only positive','Only negative'],'Some use influence to help others; some use it in a way that helps no one, including themselves.',0,'p5'],
+  ['Success in a leadership role may lead to…',['Greater opportunities: bigger challenges, more responsibility, rewards','Fewer chances to lead','Nothing at all'],'Success may lead to greater leadership opportunities.',0,'p6'],
+  ['Negative influence helps…',['No one, including the person using it','Only the person using it','The whole community'],'People who use influence negatively don’t help anyone, including themselves.',0,'p7']]},
+ {name:'Spot the principle',k:6,questions:[
+  ['A cadet’s calm example gets the whole section to stay focused. Which principle?',['Leadership is influence','Leadership can create opportunities','Influence is only negative'],'Their example influenced others: leadership is influence.',0,'s1'],
+  ['A cadet leads a small task well, and is given a bigger leadership job next time. Which principle?',['Leadership can create opportunities in life','Influence can be negative','Leadership is rank'],'Success may lead to greater opportunities, with more responsibility.',0,'s2'],
+  ['A popular student talks friends into skipping a community cleanup. What kind of influence is that?',['Negative','Positive','No influence'],'It helps no one, including themselves: negative influence.',0,'s3'],
+  ['Who influences you every day?',['Friends, family, teachers, newsmakers and athletes','Only your instructors','No one'],'People are influenced by those around them every day.',0,'s4'],
+  ['A cadet starts a recycling drive and others join in. What kind of influence is that?',['Positive','Negative','Neither'],'Using influence to help the community is positive influence.',0,'s5'],
+  ['How can you get better at leading?',['Practise: take the chances you get to lead','Wait until you are older','Avoid leadership roles'],'Leadership can be learned, and improves with practice.',0,'s6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each principle to an example.',pairs:[['Leadership is influence','Everyone influences someone'],['Positive influence','Helping your community'],['Negative influence','Helps no one, not even themselves'],['Leadership creates opportunities','Bigger challenges and more responsibility']],why:'The three principles of leadership.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Leadership can be displayed and observed',true],['Only adults can be leaders',false],['Everyone influences someone',true],['Influence is always positive',false],['Leadership skills improve with practice',true],['Success as a leader leads to fewer chances to lead',false],['Cadets get many chances to lead',true]],secs:25,why:'The principles of leadership.'})}];
+const PADS=8,STEP=100;let T=0;const fx=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(PADS,max(0,floor(n/STEP)))+' of '+PADS+' pads',scoreName:'Blooms',teamNames:['Pond A','Pond B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function ring(x,y,r,col,a){if(r<=0||a<=0)return;g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,r,r*.62,0,0,TAU);g.stroke();g.globalAlpha=1}
+function pad(x,y,r,k){g.save();g.translate(x,y);g.fillStyle=k>0?LILY:'rgba(140,192,132,.2)';g.beginPath();g.ellipse(0,0,r,r*.62,0,.25,TAU-.25);g.lineTo(0,0);g.closePath();g.fill();
+ if(k>0){for(let i=0;i<6;i++){const a=i/6*TAU;g.fillStyle=CORAL;g.beginPath();g.ellipse(cos(a)*r*.32*k,sin(a)*r*.2*k-r*.1,r*.28*k,r*.14*k,a,0,TAU);g.fill()}g.fillStyle='#ffd27a';g.beginPath();g.arc(0,-r*.1,r*.13*k,0,TAU);g.fill()}g.restore()}
+function pond(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(PADS,max(0,floor((G.teams[team]?.score||0)/STEP)));
+ g.fillStyle='#0a2227';g.fillRect(x,y,ww,hh);g.strokeStyle=active?CORAL:'#3f6b70';g.lineWidth=active?2.5:1.2;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.font='600 12px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?CORAL:MINT;const nar=ww<260;g.fillText((label+(active&&!nar?'  ·  your turn':'')).toUpperCase(),x+12,y+12);
+ g.textAlign='right';g.fillStyle=n===PADS?LILY:MUTE;g.fillText(n===PADS?(nar?'ALL':'ALL IN BLOOM'):n+' / '+PADS+(nar?'':' IN BLOOM'),x+ww-12,y+12);
+ const cx=x+ww/2,cy=y+hh*.55,R=min(ww*.4,(hh-40)*.62);
+ /* still water rings */for(let k=0;k<3;k++){const age=(T*.5+k/3)%1;ring(cx,cy,R*age*.9,MINT,(1-age)*.12)}
+ const evs=fx.filter(e=>e.team===team&&T-e.t<3);evs.forEach(e=>{const age=T-e.t;for(let k=0;k<3;k++){const r=(age-k*.25)*R*.55;if(r>0)ring(cx,cy,r,e.ok?MINT:MUD,clamp(1-age/3)*.8)}});
+ const last=fx.filter(e=>e.team===team&&e.ok).pop();
+ for(let i=0;i<PADS;i++){const a=-PI/2+i/PADS*TAU,px=cx+cos(a)*R,py=cy+sin(a)*R*.62;let k=i<n?1:0;if(i===n-1&&last&&T-last.t<3)k=clamp(((T-last.t)*.55-.8)*3);pad(px,py,max(10,R*.13),k)}
+ g.fillStyle='#081a1e';g.beginPath();g.ellipse(cx,cy,max(5,R*.06),max(3.5,R*.04),0,0,TAU);g.fill();g.strokeStyle=MINT;g.lineWidth=1;g.stroke()}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=DEEP;g.fillRect(0,0,w,h);
+ g.strokeStyle='rgba(207,238,230,.05)';g.lineWidth=1;for(let i=0;i<14;i++){const y=(i+.5)/14*h;g.beginPath();for(let x=0;x<=w;x+=24)g.lineTo(x,y+sin(x*.01+T*.4+i)*3);g.stroke()}
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12;if(n===2&&wide){const ph=(ah-gap)/2;G.teams.forEach((t,i)=>pond(ax,ay+i*(ph+gap),aw,ph,i,t.name,G.cur===i&&G.phase==='q'))}else if(n===2){const pw=(aw-gap)/2;G.teams.forEach((t,i)=>pond(ax+i*(pw+gap),ay,pw,ah,i,t.name,G.cur===i&&G.phase==='q'))}else pond(ax,ay,aw,ah,0,'Your pond',false)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

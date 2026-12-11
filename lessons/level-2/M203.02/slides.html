@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripples: Discuss the Principles of Leadership</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.02, discuss the principles of leadership. A still pond at dawn: leadership is influence, and influence spreads like ripples from a dropped stone. Three principles (leadership is influence; influence can be positive or negative; leadership can create opportunities in life), four true stories of youth who made a difference, and a group discussion.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a senior cadet talking to Level 2 cadets: warm, direct, encouraging.
+   IDEA: "It is like ripples in a pond" (Simon Jackson, in the guide). Influence starts small and spreads; each principle is a stone dropped in still water.
+   PICTURE: a deep pond seen from above at dawn; rings spread from each stone and reach lily pads that bloom (positive) or murky spots (negative); people, places and numbers sit on the pads.
+   COLOUR and TYPE: deep pond teal, pale ripple mint, lily green, coral for blooms, muddy ochre for negative influence. Barlow Condensed for headings and pad labels, Barlow for sentences.
+   LAYOUT: text on the left over dark water; the scene on the right; on a phone the scene sits on top. Small floating dots along the bottom are the navigation. */
+:root{--deep:#0d2a30;--mint:#cfeee6;--lily:#8cc084;--coral:#ff8f6b;--mud:#b39256;--mute:#86a8a6}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--mint);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:13vh;width:min(40vw,620px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--lily)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance;color:#fff}
+h1{font-size:clamp(64px,min(9vw,15vh),150px);text-transform:uppercase;letter-spacing:.02em}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+.col p.qt{font:italic 400 clamp(15px,min(1.4vw,2.5vh),20px)/1.35 Barlow,sans-serif;color:var(--mint);border-left:2px solid var(--coral);padding-left:.8em;margin-top:auto}
+b{font-weight:600;color:#fff}.c{color:var(--coral)}.m{color:var(--mud)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.2vh,14px);font-size:clamp(15px,min(1.4vw,2.5vh),21px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:.1em;top:.3em;width:.75em;height:.75em;border:2px solid var(--lily);border-radius:50%}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.12em/1.15 "Barlow Condensed",sans-serif;color:#fff}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--mute);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),30px)/1.1 "Barlow Condensed",sans-serif;color:#fff}
+.qc .q::before{content:counter(q) "  ";color:var(--coral)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.45vw,2.6vh),21px);color:var(--lily)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#pads{position:fixed;left:5vw;right:5vw;bottom:3.6vh;display:flex;gap:8px;z-index:5;align-items:center}
+#pads button{appearance:none;width:14px;height:14px;border:1.5px solid var(--mute);border-radius:50%;padding:0;background:none;cursor:pointer}
+#pads button.done{border-color:var(--lily);background:var(--lily)}#pads button.cur{border-color:var(--coral);background:var(--coral);transform:scale(1.3)}
+#pads button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:53vh;overflow:hidden}
+ .ls{font-size:clamp(13px,3.6vw,17px);gap:5px}
+ #pads{bottom:2.6vh;gap:6px}#pads button{width:11px;height:11px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M203.02 · 30 min</p><h1>Ripples</h1><p>Discuss the principles of leadership, and the young people who used them.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>A skill you can see</h2><p>Leadership is a <b>demonstrable skill</b>: it can be displayed and observed. It can be learned, and it improves with practice.</p><p class="s">The principles of leadership are the basics of leadership theory, and leadership is one of the three aims of the Cadet Program.</p></div></section>
+
+<section class="slide" data-id="p1"><div class="col"><p class="k">Part 1 · Principles of leadership · 5 min</p><h2>1. Leadership is influence</h2><p><b>Everyone influences someone.</b> Friends, family, teachers, newsmakers and athletes all influence the people around them every day.</p><p>And in turn, those same people are influenced.</p></div></section>
+<section class="slide" data-id="p2" data-steps="2"><div class="col"><p class="k">Part 1 · Principles of leadership</p><h2>2. Influence can be positive or negative</h2><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>Positive</strong>Many people use their influence to help their community, their school, their family and the world around them.</li>
+ <li data-s="2"><strong class="m">Negative</strong>Some use it in a negative way, and don't help anyone, including themselves.</li></ul></div></section>
+<section class="slide" data-id="p3" data-steps="3"><div class="col"><p class="k">Part 1 · Principles of leadership</p><h2>3. Leadership can create opportunities in life</h2><p>Leadership qualities are learned and practised. Cadets get many chances to lead, and success can lead to greater opportunities:</p><ul class="ls" data-steps="3"><li data-s="1">Bigger challenges</li><li data-s="2">More responsibility</li><li data-s="3">Rewards</li></ul><p class="s" style="margin-top:1em">Ask: what jobs do you know where leadership skills would help?</p></div></section>
+<section class="slide" data-id="q1"><div class="col"><ol class="qc">
+ <li><span class="q">Why is leadership a demonstrable skill?</span><div class="ans" data-s="1"><span>It can be displayed and observed, by you and by others.</span></div></li>
+ <li><span class="q">Name the three principles of leadership.</span><div class="ans" data-s="2"><span>Leadership is influence. Influence can be positive or negative. Leadership can create opportunities in life.</span></div></li>
+ <li><span class="q">Success in a leadership role may lead to what?</span><div class="ans" data-s="3"><span>Greater leadership opportunities, with bigger challenges, more responsibility, rewards, and so on.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="pick"><div class="col"><p class="k">Part 2 · Youth who made ripples · 10 min</p><h2>One story, read aloud</h2><p>Your instructor reads one of these true stories. Listen for the principles of leadership.</p><ul class="ls"><li><strong>Simon Jackson</strong>Vancouver: the Spirit bear</li><li><strong>Craig Kielburger</strong>Thornhill, Ontario: Free The Children</li><li><strong>The GreenKids</strong>Franconia, New Hampshire: a grade six environment group</li><li><strong>Melissa Poe</strong>Nashville: Kids For A Clean Environment</li></ul><p class="s" style="margin-top:.8em">Instructor: jump to your story with the dots below.</p></div></section>
+<section class="slide" data-id="simon" data-steps="4"><div class="col"><p class="k">Story · Simon Jackson</p><h2>Saving the Spirit bear</h2><ul class="ls" data-steps="4">
+ <li data-s="1">At seven, a trip to Yellowstone made him fascinated with bears. In grade two, a lemonade stand raised <b>$60</b> to protect grizzlies.</li>
+ <li data-s="2">He spoke at schools about the rare white Kermode, or Spirit, bear, whose rainforest loggers wanted.</li>
+ <li data-s="3">He persuaded <b>700 kids</b> to write to the BC government. In 1996 it got more letters about the Kermode bear than any other preservation issue.</li>
+ <li data-s="4">Support from tens of thousands of people helped protect <b>135 000 hectares</b>. Time magazine named him a Hero of the Planet in 2000.</li></ul>
+ <p class="qt">"It is like ripples in a pond. If I can get through to one person, that person will get to another."</p></div></section>
+<section class="slide" data-id="craig" data-steps="4"><div class="col"><p class="k">Story · Craig Kielburger</p><h2>Free The Children</h2><ul class="ls" data-steps="4">
+ <li data-s="1">At <b>12</b>, he was shocked to learn of the murder of a child labourer who became a child rights activist. He started Free The Children with a small group of classmates.</li>
+ <li data-s="2">It grew into the world's largest network of children helping children through education.</li>
+ <li data-s="3">It built more than <b>450 primary schools</b>, giving daily education to more than 40 000 children, and earned three Nobel Peace Prize nominations.</li>
+ <li data-s="4">In 1999 he co-founded Leaders Today, which reached more than <b>350 000 youth</b> a year.</li></ul>
+ <p class="qt">The guide's lesson from his story: no one is ever too young to make a difference.</p></div></section>
+<section class="slide" data-id="green" data-steps="4"><div class="col"><p class="k">Story · The GreenKids</p><h2>For kids, by kids</h2><ul class="ls" data-steps="4">
+ <li data-s="1">In 1990 and 1991, <b>grade six</b> students in Franconia, New Hampshire, saw there were few children's environment projects in New England.</li>
+ <li data-s="2">Their goals: start the group, write a book, publish newsletters, promote recycling, and show that adults will listen to kids who present their ideas well.</li>
+ <li data-s="3">They met every goal but one: publishing the book. Parts of their newsletter appeared in the New Hampshire Wildlife Federation's newsletter, and they helped other schools start groups.</li>
+ <li data-s="4">The <b>second generation</b> carried on: the newsletter, school recycling, trees for younger students, community cleanups, and funds for the book.</li></ul></div></section>
+<section class="slide" data-id="face" data-steps="4"><div class="col"><p class="k">Story · Melissa Poe</p><h2>Kids For A Clean Environment</h2><ul class="ls" data-steps="4">
+ <li data-s="1">In 1989, in <b>grade four</b> in Nashville, she wrote to the President of the United States about the environment.</li>
+ <li data-s="2">Not happy with the reply, she acted on her own: she wrote her way onto NBC's Today show, and <b>250 billboards</b> showed her letter.</li>
+ <li data-s="3">Her club grew from <b>6</b> members to more than <b>200 000</b> in three years. Its newsletter reached 2 million.</li>
+ <li data-s="4">She started tree-planting with Save-A-Tree in 1992, and designed an International Kid's Earth Flag in 1993.</li></ul></div></section>
+<section class="slide" data-id="q2"><div class="col"><ol class="qc">
+ <li><span class="q">How do you feel about the people in the story?</span><div class="ans" data-s="1"><span>Answers will vary.</span></div></li>
+ <li><span class="q">Were they using the principles of leadership?</span><div class="ans" data-s="2"><span>Answers will vary.</span></div></li>
+ <li><span class="q">How were the principles used?</span><div class="ans" data-s="3"><span>Answers will vary.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="talk"><div class="col"><p class="k">Part 3 · Group discussion · 10 min</p><h2>Peer leaders near you</h2><p class="s">Sit in a circle. Listen respectfully, one speaker at a time, disagree with ideas, not people. You can pass.</p><ul class="ls" style="margin-top:.4em"><li>What could count as being a positive influence in your community?</li><li>When have your peers used their influence to help the environment or the community?</li><li>When have you?</li><li>What could youth your age do in your community to be a positive influence?</li></ul></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="k">Closing</p><h2>You're never too young to make ripples</h2><p>You'll have many chances to lead in cadets. Use the principles of leadership in your own style, and use your influence in a positive way.</p></div></section>
+
+<nav id="pads" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const DEEP='#0d2a30',MINT='#cfeee6',LILY='#8cc084',CORAL='#ff8f6b',MUD='#b39256',MUTE='#86a8a6';
+/* scenes: c = stones [x,y,label,neg]; n = pads [stone, angle deg, radius, label, step] */
+const S={
+ title:{c:[[.5,.5,'']],n:[]},
+ why:{c:[[.5,.5,'Leadership']],n:[[0,-120,26,'Displayed',0],[0,-30,30,'Observed',0],[0,60,28,'Learned',0],[0,150,32,'Improves with practice',0]]},
+ p1:{c:[[.5,.5,'You']],n:[[0,-90,30,'Friends',0],[0,-18,34,'Family',0],[0,54,30,'Teachers',0],[0,126,36,'Newsmakers',0],[0,198,32,'Athletes',0]],back:1},
+ p2:{c:[[.42,.36,'Positive'],[.62,.74,'Negative',1]],n:[[0,-80,22,'Community',1],[0,-10,24,'School',1],[0,60,22,'Family',1],[0,120,23,'The world',1],[1,-10,20,'No one helped',2],[1,100,22,'Not even themselves',2]]},
+ p3:{c:[[.5,.56,'Lead']],rings:[['Bigger challenges',18,1],['More responsibility',30,2],['Rewards',42,3]],n:[]},
+ q1:{c:[[.3,.35,''],[.65,.6,''],[.45,.8,'']],n:[]},
+ pick:{c:[[.25,.3,'Simon'],[.72,.28,'Craig'],[.28,.74,'GreenKids'],[.72,.72,'Melissa']],n:[]},
+ simon:{c:[[.42,.46,'Simon Jackson']],n:[[0,-100,20,'$60 lemonade stand',1],[0,-15,26,'Talks at schools',2],[0,40,32,'700 kids write letters',3],[0,120,40,'135 000 ha',4]]},
+ craig:{c:[[.42,.46,'Craig Kielburger']],n:[[0,-100,20,'Age 12',1],[0,-15,26,'Children helping children',2],[0,40,32,'450+ schools',3],[0,120,40,'Leaders Today',4]]},
+ green:{c:[[.42,.46,'GreenKids']],n:[[0,-100,20,'Grade six',1],[0,-15,26,'Goals set',2],[0,40,32,'Newsletter shared',3],[0,120,40,'Next class',4]]},
+ face:{c:[[.42,.46,'Melissa Poe']],n:[[0,-100,20,'Letter to the President',1],[0,-15,26,'250 billboards',2],[0,40,32,'200 000 members',3],[0,120,40,'Save-A-Tree',4]]},
+ q2:{c:[[.4,.4,''],[.62,.66,'']],n:[]},
+ talk:{c:[[.5,.5,'']],n:[[0,-90,28,'',0],[0,-18,28,'',0],[0,54,28,'',0],[0,126,28,'',0],[0,198,28,'',0]],back:1},
+ end:{c:[[.25,.25,''],[.7,.3,''],[.5,.55,''],[.3,.78,''],[.75,.78,'']],n:[[2,-60,26,'',0],[2,40,24,'',0],[2,150,28,'',0],[0,90,18,'',0],[4,-120,18,'',0]],many:1}};
+let T=0,E=0,last=-1,lastStep=-1,stepT=0;
+function box(){return wide?{x:w*.48,y:h*.04,w:w*.5,h:h*.84}:{x:w*.02,y:h*.02,w:w*.96,h:h*.38}}
+function ring(x,y,r,col,a){if(r<=0||a<=0)return;g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,r,r*.62,0,0,TAU);g.stroke();g.globalAlpha=1}
+function lab(x,y,t,col,sz,al='center'){g.font=`600 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t.toUpperCase()).width,L=al==='left'?x:al==='right'?x-tw:x-tw/2,sh=min(0,w-6-(L+tw))+max(0,6-L);x+=sh;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t.toUpperCase(),x,y)}
+function pad(x,y,r,k,neg){g.save();g.translate(x,y);if(neg){g.globalAlpha=.35+k*.5;g.fillStyle=MUD;g.beginPath();g.ellipse(0,0,r,r*.62,0,0,TAU);g.fill();g.restore();return}
+ g.fillStyle=k>0?LILY:'rgba(140,192,132,.18)';g.beginPath();g.ellipse(0,0,r,r*.62,0,.25,TAU-.25);g.lineTo(0,0);g.closePath();g.fill();
+ if(k>0){for(let i=0;i<6;i++){const a=i/6*TAU;g.fillStyle=CORAL;g.beginPath();g.ellipse(cos(a)*r*.32*k,sin(a)*r*.2*k-r*.1,r*.28*k,r*.14*k,a,0,TAU);g.fill()}g.fillStyle='#ffd27a';g.beginPath();g.arc(0,-r*.1,r*.13*k,0,TAU);g.fill()}g.restore()}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ E=RM?99:T-Deck.t0;const SE=RM?99:T-stepT;
+ const grd=g.createRadialGradient(w*.7,h*.4,0,w*.7,h*.4,max(w,h));grd.addColorStop(0,'#14404a');grd.addColorStop(1,DEEP);g.fillStyle=grd;g.fillRect(0,0,w,h);
+ /* faint surface shimmer */g.strokeStyle='rgba(207,238,230,.05)';g.lineWidth=1;for(let i=0;i<14;i++){const y=(i+.5)/14*h;g.beginPath();for(let x=0;x<=w;x+=24)g.lineTo(x,y+sin(x*.01+T*.4+i)*3);g.stroke()}
+ const sc=S[ids[Deck.i]]||S.title,B=box(),u=min(B.w,B.h*1.25)/100,SP=u*16,step=Deck.step;
+ const C=sc.c.map(([x,y,l,neg])=>({x:B.x+B.w*(wide?x:.5+(x-.5)*.7),y:B.y+B.h*y,l,neg}));
+ /* ripples: each stone sends a ring every 2.4 s */
+ C.forEach((c,ci)=>{if(sc.c.length>1&&!sc.many&&ids[Deck.i]==='p2'&&((c.neg&&step<2)||(!c.neg&&step<1)))return;const per=2.4,off=ci*.7;for(let k=0;k<5;k++){const age=((E+off)%per)+k*per;const r=age*SP;ring(c.x,c.y,r,c.neg?MUD:MINT,clamp(1-r/(u*70))*.6)}
+  g.fillStyle=c.neg?'#4a3d22':'#081a1e';g.beginPath();g.ellipse(c.x,c.y,u*2.2,u*1.5,0,0,TAU);g.fill();g.strokeStyle=c.neg?MUD:MINT;g.lineWidth=1.2;g.stroke();
+  if(c.l)lab(c.x,c.y-u*5,c.l,c.neg?MUD:'#fff',max(13,u*3.2))});
+ /* nested opportunity rings */(sc.rings||[]).forEach(([t,r,s])=>{const c=C[0];if(step<s)return;const k=s===step?clamp(SE*SP/(r*u)):1;ring(c.x,c.y,r*u*k,LILY,.9);if(k>=1)lab(c.x,c.y-r*u*.62-u*2,t,s===step?CORAL:LILY,max(13,u*3))});
+ /* pads */sc.n.forEach(([ci,ang,r,t,s])=>{const c=C[ci];if(!c)return;const a=ang*PI/180,x=c.x+cos(a)*r*u,y=c.y+sin(a)*r*u*.62;
+  const shown=s<=step;const reach=s===0?E:SE;const k=shown?(s<step?1:clamp((reach*SP-r*u)/(u*6))):0;
+  pad(x,y,u*4.2,k,c.neg);
+  if(sc.back&&k>0){const age=(E*1.2+ci+ang)%2.6;ring(x,y,age*u*6,LILY,clamp(1-age/2.6)*.5)}
+  if(t){const right=cos(a)>=-.2,col=k>=1&&s===step&&s>0?CORAL:k>0?'#fff':MUTE,sz=max(12,u*2.5);g.font=`600 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t.toUpperCase()).width,lx=x+(right?u*5.4:-u*5.4);if(right?lx+tw>w-6:lx-tw<6)lab(x,y+u*3+sz*.8,t,col,sz);else lab(lx,y,t,col,sz,right?'left':'right')}});
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('pads');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
