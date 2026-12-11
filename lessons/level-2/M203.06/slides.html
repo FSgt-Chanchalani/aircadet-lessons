@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M203.06 Employ Problem Solving</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.06, employ problem solving. A river crossing: a team of cadets reaches a river and works through the eight steps of logical analysis (confirm the task, identify the problems, the critical factor, alternate solutions, compare, best solution, implement, evaluate), builds a rope bridge plank by plank, walks across, then meets a new river, the squadron recycling program, and talks it through around a campfire.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an expedition leader at the river bank: calm, practical, one step at a time.
+   IDEA: a problem is a river the team must cross. Logical analysis is how they get over it: confirm the task, find the problems, name the critical factor (the gap), think up ways across, compare them, pick one, build it, and look back once across.
+   PICTURE: a side view of a forest river at dawn. The camera follows the team as it walks up, the water always runs, clouds drift; tags, ghost options and ticks appear in the picture with each step; the rope bridge is built plank by plank and the team walks over; then a new river (the recycling program) and a campfire circle for the discussion; sunset at the end.
+   COLOUR and TYPE: dawn paper sky, pine green banks, river blue, rope tan, safety orange for key words. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: notes on the left; the scene in a framed window on the right; on a phone the scene is on top. Navigation is a row of planks. */
+:root{--sky:#eef1ea;--pine:#2f5a46;--ink:#1f2a2a;--river:#3d7fa6;--orange:#d9631e;--mute:#64706d}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--pine)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.45em;width:.85em;height:.32em;background:#b58a55}
+.ls li.in::before{background:var(--orange)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--orange)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:var(--pine)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--orange);font-size:1.08em}
+#planks{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#planks button{appearance:none;width:18px;height:7px;border:0;padding:0;background:#cfd5cc;cursor:pointer}
+#planks button.done{background:#b58a55}#planks button.cur{background:var(--orange)}
+#planks button:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#planks{bottom:2.6vh;gap:3px}#planks button{width:12px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M203.06 · 60 min</p><h1 class="lt">Employ Problem Solving</h1><p>A method to get your team <b>across</b> a problem.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>A quality of leadership</h2><p>Problem solving is a <b>quality of leadership</b>.</p><p>As you lead peers you'll use it more. <b>Tools</b> make it easier.</p></div></section>
+
+<section class="slide" data-id="problem" data-steps="2"><div class="col"><p class="k">Part 1 · Problem solving · 20 min</p><h2>What is a problem?</h2><ul class="ls" data-steps="2">
+ <li data-s="1">A <b>doubtful or difficult matter</b> requiring a solution.</li>
+ <li data-s="2"><strong>Trial and error</strong>Fine with <b>lots of time</b> and outcomes that <b>aren't serious</b>.</li></ul></div></section>
+<section class="slide" data-id="logical"><div class="col"><p class="k">Part 1 · A process</p><h2>Logical analysis</h2><p>Use it when there's <b>time to consider all options</b>.</p><p>Assigned a task? Follow <b>all the steps</b>.</p><p>A problem just comes up? Start at <b>step 2</b>.</p></div></section>
+<section class="slide" data-id="sA" data-steps="3"><div class="col"><p class="k">Part 1 · Steps 1 to 3</p><h2>Size it up</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>1. Confirm the task</strong>Understand the problem and the <b>aim</b> of whoever assigned it.</li>
+ <li data-s="2"><strong>2. Identify the problems</strong>Break it into its <b>parts</b>: this, then this.</li>
+ <li data-s="3"><strong>3. Determine the critical factor</strong>The <b>one problem</b> all the others depend on.</li></ul></div></section>
+<section class="slide" data-id="sB" data-steps="2"><div class="col"><p class="k">Part 1 · Steps 4 and 5</p><h2>Ways across</h2><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>4. Develop alternate solutions</strong>As <b>many</b> as time allows, from the whole team.</li>
+ <li data-s="2"><strong>5. Compare alternatives</strong>Ask questions to find the <b>best</b> one.</li></ul></div></section>
+<section class="slide" data-id="cmp" data-steps="5"><div class="col"><p class="k">Part 1 · Step 5 · Compare</p><h2>Which one is…</h2><ul class="ls" data-steps="5">
+ <li data-s="1">the <b>simplest</b>?</li>
+ <li data-s="2">the <b>safest</b>? Worst outcome? Dangers?</li>
+ <li data-s="3">the most <b>flexible</b>?</li>
+ <li data-s="4">the most <b>economical</b> with resources?</li>
+ <li data-s="5">solving the <b>critical factor</b> and all other problems?</li></ul></div></section>
+<section class="slide" data-id="sC" data-steps="3"><div class="col"><p class="k">Part 1 · Steps 6 to 8</p><h2>Build it, cross it</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>6. Determine the best solution</strong>The team <b>chooses</b>.</li>
+ <li data-s="2"><strong>7. Implement the solution</strong>Make a <b>plan</b>. Not working? Try <b>another</b> alternative.</li>
+ <li data-s="3"><strong>8. Evaluate</strong>The <b>plan</b> and the <b>implementation</b>, once solved.</li></ul></div></section>
+<section class="slide" data-id="ev" data-steps="4"><div class="col"><p class="k">Part 1 · Step 8 · Evaluate</p><h2>Look back</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Was the solution a <b>good one</b>?</li>
+ <li data-s="2">Was the plan a <b>success</b>?</li>
+ <li data-s="3">How can we <b>improve</b> next time?</li>
+ <li data-s="4">What <b>lessons</b> were learned?</li></ul></div></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">What is a problem?</span><div class="ans" data-s="1"><span>A <b>doubtful or difficult matter</b> requiring a solution.</span></div></li>
+ <li><span class="q">The steps in logical analysis?</span><div class="ans" data-s="2"><span>Confirm task, identify problems, critical factor, alternatives, compare, best solution, implement, evaluate.</span></div></li>
+ <li><span class="q">Questions to evaluate?</span><div class="ans" data-s="3"><span>Good solution? Plan a success? Improve? <b>Lessons</b> learned?</span></div></li></ol></div></section>
+
+<section class="slide" data-id="act"><div class="col"><p class="k">Part 2 · Writing activity · 10 min</p><h2>Your problem</h2><p>Cadets start a <b>recycling program</b> at the squadron.</p><p>Write all the steps in point form. List at least <b>three solutions</b>.</p></div></section>
+<section class="slide" data-id="disc" data-steps="4"><div class="col"><p class="k">Part 3 · Group discussion · 20 min</p><h2>Share your solutions</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Sit in a <b>circle</b>.</li>
+ <li data-s="2">Listen; <b>don't interrupt</b>; one at a time.</li>
+ <li data-s="3">Disagree with <b>ideas</b>, not people.</li>
+ <li data-s="4">You may <b>pass</b>.</li></ul></div></section>
+<section class="slide" data-id="dq" data-steps="4"><div class="col"><p class="k">Part 3 · Talk it through</p><h2>Explain your choices</h2><ul class="ls" data-steps="4">
+ <li data-s="1">The <b>problem</b>? The <b>critical factor</b>?</li>
+ <li data-s="2">Your <b>alternatives</b>? How did you compare them?</li>
+ <li data-s="3">Which did you <b>choose</b>, and why?</li>
+ <li data-s="4">Your <b>plan</b>? How would you <b>evaluate</b> it?</li></ul></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="k">Closing</p><h2>Practise it</h2><p>Learning to solve problems is a <b>quality of leadership</b>.</p><p>Know a technique, and <b>use it</b> with your peers.</p></div></section>
+
+<nav id="planks" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp,sqrt}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#1f2a2a',PINE='#2f5a46',RIV='#3d7fa6',ORG='#d9631e',ROPE='#b58a55',SKY='#eef1ea';
+/* world: river 1 from X=0 to 24, river 2 from 110 to 134, campfire at 64 */
+const R1=[0,24],R2=[110,134],FIRE=64;
+/* camera per slide: centre X and view width */
+const CAM={title:[-34,70],why:[-14,62],problem:[11,50],logical:[11,50],sA:[11,50],sB:[11,50],cmp:[11,50],sC:[11,50],ev:[22,54],q1:[22,54],act:[112,60],disc:[FIRE,50],dq:[FIRE,50],end:[16,64]};
+const team=[0,1,2,3,4].map(i=>({x:-70-i*4,y:0,ph:random()*6,sit:0}));
+const COLS=['#24426b','#2c4f7c','#24426b','#2c4f7c','#24426b'];
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1,camX=-34,camW=70,bridge=0,sunset=0,fire=0;
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){const jump=last<0||abs(Deck.i-last)>1;last=Deck.i;lastStep=-1;if(jump){const id0=ids[Deck.i];[camX,camW]=CAM[id0];const tg=teamTargets(id0,9,9);bridge=ids.indexOf(id0)>ids.indexOf('sC')?1:0;team.forEach((m,i)=>{m.x=tg[i][0];m.sit=tg[i][1]?1:0})}}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const id=ids[Deck.i],st=Deck.step,SE=RM?9:T-stepT,K=r=>RM?1:1-exp(-dt*r);
+ const [tcx,tcw]=CAM[id];camX+=(tcx-camX)*K(1.3);camW+=(tcw-camW)*K(1.3);
+ const order=ids.indexOf(id),after=n=>order>ids.indexOf(n);
+ /* the bridge: built on step 7 */const bT=after('sC')||(id==='sC'&&st>=2)?1:0;if(bT>bridge)bridge=min(1,bridge+dt*(RM?99:.45));else bridge=bT;
+ sunset+=((id==='end'?1:0)-sunset)*K(.7);fire+=(((id==='disc'||id==='dq')?1:0)-fire)*K(2);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=SKY;g.fillRect(0,0,w,h);
+ const B=wide?{x:w*.45,y:h*.07,w:w*.51,h:h*.8}:{x:w*.03,y:h*.03,w:w*.94,h:h*.4};const k=B.w/camW,X=x=>B.x+B.w/2+(x-camX)*k,gy=B.y+B.h*.62,wy=B.y+B.h*.8,U=k;
+ g.save();g.beginPath();g.rect(B.x,B.y,B.w,B.h);g.clip();
+ /* sky: dawn to sunset */const sg=g.createLinearGradient(0,B.y,0,gy);sg.addColorStop(0,`rgb(${mix(206,64,sunset)|0},${mix(225,60,sunset)|0},${mix(232,98,sunset)|0})`);sg.addColorStop(1,`rgb(${mix(246,240,sunset)|0},${mix(238,150,sunset)|0},${mix(220,90,sunset)|0})`);g.fillStyle=sg;g.fillRect(B.x,B.y,B.w,B.h);
+ g.fillStyle=`rgba(255,${mix(236,160,sunset)|0},${mix(190,90,sunset)|0},.9)`;g.beginPath();g.arc(B.x+B.w*mix(.78,.3,sunset),mix(B.y+B.h*.2,gy-B.h*.04,sunset),B.h*.06,0,TAU);g.fill();
+ /* clouds drift */g.fillStyle='rgba(255,255,255,.75)';for(let c=0;c<4;c++){const cx=B.x+((c*.31+T*.008+(camX*.002))%1.2-.1)*B.w,cy=B.y+B.h*(.1+c%2*.08);g.beginPath();g.ellipse(cx,cy,B.w*.06,B.h*.025,0,0,TAU);g.ellipse(cx+B.w*.04,cy-B.h*.015,B.w*.04,B.h*.025,0,0,TAU);g.fill()}
+ /* far hills and pines (parallax) */g.fillStyle=`rgb(${mix(160,90,sunset)|0},${mix(186,80,sunset)|0},${mix(170,100,sunset)|0})`;g.beginPath();g.moveTo(B.x,gy);for(let x=0;x<=B.w;x+=8){const wx=(x+camX*k*.25)/B.w;g.lineTo(B.x+x,gy-B.h*(.12+.05*sin(wx*5)+.03*sin(wx*13)))}g.lineTo(B.x+B.w,gy);g.fill();
+ g.fillStyle=`rgb(${mix(88,50,sunset)|0},${mix(128,70,sunset)|0},${mix(104,70,sunset)|0})`;for(let p=-40;p<60;p++){const px=B.x+((p*37-camX*k*.5)%(B.w+80)+B.w+80)%(B.w+80)-40,ph=B.h*(.07+.03*abs(sin(p*1.7)));g.beginPath();g.moveTo(px,gy-ph);g.lineTo(px-ph*.3,gy);g.lineTo(px+ph*.3,gy);g.fill()}
+ /* canyon walls behind the river */{const cg=g.createLinearGradient(0,gy,0,wy);cg.addColorStop(0,'#5d6b5f');cg.addColorStop(1,'#43514a');g.fillStyle=cg;g.fillRect(B.x,gy,B.w,wy-gy);g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;for(let r=1;r<5;r++){g.beginPath();g.moveTo(B.x,gy+(wy-gy)*r/5);for(let x=0;x<=B.w;x+=20)g.lineTo(B.x+x,gy+(wy-gy)*r/5+3*sin(x*.05+r+camX*.2));g.stroke()}}
+ /* water */const wg=g.createLinearGradient(0,wy,0,B.y+B.h);wg.addColorStop(0,'#5b9cc0');wg.addColorStop(1,'#2d6688');g.fillStyle=wg;g.fillRect(B.x,wy,B.w,B.h);
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;for(let r=0;r<14;r++){const yy=wy+((r*.37)%1)*(B.y+B.h-wy)*.9+6,sp=40+r%3*20,xx=((r*97+T*sp)%(B.w+60))-30;g.beginPath();g.moveTo(B.x+xx,yy);g.lineTo(B.x+xx+B.w*.04,yy);g.stroke()}
+ /* ground: banks with cliffs at the rivers */g.fillStyle=PINE;const bank=(a,b)=>{const x1=X(a),x2=X(b);if(x2<B.x||x1>B.x+B.w)return;g.fillRect(x1,gy,x2-x1,B.h);g.fillStyle='#24473a';g.fillRect(x1,gy+U*.8,x2-x1,B.h);g.fillStyle='#3d7058';g.fillRect(x1,gy,x2-x1,U*.8);g.fillStyle=PINE};
+ bank(-300,R1[0]);bank(R1[1],R2[0]);bank(R2[1],400);
+ /* the recycling bin across river 2 */{const bx=X(R2[1]+8);g.fillStyle='#2e8b57';g.fillRect(bx-U*2,gy-U*5,U*4,U*5);g.fillStyle='#246b44';g.fillRect(bx-U*2.3,gy-U*5.6,U*4.6,U*.8);g.strokeStyle='#fff';g.lineWidth=max(1.5,U*.3);g.beginPath();for(let a=0;a<3;a++){const an=-PI/2+a*TAU/3;g.lineTo(bx+cos(an)*U*1.2,gy-U*2.6+sin(an)*U*1.2)}g.closePath();g.stroke()}
+ /* campfire */{const fx=X(FIRE);g.fillStyle='#5a3b26';g.fillRect(fx-U*2,gy-U*.6,U*4,U*.6);if(fire>.02){for(let f=0;f<3;f++){const fh=U*(2.4+.7*sin(T*9+f*2))*fire;g.fillStyle=['#f2a23a','#e0621e','#ffd56b'][f];g.beginPath();g.moveTo(fx-U*(1.2-f*.3),gy-U*.6);g.quadraticCurveTo(fx+U*(f-1)*.4,gy-U*.6-fh*1.3,fx+U*(1.2-f*.3),gy-U*.6);g.fill()}
+  const gl=g.createRadialGradient(fx,gy-U,0,fx,gy-U,U*9);gl.addColorStop(0,`rgba(255,190,90,${.35*fire})`);gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(fx-U*9,gy-U*10,U*18,U*18)}}
+ /* the task flag on the far bank of river 1 */const flagOn=(id==='sA'&&st>=1)||['sB','cmp','sC','ev','q1'].includes(id);if(flagOn){const fx=X(R1[1]+5);g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(fx,gy);g.lineTo(fx,gy-U*9);g.stroke();g.fillStyle=ORG;g.beginPath();g.moveTo(fx,gy-U*9);g.quadraticCurveTo(fx+U*2.5,gy-U*8.4+sin(T*4)*U*.4,fx+U*5,gy-U*8);g.lineTo(fx,gy-U*6.5);g.fill()}
+ /* alternatives: raft, wade, rope bridge (ghosts) */const alt=(id==='sB'&&st>=1)||id==='cmp'||(id==='sC'&&st<2);
+ if(alt){const a=id==='sC'?.35:clamp(SE*2);g.globalAlpha=a;const rx=X(5)+sin(T)*U*.6;g.fillStyle='#8a6a45';g.fillRect(rx-U*3,wy-U*.6,U*6,U*1);g.setLineDash([U*.8,U*.6]);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(X(R1[0]),wy+U*.8);g.quadraticCurveTo(X(17),wy+U*4,X(R1[1]),wy+U*.8);g.stroke();
+  g.strokeStyle=INK;g.beginPath();g.moveTo(X(R1[0]),gy);g.quadraticCurveTo(X(12),gy+U*3,X(R1[1]),gy);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+  if(id!=='sC'){const fs=clamp(U*1.8,11,18);tag('RAFT',X(5),wy+U*3.2,fs,'#fff',RIV);tag('WADE',X(17),wy+U*6.2,fs,'#fff',RIV);tag('ROPE BRIDGE',X(12),gy+U*5.4,fs,'#fff',INK);
+   if(id==='cmp'&&st>=1){const M=[['✓','–','–'],['–','✗','✓'],['–','–','✓'],['–','–','✓'],['–','✗','✓']][st-1];[[X(5)+U*3.6,wy+U*3.2],[X(17)+U*4,wy+U*6.2],[X(12)+U*7.6,gy+U*5.4]].forEach(([x,y],j)=>{const c=M[j],kk=clamp((SE-.2-j*.25)*4);g.globalAlpha=kk;g.fillStyle=c==='✓'?'#2e8b57':c==='✗'?'#c0392b':'#8a948f';g.fillRect(x-U*1.3,y-U*1.3,U*2.6,U*2.6);g.fillStyle='#fff';g.font=`700 ${U*2}px Barlow,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x,y+U*.1);g.globalAlpha=1})}}}
+ /* the rope bridge, plank by plank */const sag=x=>U*3*sin(PI*clamp((x-R1[0])/(R1[1]-R1[0])));
+ if(bridge>0){const n=16,shown=bridge*n;g.strokeStyle='#7a5a36';g.lineWidth=max(1.5,U*.25);for(const off of [0,-U*3.4]){g.beginPath();for(let i=0;i<=40;i++){const x=mix(R1[0],R1[1],i/40*min(1,bridge*1.15));g.lineTo(X(x),gy+sag(x)+off)}g.stroke()}
+  for(let i=0;i<n;i++){if(i>shown)break;const x=mix(R1[0],R1[1],(i+.5)/n),kk=clamp(shown-i);g.fillStyle=ROPE;g.fillRect(X(x)-U*.6,gy+sag(x)-U*.3-(1-kk)*U*4,U*1.2,U*.7);g.strokeStyle='#7a5a36';g.lineWidth=1;g.beginPath();g.moveTo(X(x),gy+sag(x));g.lineTo(X(x),gy+sag(x)-U*3.4);g.stroke()}
+  g.fillStyle='#5a3b26';[R1[0]-.8,R1[1]+.8].forEach(x=>g.fillRect(X(x)-U*.5,gy-U*4,U*1,U*4))}
+ /* problem tags */if(id==='sA'&&st>=2){const crit=st>=3,fs=clamp(U*1.8,11,18);tag('FAST CURRENT',X(12),wy+U*5,fs,'#fff',crit?'rgba(61,127,166,.5)':RIV);tag('HEAVY GEAR',X(-9),gy-U*12,fs,'#fff',crit?'rgba(31,42,42,.35)':INK);
+  if(crit){g.strokeStyle=ORG;g.lineWidth=3;g.beginPath();g.moveTo(X(R1[0]),gy+U*2);g.lineTo(X(R1[0]),gy+U*3);g.lineTo(X(R1[1]),gy+U*3);g.lineTo(X(R1[1]),gy+U*2);g.stroke();tag('THE GAP',X(12),gy+U*1.2+U*sin(T*3)*.3,fs*1.15,'#fff',ORG)}else tag('NO WAY ACROSS',X(12),gy+U*2.2,fs,'#fff',INK)}
+ /* trial and error: a stone thrown, splash, again */if(id==='problem'&&st>=2){const c=((T-stepT)%2.2)/1.2,sx=X(-3),ex=X(9);if(c<1){g.fillStyle='#777';g.beginPath();g.arc(mix(sx,ex,c),gy-U*6-sin(c*PI)*U*8+c*(wy-gy+U*6),U*.5,0,TAU);g.fill()}else{const r=(c-1)*U*8;g.strokeStyle=`rgba(255,255,255,${1-(c-1)/.83})`;g.lineWidth=2;g.beginPath();g.ellipse(ex,wy+U*.5,r,r*.25,0,0,TAU);g.stroke()}}
+ /* the team */const tgt=teamTargets(id,st,SE);team.forEach((m,i)=>{const tx=tgt[i][0];const dx=tx-m.x,sp=7*dt*(RM?99:1);const mv=abs(dx)>.05;m.x+=clamp(dx,-sp,sp);m.sit+=((tgt[i][1]?1:0)-m.sit)*K(4);
+  const onB=m.x>R1[0]&&m.x<R1[1],yy=gy+(onB&&bridge>=1?sag(m.x):0);person(X(m.x),yy,U,COLS[i],mv?T*9+m.ph:0,m.sit,i===0)});
+ /* banner */const lab=banner(id,st);if(lab){const kk=clamp(SE*2.5);let fs=clamp(U*2.6,15,32);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;let tw=g.measureText(lab).width;if(tw>B.w*.86){fs*=B.w*.86/tw;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;tw=g.measureText(lab).width}g.globalAlpha=kk;g.fillStyle=INK;g.fillRect(B.x+B.w/2-tw/2-fs*.5,B.y+B.h*.05,tw+fs,fs*1.6);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,B.x+B.w/2,B.y+B.h*.05+fs*.82);g.globalAlpha=1}
+ g.restore();g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(B.x+1,B.y+1,B.w-2,B.h-2);
+ requestAnimationFrame(frame)}
+function tag(t,x,y,fs,fg,bg){g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t).width;g.fillStyle=bg;g.fillRect(x-tw/2-fs*.4,y-fs*.7,tw+fs*.8,fs*1.4);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+fs*.05)}
+function person(x,y,U,col,ph,sit,lead){const s=U*.95,leg=sin(ph)*s*.9*(1-sit),hy=y-s*(6.2-sit*2);g.strokeStyle='#2b2b2b';g.lineWidth=max(2,s*.55);g.lineCap='round';
+ if(sit<.5){g.beginPath();g.moveTo(x,y-s*2.8);g.lineTo(x+leg,y);g.moveTo(x,y-s*2.8);g.lineTo(x-leg,y);g.stroke()}else{g.beginPath();g.moveTo(x,y-s*.9);g.lineTo(x+s*1.4,y-s*.9);g.lineTo(x+s*1.6,y);g.stroke()}
+ g.fillStyle=col;g.fillRect(x-s*.9,hy+s*.9,s*1.8,s*2.6);g.fillStyle='#e7b893';g.beginPath();g.arc(x,hy,s*.85,0,TAU);g.fill();g.fillStyle='#1c2c4a';g.fillRect(x-s*.95,hy-s*.95,s*1.9,s*.55);if(lead){g.fillStyle=ORG;g.fillRect(x-s*.9,hy+s*1.5,s*1.8,s*.35)}g.lineCap='butt'}
+function teamTargets(id,st,SE){const line=(x0,gap=2.6)=>[0,1,2,3,4].map(i=>[x0-i*gap,0]);
+ if(id==='title')return line(-28);if(['why','problem','logical','sA','sB','cmp'].includes(id))return line(-3);
+ if(id==='sC')return st>=2&&bridge>=1?line(R1[1]+14,3):line(-3);
+ if(['ev','q1','end'].includes(id))return line(R1[1]+16,3);
+ if(id==='act')return line(R2[0]-3,3);
+ const c=[[-7,1],[-4,1],[4,1],[7,1],[-10,1]];return c.map(([o,s])=>[FIRE+o,s])}
+function banner(id,st){return({problem:['','A PROBLEM','TRIAL AND ERROR'][st],logical:'LOGICAL ANALYSIS',
+ sA:['','1 · CONFIRM THE TASK: GET THE TEAM ACROSS','2 · IDENTIFY THE PROBLEMS','3 · CRITICAL FACTOR'][st],sB:['','4 · ALTERNATE SOLUTIONS','5 · COMPARE'][st],
+ cmp:['','SIMPLEST?','SAFEST?','MOST FLEXIBLE?','MOST ECONOMICAL?','SOLVES THE CRITICAL FACTOR?'][st],sC:['','6 · BEST SOLUTION: ROPE BRIDGE','7 · IMPLEMENT','8 · EVALUATE'][st],
+ ev:['','GOOD SOLUTION?','PLAN A SUCCESS?','IMPROVE NEXT TIME?','LESSONS LEARNED?'][st],act:'NEW PROBLEM: A SQUADRON RECYCLING PROGRAM'})[id]||''}
+const nb=document.getElementById('planks');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
