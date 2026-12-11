@@ -35,7 +35,7 @@
     var doc = new DOMParser().parseFromString(src, 'text/html'), jobs = [];
     doc.querySelectorAll('script[src]').forEach(function (n) { jobs.push(fetch(abs(n.getAttribute('src'))).then(function (r) { return r.text() }).then(function (t) { var s = doc.createElement('script'); s.textContent = t.replace(/<\/script/gi, '<\\/script'); n.replaceWith(s) })) });
     doc.querySelectorAll('link[rel=stylesheet][href]').forEach(function (n) { jobs.push(fetch(abs(n.getAttribute('href'))).then(function (r) { return r.text() }).then(function (t) { var s = doc.createElement('style'); s.textContent = t; n.replaceWith(s) })) });
-    return Promise.all(jobs).then(function () { return '<!DOCTYPE html>\n<!-- ' + T + '. Made for the Royal Canadian Air Cadets. This lesson file and its design are by FSgt Chanchalani; keep this credit with it. -->\n' + doc.documentElement.outerHTML });
+    return Promise.all(jobs).then(function () { return '<!DOCTYPE html>\n<!-- ' + T + '. Made for the Royal Canadian Air Cadets. This lesson file and its design are by FSgt Chanchalani. Licence: CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/ . Keep this credit with it; do not remove it or share edited versions. -->\n' + doc.documentElement.outerHTML });
   }
   window._aclPack = function (url) { return fetch(url.split('#')[0], { cache: 'no-cache' }).then(function (r) { return r.text() }).then(pack) };
   function name() { var m = location.pathname.match(/([A-Z]\d{3}\.\d{2})\/(\w+)\.html/); return m ? m[1] + ' ' + (m[2] === 'game' ? 'game' : 'presentation') + '.html' : 'lesson.html' }

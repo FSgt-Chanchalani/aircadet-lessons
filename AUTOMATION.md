@@ -14,7 +14,12 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 
 ## Steps
 
-1. **Pick the batch.** Take the first **3** entries in `lessons.json` with `status: "todo"`, in `order`. If none are left, stop and report that every lesson is done.
+1. **Pick the batch: keep the levels equal.** Build **4** lessons, chosen one at a time:
+   - Count the lessons with `status: "ready"` in each of levels 1, 2, 3 and 4 (lessons with level `"Common"` are not counted and are built only after every level 1 to 4 lesson is done).
+   - Pick the level with the fewest ready lessons (ties: lowest level number). Count the lesson you just picked as ready before picking the next one.
+   - In that level take the first `todo` entry in `order`, mandatory before complementary, but **drill lessons last**: skip any lesson whose PO number ends in 08 (drill and ceremonial, e.g. M208.01, M308.02) while that level still has other todo lessons.
+   - So while the levels are uneven the lower levels catch up, and once they are equal each run adds one lesson to each of levels 1 to 4.
+   - If a level has nothing left to build, skip it. If nothing is left anywhere, stop and report that every lesson is done.
 2. **For each lesson, one at a time:**
    1. Read `source/<level>/<ID>.txt` in full (if it exists). Note the total time, each teaching point and its time, the confirmation questions, activities, resources and safety notes.
    2. Design the lesson's world (see `STYLE.md` sections 4 and 5). Read the `theme` of every ready lesson in `lessons.json` and open the last few lessons' slides so yours looks clearly different. Decide: the idea, the layout, the palette and type treatment, the navigation's look, the quick-check look, and the game that happens in the same world. List the slides: title, why, sections with their slides and a quick check after each, summary.

@@ -9,7 +9,7 @@ window.ACLDownload = (function () {
     const src = await (await fetch(url, { cache: 'no-cache' })).text(), doc = new DOMParser().parseFromString(src, 'text/html'), abs = u => new URL(u, url).href;
     await Promise.all([...doc.querySelectorAll('script[src]')].map(async n => { const t = await (await fetch(abs(n.getAttribute('src')))).text(); const s = doc.createElement('script'); s.textContent = t.replace(/<\/script/gi, '<\\/script'); n.replaceWith(s) }));
     await Promise.all([...doc.querySelectorAll('link[rel=stylesheet][href]')].map(async n => { const t = await (await fetch(abs(n.getAttribute('href')))).text(); const s = doc.createElement('style'); s.textContent = t; n.replaceWith(s) }));
-    return '<!DOCTYPE html>\n<!-- ' + CREDIT + '. Made for the Royal Canadian Air Cadets. Keep this credit with the file. -->\n' + doc.documentElement.outerHTML;
+    return '<!DOCTYPE html>\n<!-- ' + CREDIT + '. Made for the Royal Canadian Air Cadets. Licence: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Keep this credit with the file; do not remove it or share edited versions. -->\n' + doc.documentElement.outerHTML;
   }
   function planPage(l, p) {
     const list = a => a?.length ? '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
@@ -20,14 +20,14 @@ window.ACLDownload = (function () {
 <p class="meta">${esc(l.eo)} · ${l.minutes} min · ${l.level === 'Common' ? 'Every level' : 'Level ' + esc(l.level)}</p><h1>${esc(l.title)}</h1>
 <h2>Goal</h2><p>${esc(p.goal)}</p>${p.why ? `<p>${esc(p.why)}</p>` : ''}${p.before?.length ? '<h2>Before you teach</h2>' + list(p.before) : ''}${p.bring?.length ? '<h2>Bring</h2>' + list(p.bring) : ''}
 <h2>Run sheet</h2>${parts}${p.check?.length ? '<h2>Check questions</h2><ul>' + p.check.map(c => `<li><b>${esc(c.q)}</b> ${esc(c.a)}</li>`).join('') + '</ul>' : ''}${p.safety?.length ? '<h2>Safety</h2>' + list(p.safety) : ''}${p.notes ? `<h2>Notes</h2><p>${esc(p.notes)}</p>` : ''}
-<p class="foot">${CREDIT}. Compare with the official guide before you teach.</p></body></html>`;
+<p class="foot">${CREDIT}. © 2026 FSgt Chanchalani, licensed CC BY-NC-ND 4.0. Compare with the official guide before you teach.</p></body></html>`;
   }
   return async function (l, base = '') {
     const JSZip = await loadZip(), zip = new JSZip(), dir = base + l.path + '/', name = (l.eo + ' ' + l.title).replace(/[^\w .-]+/g, '').trim();
     const [slides, game, plan, pdf] = await Promise.all([single(new URL(dir + 'slides.html', location.href).href), single(new URL(dir + 'game.html', location.href).href), fetch(dir + 'plan.json').then(r => r.json()), l.official_ig ? fetch(dir + 'official-guide.pdf').then(r => r.ok ? r.blob() : null) : null]);
     zip.file(l.eo + ' presentation.html', slides); zip.file(l.eo + ' game.html', game); zip.file(l.eo + ' lesson plan.html', planPage(l, plan));
     if (pdf) zip.file(l.eo + ' official guide.pdf', pdf);
-    zip.file('READ ME.txt', `${l.eo} ${l.title}\n\nOpen the presentation and game in any web browser. They work without internet.\nOpen the lesson plan in a browser and print it if you like.\n\n${CREDIT}.\nhttps://fsgt-chanchalani.github.io/aircadet-lessons/\n`);
+    zip.file('READ ME.txt', `${l.eo} ${l.title}\n\nOpen the presentation and game in any web browser. They work without internet.\nOpen the lesson plan in a browser and print it if you like.\n\n${CREDIT}.\nLicence: CC BY-NC-ND 4.0. You may use and share these files to teach cadets. Keep the credit, do not share edited versions, do not sell them. The official guide belongs to the Department of National Defence.\nhttps://fsgt-chanchalani.github.io/aircadet-lessons/\n`);
     const blob = await zip.generateAsync({ type: 'blob' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name + '.zip'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 4000);
   };
