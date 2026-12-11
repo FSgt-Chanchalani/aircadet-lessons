@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Regatta</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.02, the mentoring relationship. Teams race sailboats round eight buoys; each question is a moment on the voyage, and right answers sail the boat on. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a race officer on the committee boat: brisk, fair, encouraging.
+   IDEA: the lesson's sea chart. Each team crews its own sailboat, mentor and cadet aboard, racing round eight buoys to the lighthouse.
+   PICTURE: a living sea chart with rolling waves and a dashed course. Each question is a moment on the voyage; a right answer fills your sail and you sail to the next buoy, a wrong one sends a wave that rocks the boat and pushes it back.
+   COLOUR and TYPE: chart cream, deep sea blue, signal orange and teal. Barlow Condensed for course marks, Barlow for questions.
+   LAYOUT: question and answers on a chart card on the left; the race course on the right; on a phone the course sits between them. */
+:root{--panel:#efe4c8;--inset:#f7efdc;--txt:#16222b;--eng:#5d6a72;--ok:#13716b;--amb:#f2722b;--no:#c8452a;--edge:#16222b}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #16222b;background:#efe4c8;box-shadow:6px 6px 0 rgba(18,51,73,.45)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#0f5f59}.go:disabled{background:#b9ab88;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e3d6b4;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e3d6b4;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#efe4c8;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e3d6b4;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#efe4c8}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e3d6b4;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#b9ab88;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e3d6b4}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.02 · Review game</p>
+ <h1>The Regatta</h1>
+ <p>Your team crews a boat: a mentor and a cadet. Every question is a moment on the voyage. Choose well and you <b>sail to the next buoy</b>; choose badly and a wave pushes you back. First round all eight buoys to the lighthouse wins. Stuck? Pass to the other boat.</p>
+ <fieldset><legend class="lab">Boats</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Hoist the sails</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Race again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const ORANGE='#f2722b',TEAL='#1fa39a',INK='#16222b',PAPER='#efe4c8';
+const sections=[
+ {name:'The relationship',k:5,questions:[
+  ['Who is the experienced, trusted guide in the boat?',['The mentor','The cadet being mentored','Nobody'],'The mentor is the experienced and trusted advisor or guide; both learn.',0,'r1'],
+  ['What is a mentoring relationship focused on?',['Self-development','Winning races','Rank'],'A professional association between two people that focuses on self-development.',0,'r2'],
+  ['Why share experiences on this voyage?',['So the cadet moves forward with knowledge and confidence','To fill time','So the mentor looks good'],'That is the purpose of mentoring.',0,'r3'],
+  ['As the mentor, your biggest reward is…',['Seeing your cadet perform higher than they would alone','A badge','Free time'],'The most significant benefit for the mentor: inspiring the cadet to perform at higher levels.',0,'r4'],
+  ['Who has a say in picking crew for the mentoring match?',['Both people','Only the mentor','Only staff'],'Both the mentor and the cadet being mentored have some say. It is built on trust.',0,'r5'],
+  ['A year 3 cadet can be mentored by…',['A year 5 cadet','A year 1 cadet','No one'],'A year 3 may mentor a year 1 and be mentored by a year 5.',0,'r6']]},
+ {name:'On the water',k:6,questions:[
+  ['Your mentor says your knots are sloppy and shows a fix. You…',['Listen and try it their way','Argue','Ignore it'],'The cadet being mentored should be responsive to suggestions and constructive criticism.',0,'w1'],
+  ['Your cadet seems unhappy with how sessions go but says nothing. The problem?',['Without feedback to the mentor, progress may stall','There is no problem','The mentor should guess'],'Mentoring is two-way: the cadet gives feedback on feelings and observations.',0,'w2'],
+  ['As mentor, you messed up a drill demo in front of your cadet. Best move?',['Show how you learn from it: fail forward','Pretend it didn’t happen','Blame someone'],'Cadets learn from the mentor’s failures too; failing forward creates a learning opportunity.',0,'w3'],
+  ['Before a mentoring session, the mentor…',['Prepares an agenda','Shows up and improvises','Cancels'],'The mentor must be prepared and keep discussions on track.',0,'w4'],
+  ['You’re invited to try sailing at night for the first time. A good crew member…',['Is open to trying it','Refuses all new things','Laughs it off'],'Both must be willing to try new things. It takes courage.',0,'w5'],
+  ['Your cadet put real time and effort into the season. You…',['Show your appreciation','Say nothing','Ask for more'],'Appreciate the other person’s effort, time and accomplishments.',0,'w6'],
+  ['Where should the mentor set an example?',['In everything: drill, dress, deportment, leadership','Only at drill','Only when staff watch'],'The mentor sets an example in all parts of the program.',0,'w7']]},
+ {name:'Mentoring activities',k:3,questions:[
+  ['Which is a mentoring activity?',['Reflection and self-assessment','Inspecting the hall','Running the canteen'],'Activities include reflection, self-assessment and discussions about successes, problems and failures.',0,'a1'],
+  ['Why be open to new things?',['To widen your horizons and knowledge','To avoid work','Because staff say so'],'Expanding horizons and knowledge are foundations of mentoring.',0,'a2'],
+  ['Mentoring builds trust. Trust is…',['The foundation of leadership','Optional','Only for officers'],'The mentoring relationship develops trust, and trust is the foundation of leadership.',0,'a3']]}
+];
+sections[1].rounds=[{type:'match',make:()=>({q:'Who does what in the boat?',pairs:[['Mentor','Sets the example'],['Mentor ','Prepares an agenda'],['Cadet being mentored','Takes suggestions on board'],['Cadet being mentored ','Gives feedback on feelings']],why:'Mentoring is a two-way relationship.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Both people learn from mentoring',true],['Only the mentor gives feedback',false],['Failure can be a learning opportunity',true],['The mentoring match is built on trust',true],['A mentor never needs to prepare',false],['Trying new things takes courage',true],['A year 1 mentors a year 3',false]],secs:25,why:'The mentoring relationship.'})}];
+const BUOY=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(BUOY,max(0,floor(n/STEP)))+' of '+BUOY+' buoys',scoreName:'Course',teamNames:['Orange boat','Teal boat'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function boat(x,y,s,col,tilt,fill){g.save();g.translate(x,y);g.rotate(tilt);g.scale(s,s);g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(0,6,20,4,0,0,TAU);g.fill();g.fillStyle='#7a4a2a';g.beginPath();g.moveTo(-20,0);g.lineTo(22,0);g.lineTo(15,8);g.lineTo(-15,8);g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(0,-40);g.stroke();
+ g.fillStyle='#fffaf0';g.beginPath();g.moveTo(2,-38);g.quadraticCurveTo(2+20*fill,-20,20,-2);g.lineTo(2,-2);g.closePath();g.fill();g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(0,-40);g.lineTo(10,-37);g.lineTo(0,-34);g.fill();g.fillStyle=ORANGE;g.beginPath();g.arc(-13,-8,3.6,0,TAU);g.fill();g.fillStyle=TEAL;g.beginPath();g.arc(8,-7,3.2,0,TAU);g.fill();g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#123349';g.fillRect(0,0,w,h);
+ g.strokeStyle='rgba(239,228,200,.1)';g.lineWidth=1.3;const ws=26;for(let j=0;j<h/ws+1;j++)for(let i=0;i<w/(ws*2)+1;i++){const xx=i*ws*2+(j%2)*ws-((T*10)%(ws*2)),yy=j*ws+sin(T*2+i+j)*2;g.beginPath();g.arc(xx,yy,ws*.35,PI*1.1,PI*1.9);g.stroke()}
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,lane=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(BUOY,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.6));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,hit=f&&!f.ok&&age<1.4,good=f&&f.ok&&age<1.4,act=n===2&&G.cur===i&&G.phase==='q';
+   const y0=ay+lane*i,cy=y0+lane*.58,x0=ax+aw*.08,x1=ax+aw*.86;
+   g.fillStyle=act?'rgba(242,114,43,.08)':'rgba(239,228,200,.03)';g.fillRect(ax,y0+4,aw,lane-8);g.strokeStyle=act?ORANGE:'rgba(239,228,200,.3)';g.lineWidth=act?2:1;g.strokeRect(ax+.5,y0+4.5,aw-1,lane-9);
+   g.font=`700 ${max(12,min(16,lane*.07))}px "Barlow Condensed",sans-serif`;g.fillStyle=act?ORANGE:PAPER;g.textAlign='left';g.textBaseline='top';g.fillText((n===2?t.name:'Your boat').toUpperCase()+(act?'  ·  YOUR MOVE':''),ax+10,y0+12);
+   /* course and buoys */g.setLineDash([5,7]);g.strokeStyle='rgba(239,228,200,.45)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<=BUOY;k++){const x=mix(x0,x1,k/BUOY),y=cy+sin(k*1.3+i)*lane*.12;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);
+   for(let k=1;k<=BUOY;k++){const x=mix(x0,x1,k/BUOY),y=cy+sin(k*1.3+i)*lane*.12+sin(T*2+k)*2,on=k<=floor(tgt+.001);if(k===BUOY){g.fillStyle='#fff';g.fillRect(x-5,y-lane*.28,10,lane*.26);g.fillStyle=ORANGE;g.fillRect(x-5,y-lane*.2,10,lane*.05);continue}g.fillStyle=on?ORANGE:'#c9bfa5';g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y+3);g.lineTo(x-7,y+3);g.closePath();g.fill()}
+   const p=clamp(pos[i],0,BUOY),k0=min(BUOY-1,floor(p)),fr=p-k0,bx=mix(x0,x1,p/BUOY),by=mix(cy+sin(k0*1.3+i)*lane*.12,cy+sin((k0+1)*1.3+i)*lane*.12,fr)+sin(T*2+i)*2;
+   if(abs(tgt-pos[i])>.05){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;for(let k=1;k<4;k++){g.beginPath();g.arc(bx-k*10,by+4,k*5,PI*.6,PI*1.4);g.stroke()}}
+   if(hit){const r=age*lane*.4;g.strokeStyle=`rgba(255,255,255,${1-age/1.4})`;g.lineWidth=3;g.beginPath();g.arc(bx+lane*.3-r*.3,by,r*.6,PI*.8,PI*1.5);g.stroke()}
+   boat(bx,by,clamp(lane/120,.5,1.3),i?TEAL:ORANGE,hit?sin(age*14)*.25*(1-age/1.4):sin(T*1.6+i)*.05,good?1+.4*sin(age*6):.6);
+   if(floor(tgt)>=BUOY){g.font=`800 ${max(16,lane*.12)}px "Barlow Condensed",sans-serif`;g.fillStyle=ORANGE;g.textAlign='right';g.fillText('HOME!',x1-12,y0+12)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

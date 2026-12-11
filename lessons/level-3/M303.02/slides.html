@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Crossing: Participate in a Mentoring Relationship</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.02, participate in a mentoring relationship. A sailing voyage across a sea chart: a mentor and the cadet being mentored sail one boat past islands for purpose, benefits, the mentoring match, being open to new things, feedback both ways, learning from example and failing forward through a storm, mentoring activities and appreciation, then anchor for a group discussion and arrive at a lighthouse harbour.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an experienced skipper talking to a newer crew member: calm, encouraging, honest about rough water.
+   IDEA: mentoring is a voyage two people make in one boat. The mentor knows the water; the cadet being mentored learns to sail. Both learn on the way.
+   PICTURE: an old sea chart with a living sea. The camera follows one small sailboat (the mentor at the helm, the cadet at the sail) from island to island; each island is one part of the relationship. Waves roll, the wake trails behind, gulls drift, a storm hits and clears, and the trip ends at a lighthouse.
+   COLOUR and TYPE: chart paper cream, deep sea blue, sea green shallows, signal orange for the mentor, teal for the cadet. Barlow Condensed for chart labels and island names, Barlow for sentences.
+   LAYOUT: the log on the left; the chart fills the screen behind it with the boat on the right; on a phone the chart is on top. Navigation is a row of small buoys. */
+:root{--paper:#efe4c8;--sea:#1d4e6b;--deep:#123349;--ink:#16222b;--orange:#f2722b;--teal:#1fa39a;--mute:#5d6a72}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:3.5vw;top:6vh;width:min(36vw,580px);display:flex;flex-direction:column;background:rgba(239,228,200,.95);padding:clamp(16px,2.4vh,30px) clamp(18px,2vw,32px);border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(18,51,73,.5)}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .2s}
+.k{margin:0 0 .7em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(58px,min(7.6vw,13vh),126px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.4vw,6vh),56px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.9vw,3.3vh),29px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(8px,1.6vh,18px);font-size:clamp(16px,min(1.7vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.3em;width:.7em;height:.7em;background:var(--paper);border:2px solid var(--ink);transform:rotate(45deg) scale(.8)}
+.ls li.in::before{background:var(--orange)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--orange)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:#13716b}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--orange);font-size:1.08em}
+#buoys{position:fixed;left:3.5vw;right:3.5vw;bottom:3.2vh;display:flex;gap:8px;z-index:5;align-items:center}
+#buoys button{appearance:none;width:12px;height:16px;border:0;padding:0;background:#5d7f94;cursor:pointer;clip-path:polygon(50% 0,100% 60%,80% 100%,20% 100%,0 60%)}
+#buoys button.done{background:var(--paper)}#buoys button.cur{background:var(--orange)}
+#buoys button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media (max-aspect-ratio:105/100){
+ .col{left:4vw;right:4vw;width:auto;top:auto;bottom:7vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#buoys{bottom:2.4vh;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-stop="0"><div class="col"><p class="k">EO M303.02 · 30 min</p><h1>The crossing</h1><p>Two people, one boat: the <b>mentoring relationship</b>.</p><p class="s">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-stop="0"><div class="col"><p class="k">Before we cast off</p><h2>Why sail together?</h2><p>Mentoring grows your <b>leadership</b> and <b>communication</b>.</p><p>It helps solve conflict and brings <b>useful feedback</b>.</p><p class="s" style="margin-top:.6em">Ask: what does "mentoring" mean? Any examples?</p></div></section>
+
+<section class="slide" data-id="what" data-stop="1"><div class="col"><p class="k">Part 1 · The mentoring relationship · 15 min</p><h2>Skipper and crew</h2><p>Two people focused on <b>self-development</b>.</p><p>The <b>mentor</b> is the experienced guide. <b>Both</b> learn.</p><p class="s">Year 3 can mentor a year 1 buddy, and be mentored by a year 5.</p></div></section>
+<section class="slide" data-id="purpose" data-stop="2"><div class="col"><p class="k">Island 1 · Purpose</p><h2>Share the experience</h2><p>So the cadet being mentored moves forward with <b>knowledge</b> and <b>confidence</b>.</p></div></section>
+<section class="slide" data-id="benefit" data-stop="3" data-steps="2"><div class="col"><p class="k">Island 2 · Benefits</p><h2>Both get something</h2><ul class="ls" data-steps="2"><li data-s="1">The cadet: grows skills, becomes more <b>independent</b>.</li><li data-s="2">The mentor: <b>inspired</b> someone to go further.</li></ul></div></section>
+<section class="slide" data-id="match" data-stop="4"><div class="col"><p class="k">Island 3 · The match</p><h2>Choose your crew</h2><p>Both people have a <b>say</b> in the match.</p><p>It's built on <b>trust</b>: pick someone you can sail with for a long time.</p></div></section>
+<section class="slide" data-id="open" data-stop="5"><div class="col"><p class="k">Island 4 · Open to new things</p><h2>Into new water</h2><p>Both must be willing to <b>try new things</b>.</p><p>It takes <b>courage</b>.</p></div></section>
+<section class="slide" data-id="fb" data-stop="6" data-steps="2"><div class="col"><p class="k">Island 5 · Feedback both ways</p><h2>Signals, both directions</h2><ul class="ls" data-steps="2"><li data-s="1">Mentor → cadet: <b>constructive criticism</b>. The cadet listens.</li><li data-s="2">Cadet → mentor: honest <b>feelings</b> and observations.</li></ul></div></section>
+<section class="slide" data-id="storm" data-stop="7" data-steps="2"><div class="col"><p class="k">Island 6 · Learn from the example</p><h2>Through the storm</h2><ul class="ls" data-steps="2"><li data-s="1">The mentor sets an example in <b>everything</b>: drill, dress, leadership.</li><li data-s="2">Learn from failures too. <b>Fail forward.</b></li></ul></div></section>
+<section class="slide" data-id="act" data-stop="8"><div class="col"><p class="k">Island 7 · Mentoring activities</p><h2>Keep the log</h2><p><b>Reflection</b>, <b>self-assessment</b>, and talking about successes and problems.</p><p class="s">The mentor comes prepared, with an <b>agenda</b>.</p></div></section>
+<section class="slide" data-id="thanks" data-stop="9"><div class="col"><p class="k">Island 8 · Appreciation</p><h2>Respect the crew</h2><p>Appreciate each other's <b>effort</b>, <b>time</b> and <b>accomplishments</b>.</p></div></section>
+<section class="slide" data-id="q1" data-stop="9"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">The basic benefit for the cadet being mentored?</span><div class="ans" data-s="1"><span>Grows skills; more <b>independent</b> and effective.</span></div></li>
+ <li><span class="q">Why be open to new things?</span><div class="ans" data-s="2"><span>To grow your horizons and knowledge. It takes <b>courage</b>.</span></div></li>
+ <li><span class="q">Some mentoring activities?</span><div class="ans" data-s="3"><span>Reflection, self-assessment, talking about successes, problems and failures.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="talk" data-stop="10"><div class="col"><p class="k">Part 2 · At anchor · Group discussion · 10 min</p><h2>Around the fire</h2><p class="s">Circle up. One speaker at a time. You can pass.</p><ul class="ls"><li>What are <b>self-reflection</b> and <b>self-assessment</b>?</li><li>Why keep a <b>journal</b>?</li><li>What does a mentoring session <b>look, sound and feel</b> like?</li></ul></div></section>
+<section class="slide" data-id="end" data-stop="11"><div class="col"><p class="k">Harbour</p><h2>Trust is the foundation</h2><p>Mentoring builds <b>trust</b>, and trust is the foundation of leadership.</p><p class="s">Next: choose a year 1 cadet to mentor, and a year 5 to mentor you.</p></div></section>
+
+<nav id="buoys" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const PAPER='#efe4c8',INK='#16222b',ORANGE='#f2722b',TEAL='#1fa39a';
+/* the chart, in world units. Stops: 0 harbour, 1 open water, 2-9 islands, 10 anchorage, 11 lighthouse */
+const STOPS=[[0,0],[16,-6],[34,-14],[52,-4],[68,-18],[86,-8],[104,-20],[124,-6],[144,-16],[162,-4],[180,-14],[198,-4]];
+const NAMES=['HOME PORT','OPEN WATER','PURPOSE','BENEFITS','THE MATCH','NEW WATER','FEEDBACK','STORM POINT','THE LOG','APPRECIATION','ANCHORAGE','LIGHTHOUSE'];
+const ISL=STOPS.map(([x,y],i)=>({x:x+1,y:y+(i%2?-10.5:10.5),r:3.2+((i*7)%3)*.6,seed:i*1.7}));
+/* route: smooth path through the stops, sampled */const ROUTE=[];for(let i=0;i<STOPS.length-1;i++){const a=STOPS[i],b=STOPS[i+1];for(let k=0;k<20;k++){const t=k/20;ROUTE.push([mix(a[0],b[0],t),mix(a[1],b[1],t)+sin(t*PI)*3*(i%2?1:-1)])}}ROUTE.push(STOPS[STOPS.length-1]);
+const stopIdx=i=>i*20;
+let T=0,lt=0,pos=0,cam={x:0,y:0,z:1},last=-1,stepT=0,lastStep=-1,storm=0,night=0;
+const gulls=[...Array(5)].map((_,i)=>({x:random()*200,y:-30+random()*30,ph:random()*6}));
+const rain=[...Array(160)].map(()=>({x:random(),y:random(),s:.5+random()}));
+function routeAt(p){const i=clamp(floor(p),0,ROUTE.length-2),f=p-i;const a=ROUTE[i],b=ROUTE[i+1];return{x:mix(a[0],b[0],f),y:mix(a[1],b[1],f),a:atan2(b[1]-a[1],b[0]-a[0])}}
+function island(sx,sy,r,seed,col){g.fillStyle='#cfe0d2';g.beginPath();for(let i=0;i<=24;i++){const a=i/24*TAU,rr=r*(1.25+.15*sin(a*3+seed)+.1*sin(a*5+seed*2));g.lineTo(sx+cos(a)*rr,sy+sin(a)*rr*.7)}g.closePath();g.fill();
+ g.fillStyle=col;g.beginPath();for(let i=0;i<=24;i++){const a=i/24*TAU,rr=r*(1+.15*sin(a*3+seed)+.1*sin(a*5+seed*2));g.lineTo(sx+cos(a)*rr,sy+sin(a)*rr*.7)}g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();
+ g.strokeStyle='rgba(22,34,43,.35)';g.lineWidth=1;g.beginPath();for(let i=0;i<=24;i++){const a=i/24*TAU,rr=r*.55*(1+.15*sin(a*3+seed));g.lineTo(sx+cos(a)*rr,sy+sin(a)*rr*.7)}g.closePath();g.stroke()}
+function boat(x,y,s,ang,tilt){g.save();g.translate(x,y);g.rotate(tilt);g.scale(s,s);
+ g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(0,6,22,5,0,0,TAU);g.fill();
+ g.fillStyle='#7a4a2a';g.beginPath();g.moveTo(-22,0);g.lineTo(24,0);g.lineTo(16,9);g.lineTo(-16,9);g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();
+ g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-44);g.stroke();
+ const bill=1+.08*sin(T*2);g.fillStyle='#fffaf0';g.beginPath();g.moveTo(2,-42);g.quadraticCurveTo(24*bill,-22,22,-2);g.lineTo(2,-2);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#f6efe0';g.beginPath();g.moveTo(-2,-38);g.quadraticCurveTo(-14,-20,-14,-3);g.lineTo(-2,-3);g.closePath();g.fill();g.stroke();
+ g.fillStyle=ORANGE;g.beginPath();g.moveTo(0,-44);g.lineTo(10,-41);g.lineTo(0,-38);g.fill();
+ /* mentor at the helm (orange), cadet at the sail (teal) */g.fillStyle=ORANGE;g.beginPath();g.arc(-15,-9,4,0,TAU);g.fill();g.fillRect(-18,-6,6,7);g.fillStyle=TEAL;g.beginPath();g.arc(8,-8,3.6,0,TAU);g.fill();g.fillRect(5,-5,6,6);g.restore()}
+function sign(x,y,t,on,sz){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t).width+sz;g.fillStyle=on?ORANGE:PAPER;g.fillRect(x-tw/2,y-sz*1.1,tw,sz*1.5);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(x-tw/2,y-sz*1.1,tw,sz*1.5);g.fillStyle=on?'#fff':INK;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y-sz*.35)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,stop=+d.stop;
+ const target=stopIdx(stop);pos+=(target-pos)*(RM?1:1-exp(-dt*1.5));if(abs(target-pos)<.02)pos=target;
+ storm+=((id==='storm'&&st<2?1:0)-storm)*(RM?1:1-exp(-dt*1.5));night+=((id==='talk'?1:0)-night)*(RM?1:1-exp(-dt*1.2));
+ const B=routeAt(pos);
+ /* camera: follows the boat, pulled back on the title and the end */const zt=id==='title'?.85:id==='end'?.75:id==='q1'?.7:1.35;cam.z+=(zt-cam.z)*(RM?1:1-exp(-dt*1.2));
+ const S=(wide?min(w,h*1.7):min(w*1.5,h))/70*cam.z,FX=wide?w*.7:w*.5,FY=wide?h*.55:h*.25;cam.x+=(B.x-cam.x)*(RM?1:1-exp(-dt*2.5));cam.y+=(B.y-cam.y)*(RM?1:1-exp(-dt*2.5));
+ const X=x=>FX+(x-cam.x)*S,Y=y=>FY+(y-cam.y)*S;
+ g.setTransform(dpr,0,0,dpr,0,0);
+ /* sea */const sea=g.createLinearGradient(0,0,0,h);sea.addColorStop(0,mix(0,1,1)&&`rgb(${mix(29,10,night)|0},${mix(78,24,night)|0},${mix(107,44,night)|0})`);sea.addColorStop(1,`rgb(${mix(18,6,night)|0},${mix(51,16,night)|0},${mix(73,30,night)|0})`);g.fillStyle=sea;g.fillRect(0,0,w,h);
+ /* chart grid */g.strokeStyle='rgba(239,228,200,.08)';g.lineWidth=1;const gs=10*S,ox=((-cam.x*S+FX)%gs+gs)%gs,oy=((-cam.y*S+FY)%gs+gs)%gs;for(let x=ox;x<w;x+=gs){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=oy;y<h;y+=gs){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ /* rolling waves */g.strokeStyle=`rgba(239,228,200,${.12+storm*.15})`;g.lineWidth=1.4;const ws=4*S;for(let j=-1;j<h/ws+1;j++){const yy=((j*ws+(T*S*.6))%(h+ws))-ws/2;for(let i=-1;i<w/(ws*2)+1;i++){const xx=i*ws*2+((j%2)*ws)-((cam.x*S)%(ws*2));const a=sin(T*2+i+j)*(1+storm*2);g.beginPath();g.arc(xx,yy+a,ws*.35,PI*1.1,PI*1.9);g.stroke()}}
+ /* route ahead, dashed; route behind, solid wake */g.setLineDash([6,8]);g.strokeStyle='rgba(239,228,200,.55)';g.lineWidth=2;g.beginPath();ROUTE.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.stroke();g.setLineDash([]);
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=3;g.beginPath();for(let i=0;i<=floor(pos);i++){const [x,y]=ROUTE[i];i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))}g.lineTo(X(B.x),Y(B.y));g.stroke();
+ const card=document.querySelector('section.slide.on .col'),CR=wide&&card?card.getBoundingClientRect().right:-1e4;
+ /* islands with their names */ISL.forEach((o,i)=>{const sx=X(o.x),sy=Y(o.y);if(sx<-200||sx>w+200||sy<-200||sy>h+200)return;island(sx,sy,o.r*S,o.seed,i===stop?'#a9c79a':'#c7d7a7');
+  if(i===0){g.fillStyle='#7a4a2a';g.fillRect(sx+o.r*S*.5,sy-S*.5,S*4,S*.9);for(let k=0;k<4;k++)g.fillRect(sx+o.r*S*.5+k*S*1.2,sy+S*.4,S*.3,S*1)}
+  if(i===11){const lx=sx,ly=sy-o.r*S*.2;g.fillStyle='#fff';g.fillRect(lx-S*.9,ly-S*6,S*1.8,S*6);g.fillStyle=ORANGE;g.fillRect(lx-S*.9,ly-S*4,S*1.8,S*1.2);g.fillStyle=INK;g.fillRect(lx-S*1.1,ly-S*7,S*2.2,S*1);const a=T*1.2;g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,230,150,.25)';g.beginPath();g.moveTo(lx,ly-S*6.5);g.lineTo(lx+cos(a)*S*40,ly-S*6.5+sin(a)*S*12);g.lineTo(lx+cos(a+.18)*S*40,ly-S*6.5+sin(a+.18)*S*12);g.closePath();g.fill();g.restore()}
+  if(i===10&&night>.05){g.fillStyle=`rgba(255,170,60,${night})`;g.beginPath();g.arc(sx,sy-S,S*(1+.2*sin(T*9)),0,TAU);g.fill();const fg=g.createRadialGradient(sx,sy-S,0,sx,sy-S,S*5);fg.addColorStop(0,`rgba(255,220,120,${night*.35})`);fg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=fg;g.beginPath();g.arc(sx,sy-S,S*5,0,TAU);g.fill()}
+  if(sx>CR+S*4)sign(sx,sy-(o.r*S*.85+S*1.6),NAMES[i],i===stop,max(12,min(20,S*1.5)))});
+ /* feedback: signal flags fly both ways */if(id==='fb'){for(let k=0;k<6;k++){const p=((T*.5+k/6)%1),dir=st>=2&&k%2?-1:1;if(st<1)break;const bx=X(B.x),by=Y(B.y)-S*3;const x=bx+(dir>0?mix(-S*1.6,S*1,p):mix(S*1,-S*1.6,p)),y=by-S*2-sin(p*PI)*S*2;g.fillStyle=dir>0?ORANGE:TEAL;g.fillRect(x-S*.5,y-S*.35,S,S*.7)}}
+ /* gulls */gulls.forEach((o,i)=>{o.x+=dt*(2+i*.3);if(o.x>cam.x+60)o.x=cam.x-60;const sx=X(o.x),sy=Y(o.y+sin(T+o.ph)*2);g.strokeStyle='rgba(239,228,200,.8)';g.lineWidth=1.5;const f=sin(T*6+o.ph)*S*.6;g.beginPath();g.moveTo(sx-S*1.2,sy-f);g.quadraticCurveTo(sx-S*.5,sy-S*.8,sx,sy);g.quadraticCurveTo(sx+S*.5,sy-S*.8,sx+S*1.2,sy-f);g.stroke()});
+ /* the boat */const moving=abs(target-pos)>.1,bx=X(B.x),by=Y(B.y)+sin(T*2)*S*.3;const tilt=sin(T*1.7)*.05+storm*sin(T*3.3)*.22+(moving?.06:0);
+ if(moving){g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1.5;for(let k=1;k<4;k++){g.beginPath();g.arc(bx-S*2*k,by+S*.5,S*.6*k,PI*.6,PI*1.4);g.stroke()}}
+ boat(bx,by,S*.11*(cam.z>1?1:1.1),B.a,tilt);
+ /* storm clouds and rain */if(storm>.02){g.fillStyle=`rgba(20,26,34,${storm*.55})`;g.fillRect(0,0,w,h);for(let k=0;k<5;k++){const cx=FX+((k-2)*w*.12)+sin(T*.3+k)*20,cy=h*.12;g.fillStyle=`rgba(40,48,58,${storm})`;g.beginPath();g.ellipse(cx,cy,w*.1,h*.06,0,0,TAU);g.fill()}
+  g.strokeStyle=`rgba(200,220,235,${storm*.6})`;g.lineWidth=1.2;rain.forEach(r=>{r.y+=dt*r.s*1.4;if(r.y>1)r.y=0;const x=r.x*w,y=r.y*h;g.beginPath();g.moveTo(x,y);g.lineTo(x-6,y+16);g.stroke()});if(sin(T*1.3)>.985){g.fillStyle=`rgba(255,255,255,${storm*.35})`;g.fillRect(0,0,w,h)}}
+ if(id==='storm'&&st>=2){const k=clamp((T-stepT)*.8);g.save();g.globalCompositeOperation='lighter';for(let r=0;r<7;r++){const a=-PI/2+(r-3)*.22;g.fillStyle=`rgba(255,215,120,${.05*k})`;g.beginPath();g.moveTo(FX,-h*.1);g.lineTo(FX+cos(a-.05)*h*1.2,-h*.1+sin(a-.05)*-h*1.2);g.lineTo(FX+cos(a+.05)*h*1.2,-h*.1+sin(a+.05)*-h*1.2);g.closePath();g.fill()}g.restore()}
+ /* night sky at anchor */if(night>.02){for(let k=0;k<60;k++){const x=(k*137)%w,y=(k*71)%(h*.5);g.fillStyle=`rgba(255,250,230,${night*(.4+.4*sin(T*2+k))})`;g.fillRect(x,y,1.5,1.5)}}
+ /* compass rose */const cr=min(w,h)*.06,cx=w-cr*1.6,cy=h-cr*1.9;g.save();g.translate(cx,cy);g.rotate(sin(T*.2)*.05);g.strokeStyle='rgba(239,228,200,.6)';g.lineWidth=1.2;g.beginPath();g.arc(0,0,cr,0,TAU);g.stroke();for(let k=0;k<4;k++){g.rotate(PI/2);g.fillStyle=k%2?'rgba(239,228,200,.6)':ORANGE;g.beginPath();g.moveTo(0,-cr);g.lineTo(cr*.18,0);g.lineTo(-cr*.18,0);g.closePath();g.fill()}g.restore();
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('buoys');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
