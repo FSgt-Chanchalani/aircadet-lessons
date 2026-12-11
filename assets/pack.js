@@ -5,9 +5,10 @@ window.ACLDownload = (function () {
   let zipLib = null;
   const loadZip = () => zipLib || (zipLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'; s.onload = () => ok(window.JSZip); s.onerror = no; document.head.appendChild(s) }));
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  async function single(url) {
+  async function single(url, pre) {
     const src = await (await fetch(url, { cache: 'no-cache' })).text(), doc = new DOMParser().parseFromString(src, 'text/html'), abs = u => new URL(u, url).href;
     await Promise.all([...doc.querySelectorAll('script[src]')].map(async n => { const t = await (await fetch(abs(n.getAttribute('src')))).text(); const s = doc.createElement('script'); s.textContent = t.replace(/<\/script/gi, '<\\/script'); n.replaceWith(s) }));
+    if (pre) { const a = doc.querySelector('script[src*="adapt.js"]'); if (a) { const s = doc.createElement('script'); s.textContent = pre; a.before(s) } }
     await Promise.all([...doc.querySelectorAll('link[rel=stylesheet][href]')].map(async n => { const t = await (await fetch(abs(n.getAttribute('href')))).text(); const s = doc.createElement('style'); s.textContent = t; n.replaceWith(s) }));
     return '<!DOCTYPE html>\n<!-- ' + CREDIT + '. Made for the Royal Canadian Air Cadets. Licence: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Keep this credit with the file; do not remove it or share edited versions. -->\n' + doc.documentElement.outerHTML;
   }
@@ -25,10 +26,10 @@ window.ACLDownload = (function () {
   return async function (l, base = '', o) {
     o = Object.assign({ plan: 1, mats: 1, slides: 1, game: 1, guide: 1 }, o || {});
     const JSZip = await loadZip(), zip = new JSZip(), dir = base + l.path + '/', name = (l.eo + ' ' + l.title).replace(/[^\w .-]+/g, '').trim();
-    const [slides, game, plan, pdf] = await Promise.all([o.slides ? single(new URL(dir + 'slides.html', location.href).href) : null, o.game ? single(new URL(dir + 'game.html', location.href).href) : null, fetch(dir + 'plan.json').then(r => r.json()), l.official_ig && o.guide ? fetch(dir + 'official-guide.pdf').then(r => r.ok ? r.blob() : null) : null]);
-    if (slides) zip.file(l.eo + ' presentation.html', slides); if (game) zip.file(l.eo + ' game.html', game); if (o.plan) zip.file(l.eo + ' lesson plan.html', planPage(l, plan));
+    const [slides, game, plan, pdf] = await Promise.all([o.slides ? fetch(dir + 'plan.json').then(r => r.json()).then(pl => single(new URL(dir + 'slides.html', location.href).href, 'window.ACL_MISS=' + JSON.stringify(o.miss || []) + ';window.ACL_PLAN=' + JSON.stringify(pl) + ';')) : null, o.game ? single(new URL(dir + 'game.html', location.href).href) : null, fetch(dir + 'plan.json').then(r => r.json()), l.official_ig && o.guide ? fetch(dir + 'official-guide.pdf').then(r => r.ok ? r.blob() : null) : null]);
+    if (slides) zip.file(l.eo + ' presentation.html', slides); if (game) zip.file(l.eo + ' game.html', game); if (o.plan) zip.file(l.eo + ' lesson plan.html', planPage(l, o.parts ? { ...plan, parts: o.parts, materials: (plan.materials || []).map(m => (o.miss || []).includes(m.id) ? { ...m, note: 'You do not have this. ' + (m.alt || '') } : m) } : plan));
     if (pdf) zip.file(l.eo + ' official guide.pdf', pdf);
-    if (o.mats) for (const m of (plan.materials || [])) if (m.file) { const r = await fetch(dir + encodeURI(m.file)); if (r.ok) zip.file('Print/' + m.file.split('/').pop(), await r.blob()) }
+    if (o.mats) for (const m of (plan.materials || [])) if (m.file && !(o.miss || []).includes(m.id)) { const r = await fetch(dir + encodeURI(m.file)); if (r.ok) zip.file('Print/' + m.file.split('/').pop(), await r.blob()) }
     zip.file('READ ME.txt', `${l.eo} ${l.title}\n\nOpen the presentation and game in any web browser. They work without internet.\nOpen the lesson plan in a browser and print it if you like.\n\n${CREDIT}.\nLicence: CC BY-NC-ND 4.0. You may use and share these files to teach cadets. Keep the credit, do not share edited versions, do not sell them. The official guide belongs to the Department of National Defence.\nhttps://fsgt-chanchalani.github.io/aircadet-lessons/\n`);
     const blob = await zip.generateAsync({ type: 'blob' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name + '.zip'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 4000);

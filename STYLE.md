@@ -136,3 +136,19 @@ Every game mixes round types, not only three-choice questions. Use TeamGame's `r
 - `rapid`: 6 to 8 true/false statements in 25 seconds.
 - `custom`: a real-time challenge where the lesson is a skill, set in the lesson's world (examples: M106.02 make the rifle safe, M106.03 load in order, hold the pump, aim and fire, M108.01 react to words of command). `mount(box, done)` builds it inside #task with the game's own .piece, .opt and .check classes; call `done(ok, fraction, message)`.
 All content still comes only from the guide. Show-answer and pass must still work for every round.
+
+
+## Adapting to what the instructor has
+
+Every lesson must still be teachable when something is missing. The lesson page shows a "What do you have for this lesson?" checklist built from `plan.json` materials, and the plan, the presentation and the download change to match.
+
+- **Every material** in `plan.json` has an `id` (short, lower case) and an `alt`: one plain sentence saying what to do without it. Common ids: `screen`, `board`, `markers`, `paper`, `timer`; printables use a slug of their name.
+- **Every part that depends on something** has `needs` (a list of material ids), `alt` (`{"do": [...]}` with the same minutes, written so the part still works) and `note` (one short line shown on its slides). Add `"skip": true` only if the part's slides make no sense without it.
+- **Slides change too.** `assets/adapt.js` (load it before `deck.js`) puts the note on the part's slides. Where a slide is about the missing thing, write both versions in the slide: `data-needs="id"` on the normal text, `data-alt="id"` on the replacement; scenes can read `window.ACL_MISSING` to draw the other version (see the poster slide in M203.07).
+- Safety steps never change. If the equipment for a safety-critical activity is missing, the alternative is to postpone that activity, not to do it differently.
+
+## The last slide
+
+Every deck ends on `data-id="end"` with the shared finale (`assets/finale.js`, loaded at the end of the page). The end section holds only:
+`<div class="fin" data-pal="#deep,#mid,#accent" data-fx="leaves" data-qs="sign"><ul class="fin-sum"><li>…</li><li>…</li><li>…</li></ul><p class="fin-close">…</p><p class="fin-note">(optional instructor note)</p></div>`.
+The lesson's own end scene keeps drawing behind it, so make that scene a strong final picture of the lesson's world. Pick `data-fx` (confetti, leaves, snow, rain, bubbles, balloons, lanterns, sparks, stars, planes, feathers, notes, qmarks) and `data-qs` (bubble, sign, cloud, screen, banner, note) to fit the theme. Three summary points, one closing line; no separate closing slide.

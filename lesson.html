@@ -16,11 +16,11 @@
  <div class="l-meta"><dl class="facts" id="facts"></dl><div class="do" id="do"></div></div>
 </section>
 <section class="mode" id="mode" hidden>
- <h2>How do you want to teach it?</h2>
+ <h2>What do you have for this lesson?</h2>
  <div>
-  <div class="pre" role="group" aria-label="Teaching mode"><button type="button" data-p="full">Full lesson</button><button type="button" data-p="pres">Presentation only</button><button type="button" data-p="custom">Choose what to use</button></div>
-  <div class="opts" id="opts"></div>
-  <p class="hint" id="hint"></p>
+  <p class="hint">Untick anything you don't have. The plan, the presentation and the download change to match, so you can still teach it.</p>
+  <div class="have" id="have"></div>
+  <div class="changes" id="changes"></div>
  </div>
 </section>
 <main class="sheet" id="sheet"></main>
@@ -33,13 +33,9 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
 const Q=new URLSearchParams(location.search),id=Q.get('id')||'';
 const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const list=(a,c='')=>a&&a.length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-const sec=(t,body)=>`<section><h2>${t}</h2><div>${body}</div></section>`;
-/* what the instructor wants to use; remembered on this device */
-const PARTS=[['plan','Lesson plan'],['mats','Materials and handouts'],['slides','Presentation'],['game','Review game'],['guide','Official guide']];
-const PRE={full:{plan:1,mats:1,slides:1,game:1,guide:1},pres:{plan:0,mats:0,slides:1,game:0,guide:0}};
-let M={preset:'full',...PRE.full};try{Object.assign(M,JSON.parse(localStorage.getItem('aclMode')||'{}'))}catch(e){}
-if(Q.get('mode')==='presentation')Object.assign(M,{preset:'pres'},PRE.pres);if(Q.get('mode')==='full')Object.assign(M,{preset:'full'},PRE.full);
-const saveM=()=>{try{localStorage.setItem('aclMode',JSON.stringify(M))}catch(e){}};
+const sec=(t,body,cls='')=>`<section class="${cls}"><h2>${t}</h2><div>${body}</div></section>`;
+const KEY='acl-miss-'+id;let miss=[];try{miss=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const saveMiss=()=>{try{localStorage.setItem(KEY,JSON.stringify(miss))}catch(e){}};
 let L=null,P=null;
 fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
  const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='No lesson with that EO number';$('#sheet').innerHTML=sec('Next step','<p>Go back to <a href="lessons.html"><u>all lessons</u></a> and pick one from the list.</p>');return}
@@ -47,37 +43,46 @@ fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
  document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
  const F=[['EO',l.eo],['Level',l.level==='Common'?'Common to all levels':l.level],['PO',l.po+', '+l.po_title],['Time',l.minutes?l.minutes+' minutes':'Varies'],['Type',l.mandatory?'Mandatory':'Complementary']];
  $('#facts').innerHTML=F.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
- if(l.status==='ready'&&P){$('#mode').hidden=false;
-  $('#mode .pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.preset=b.dataset.p;if(PRE[M.preset])Object.assign(M,PRE[M.preset]);saveM();render()};
-  $('#opts').innerHTML=PARTS.filter(([k])=>k!=='guide'||l.official_ig).filter(([k])=>k!=='mats'||(P.materials||[]).length).map(([k,n])=>`<label><input type="checkbox" data-k="${k}"> ${n}</label>`).join('');
-  $('#opts').onchange=e=>{const k=e.target.dataset.k;if(!k)return;M[k]=e.target.checked?1:0;M.preset='custom';saveM();render()}}
+ const M=(P&&P.materials||[]).filter(m=>m.id);
+ if(l.status==='ready'&&M.length){$('#mode').hidden=false;miss=miss.filter(x=>M.some(m=>m.id===x));
+  $('#have').innerHTML=M.map(m=>`<label><input type="checkbox" data-id="${esc(m.id)}"><span>${esc(m.name)}${m.qty?` <small>${esc(m.qty)}</small>`:''}</span></label>`).join('')+'<p class="all"><button type="button" id="allyes">I have everything</button></p>';
+  $('#have').onchange=e=>{const k=e.target.dataset.id;if(!k)return;miss=miss.filter(x=>x!==k);if(!e.target.checked)miss.push(k);saveMiss();render()};
+  $('#allyes').onclick=()=>{miss=[];saveMiss();render()}}
  render();
 }).catch(()=>{$('#title').textContent='The lesson did not load';$('#sheet').innerHTML=sec('Next step','<p>Refresh the page to try again.</p>')});
-function render(){const l=L,p=P,ready=l.status==='ready'&&p,on=k=>!ready||!!M[k];
- document.querySelectorAll('#mode .pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===M.preset));
- document.querySelectorAll('#opts input').forEach(i=>i.checked=!!M[i.dataset.k]);
- const any=PARTS.some(([k])=>M[k]);
- $('#hint').textContent=!ready?'':M.preset==='pres'?'Only the presentation. Open it and teach from the slides; the plan and handouts stay hidden.':M.preset==='full'?'Everything: the timed plan, the handouts to print, the presentation, the review game and the official guide.':any?'Only what you ticked shows below, and only that goes into the download.':'Tick at least one thing to use.';
- $('#do').innerHTML=(ready&&on('slides')?`<a class="main" href="${l.path}/slides.html">Open the presentation</a>`:'')+(ready&&on('game')?`<a${on('slides')?'':' class="main"'} href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig&&(!ready||on('guide'))?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(ready&&on('plan')?'<button type="button" onclick="print()">Print the plan</button>':'')+(ready&&any?'<button type="button" id="dl">Download</button>':'');
+const has=k=>!miss.includes(k);
+function adapted(p){/* the plan with every part swapped for what the instructor has */
+ return (p.parts||[]).map(x=>x.needs&&x.needs.some(n=>!has(n))?{...x,...x.alt,name:x.name+' (adapted)',adapted:true,points:x.alt.points||x.points}:x)}
+function render(){const l=L,p=P,ready=l.status==='ready'&&p;
+ document.querySelectorAll('#have input').forEach(i=>{i.checked=has(i.dataset.id);i.closest('label').classList.toggle('no',!i.checked)});
+ const M=p?(p.materials||[]):[],gone=M.filter(m=>m.id&&!has(m.id)),parts=p?adapted(p):[],noScreen=!has('screen');
+ const q=miss.length?'?miss='+encodeURIComponent(miss.join(',')):'?miss=';
+ if(ready){$('#changes').innerHTML=gone.length?`<h3>${gone.length} change${gone.length>1?'s':''} for what you have</h3><ul>${gone.map(m=>`<li><b>${esc(m.name)}</b>${esc(m.alt||'')}</li>`).join('')}${parts.filter(x=>x.adapted).map(x=>`<li><b>${esc(x.name.replace(' (adapted)',''))}</b>Adapted below in the run sheet${x.slides?', and on slide'+(/[–-]/.test(x.slides)?'s ':' ')+esc(x.slides):''}.</li>`).join('')}</ul>`:''}
+ $('#do').innerHTML=(ready&&!noScreen?`<a class="main" href="${l.path}/slides.html${q}">Open the presentation</a><a href="${l.path}/game.html">Play the review game</a>`:'')+(ready&&noScreen?`<button type="button" class="main" id="notes">Print the slide notes</button><a href="${l.path}/slides.html${q}">Presentation (laptop or tablet)</a>`:'')+(l.official_ig?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(p?'<button type="button" onclick="print()">Print the plan</button><button type="button" id="dl">Download</button>':'');
  let h='',notes=[];
  if(l.review)notes.push('This lesson was made automatically. Compare it with the official guide before you teach it.');
  if(!l.official_ig)notes.push('There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.');
  if(notes.length)h+=sec('Before you teach',notes.map(n=>`<p class="warn">${n}</p>`).join(''));
  if(!p){h+=sec('Not built yet','<p>The plan, presentation and game for this lesson are on the way.</p>'+(l.official_ig?'<p>The official guide is ready now.</p>':''))}
  else{
-  if(on('plan'))h+=sec('Goal',`<p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}`);
-  if(on('plan')&&p.before?.length)h+=sec('Get ready',list(p.before));
-  {const Ms=p.materials||(p.bring||[]).map(n=>({name:n}));if(on('mats')&&Ms.length)h+=sec('Materials',`<ul class="mats">${Ms.map(m=>`<li><span class="mn">${esc(m.name)}${m.qty?`<small>${esc(m.qty)}</small>`:''}${m.note?`<small>${esc(m.note)}</small>`:''}</span>${m.file?`<a class="mdl" href="${l.path}/${encodeURI(m.file)}" download>Download to print</a>`:''}</li>`).join('')}</ul>`)}
-  if(on('plan')){let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div><time>${clock(a)}–${clock(t)}</time><span class="len">${x.minutes} min</span></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<h4>Do</h4>${list(x.do)}`:''}${x.points?.length?`<h4>Teach</h4>${list(x.points)}`:''}${x.say?.length?`<h4>Say</h4>${list(typeof x.say==='string'?[x.say]:x.say,'say')}`:''}</div></div>`}).join('');
-   h+=sec('Run sheet',`<div class="run">${parts}</div><div class="total"><span>Total</span><span>${t} minutes</span></div>`);
-   if(p.check?.length)h+=sec('Check questions',`<dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl>`)}
-  /* safety always shows, whatever is chosen */
+  h+=sec('Goal',`<p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}`);
+  if(p.before?.length)h+=sec('Get ready',list(p.before.concat(noScreen?['No screen: print the slide notes from this page and teach from them and the board.']:[])));
+  if(M.length)h+=sec('Materials',`<ul class="mats">${M.map(m=>{const ok=!m.id||has(m.id);return `<li class="${ok?'':'no'}"><span class="mn">${esc(m.name)}${m.qty?`<small>${esc(m.qty)}</small>`:''}${m.note?`<small>${esc(m.note)}</small>`:''}${ok?'':`<small class="alt">${esc(m.alt||'')}</small>`}</span>${m.file?`<a class="mdl" href="${l.path}/${encodeURI(m.file)}" ${ok?'download':'target="_blank"'}>${ok?'Download to print':'Open to show on screen'}</a>`:''}</li>`}).join('')}</ul>`);
+  let t=0;const rs=parts.map(x=>{const a=t;t+=x.minutes;return `<div class="part${x.adapted?' ad':''}"><div><time>${clock(a)}–${clock(t)}</time><span class="len">${x.minutes} min</span></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<h4>Do</h4>${list(x.do)}`:''}${x.points?.length?`<h4>Teach</h4>${list(x.points)}`:''}${x.say?.length?`<h4>Say</h4>${list(typeof x.say==='string'?[x.say]:x.say,'say')}`:''}</div></div>`}).join('');
+  h+=sec('Run sheet',`<div class="run">${rs}</div><div class="total"><span>Total</span><span>${t} minutes</span></div>`);
+  if(p.check?.length)h+=sec('Check questions',`<dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl>`);
   const sf=Array.isArray(p.safety)?p.safety:p.safety&&p.safety!=='None.'?[p.safety]:[];if(sf.length)h+=sec('Safety',list(sf));
-  if(on('plan')&&p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
+  if(p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
  }
  $('#sheet').innerHTML=h;
- const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l,'',{...M}).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download',3000)})};
+ const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l,'',{miss,parts}).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download',3000)})};
+ const n=document.getElementById('notes');if(n)n.onclick=()=>slideNotes(l,parts);
  $('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':''}
+/* no screen: the slides as printable notes, numbered, with adapted instructions */
+async function slideNotes(l,parts){const src=await (await fetch(`${l.path}/slides.html`)).text(),doc=new DOMParser().parseFromString(src,'text/html');
+ const S=[...doc.querySelectorAll('section.slide')].map((s,i)=>{s.querySelectorAll('script,style,canvas').forEach(e=>e.remove());const fin=s.querySelector('.fin');const blocks=[...(fin?fin.querySelectorAll('li,p'):s.querySelectorAll('h1,h2,p,li,dt,dd,.q,.ans'))].filter(e=>!e.querySelector('li,p')).map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);const part=parts.find(x=>{if(!x.slides)return false;const r=String(x.slides).split(/[–-]/).map(Number);return i+1>=r[0]&&i+1<=(r[1]||r[0])});return `<section><h2>Slide ${i+1}${part?' · '+esc(part.name):''}</h2>${part&&part.adapted&&part.note?`<p class="ad">Adapted: ${esc(part.note)}</p>`:''}${blocks.map((b,j)=>j===0?`<p class="k">${esc(b)}</p>`:`<p>${esc(b)}</p>`).join('')}</section>`}).join('');
+ const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(l.eo)} slide notes</title><style>body{font:14px/1.45 "Helvetica Neue",Arial,sans-serif;max-width:820px;margin:30px auto;padding:0 20px}h1{font-size:30px;margin:0 0 4px}section{border-top:1px solid #000;padding:10px 0;break-inside:avoid}h2{font-size:13px;margin:0 0 6px}p{margin:3px 0}.k{font-weight:700}.ad{background:#fff3c4;padding:4px 8px}</style></head><body><p>${esc(l.eo)} · Slide notes for teaching without a screen</p><h1>${esc(l.title)}</h1>${S}<p style="font-size:12px;color:#555;margin-top:30px">Powered by FSgt Chanchalani. CC BY-NC-ND 4.0.</p><script>print()<\/script></body></html>`;
+ const w=open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');if(!w)alert('Allow pop-ups to print the slide notes.')}
 }
 </script>
 </body>
