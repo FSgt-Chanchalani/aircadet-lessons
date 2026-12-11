@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parade Square: Attention, Stand at Ease and Stand Easy</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M108.01, adopt the positions of attention, stand at ease and stand easy. A stencilled cadet on a concrete parade square moves between positions on each word of command, with a top-down view of the feet (30 degrees, 25 cm) and the hands behind the back, plus common faults.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a drill instructor: short, sharp words. Crack. Drive. Seize. Never sarcastic.
+   IDEA: the parade square itself. The word of command is painted big across the square, and a stencilled cadet snaps into each position on the executive word.
+   PICTURE: pale concrete with a painted yellow marker line; the command in huge stencil letters with its pause dash (SQUAD — ONE); a black stencil figure seen from the front, a top-down view of the feet with the 30 degree angle and 25 cm gap, and a back view of the hands for stand at ease.
+   COLOUR and TYPE: concrete grey, stencil black, parade-line yellow, fault red. Barlow Condensed in heavy capitals for commands, Barlow for the points.
+   LAYOUT: points on the left; the figure and insets on the right; the command band across the top right; painted dash marks along the bottom are the navigation. */
+:root{--conc:#cfcac0;--ink:#151515;--yel:#f2c230;--red:#c8312a;--mute:#5e5a52}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--conc);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:13vh;width:min(38vw,600px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .15s}.slide.on .col>*{opacity:1;transition:opacity .35s .1s}
+.k{margin:0 0 .7em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.k span{background:var(--yel);padding:4px 7px;margin-right:8px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.9;margin:0 0 .35em;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(56px,min(7.6vw,13vh),128px)}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.65vw,2.95vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}.r{color:var(--red)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(2px,.65vh,8px);font-size:clamp(14px,min(1.4vw,2.5vh),20px);counter-reset:n}
+.ls li{position:relative;padding-left:2em;counter-increment:n;transition:opacity .25s}
+.ls li::before{content:counter(n);position:absolute;left:0;top:.05em;width:1.5em;height:1.4em;display:grid;place-items:center;background:var(--ink);color:var(--conc);font:700 .8em "Barlow Condensed",sans-serif}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}.ls li.now::before{background:var(--yel);color:var(--ink)}
+.ls.x li::before{content:"✕";background:var(--red);color:#fff}
+.cmd{display:inline-block;align-self:flex-start;margin:.2em 0 .5em;padding:6px 12px;background:var(--ink);color:var(--yel);font:700 clamp(18px,min(2vw,3.6vh),30px) "Barlow Condensed",sans-serif;letter-spacing:.04em}
+#dash{position:fixed;left:4.5vw;right:4.5vw;bottom:3.6vh;display:flex;gap:8px;z-index:5}
+#dash button{appearance:none;flex:1;height:8px;border:0;padding:0;background:rgba(21,21,21,.18);cursor:pointer}
+#dash button.done{background:var(--ink)}#dash button.cur{background:var(--yel);height:12px;margin-top:-2px}
+#dash button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7.5vh;max-height:50vh;overflow:hidden}
+ #dash{bottom:2.6vh;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-pose="att" data-cmd="SQUAD — ATTEN—TION"><div class="col"><p class="k"><span>M108.01</span>30 min</p><h1>Parade square</h1><p>Attention. Stand at ease. Stand easy.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-pose="att" data-cmd="MOVE AS ONE"><div class="col"><p class="k"><span>Why</span>Drill</p><h2>Sharp, together, as one</h2><p>Drill builds <b>sharpness</b>, team spirit, <b>coordination</b> and <b>alertness</b>.</p><p>When everyone moves together, it builds discipline, precision, pride and teamwork.</p></div></section>
+<section class="slide" data-id="how" data-pose="att" data-cmd="BY NUMBERS"><div class="col"><p class="k"><span>How</span>We practise</p><h2>Three ways to practise</h2><ul class="ls"><li>The instructor <b>calls the time</b>.</li><li>The squad <b>calls the time</b> out loud.</li><li>The squad <b>judges the time</b> silently.</li></ul><p class="s" style="margin-top:.8em">Faults are corrected right away, so bad habits don't stick. Capital letters show the words of command.</p></div></section>
+
+<section class="slide" data-id="att" data-pose="att" data-steps="8" data-cmd="ATTEN—TION"><div class="col"><p class="k"><span>1</span>Attention · 5 min</p><ol class="ls" data-steps="8">
+ <li data-s="1"><b>Heels</b> together and in line.</li>
+ <li data-s="2"><b>Feet</b> turned out at <b>30 degrees</b>.</li>
+ <li data-s="3"><b>Weight</b> balanced evenly on both feet.</li>
+ <li data-s="4"><b>Shoulders</b> level and square to the front.</li>
+ <li data-s="5"><b>Arms</b> hanging as straight as they naturally go, elbows and wrists touching the body.</li>
+ <li data-s="6"><b>Hands</b>: wrists straight, backs of the hands out, fingers together touching the palm, thumbs on the side of the forefinger at the middle joint, thumbs in line with the trouser seam.</li>
+ <li data-s="7"><b>Head</b> up, neck touching the back of the collar, eyes steady, looking your height, straight ahead.</li>
+ <li data-s="8">No part of the body <b>strained</b>.</li></ol></div></section>
+<section class="slide" data-id="attF" data-pose="attFault" data-steps="5" data-cmd="CHECK"><div class="col"><p class="k"><span>Faults</span>Attention</p><ul class="ls x" data-steps="5">
+ <li data-s="1">Back arched, or hips too far forward.</li>
+ <li data-s="2">Shoulders and body tense.</li>
+ <li data-s="3">Leaning forward or back.</li>
+ <li data-s="4">Thumbs not along the trouser seams.</li>
+ <li data-s="5">Feet at the wrong angle.</li></ul></div></section>
+
+<section class="slide" data-id="ease0" data-pose="ease" data-cmd="STAND AT EASE"><div class="col"><p class="k"><span>2</span>Stand at ease · 5 min</p><h2>Between attention and stand easy</h2><p>Stand at ease allows <b>no relaxing</b>, but you can hold it longer than attention without strain.</p></div></section>
+<section class="slide" data-id="ease1" data-pose="knee" data-cmd="STAND AT EASE BY NUMBERS, SQUAD — ONE"><div class="col"><p class="k"><span>2</span>By numbers · One</p><span class="cmd">SQUAD — ONE</span><p><b>Bend the left knee.</b></p><ul class="ls x" style="margin-top:.8em"><li>Arms not held straight and firm at the sides.</li><li>Moving the wrong foot.</li><li>Lifting the foot instead of bending the knee.</li><li>Lower leg and foot at an unnatural angle.</li></ul></div></section>
+<section class="slide" data-id="ease2" data-pose="ease" data-steps="4" data-cmd="SQUAD — TWO"><div class="col"><p class="k"><span>2</span>By numbers · Two</p><span class="cmd">SQUAD — TWO</span><ol class="ls" data-steps="4">
+ <li data-s="1">Heels together and in line.</li>
+ <li data-s="2">Carry the <b>left foot</b> left, straightening it in double time, and place it smartly flat, with the inside of the heels <b>25 cm</b> apart.</li>
+ <li data-s="3">At the same time, with a quick motion, bring the <b>arms behind the back</b>, fully stretched. The back of the <b>right hand</b> goes in the palm of the <b>left</b>, thumbs crossed <b>right over left</b>, fingers together and extended.</li>
+ <li data-s="4">Weight balanced evenly on both feet.</li></ol></div></section>
+<section class="slide" data-id="easeF" data-pose="ease" data-steps="4" data-cmd="CHECK"><div class="col"><p class="k"><span>Faults</span>Stand at ease</p><ul class="ls x" data-steps="4">
+ <li data-s="1">Foot carried the wrong distance.</li>
+ <li data-s="2">Right hand not fully in the palm of the left.</li>
+ <li data-s="3">Thumbs hooked together.</li>
+ <li data-s="4">Straining the arms to lock the elbows.</li></ul></div></section>
+
+<section class="slide" data-id="back" data-pose="back" data-steps="3" data-cmd="ATTENTION BY NUMBERS, SQUAD — ONE"><div class="col"><p class="k"><span>3</span>Back to attention · 5 min</p><ol class="ls" data-steps="3">
+ <li data-s="1"><span class="cmd" style="font-size:.9em">SQUAD — ONE</span><br>Bend the left knee and shift your balance to the right foot.</li>
+ <li data-s="2"><span class="cmd" style="font-size:.9em">SQUAD — TWO</span><br>Straighten the left leg in double time, foot down toe first, then heel, heels in line. At the same time, bring the arms quickly to attention.</li>
+ <li data-s="3"><span class="cmd" style="font-size:.9em">ATTEN — TION</span><br>Both movements together. The timing is “<b>ONE</b>”.</li></ol></div></section>
+
+<section class="slide" data-id="easy" data-pose="easy" data-cmd="STAND — EASY"><div class="col"><p class="k"><span>4</span>Stand easy · 5 min</p><span class="cmd">STAND — EASY</span><p>Close the hands, bring the arms to the position of attention, and <b>relax</b>.</p><p>Only given when the squad is at <b>stand at ease</b>.</p><p>With permission you may adjust clothing and equipment, but <b>don't move your feet or talk</b>.</p><ul class="ls x" style="margin-top:.6em"><li>Moving, fidgeting, or talking without permission.</li></ul></div></section>
+<section class="slide" data-id="squad" data-pose="ease" data-cmd="SQUAD"><div class="col"><p class="k"><span>5</span>Back to stand at ease · 5 min</p><span class="cmd">SQUAD</span><p>On the cautionary word <b>SQUAD</b>, come back to <b>stand at ease</b>.</p><p class="s">Practise it as a whole squad, so everyone moves together.</p><ul class="ls x" style="margin-top:.6em"><li>Not paying attention.</li></ul></div></section>
+<section class="slide" data-id="drill" data-pose="cycle" data-cmd="CYCLE"><div class="col"><p class="k"><span>Practise</span>Whole sequence</p><h2>On the square</h2><p>Attention, stand at ease, stand easy, back to stand at ease, back to attention.</p><p class="s">Watch the figure run the cycle, then the squad does it: instructor calls the time, then squad calls it, then squad judges it.</p></div></section>
+<section class="slide" data-id="end" data-pose="att" data-cmd="DISMISSED"><div class="col"><p class="k"><span>Closing</span>Drill</p><h2>Patience and determination</h2><p>Drill builds self-discipline through practice.</p><p>Moving together as one builds discipline, alertness, precision, pride, steadiness and teamwork.</p></div></section>
+
+<nav id="dash" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#151515',YEL='#f2c230',RED='#c8312a',CONC='#cfcac0',MUTE='#5e5a52';
+let T=0,E=0;
+/* pose params: knee (left knee bent 0..1), apart (feet 25 cm 0..1), behind (arms behind 0..1), relax (stand easy 0..1), lean (fault) */
+const POSES={att:{knee:0,apart:0,behind:0,relax:0},knee:{knee:1,apart:0,behind:0,relax:0},ease:{knee:0,apart:1,behind:1,relax:0},easy:{knee:0,apart:1,behind:0,relax:1},attFault:{knee:0,apart:0,behind:0,relax:0}};
+const P={knee:0,apart:0,behind:0,relax:0};
+function target(id,s){const sec=secs[ids.indexOf(id)],p=sec.dataset.pose;
+ if(p==='back')return s===1?{knee:1,apart:1,behind:1,relax:0}:s>=2?POSES.att:POSES.ease;
+ if(p==='cycle'){const seq=[POSES.att,POSES.ease,POSES.easy,POSES.ease,POSES.att],i=floor((E/2.2))%seq.length;return seq[i]}
+ if(id==='ease2'&&s<2)return s===1?{knee:0,apart:0,behind:0,relax:0}:POSES.knee;return POSES[p]||POSES.att}
+/* ---------- figure: front view, feet at (cx, base), height H ---------- */
+function figure(cx,base,H,p,fault){const u=H/100,lean=fault===3?u*4:0,arch=fault===1?u*3:0;g.save();g.translate(cx,base);
+ g.fillStyle=INK;g.strokeStyle=INK;g.lineCap='butt';g.lineJoin='round';
+ const sp=mix(5,12,p.apart);/* half-gap between legs at the feet */const kl=p.knee*u*14;
+ /* legs: right leg = viewer's left (fixed); left leg = viewer's right (moves) */
+ const hipY=-52*u;g.lineWidth=u*7.5;g.beginPath();g.moveTo(-4*u,hipY);g.lineTo(-sp*u*.55-1*u,-2*u);g.stroke();
+ g.beginPath();g.moveTo(4*u,hipY);g.lineTo(sp*u*.55+1*u+kl*.45,-26*u-kl*.3);g.lineTo(sp*u*.55+1*u,-2*u-kl);g.stroke();
+ /* boots */g.fillRect(-sp*u*.55-6*u,-3*u,8*u,3*u);g.fillRect(sp*u*.55-1*u,-3*u-kl,8*u,3*u);
+ /* torso */g.save();g.translate(lean,0);g.beginPath();g.moveTo(-10*u-(fault===2?u:0),-84*u+(fault===2?-u*1.5:0));g.lineTo(10*u+(fault===2?u:0),-84*u+(fault===2?-u*1.5:0));g.lineTo(8*u+arch,-50*u);g.lineTo(-8*u+arch,-50*u);g.closePath();g.fill();
+ /* belt line */g.fillStyle=YEL;g.fillRect(-8*u+arch,-54*u,16*u,1.4*u);g.fillStyle=INK;
+ /* arms */g.lineWidth=u*5;const relaxDrop=p.relax*u*1.5;
+ const arm=(side)=>{const sx=side*11*u,sy=-82*u;if(p.behind>0){/* arms go behind: draw upper arm angling back (shorter) */const b=p.behind;g.globalAlpha=1;g.beginPath();g.moveTo(sx,sy);g.lineTo(mix(side*12.5*u,side*9*u,b),mix(-55*u,-62*u,b));g.stroke();if(b<.95){g.beginPath();g.moveTo(mix(side*12.5*u,side*9*u,b),mix(-55*u,-62*u,b));g.lineTo(mix(side*12*u,side*5*u,b),mix(-44*u,-52*u,b));g.stroke()}}
+  else{g.beginPath();g.moveTo(sx,sy);g.lineTo(side*12.5*u,-62*u+relaxDrop);g.lineTo(side*12*u+(fault===4?side*3*u:0),-46*u+relaxDrop);g.stroke();
+   /* fist */g.beginPath();g.arc(side*12*u+(fault===4?side*3*u:0),-44.5*u+relaxDrop,2.6*u,0,TAU);g.fill()}};
+ arm(-1);arm(1);
+ /* head */const hy=-92*u+(p.relax*u*1.2);g.beginPath();g.arc(0,hy,6.5*u,0,TAU);g.fill();g.fillRect(-3*u,-86*u,6*u,3*u);
+ /* wedge on the right side (viewer's left) */g.beginPath();g.moveTo(-7.5*u,hy-4*u);g.lineTo(-5*u,hy-8*u);g.lineTo(5*u,hy-9*u);g.lineTo(4*u,hy-5.5*u);g.closePath();g.fill();
+ g.restore();
+ if(p.relax>.5){g.font=`700 ${max(12,u*4.2)}px "Barlow Condensed",sans-serif`;g.fillStyle=MUTE;g.textAlign='center';g.fillText('RELAXED · FEET STILL · NO TALKING',0,-104*u)}
+ g.restore()}
+/* ---------- feet, top-down ---------- */
+function feet(cx,cy,s,p,hl){g.save();g.translate(cx,cy);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(-s*.9,-s*.75,s*1.8,s*1.5);
+ g.font=`700 ${max(11,s*.12)}px "Barlow Condensed",sans-serif`;g.fillStyle=MUTE;g.textAlign='left';g.textBaseline='top';g.fillText('FEET, FROM ABOVE',-s*.86,-s*.72);
+ const gap=p.apart*s*.42,ang=15*PI/180;/* each foot 15° out = 30° between */
+ const foot=(x,dir)=>{g.save();g.translate(x,s*.25);g.rotate(dir*ang);g.fillStyle=INK;g.beginPath();g.ellipse(0,-s*.28,s*.1,s*.3,0,0,TAU);g.fill();g.restore()};
+ foot(-gap/2-s*.02,-1);foot(gap/2+s*.02,1);
+ if(p.apart<.2){/* 30 degree arc */g.strokeStyle=hl==='angle'?RED:YEL;g.lineWidth=2.5;g.beginPath();g.arc(0,s*.25,s*.5,-PI/2-ang,-PI/2+ang);g.stroke();g.fillStyle=hl==='angle'?RED:INK;g.textAlign='center';g.textBaseline='bottom';g.font=`700 ${max(12,s*.15)}px "Barlow Condensed",sans-serif`;g.fillText('30°',0,-s*.3)}
+ else{g.strokeStyle=RED;g.fillStyle=RED;g.lineWidth=2;const y=s*.42;g.beginPath();g.moveTo(-gap/2,y);g.lineTo(gap/2,y);g.stroke();g.textAlign='center';g.textBaseline='top';g.font=`700 ${max(12,s*.15)}px "Barlow Condensed",sans-serif`;g.fillText(Math.round(25*p.apart)+' CM',0,y+4)}
+ if(hl==='heels'){g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.moveTo(-s*.4,s*.27);g.lineTo(s*.4,s*.27);g.stroke()}
+ g.restore()}
+/* ---------- hands behind the back ---------- */
+function hands(cx,cy,s,k){g.save();g.translate(cx,cy);g.globalAlpha=k;g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(-s*.9,-s*.75,s*1.8,s*1.5);
+ g.font=`700 ${max(11,s*.12)}px "Barlow Condensed",sans-serif`;g.fillStyle=MUTE;g.textAlign='left';g.textBaseline='top';g.fillText('HANDS, FROM BEHIND',-s*.86,-s*.72);
+ /* seen from behind: cadet's left hand is on the viewer's left. Left palm holds the back of the right hand */
+ g.fillStyle='#8a837a';g.beginPath();g.ellipse(-s*.08,s*.05,s*.42,s*.2,0,0,TAU);g.fill();/* left hand, palm up */
+ g.fillStyle=INK;g.beginPath();g.ellipse(s*.08,-s*.02,s*.4,s*.17,0,0,TAU);g.fill();/* right hand resting in it */
+ g.strokeStyle=YEL;g.lineWidth=3;g.beginPath();g.moveTo(-s*.05,-s*.18);g.lineTo(s*.12,-s*.3);g.moveTo(-s*.12,-s*.26);g.lineTo(s*.05,-s*.12);g.stroke();
+ g.font=`700 ${max(11,s*.13)}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='top';g.fillText('RIGHT IN LEFT PALM',0,s*.32);g.fillStyle=RED;g.fillText('THUMBS: RIGHT OVER LEFT',0,s*.5);g.restore()}
+/* ---------- the command, painted on the square ---------- */
+function command(text,k,ax,ay,aw,ah){if(!text||text==='CYCLE')return;g.save();g.globalAlpha=k;let fs=ah*.6;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;while(g.measureText(text).width>aw&&fs>12){fs-=2;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`}
+ g.fillStyle='rgba(21,21,21,.85)';g.textAlign='left';g.textBaseline='middle';g.fillText(text,ax,ay+ah/2);
+ /* stencil bridges: thin concrete gaps across the letters */g.fillStyle=CONC;for(let i=0;i<text.length*2;i++){g.fillRect(ax+(i+.5)*(fs*.27),ay+ah/2-fs*.04,2,fs*.08)}g.restore()}
+const cycleCmds=['ATTEN—TION','STAND AT EASE','STAND—EASY','SQUAD','ATTEN—TION'];
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CONC;g.fillRect(0,0,w,h);
+ /* concrete speckle and expansion joints */g.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<260;i++)g.fillRect((i*977)%w,(i*613)%h,2,2);g.strokeStyle='rgba(0,0,0,.08)';g.lineWidth=2;for(let x=w*.33;x<w;x+=w*.33){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+ const id=ids[Deck.i],sec=secs[Deck.i],s=Deck.step,tg=target(id,s);for(const k in P)P[k]+=((tg[k]??0)-P[k])*(RM?1:.18);
+ let ax,ay,aw,ah;if(wide){ax=w*.47;aw=w*.49;ay=h*.05;ah=h*.82}else{ax=w*.04;aw=w*.92;ay=h*.02;ah=h*.42}
+ const k=RM?1:clamp(E/.4);
+ let cmd=sec.dataset.cmd;if(cmd==='CYCLE')cmd=cycleCmds[floor(E/2.2)%5];command(cmd,k,ax,ay,aw,ah*.14);
+ /* yellow marker line on the square */const base=ay+ah*.94;g.fillStyle=YEL;g.fillRect(ax,base,aw,max(5,ah*.012));
+ const H=ah*.7,fx=ax+aw*.3;const fault=id==='attF'?s:0;figure(fx,base,H,P,fault);
+ if(id==='attF'&&s>0){g.font=`700 ${max(14,ah*.035)}px "Barlow Condensed",sans-serif`;g.fillStyle=RED;g.textAlign='center';g.fillText('FAULT',fx,base-H*1.08)}
+ const ins=min(aw*.22,ah*.22),ix=ax+aw*.78;
+ const hl=id==='att'?(s===1?'heels':s===2?'angle':''):'';feet(ix,ay+ah*.32,ins,P,hl);
+ if(P.behind>.5||['ease2','easeF'].includes(id))hands(ix,ay+ah*.72,ins,clamp(P.behind*1.2));
+ /* highlight markers on the figure for attention points */
+ if(id==='att'&&s>=3){const u=H/100,marks={3:[0,-2],4:[0,-83],5:[-12,-62],6:[-12,-44],7:[0,-92],8:[0,-60]}[s];if(marks){g.strokeStyle=RED;g.lineWidth=2.5;g.beginPath();g.arc(fx+marks[0]*u,base+marks[1]*u,u*(s===4||s===8?13:7),0,TAU);g.stroke()}}
+ document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===s));
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('dash');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

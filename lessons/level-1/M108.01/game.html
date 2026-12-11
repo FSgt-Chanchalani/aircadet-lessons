@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Up</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M108.01, attention, stand at ease and stand easy. Each team forms up a squad of eight; right answers bring the next cadet to attention. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a drill instructor: short, sharp, never sarcastic.
+   IDEA: form up the squad. Each team has a rank of eight cadets on the parade square who snap to attention one by one.
+   PICTURE: a row of eight stencil figures per team on concrete with a yellow marker line; a right answer brings the next cadet smartly to attention (grey slouch to black stencil); a wrong answer flags a red FAULT on the squad.
+   COLOUR and TYPE: concrete grey, stencil black, parade yellow, fault red. Barlow Condensed capitals, Barlow for questions.
+   LAYOUT: question and answers on the left; the squads on the right; on a phone the squads sit between the question and the answers. */
+:root{--panel:#cfcac0;--inset:#e2ded6;--txt:#151515;--eng:#5e5a52;--ok:#f2c230;--amb:#c8312a;--no:#c8312a;--edge:#151515}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #151515;background:#e2ded6}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#151515;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ffd75a}.go:disabled{background:#a9a399;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#cfcac0;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:#151515;border-width:2px}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#cfcac0;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#e2ded6;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#cfcac0;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:#151515;background:#f2c230}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#151515}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#e2ded6}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#cfcac0;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#151515}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#151515;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#a9a399;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#cfcac0}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M108.01 · Review game</p>
+ <h1>Form Up</h1>
+ <p>Each team has a squad of eight on the parade square. Every right answer brings the next cadet smartly to attention. A wrong answer is a FAULT. First full squad at attention wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Squads</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Squad, fall in</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fall in again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#151515',YEL='#f2c230',RED='#c8312a';
+const sections=[
+ {name:'Attention',k:6,questions:[
+  ['At attention, your feet are turned out at…',['30 degrees','45 degrees','90 degrees'],'Feet turned out to form an angle of 30 degrees.',0,'a1'],
+  ['At attention, your heels are…',['Together and in line','25 cm apart','One in front of the other'],'Heels together and in line.',0,'a2'],
+  ['At attention, your thumbs are in line with…',['The seam of the trousers','Your belt buckle','Your knees'],'Thumbs in line with the seam of the trousers.',0,'a3'],
+  ['At attention, your eyes are…',['Steady, looking your height, straight to the front','Looking at the instructor','Looking down'],'Eyes steady, looking their height and straight to the front.',0,'a4'],
+  ['Which is a common fault at attention?',['Back arched or hips too far forward','Heels together','Shoulders level'],'Common faults: back arched, tense, leaning, thumbs off the seams, wrong foot angle.',0,'a5'],
+  ['At attention, your neck is…',['Touching the back of the collar','Bent forward','Turned to the side'],'Head erect, neck touching the back of the collar.',0,'a6']]},
+ {name:'Stand at ease and stand easy',k:8,questions:[
+  ['Stand at ease by numbers, "SQUAD—ONE": you…',['Bend the left knee','Bend the right knee','Step forward'],'On ONE, bend the left knee.',0,'e1'],
+  ['At stand at ease, the inside of the heels are…',['25 cm apart','30 cm apart','Together'],'The inside of the heels 25 cm apart.',0,'e2'],
+  ['At stand at ease, which hand rests in which palm?',['The back of the right hand in the palm of the left','The left hand in the right palm','Hands clasped together'],'Back of the right hand in the palm of the left.',0,'e3'],
+  ['At stand at ease, the thumbs are crossed…',['Right over left','Left over right','Hooked together'],'Thumbs crossed right over left. Hooked thumbs are a fault.',0,'e4'],
+  ['Stand at ease allows…',['No relaxing, but can be held longer than attention','Talking quietly','Moving your feet'],'It allows no relaxation, but can be held longer without strain.',0,'e5'],
+  ['When can "STAND—EASY" be given?',['Only when the squad is at stand at ease','Any time','Only at attention'],'Stand easy is only given from stand at ease.',0,'e6'],
+  ['At stand easy, with permission, you may…',['Adjust clothing, but not move your feet or talk','Walk around','Talk quietly'],'You may adjust clothing and equipment but shall not move your feet or talk.',0,'e7'],
+  ['From stand easy, the cautionary word "SQUAD" means…',['Come to stand at ease','Come to attention','Dismiss'],'On SQUAD, assume the position of stand at ease.',0,'e8'],
+  ['"ATTEN—TION" from stand at ease is timed as…',['"ONE"','"ONE, TWO"','"ONE, TWO, THREE"'],'The two movements are combined; the timing is ONE.',0,'e9'],
+  ['Coming to attention, the left foot goes down…',['Toe first, then heel','Heel first, then toe','Flat, all at once'],'Place the foot on the ground, toe touching first, followed by the heel.',0,'e10']]}
+];
+sections[1].task=()=>({q:'Put these in the order you would hear them.',order:['ATTEN—TION','STAND AT EASE','STAND—EASY','SQUAD (back to stand at ease)'],why:'Attention, stand at ease, stand easy, then SQUAD brings you back to stand at ease.'});
+sections[0].task=()=>({q:'Put the attention points in order, from the feet up.',order:['Heels together and in line','Feet turned out at 30 degrees','Shoulders level, square to the front','Head erect, eyes steady'],why:'Heels, feet, shoulders, head.'});
+const N=8,STEP=100;let T=0;const fx=[],at=[[],[]];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' at attention',scoreName:'Cadets',teamNames:['Squad 1','Squad 2'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){at[0]=[];at[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function cadet(x,base,H,k,col){/* k: 0 slouch .. 1 attention */const u=H/100,sl=(1-k);g.save();g.translate(x,base);g.fillStyle=col;g.strokeStyle=col;g.lineCap='butt';
+ g.lineWidth=u*7;g.beginPath();g.moveTo(-4*u,-52*u);g.lineTo(-5*u-sl*4*u,-2*u);g.moveTo(4*u,-52*u);g.lineTo(5*u+sl*5*u,-2*u);g.stroke();
+ g.save();g.rotate(sl*.08);g.beginPath();g.moveTo(-10*u,-84*u+sl*4*u);g.lineTo(10*u,-84*u+sl*2*u);g.lineTo(8*u,-50*u);g.lineTo(-8*u,-50*u);g.closePath();g.fill();
+ g.lineWidth=u*5;g.beginPath();g.moveTo(-11*u,-82*u+sl*4*u);g.lineTo(-12.5*u-sl*3*u,-46*u+sl*6*u);g.moveTo(11*u,-82*u+sl*2*u);g.lineTo(12.5*u+sl*4*u,-46*u+sl*8*u);g.stroke();
+ g.beginPath();g.arc(sl*3*u,-92*u+sl*5*u,6.5*u,0,TAU);g.fill();g.beginPath();g.moveTo(-7.5*u+sl*3*u,-96*u+sl*5*u);g.lineTo(-5*u+sl*3*u,-100*u+sl*5*u);g.lineTo(5*u+sl*3*u,-101*u+sl*5*u);g.lineTo(4*u+sl*3*u,-97.5*u+sl*5*u);g.closePath();g.fill();g.restore();g.restore()}
+function squad(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(N,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),fault=f&&!f.ok&&T-f.t<1.5;
+ const b=at[team];while(b.length<n)b.push(T);b.length=n;
+ g.fillStyle='#e2ded6';g.fillRect(x,y,ww,hh);g.strokeStyle=active?INK:'#a9a399';g.lineWidth=active?3:1.5;g.strokeRect(x,y,ww,hh);
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=INK;if(active){g.fillStyle=YEL;g.fillRect(x+6,y+6,g.measureText((label+'  ·  ON PARADE').toUpperCase()).width+10,19);g.fillStyle=INK}g.fillText((label+(active?'  ·  on parade':'')).toUpperCase(),x+11,y+9);
+ g.textAlign='right';g.fillStyle=n===N?INK:fault?RED:'#5e5a52';g.fillText(n===N?'SQUAD AT ATTENTION':fault?'FAULT':n+' / '+N,x+ww-10,y+9);
+ const base=y+hh-14,H=min(hh-50,(ww-30)/N*2.2);g.fillStyle=YEL;g.fillRect(x+10,base,ww-20,4);
+ for(let i=0;i<N;i++){const cx=x+20+(ww-40)*(i+.5)/N,on=i<n,k=on?clamp((T-b[i])/.18):0;const shake=fault&&i===n?sin((T-f.t)*30)*3:0;cadet(cx+shake,base,H,k,on?INK:'#a9a399');
+  if(fault&&i===n){g.font='700 14px "Barlow Condensed",sans-serif';g.fillStyle=RED;g.textAlign='center';g.textBaseline='bottom';g.fillText('FAULT',cx,base-H*1.08)}}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#cfcac0';g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<260;i++)g.fillRect((i*977)%w,(i*613)%h,2,2);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,sh=min((ah-gap*(n-1))/n,wide?aw*.5:999);G.teams.forEach((t,i)=>squad(ax,ay+i*(sh+gap),aw,sh,i,t.name||'Your squad',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
