@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M403.06 Act as a Team Leader during a Leadership Appointment</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.06, act as a team leader during a leadership appointment. A restaurant kitchen during service: the team leader runs the line, tickets on the rail carry the steps (prepare, brief, carry out the tasks, feedback, meet the activity manager); the shelf is stocked, the calendar has an end date, the team is briefed and given tasks, timers run on tickets, the plan is changed, each cook is recognized, and the activity manager comes to the pass for a debrief.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a head cook before service: organised, warm, all about the brigade.
+   IDEA: a leadership appointment is running a kitchen for a whole season, not cooking one dish. The leader prepares, briefs the team, runs the service, gives feedback, and meets the manager.
+   PICTURE: a side view of a kitchen line in a framed window: steam always rises from the pots, flames flicker, the ticket rail carries the lesson's steps as order tickets; each step happens in the kitchen (stocked shelf, calendar to the end date, plan board, task tags over the cooks, timers on the tickets, a swapped ticket, stars over each cook, the manager at the pass).
+   COLOUR and TYPE: white tile, stainless grey, flame blue, tomato red for key words. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: notes on the left; the kitchen on the right; on a phone the kitchen is on top. Navigation is a row of little tickets. */
+:root{--tile:#f4f4f1;--steel:#2b3035;--tom:#d2412f;--mute:#6c7177}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--tile);color:var(--steel);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#2a6f9e}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.4vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.2em;width:.65em;height:.85em;background:#dcdcd6;clip-path:polygon(0 0,100% 0,100% 85%,85% 100%,70% 85%,55% 100%,40% 85%,25% 100%,10% 85%,0 100%)}
+.ls li.in::before{background:var(--tom)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--steel);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--tom)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:#2a6f9e}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--tom);font-size:1.08em}
+#tix{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#tix button{appearance:none;width:10px;height:15px;border:0;padding:0;background:#dcdcd6;cursor:pointer}
+#tix button.done{background:#9aa1a8}#tix button.cur{background:var(--tom)}
+#tix button:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#tix{bottom:2.6vh;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M403.06 · 30 min</p><h1 class="lt">Act as a Team Leader during a Leadership Appointment</h1><p>Run the whole service, <b>start to finish</b>.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Everything together</h2><p>Every Level Four cadet is <b>assessed</b> on a leadership appointment.</p><p>It merges what you've learned, like <b>problem solving</b> and <b>supervision</b>.</p></div></section>
+
+<section class="slide" data-id="ab" data-steps="2"><div class="col"><p class="k">Part 1 · Two kinds · 5 min</p><h2>Assignment or appointment</h2><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>Leadership assignment</strong>Short or long term. <b>Temporary</b> team. One <b>minor</b> task.</li>
+ <li data-s="2"><strong>Leadership appointment</strong>Long term. An <b>established</b> team outside your peer group. One <b>major</b> duty.</li></ul></div></section>
+<section class="slide" data-id="lead" data-steps="5"><div class="col"><p class="k">Part 1 · In the appointment</p><h2>The team leader…</h2><ul class="ls" data-steps="5">
+ <li data-s="1"><b>Supervises</b> the team.</li><li data-s="2">Communicates to <b>solve problems</b>.</li><li data-s="3">Meets needs and <b>motivates</b>.</li><li data-s="4">Gives <b>feedback</b>.</li><li data-s="5"><b>Develops</b> the team's skills.</li></ul><p class="s" style="margin-top:.8em">Direction comes from a superior, usually the activity manager.</p></div></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">What team do you have in an appointment?</span><div class="ans" data-s="1"><span>An assigned, <b>established</b> team outside your peer group.</span></div></li>
+ <li><span class="q">Assignments assessed in Level Four?</span><div class="ans" data-s="2"><span>At least <b>one</b>.</span></div></li>
+ <li><span class="q">Appointments assessed in Level Four?</span><div class="ans" data-s="3"><span><b>One</b>.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="types" data-steps="3"><div class="col"><p class="k">Part 2 · At the squadron · 5 min</p><h2>Appointments</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>Organizational</strong>Flight Sergeant, Squadron Commander, Drum Major…</li>
+ <li data-s="2"><strong>Training</strong>Proficiency Level Instructor, Survival Instructor…</li>
+ <li data-s="3"><strong>Supplementary</strong>Canteen Steward, Drill Team Commander…</li></ul><p class="s" style="margin-top:.8em">Your Training Officer has the squadron's list.</p></div></section>
+
+<section class="slide" data-id="steps" data-steps="5"><div class="col"><p class="k">Part 3 · How to conduct it · 15 min</p><h2>Five steps</h2><ul class="ls" data-steps="5">
+ <li data-s="1"><b>Prepare.</b></li>
+ <li data-s="2"><b>Brief</b> the team, at the start and throughout.</li>
+ <li data-s="3"><b>Carry out</b> the tasks.</li>
+ <li data-s="4">Give <b>feedback</b>, throughout and at the end.</li>
+ <li data-s="5">Meet the <b>activity manager</b>, throughout and at the end.</li></ul></div></section>
+<section class="slide" data-id="prep" data-steps="3"><div class="col"><p class="k">Step 1</p><h2>Prepare</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Have the <b>resources</b> ready.</li>
+ <li data-s="2">Do a <b>time appreciation</b>: everyone knows the end date.</li>
+ <li data-s="3"><b>Make a plan</b>: phases, tasks, a process, resources.</li></ul></div></section>
+<section class="slide" data-id="brief" data-steps="4"><div class="col"><p class="k">Step 2</p><h2>Brief the team</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Communicate the overall <b>plan</b>.</li>
+ <li data-s="2">Explain the <b>tasks</b>.</li>
+ <li data-s="3"><b>Assign</b> tasks. Everyone does something meaningful.</li>
+ <li data-s="4">Check they <b>understand</b>: ask questions.</li></ul></div></section>
+<section class="slide" data-id="carry" data-steps="4"><div class="col"><p class="k">Step 3</p><h2>Carry out the tasks</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><b>Supervise</b>. Safety matters most.</li>
+ <li data-s="2">Keep tasks on <b>time</b>. Don't wait till the last minute.</li>
+ <li data-s="3">Feedback: <b>frequent</b>, <b>accurate</b>, <b>specific</b>, <b>timely</b>.</li>
+ <li data-s="4">Not working? <b>Modify the plan</b> and tell the team.</li></ul></div></section>
+<section class="slide" data-id="fb" data-steps="3"><div class="col"><p class="k">Step 4</p><h2>Feedback at the end</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Focus on how the team <b>worked together</b>.</li>
+ <li data-s="2"><b>Praise</b>, and recognize <b>each member</b>.</li>
+ <li data-s="3"><b>Ask</b> them: What was learned? Was the goal met?</li></ul></div></section>
+<section class="slide" data-id="mgr" data-steps="2"><div class="col"><p class="k">Step 5</p><h2>Meet the activity manager</h2><ul class="ls" data-steps="2">
+ <li data-s="1"><b>Periodic</b> feedback to monitor progress.</li>
+ <li data-s="2">A final <b>debrief</b>, to do better next time.</li></ul></div></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">The steps of an appointment?</span><div class="ans" data-s="1"><span>Prepare, <b>brief</b>, carry out, <b>feedback</b>, meet the activity manager.</span></div></li>
+ <li><span class="q">How do you brief the team?</span><div class="ans" data-s="2"><span>Plan, tasks, <b>assign</b> tasks, check <b>understanding</b>.</span></div></li>
+ <li><span class="q">Why meet the manager after?</span><div class="ans" data-s="3"><span>Their feedback helps you <b>improve</b>.</span></div></li></ol></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="k">Closing</p><h2>Lead the whole service</h2><p>Motivate, solve problems, supervise, give feedback and <b>develop your team</b>.</p><p class="s">Hand out the aide-memoire.</p></div></section>
+
+<nav id="tix" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const STEEL='#2b3035',TOM='#d2412f',BLUE='#2a6f9e';
+const STEPS=['1 PREPARE','2 BRIEF','3 CARRY OUT','4 FEEDBACK','5 MANAGER'],CUR={prep:0,brief:1,carry:2,fb:3,mgr:4};
+const TASKS=['PREP','GRILL','SAUCE','PLATING'];
+const cooks=[.1,.3,.5,.7].map(x=>({x,hx:x}));
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1,leadX=.86,mgrX=1.1;
+function tickets(id,st){/* [label, lines?, highlight] */
+ if(id==='title'||id==='why')return [['',1],['',1],['',1]];
+ if(id==='ab')return [['ASSIGNMENT',0,st===1,['MINOR TASK','TEMPORARY TEAM']],...(st>=2?[['APPOINTMENT',0,true,['MAJOR DUTY','ESTABLISHED TEAM','LONG TERM']]]:[])];
+ if(id==='lead')return ['SUPERVISE','SOLVE','MOTIVATE','FEEDBACK','DEVELOP'].slice(0,st).map((t,i)=>[t,0,i===st-1]);
+ if(id==='q1')return [['ASSIGNMENT',0,0],['APPOINTMENT',0,0]];
+ if(id==='types')return ['ORGANIZATIONAL','TRAINING','SUPPLEMENTARY'].slice(0,st).map((t,i)=>[t,0,i===st-1]);
+ if(id==='steps')return STEPS.slice(0,st).map((t,i)=>[t,0,i===st-1]);
+ if(id in CUR)return STEPS.map((t,i)=>[t,0,i===CUR[id]]);
+ return STEPS.map(t=>[t,0,false])}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const id=ids[Deck.i],st=Deck.step,SE=RM?9:T-stepT,K=r=>RM?1:1-exp(-dt*r),ev=evt(id,st);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f4f4f1';g.fillRect(0,0,w,h);
+ const B=wide?{x:w*.45,y:h*.07,w:w*.51,h:h*.8}:{x:w*.03,y:h*.03,w:w*.94,h:h*.4},u=min(B.w,B.h)/100,X=f=>B.x+B.w*f,Y=f=>B.y+B.h*f;
+ g.save();g.beginPath();g.rect(B.x,B.y,B.w,B.h);g.clip();
+ /* tiled wall */g.fillStyle='#fbfbf8';g.fillRect(B.x,B.y,B.w,B.h);g.strokeStyle='#e4e4df';g.lineWidth=1;const ts=max(14,u*5);for(let y=B.y;y<Y(.8);y+=ts){g.beginPath();g.moveTo(B.x,y);g.lineTo(B.x+B.w,y);g.stroke()}for(let x=B.x;x<B.x+B.w;x+=ts){g.beginPath();g.moveTo(x,B.y);g.lineTo(x,Y(.8));g.stroke()}
+ /* ticket rail */const ry=Y(.07);g.fillStyle='#9aa1a8';g.fillRect(X(.02),ry-u*.8,B.w*.96,u*1.6);
+ const tk=tickets(id,st),n=max(tk.length,1),tw=min(B.w*.175,B.w*.92/n-u*2);
+ tk.forEach(([lab,blank,hl,lines],i)=>{const k=clamp((SE-i*.12)*3)*(id==='steps'||id==='lead'||id==='types'?(i===tk.length-1?clamp(SE*3):1):1);const tx=X(.04)+i*(tw+u*2)+(1-clamp((T-stepT)*3+ (i<tk.length-1?1:0)))*0,ty=ry,th=(lines?B.h*.08+lines.length*u*3.4:B.h*.13);
+  let swap=ev==='modify'&&(i===2||i===3)?sin(clamp((SE-.5)/1.2)*PI)*u*6*(i===2?-1:1):0;
+  g.save();g.translate(tx,ty+swap);g.rotate(sin(T*1.4+i)*.012);g.fillStyle=hl?'#fff7e8':'#ffffff';g.shadowColor='rgba(0,0,0,.12)';g.shadowOffsetY=2;g.shadowBlur=4;g.fillRect(0,0,tw,th);g.shadowColor='transparent';
+  g.fillStyle=hl?TOM:'#b9bdc2';g.fillRect(0,0,tw,u*1.4);
+  if(blank){g.fillStyle='#d7d9dc';for(let l=0;l<4;l++)g.fillRect(u*2,u*4+l*u*3,tw*(.5+.3*sin(i*3+l)),u*1)}
+  else{let fs=clamp(u*2.8,11,22);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const mw=g.measureText(lab).width;if(mw>tw-u*3){fs*=(tw-u*3)/mw;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`}g.fillStyle=hl?TOM:STEEL;g.textAlign='left';g.textBaseline='top';g.fillText(lab,u*1.5,u*3);
+   if(lines){g.font=`600 ${fs*.8}px "Barlow Condensed",sans-serif`;g.fillStyle=STEEL;lines.forEach((l,j)=>g.fillText(l,u*1.5,u*3+fs*1.4+j*fs*1.05))}
+   if(ev==='time'&&false){}
+   if(ev==='clock'){const p=((T*.15+i*.21)%1);g.fillStyle='#e6e7e9';g.fillRect(u*1.5,th-u*3,tw-u*3,u*1.2);g.fillStyle=p>.8?TOM:BLUE;g.fillRect(u*1.5,th-u*3,(tw-u*3)*p,u*1.2)}}
+  g.restore()});
+ /* wall panel at left: shelf, calendar or plan board */const px=X(.03),py=Y(.27),pw=B.w*.24,ph=B.h*.12;
+ if(ev==='shelf'){g.fillStyle='#8a8f95';g.fillRect(px,py+ph-u,pw,u);const jars=8;for(let j=0;j<jars;j++){const kk=clamp((SE-j*.15)*3);if(kk<=0)continue;g.fillStyle=['#e8a33d','#7fb069','#d2412f','#f2e1c1'][j%4];g.fillRect(px+u+j*(pw-u*2)/jars,py+ph-u-u*5*kk,(pw-u*2)/jars-u*.8,u*5*kk)}label('RESOURCES',px+pw/2,py+u*1.5,STEEL)}
+ if(ev==='cal'){const cells=10;for(let c=0;c<cells;c++){const cx=px+c*pw/cells,on=c<=floor((SE*2)%cells),end=c===cells-1;g.fillStyle=end?TOM:on?'#cfe0ec':'#eceef0';g.fillRect(cx+1,py+ph*.35,pw/cells-2,ph*.5)}label('NOW',px+pw/cells*.5+((floor((SE*2)%cells))*pw/cells),py+u*1.5,BLUE);label('END',px+pw-pw/cells*.5,py+u*1.5,TOM)}
+ if(ev==='plan'){g.fillStyle='#fff';g.strokeStyle=STEEL;g.lineWidth=2;g.fillRect(px,py-u*2,pw,ph+u*2);g.strokeRect(px,py-u*2,pw,ph+u*2);['PHASES','TASKS','PROCESS','RESOURCES'].forEach((t,j)=>{const kk=clamp((SE-j*.4)*3);g.globalAlpha=kk;label((j+1)+' '+t,px+u*2,py+u*.6+j*(ph/4),STEEL,'left');g.globalAlpha=1})}
+ if(ev==='debrief'||ev==='periodic'){/* small chart of progress on the panel */g.fillStyle='#fff';g.strokeStyle=STEEL;g.lineWidth=2;g.fillRect(px,py-u*2,pw,ph+u*2);g.strokeRect(px,py-u*2,pw,ph+u*2);g.strokeStyle=BLUE;g.beginPath();for(let k=0;k<=10;k++){const kk=k/10;if(kk>clamp(SE*.6))break;g.lineTo(px+u*2+kk*(pw-u*4),py+ph-u*1.5-kk*(ph-u*3)*(.6+.4*sin(kk*5)*.3))}g.stroke();label(ev==='debrief'?'FINAL DEBRIEF':'PROGRESS',px+pw/2,py-u*.4,STEEL)}
+ /* counter and stove */const cty=Y(.8);
+ /* cooks behind the counter */cooks.forEach((c,i)=>{let tx=c.hx;c.x+=(tx-c.x)*K(2.5);cook(X(c.x),cty,u,i,ev,SE,false)});
+ /* the leader, and the activity manager at the pass */let lt_=.86;if(ev==='super')lt_=.1+.6*(.5+.5*sin(T*.6));if(ev==='mgr'||ev==='debrief'||ev==='periodic')lt_=.8;leadX+=(lt_-leadX)*K(2);
+ const mt=(ev==='periodic'||ev==='debrief'||id==='mgr')?.93:1.15;mgrX+=(mt-mgrX)*K(2);
+ cook(X(leadX),cty,u,-1,ev,SE,true);person(X(mgrX),cty,u);
+ g.fillStyle='#c5cace';g.fillRect(B.x,cty,B.w,u*2.4);g.fillStyle='#8d949b';g.fillRect(B.x,cty+u*2.4,B.w,B.h);
+ for(let k=0;k<3;k++){const sx=X(.2+k*.2),pu=u*1.5;g.fillStyle='#3b4148';g.fillRect(sx-pu*4,cty-pu*5,pu*8,pu*5);g.fillStyle='#6b737b';g.fillRect(sx-pu*4.4,cty-pu*5.6,pu*8.8,pu*.9);
+  for(let s=0;s<3;s++){const p=((T*.35+s/3+k*.2)%1);g.fillStyle=`rgba(255,255,255,${.6*(1-p)})`;g.beginPath();g.arc(sx+sin(p*6+s+k)*pu*2,cty-pu*6-p*B.h*.14,pu*(1.2+p*2),0,TAU);g.fill()}
+  for(let f=0;f<4;f++){g.fillStyle=f%2?'#5aa0e0':'#2f6fbf';const fh=pu*(1+.5*sin(T*14+f+k*2));g.beginPath();g.moveTo(sx-pu*3+f*pu*2,cty+pu*2.4);g.lineTo(sx-pu*2+f*pu*2,cty+pu*2.4-fh*0+pu*0);g.lineTo(sx-pu*2.5+f*pu*2,cty+pu*2.4-fh-u);g.fill()}}
+ /* plates going out at the pass */if(ev==='praise'||ev==='each'){for(let p=0;p<3;p++){const q=((T*.3+p/3)%1);g.fillStyle='#fff';g.strokeStyle='#c5cace';g.beginPath();g.ellipse(mix(X(.55),X(.98),q),cty-u*.6,u*3,u*.9,0,0,TAU);g.fill();g.stroke()}}
+ g.restore();g.strokeStyle=STEEL;g.lineWidth=2;g.strokeRect(B.x+1,B.y+1,B.w-2,B.h-2);
+ function label(t,x,y,c,al='center'){const fs=clamp(u*2.4,11,18);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+ requestAnimationFrame(frame)}
+function cook(x,cty,u,i,ev,SE,lead){const s=u*2.2,by=cty,hy=by-s*7.2+sin(T*2+i)*s*.15;g.fillStyle=lead?'#1f2328':'#ffffff';g.strokeStyle='#c5cace';g.lineWidth=1;g.fillRect(x-s*1.4,by-s*5.6,s*2.8,s*5.6);if(!lead)g.strokeRect(x-s*1.4,by-s*5.6,s*2.8,s*5.6);
+ g.fillStyle=lead?TOM:'#e9e9e4';g.fillRect(x-s*1.4,by-s*5.6,s*2.8,s*.7);g.fillStyle='#e7b893';g.beginPath();g.arc(x,hy,s*1.05,0,TAU);g.fill();
+ g.fillStyle='#fff';g.strokeStyle='#c5cace';g.beginPath();g.rect(x-s*.9,hy-s*2.6,s*1.8,s*1.6);g.fill();g.stroke();g.beginPath();g.arc(x,hy-s*2.6,s*1.1,PI,TAU);g.fill();g.stroke();
+ if(lead){g.fillStyle='#fff';g.fillRect(x+s*1.5,by-s*5,s*1.8,s*2.4);g.strokeStyle=STEEL;g.strokeRect(x+s*1.5,by-s*5,s*1.8,s*2.4)}
+ const fs=clamp(u*2.3,11,17);
+ if(!lead&&ev==='assign'){const k=clamp((SE-i*.3)*3);g.globalAlpha=k;tagBox(TASKS[i],x,hy-s*4.6,fs,BLUE);g.globalAlpha=1}
+ if(!lead&&ev==='under'){const ok=SE>.8+i*.35;tagBox(ok?'✓':'?',x,hy-s*4.6,fs,ok?'#2e8b57':'#9aa1a8')}
+ if(!lead&&ev==='each'){const k=clamp((SE-i*.4)*3);g.globalAlpha=k;g.fillStyle='#f2b705';star(x,hy-s*4.6-sin(T*3+i)*s*.3,s*1.2);g.globalAlpha=1}
+ if(lead&&(ev==='brief'||ev==='feedback'||ev==='praise'||ev==='debrief'||ev==='periodic'||ev==='together')){for(let r=0;r<3;r++){const p=((T*1.2+r/3)%1);g.strokeStyle=`rgba(210,65,47,${1-p})`;g.lineWidth=2;g.beginPath();g.arc(x-s*1.6,hy,s*(1.5+p*3),PI*.75,PI*1.25);g.stroke()}}
+ if(lead&&ev==='super'){g.strokeStyle='rgba(42,111,158,.5)';g.lineWidth=2;g.setLineDash([s*.6,s*.6]);g.beginPath();g.moveTo(x,hy);g.lineTo(x-s*2,hy+s*6);g.stroke();g.setLineDash([])}}
+function person(x,cty,u){const s=u*2.2,hy=cty-s*7.2;g.fillStyle='#24426b';g.fillRect(x-s*1.4,cty-s*5.6,s*2.8,s*5.6);g.fillStyle='#fff';g.fillRect(x-s*.25,cty-s*5.6,s*.5,s*1.6);g.fillStyle='#e7b893';g.beginPath();g.arc(x,hy,s*1.05,0,TAU);g.fill();g.fillStyle='#3a2d22';g.beginPath();g.arc(x,hy-s*.3,s*1.05,PI,TAU);g.fill()}
+function tagBox(t,x,y,fs,bg){g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t).width;g.fillStyle=bg;g.fillRect(x-tw/2-fs*.4,y-fs*.7,tw+fs*.8,fs*1.4);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+fs*.05)}
+function star(x,y,r){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();g.fill()}
+function evt(id,st){return({prep:['','shelf','cal','plan'][st],brief:['','brief','brief','assign','under'][st],carry:['','super','clock','feedback','modify'][st],fb:['','together','each','feedback'][st],mgr:['','periodic','debrief'][st],lead:'feedback'})[id]||''}
+const nb=document.getElementById('tix');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
