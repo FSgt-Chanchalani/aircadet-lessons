@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspection in One Hour: Influence Behaviours</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.05, discuss influence behaviours. A board game on a felt table: the barrack room is the board and six cadet pawns (Red, Orange, Grey, Yellow, Pink and Purple) get ready for an inspection in one hour, three times. Purple leads with directive behaviour (arrows out), persuasive behaviour (explains, the others nod and volunteer) and participative behaviour (everyone's ideas meet in the middle), then the staff cadet arrives.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly game host explaining the rules: clear, upbeat, plain.
+   IDEA: the guide's three skits are the same hour played three ways. The barrack room is a game board; Purple is the leader pawn; how Purple moves the others is the influence behaviour.
+   PICTURE: a cream game board on green felt: six beds, ironing boards, a boot bench, a door and a big inspection clock. Pawns gather, the influence plays out as arrows (directive), ripples and nods (persuasive) or ideas flowing to the middle (participative), then pawns hop to their jobs, work, and line up by their beds as the staff cadet arrives.
+   COLOUR and TYPE: felt green, board cream with ink-black lines, the six pawn colours, and Purple as the accent. Barlow Condensed heavy for headings on game-card tabs, Barlow for sentences.
+   LAYOUT: rules on the left on the felt; the board on the right. Navigation is a row of board-game track squares with a purple pawn on the current square. */
+:root{--felt:#17463f;--felt2:#0f3530;--txt:#f6f1e4;--mute:#a9c3bb;--card:#f3ead3;--ink:#1d1b19;--purple:#9b5de5;--purple2:#c9a5ff;--gold:#f2c14e}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--felt);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:14vh;width:min(37vw,600px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.slide.on .col>*:nth-child(2){transition-delay:.1s}.slide.on .col>*:nth-child(3){transition-delay:.2s}.slide.on .col>*:nth-child(4){transition-delay:.3s}
+.k{align-self:flex-start;margin:0 0 .9em;padding:5px 10px;background:var(--card);color:var(--ink);font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.k.p{background:var(--purple);color:#fff}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:.95;margin:0 0 .4em;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(54px,min(7.4vw,12.5vh),122px)}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.col p b,.col li b,.qc .ans b{color:var(--purple2);font-size:1.08em}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.3vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.6em}
+.ls li::before{content:"";position:absolute;left:.1em;top:.25em;width:.85em;height:.85em;border-radius:50%;background:var(--c,var(--purple));box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+.ls[data-steps] li{opacity:.25;transition:opacity .3s}.ls[data-steps] li.in{opacity:1}
+.ls.tight{gap:clamp(3px,.8vh,10px);font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(8px,1.6vh,16px);perspective:800px}
+.qc li{background:rgba(0,0,0,.18);padding:8px 12px;border-left:6px solid var(--purple)}
+.qc .q{display:block;font:700 clamp(19px,min(2vw,3.5vh),31px)/1.1 "Barlow Condensed",sans-serif}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transform:rotateX(-80deg);transform-origin:top;transition:grid-template-rows .4s,opacity .3s,transform .5s cubic-bezier(.3,1.5,.5,1);font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1;transform:none}
+#track{position:fixed;left:5vw;bottom:3.2vh;display:flex;gap:3px;z-index:5;flex-wrap:wrap;max-width:min(60vw,760px)}
+#track button{appearance:none;width:22px;height:22px;border:2px solid rgba(246,241,228,.35);padding:0;background:transparent;cursor:pointer;position:relative}
+#track button.done{background:rgba(246,241,228,.22)}#track button.cur{border-color:var(--card);background:var(--card)}
+#track button.cur::after{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--purple)}
+#track button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-aspect-ratio:105/100){
+ .col{left:6vw;right:6vw;width:auto;top:auto;bottom:8vh;max-height:50vh;overflow:hidden}
+ h1{font-size:clamp(40px,12vw,64px)}.ls,.ls.tight{font-size:clamp(14px,3.8vw,18px);gap:5px}
+ #track{bottom:2.2vh;left:4vw;right:4vw;max-width:none;gap:2px}#track button{width:14px;height:14px;border-width:1.5px}#track button.cur::after{left:2px;top:2px;width:7px;height:7px}
+}
+@media (prefers-reduced-motion:reduce){.col>*,.qc .ans{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-b="ring"><div class="col"><p class="k">EO M203.05 · 30 min</p><h1>Inspection in One Hour</h1><p>Three ways to <b>influence</b> your team. Same hour, three games.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-b="ring"><div class="col"><p class="k">Why it matters</p><h2>You have influence</h2><p>Your peers notice what you do and say.</p><p>Pick the <b>right behaviour</b> for the situation, and tasks get done.</p></div></section>
+
+<section class="slide" data-id="three" data-b="three"><div class="col"><p class="k">Part 1 · Three of eight · 5 min</p><h2>Three influence behaviours</h2><ul class="ls"><li style="--c:#e63946"><b>Directive</b>: tell</li><li style="--c:#f2c14e"><b>Persuasive</b>: explain and convince</li><li style="--c:#4cc9f0"><b>Participative</b>: decide together</li></ul><p class="s" style="margin-top:1em">They used to be called leadership styles.</p></div></section>
+<section class="slide" data-id="skit1" data-b="skit" data-skit="0"><div class="col"><p class="k p">Skit 1 · First year cadets</p><h2>Purple tells</h2><p>Volunteers act out the skit.</p><p>Watch <b>Cadet Purple</b>. What do you notice?</p><p class="s">List the class's ideas on the board.</p></div></section>
+<section class="slide" data-id="dir" data-b="dir"><div class="col"><p class="k">Part 1 · Directive</p><h2>Tell them what to do</h2><p>What to do, and maybe <b>when</b>, <b>how</b> and to what <b>standard</b>.</p><p>A simple <b>request</b>, a formal <b>order</b>, or in between.</p></div></section>
+<section class="slide" data-id="dirwhen" data-b="dir" data-steps="3"><div class="col"><p class="k">Part 1 · Directive · When</p><ul class="ls" data-steps="3"><li data-s="1">Passing on a <b>superior's objective</b></li><li data-s="2"><b>Assigning</b> and co-ordinating tasks, or when the team lacks <b>experience</b></li><li data-s="3">Most often in <b>emergencies</b>: time, safety, control. Also <b>drill</b>.</li></ul></div></section>
+<section class="slide" data-id="q1" data-b="dir"><div class="col"><p class="k">Check · Directive</p><ol class="qc">
+ <li><span class="q">What does directive behaviour involve?</span><div class="ans" data-s="1"><span><b>Telling</b> teammates what to do, and maybe when, how and to what standard.</span></div></li>
+ <li><span class="q">When is it appropriate?</span><div class="ans" data-s="2"><span>Passing on a <b>superior's objective</b>, assigning tasks, or when the team lacks experience.</span></div></li>
+ <li><span class="q">Where is it used most often?</span><div class="ans" data-s="3"><span>In <b>emergencies</b>: time, safety and control matter.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="skit2" data-b="skit" data-skit="1"><div class="col"><p class="k p">Skit 2 · Second year cadets · 5 min</p><h2>Purple explains</h2><p>Same hour, same jobs. A new skit.</p><p>Watch <b>Cadet Purple</b> again. What is different?</p></div></section>
+<section class="slide" data-id="per" data-b="per"><div class="col"><p class="k">Part 2 · Persuasive</p><h2>Explain why</h2><p>Influence decisions and <b>motivation</b> by explaining or <b>convincing</b>.</p><p>Use <b>facts and logic</b>, or <b>inspire</b>. They see the benefit and commit.</p></div></section>
+<section class="slide" data-id="perwhen" data-b="per" data-steps="3"><div class="col"><p class="k">Part 2 · Persuasive · When</p><ul class="ls" data-steps="3"><li data-s="1">To win <b>agreement</b> or <b>commitment</b></li><li data-s="2">When a task needs <b>high</b> or long effort</li><li data-s="3"><b>Problem-solving</b>, <b>counselling</b>, <b>teaching</b>. Works when the group dynamics are positive.</li></ul></div></section>
+<section class="slide" data-id="q2" data-b="per"><div class="col"><p class="k">Check · Persuasive</p><ol class="qc">
+ <li><span class="q">What is persuasive behaviour used for?</span><div class="ans" data-s="1"><span>To influence <b>decisions</b> and <b>motivate</b> others.</span></div></li>
+ <li><span class="q">What does it help teammates do?</span><div class="ans" data-s="2"><span>See the <b>benefits</b> to them, and <b>commit</b> to the task.</span></div></li>
+ <li><span class="q">Name three situations.</span><div class="ans" data-s="3"><span>Problem-solving, counselling, teaching.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="skit3" data-b="skit" data-skit="2"><div class="col"><p class="k p">Skit 3 · Senior cadets · 5 min</p><h2>Everyone decides</h2><p>One last time through the hour.</p><p>Who has the ideas now? What does <b>Purple</b> do?</p></div></section>
+<section class="slide" data-id="par" data-b="par"><div class="col"><p class="k">Part 3 · Participative</p><h2>Decide together</h2><p><b>Share</b> decision-making, for better decisions people accept.</p><p>Two methods: <b>consultation</b> (one person or a group) and <b>joint decision-making</b>.</p></div></section>
+<section class="slide" data-id="parwhen" data-b="par" data-steps="3"><div class="col"><p class="k">Part 3 · Participative · When</p><ul class="ls" data-steps="3"><li data-s="1">When there is <b>time</b> to involve others</li><li data-s="2">When teammates have key <b>knowledge</b>. They expect a <b>voice</b>.</li><li data-s="3"><b>Problem-solving</b>, <b>team-building</b>, solving <b>conflict</b> among peers</li></ul></div></section>
+<section class="slide" data-id="q3" data-b="par"><div class="col"><p class="k">Check · Participative</p><ol class="qc">
+ <li><span class="q">What does participative behaviour involve?</span><div class="ans" data-s="1"><span><b>Sharing</b> decision-making with others.</span></div></li>
+ <li><span class="q">Its two basic methods?</span><div class="ans" data-s="2"><span><b>Consultation</b> and <b>joint decision-making</b>.</span></div></li>
+ <li><span class="q">Name three situations.</span><div class="ans" data-s="3"><span>Problem-solving, team-building, solving conflict.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="mix" data-b="mix"><div class="col"><p class="k">Part 4 · Discuss · 8 min</p><h2>Play the right card</h2><p>Good leaders <b>mix</b> behaviours.</p><p>Choose by the <b>situation</b>, the team's <b>experience</b> and the <b>time</b> you have.</p></div></section>
+<section class="slide" data-id="talk" data-b="talk" data-steps="4"><div class="col"><p class="k">Part 4 · Sit in a circle</p><ul class="ls tight" data-steps="4"><li data-s="1" style="--c:#e63946">When is <b>directive</b> best, at cadets or at school?</li><li data-s="2" style="--c:#f2c14e">When is <b>persuasive</b> best?</li><li data-s="3" style="--c:#4cc9f0">When is <b>participative</b> best?</li><li data-s="4">How are persuasive and participative <b>different</b>?</li></ul></div></section>
+
+<section class="slide" data-id="end" data-b="end"><div class="col"><p class="k">Inspection passed</p><h2>Choose your move</h2><p>You will have many chances to <b>influence</b> your peers.</p><p>The right behaviour for the situation helps the team get it <b>done</b>.</p></div></section>
+
+<nav id="track" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=t=>t*t*(3-2*t);
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#1d1b19',CARD='#f3ead3',PURPLE='#9b5de5',DIR='#e63946',PER='#f2c14e',PAR='#4cc9f0';
+/* pawns, in the guide's order; index 5 is Purple */
+const NAMES=['Red','Orange','Grey','Yellow','Pink','Purple'],COLS=['#e63946','#f3722c','#8d99ae','#f9c74f','#f497b6','#9b5de5'];
+/* board is 100 x 70. beds along the top and bottom, work stations on the right */
+const BEDS=[[14,9],[34,9],[54,9],[14,61],[34,61],[54,61]];
+const ST={beds:[34,35],sweep:[48,35],ironT:[84,14],ironTr:[84,31],boots:[84,52]};
+/* the jobs in each skit, from the guide's scripts */
+const JOBS=[
+ {Red:'beds',Orange:'sweep',Grey:'ironT',Yellow:'ironTr',Pink:'boots',Purple:'boots'},
+ {Pink:'beds',Red:'ironT',Yellow:'boots',Orange:'boots',Grey:'ironTr',Purple:'sweep'},
+ {Pink:'ironT',Red:'boots',Yellow:'boots',Orange:'beds',Grey:'sweep',Purple:'ironTr'}];
+const pawns=NAMES.map((n,i)=>({n,c:COLS[i],x:BEDS[i][0],y:BEDS[i][1],hop:0,nod:0}));
+let T=0,lt=0,last=-1,lastStep=-1,stepT=0,slideT=0;const fx=[];
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ const i=Deck.i,d=secs[i].dataset,b=d.b,st=Deck.step,id=d.id;
+ if(i!==last){last=i;lastStep=-1;slideT=T;fx.length=0}if(st!==lastStep){lastStep=st;stepT=T}
+ const E=T-slideT;
+ g.setTransform(dpr,0,0,dpr,0,0);
+ const fg=g.createRadialGradient(w*.7,h*.5,10,w*.7,h*.5,max(w,h));fg.addColorStop(0,'#1d5249');fg.addColorStop(1,'#0f3530');g.fillStyle=fg;g.fillRect(0,0,w,h);
+ const X0=wide?w*.43:0,PW=w-X0,PH=wide?h:h*.46,bw=min(PW*.95,(PH*.84)*100/70),bh=bw*.7,bx=X0+(PW-bw)/2,by=(wide?h*.47:PH*.52)-bh/2,u=bw/100;
+ const B=(x,y)=>[bx+x*u,by+y*u];
+ /* the board */g.fillStyle='rgba(0,0,0,.3)';g.fillRect(bx+u*1.2,by+u*1.5,bw,bh);g.fillStyle=CARD;g.fillRect(bx,by,bw,bh);g.strokeStyle=INK;g.lineWidth=max(2,u*.5);g.strokeRect(bx,by,bw,bh);
+ g.strokeStyle='rgba(29,27,25,.08)';g.lineWidth=1;for(let x=5;x<100;x+=5){g.beginPath();g.moveTo(...B(x,0));g.lineTo(...B(x,70));g.stroke()}for(let y=5;y<70;y+=5){g.beginPath();g.moveTo(...B(0,y));g.lineTo(...B(100,y));g.stroke()}
+ /* door */const [dx,dy]=B(0,29);g.fillStyle='#8a6a48';g.fillRect(dx-u*.6,dy,u*1.6,u*12);
+ /* beds */BEDS.forEach(([x,y],k)=>{const [px,py]=B(x-6,y-4);const made=bedsMade();g.fillStyle=made?'#dfe8f5':'#e9e2d2';g.fillRect(px,py,u*12,u*8);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(px,py,u*12,u*8);g.fillStyle='#fff';g.fillRect(px+u*.8,py+u*1.2,u*2.6,u*5.6);if(!made){g.strokeStyle='rgba(29,27,25,.4)';g.beginPath();g.moveTo(px+u*4,py+u*2);g.quadraticCurveTo(px+u*8,py+u*6,px+u*11,py+u*2.5);g.stroke()}g.fillStyle=COLS[k];g.fillRect(px+u*10.4,py+u*.6,u*1,u*1)});
+ /* work stations */[['ironT','T-SHIRTS'],['ironTr','TROUSERS'],['boots','BOOTS']].forEach(([k,l])=>{const [sx,sy]=B(ST[k][0]-9,ST[k][1]-4.5);g.fillStyle='#d9ccad';g.fillRect(sx,sy,u*18,u*9);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(sx,sy,u*18,u*9);g.font=`800 ${max(11,u*2.2)}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='middle';g.fillText(l,sx+u*9,sy-u*1.8)});
+ /* the inspection clock */const minsLeft=clockMins(b,E);const [cx,cy]=B(91,64),cr=u*4.2;g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,cr,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();g.strokeStyle=DIR;g.lineWidth=max(2,u*.5);const ma=-PI/2+TAU*(1-minsLeft/60);g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+cos(ma)*cr*.8,cy+sin(ma)*cr*.8);g.stroke();
+ g.font=`800 ${max(11,u*2.2)}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='right';g.textBaseline='middle';g.fillText(minsLeft>0?floor(minsLeft)+' MIN':'NOW',cx-cr-u*1.2,cy);
+ /* pawn targets */const tg=targets(b,E,st);
+ pawns.forEach((p,k)=>{const [tx,ty]=tg[k];const dd=hypot(tx-p.x,ty-p.y);const kk=RM?1:1-exp(-dt*3.2);p.x+=(tx-p.x)*kk;p.y+=(ty-p.y)*kk;p.hop=dd>1.2?abs(sin(T*9+k))*min(1,dd/6):0});
+ /* behaviour overlays under the pawns */overlay(b,E,st,B,u);
+ [...pawns].sort((a,c)=>a.y-c.y).forEach((p,k)=>{const [px,py]=B(p.x,p.y);pawn(px,py-p.hop*u*2,u,p.c,p.n==='Purple',p.nod)});
+ /* staff cadet arrives at the end */if(b==='end'){const a=clamp((E-1.2)/2.2),[sx,sy]=B(mix(-6,8,sm(a)),35);pawn(sx,sy,u,'#ffffff',false,0,1);if(E>3.6){const s=clamp((E-3.6)*3);g.save();g.translate(...B(34,35));g.rotate(-.2);g.scale(s,s);g.strokeStyle=DIR;g.lineWidth=max(3,u*.8);g.strokeRect(-u*12,-u*4.5,u*24,u*9);g.font=`800 ${u*5.6}px "Barlow Condensed",sans-serif`;g.fillStyle=DIR;g.textAlign='center';g.textBaseline='middle';g.fillText('PASSED',0,u*.4);g.restore()}}
+ /* shade behind the words */if(wide){const s2=g.createLinearGradient(0,0,w*.46,0);s2.addColorStop(0,'rgba(15,53,48,.6)');s2.addColorStop(1,'rgba(15,53,48,0)');g.fillStyle=s2;g.fillRect(0,0,w*.46,h)}
+ requestAnimationFrame(frame)}
+/* skit timing (loops every 16 s): gather 0-2, influence 2-7, move 7-9, work 9-13, back to beds 13-16 */
+const LOOP=16;function phase(E){return RM?10:E%LOOP}
+function bedsMade(){const d=secs[Deck.i].dataset;if(d.b==='end')return true;if(d.b!=='skit')return false;return phase(T-slideT)>11}
+function clockMins(b,E){if(b==='end')return 0;if(b!=='skit')return 60;const t=phase(E);return t<7?60-t*.7:t<13?mix(55,15,(t-7)/6):mix(15,5,(t-13)/3)}
+function ringPos(k,r=15,cx=34,cy=35){if(k===5)return[cx,cy];const a=k/5*TAU-PI/2;return[cx+cos(a)*r,cy+sin(a)*r*.85]}
+function targets(b,E,st){
+ if(b==='skit'){const t=phase(E),J=JOBS[+secs[Deck.i].dataset.skit];return pawns.map((p,k)=>{if(t<7)return ringPos(k);if(t<13){const s=ST[J[p.n]],o=(k%3-1)*3.2;const work=t>9?sin(T*6+k)*.8:0;return[s[0]+o+work,s[1]+(k%2?2:-2)]}return[BEDS[k][0],BEDS[k][1]+4]})}
+ if(b==='end'||b==='three')return pawns.map((p,k)=>[BEDS[k][0],BEDS[k][1]+4]);
+ return pawns.map((p,k)=>ringPos(k))}
+function arrow(x1,y1,x2,y2,col,lw,head=1){const a=atan2(y2-y1,x2-x1);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();if(head){const hs=lw*3.2;g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-cos(a-.45)*hs,y2-sin(a-.45)*hs);g.lineTo(x2-cos(a+.45)*hs,y2-sin(a+.45)*hs);g.closePath();g.fill()}}
+function overlay(b,E,st,B,u){
+ let mode=b;if(b==='skit')mode=['dir','per','par'][+secs[Deck.i].dataset.skit];
+ if(b==='mix'||b==='talk'){const k=b==='talk'&&st>=1&&st<=3?st-1:floor(E/4)%3;mode=['dir','per','par'][k]}
+ if(b==='skit'){const t=phase(E);if(t<2||t>7)return}
+ if(b==='ring'||b==='three'||b==='end')return;
+ const P=pawns[5],[px,py]=B(P.x,P.y),lw=max(2,u*.55);
+ pawns.forEach((p,k)=>{if(k===5)return;const [qx,qy]=B(p.x,p.y),dd=hypot(qx-px,qy-py)||1,ux=(qx-px)/dd,uy=(qy-py)/dd,r0=u*3.2;
+  if(mode==='dir'){const a=clamp(((E*1.4)%6)-k*.6);if(a<=0)return;const ex=mix(px+ux*r0,qx-ux*r0,a),ey=mix(py+uy*r0,qy-uy*r0,a);arrow(px+ux*r0,py+uy*r0,ex,ey,DIR,lw,a>.2)}
+  if(mode==='per'){/* Purple's explanation ripples out; each pawn nods and sends a small yes back */const ag=((E*.45-k*.18)%2+2)%2<1.4;if(ag){g.strokeStyle=PER;g.lineWidth=lw*1.1;g.beginPath();g.moveTo(qx-u*1.1,qy-u*4.6);g.lineTo(qx-u*.2,qy-u*3.7);g.lineTo(qx+u*1.4,qy-u*5.6);g.stroke()}const a=(E*.7+k*.07)%1;g.strokeStyle=`rgba(242,193,78,${.9*(1-a)})`;g.lineWidth=lw*.8;g.beginPath();g.arc(px,py,u*3+a*dd,atan2(uy,ux)-.35,atan2(uy,ux)+.35);g.stroke();p.nod=sin(T*6+k)>.2?1:0;
+   const b2=((E*.7+.5+k*.13)%1);if(b2<.6){const q=b2/.6;g.fillStyle=PER;g.beginPath();g.arc(mix(qx-ux*r0,px+ux*r0,q),mix(qy-uy*r0,py+uy*r0,q),u*.7,0,TAU);g.fill()}}
+  if(mode==='par'){/* ideas from every pawn flow to the middle and around */const nx=pawns[(k+1)%5],[rx,ry]=B(nx.x,nx.y);g.strokeStyle='rgba(76,201,240,.7)';g.lineWidth=lw*.7;g.setLineDash([u*1,u*1.2]);g.lineDashOffset=-T*u*4;g.beginPath();g.moveTo(qx,qy);g.lineTo(rx,ry);g.stroke();g.setLineDash([]);
+   const a=(E*.6+k*.2)%1;g.fillStyle=PAR;g.beginPath();g.arc(mix(qx,px,a),mix(qy,py,a),u*.8,0,TAU);g.fill()}});
+ pawns.forEach(p=>{if(mode!=='per')p.nod=0});
+ if(mode==='per'){for(let j=0;j<3;j++){const a=((E*.45+j/3)%1);g.strokeStyle=`rgba(242,193,78,${.7*(1-a)})`;g.lineWidth=lw;g.beginPath();g.arc(px,py,u*3+a*u*17,0,TAU);g.stroke()}}
+ if(mode==='par'){const pulse=1+.08*sin(T*3);g.strokeStyle=PAR;g.lineWidth=lw;g.beginPath();g.arc(px,py,u*5*pulse,0,TAU);g.stroke()}
+ if(b==='talk'&&st>=4){/* compare: persuasive one centre out, participative all together */}}
+function pawn(x,y,u,col,lead,nod,staff){const r=u*2.6;g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+u*.5,y+u*.9,r*1.05,r*.8,0,0,TAU);g.fill();
+ g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=max(1.5,u*.35);g.stroke();
+ g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(x-r*.3,y-r*.3-nod*u*.3,r*.45,0,TAU);g.fill();
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.arc(x+r*.25,y+r*.25,r*.55,0,TAU);g.fill();
+ if(lead){g.strokeStyle=CARD;g.lineWidth=max(1.5,u*.4);g.beginPath();g.arc(x,y,r*1.35,0,TAU);g.stroke()}
+ if(staff){g.fillStyle=INK;g.fillRect(x-r*.6,y-r*.15,r*1.2,r*.3)}}
+const nb=document.getElementById('track');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

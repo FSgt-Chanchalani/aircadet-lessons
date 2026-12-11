@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ready for Inspection</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M203.05, influence behaviours. Each team has its own barrack-room game board from the lesson. Right answers get a job done (a bed made, the floor swept, shirts and trousers ironed, boots polished); wrong answers mess something up. Solo or two teams, pass and steal, rapid fire, match-up, a skit-steps order task and a play-the-right-card sorting challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly game host: clear, upbeat, plain.
+   IDEA: the lesson's board game. Each team has its own barrack room and one hour before inspection. Every right answer gets a job done; a wrong answer knocks something out of place. Ten jobs and you are ready.
+   PICTURE: cream game boards on green felt, six beds, ironing boards and the boot bench; jobs finish with a pop of colour and a pawn hop; the clock runs down.
+   COLOUR and TYPE: felt green, board cream, ink black, the six pawn colours with Purple as the accent. Barlow Condensed heavy for questions and labels, Barlow for answers.
+   LAYOUT: question and answer cards on the left; the boards on the right; on a phone the boards sit between them. */
+:root{--felt:#17463f;--txt:#f6f1e4;--mute:#a9c3bb;--card:#f3ead3;--ink:#1d1b19;--purple:#9b5de5;--purple2:#c9a5ff;--ok:#2a9d8f;--no:#e63946}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--felt);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--purple);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.lab{display:inline-block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--purple);padding:5px 8px;margin:0 0 10px}
+.go{background:var(--purple);color:#fff;padding:14px 28px;min-height:50px;font:800 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink)}
+.go:hover{background:#8443d6}.go:disabled{background:#cfc6b0;color:#7a7365}
+.alt{border:2px solid var(--ink);padding:13px 22px;min-height:50px;background:#fff}.alt:hover{background:#ece3cc}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(40px,5vw,60px);text-transform:uppercase}#menu p{margin:.6em 0 1.2em;color:#4b463e}#menu p b{color:var(--purple)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:2px solid var(--ink);font:600 16px Barlow,sans-serif;background:#fff}
+.seg span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
+.seg input:checked+span{background:#e9dcff}.seg input:checked+span::before{background:var(--purple)}
+#menu small{display:block;margin-top:12px;color:#5d574c;font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(43vw,650px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),39px)}
+#qb .who{margin:10px 0 0;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+#tm{height:5px;background:#e2d7bc;margin-top:12px}#tm b{display:block;height:100%;background:var(--purple);transform-origin:left}
+#pass{margin-top:12px;border:2px solid var(--ink);padding:8px 14px;min-height:42px;font-size:15px;background:#fff}#pass:hover{background:#ece3cc}
+#opts,#task{position:absolute;left:3vw;width:min(43vw,650px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:58px;padding:12px 16px 12px 58px;border:2px solid var(--ink);background:#fff;font-size:clamp(17px,min(1.6vw,2.8vh),22px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;border-radius:50%;background:var(--purple);color:#fff;font:800 16px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background:#f4eefc}
+.opt.ok{background:#d6f0ec;border-color:var(--ok)}.opt.ok::before{background:var(--ok)}
+.opt.no{background:#fbd9dc;border-color:var(--no)}.opt.no::before{background:var(--no)}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:48px;padding:9px 12px 9px 54px;border:2px solid var(--ink);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:10px;top:50%;min-width:32px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e2d7bc;color:var(--ink);font:800 14px "Barlow Condensed",sans-serif;padding:0 3px}
+#task .piece.in{background:#f4eefc;border-color:var(--purple)}#task .piece.in::before{background:var(--purple);color:#fff}
+#task .check{margin-top:6px;justify-self:start;background:var(--purple);color:#fff;padding:12px 26px;font:800 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink)}#task .check:disabled{background:#cfc6b0;color:#7a7365}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(43vw,650px);padding:16px 22px;border-left:10px solid var(--ok)}
+#fb.bad{border-left-color:var(--no)}#fb h2{font-size:30px;text-transform:uppercase}#fb p{margin:6px 0 14px;color:#4b463e}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,64px);text-transform:uppercase}#end h2{font:800 14px "Barlow Condensed",sans-serif;margin:24px 0 10px;color:var(--purple);letter-spacing:.16em;text-transform:uppercase}#sum{color:#4b463e}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;background:#e2d7bc}.res i b{display:block;height:100%;background:var(--purple)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#4b463e}#miss b{display:block;color:var(--ink)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:48px}#task .piece{min-height:42px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M203.05 · Review game</p>
+ <h1>Ready for Inspection</h1>
+ <p>One hour to inspection. Every right answer gets a <b>job</b> done in your barrack room: beds, floor, shirts, trousers, boots. A wrong answer knocks something out of place. Ten jobs and you are ready. Stuck? Pass to the other room.</p>
+ <fieldset><legend class="lab">Rooms</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the clock</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Play again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1d1b19',CARD='#f3ead3',PURPLE='#9b5de5',COLS=['#e63946','#f3722c','#8d99ae','#f9c74f','#f497b6','#9b5de5'];
+const sections=[
+ {name:'Directive',k:4,questions:[
+  ['What does directive behaviour involve?',['Telling teammates what to do, and maybe when, how and to what standard','Letting the team vote','Explaining why a plan is good'],'Directive behaviour involves telling teammates what to do, and possibly when, how and to what standard.',0,'what'],
+  ['How can directive behaviour be expressed?',['As a simple request, a formal order, or in between','Only by shouting','Only in writing'],'Directive behaviour may be a simple request, a formal order or something in between.',0,'form'],
+  ['The fire alarm rings during class. Which behaviour fits?',['Directive','Participative','Persuasive'],'Directive behaviour is used most often in emergencies, where time, safety and control matter.',0,'emerg'],
+  ['Your flight is doing drill. Which behaviour is normally used?',['Directive','Participative','Persuasive'],'Drill is normally conducted using directive behaviour.',0,'drill'],
+  ['New cadets don’t know how to set up the tent. Which behaviour helps most?',['Directive','Participative','None'],'Directive behaviour fits when teammates lack information or experience and need guidance.',0,'exp'],
+  ['In Skit 1, how did Cadet Purple share out the jobs?',['Told each cadet their job','Asked for volunteers','Picked jobs from a hat'],'In the directive skit, Purple assigned each task: "You, Cadet Grey, take everyone’s T-shirts and iron them."',0,'skit1']],
+  task:()=>({q:'Put the skit activity in order.',order:['Ask for volunteers','Give out the scripts','Perform the skit','Brainstorm what Cadet Purple did','Collect the scripts'],why:'Volunteers, scripts, perform, brainstorm Purple’s traits, then return the scripts.'}),
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Beat the clock.',items:[['Directive behaviour can be a simple request',true],['Drill normally uses participative behaviour',false],['Directive behaviour fits when passing on a superior’s objective',true],['These three behaviours come from a spectrum of eight',true],['Directive behaviour is used most in emergencies',true],['Directive behaviour means everyone votes',false],['Influence behaviours were once called leadership styles',true]],secs:25,why:'Directive: tell. Most used in emergencies, drill, assigning tasks and when the team lacks experience.'})}]},
+ {name:'Persuasive',k:4,questions:[
+  ['Persuasive behaviour is meant to influence…',['Decision-making and motivation','Only the uniform','Nothing at all'],'Persuasive behaviour is intended to influence decision-making and motivation.',0,'aim'],
+  ['How does a persuasive leader work?',['Explains or convinces why the plan is needed','Gives orders with no reasons','Lets each cadet do what they like'],'Persuasion explains to, or convinces others, why a course of action is necessary.',0,'how'],
+  ['What can a persuasive leader use?',['Facts and logic, or inspiring words','Threats','Silence'],'Persuasion may use rational argument (facts, reason and logic) and/or inspirational appeals.',0,'tools'],
+  ['How does persuasion help teammates?',['They see the benefits to them and commit','They stop thinking','They work alone'],'It lets teammates understand the benefits to them and aids their commitment to the task.',0,'benefit'],
+  ['The task needs a long, hard effort from everyone. Which behaviour fits?',['Persuasive','Directive only','None'],'Persuasive behaviour fits when high or sustained effort is needed, and to secure agreement or commitment.',0,'effort'],
+  ['When does persuasion work well among peers?',['When everyone shows positive group dynamics','When no one listens','Only with officers'],'Persuasive behaviour is usually effective in a peer setting if all teammates display positive group dynamics.',0,'peer'],
+  ['In Skit 2, what did Cadet Purple do?',['Explained a plan and asked for volunteers','Assigned every job','Stayed silent'],'Purple shared an idea, checked that it made sense to everyone, and asked who wanted each job.',0,'skit2']],
+  rounds:[{type:'match',make:()=>({q:'Match each skit to what Cadet Purple did.',pairs:[['Skit 1: directive','Gave each cadet a job'],['Skit 2: persuasive','Explained the plan and asked for volunteers'],['Skit 3: participative','Asked for ideas; the team chose together'],['Directive can be','A request or a formal order']],why:'The three skits show the same task led three ways.'})}]},
+ {name:'Participative and choosing',k:4,questions:[
+  ['What does participative behaviour involve?',['Sharing decision-making with others','Telling everyone what to do','Doing everything yourself'],'Participative behaviour involves sharing decision-making with others.',0,'what'],
+  ['What are its two basic methods?',['Consultation and joint decision-making','Orders and inspections','Voting and drill'],'Participative behaviour uses individual or group consultations and joint decision-making.',0,'methods'],
+  ['What is the main aim of participative behaviour?',['Better decisions that people accept','Faster orders','Less talking'],'The primary objective is to improve the quality and/or acceptance of decisions.',0,'aim'],
+  ['What must you get before you share the decision?',['Advice, opinions and recommendations','A written order','Permission from your parents'],'Obtaining advice, opinions and recommendations from others before sharing decision-making is essential.',0,'advice'],
+  ['What decides whether you can use participative behaviour?',['Whether there is time to involve others','The weather','Your rank only'],'The use of participative behaviour depends on the time available to involve others.',0,'time'],
+  ['In Skit 3, who suggested doing the jobs you are good at?',['Cadet Yellow, a teammate','Cadet Purple','The staff cadet'],'In the participative skit the idea came from a teammate, Cadet Yellow, and everyone agreed.',0,'skit3'],
+  ['How does a good leader choose a behaviour?',['By the situation, the team’s experience and the time','By always using the same one','By flipping a coin'],'A good leader may combine behaviours based on the situation, the followers’ experience and the time available.',0,'choose']],
+  rounds:[{type:'custom',make:()=>{const K={D:'Directive',S:'Persuasive',P:'Participative'},all=[['An emergency','D'],['Drill','D'],['Teaching a class','S'],['Counselling a cadet','S'],['A team-building activity','P'],['Solving a conflict among peers','P']];let list,val={};const nxt=v=>v==='D'?'S':v==='S'?'P':'D';return{q:'Play the right card. Tap each situation to set D (directive), S (persuasive) or P (participative).',why:'From the guide: directive in emergencies and drill; persuasive for teaching and counselling; participative for team-building and peer conflict.',answer:all.map(a=>a[0]+': '+K[a[1]]).join('; '),
+   mount(box,done){list=all.slice().sort(()=>random()-.5);val={};box.style.gridTemplateColumns='1fr 1fr';const bs=list.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=t;b.onclick=()=>{val[i]=nxt(val[i]);draw()};return b});
+    const chk=document.createElement('button');chk.type='button';chk.className='check';chk.style.gridColumn='1 / -1';chk.textContent='Play cards';
+    const draw=()=>{bs.forEach((b,i)=>{b.dataset.n=val[i]||'?';b.classList.toggle('in',!!val[i])});chk.disabled=Object.keys(val).length<list.length};
+    chk.onclick=()=>{let good=0;list.forEach((a,i)=>{if(val[i]===a[1])good++});done(good===list.length,good/list.length,good+' of '+list.length+' right')};box.replaceChildren(...bs,chk);draw()},stop(){}}}}]}
+];
+const JOBS=10,STEP=100,rooms=[{fx:[],shown:0,pops:[]},{fx:[],shown:0,pops:[]}];let T=0,lt=0;
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' pts',scoreName:'Inspection points',teamNames:['Room A','Room B'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;rooms[team].fx.push({t:T,ok:ok||gain>0})},show(){fit()},menu(){rooms.forEach(r=>{r.fx=[];r.shown=0})}}});
+document.getElementById('start').addEventListener('click',()=>rooms.forEach(r=>{r.fx=[];r.shown=0}));
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* the ten jobs, in the order they get done */
+const BEDS=[[14,9],[34,9],[54,9],[14,61],[34,61],[54,61]];
+function room(bx,by,bw,done,col,name,act,bad,age){const u=bw/100,B=(x,y)=>[bx+x*u,by+y*u],bh=bw*.7;const sh=bad?sin(age*40)*u*.6*(1-age/1):0;g.save();g.translate(sh,0);
+ g.fillStyle='rgba(0,0,0,.3)';g.fillRect(bx+u,by+u*1.3,bw,bh);g.fillStyle=CARD;g.fillRect(bx,by,bw,bh);g.strokeStyle=INK;g.lineWidth=max(2,u*.5);g.strokeRect(bx,by,bw,bh);
+ BEDS.forEach(([x,y],k)=>{const made=done>k,[px,py]=B(x-7,y-5);g.fillStyle=made?'#dfe8f5':'#e9e2d2';g.fillRect(px,py,u*14,u*10);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(px,py,u*14,u*10);g.fillStyle='#fff';g.fillRect(px+u,py+u*1.4,u*3,u*7);if(!made){g.strokeStyle='rgba(29,27,25,.45)';g.beginPath();g.moveTo(px+u*5,py+u*2.5);g.quadraticCurveTo(px+u*9,py+u*8,px+u*13,py+u*3);g.stroke()}else{g.strokeStyle='rgba(29,27,25,.3)';g.beginPath();g.moveTo(px+u*4.6,py+u*1.4);g.lineTo(px+u*4.6,py+u*8.4);g.stroke()}g.fillStyle=COLS[k];g.beginPath();g.arc(px+u*12,py+u*1.6,u*1,0,TAU);g.fill()});
+ /* floor */if(done>6){g.strokeStyle='rgba(42,157,143,.45)';g.lineWidth=1;for(let k=0;k<5;k++){const [a,b]=B(10+k*10,30),[c,d]=B(16+k*10,40);g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}}else{g.fillStyle='rgba(120,100,70,.45)';for(let k=0;k<9;k++){const [a,b]=B(10+(k*37)%50,27+(k*13)%16);g.fillRect(a,b,u*.9,u*.9)}}
+ [['T-SHIRTS',14,7],['TROUSERS',31,8],['BOOTS',50,9]].forEach(([l,y,j])=>{const [sx,sy]=B(74,y-5),on=done>j;g.fillStyle=on?'#cdeee8':'#d9ccad';g.fillRect(sx,sy,u*22,u*10);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(sx,sy,u*22,u*10);g.font=`800 ${max(10,u*3)}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='middle';g.fillText(l,sx+u*11,sy+u*5);if(on){g.fillStyle='#2a9d8f';g.fillText('✓',sx+u*19.5,sy+u*5)}});
+ g.restore();
+ const fs=max(11,min(u*3.4,16));g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='bottom';g.fillStyle=act?'#fff':'rgba(246,241,228,.8)';g.fillText(name.toUpperCase()+(act?' · YOUR TURN':''),bx,by-fs*.4);
+ g.textAlign='right';g.fillStyle=done>=JOBS?'#f9c74f':'rgba(246,241,228,.8)';g.fillText(done>=JOBS?'READY FOR INSPECTION':min(done,JOBS)+' OF '+JOBS+' JOBS',bx+bw,by-fs*.4)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const fg=g.createRadialGradient(w*.7,h*.5,10,w*.7,h*.5,max(w,h));fg.addColorStop(0,'#1d5249');fg.addColorStop(1,'#0f3530');g.fillStyle=fg;g.fillRect(0,0,w,h);
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.49;aw=w*.48;ay=h*.06;ah=h*.88}else{ax=w*.04;aw=w*.92;ay=h*.02+qh+6;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.03-ob-8-ay)}
+  const n=G.teams.length,lab=26,slot=(ah-n*lab)/n,bw=min(aw,slot/.7*.95),bx=ax+(aw-bw)/2;
+  G.teams.forEach((t,i)=>{const r=rooms[i],done=floor(max(0,t.score||0)/STEP);const last=r.fx[r.fx.length-1],age=last?T-last.t:9;
+   const by=ay+lab+i*(slot+lab)+(slot-bw*.7)/2;room(bx,by,bw,done,COLS[i?0:5],t.name,n===2&&G.cur===i&&G.phase==='q',last&&!last.ok&&age<1,age);
+   /* a pawn hops to celebrate a finished job */if(last&&last.ok&&age<1.2){const u=bw/100,x=bx+bw*.45,y=by+bw*.35-abs(sin(age*PI*2.5))*u*8*(1-age/1.2);g.fillStyle=COLS[(done+5)%6];g.beginPath();g.arc(x,y,u*3,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+    for(let k=0;k<10;k++){const a=k/10*TAU,rr=age*u*20;g.fillStyle=COLS[k%6];g.fillRect(x+cos(a)*rr-2,y+sin(a)*rr-2,4,4)}}})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
