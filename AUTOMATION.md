@@ -38,3 +38,6 @@ Push with `git -c push.negotiate=true push origin main`. If it is rejected becau
 - Super simple language. Times on everything.
 - Every lesson gets its own design and its own game world. Never reuse a look.
 - Do not change other lessons, `official-guide.pdf` files, `source/`, `index.html`, `lessons.html`, `lesson.html`, `assets/` or this file, unless a lesson cannot work without a fix there; if so, explain it in the report.
+
+## Shared kit
+assets/kit.js, and the encoded block between the /*KIT*/ markers in assets/deck.js and assets/teamgame.js, are built from tools/kit.src.js by tools/build_kit.py. Never edit or remove them. Deck and TeamGame stop working without the kit. Lessons do not add their own corner credit.

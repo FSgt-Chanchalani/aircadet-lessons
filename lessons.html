@@ -6,6 +6,7 @@
 <title>Lessons – Air Cadet Lessons</title>
 <meta name="description" content="Lesson plans, presentations, review games and official instructional guides for every Royal Canadian Air Cadets proficiency level lesson.">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/pack.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -26,7 +27,7 @@
 <main id="list" aria-live="polite"></main>
 <footer class="foot">
  <p>Powered by FSgt Chanchalani</p>
- <div><p>* Mandatory lesson.</p><p><span class="clip">Check</span>: made automatically. Compare it with the official guide before you teach it.</p><p>Grey lessons are not built yet. Their official guide is already here.</p></div>
+ <div><p>* Mandatory lesson. Click a lesson to open it.</p><p>Faded lessons are not built yet. Their official guide is already here.</p></div>
 </footer>
 </div>
 <script>
@@ -41,9 +42,14 @@ $('#tabs').append(...LV.map(([k,n])=>{const b=document.createElement('button');b
 $('#mand').checked=st.mand;$('#rdy').checked=st.rdy;
 $('#mand').onchange=e=>{st.mand=e.target.checked;save();draw()};$('#rdy').onchange=e=>{st.rdy=e.target.checked;save();draw()};$('#q').oninput=draw;
 let alt=0;
-function row(l){const tone=(alt++%2)?'light':'dark';const ready=l.status==='ready',p=l.path,link=`lesson.html?id=${encodeURIComponent(l.id)}`;
- const acts=(ready?`<a href="${link}">Plan</a><a href="${p}/slides.html">Slides</a><a href="${p}/game.html">Game</a>`:'')+(l.official_ig?`<a href="${p}/official-guide.pdf">Guide</a>`:'')+(ready&&l.review?'<span class="clip">Check</span>':'');
- return `<div class="strip ${tone}${l.mandatory?' mand':''}${ready?'':' todo'}"><div class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></div><div class="title">${ready?`<a href="${link}">${esc(l.title)}</a>`:`<span class="t">${esc(l.title)}</span>`}<small>${l.mandatory?'Mandatory':'Complementary'}${l.official_ig?'':', no official guide'}</small></div><div class="acts">${acts}</div></div>`}
+function row(l){const tone=(alt++%2)?'light':'dark',ready=l.status==='ready';
+ return `<div class="strip ${tone}${l.mandatory?' mand':''}${ready?'':' todo'}" data-id="${esc(l.id)}"><button type="button" class="head" aria-expanded="false"><span class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></span><span class="title"><span class="t">${esc(l.title)}</span><small>${l.mandatory?'Mandatory':'Complementary'}${ready?'':', not built yet'}${l.official_ig?'':', no official guide'}</small></span><span class="chev" aria-hidden="true"></span></button><div class="drawer" hidden></div></div>`}
+function drawer(el,l){const ready=l.status==='ready',p=l.path,link=`lesson.html?id=${encodeURIComponent(l.id)}`;
+ const acts=(ready?`<a href="${link}">Lesson plan</a><a href="${p}/slides.html">Presentation</a><a href="${p}/game.html">Game</a>`:'')+(l.official_ig?`<a href="${p}/official-guide.pdf">Official guide</a>`:'')+(ready?'<button type="button" class="dl">Download lesson</button>':'');
+ el.innerHTML=`<p class="desc">${ready?'Loading…':'The plan, presentation and game for this lesson are on the way.'+(l.official_ig?' The official guide is ready now.':'')}</p><p class="po">PO ${esc(l.po)}: ${esc(l.po_title)}</p><div class="acts">${acts}</div>${ready&&l.review?'<p class="clip">Made automatically. Compare it with the official guide before you teach it.</p>':''}`;
+ if(ready)fetch(p+'/plan.json').then(r=>r.json()).then(pl=>{el.querySelector('.desc').textContent=pl.goal+(pl.why?' '+pl.why:'')}).catch(()=>{el.querySelector('.desc').textContent=''});
+ const b=el.querySelector('.dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l).then(()=>{b.textContent='Downloaded'}).catch(()=>{b.textContent='Download failed. Try again'}).finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download lesson',3000)})}}
+$('#list').addEventListener('click',e=>{const h=e.target.closest('.head');if(!h)return;const card=h.parentElement,d=card.querySelector('.drawer'),open=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',open);d.hidden=!open;card.classList.toggle('open',open);if(open&&!d.childElementCount)drawer(d,D.find(x=>x.id===card.dataset.id))});
 function draw(){alt=0;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
  const q=$('#q').value.trim().toLowerCase();
  const show=D.filter(l=>(st.lv==='all'||String(l.level)===st.lv)&&(!st.mand||l.mandatory)&&(!st.rdy||l.status==='ready')&&(!q||(l.id+' '+l.title+' '+l.po_title+' po '+l.po).toLowerCase().includes(q)));

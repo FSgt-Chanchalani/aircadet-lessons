@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson</title>
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/pack.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -31,7 +32,7 @@ fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
  const F=[['EO',l.eo],['Level',l.level==='Common'?'Every level':l.level],['PO',l.po+', '+l.po_title],['Time',l.minutes?l.minutes+' minutes':'Varies'],['Type',l.mandatory?'Mandatory':'Complementary']];
  $('#facts').innerHTML=F.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  const ready=l.status==='ready';
- $('#do').innerHTML=(ready?`<a class="main" href="${l.path}/slides.html">Open the presentation</a><a href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(p?'<button type="button" onclick="print()">Print the plan</button>':'');
+ $('#do').innerHTML=(ready?`<a class="main" href="${l.path}/slides.html">Open the presentation</a><a href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(p?'<button type="button" onclick="print()">Print the plan</button><button type="button" id="dl">Download lesson</button>':'');
  let h='',notes=[];
  if(l.review)notes.push('This lesson was made automatically. Compare it with the official guide before you teach it.');
  if(!l.official_ig)notes.push('There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.');
@@ -46,7 +47,7 @@ fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
   if(p.safety?.length)h+=sec('Safety',list(p.safety));
   if(p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
  }
- $('#sheet').innerHTML=h;$('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':'';
+ $('#sheet').innerHTML=h;{const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download lesson',3000)})}}$('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':'';
 }).catch(()=>{$('#title').textContent='The lesson did not load';$('#sheet').innerHTML=sec('Next step','<p>Refresh the page to try again.</p>')});
 }
 </script>

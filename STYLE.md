@@ -92,7 +92,7 @@ One self-contained HTML file. Load `<link rel="stylesheet" href="../../../assets
 - Works on a projector (16:9), a laptop and a phone held upright. Nothing important is cut off or covered. Labels drawn on canvas are kept inside the screen.
 - Animations loop smoothly and respect `prefers-reduced-motion` (`Deck.reduced`).
 
-**Credit:** every presentation and game shows "Powered by FSgt Chanchalani" small in the bottom-right corner (`<div class="credit">` with the shared style used in earlier lessons) and again on the title slide or game menu.
+**Credit:** the shared scripts (deck.js, teamgame.js) draw the "Powered by FSgt Chanchalani" corner credit and the fullscreen and download buttons themselves. Do not add a `.credit` div or your own corner credit. Do show "Powered by FSgt Chanchalani" on the title slide and on the game menu. Keep the top-right corner (about 70 × 40 px) clear of important content: the buttons sit there.
 
 ## 5. Review game (`game.html`)
 
