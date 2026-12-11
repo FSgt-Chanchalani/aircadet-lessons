@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Inspection</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.05, wear the air cadet uniform. Each team dresses a tailor's form piece by piece with right answers, from trousers to wedge. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the inspecting officer at kit inspection: precise, fair.
+   IDEA: the lesson's pattern pieces come together. Each team dresses a tailor's form for inspection, one correct piece at a time.
+   PICTURE: a dress form per team on pattern paper; right answers put on the next uniform piece (trousers, boots, shirt, tie, jacket, belt, nametag, badges, wedge); a wrong answer gets a red FAULT tag pinned on.
+   COLOUR and TYPE: pattern tan, black ink, tailor's red, air force blue cloth, gold buttons. Barlow Condensed for tags, Barlow for questions.
+   LAYOUT: question and answers on the left as pattern-label blocks; the forms on the right; on a phone the forms sit between the question and the answers. */
+:root{--panel:#eadfc6;--inset:#f6efe0;--txt:#231f1b;--eng:#6e6455;--ok:#c3362b;--amb:#c3362b;--no:#c3362b;--edge:#231f1b}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid #231f1b;background:#f6efe0}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#a92b22}.go:disabled{background:#c9bb9c;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e2d6bb;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e2d6bb;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#f6efe0;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e2d6bb;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#f6efe0}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e2d6bb;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#c9bb9c;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e2d6bb}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.05 · Review game</p>
+ <h1>Kit Inspection</h1>
+ <p>Each team dresses a tailor's form for inspection. Every right answer puts on the next piece of the uniform. A wrong answer gets a FAULT tag. First fully dressed form wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Forms</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Fall in for inspection</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New inspection</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#231f1b',RED='#c3362b',BLUE='#4a6aa3',NAVY='#25304a',GOLD='#b8902f',PAPER='#eadfc6';
+const sections=[
+ {name:'Wearing the uniform',k:8,questions:[
+  ['Which side of the head is the wedge worn on?',['The right side','The left side','Centred'],'The wedge is worn on the right side of the head.',0,'w1'],
+  ['How far above the right eyebrow is the front edge of the wedge?',['2.5 cm','5 cm','1 cm'],'2.5 cm above the right eyebrow.',0,'w2'],
+  ['Which side of the wedge is the insignia on?',['The left side','The right side','The front'],'The insignia is on the left side of the wedge.',0,'w3'],
+  ['Where is the only crease on the short sleeve shirt?',['Down the centre of each sleeve, from the epaulette','Down the front','Across the back'],'Only down the centre of each sleeve, starting at the centre of each epaulette.',0,'w4'],
+  ['No tie with the short sleeve shirt? The top button is…',['Open','Closed','Removed'],'The top button stays open when not wearing the tie.',0,'w5'],
+  ['What are the two ways to tie the tie?',['Windsor and four-in-hand','Bow and square','Reef and granny'],'Windsor or four-in-hand knots.',0,'w6'],
+  ['How are the jacket sleeves pressed?',['Roll pressed, with no creases','With a sharp crease','Not at all'],'Roll pressed with no creases.',0,'w7'],
+  ['How much extra jacket belt can show left of the buckle?',['No more than 8 cm','No more than 20 cm','None at all'],'The excess on the left side is not more than 8 cm.',0,'w8'],
+  ['What does the nametag show?',['Only your surname','Your full name and rank','Your squadron number'],'Only the surname, in white letters 0.6 cm high.',0,'w9'],
+  ['Where is the nametag worn?',['Over the right breast pocket','Over the left breast pocket','On the sleeve'],'Over the right breast pocket.',0,'w10'],
+  ['Where are the creases in the trousers?',['Down the centre of each leg, front and back','Only at the front','At the sides'],'Front and back, down the centre of each leg, top to bottom.',0,'w11'],
+  ['"Brass on brass" describes…',['The black belt buckle and belt end','Shining your boots','Tie clips'],'The end of the belt meets the brass buckle with no black showing.',0,'w12'],
+  ['How are the boots laced?',['Horizontally, side to side','Criss-cross','In a zig-zag'],'Black ankle boots are laced horizontally from side to side.',0,'w13'],
+  ['Where are squadron shoulder badges worn?',['Both sleeves of the jacket only','Shirt and jacket','The wedge'],'On both sleeves of the jacket only, top 2 cm below the shoulder seam.',0,'w14'],
+  ['Where are LAC badges worn?',['Centred on both sleeves, midway between elbow and shoulder seam','On the cuff','On the collar'],'Centred on both sleeves, midway between the elbow and the upper shoulder seam.',0,'w15']]},
+ {name:'Appearance and care',k:6,questions:[
+  ['What do you use to clean the welts of your boots?',['An old toothbrush and black polish','Water and soap','Sandpaper'],'An old toothbrush and black boot polish.',0,'c1'],
+  ['When polishing, you start with…',['Large circles, then smaller ones','Straight lines','Dots'],'Large circles first, then smaller circles as the polish works in.',0,'c2'],
+  ['Which socks go with boots?',['Grey wool socks','White sports socks','Any socks'],'Grey wool socks (cotton or nylon if allergic to wool).',0,'c3'],
+  ['Which hand do you carry a briefcase in?',['The left hand','The right hand','Either hand'],'Articles are carried in the left hand.',0,'c4'],
+  ['Which is NOT acceptable in uniform?',['Hands in pockets','Standing straight','Polished boots'],'Hands in pockets, gum, slouching and similar deportment are unacceptable.',0,'c5'],
+  ['Can you cover a piercing with a bandage in uniform?',['No','Yes','Only on parade'],'Covering an unauthorized piercing with a bandage is not acceptable.',0,'c6'],
+  ['Which jewellery is allowed in uniform?',['A wristwatch and a medical alert bracelet','Necklaces','Bracelets of any kind'],'A wristwatch, medical alert bracelet and up to two rings.',0,'c7'],
+  ['Are mirrored sunglasses allowed in uniform?',['No','Yes','Only indoors'],'Mirrored or photochromic lenses are not authorized.',0,'c8'],
+  ['Can headsets or earbuds be worn in uniform?',['No','Yes','Only at camp'],'Headsets from personal entertainment devices shall not be worn.',0,'c9']]}
+];
+sections[1].task=()=>({q:'Put the boot polishing steps in order.',order:['Clean the welts with a toothbrush','Wrap the cloth around your index finger','Put a moderate amount of polish on the cloth','Large circles, then smaller circles','Polish the whole boot'],why:'Welts, cloth, polish, circles from large to small, whole boot.'});
+sections[0].task=()=>({q:'Put the wedge rules together, from the head up.',order:['Wedge on the right side of the head','Crease point in the centre of the forehead','Front edge 2.5 cm above the right eyebrow','Two air force buttons in the front holes'],why:'Right side, crease centred, 2.5 cm above the eyebrow, two buttons.'});
+const ITEMS=['Trousers','Boots','Shirt','Tie','Jacket','Jacket belt','Nametag','Shoulder badges','Wedge'],N=ITEMS.length,STEP=100;
+let T=0;const fx=[],at=[[],[]];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' pieces',scoreName:'Pieces',teamNames:['Form A','Form B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){at[0]=[];at[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function form(cx,top,H,n,born){const u=H/100,P=(pts,f,s=INK)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(cx+p[0]*u,top+p[1]*u):g.moveTo(cx+p[0]*u,top+p[1]*u));g.closePath();g.fillStyle=f;g.fill();g.strokeStyle=s;g.lineWidth=1.5;g.stroke()};
+ const a=i=>clamp((T-(born[i]||0))/.35);
+ /* bare form */P([[-10,12],[10,12],[16,16],[18,40],[14,56],[-14,56],[-18,40],[-16,16]],'#f6efe0');g.strokeStyle=INK;g.lineWidth=1.5;g.beginPath();g.moveTo(cx,top+56*u);g.lineTo(cx,top+96*u);g.moveTo(cx-12*u,top+98*u);g.lineTo(cx+12*u,top+98*u);g.stroke();
+ g.fillStyle=INK;g.beginPath();g.ellipse(cx,top+11*u,6*u,2*u,0,PI,TAU);g.fill();
+ const L=(i,fn)=>{if(n>i){g.save();g.globalAlpha=a(i);g.translate(0,(1-a(i))*-8);fn();g.restore()}};
+ L(0,()=>{P([[-14,54],[14,54],[13,90],[2,90],[0,62],[-2,90],[-13,90]],NAVY);g.strokeStyle='rgba(255,255,255,.25)';g.beginPath();g.moveTo(cx-7*u,top+58*u);g.lineTo(cx-7*u,top+90*u);g.moveTo(cx+7*u,top+58*u);g.lineTo(cx+7*u,top+90*u);g.stroke()});
+ L(1,()=>{P([[-14,89],[-1,89],[-1,95],[-17,95]],'#111');P([[1,89],[14,89],[17,95],[1,95]],'#111')});
+ L(2,()=>{P([[-16,16],[-6,12],[6,12],[16,16],[24,26],[19,32],[15,26],[14,56],[-14,56],[-15,26],[-19,32],[-24,26]],'#a8c2e2')});
+ L(3,()=>{P([[-2,13],[2,13],[1.5,17],[-1.5,17]],NAVY);P([[-1.5,17],[1.5,17],[3,40],[0,43],[-3,40]],NAVY)});
+ L(4,()=>{P([[-17,15],[-6,11],[0,20],[6,11],[17,15],[20,40],[19,58],[-19,58],[-20,40]],BLUE);P([[-17,15],[-20,40],[-24,50],[-26,48],[-22,18]],BLUE);P([[17,15],[20,40],[24,50],[26,48],[22,18]],BLUE);[22,30,38,46].forEach(y=>{g.fillStyle=GOLD;g.beginPath();g.arc(cx+1.5*u,top+y*u,1.1*u,0,TAU);g.fill()})});
+ L(5,()=>{g.fillStyle=NAVY;g.fillRect(cx-19.5*u,top+48*u,39*u,4*u);g.strokeStyle=GOLD;g.lineWidth=2;g.strokeRect(cx-2.5*u,top+47.5*u,5*u,5*u)});
+ L(6,()=>{g.fillStyle='#2d4e86';g.fillRect(cx-14*u,top+22*u,9*u,2.4*u);g.fillStyle='#fff';g.fillRect(cx-13*u,top+22.8*u,7*u,.8*u)});
+ L(7,()=>{g.fillStyle=NAVY;g.fillRect(cx-23.5*u,top+20*u,5*u,3*u);g.fillRect(cx+18.5*u,top+20*u,5*u,3*u)});
+ L(8,()=>{P([[-9,6],[-6,1],[7,0],[9,4],[8,9],[-8,10]],NAVY);g.fillStyle=GOLD;g.beginPath();g.arc(cx-3*u,top+5*u,1*u,0,TAU);g.fill()})}
+function stand(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(N,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),fault=f&&!f.ok&&T-f.t<1.6;
+ const b=at[team];while(b.length<n)b.push(T);b.length=n;
+ g.fillStyle='#f6efe0';g.fillRect(x,y,ww,hh);g.strokeStyle=active?RED:INK;g.lineWidth=active?3:1.5;g.strokeRect(x,y,ww,hh);
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?RED:INK;g.fillText((label+(active?'  ·  under inspection':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle=n===N?RED:INK;g.fillText(n===N?'PASSED INSPECTION':n+' / '+N,x+ww-10,y+8);
+ const H=min(hh-36,ww*.9);form(x+ww*.3,y+28,H,n,b);
+ /* checklist */const fs=max(10,min(14,(hh-40)/N*.7));ITEMS.forEach((it,i)=>{const yy=y+32+i*((hh-44)/N);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(x+ww*.58,yy,fs,fs);if(i<n){g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.moveTo(x+ww*.58+2,yy+fs*.5);g.lineTo(x+ww*.58+fs*.4,yy+fs-2);g.lineTo(x+ww*.58+fs+2,yy-2);g.stroke()}
+  g.font=`600 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='top';g.fillStyle=i<n?INK:'#9c917e';g.fillText(it.toUpperCase(),x+ww*.58+fs+8,yy)});
+ if(fault){const k=T-f.t;g.save();g.translate(x+ww*.3+20,y+hh*.45);g.rotate(-.15+sin(k*10)*.04*(1-k/1.6));g.fillStyle=RED;g.fillRect(-36,-14,72,28);g.fillStyle='#fff';g.font='700 18px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('FAULT',0,1);g.restore()}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);const gs=max(14,min(w,h)/44);g.strokeStyle='rgba(35,31,27,.06)';g.lineWidth=1;g.beginPath();for(let xx=0;xx<w;xx+=gs){g.moveTo(xx,0);g.lineTo(xx,h)}for(let yy=0;yy<h;yy+=gs){g.moveTo(0,yy);g.lineTo(w,yy)}g.stroke();
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12;if(wide&&n===2){const sw=(aw-gap)/2;G.teams.forEach((t,i)=>stand(ax+i*(sw+gap),ay,sw,min(ah,sw*1.5),i,t.name,G.cur===i&&G.phase==='q'))}
+  else{const sh=(ah-gap*(n-1))/n;G.teams.forEach((t,i)=>stand(ax,ay+i*(sh+gap),aw,sh,i,t.name||'Your form',n>1&&G.cur===i&&G.phase==='q'))}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

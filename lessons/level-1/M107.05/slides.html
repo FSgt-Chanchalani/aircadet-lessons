@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform Pattern: Wear the Air Cadet Uniform</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.05, wear the air cadet uniform. Every uniform piece is drawn like a tailor's sewing pattern with red measurement lines: the wedge and insignia, shirt creases, tie knots, jacket belt, nametag, trouser creases, brass on brass, boot lacing and polishing, badge placement, and personal appearance rules.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a tailor at the fitting. Exact, calm, with the measurement every time.
+   IDEA: the uniform as a sewing pattern. Each piece is drafted on pattern paper with its fold lines, creases and measurements, so cadets see exactly where things go.
+   PICTURE: brown pattern tissue with a faint centimetre grid; each piece drawn in black ink with dashed cut lines; red dimension lines with arrowheads give the numbers (2.5 cm, 8 cm, 2 cm, 6.3 cm); a pattern label block names the piece.
+   COLOUR and TYPE: pattern-tissue tan, black ink, tailor's red for measurements and the current point, air force blue only on the nametag. Barlow Condensed for pattern labels and numbers, Barlow for rules.
+   LAYOUT: rules at left; the pattern piece at right; a row of numbered pattern notches along the bottom is the navigation. */
+:root{--paper:#eadfc6;--ink:#231f1b;--red:#c3362b;--blue:#2d4e86;--mute:#6e6455;--grid:rgba(35,31,27,.07)}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:13vh;width:min(40vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .15s}
+.pc{margin:0 0 .8em;display:inline-flex;align-self:flex-start;border:1.5px solid var(--ink);font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pc span{padding:6px 9px}.pc span+span{border-left:1.5px solid var(--ink)}.pc span:first-child{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(54px,min(7.2vw,12.5vh),120px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.65vw,2.95vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}.m{color:var(--red);font-weight:700;font-family:"Barlow Condensed",sans-serif;font-size:1.08em}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(3px,.8vh,10px);font-size:clamp(14px,min(1.45vw,2.6vh),21px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .3s}
+.ls li::before{content:"";position:absolute;left:0;top:.62em;width:.8em;border-top:1.5px dashed var(--ink)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}.ls li.now::before{border-top:2.5px solid var(--red)}
+ol.ls{counter-reset:n}ol.ls li{counter-increment:n;padding-left:1.9em}ol.ls li::before{content:counter(n);border:1.5px solid var(--ink);width:1.35em;height:1.35em;top:.08em;display:grid;place-items:center;font:700 .78em "Barlow Condensed",sans-serif}
+ol.ls li.now::before{border:1.5px solid var(--red);background:var(--red);color:#fff}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
+.qc li{border-top:1.5px dashed var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(18px,min(1.9vw,3.3vh),28px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--red)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.5vw,2.65vh),21px);color:var(--red)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#notches{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;height:20px;display:flex;z-index:5;border-top:1.5px dashed var(--ink)}
+#notches button{appearance:none;flex:1;border:0;background:none;padding:0;cursor:pointer;position:relative}
+#notches button::before{content:"";position:absolute;left:50%;top:-1px;margin-left:-5px;border:5px solid transparent;border-top:8px solid var(--mute)}
+#notches button.done::before{border-top-color:var(--ink)}#notches button.cur::before{border-top-color:var(--red);border-width:7px;border-top-width:12px;margin-left:-7px}
+#notches button:focus-visible{outline:2px solid var(--red)}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7.5vh;max-height:52vh;overflow:hidden}
+ #notches{bottom:2.4vh}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-d="form"><div class="col"><p class="pc"><span>M107.05</span><span>60 min</span></p><h1>Uniform pattern</h1><p>Every piece of the air cadet uniform: where it goes, how it is worn, how you care for it.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-d="form"><div class="col"><p class="pc"><span>Why</span></p><h2>People recognize this uniform</h2><p>The way you dress, look and groom in uniform should <b>reflect credit</b> on you and on the cadet organization.</p><p class="s">A senior cadet will model each piece as we go.</p></div></section>
+
+<section class="slide" data-id="wedge" data-d="wedge" data-steps="3"><div class="col"><p class="pc"><span>Piece 1</span><span>Headdress · 5 min</span></p><h2>The wedge</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Worn on the <b>right side</b> of the head, with the lower point of the front crease in the <b>centre of the forehead</b>.</li>
+ <li data-s="2">The front edge sits <span class="m">2.5 cm</span> above the right eyebrow.</li>
+ <li data-s="3"><b>Two air force buttons</b> go in the pre-cut holes at the front.</li></ul></div></section>
+<section class="slide" data-id="insig" data-d="insig"><div class="col"><p class="pc"><span>Piece 1</span><span>Headdress</span></p><h2>Wedge insignia</h2><p>On the <b>left side</b> of the wedge.</p><p>The centre of the badge sits <b>midway between the front and the mid-point</b> of the wedge.</p></div></section>
+<section class="slide" data-id="hats" data-d="hats"><div class="col"><p class="pc"><span>Piece 1</span><span>Headdress</span></p><h2>Summer hat and toque</h2><p><b>Wide brimmed tan summer hat:</b> may be worn for summer activities where the wedge is not suitable.</p><p><b>Toque:</b> may be worn outside when the weather calls for it.</p></div></section>
+<section class="slide" data-id="q1" data-d="wedge"><div class="col"><ol class="qc">
+ <li><span class="q">Which side of the wedge is the insignia on?</span><div class="ans" data-s="1"><span>The left side.</span></div></li>
+ <li><span class="q">Where do the two air force buttons go?</span><div class="ans" data-s="2"><span>In the pre-cut holes on the front of the wedge.</span></div></li>
+ <li><span class="q">When and where can the toque be worn?</span><div class="ans" data-s="3"><span>Outside, when the weather calls for it.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="shirt" data-d="shirt" data-steps="4"><div class="col"><p class="pc"><span>Piece 2</span><span>Upper body · 10 min</span></p><h2>Short sleeve shirt</h2><ul class="ls" data-steps="4">
+ <li data-s="1">With or without the tie, with or without the jacket.</li>
+ <li data-s="2">Clean and pressed. The <b>only crease</b> runs down the centre of each sleeve, starting at the centre of each epaulette.</li>
+ <li data-s="3">Tucked into the pants.</li>
+ <li data-s="4">No tie? Leave the <b>top button open</b>.</li></ul></div></section>
+<section class="slide" data-id="tie" data-d="tie" data-steps="3"><div class="col"><p class="pc"><span>Piece 2</span><span>Upper body</span></p><h2>Tie, T-shirt, turtleneck</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b>Necktie:</b> a neat <b>Windsor</b> or <b>four-in-hand</b> knot, kept tight. Plain gold tie clips or pins are allowed. Jacket off? Don't tuck the tie into the shirt, except for safety.</li>
+ <li data-s="2"><b>Dark blue cotton T-shirt:</b> with the right orders of dress. Wrinkle free at all times.</li>
+ <li data-s="3"><b>Turtleneck sweater:</b> with or without the jacket, but wear the jacket travelling to and from the squadron. Don't roll the sleeves.</li></ul></div></section>
+<section class="slide" data-id="jacket" data-d="belt" data-steps="3"><div class="col"><p class="pc"><span>Piece 3</span><span>Upper body</span></p><h2>Jacket and jacket belt</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Fully buttoned, <b>except the top button</b>. Take it off in buildings and offices only when authorized.</li>
+ <li data-s="2">Clean and pressed. Sleeves are <b>roll pressed with no creases</b>.</li>
+ <li data-s="3">The extra belt goes on the <b>left side</b> of the buckle, no more than <span class="m">8 cm</span>.</li></ul></div></section>
+<section class="slide" data-id="allseason" data-d="slipon" data-steps="4"><div class="col"><p class="pc"><span>Piece 3</span><span>Upper body</span></p><h2>Jackets, slip-ons, gloves</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><b>All-season jacket:</b> year round when the weather calls for it. Liner and shell can be worn separately or together, with rank slip-ons on both.</li>
+ <li data-s="2"><b>Rank slip-ons:</b> both shoulders, on the short sleeve shirt and all-season jacket (and the CF flying suit or combat clothing when authorized).</li>
+ <li data-s="3"><b>Grey sports T-shirt:</b> as directed by the squadron or camp CO.</li>
+ <li data-s="4"><b>Black gloves and mitts:</b> plain civilian pattern, with the overcoat, parka or all-season jacket in cold weather.</li></ul></div></section>
+<section class="slide" data-id="tag" data-d="tag"><div class="col"><p class="pc"><span>Piece 4</span><span>Nametag</span></p><h2>Nametag</h2><p>Blue and white laminated plastic, <span class="m">6.3 cm</span> long and <span class="m">1.2 cm</span> high.</p><p>White letters <span class="m">0.6 cm</span> high, showing <b>only your surname</b>.</p><p>Worn over the <b>right breast pocket</b>. It should be detachable.</p></div></section>
+<section class="slide" data-id="q2" data-d="shirt"><div class="col"><ol class="qc">
+ <li><span class="q">What are the two ways to tie the tie?</span><div class="ans" data-s="1"><span>Windsor and four-in-hand knots.</span></div></li>
+ <li><span class="q">Where is the crease on the short sleeve shirt?</span><div class="ans" data-s="2"><span>Only down the centre of each sleeve, from the centre of each epaulette.</span></div></li>
+ <li><span class="q">How are the jacket sleeves pressed?</span><div class="ans" data-s="3"><span>Roll pressed, with no creases.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="pants" data-d="pants" data-steps="3"><div class="col"><p class="pc"><span>Piece 5</span><span>Trousers and shorts · 5 min</span></p><h2>Trousers and black belt</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b>Trousers:</b> steam pressed without starch, with a crease down the centre of each leg, <b>front and back</b>, from top to bottom. Never sewn or glued.</li>
+ <li data-s="2"><b>Black belt:</b> buckle centred, ends <b>brass on brass</b>: no black showing between the two pieces of brass.</li>
+ <li data-s="3"><b>Grey sports shorts:</b> as directed by the squadron or camp CO.</li></ul></div></section>
+<section class="slide" data-id="q3" data-d="pants"><div class="col"><ol class="qc">
+ <li><span class="q">Where are the creases in the trousers?</span><div class="ans" data-s="1"><span>Down the centre of each leg, front and back, from top to bottom.</span></div></li>
+ <li><span class="q">How is the belt buckle worn?</span><div class="ans" data-s="2"><span>Centred, with the ends brass on brass.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="boots" data-d="boots" data-steps="3"><div class="col"><p class="pc"><span>Piece 6</span><span>Footwear · 10 min</span></p><h2>Black ankle boots</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Laced <b>horizontally, side to side</b>.</li>
+ <li data-s="2">Once tied, <b>tuck the lace ends inside</b> the boot.</li>
+ <li data-s="3">No metal cleats, hobnails or metal attachments. Nothing but <b>shoe polish</b> to shine them.</li></ul></div></section>
+<section class="slide" data-id="polish" data-d="polish" data-steps="8"><div class="col"><p class="pc"><span>Piece 6</span><span>Care of the boots</span></p><h2>Polishing</h2><ol class="ls" data-steps="8">
+ <li data-s="1">Clean the welts with an old toothbrush and black polish.</li>
+ <li data-s="2">Wrap a polish cloth around your index finger.</li>
+ <li data-s="3">Put a moderate amount of polish on the cloth.</li>
+ <li data-s="4">Apply it in a <b>circular motion</b>.</li>
+ <li data-s="5">Start with <b>large circles</b> to cover the area.</li>
+ <li data-s="6">Use <b>smaller circles</b> as the polish works in.</li>
+ <li data-s="7">Keep going until the circles disappear.</li>
+ <li data-s="8">Polish the <b>whole boot</b>, not just the toe.</li></ol></div></section>
+<section class="slide" data-id="socks" data-d="socks"><div class="col"><p class="pc"><span>Piece 6</span><span>Footwear</span></p><h2>Running shoes and socks</h2><p><b>Running shoes:</b> as directed by the squadron or camp CO.</p><p><b>Grey wool socks</b> with boots and running shoes.</p><p class="s">Allergic to wool? Grey or black cotton or nylon socks are allowed.</p></div></section>
+<section class="slide" data-id="q4" data-d="boots"><div class="col"><ol class="qc">
+ <li><span class="q">When are grey wool socks worn?</span><div class="ans" data-s="1"><span>Always with boots and running shoes, unless you have a recognized wool allergy.</span></div></li>
+ <li><span class="q">How are the boots laced?</span><div class="ans" data-s="2"><span>Horizontally, from side to side.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="badges" data-d="sleeve" data-steps="3"><div class="col"><p class="pc"><span>Piece 7</span><span>Level one badges · 10 min</span></p><h2>Badges on the jacket</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b>Squadron shoulder badges:</b> on both sleeves of the <b>jacket only</b>. The top of the badge is <span class="m">2 cm</span> below the upper shoulder seam.</li>
+ <li data-s="2"><b>LAC rank badges:</b> centred on both sleeves, <b>midway between the elbow and the upper shoulder seam</b>.</li>
+ <li data-s="3">Sew badges on neatly, with thread that blends with the badge and the uniform. Ask your Level Officer or Flight Commander for help.</li></ul></div></section>
+<section class="slide" data-id="q5" data-d="sleeve"><div class="col"><ol class="qc">
+ <li><span class="q">Which uniform piece are squadron shoulder flashes worn on?</span><div class="ans" data-s="1"><span>Only the jacket.</span></div></li>
+ <li><span class="q">How far down the sleeve is the shoulder flash?</span><div class="ans" data-s="2"><span>2 cm below the upper shoulder seam.</span></div></li>
+ <li><span class="q">Where are LAC badges worn?</span><div class="ans" data-s="3"><span>Centred on both sleeves, midway between the elbow and the upper shoulder seam.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="look" data-d="form" data-steps="4"><div class="col"><p class="pc"><span>Fitting</span><span>Personal appearance · 10 min</span></p><h2>General appearance</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Well groomed. Footwear cleaned and shone. Uniform clean and pressed.</li>
+ <li data-s="2">Buttons, fasteners and zippers <b>closed</b>. Pockets <b>don't bulge</b>.</li>
+ <li data-s="3">Nothing sticks out of or hangs from pockets or belts: glasses, cases, pens, key rings, paper.</li>
+ <li data-s="4">No headsets or earbuds from music players.</li></ul></div></section>
+<section class="slide" data-id="hair" data-d="hair" data-steps="3"><div class="col"><p class="pc"><span>Fitting</span><span>Hair</span></p><h2>Hair</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Neatly groomed and conservative. It must let you wear the wedge properly. <b>No unusual colours</b> (green, bright red, orange, purple…).</li>
+ <li data-s="2"><b>Short styles:</b> taper trimmed at the back, sides and above the ears, no longer than <span class="m">15 cm</span>. With the wedge off, no hair touches the ears or falls below the top of the eyebrows. Sideburns: no lower than the middle of the ear, squared off.</li>
+ <li data-s="3"><b>Longer styles:</b> not below the lower edge of the shirt collar, or in a <b>bun</b>, or in tight conservative <b>braids</b> (one in the centre of the back, or two behind the shoulders), no lower than the top of the armpit.</li></ul></div></section>
+<section class="slide" data-id="face" data-d="form" data-steps="4"><div class="col"><p class="pc"><span>Fitting</span><span>Face and jewellery</span></p><ul class="ls" data-steps="4">
+ <li data-s="1"><b>Moustaches</b> (if worn): neatly trimmed, no more than <span class="m">2 cm</span> in bulk, not past the corners or below the corners of the mouth.</li>
+ <li data-s="2"><b>Make-up:</b> minimal and conservative. No false eyelashes, heavy eyeliner, bright eye shadow or lipstick, or coloured nail polish.</li>
+ <li data-s="3"><b>Jewellery:</b> a wristwatch, a medical alert bracelet, and up to two rings (not costume jewellery). Earrings, where allowed: one pair of plain gold, silver or white pearl studs, no more than <span class="m">0.6 cm</span>, centred in the earlobe.</li>
+ <li data-s="4"><b>Tattoos and piercings:</b> no offensive visible tattoos. No visible body piercing jewellery in uniform (tongue included). Covering it with a bandage is not allowed.</li></ul></div></section>
+<section class="slide" data-id="carry" data-d="carry" data-steps="4"><div class="col"><p class="pc"><span>Fitting</span><span>Carrying things</span></p><ul class="ls" data-steps="4">
+ <li data-s="1"><b>Backpacks:</b> conservative. Carried in the <b>left hand</b>, or on <b>both shoulders</b>, square on the back.</li>
+ <li data-s="2"><b>Purses:</b> in the left hand, over the left forearm, or from the left shoulder with the top no higher than the waist.</li>
+ <li data-s="3"><b>Anything carried</b> (like a briefcase) goes in the <b>left hand</b>. Marching with it? Don't swing the left arm.</li>
+ <li data-s="4"><b>Glasses and sunglasses:</b> conservative. No mirrored or photochromic lenses. No sunglasses on parade unless authorized. No civilian clothing (jackets, hats) with the uniform unless authorized.</li></ul></div></section>
+<section class="slide" data-id="deport" data-d="form"><div class="col"><p class="pc"><span>Fitting</span><span>Deportment</span></p><h2>How you carry yourself</h2><p>In uniform, cadets don't chew gum, slouch, saunter, keep hands in pockets, smoke, eat on the street or walk hand in hand.</p><p>Avoid physical displays of affection in uniform.</p><p class="s">Anything that takes away from a proud, orderly appearance in public.</p></div></section>
+<section class="slide" data-id="q6" data-d="carry"><div class="col"><ol class="qc">
+ <li><span class="q">Which hand do you carry things in?</span><div class="ans" data-s="1"><span>The left hand.</span></div></li>
+ <li><span class="q">What is the policy on tattoos and piercings?</span><div class="ans" data-s="2"><span>No offensive visible tattoos. No visible piercing jewellery in uniform, and no covering it with a bandage.</span></div></li>
+ <li><span class="q">Name some deportment that isn't acceptable.</span><div class="ans" data-s="3"><span>Gum, slouching, sauntering, hands in pockets, smoking, eating on the street, walking hand in hand.</span></div></li>
+ <li><span class="q">What jewellery is allowed in uniform?</span><div class="ans" data-s="4"><span>A wristwatch, a medical alert bracelet, up to two rings, and plain stud earrings where allowed.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-d="form"><div class="col"><p class="pc"><span>Pattern complete</span></p><h2>Wear it right, every time</h2><p>Look after your uniform and wear it properly at all times.</p><p>A high standard of dress and grooming reflects credit on <b>you</b> and on the <b>cadet organization</b>.</p></div></section>
+
+<nav id="notches" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,atan2,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#231f1b',RED='#c3362b',BLUE='#2d4e86',PAPER='#eadfc6',MUTE='#6e6455',GOLD='#b8902f';
+let T=0,E=0,S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+/* ---------- drawing helpers in piece units (0..100 square) ---------- */
+function pth(pts,close=true){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));if(close)g.closePath()}
+function piece(pts,fill='rgba(255,255,255,.35)'){pth(pts);g.fillStyle=fill;g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+ /* dashed cut line just outside */g.save();g.setLineDash([6,5]);g.lineWidth=1;g.strokeStyle=MUTE;g.translate(0,0);pth(pts.map(p=>[p[0]+(p[0]>50?1.6:-1.6),p[1]+(p[1]>50?1.6:-1.6)]));g.stroke();g.restore()}
+function line(a,b,c=INK,lw=2,dash){g.save();if(dash)g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(X(a[0]),Y(a[1]));g.lineTo(X(b[0]),Y(b[1]));g.stroke();g.restore()}
+function arrowHead(x,y,ang,s){g.beginPath();g.moveTo(x,y);g.lineTo(x-s*cos(ang-.4),y-s*sin(ang-.4));g.lineTo(x-s*cos(ang+.4),y-s*sin(ang+.4));g.closePath();g.fill()}
+function dim(a,b,label,off=0,on=true){/* red dimension line with arrowheads and a label */if(!on)return;const ax=X(a[0]),ay=Y(a[1]),bx=X(b[0]),by=Y(b[1]),ang=atan2(by-ay,bx-ax),nx=-sin(ang)*off*S,ny=cos(ang)*off*S;
+ g.strokeStyle=RED;g.fillStyle=RED;g.lineWidth=1.6;g.beginPath();g.moveTo(ax+nx,ay+ny);g.lineTo(bx+nx,by+ny);g.stroke();arrowHead(bx+nx,by+ny,ang,9);arrowHead(ax+nx,ay+ny,ang+PI,9);
+ if(off){g.setLineDash([2,3]);g.lineWidth=1;g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+nx*1.15,ay+ny*1.15);g.moveTo(bx,by);g.lineTo(bx+nx*1.15,by+ny*1.15);g.stroke();g.setLineDash([])}
+ const fs=max(13,S*3.6);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(label).width+10,mx=(ax+bx)/2+nx,my=(ay+by)/2+ny;g.fillStyle=PAPER;g.fillRect(mx-tw/2,my-fs*.65,tw,fs*1.3);g.fillStyle=RED;g.textAlign='center';g.textBaseline='middle';g.fillText(label,mx,my+1)}
+function note(x,y,t,c=INK,al='left',sz){const fs=sz||max(12,S*3);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(t.toUpperCase(),X(x),Y(y))}
+function callout(px,py,tx,ty,t,on=true){g.strokeStyle=on?RED:MUTE;g.lineWidth=1.2;g.beginPath();g.moveTo(X(px),Y(py));g.lineTo(X(tx),Y(ty));g.stroke();g.fillStyle=on?RED:MUTE;g.beginPath();g.arc(X(px),Y(py),3.5,0,TAU);g.fill();note(tx+(tx>=px?1:-1),ty,t,on?RED:MUTE,tx>=px?'left':'right')}
+function label(name,info){/* pattern label block, top-right of the piece area */const fs=max(11,S*2.6),x=X(100),y=Y(0)-(2+info.length)*fs*1.35-6;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const lines=[name.toUpperCase(),...info.map(s=>s.toUpperCase())];const tw=max(...lines.map(l=>g.measureText(l).width))+16;
+ g.fillStyle='rgba(255,255,255,.45)';g.fillRect(x-tw,y,tw,lines.length*fs*1.35+10);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(x-tw,y,tw,lines.length*fs*1.35+10);lines.forEach((l,i)=>{g.fillStyle=i?MUTE:INK;g.textAlign='left';g.textBaseline='top';g.fillText(l,x-tw+8,y+6+i*fs*1.35)})}
+function grain(x,y1,y2){line([x,y1],[x,y2],MUTE,1.2);g.fillStyle=MUTE;arrowHead(X(x),Y(y1),-PI/2,8);arrowHead(X(x),Y(y2),PI/2,8)}
+/* ---------- pieces ---------- */
+const D={
+ form(s){/* dress form wearing the uniform jacket */piece([[38,10],[62,10],[70,18],[78,22],[80,48],[72,50],[70,34],[68,76],[32,76],[30,34],[28,50],[20,48],[22,22],[30,18]],'rgba(45,78,134,.6)');
+  line([50,16],[50,76],INK,1.2,[4,4]);[30,42,54,66].forEach(y=>{g.fillStyle=GOLD;g.beginPath();g.arc(X(52.5),Y(y),S*1.2,0,TAU);g.fill()});
+  g.fillStyle=INK;g.fillRect(X(31),Y(58),S*38,S*3.4);g.fillStyle=GOLD;g.fillRect(X(48),Y(58.2),S*4.5,S*3);
+  g.fillStyle=BLUE;g.fillRect(X(55),Y(30),S*9,S*2.2);g.fillStyle='#fff';g.fillRect(X(56),Y(30.6),S*7,S*1);
+  g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(X(50),Y(76));g.lineTo(X(50),Y(92));g.moveTo(X(40),Y(96));g.lineTo(X(60),Y(96));g.stroke();
+  g.fillStyle=INK;g.beginPath();g.ellipse(X(50),Y(9),S*6,S*2.4,0,PI,TAU);g.fill();label('Cadet uniform',['Jacket, belt, nametag','Pieces 1 to 7'])},
+ wedge(s){/* head front view with wedge tilted to the right side */g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.ellipse(X(50),Y(58),S*20,S*26,0,0,TAU);g.fillStyle='rgba(255,255,255,.35)';g.fill();g.stroke();
+  /* eyebrows */line([34,50],[44,49]);line([56,49],[66,50]);
+  /* wedge: on the right side of the head (viewer's left) */pth([[30,38],[34,28],[64,24],[62,34]]);g.fillStyle=INK;g.fill();
+  /* front crease low point at centre of forehead */line([49,26],[50,37],RED,2);g.fillStyle=RED;g.beginPath();g.arc(X(50),Y(37),4,0,TAU);g.fill();
+  [[46,31],[46,34.5]].forEach(p=>{g.fillStyle=GOLD;g.beginPath();g.arc(X(p[0]),Y(p[1]),S*1.1,0,TAU);g.fill()});
+  dim([24,38],[24,49.5],'2.5 cm',0,s>=2);callout(50,37,70,40,'Crease point: centre of forehead',s===1);if(s>=3)callout(46,33,22,24,'Two air force buttons',s===3);
+  note(36,90,"(Viewer's left = cadet's right)",MUTE,'left');label('Piece 1 · Wedge',['Right side of head'])},
+ insig(){/* wedge side view (left side) */piece([[10,58],[90,58],[86,36],[50,30],[14,36]],'rgba(35,31,27,.85)');line([50,31],[50,58],'rgba(255,255,255,.4)',1.2,[3,3]);
+  note(12,66,'Front',MUTE);note(88,66,'Back',MUTE,'right');
+  /* badge centred midway between the front and the mid-point */const bx=31;g.fillStyle=GOLD;g.beginPath();g.ellipse(X(bx),Y(46),S*5,S*6,0,0,TAU);g.fill();g.strokeStyle=INK;g.stroke();
+  dim([12,72],[31,72],'equal',0);dim([31,72],[50,72],'equal',0);note(31,82,'Badge centre: halfway from front to mid-point',RED,'center');line([31,52],[31,72],RED,1,[2,3]);line([50,58],[50,72],RED,1,[2,3]);line([12,58],[12,72],RED,1,[2,3]);
+  label('Piece 1 · Insignia',['Left side of wedge'])},
+ hats(){/* summer hat and toque */g.fillStyle='#c9ad79';g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.ellipse(X(28),Y(52),S*22,S*7,0,0,TAU);g.fill();g.stroke();pth([[16,52],[18,32],[38,32],[40,52]]);g.fill();g.stroke();note(28,72,'Wide brimmed tan summer hat',INK,'center');note(28,78,'Summer activities',MUTE,'center');
+  pth([[62,56],[62,36],[70,26],[80,24],[90,26],[98,36],[98,56]]);g.fillStyle='#1d2433';g.fill();g.stroke();for(let x=64;x<98;x+=3)line([x,46],[x,56],'rgba(255,255,255,.2)',1);g.fillStyle='#1d2433';g.beginPath();g.arc(X(80),Y(22),S*3,0,TAU);g.fill();note(80,72,'Toque',INK,'center');note(80,78,'Outside, in cold weather',MUTE,'center')},
+ shirt(s){piece([[30,14],[42,10],[58,10],[70,14],[88,26],[82,40],[70,34],[70,88],[30,88],[30,34],[18,40],[12,26]],'rgba(170,196,226,.45)');
+  /* epaulettes */[[30,14,42,18],[58,18,70,14]].forEach(()=>{});pth([[31,15],[41,11.5],[42,15],[32,18.5]]);g.fillStyle=INK;g.fill();pth([[59,11.5],[69,15],[68,18.5],[58,15]]);g.fill();
+  /* sleeve creases from the centre of each epaulette */line([36,15],[17,32],RED,2.5,[7,4]);line([64,15],[83,32],RED,2.5,[7,4]);
+  line([50,14],[50,88],INK,1.2);[24,40,56,72].forEach(y=>{g.fillStyle='#fff';g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.arc(X(52.5),Y(y),S*1,0,TAU);g.fill();g.stroke()});
+  if(s>=4||s===0){g.fillStyle=PAPER;g.strokeStyle=RED;g.lineWidth=1.5;g.beginPath();g.arc(X(52.5),Y(13),S*1.3,0,TAU);g.fill();g.stroke();if(s>=4)callout(52.5,13,62,4,'Top button open (no tie)',s===4)}
+  if(s>=2)callout(26,24,6,8,'Only crease: centre of sleeve',s===2);if(s>=3){line([28,88],[72,88],RED,3);note(50,93,'Tucked in',s===3?RED:MUTE,'center')}
+  label('Piece 2 · Shirt',['Short sleeve'])},
+ tie(s){/* two knots */const k=(cx,name)=>{pth([[cx-5,22],[cx+5,22],[cx+3.5,32],[cx-3.5,32]]);g.fillStyle='#1d2433';g.fill();g.strokeStyle=INK;g.stroke();pth([[cx-3.5,32],[cx+3.5,32],[cx+8,80],[cx,88],[cx-8,80]]);g.fill();g.stroke();
+   pth([[cx-10,16],[cx-5,22],[cx+5,22],[cx+10,16]],false);g.strokeStyle=INK;g.lineWidth=2;g.stroke();note(cx,95,name,INK,'center')};
+  k(28,'Windsor');k(72,'Four-in-hand');
+  /* Windsor: wider, symmetric knot; four-in-hand: narrower, slightly off */g.fillStyle='rgba(255,255,255,.18)';pth([[22,22],[34,22],[31.5,33],[24.5,33]]);g.fill();pth([[68,22],[76,22],[75,32],[69,32]]);g.fill();
+  g.fillStyle=GOLD;g.fillRect(X(22),Y(52),S*12,S*1.6);g.fillRect(X(66),Y(52),S*12,S*1.6);note(36,52,'Plain gold clip',MUTE,'left');
+  label('Piece 2 · Necktie',['Neat and tight'])},
+ belt(s){/* jacket front with cloth belt and buckle */piece([[24,8],[76,8],[80,90],[20,90]],'rgba(45,78,134,.6)');line([50,8],[50,90],INK,1.2);
+  [20,36,52,68].forEach((y,i)=>{g.fillStyle=GOLD;g.beginPath();g.arc(X(53),Y(y),S*1.3,0,TAU);g.fill();if(i===0){g.strokeStyle=RED;g.lineWidth=1.5;g.beginPath();g.arc(X(53),Y(y),S*2.4,0,TAU);g.stroke()}});
+  if(s===1)callout(55,20,70,4,'Top button open',true);
+  g.fillStyle='#2b3550';g.fillRect(X(21),Y(58),S*58,S*7);/* buckle at centre */g.strokeStyle=GOLD;g.lineWidth=3;g.strokeRect(X(46),Y(57),S*8,S*9);
+  /* extra belt on the cadet's left = viewer's right */g.fillStyle='#3a4666';g.fillRect(X(54),Y(59.5),S*9,S*4);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(X(54),Y(59.5),S*9,S*4);
+  dim([54,72],[63,72],'max 8 cm',0,s>=3);if(s>=3)note(63,79,"Cadet's left",MUTE,'center');
+  if(s===2){line([22,14],[12,48],RED,2.5);line([78,14],[88,48],RED,2.5);note(50,99,'Sleeves: roll pressed, no creases',RED,'center')}
+  label('Piece 3 · Jacket',['Cloth belt'])},
+ slipon(){/* all-season jacket shoulders with slip-ons */piece([[14,30],[38,20],[62,20],[86,30],[92,88],[8,88]],'rgba(30,36,52,.85)');
+  [[18,26,34,22],[66,22,82,26]].forEach(([a,b,c,d],i)=>{const x=i?66:18;g.fillStyle='#22314f';g.fillRect(X(x),Y(22),S*16,S*8);g.strokeStyle='#c8d6ea';g.lineWidth=1;g.strokeRect(X(x),Y(22),S*16,S*8);g.strokeStyle='#c8d6ea';g.lineWidth=2;g.beginPath();g.moveTo(X(x+4),Y(24));g.lineTo(X(x+8),Y(28));g.lineTo(X(x+12),Y(24));g.stroke()});
+  note(50,14,'Slip-ons on both shoulders',RED,'center');line([50,20],[50,88],'rgba(255,255,255,.35)',1.5);label('Piece 3 · All-season',['Liner and shell'])},
+ tag(){/* nametag full size, scaled */const x0=15,y0=38,L=70,H=L*1.2/6.3;pth([[x0,y0],[x0+L,y0],[x0+L,y0+H],[x0,y0+H]]);g.fillStyle=BLUE;g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+  g.font=`700 ${S*H*.55}px "Barlow Condensed",sans-serif`;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText('SURNAME',X(x0+L/2),Y(y0+H*.55));
+  dim([x0,y0-6],[x0+L,y0-6],'6.3 cm');dim([x0+L+6,y0],[x0+L+6,y0+H],'1.2 cm');dim([x0-6,y0+H*.22],[x0-6,y0+H*.78],'0.6 cm');
+  /* pocket */pth([[60,64],[86,64],[86,92],[60,92]]);g.fillStyle='rgba(45,78,134,.25)';g.fill();g.stroke();g.fillStyle=BLUE;g.fillRect(X(63),Y(58.5),S*20,S*4);note(73,97,'Over the right breast pocket',MUTE,'center');label('Piece 4 · Nametag',['Surname only'])},
+ pants(s){/* two trouser legs with front and back creases, and belt */piece([[22,10],[78,10],[80,92],[56,92],[50,30],[44,92],[20,92]],'rgba(30,36,52,.7)');
+  if(s===0||s===1){line([32,14],[32,92],RED,2.5,[7,4]);line([68,14],[68,92],RED,2.5,[7,4]);note(50,99,'Crease front and back, top to bottom',RED,'center')}
+  g.fillStyle=INK;g.fillRect(X(21),Y(10),S*58,S*5);
+  /* buckle centred, brass on brass */g.fillStyle=GOLD;g.fillRect(X(46),Y(9.3),S*6,S*6.4);g.fillRect(X(52),Y(9.8),S*4,S*5.4);
+  if(s>=2){callout(52,12,72,2,'Brass on brass',s===2)}
+  label('Piece 5 · Trousers',['Steam pressed, no starch'])},
+ boots(s){/* boot top view with horizontal laces */piece([[34,8],[66,8],[72,40],[74,80],[66,94],[34,94],[26,80],[28,40]],'rgba(20,20,20,.9)');
+  for(let i=0;i<7;i++){const y=18+i*7;g.strokeStyle='#eee';g.lineWidth=2.5;g.beginPath();g.moveTo(X(40),Y(y));g.lineTo(X(60),Y(y));g.stroke();g.fillStyle='#888';g.beginPath();g.arc(X(40),Y(y),S*1,0,TAU);g.arc(X(60),Y(y),S*1,0,TAU);g.fill()}
+  if(s>=1)callout(60,18,80,12,'Side to side',s===1);if(s>=2)callout(50,10,80,4,'Ends tucked inside',s===2);if(s>=3)note(50,99,'No metal on heel or sole',s===3?RED:MUTE,'center');label('Piece 6 · Boot',['Black ankle boot'])},
+ polish(s){/* polishing circles shrink as the steps go */piece([[14,40],[56,26],[86,30],[90,56],[84,70],[16,70]],'rgba(20,20,20,.9)');
+  const r=s<=4?14:s===5?14:s===6?7:3,cx=60+cos(E*3)*r*.8,cy=50+sin(E*3)*r*.5;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;for(let i=0;i<5;i++){g.beginPath();g.ellipse(X(60+cos(E*3-i*.6)*r*.8*0),Y(50),S*r*(1-i*.15),S*r*.6*(1-i*.15),0,0,TAU);g.globalAlpha=s>=7?.15:.6-i*.1;g.stroke()}g.globalAlpha=1;
+  if(s>=2){g.fillStyle='#f4efe6';g.beginPath();g.arc(X(cx),Y(cy),S*4,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=1;g.stroke()}
+  if(s===1){for(let i=0;i<10;i++)line([16+i*7,70],[18+i*7,74],'#bbb',2)}
+  if(s>=7){g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(X(64),Y(46),S*10,S*4,-.2,0,TAU);g.fill()}
+  note(50,86,['','Welts: toothbrush','Cloth on index finger','Moderate polish','Circular motion','Large circles','Smaller circles','Until circles vanish','Whole boot'][s]||'Polishing',RED,'center',max(16,S*4.5));label('Piece 6 · Care',['Shoe polish only'])},
+ socks(){piece([[30,10],[46,10],[46,64],[64,74],[62,90],[30,88]],'rgba(150,150,150,.6)');for(let y=14;y<34;y+=3)line([30,y],[46,y],'rgba(0,0,0,.15)',1);
+  piece([[62,58],[92,62],[94,80],[60,80]],'rgba(255,255,255,.7)');note(78,88,'Running shoes',MUTE,'center');note(38,96,'Grey wool',INK,'center');label('Piece 6 · Socks',['Wool allergy: cotton/nylon'])},
+ sleeve(s){/* jacket sleeve with shoulder badge and LAC badge positions */piece([[30,6],[70,6],[74,96],[26,96]],'rgba(45,78,134,.6)');line([28,6],[72,6],INK,3);note(76,6,'Upper shoulder seam',MUTE,'left');
+  line([27,64],[73,64],INK,1.2,[4,4]);note(76,64,'Point of the elbow',MUTE,'left');
+  /* shoulder flash, top 2 cm below seam */g.fillStyle='#22314f';g.fillRect(X(36),Y(12),S*28,S*7);g.fillStyle='#c8d6ea';g.font=`700 ${S*3.4}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('SQUADRON',X(50),Y(15.6));
+  dim([24,6],[24,12],'2 cm',0,s===0||s>=1);
+  /* LAC badge midway between seam and elbow */if(s===0||s>=2){g.fillStyle='#c8d6ea';const cy=35;g.beginPath();g.ellipse(X(43),Y(cy),S*6,S*1.6,0,0,TAU);g.ellipse(X(57),Y(cy),S*6,S*1.6,0,0,TAU);g.fill();g.beginPath();g.arc(X(50),Y(cy),S*1.4,0,TAU);g.fill();
+   dim([82,6],[82,35],'half',0);dim([82,35],[82,64],'half',0)}
+  if(s===3){for(let i=0;i<9;i++){const a=i/9*TAU;g.fillStyle=RED;g.fillRect(X(36+i*3.2),Y(19.5),S*1.2,S*.5)}note(50,26,'Neat stitches, matching thread',RED,'center')}
+  label('Piece 7 · Sleeve',['Jacket only'])},
+ hair(s){/* profile head with ear, eyebrow and collar reference lines */g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.ellipse(X(50),Y(44),S*18,S*22,0,0,TAU);g.fillStyle='rgba(255,255,255,.35)';g.fill();g.stroke();
+  g.beginPath();g.ellipse(X(60),Y(46),S*3,S*6,0,0,TAU);g.stroke();line([34,72],[34,86]);line([62,70],[64,86]);line([20,86],[80,86],INK,3);note(82,86,'Collar edge',MUTE,'left');
+  line([68,46],[90,46],RED,1.5,[3,3]);note(90,42,'Mid-ear',RED,'right');line([30,34],[44,34]);
+  if(s===2||s===0){pth([[32,30],[40,22],[56,20],[68,28],[66,36],[62,30],[48,26],[38,32]]);g.fillStyle='#3b2b20';g.fill();note(50,10,'Taper trimmed, max 15 cm',RED,'center')}
+  if(s===3){pth([[32,30],[40,22],[56,20],[68,28],[70,44],[72,60],[70,80],[64,84],[66,60],[62,36],[48,26],[38,32]]);g.fillStyle='#3b2b20';g.fill();g.beginPath();g.arc(X(72),Y(46),S*6,0,TAU);g.fill();note(50,10,'Bun, or above collar edge',RED,'center')}
+  if(s===1){note(50,10,'Neat, conservative, natural colour',RED,'center')}label('Fitting · Hair',['Wedge must fit'])},
+ carry(s){/* figure carrying a case in the left hand */const fx=50;g.fillStyle=INK;g.beginPath();g.arc(X(fx),Y(18),S*6,0,TAU);g.fill();g.fillRect(X(fx-9),Y(26),S*18,S*30);g.strokeStyle=INK;g.lineCap='round';g.lineWidth=S*4;g.beginPath();g.moveTo(X(fx-4),Y(56));g.lineTo(X(fx-5),Y(90));g.moveTo(X(fx+4),Y(56));g.lineTo(X(fx+5),Y(90));g.stroke();
+  g.lineWidth=S*3;g.beginPath();g.moveTo(X(fx-10),Y(28));g.lineTo(X(fx-13),Y(56));g.moveTo(X(fx+10),Y(28));g.lineTo(X(fx+13),Y(56));g.stroke();g.lineCap='butt';
+  /* figure facing viewer: its left hand is on the viewer's right */g.fillStyle='#6b4b2b';g.fillRect(X(fx+8),Y(58),S*14,S*12);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(X(fx+8),Y(58),S*14,S*12);
+  callout(fx+15,64,80,76,'Left hand',true);note(50,99,"Figure faces you: its left is your right",MUTE,'center');label('Fitting · Carrying',['Left hand'])}
+};
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+ /* centimetre grid */const gs=max(14,min(w,h)/44);g.strokeStyle='rgba(35,31,27,.06)';g.lineWidth=1;g.beginPath();for(let x=0;x<w;x+=gs){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
+ g.strokeStyle='rgba(35,31,27,.12)';g.beginPath();for(let x=0;x<w;x+=gs*5){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs*5){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
+ const d=secs[Deck.i].dataset.d;let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.44;ay=h*.15;ah=h*.72}else{ax=w*.06;aw=w*.88;ay=h*.09;ah=h*.33}
+ S=min(aw,ah)/104;OX=ax+(aw-100*S)/2;OY=ay+(ah-100*S)/2;
+ const k=RM?1:clamp((T-Deck.t0)/.5);g.save();g.globalAlpha=k;if(D[d])D[d](Deck.step);g.restore();
+ document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step));
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('notches');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
