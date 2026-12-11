@@ -40,10 +40,11 @@ const save=()=>{try{localStorage.setItem('acl3',JSON.stringify(st))}catch(e){}};
 $('#tabs').append(...LV.map(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.k=k;b.onclick=()=>{st.lv=k;save();draw()};return b}));
 $('#mand').checked=st.mand;$('#rdy').checked=st.rdy;
 $('#mand').onchange=e=>{st.mand=e.target.checked;save();draw()};$('#rdy').onchange=e=>{st.rdy=e.target.checked;save();draw()};$('#q').oninput=draw;
-function row(l){const ready=l.status==='ready',p=l.path,link=`lesson.html?id=${encodeURIComponent(l.id)}`;
+let alt=0;
+function row(l){const tone=(alt++%2)?'light':'dark';const ready=l.status==='ready',p=l.path,link=`lesson.html?id=${encodeURIComponent(l.id)}`;
  const acts=(ready?`<a href="${link}">Plan</a><a href="${p}/slides.html">Slides</a><a href="${p}/game.html">Game</a>`:'')+(l.official_ig?`<a href="${p}/official-guide.pdf">Guide</a>`:'')+(ready&&l.review?'<span class="clip">Check</span>':'');
- return `<div class="strip${l.mandatory?' mand':''}${ready?'':' todo'}"><div class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></div><div class="title">${ready?`<a href="${link}">${esc(l.title)}</a>`:`<span class="t">${esc(l.title)}</span>`}<small>${l.mandatory?'Mandatory':'Complementary'}${l.official_ig?'':', no official guide'}</small></div><div class="acts">${acts}</div></div>`}
-function draw(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
+ return `<div class="strip ${tone}${l.mandatory?' mand':''}${ready?'':' todo'}"><div class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></div><div class="title">${ready?`<a href="${link}">${esc(l.title)}</a>`:`<span class="t">${esc(l.title)}</span>`}<small>${l.mandatory?'Mandatory':'Complementary'}${l.official_ig?'':', no official guide'}</small></div><div class="acts">${acts}</div></div>`}
+function draw(){alt=0;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
  const q=$('#q').value.trim().toLowerCase();
  const show=D.filter(l=>(st.lv==='all'||String(l.level)===st.lv)&&(!st.mand||l.mandatory)&&(!st.rdy||l.status==='ready')&&(!q||(l.id+' '+l.title+' '+l.po_title+' po '+l.po).toLowerCase().includes(q)));
  $('#shown').textContent=`${show.length} shown`;
