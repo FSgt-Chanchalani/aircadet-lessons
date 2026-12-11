@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.06 Solve Problems</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.06, solve problems. A hedge maze seen from above with a fountain at its centre: three marked routes lead in from different gates, one for each problem-solving method. Logical analysis has eight checkpoints, IRISE five (identify, research, identify consequences, select, evaluate) and TEACH five (time, exposure, assistance, creativity, hit it), walked by a team together. A walker follows each route step by step to the centre.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a guide at the maze gate: practical, encouraging, a little playful.
+   IDEA: a problem is a maze and the solution is its centre. There is more than one way in: logical analysis, IRISE and TEACH are three marked routes. Pick one and follow its checkpoints.
+   PICTURE: a top-down hedge maze in a framed window. The fountain at the centre always ripples, route lines march, a walker (a team, for TEACH) moves checkpoint by checkpoint as the steps are taught; at the end all three routes glow.
+   COLOUR and TYPE: hedge green, gravel sand, route blue for logical analysis, orange for IRISE, violet for TEACH; deep green for key words. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: notes on the left; a step banner above the maze on the right; on a phone the maze is on top. Navigation is a row of small hedges. */
+:root{--sand:#f3eee2;--ink:#1e2b22;--hedge:#2f6b3f;--deep:#1f7a4a;--mute:#6a6f66}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sand);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6a5a2a}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.2vh,14px);font-size:clamp(16px,min(1.7vw,2.9vh),25px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .35s}
+.ls li::before{content:attr(data-m);position:absolute;left:0;top:.05em;width:1.15em;height:1.15em;background:#d8d2c2;color:#fff;font:700 .8em/1.45 "Barlow Condensed",sans-serif;text-align:center}
+.ls li.in::before{background:var(--rc,#2f6b3f)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--deep)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:#6a5a2a}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--deep);font-size:1.08em}
+#hedges{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#hedges button{appearance:none;width:14px;height:10px;border:0;padding:0;background:#d8d2c2;cursor:pointer}
+#hedges button.done{background:#7fa58a}#hedges button.cur{background:var(--hedge)}
+#hedges button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:5px}#hedges{bottom:2.6vh;gap:3px}#hedges button{width:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M303.06 · 60 min</p><h1 class="lt">Solve Problems</h1><p>There's more than one <b>way through</b>.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>More ways in</h2><p>Solving problems is a key <b>team leader</b> skill.</p><p>More <b>methods</b> to choose from means a better chance of <b>success</b>.</p></div></section>
+
+<section class="slide" data-id="la" data-steps="8" style="--rc:#2a63b8"><div class="col"><p class="k">Part 1 · Review · 5 min</p><h2>Logical analysis</h2><ul class="ls" data-steps="8">
+ <li data-s="1" data-m="1">Confirm the <b>task</b></li><li data-s="2" data-m="2">Identify the problem</li><li data-s="3" data-m="3">Determine the <b>critical factor</b></li><li data-s="4" data-m="4">Develop alternative solutions</li><li data-s="5" data-m="5">Compare them</li><li data-s="6" data-m="6">Determine the best solution</li><li data-s="7" data-m="7">Implement it</li><li data-s="8" data-m="8"><b>Evaluate</b> the plan and implementation</li></ul></div></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">The first step?</span><div class="ans" data-s="1"><span><b>Confirming the task.</b></span></div></li>
+ <li><span class="q">The third step?</span><div class="ans" data-s="2"><span>Determining the <b>critical factor</b>.</span></div></li>
+ <li><span class="q">The last step?</span><div class="ans" data-s="3"><span><b>Evaluating</b> the plan and the implementation.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="ir0"><div class="col"><p class="k">Part 2 · IRISE · 10 min</p><h2>IRISE</h2><p>Like logical analysis, with <b>fewer steps</b> to remember.</p><p>Developed for <b>adolescents</b>.</p></div></section>
+<section class="slide" data-id="ir" data-steps="5" style="--rc:#d9731e"><div class="col"><p class="k">Part 2 · Five steps</p><h2>I · R · I · S · E</h2><ul class="ls" data-steps="5">
+ <li data-s="1" data-m="I"><strong>Identify the problem</strong>The <b>real</b> one. Aim, time, resources?</li>
+ <li data-s="2" data-m="R"><strong>Research all the options</strong><b>Brainstorm</b>. Simplest? Safest?</li>
+ <li data-s="3" data-m="I"><strong>Identify the consequences</strong>Drop options with <b>bad outcomes</b>.</li>
+ <li data-s="4" data-m="S"><strong>Select the best option</strong>Plan it, then <b>act</b>.</li>
+ <li data-s="5" data-m="E"><strong>Evaluate the decision</strong>What did we <b>learn</b>?</li></ul></div></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">IRISE was developed for…?</span><div class="ans" data-s="1"><span><b>Adolescents.</b></span></div></li>
+ <li><span class="q">It's similar to…?</span><div class="ans" data-s="2"><span><b>Logical analysis.</b></span></div></li>
+ <li><span class="q">Its steps?</span><div class="ans" data-s="3"><span>Identify the problem, research options, identify consequences, select, evaluate.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="te0"><div class="col"><p class="k">Part 3 · TEACH · 10 min</p><h2>TEACH</h2><p>Much like IRISE, but built for a <b>team approach</b>.</p><p>A chance to show <b>positive team dynamics</b>.</p></div></section>
+<section class="slide" data-id="te" data-steps="5" style="--rc:#7a3fb0"><div class="col"><p class="k">Part 3 · Five steps</p><h2>T · E · A · C · H</h2><ul class="ls" data-steps="5">
+ <li data-s="1" data-m="T"><strong>Time</strong>Together, find the <b>real</b> problem.</li>
+ <li data-s="2" data-m="E"><strong>Exposure</strong>What have <b>others</b> done before?</li>
+ <li data-s="3" data-m="A"><strong>Assistance</strong>Study it from different <b>perspectives</b>.</li>
+ <li data-s="4" data-m="C"><strong>Creativity</strong>Brainstorm options and <b>consequences</b>.</li>
+ <li data-s="5" data-m="H"><strong>Hit it</strong><b>Implement</b> the best, then evaluate.</li></ul></div></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">TEACH was developed for…?</span><div class="ans" data-s="1"><span>A <b>team approach</b>.</span></div></li>
+ <li><span class="q">It's much like…?</span><div class="ans" data-s="2"><span>The <b>IRISE</b> method.</span></div></li>
+ <li><span class="q">Its five steps?</span><div class="ans" data-s="3"><span>Time, exposure, assistance, creativity, hit it.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="act" data-steps="3"><div class="col"><p class="k">Part 4 · Activity · 25 min</p><h2>Pick your route</h2><ul class="ls" data-steps="3">
+ <li data-s="1" data-m="1">Take a <b>scenario</b>. Choose a method; write its steps. <b>10 min.</b></li>
+ <li data-s="2" data-m="2">Find everyone with the <b>same scenario</b>. Share. <b>5 min.</b></li>
+ <li data-s="3" data-m="3">Each group <b>presents</b> its method and solutions.</li></ul></div></section>
+<section class="slide" data-id="end"><div class="col"><p class="k">Closing</p><h2>Choose your way</h2><p>Learning to solve problems is a <b>leadership skill</b>.</p><p>More methods give you a better <b>chance of success</b>.</p></div></section>
+
+<nav id="hedges" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,round,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#1e2b22';
+/* a seeded perfect maze: C x C cells, centre cell is the goal */
+const C=11,MID=5;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const E=[...Array(C*C)].map(()=>[1,1,1,1]);/* walls N E S W */const vis=new Set(),stack=[[MID,MID]];vis.add(MID*C+MID);
+const D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+while(stack.length){const [x,y]=stack[stack.length-1];const nb=D.filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<C&&ny<C&&!vis.has(ny*C+nx)});if(!nb.length){stack.pop();continue}const [dx,dy,a,b]=nb[floor(rnd()*nb.length)];E[y*C+x][a]=0;E[(y+dy)*C+x+dx][b]=0;vis.add((y+dy)*C+x+dx);stack.push([x+dx,y+dy])}
+/* the fountain plaza: open the middle 3x3 */for(let y=MID-1;y<=MID+1;y++)for(let x=MID-1;x<=MID+1;x++){const c=E[y*C+x];if(x<MID+1)c[1]=0;if(x>MID-1)c[3]=0;if(y<MID+1)c[2]=0;if(y>MID-1)c[0]=0}
+function path(sx,sy){/* parents from the centre */const par=new Map(),q=[[MID,MID]];par.set(MID*C+MID,null);while(q.length){const [x,y]=q.shift();D.forEach(([dx,dy,a])=>{if(E[y*C+x][a])return;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=C||ny>=C)return;const k=ny*C+nx;if(par.has(k))return;par.set(k,[x,y]);q.push([nx,ny])})}
+ const p=[[sx,sy]];let cur=[sx,sy];while(par.get(cur[1]*C+cur[0])){cur=par.get(cur[1]*C+cur[0]);p.push(cur)}return p}
+const ROUTES={la:{gate:[0,C-1],side:3,col:'#2a63b8',marks:['1','2','3','4','5','6','7','8'],names:['CONFIRM THE TASK','IDENTIFY THE PROBLEM','CRITICAL FACTOR','DEVELOP ALTERNATIVES','COMPARE THEM','BEST SOLUTION','IMPLEMENT','EVALUATE']},
+ ir:{gate:[0,0],side:0,col:'#d9731e',marks:['I','R','I','S','E'],names:['IDENTIFY THE PROBLEM','RESEARCH ALL THE OPTIONS','IDENTIFY THE CONSEQUENCES','SELECT THE MOST APPROPRIATE OPTION','EVALUATE THE DECISION']},
+ te:{gate:[C-1,0],side:1,col:'#7a3fb0',marks:['T','E','A','C','H'],names:['TIME','EXPOSURE','ASSISTANCE','CREATIVITY','HIT IT'],team:1}};
+Object.entries(ROUTES).forEach(([k,r],i)=>{r.p=path(...r.gate);r.off=(i-1)*.24;const L=r.p.length;r.at=r.marks.map((m,j)=>round((j+1)/(r.marks.length)*(L-2)));const [gx,gy]=r.gate;if(r.side===3)E[gy*C+gx][3]=0;if(r.side===0)E[gy*C+gx][0]=0;if(r.side===1)E[gy*C+gx][1]=0});
+const KEY={la:'la',q1:'la',ir0:'ir',ir:'ir',q2:'ir',te0:'te',te:'te',q3:'te'};
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1;const prog={la:0,ir:0,te:0};
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const id=ids[Deck.i],st=Deck.step,SE=RM?9:T-stepT,cur=KEY[id],ord=ids.indexOf(id);
+ /* where each walker should be, as an index along its route */Object.entries(ROUTES).forEach(([k,r])=>{let tg=-1;const L=r.p.length-1;
+  if(id===k)tg=st?r.at[st-1]:0;else if(cur===k)tg=id.endsWith('0')?0:L;else if(ord>ids.indexOf(k==='la'?'q1':k==='ir'?'q2':'q3'))tg=L;
+  if(tg<0){prog[k]=0;r.show=0}else{r.show=1;const sp=dt*(RM?999:6);prog[k]+=clamp(tg-prog[k],-sp,sp)}});
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f3eee2';g.fillRect(0,0,w,h);
+ const B=wide?{x:w*.45,y:h*.07,w:w*.51,h:h*.82}:{x:w*.03,y:h*.03,w:w*.94,h:h*.42};const bh=min(56,B.h*.1),S=min(B.w,B.h-bh-10),mx=B.x+(B.w-S)/2,my=B.y+bh+10,cs=S/C;
+ /* ground and hedges */g.fillStyle='#e6dcc3';g.fillRect(mx,my,S,S);g.fillStyle='#d9cdae';for(let k=0;k<60;k++){const a=(k*97)%C,b=(k*53)%C;g.fillRect(mx+(a+.3)*cs,my+(b+.6)*cs,1.5,1.5)}
+ const hw=cs*.26;g.fillStyle='#2f6b3f';for(let y=0;y<C;y++)for(let x=0;x<C;x++){const c=E[y*C+x],X0=mx+x*cs,Y0=my+y*cs;if(c[0])g.fillRect(X0-hw/2,Y0-hw/2,cs+hw,hw);if(c[3])g.fillRect(X0-hw/2,Y0-hw/2,hw,cs+hw);if(x===C-1&&c[1])g.fillRect(X0+cs-hw/2,Y0-hw/2,hw,cs+hw);if(y===C-1&&c[2])g.fillRect(X0-hw/2,Y0+cs-hw/2,cs+hw,hw)}
+ g.fillStyle='rgba(255,255,255,.12)';for(let y=0;y<C;y++)for(let x=0;x<C;x++){const c=E[y*C+x];if(c[0])g.fillRect(mx+x*cs,my+y*cs-hw/2,cs,hw*.35)}
+ /* fountain */const fx=mx+(MID+.5)*cs,fy=my+(MID+.5)*cs;g.fillStyle='#cfc4a6';g.beginPath();g.arc(fx,fy,cs*1.1,0,TAU);g.fill();g.fillStyle='#6fb2d6';g.beginPath();g.arc(fx,fy,cs*.85,0,TAU);g.fill();for(let r=0;r<3;r++){const p=((T*.5+r/3)%1);g.strokeStyle=`rgba(255,255,255,${.7*(1-p)})`;g.lineWidth=1.5;g.beginPath();g.arc(fx,fy,cs*(.15+p*.65),0,TAU);g.stroke()}
+ const glow=id==='end'?.5+.5*sin(T*2):0;if(glow){g.fillStyle=`rgba(255,240,180,${.35*glow})`;g.beginPath();g.arc(fx,fy,cs*1.6,0,TAU);g.fill()}
+ /* routes */const pt=(r,i)=>{const a=r.p[clamp(floor(i),0,r.p.length-1)],b=r.p[clamp(floor(i)+1,0,r.p.length-1)],f=i-floor(i);return [mx+(mix(a[0],b[0],f)+.5+r.off)*cs,my+(mix(a[1],b[1],f)+.5+r.off)*cs]};
+ Object.entries(ROUTES).forEach(([k,r])=>{const allFaint=id==='act'||id==='title'||id==='why';if(!r.show&&!allFaint&&id!=='end')return;const P=allFaint||id==='end'?r.p.length-1:prog[k],focus=!cur||cur===k||id==='end';
+  g.globalAlpha=(id==='title'||id==='why')?.35:focus?1:.35;g.strokeStyle=r.col;g.lineWidth=max(2.5,cs*.13);g.lineCap='round';g.lineJoin='round';g.setLineDash([cs*.25,cs*.18]);g.lineDashOffset=-T*cs*.8;g.beginPath();for(let i=0;i<=P;i+=.25){const [x,y]=pt(r,min(i,P));i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);g.lineCap='butt';
+  /* checkpoints */if(focus&&!allFaint&&id!=='end')r.at.forEach((a,j)=>{const on=P>=a-.01,[x,y]=pt(r,a),sz=cs*.46;g.fillStyle=on?r.col:'rgba(255,255,255,.85)';g.strokeStyle=r.col;g.lineWidth=2;g.fillRect(x-sz/2,y-sz/2,sz,sz);g.strokeRect(x-sz/2,y-sz/2,sz,sz);g.fillStyle=on?'#fff':r.col;g.font=`700 ${sz*.72}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(r.marks[j],x,y+sz*.04)});
+  /* walker (a team of four for TEACH) */if(id!=='act'&&id!=='title'&&id!=='why'){const n=r.team?4:1;for(let m=0;m<n;m++){const [x,y]=pt(r,max(0,P-m*.35));g.fillStyle='#fff';g.beginPath();g.arc(x,y,cs*.2+sin(T*5+m)*cs*.02,0,TAU);g.fill();g.fillStyle=r.col;g.beginPath();g.arc(x,y,cs*.13,0,TAU);g.fill()}}
+  g.globalAlpha=1});
+ /* four scenario groups at the gates in the activity */if(id==='act'){const gates=[[0,C-1],[0,0],[C-1,0],[C-1,C-1]];gates.forEach(([gx,gy],k)=>{const x=mx+(gx+.5)*cs+(gx?1:-1)*cs*.9,y=my+(gy+.5)*cs+(gy?1:-1)*cs*.9;const n=st>=2?4:1;for(let m=0;m<n;m++){g.fillStyle=['#2a63b8','#d9731e','#7a3fb0','#2f6b3f'][k];g.beginPath();g.arc(x+cos(m*1.57+T)*cs*.25*(n>1),y+sin(m*1.57+T)*cs*.25*(n>1),cs*.14,0,TAU);g.fill()}g.fillStyle=INK;g.font=`700 ${cs*.42}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('S'+(k+1),x,y+(gy?cs*.5:-cs*.5))})}
+ /* banner above the maze */let lab='';if(cur&&ROUTES[cur]){const r=ROUTES[cur];if(id===cur&&st)lab=r.marks[st-1]+' · '+r.names[st-1];else lab=cur==='la'?'LOGICAL ANALYSIS':cur==='ir'?'IRISE':'TEACH'}else if(id==='act')lab=['THREE ROUTES, FOUR SCENARIOS','WRITE YOUR STEPS','SHARE WITH YOUR SCENARIO GROUP','PRESENT TO THE CLASS'][st];else if(id==='end')lab='THE CENTRE: SOLVED';
+ if(lab){let fs=clamp(bh*.5,14,28);g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;let tw=g.measureText(lab).width;if(tw>B.w*.9){fs*=B.w*.9/tw;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;tw=g.measureText(lab).width}const k=clamp(SE*3);g.globalAlpha=k;g.fillStyle=cur?ROUTES[cur].col:INK;g.fillRect(B.x+B.w/2-tw/2-fs*.6,B.y,tw+fs*1.2,bh);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,B.x+B.w/2,B.y+bh/2+1);g.globalAlpha=1}
+ g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(mx-hw,my-hw,S+hw*2,S+hw*2);
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('hedges');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
