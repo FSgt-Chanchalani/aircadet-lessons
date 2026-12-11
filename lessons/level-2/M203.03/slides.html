@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centre Stage: Effective Communication in a Peer Setting</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.03, effective communication in a peer setting. A puppet theatre play that unfolds act by act: two puppets show non-verbal communication, sending, receiving and responding, the aggressive, passive and assertive styles, I statements and active listening, ending in a curtain call.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a senior cadet as the show's narrator: warm, a bit theatrical, always clear.
+   IDEA: communication is a play between two people. The deck is one performance that unfolds act by act, from the curtain opening to the curtain call.
+   PICTURE: a small puppet theatre with red velvet curtains, footlights, spotlights and an audience in silhouette. Two puppets, Sam and Riley, act out every idea: they lock eyes, lean in, gesture, frown, shrink, speak in speech bubbles, pass a message, and finally take a bow. The backdrop changes with each act.
+   COLOUR and TYPE: theatre black, velvet red, footlight gold, warm spotlight cream; puppets in teal and coral. Barlow Condensed for act titles and labels, Barlow for sentences and speech.
+   LAYOUT: the narrator's notes on the left; the stage on the right; on a phone the stage is on top. The navigation is a row of small theatre seats along the bottom. */
+:root{--black:#0f0b0c;--velvet:#8e1b23;--gold:#f2c14e;--cream:#f6ead3;--teal:#2fb5a5;--coral:#ff7f61;--mute:#a89a8c}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--black);color:var(--cream);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(34vw,560px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .6s .2s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(58px,min(7.6vw,13vh),128px);text-transform:uppercase}h2{font-size:clamp(32px,min(3.6vw,6.4vh),60px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(8px,1.7vh,20px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.35em;width:.7em;height:.7em;border:2px solid var(--mute);border-radius:50%}
+.ls li.in::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.12em/1.15 "Barlow Condensed",sans-serif;color:#fff}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid #4a2a2c;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--gold)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:var(--teal)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--gold);font-size:1.08em}
+#seats{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:6px;z-index:5;align-items:flex-end}
+#seats button{appearance:none;width:16px;height:12px;border:0;padding:0;background:#3a2224;cursor:pointer;clip-path:polygon(0 30%,15% 30%,15% 0,85% 0,85% 30%,100% 30%,100% 100%,0 100%)}
+#seats button.done{background:#8e1b23}#seats button.cur{background:var(--gold)}
+#seats button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#seats{bottom:2.6vh;gap:3px}#seats button{width:11px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-act="0"><div class="col"><p class="k">EO M203.03 · 30 min</p><h1>Centre stage</h1><p>Effective communication among your <b>peers</b>.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-act="1"><div class="col"><p class="k">Prologue</p><h2>Talking is how leaders lead</h2><p>Communication is the most basic way to <b>influence</b> others.</p><p>It can <b>solve problems</b>, cool down conflict, and build your <b>confidence</b>.</p></div></section>
+
+<section class="slide" data-id="what" data-act="1"><div class="col"><p class="k">Act I · Communication is a skill · 10 min</p><h2>Sharing what's in your head</h2><p>Thoughts, messages, feelings, ideas: <b>shared</b>.</p><p>It's a skill you build <b>for life</b>, with words and <b>without</b> them.</p></div></section>
+<section class="slide" data-id="nv" data-act="1" data-steps="5"><div class="col"><p class="k">Act I · Non-verbal communication</p><h2>Without saying a word</h2><ul class="ls" data-steps="5">
+ <li data-s="1"><b>Eye contact</b>: shows you mean it.</li>
+ <li data-s="2"><b>Posture</b>: face them, lean in.</li>
+ <li data-s="3"><b>Gestures</b> add emphasis.</li>
+ <li data-s="4"><b>Facial expressions</b> match your words.</li>
+ <li data-s="5"><b>Voice</b>: not shouting, not whispering.</li></ul></div></section>
+<section class="slide" data-id="srr" data-act="1" data-steps="3"><div class="col"><p class="k">Act I · Three parts</p><h2>Send, receive, respond</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><b>Send</b> a clear message, made for your listener.</li>
+ <li data-s="2"><b>Receive</b>: they understand it in their own way.</li>
+ <li data-s="3"><b>Respond</b>: show it got through.</li></ul></div></section>
+<section class="slide" data-id="q1" data-act="1"><div class="col"><p class="k">Intermission · Check</p><ol class="qc">
+ <li><span class="q">Why is communication key to leadership?</span><div class="ans" data-s="1"><span>It lets <b>ideas flow</b> between people.</span></div></li>
+ <li><span class="q">Name some non-verbal communication.</span><div class="ans" data-s="2"><span>Eye contact, posture, gestures, facial expressions, voice.</span></div></li>
+ <li><span class="q">Communication has three parts. Name them.</span><div class="ans" data-s="3"><span><b>Send</b>, <b>receive</b>, <b>respond</b>.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="styles" data-act="2" data-steps="3"><div class="col"><p class="k">Act II · Three styles · 5 min</p><h2>Same message, three ways</h2><ul class="ls" data-steps="3">
+ <li data-s="1"><strong>Aggressive</strong>Me first. Interrupts, belittles. Leads to <b>anger</b>.</li>
+ <li data-s="2"><strong>Passive</strong>Others first, always. Drops hints. Leads to <b>bad feelings</b>.</li>
+ <li data-s="3"><strong>Assertive</strong>Mutual respect, open and honest. Leads to <b>clear communication</b>.</li></ul></div></section>
+<section class="slide" data-id="q2" data-act="2"><div class="col"><p class="k">Intermission · Check</p><ol class="qc">
+ <li><span class="q">The three styles?</span><div class="ans" data-s="1"><span><b>Aggressive</b>, <b>passive</b>, <b>assertive</b>.</span></div></li>
+ <li><span class="q">How do assertive communicators act?</span><div class="ans" data-s="2"><span>Open and honest, direct requests, respectful, disagree <b>without bad feelings</b>.</span></div></li>
+ <li><span class="q">Assertive communication leads to?</span><div class="ans" data-s="3"><span><b>Clear and open</b> communication.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="istat" data-act="3" data-steps="4"><div class="col"><p class="k">Act III · Assertive communication · 10 min</p><h2>Start with "I"</h2><p>Own your message. <b>No blame</b>, no "shoulds".</p><ul class="ls" data-steps="4"><li data-s="1">"I'd like…"</li><li data-s="2">"I'd appreciate…"</li><li data-s="3">"I think…"</li><li data-s="4">"I feel…"</li></ul></div></section>
+<section class="slide" data-id="body" data-act="3" data-steps="4"><div class="col"><p class="k">Act III · Assertive, without words</p><h2>Look like you mean it</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Good <b>eye contact</b>.</li>
+ <li data-s="2">Stand or sit <b>comfortably upright</b>.</li>
+ <li data-s="3"><b>Open</b> gestures.</li>
+ <li data-s="4">A clear, <b>steady</b> voice. A relaxed face.</li></ul></div></section>
+<section class="slide" data-id="listen" data-act="3" data-steps="4"><div class="col"><p class="k">Act III · Active listening</p><h2>Listening is half the show</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><b>Repeat it back</b> in your own words.</li>
+ <li data-s="2"><b>Concentrate.</b> Don't talk about yourself.</li>
+ <li data-s="3"><b>Ask</b> when it isn't clear.</li>
+ <li data-s="4">Acknowledge <b>feelings</b>. Allow <b>silence</b>.</li></ul></div></section>
+<section class="slide" data-id="q3" data-act="3"><div class="col"><p class="k">Intermission · Check</p><ol class="qc">
+ <li><span class="q">Give three "I" statements.</span><div class="ans" data-s="1"><span>"I'd like…", "I'd appreciate…", "I think…", "I feel…"</span></div></li>
+ <li><span class="q">Assertive body language?</span><div class="ans" data-s="2"><span>Eye contact, upright, open gestures, steady voice, relaxed face.</span></div></li>
+ <li><span class="q">Some active listening skills?</span><div class="ans" data-s="3"><span>Repeat back, concentrate, ask, acknowledge feelings, allow silence.</span></div></li></ol></div></section>
+<section class="slide" data-id="qe" data-act="4"><div class="col"><p class="k">Finale · End of lesson</p><ol class="qc">
+ <li><span class="q">The three parts of communication?</span><div class="ans" data-s="1"><span><b>Send</b>, <b>receive</b>, <b>respond</b>.</span></div></li>
+ <li><span class="q">How do assertive communicators act?</span><div class="ans" data-s="2"><span>Open, honest, direct, respectful.</span></div></li>
+ <li><span class="q">Why use "I" statements?</span><div class="ans" data-s="3"><span>You <b>own your message</b> and speak for yourself.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-act="5"><div class="col"><p class="k">Curtain call</p><h2>Your turn on stage</h2><p>Speak <b>assertively</b>. Listen <b>actively</b>.</p><p>You'll solve problems and grow your <b>confidence</b>.</p></div></section>
+
+<nav id="seats" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const GOLD='#f2c14e',CREAM='#f6ead3',TEAL='#2fb5a5',CORAL='#ff7f61',VEL='#8e1b23',MUTE='#a89a8c',RED='#e0453a';
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1;const V={};
+function ez(k,t,dt,r=3){if(V[k]===undefined)V[k]=t;V[k]+=(t-V[k])*(RM?1:1-exp(-dt*r));return V[k]}
+const ACTS=['','ACT I','ACT II','ACT III','FINALE','CURTAIN CALL'],BACK=[['#2a1d1a','#1a1110'],['#1f3a46','#13232b'],['#3d2a4a','#20152a'],['#284a3a','#142a20'],['#4a3a1f','#2a2010'],['#5a2a24','#2a1210']];
+/* a puppet: x position (0..1 across the stage), lean, size, arm raise, mood, eyes, mouth */
+function puppet(S,p,col,name,face){const {x,y,u}=S;const px=x,base=y,sc=u*p.size,lean=p.lean,bob=sin(T*2+px)*sc*.6+p.hop;
+ g.save();g.translate(px,base-bob);g.scale(face,1);
+ /* shadow */g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,bob,sc*8,sc*1.6,0,0,TAU);g.fill();
+ g.rotate(lean*.25);
+ /* body */g.fillStyle=col;g.beginPath();g.moveTo(-sc*6,0);g.lineTo(-sc*4.5,-sc*15);g.lineTo(sc*4.5,-sc*15);g.lineTo(sc*6,0);g.closePath();g.fill();
+ /* arms */g.strokeStyle=col;g.lineWidth=sc*1.6;g.lineCap='round';
+ const sh=-sc*13,ra=p.arm,la=p.armL;g.beginPath();g.moveTo(sc*4.4,sh);g.lineTo(sc*4.4+cos(-PI/2+PI*.85-ra*1.8)*sc*8,sh-sin(-PI/2+PI*.85-ra*1.8)*sc*8*-1);g.stroke();
+ g.beginPath();g.moveTo(-sc*4.4,sh);g.lineTo(-sc*4.4-cos(-PI/2+PI*.85-la*1.8)*sc*8,sh-sin(-PI/2+PI*.85-la*1.8)*sc*8*-1);g.stroke();
+ /* head */const hy=-sc*21;g.fillStyle='#f1d7b8';g.beginPath();g.arc(0,hy,sc*5.6,0,TAU);g.fill();
+ g.fillStyle=col;g.beginPath();g.arc(0,hy-sc*1.6,sc*5.8,PI,TAU);g.fill();
+ /* eyes look toward the other puppet (or down) */const ex=p.look*sc*1.2,ey=p.down*sc*1.4;g.fillStyle='#1a1412';[-1,1].forEach(s=>{g.beginPath();g.arc(s*sc*2+ex,hy+ey,sc*.85,0,TAU);g.fill()});
+ if(p.spark>0){g.strokeStyle=`rgba(242,193,78,${p.spark})`;g.lineWidth=2;[-1,1].forEach(s=>{g.beginPath();g.arc(s*sc*2+ex,hy+ey,sc*1.6,0,TAU);g.stroke()})}
+ /* brows for anger */if(p.mood<-.4){g.strokeStyle='#1a1412';g.lineWidth=sc*.5;[-1,1].forEach(s=>{g.beginPath();g.moveTo(s*sc*3.2+ex,hy-sc*2.4);g.lineTo(s*sc*1+ex,hy-sc*1.5);g.stroke()})}
+ /* mouth: mood curve, opens when talking */const talk=p.talk?abs(sin(T*14))*sc*1.4:0,mw=sc*2.4,mc=p.mood*sc*1.3;g.strokeStyle='#5a1e1e';g.lineWidth=sc*.55;g.beginPath();g.moveTo(-mw+ex*.5,hy+sc*2.6);g.quadraticCurveTo(ex*.5,hy+sc*2.6+mc+talk,mw+ex*.5,hy+sc*2.6);g.stroke();
+ if(talk>sc*.5){g.fillStyle='#5a1e1e';g.beginPath();g.ellipse(ex*.5,hy+sc*2.9,mw*.5,talk*.45,0,0,TAU);g.fill()}
+ g.restore();
+ /* name tag on the floor */g.font=`700 ${max(12,u*2.2)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(246,234,211,.55)';g.textAlign='center';g.textBaseline='top';g.fillText(name,px,base+sc*2.2)}
+function bubble(x,y,t,kind,k,u,toRight){if(k<=0||!t)return;const sz=max(14,u*(kind==='small'?2.2:kind==='big'?3.6:2.9));g.font=`${kind==='big'?800:600} ${sz}px ${kind==='big'?'"Barlow Condensed"':'Barlow'},sans-serif`;const tw=g.measureText(t).width,bw=tw+sz*1.4,bh=sz*2;let bx=x-bw/2,by=y-bh;bx=clamp(bx,8,w-bw-8);
+ g.save();g.globalAlpha=k;const sc=.6+.4*k;g.translate(x,y);g.scale(sc,sc);g.translate(-x,-y);
+ g.fillStyle=kind==='big'?'#fff4f0':kind==='think'?'rgba(246,234,211,.9)':'#fffaf0';g.strokeStyle=kind==='big'?RED:'#2a1d1a';g.lineWidth=kind==='big'?3:2;
+ if(kind==='big'){g.beginPath();const n=18;for(let i=0;i<n;i++){const a=i/n*TAU,r=i%2?1:1.18;g.lineTo(bx+bw/2+cos(a)*bw*.56*r,by+bh/2+sin(a)*bh*.7*r)}g.closePath();g.fill();g.stroke()}
+ else if(kind==='think'){g.beginPath();g.ellipse(bx+bw/2,by+bh/2,bw*.58,bh*.62,0,0,TAU);g.fill();g.stroke();[[.0,.9],[-.12,1.2]].forEach(([dx,dy],i)=>{g.beginPath();g.arc(x+dx*bw,y+dy*bh*.3+i*sz*.6,sz*(.3-i*.1),0,TAU);g.fill();g.stroke()})}
+ else{g.fillRect(bx,by,bw,bh);g.strokeRect(bx,by,bw,bh);g.beginPath();g.moveTo(x-sz*.4,by+bh);g.lineTo(x,by+bh+sz*.7);g.lineTo(x+sz*.4,by+bh);g.fill();g.stroke();g.fillStyle='#fffaf0';g.fillRect(x-sz*.38,by+bh-2,sz*.76,4)}
+ g.fillStyle=kind==='big'?RED:'#1a1412';g.textAlign='center';g.textBaseline='middle';g.fillText(t,bx+bw/2,by+bh/2+1);g.restore()}
+function envelope(x,y,s,k){g.save();g.translate(x,y);g.rotate(sin(T*6)*.1);g.globalAlpha=k;g.fillStyle='#fffaf0';g.fillRect(-s,-s*.65,s*2,s*1.3);g.strokeStyle='#2a1d1a';g.lineWidth=1.5;g.strokeRect(-s,-s*.65,s*2,s*1.3);g.beginPath();g.moveTo(-s,-s*.65);g.lineTo(0,s*.1);g.lineTo(s,-s*.65);g.stroke();g.restore()}
+/* target pose per slide and step */
+const BASE={x:.3,lean:0,size:1,arm:0,armL:0,mood:.3,look:1,down:0,spark:0,talk:0,hop:0};
+function scene(id,st,E){const A={...BASE},B={...BASE,x:.7,look:-1};let bub=[],env=null,extra={};
+ if(id==='title'){A.x=-.2;B.x=1.2}
+ else if(id==='why'){A.talk=E%4<2;B.talk=E%4>=2;A.arm=E%4<2?.6:0;B.arm=E%4>=2?.6:0;A.mood=B.mood=.6}
+ else if(id==='what'){const ph=floor(E/2.2)%4;A.talk=ph%2===0;B.talk=ph%2===1;bub=[ph===0?[0,'An idea!','say']:ph===1?[1,'Nice!','say']:ph===2?[0,'What do you think?','say']:[1,'Let\u2019s try it!','say']];A.arm=ph===0?.5:0;B.arm=ph===3?.5:0}
+ else if(id==='nv'){if(st>=1){A.spark=B.spark=st===1?.6+.4*sin(T*4):0}if(st>=2){A.lean=st===2?.5:.25;A.x=.36}if(st>=3){A.arm=st===3?.7+.25*sin(T*5):.3}if(st>=4){A.mood=st===4?1:.6;B.mood=st===4?1:.5}if(st===5){A.talk=true;bub=[[0,'Let’s do this together.','say']]}extra.label=['','EYE CONTACT','POSTURE','GESTURES','FACIAL EXPRESSION','VOICE'][st]}
+ else if(id==='srr'){const t=(T-stepT);if(st===1){A.talk=t<1.5;env={from:0,to:1,k:clamp((t-.4)/1.4)}}if(st===2){bub=[[1,t%2<1?'?':'Got it!','think']];B.down=t%2<1?.5:0}if(st===3){B.talk=t<1.5;B.arm=.5;env={from:1,to:0,k:clamp((t-.4)/1.4)};A.mood=.9}extra.label=['','SEND','RECEIVE','RESPOND'][st]}
+ else if(id==='q1'||id==='q2'||id==='q3'){A.mood=B.mood=.4;A.look=B.look=0;A.down=B.down=-.3;extra.inter=true}
+ else if(id==='styles'){if(st===1){A.lean=.9;A.x=.5;A.size=1.15;A.mood=-.8;A.arm=.9;A.talk=true;B.x=.82;B.mood=-.6;B.lean=-.4;bub=[[0,'LISTEN TO ME!','big']]}
+  if(st===2){A.size=.78;A.down=1;A.look=0;A.mood=-.2;A.x=.26;bub=[[0,'…whatever you want.','small']];B.mood=-.2}
+  if(st===3){A.size=1;A.lean=.1;A.x=.36;A.arm=.4;A.mood=.5;A.talk=true;B.mood=.8;bub=[[0,'I’d like us to decide together.','say']]}extra.label=['','AGGRESSIVE','PASSIVE','ASSERTIVE'][st]}
+ else if(id==='istat'){const L=['I’d like…','I’d appreciate…','I think…','I feel…'];if(st>0){A.talk=(T-stepT)<1.6;A.arm=.4;bub=[[0,L[st-1],'say']];B.mood=.7}}
+ else if(id==='body'){if(st>=1)A.spark=B.spark=st===1?.7:0;if(st>=2){A.lean=.08}if(st>=3)A.arm=st===3?.55+.2*sin(T*3):.35;if(st>=4){A.talk=true;A.mood=.6;bub=[[0,'I think we can fix this.','say']]}extra.label=['','EYE CONTACT','UPRIGHT','OPEN GESTURES','STEADY VOICE'][st]}
+ else if(id==='listen'){A.talk=st===0;B.lean=.2;if(st===1){B.talk=true;bub=[[1,'So you mean…','say']]}if(st===2){B.down=0;B.spark=.6;B.mood=.4}if(st===3){B.talk=true;bub=[[1,'Can you explain that part?','say']]}if(st===4){bub=[[1,'That sounds hard.','say']];B.talk=(T-stepT)<1.5;B.mood=.3;A.mood=.8}extra.label=['','REPEAT BACK','CONCENTRATE','ASK','FEELINGS AND SILENCE'][st]}
+ else if(id==='qe'){A.mood=B.mood=.6}
+ else if(id==='end'){A.x=.42;B.x=.58;const bow=(sin(T*1.6)+1)/2;A.lean=B.lean=-bow*0;A.hop=0;A.mood=B.mood=1;A.arm=B.arm=.9;A.armL=B.armL=.9;extra.bow=bow;extra.flowers=true}
+ return {A,B,bub,env,extra}}
+const dust=[...Array(40)].map(()=>({x:random(),y:random(),s:random()}));
+const flowers=[];
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,E=T-Deck.t0,act=+d.act;
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0f0b0c';g.fillRect(0,0,w,h);
+ /* the theatre */const SX=wide?w*.4:w*.02,SW=wide?w*.58:w*.96,SY=wide?h*.05:h*.02,SH=wide?h*.84:h*.42,u=min(SW,SH)/100;
+ const floorY=SY+SH*.78;
+ /* backdrop fades between acts */const bk=BACK[act];const bd=g.createLinearGradient(0,SY,0,floorY);bd.addColorStop(0,bk[1]);bd.addColorStop(1,bk[0]);g.fillStyle=bd;g.fillRect(SX,SY,SW,floorY-SY);
+ /* scenery flats: a skyline that slides in per act */const fl=ez('flat'+act,1,dt,1.5);for(const a in V){if(a.startsWith('flat')&&a!=='flat'+act)V[a]*=.9}
+ g.fillStyle='rgba(0,0,0,.28)';for(let i=0;i<7;i++){const fx=SX+SW*(i/7)+((1-fl)*SW*.3)*(i%2?1:-1),fh=SH*(.18+.12*((i*7+act*3)%5)/5);g.fillRect(fx,floorY-fh,SW/7-6,fh)}
+ /* floor */const fg=g.createLinearGradient(0,floorY,0,SY+SH);fg.addColorStop(0,'#6b4426');fg.addColorStop(1,'#3a2414');g.fillStyle=fg;g.fillRect(SX,floorY,SW,SY+SH-floorY);g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;for(let i=-10;i<=10;i++){g.beginPath();g.moveTo(SX+SW/2+i*SW*.05,floorY);g.lineTo(SX+SW/2+i*SW*.11,SY+SH);g.stroke()}
+ const {A,B,bub,env,extra}=scene(id,st,E);
+ const P=(o,k)=>({x:ez(k+'x',o.x,dt,2.2),lean:ez(k+'l',o.lean,dt,4),size:ez(k+'s',o.size,dt,4),arm:ez(k+'a',o.arm,dt,5),armL:ez(k+'al',o.armL,dt,5),mood:ez(k+'m',o.mood,dt,4),look:ez(k+'k',o.look,dt,4),down:ez(k+'d',o.down,dt,4),spark:o.spark,talk:o.talk,hop:o.hop});
+ const pa=P(A,'A'),pb=P(B,'B');const ax=SX+SW*pa.x,bx=SX+SW*pb.x,py=floorY+SH*.08;
+ g.save();g.beginPath();g.rect(SX,SY,SW,SH);g.clip();
+ /* spotlights follow the puppets */const curtain=ez('cur',id==='title'?(E<1.2?1:0):id==='end'?(E>6?1:0):0,dt,1.4);
+ g.save();g.globalCompositeOperation='lighter';[[ax,TEAL],[bx,CORAL]].forEach(([x])=>{const gr=g.createRadialGradient(x,py,0,x,py,SH*.55);gr.addColorStop(0,'rgba(255,236,190,.22)');gr.addColorStop(1,'rgba(255,236,190,0)');g.fillStyle=gr;g.beginPath();g.moveTo(x-SH*.05,SY);g.lineTo(x+SH*.05,SY);g.lineTo(x+SH*.22,py+SH*.05);g.lineTo(x-SH*.22,py+SH*.05);g.closePath();g.fill()});g.restore();
+ dust.forEach(p=>{p.y-=dt*.01*(p.s+.3);if(p.y<0)p.y=1;g.fillStyle='rgba(255,236,190,.35)';g.fillRect(SX+p.x*SW,SY+p.y*(floorY-SY),1.5,1.5)});
+ /* act label on the backdrop */if(ACTS[act]){g.font=`700 ${max(14,u*3)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(246,234,211,.35)';g.textAlign='center';g.textBaseline='top';g.fillText(ACTS[act].split('').join(' '),SX+SW/2,SY+SH*.1)}
+ const S={u,y:py};
+ if(id==='end'&&extra.bow){pa.lean=pb.lean=0}
+ const bowA=id==='end'?(sin(T*1.8)>0.3?.9:0):0;
+ puppet({...S,x:ax},{...pa,lean:pa.lean+ez('bow',bowA,dt,5)},TEAL,'SAM',1);puppet({...S,x:bx},{...pb,lean:pb.lean+V.bow},CORAL,'RILEY',-1);
+ /* message envelope travels between them */if(env&&env.k>0&&env.k<1){const fx=env.from?bx:ax,tx=env.from?ax:bx,x=mix(fx,tx,env.k),y=py-u*28-sin(env.k*PI)*u*14;envelope(x,y,u*2.4,1)}
+ /* speech */bub.forEach(([who,t,kind])=>{const x=who?bx:ax,k=clamp((T-stepT-.15)*3);bubble(x+(who?-1:1)*u*3,py-u*31*(who?pb.size:pa.size),t,kind,id==='what'?1:k,u)});
+ /* what is being shown, on a sign above the stage */if(extra.label){const k=clamp((T-stepT)*2.5);g.globalAlpha=k;const t=extra.label,sz=max(16,u*3.6);g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(t).width+sz*1.4;g.fillStyle=GOLD;g.fillRect(SX+SW/2-tw/2,SY+SH*.16,tw,sz*1.5);g.fillStyle='#1a1412';g.textAlign='center';g.textBaseline='middle';g.fillText(t,SX+SW/2,SY+SH*.16+sz*.78);g.globalAlpha=1}
+ /* curtain call: flowers fly onto the stage */if(extra.flowers&&!RM&&random()<dt*3)flowers.push({x:SX+SW*(.2+random()*.6),y:SY+SH,vx:(random()-.5)*u*20,vy:-u*(60+random()*30),r:random()*TAU,t:T});
+ for(let i=flowers.length-1;i>=0;i--){const f=flowers[i];f.vy+=u*80*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=dt*4;if(f.y>floorY+SH*.12&&f.vy>0){f.vy=0;f.vx=0}if(T-f.t>6||id!=='end'){flowers.splice(i,1);continue}g.save();g.translate(f.x,f.y);g.rotate(f.r);g.strokeStyle='#3f7c4f';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,u*3);g.stroke();for(let k=0;k<5;k++){const a=k/5*TAU;g.fillStyle=k%2?CORAL:GOLD;g.beginPath();g.arc(cos(a)*u*.9,sin(a)*u*.9,u*.7,0,TAU);g.fill()}g.restore()}
+ g.restore();
+ /* proscenium, curtains and valance */g.fillStyle=VEL;const cw=SW*(.08+.42*curtain);for(const side of[0,1]){const x0=side?SX+SW-cw:SX,outer=side?x0+cw:x0,inner=side?x0:x0+cw;const cg=g.createLinearGradient(x0,0,x0+cw,0);for(let i=0;i<=8;i++)cg.addColorStop(i/8,i%2?'#6d121a':'#a2232c');g.fillStyle=cg;g.beginPath();g.moveTo(outer,SY);g.lineTo(inner,SY);for(let y=SY;y<=SY+SH;y+=SH/12)g.lineTo(inner+sin(y*.05+T+side)*3,y);g.lineTo(outer,SY+SH);g.closePath();g.fill()}
+ const vg=g.createLinearGradient(0,SY,0,SY+SH*.1);vg.addColorStop(0,'#5a0e14');vg.addColorStop(1,'#a2232c');g.fillStyle=vg;g.beginPath();g.moveTo(SX,SY);g.lineTo(SX+SW,SY);for(let i=12;i>=0;i--){g.quadraticCurveTo(SX+SW*(i+.5)/12,SY+SH*.11,SX+SW*i/12,SY+SH*.07)}g.closePath();g.fill();
+ g.strokeStyle=GOLD;g.lineWidth=3;g.strokeRect(SX-2,SY-2,SW+4,SH+4);
+ /* footlights */for(let i=0;i<9;i++){const fx=SX+SW*(.1+i*.1),fy=SY+SH-u*1.5;const gr=g.createRadialGradient(fx,fy,0,fx,fy,u*6);gr.addColorStop(0,'rgba(255,214,120,.7)');gr.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=gr;g.fillRect(fx-u*6,fy-u*6,u*12,u*12)}
+ /* audience in silhouette: they bounce when the show lands */const cheer=id==='end'||(extra.label==='ASSERTIVE')||(id==='srr'&&st===3)?1:0;for(let i=0;i<14;i++){const hx=SX+SW*(i+.5)/14,hb=cheer?abs(sin(T*7+i))*u*2:sin(T+i)*u*.3,hy=SY+SH+u*6-hb;g.fillStyle='#050304';g.beginPath();g.arc(hx,hy-u*3,u*3.2,0,TAU);g.fill();g.fillRect(hx-u*4.5,hy,u*9,u*8);if(cheer&&i%3===0){g.fillRect(hx+u*2,hy-u*9-hb,u*1.2,u*6)}}
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('seats');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

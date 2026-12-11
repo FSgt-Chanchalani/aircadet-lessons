@@ -125,7 +125,7 @@ sections[1].rounds=[{type:'custom',make:()=>{const T=floor(random()*4),N=['Chaos
 sections[2].rounds=[{type:'match',make:()=>({q:'Match each approach to what it sounds like.',pairs:[['Control','One-way: clear direction'],['Coach','Two-way: leader decides'],['Empower','Two-way: team decides']],why:'Control, coach and empower.'})}];
 sections[3].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Simple task, no risk: empower',true],['Complicated task, some risk: empower',false],['New task, uninspired team: control',true],['Control uses two-way communication',false],['Coach: the leader still makes the final decision',true],['Only one approach is ever effective',false],['Experienced, inspired team: empower',true]],secs:25,why:'Selecting a leadership approach.'})}];
 const LV=8,STEP=100;let T=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(LV,max(0,floor(n/STEP)))+' of '+LV+' notches',scoreName:'Level',teamNames:['Channel A','Channel B'],
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(LV,max(0,floor(n/STEP)))+' of '+LV+' notches',scoreName:'Level',teamNames:['Channel A','Channel B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 function lab(x,y,t,col,sz,al='center'){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}

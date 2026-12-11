@@ -113,7 +113,7 @@ sections[0].rounds=[{type:'match',make:()=>({q:'Match each responsibility to wha
 sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Yelling at new recruits earns respect',false],['Respect is earned by showing respect',true],['Being aware of safety hazards is a Level Two responsibility',true],['Short-term goals take more than a year',false],['Attending every parade night for three months is a short-term goal',true],['Getting promoted is a long-term goal',true],['Only officers need to set goals',false]],secs:25,why:'Responsibilities and goal mapping.'})}];
 const STARS=[[13.79,49.31],[13.40,54.93],[12.90,55.96],[12.26,57.03],[11.90,53.69],[11.03,56.38],[11.06,61.75]],NAMES=['CHAIN OF COMMAND','SET THE EXAMPLE','FIRM FAIR FRIENDLY','RESPECTFUL','SAFETY','INITIATIVE','SET GOALS'],STEPS=8,STEP=100;
 let T=0;const fx=[],lit=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(STEPS,max(0,floor(n/STEP)))+' of '+STEPS+' stars',scoreName:'Stars',teamNames:['Chart A','Chart B'],
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(STEPS,max(0,floor(n/STEP)))+' of '+STEPS+' stars',scoreName:'Stars',teamNames:['Chart A','Chart B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){lit[0]=lit[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 function chart(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(STEPS,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),cloud=f&&!f.ok&&T-f.t<1.8;

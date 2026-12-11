@@ -109,7 +109,7 @@ const sections=[
 sections[0].rounds=[{type:'match',make:()=>({q:'Match each principle to an example.',pairs:[['Leadership is influence','Everyone influences someone'],['Positive influence','Helping your community'],['Negative influence','Helps no one, not even themselves'],['Leadership creates opportunities','Bigger challenges and more responsibility']],why:'The three principles of leadership.'})}];
 sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Leadership can be displayed and observed',true],['Only adults can be leaders',false],['Everyone influences someone',true],['Influence is always positive',false],['Leadership skills improve with practice',true],['Success as a leader leads to fewer chances to lead',false],['Cadets get many chances to lead',true]],secs:25,why:'The principles of leadership.'})}];
 const PADS=8,STEP=100;let T=0;const fx=[];
-TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(PADS,max(0,floor(n/STEP)))+' of '+PADS+' pads',scoreName:'Blooms',teamNames:['Pond A','Pond B'],
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(PADS,max(0,floor(n/STEP)))+' of '+PADS+' pads',scoreName:'Blooms',teamNames:['Pond A','Pond B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 function ring(x,y,r,col,a){if(r<=0||a<=0)return;g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,r,r*.62,0,0,TAU);g.stroke();g.globalAlpha=1}

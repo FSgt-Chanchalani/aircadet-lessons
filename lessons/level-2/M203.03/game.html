@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Line</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M203.03, effective communication. Players act in a puppet play: every answer is the line their puppet says, and the other puppet and the audience react. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the stage manager calling the cues: lively, encouraging, quick.
+   IDEA: the players are in the play. Every question is a moment on stage, and every answer is the line or action their puppet performs.
+   PICTURE: the lesson's puppet theatre. Team A plays Sam (teal), team B plays Riley (coral). The chosen answer appears in the speaker's speech bubble, the other puppet reacts with a smile or a frown, and the audience cheers or mutters. Each team has an applause meter of eight stars; a full meter brings flowers.
+   COLOUR and TYPE: theatre black, velvet red, footlight gold, teal and coral. Barlow Condensed for cues, Barlow for lines.
+   LAYOUT: the cue and the lines to choose on the left; the stage on the right; on a phone the stage sits between the cue and the choices. */
+:root{--panel:#1c1314;--inset:#0f0b0c;--txt:#f6ead3;--eng:#a89a8c;--ok:#2fb5a5;--amb:#f2c14e;--no:#e0453a;--edge:#f6ead3}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid #6d121a;background:#170f10}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#0c0d0f;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#45d0bf}.go:disabled{background:#4a2a2c;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2a1a1b;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#2a1a1b;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#170f10;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#2a1a1b;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#170f10}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#2a1a1b;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#0c0d0f;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#4a2a2c;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2a1a1b}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M203.03 · Review game</p>
+ <h1>Your Line</h1>
+ <p>You're on stage. Each cue is a moment in the play: pick what your puppet <b>says or does</b>, and watch how the scene goes. Good communication wins the audience. Fill your applause meter with eight stars. Stuck? Pass the cue to the other team.</p>
+ <fieldset><legend class="lab">Cast</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per cue</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Places, please</button>
+ <small>Tap a line, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Encore</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const GOLD='#f2c14e',TEAL='#2fb5a5',CORAL='#ff7f61',RED='#e0453a';
+const sections=[
+ {name:'Without a word',k:4,questions:[
+  ['Riley is explaining the plan. Show you’re listening, without a word.',['Look Riley in the eye and lean in','Check your phone','Stare at the floor'],'Eye contact and leaning in show sincerity and interest.',0,'n1'],
+  ['You need the whole flight’s attention in a big hall.',['Face them and speak up clearly','Whisper so they lean in','Shout at them'],'Voice level right for the space: shouting makes people defensive, whispering makes them tune out.',0,'n2'],
+  ['You say “Great job!” with a frown. What went wrong?',['Your face didn’t match your words','Nothing','You used a gesture'],'Facial expressions must agree with the message.',0,'n3'],
+  ['You want your point to land harder.',['Add a gesture','Turn away','Mumble it'],'A message with a gesture attached takes on added emphasis.',0,'n4'],
+  ['Riley’s arms are crossed while you talk. That tells you…',['How your message is being received','Nothing at all','That Riley is cold'],'Reading non-verbal responses helps you understand how you are being perceived.',0,'n5']]},
+ {name:'Send, receive, respond',k:3,questions:[
+  ['You’re about to explain a task to a new 12-year-old cadet. First think about…',['Who is receiving the message','How long your sentence is','Your rank'],'The sender considers the receiver: a child or an adult, one person or 20.',0,'s1'],
+  ['How do you know Riley got your message?',['Riley responds','Riley walks away','You don’t need to know'],'A response lets the sender know the message was received.',0,'s2'],
+  ['Riley understood your words differently from what you meant. Why?',['Receivers use their own definitions','Riley wasn’t trying','You spoke too fast'],'Receivers translate what they hear based on their own set of definitions.',0,'s3'],
+  ['Why is communication a key leadership skill?',['It lets ideas flow between people','It makes you louder','It replaces planning'],'Communication skills permit the flow of ideas from one person to another or to a group.',0,'s4']]},
+ {name:'Three styles',k:4,questions:[
+  ['Riley keeps interrupting you. Your line:',['“I’d like to finish, then I’ll hear you.”','“Be quiet!”','Say nothing and give up'],'Assertive: direct, honest and respectful.',0,'y1'],
+  ['A cadet drops hints instead of asking for help. Which style?',['Passive','Assertive','Aggressive'],'Passive communicators drop hints rather than ask directly.',0,'y2'],
+  ['Sam talks over everyone and makes sarcastic remarks. Which style?',['Aggressive','Passive','Assertive'],'Aggressive communicators interrupt and make sarcastic or demeaning remarks.',0,'y3'],
+  ['Assertive communication usually leads to…',['Clear and open communication','Hostility','Bad feelings'],'Assertive communication usually results in clear and open communication.',0,'y4'],
+  ['You disagree with Riley’s idea. Your line:',['“I see it differently. Here’s what I think.”','“That’s a dumb idea.”','“Sure, whatever you want.”'],'Assertive communicators disagree without creating bad feelings.',0,'y5']]},
+ {name:'Assertive and listening',k:4,questions:[
+  ['Your team forgot to stack the chairs. Your line:',['“I’d appreciate help stacking the chairs.”','“You should have done it already.”','“Fine. I’ll do it myself.”'],'An “I” statement owns the message, with no blame and no “shoulds”.',0,'a1'],
+  ['Riley tells you about a problem. Active listening sounds like:',['“So what you’re saying is…”','“That reminds me of when I…”','“Just do this.”'],'Repeat it back in your own words; don’t talk about yourself.',0,'a2'],
+  ['Riley goes quiet, thinking. You…',['Allow the silence','Fill it with talk','Change the subject'],'Active listeners allow for silence.',0,'a3'],
+  ['Why do assertive people use “I” statements?',['They own their message and speak for themselves','To sound important','To blame others'],'They own their own messages and speak for themselves.',0,'a4'],
+  ['You didn’t understand Riley’s point. You…',['Ask Riley to explain','Nod anyway','Walk away'],'Ask for clarification if needed.',0,'a5']]}
+];
+sections[1].task=()=>({q:'Put the three parts of communication in order.',order:['Send the message','Receive the message','Respond to the message'],why:'Send, receive, respond: all three are needed.'});
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each style to where it leads.',pairs:[['Aggressive','Hostility and anger'],['Passive','Bad feelings'],['Assertive','Clear, open communication']],why:'The three styles of communication.'})}];
+sections[3].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['“I feel…” is an I statement',true],['Active listeners talk about themselves',false],['Assertive people make direct requests',true],['Passive people say what they need',false],['Eye contact shows sincerity',true],['Shouting helps people listen',false],['Allowing silence is part of active listening',true]],secs:25,why:'Assertive communication and active listening.'})}];
+const STAR=8,STEP=100;let T=0,lt=0;let scene={t:-9,ok:true,team:0,line:''};const flowers=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(STAR,max(0,floor(n/STEP)))+' of '+STAR+' stars',scoreName:'Applause',teamNames:['Team Sam','Team Riley'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;let line='';const no=document.querySelector('#opts .opt.no');if(item&&item.q&&Array.isArray(item.q[1]))line=ok?item.q[1][0]:(no?no.textContent.replace(/^\d\s*/,''):'');if(!item||!item.q||!Array.isArray(item.q[1]))line=ok?'Nailed it!':'Hmm…';scene={t:T,ok,team,line}},show(){fit();scene.t=-9},end(){},menu(){scene.t=-9}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const V={};function ez(k,t,dt,r=4){if(V[k]===undefined)V[k]=t;V[k]+=(t-V[k])*(1-exp(-dt*r));return V[k]}
+function puppet(x,base,sc,col,face,p){const bob=sin(T*2+x)*sc*.6;g.save();g.translate(x,base-bob);g.scale(face,1);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,bob,sc*8,sc*1.6,0,0,TAU);g.fill();g.rotate(p.lean*.25);
+ g.fillStyle=col;g.beginPath();g.moveTo(-sc*6,0);g.lineTo(-sc*4.5,-sc*15);g.lineTo(sc*4.5,-sc*15);g.lineTo(sc*6,0);g.closePath();g.fill();g.strokeStyle=col;g.lineWidth=sc*1.6;g.lineCap='round';
+ const sh=-sc*13,a=p.arm;g.beginPath();g.moveTo(sc*4.4,sh);g.lineTo(sc*4.4+cos(PI*.35-a*1.8)*sc*8,sh+sin(PI*.35-a*1.8)*sc*8);g.stroke();g.beginPath();g.moveTo(-sc*4.4,sh);g.lineTo(-sc*4.4-cos(PI*.35)*sc*8,sh+sin(PI*.35)*sc*8);g.stroke();
+ const hy=-sc*21;g.fillStyle='#f1d7b8';g.beginPath();g.arc(0,hy,sc*5.6,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.arc(0,hy-sc*1.6,sc*5.8,PI,TAU);g.fill();
+ g.fillStyle='#1a1412';[-1,1].forEach(s=>{g.beginPath();g.arc(s*sc*2+sc*1.1,hy,sc*.85,0,TAU);g.fill()});if(p.mood<-.4){g.strokeStyle='#1a1412';g.lineWidth=sc*.5;[-1,1].forEach(s=>{g.beginPath();g.moveTo(s*sc*3.2+sc,hy-sc*2.4);g.lineTo(s*sc*1+sc,hy-sc*1.5);g.stroke()})}
+ const talk=p.talk?abs(sin(T*14))*sc*1.3:0;g.strokeStyle='#5a1e1e';g.lineWidth=sc*.55;g.beginPath();g.moveTo(-sc*2.4+sc*.5,hy+sc*2.6);g.quadraticCurveTo(sc*.5,hy+sc*2.6+p.mood*sc*1.3+talk,sc*2.4+sc*.5,hy+sc*2.6);g.stroke();g.restore()}
+function bubble(x,y,t,good,k,maxw){if(!t||k<=0)return;const sz=max(14,min(22,maxw*.045));g.font=`600 ${sz}px Barlow,sans-serif`;const words=t.split(' ');const lines=[];let ln='';words.forEach(wd=>{if(g.measureText(ln+wd).width>maxw*.62&&ln){lines.push(ln.trim());ln=''}ln+=wd+' '});lines.push(ln.trim());
+ const bw=max(...lines.map(l=>g.measureText(l).width))+sz*1.4,bh=lines.length*sz*1.3+sz*.8;let bx=clamp(x-bw/2,8,w-bw-8),by=y-bh;g.save();g.globalAlpha=k;g.fillStyle='#fffaf0';g.strokeStyle=good?'#2a1d1a':RED;g.lineWidth=good?2:3;g.fillRect(bx,by,bw,bh);g.strokeRect(bx,by,bw,bh);g.beginPath();g.moveTo(x-8,by+bh);g.lineTo(x,by+bh+12);g.lineTo(x+8,by+bh);g.fill();g.stroke();
+ g.fillStyle='#1a1412';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,i)=>g.fillText(l,bx+bw/2,by+sz*.4+sz*1.3*(i+.5)));g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0f0b0c';g.fillRect(0,0,w,h);
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let SX,SY,SW,SH;if(wide){SX=w*.49;SW=w*.48;SY=h*.06;SH=h*.86}else{SX=w*.03;SW=w*.94;SY=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;SH=max(120,h-h*.03-ob-10-SY)}
+  const u=min(SW,SH)/100,floorY=SY+SH*.74,n=G.teams.length;
+  const bd=g.createLinearGradient(0,SY,0,floorY);bd.addColorStop(0,'#13232b');bd.addColorStop(1,'#1f3a46');g.fillStyle=bd;g.fillRect(SX,SY,SW,floorY-SY);const fg=g.createLinearGradient(0,floorY,0,SY+SH);fg.addColorStop(0,'#6b4426');fg.addColorStop(1,'#3a2414');g.fillStyle=fg;g.fillRect(SX,floorY,SW,SY+SH-floorY);
+  const age=T-scene.t,live=age<4,spk=n===2?scene.team:0,react=live&&age>.9;
+  const xs=[SX+SW*.32,SX+SW*.68],py=floorY+SH*.12,sc=u*.95;
+  /* spotlight on whoever speaks */const sp=n===2?(G.phase==='q'?G.cur:spk):0;g.save();g.globalCompositeOperation='lighter';const sx=xs[sp];const gr=g.createRadialGradient(sx,py,0,sx,py,SH*.6);gr.addColorStop(0,'rgba(255,236,190,.28)');gr.addColorStop(1,'rgba(255,236,190,0)');g.fillStyle=gr;g.beginPath();g.moveTo(sx-SH*.05,SY);g.lineTo(sx+SH*.05,SY);g.lineTo(sx+SH*.25,py+SH*.05);g.lineTo(sx-SH*.25,py+SH*.05);g.closePath();g.fill();g.restore();
+  [0,1].forEach(i=>{const me=i===spk,other=!me;const tl=me&&live&&age<1.8,mood=live?(scene.ok?(other&&react?.9:.5):(other&&react?-.8:-.2)):.3;
+   puppet(xs[i],py,sc,i?CORAL:TEAL,i?-1:1,{lean:ez('l'+i,live&&other&&react?(scene.ok?.15:-.5):0,dt),arm:ez('a'+i,tl?.6:live&&scene.ok&&react?.4:0,dt),mood:ez('m'+i,mood,dt),talk:tl});
+   g.font=`700 ${max(12,u*2.4)}px "Barlow Condensed",sans-serif`;g.fillStyle=n===2&&G.cur===i&&G.phase==='q'?GOLD:'rgba(246,234,211,.55)';g.textAlign='center';g.textBaseline='top';g.fillText((i?'RILEY':'SAM')+(n===2?' · '+G.teams[i].name.toUpperCase():''),xs[i],py+u*3)});
+  if(live)bubble(xs[spk]+(spk?-1:1)*u*2,py-u*30,scene.line,scene.ok,clamp(age*4)*clamp((4-age)*2),SW);
+  /* reaction from the other puppet */if(react&&age<3.6){const o=1-spk;g.font=`800 ${max(16,u*4)}px "Barlow Condensed",sans-serif`;g.fillStyle=scene.ok?GOLD:RED;g.textAlign='center';g.fillText(scene.ok?'♥':'?!',xs[o],py-u*36-sin(age*3)*u*2)}
+  if(G.phase==='q'&&!live){g.font=`700 ${max(14,u*3)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(246,234,211,.5)';g.textAlign='center';g.fillText('YOUR CUE…',xs[n===2?G.cur:0],py-u*34+sin(T*3)*u)}
+  /* flowers when a team fills its meter */G.teams.forEach((t,i)=>{if(floor((t.score||0)/STEP)>=STAR&&random()<dt*2)flowers.push({x:xs[n===2?i:0]+(random()-.5)*u*20,y:SY,vy:0,r:random()*TAU,t:T})});
+  for(let k=flowers.length-1;k>=0;k--){const f=flowers[k];f.vy+=u*40*dt;f.y=min(py+u*2,f.y+f.vy*dt);f.r+=dt*3;if(T-f.t>5){flowers.splice(k,1);continue}g.save();g.translate(f.x,f.y);g.rotate(f.r);for(let j=0;j<5;j++){const a=j/5*TAU;g.fillStyle=j%2?CORAL:GOLD;g.beginPath();g.arc(cos(a)*u*.9,sin(a)*u*.9,u*.7,0,TAU);g.fill()}g.restore()}
+  /* curtains frame and valance */g.fillStyle='#8e1b23';g.fillRect(SX,SY,SW*.06,SH);g.fillRect(SX+SW*.94,SY,SW*.06,SH);g.beginPath();g.moveTo(SX,SY);g.lineTo(SX+SW,SY);for(let i=10;i>=0;i--)g.quadraticCurveTo(SX+SW*(i+.5)/10,SY+SH*.1,SX+SW*i/10,SY+SH*.06);g.closePath();g.fill();g.strokeStyle=GOLD;g.lineWidth=3;g.strokeRect(SX,SY,SW,SH);
+  /* applause meters */G.teams.forEach((t,i)=>{const nS=min(STAR,max(0,floor((t.score||0)/STEP))),cx=n===2?xs[i]:SX+SW/2,y=SY+SH*.14,ss=min(u*3,SW*(n===2?.3:.6)/STAR/2.4);for(let k=0;k<STAR;k++){const x=cx+(k-(STAR-1)/2)*ss*2.3;g.fillStyle=k<nS?GOLD:'rgba(246,234,211,.18)';g.beginPath();for(let j=0;j<10;j++){const a=-PI/2+j*PI/5,r=j%2?ss*.45:ss;g.lineTo(x+cos(a)*r,y+sin(a)*r)}g.closePath();g.fill()}});
+  /* audience */const cheer=live&&scene.ok&&react;for(let i=0;i<12;i++){const hx=SX+SW*(i+.5)/12,hb=cheer?abs(sin(T*8+i))*u*2:0,hy=SY+SH+u*4-hb;g.fillStyle='#050304';g.beginPath();g.arc(hx,hy-u*3,u*3,0,TAU);g.fill();g.fillRect(hx-u*4,hy,u*8,u*6)}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
