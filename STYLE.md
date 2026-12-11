@@ -87,9 +87,12 @@ One self-contained HTML file. Load `<link rel="stylesheet" href="../../../assets
 - Slides are `<section class="slide" data-id="...">` in order. `deck.js` adds the class `on` to the current one; your CSS decides how it looks and moves. Inside a slide, `data-s="n"` reveals an element from step n; `data-only="n"` shows it only at step n.
 - Arrow keys, click, swipe, wheel, F for fullscreen and `#s3` links work automatically through `deck.js`. Add your own visible navigation (clickable) using `Deck.go(i)`.
 - Structure: title → why it matters → one section per teaching point (several slides) → a quick check after each section (3 questions, answers revealed one at a time) → summary.
-- One short line per slide: a small label, a heading of 2–6 words, one or two lines of body text. Big, readable type: body at least about 3.4% of the screen height on a projector.
+- **Few words.** A small label, a heading of 2–6 words, and at most two short lines or four short bullets (aim for under 35 words per slide). Details belong in the lesson plan, not on the slide. Safety procedures are the only exception: they stay word for word.
+- **Emphasise the key words:** wrap them in `<b>`, and style `.col p b, .col li b` bold, in the deck's accent colour and about 8% bigger. One to three key words per line, not whole sentences.
+- Big, readable type: body at least about 3.4% of the screen height on a projector.
 - Start the `<style>` block with the five-line comment: `VOICE`, `IDEA`, `PICTURE`, `COLOUR and TYPE`, `LAYOUT`.
-- Works on a projector (16:9), a laptop and a phone held upright. Nothing important is cut off or covered. Labels drawn on canvas are kept inside the screen.
+- **Design for the big screen first:** projector, TV, laptop and tablet (landscape). A phone held upright only needs to stay usable. Nothing important is cut off or covered. Labels drawn on canvas are kept inside the screen.
+- **Make it alive.** The picture should always be moving and should react to every click: a camera that flies and zooms between things (as in M203.01), a simulation (as the wave pond in M203.02), things that ignite, grow, travel or burst when a step is revealed, plus gentle ambient motion between clicks. A still picture with a small change per slide is not enough.
 - Animations loop smoothly and respect `prefers-reduced-motion` (`Deck.reduced`).
 
 **Credit:** the shared scripts (deck.js, teamgame.js) draw the "Powered by FSgt Chanchalani" corner credit and the fullscreen and download buttons themselves. Do not add a `.credit` div or your own corner credit. Do show "Powered by FSgt Chanchalani" on the title slide and on the game menu. Keep the top-right corner (about 70 × 40 px) clear of important content: the buttons sit there.
