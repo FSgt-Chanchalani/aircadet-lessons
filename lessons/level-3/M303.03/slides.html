@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darkroom: Practise Self-Assessment</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.03, practise self-assessment. A photo darkroom under a red safelight: the camera moves along the bench as a print of you slowly develops in the tray (reflection), is checked against a grey scale on the light box (self-assessment), is measured on two rubric test strips (your baseline), is looked at through a friend's loupe (feedback), is worked on with two pairs of hands at the enlarger (assistance), and is hung on the drying line with your goals.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a patient darkroom tutor: quiet, steady, unhurried. Take your time and look closely.
+   IDEA: knowing yourself is like developing a photo. Reflection is the slow wait while the image comes up in the tray; self-assessment is checking it against the scale. Then a friend's eye (feedback) and a helping hand (assistance) make the next print better.
+   PICTURE: a darkroom bench under a red safelight. The camera slides along the bench: enlarger, developer tray with a print emerging, light box with a grey scale, two rubric test strips, a loupe, two pairs of hands at the enlarger, and a drying line. At the end the white light comes on.
+   COLOUR and TYPE: darkroom black and deep brown, safelight red glow, warm print-paper cream, a cool white for the final light. Barlow Condensed for headings, Barlow for sentences, a monospace for darkroom labels and timers.
+   LAYOUT: notes on the left in the dark like a tutor's card; the bench on the right. Navigation is a strip of film negative frames along the bottom. */
+:root{--dark:#0e0a09;--wall:#1b1210;--txt:#f1e4cf;--mute:#a99683;--red:#ff6347;--glow:#c8321e;--paper:#efe2cb}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:5vw;top:9vh;bottom:15vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity 1.4s ease-in .1s}
+.k{margin:0 0 .9em;font:500 13px/1 ui-monospace,"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:.98;margin:0 0 .4em;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(60px,min(8vw,14vh),136px);font-weight:300;letter-spacing:.04em}h2{font-size:clamp(32px,min(3.8vw,6.6vh),60px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.col p b,.col li b,.qc .ans b{color:var(--red);font-size:1.08em}
+.def{border-left:3px solid var(--red);padding:.2em 0 .2em .8em;font-size:clamp(19px,min(2.2vw,3.9vh),34px)!important;font-style:italic}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.4vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.6em;transition:opacity .9s}
+.ls li::before{content:"";position:absolute;left:0;top:.3em;width:.8em;height:.8em;border:1.5px solid var(--mute)}
+.ls li.in::before{background:var(--red);border-color:var(--red);box-shadow:0 0 12px var(--glow)}
+.ls[data-steps] li{opacity:.2}.ls[data-steps] li.in{opacity:1}
+.ls.tight{gap:clamp(4px,.9vh,10px);font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(10px,2vh,18px);counter-reset:q}
+.qc li{counter-increment:q;border-top:1px dashed rgba(241,228,207,.25);padding-top:8px}
+.qc .q{display:block;font:600 clamp(20px,min(2.1vw,3.7vh),33px)/1.12 "Barlow Condensed",sans-serif}
+.qc .q::before{content:"0" counter(q) "  ";font:500 .7em ui-monospace,monospace;color:var(--red)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;filter:blur(6px) sepia(1) saturate(4) hue-rotate(-20deg);transition:grid-template-rows .6s,opacity 1.6s,filter 2.2s;font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1;filter:none}
+#film{position:fixed;left:5vw;right:5vw;bottom:3vh;display:flex;gap:0;z-index:5;background:#2a1d17;padding:5px 4px;max-width:720px}
+#film button{appearance:none;flex:1;height:22px;min-width:0;border:0;border-left:3px solid #2a1d17;border-right:3px solid #2a1d17;padding:0;background:#4a372c;cursor:pointer;font:500 9px/22px ui-monospace,monospace;color:#8c7563;overflow:hidden}
+#film button.done{background:#7a5a44;color:#2a1d17}#film button.cur{background:var(--paper);color:var(--glow)}
+#film button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-aspect-ratio:105/100){
+ .col{left:6vw;right:6vw;width:auto;top:auto;bottom:9vh;max-height:49vh;overflow:hidden}
+ h1{font-size:clamp(46px,14vw,76px)}.ls,.ls.tight{font-size:clamp(14px,3.8vw,18px);gap:5px}
+ #film{bottom:2.4vh;left:4vw;right:4vw}#film button{height:14px;font-size:0}
+}
+@media (prefers-reduced-motion:reduce){.col>*,.qc .ans{transition:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-x="0"><div class="col"><p class="k">EO M303.03 · 30 min</p><h1>Darkroom</h1><p>Practise <b>self-assessment</b>: develop a clear picture of you.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-x=".45"><div class="col"><p class="k">Why it matters</p><h2>See where to grow</h2><p>Self-assessment shows you what to <b>improve</b>.</p><p>It is a cornerstone of <b>assessment for learning</b>, and checks that goals are being met.</p></div></section>
+
+<section class="slide" data-id="reflect" data-x="1"><div class="col"><p class="k">Part 1 · Two words · 4 min</p><h2>Reflection</h2><p class="def">Long and careful <b>consideration</b>.</p><p>It can be about <b>anything</b>. It usually comes right <b>after</b> an action.</p></div></section>
+<section class="slide" data-id="assess" data-x="2"><div class="col"><p class="k">Part 1 · Two words</p><h2>Self-assessment</h2><p class="def">Assessing <b>yourself</b>: your actions, attitudes or performance.</p></div></section>
+<section class="slide" data-id="first" data-x="1.5" data-steps="2"><div class="col"><p class="k">Part 1 · The order</p><h2>Develop, then judge</h2><ul class="ls" data-steps="2"><li data-s="1"><b>Reflect</b> on yourself first.</li><li data-s="2">Then do the <b>self-assessment</b>.</li></ul></div></section>
+<section class="slide" data-id="q1" data-x="2.2"><div class="col"><p class="k">Check · Part 1</p><ol class="qc">
+ <li><span class="q">What is reflection?</span><div class="ans" data-s="1"><span>Long and careful <b>consideration</b>.</span></div></li>
+ <li><span class="q">What is self-assessment?</span><div class="ans" data-s="2"><span>Assessing <b>yourself</b>: your actions, attitudes or performance.</span></div></li>
+ <li><span class="q">When must you reflect on yourself?</span><div class="ans" data-s="3"><span><b>Before</b> the self-assessment.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="base" data-x="3"><div class="col"><p class="k">Part 2 · Activity · 9 min</p><h2>Find your baseline</h2><p>A <b>baseline</b> is where you are now.</p><p>Today: your <b>core leadership qualities</b> and your <b>positive team dynamics</b>.</p></div></section>
+<section class="slide" data-id="rubrics" data-x="3" data-steps="3"><div class="col"><p class="k">Part 2 · How</p><ul class="ls" data-steps="3"><li data-s="1">Think back on your <b>last three years</b> in cadets.</li><li data-s="2">Two rubrics. <b>Reflect</b> on each category before you mark it.</li><li data-s="3">You have <b>8 minutes</b>.</li></ul></div></section>
+<section class="slide" data-id="q2" data-x="3"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
+ <li><span class="q">What do the two rubrics cover?</span><div class="ans" data-s="1"><span><b>Core leadership qualities</b> and <b>positive team dynamics</b>.</span></div></li>
+ <li><span class="q">What do you think back on first?</span><div class="ans" data-s="2"><span>Your <b>last three years</b> in the program.</span></div></li>
+ <li><span class="q">What does this give you?</span><div class="ans" data-s="3"><span>A <b>baseline</b>: where you are now.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="fb" data-x="4"><div class="col"><p class="k">Part 3 · After the assessment · 9 min</p><h2>Feedback: a second eye</h2><p>Feedback is <b>advice</b> from others.</p><p>It gives you <b>ideas</b> to improve.</p></div></section>
+<section class="slide" data-id="help" data-x="5"><div class="col"><p class="k">Part 3 · After the assessment</p><h2>Assistance: a second pair of hands</h2><p>Assistance is <b>collaboration</b>: working on it together.</p><p>It helps you <b>improve</b>.</p></div></section>
+<section class="slide" data-id="goals" data-x="6.3" data-steps="2"><div class="col"><p class="k">Part 3 · Your goals</p><h2>Both kinds of goals</h2><ul class="ls" data-steps="2"><li data-s="1"><b>Personal</b>: for example, a better PACER time.</li><li data-s="2"><b>Professional</b>: for example, becoming a better instructor.</li></ul></div></section>
+<section class="slide" data-id="talk" data-x="6.3" data-steps="5"><div class="col"><p class="k">Part 3 · Discuss in a circle</p><ul class="ls tight" data-steps="5">
+ <li data-s="1">Should you seek <b>feedback</b> after a self-assessment? Why?</li>
+ <li data-s="2">When is a good time to seek feedback?</li>
+ <li data-s="3">Should you seek <b>assistance</b>? Why?</li>
+ <li data-s="4">When? What might it look like?</li>
+ <li data-s="5">How is assistance <b>different</b> from feedback?</li></ul></div></section>
+<section class="slide" data-id="q3" data-x="6.3"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
+ <li><span class="q">Feedback comes in the form of…</span><div class="ans" data-s="1"><span><b>Advice</b> that gives you ideas.</span></div></li>
+ <li><span class="q">Assistance comes in the form of…</span><div class="ans" data-s="2"><span><b>Collaboration</b>: working together.</span></div></li>
+ <li><span class="q">What do both help you meet?</span><div class="ans" data-s="3"><span>Your <b>personal</b> and <b>professional</b> goals.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="end" data-x="6.3"><div class="col"><p class="k">Lights on</p><h2>Keep your prints</h2><p>Take your rubrics home and keep them <b>safe</b>. You will use them to <b>track</b> your progress.</p><p class="s">Reflect and self-assess often. It helps you set, chase and keep goals.</p></div></section>
+
+<nav id="film" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const RED='#ff6347',GLOW='#c8321e',PAPER='#efe2cb',TXT='#f1e4cf',MONO='ui-monospace,"Courier New",monospace';
+let spk=.95,T=0,lt=0,C=-1,last=-1,lastStep=-1,stepT=0,slideT=0,lights=0;const motes=[...Array(40)].map(()=>({x:random(),y:random(),s:random()}));
+function txt(t,x,y,sz,col,al='center'){g.font=`500 ${sz}px ${MONO}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+/* the print: a head-and-shoulders silhouette in a wedge cap, coming up with dev 0..1 */
+function print(x,y,W,H,dev,tilt=0){g.save();g.translate(x,y);g.rotate(tilt);g.fillStyle=lights>.5?'#f7f2ea':PAPER;g.fillRect(-W/2,-H/2,W,H);
+ const a=clamp(dev);g.save();g.beginPath();g.rect(-W/2+W*.06,-H/2+H*.06,W*.88,H*.88);g.clip();
+ g.fillStyle=`rgba(60,48,40,${a*.35})`;g.fillRect(-W/2,-H/2,W,H);
+ g.fillStyle=`rgba(30,22,18,${a*.92})`;g.beginPath();g.ellipse(0,H*.52,W*.42,H*.4,0,PI,TAU);g.fill();
+ g.beginPath();g.ellipse(0,-H*.02,W*.17,H*.2,0,0,TAU);g.fill();
+ g.beginPath();g.moveTo(-W*.2,-H*.18);g.lineTo(W*.2,-H*.24);g.lineTo(W*.16,-H*.32);g.lineTo(-W*.18,-H*.27);g.closePath();g.fill();
+ g.fillStyle=`rgba(185,140,60,${a*.8})`;g.fillRect(-W*.05,-H*.28,W*.05,H*.04);
+ g.restore();g.restore()}
+function tray(x,y,u,dev,rock){g.save();g.translate(x,y);g.rotate(sin(rock)*.02);const W=u*34,H=u*24;
+ g.fillStyle='#2c2420';g.fillRect(-W/2-u,-H/2-u,W+2*u,H+2*u);g.fillStyle='#1a1512';g.fillRect(-W/2,-H/2,W,H);
+ print(0,0,W*.66,H*.74,dev);
+ g.fillStyle='rgba(200,50,30,.12)';g.fillRect(-W/2,-H/2,W,H);
+ g.strokeStyle='rgba(255,120,90,.22)';g.lineWidth=1.2;for(let k=0;k<5;k++){const yy=-H/2+H*(.15+k*.18)+sin(rock+k)*u*.6;g.beginPath();g.moveTo(-W/2+u,yy);g.bezierCurveTo(-W*.15,yy+sin(rock*1.3+k)*u*1.2,W*.15,yy-sin(rock*1.3+k)*u*1.2,W/2-u,yy);g.stroke()}
+ g.restore()}
+function hand(x,y,u,ang,col){g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=col;g.fillRect(-u*9,-u*1.6,u*7,u*3.2);g.beginPath();g.ellipse(-u*1,0,u*2.6,u*2,0,0,TAU);g.fill();for(let k=0;k<4;k++){g.fillRect(u*.6,-u*1.8+k*u*1.05,u*2.6,u*.8)}g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1;slideT=T}if(Deck.step!==lastStep){stepT=T;lastStep=Deck.step}
+ const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,E=T-slideT,SE=T-stepT;
+ const tx=+d.x;if(C<0)C=tx;C+=(tx-C)*(RM?1:1-exp(-dt*1.3));
+ lights+=((id==='end'?1:0)-lights)*(RM?1:1-exp(-dt*(id==='end'?.9:3)));
+ g.setTransform(dpr,0,0,dpr,0,0);
+ spk+=((id==='first'?.5:.95)-spk)*(RM?1:1-exp(-dt*2));const X0=wide?w*.42:0,PW=w-X0,PH=wide?h:h*.46,u=min(PW*1.05,PH*1.12)/100,SP=PW*spk,PCX=X0+PW*.5,BY=wide?h*.5:PH*.5;
+ /* wall and bench */const wl=g.createLinearGradient(0,0,0,h);wl.addColorStop(0,`rgb(${mix(27,70,lights)|0},${mix(18,66,lights)|0},${mix(16,62,lights)|0})`);wl.addColorStop(1,`rgb(${mix(14,40,lights)|0},${mix(10,36,lights)|0},${mix(9,34,lights)|0})`);g.fillStyle=wl;g.fillRect(0,0,w,h);
+ const sx=wide?w*.86:w*.5,sy=wide?h*.1:PH*.14,fl=.85+.08*sin(T*7)+.05*sin(T*13.1);
+ const sg=g.createRadialGradient(sx,sy,2,sx,sy,max(w,h)*.7);sg.addColorStop(0,`rgba(200,50,30,${.55*fl*(1-lights)})`);sg.addColorStop(.35,`rgba(200,50,30,${.16*fl*(1-lights)})`);sg.addColorStop(1,'rgba(200,50,30,0)');g.fillStyle=sg;g.fillRect(0,0,w,h);
+ g.fillStyle=lights>.5?'#fff':`rgba(255,${90+40*fl|0},70,${.9})`;g.fillRect(sx-u*5,sy-u*1.6,u*10,u*3.2);g.fillStyle='#120c0a';g.fillRect(sx-u*5.6,sy-u*2.4,u*11.2,u*.8);
+ if(lights>.01){g.fillStyle=`rgba(255,248,235,${lights*.18})`;g.fillRect(0,0,w,h)}
+ g.fillStyle='#24180f';g.fillRect(0,BY,w,h-BY);g.fillStyle=`rgba(255,99,71,${.18*(1-lights)})`;g.fillRect(0,BY,w,2);
+ g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;for(let k=0;k<8;k++){const y=BY+(h-BY)*k/8;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ const at=k=>PCX+(k-C)*SP,vis=x=>{const a=clamp((x-X0-u*14)/(u*16))*clamp((w+u*10-x)/(u*20));g.globalAlpha=a;return a>.01},by=BY+(wide?(h-BY)*.42:(PH-BY)*.5+u*3);
+ /* 0: enlarger with its light cone and dust */{const x=at(0);if(vis(x)){g.fillStyle='#3a2e27';g.fillRect(x+u*12,by-u*60,u*3,u*62);g.fillStyle='#4a3b31';g.fillRect(x-u*8,by-u*52,u*22,u*12);g.fillRect(x-u*3,by-u*40,u*8,u*5);
+  const on=ids[Deck.i]==='title'||ids[Deck.i]==='why'?1:.25;const cg=g.createLinearGradient(0,by-u*35,0,by);cg.addColorStop(0,`rgba(255,235,200,${.32*on})`);cg.addColorStop(1,`rgba(255,235,200,${.08*on})`);g.fillStyle=cg;g.beginPath();g.moveTo(x-u*2,by-u*35);g.lineTo(x+u*4,by-u*35);g.lineTo(x+u*16,by);g.lineTo(x-u*14,by);g.closePath();g.fill();
+  motes.forEach(m=>{const yy=by-u*35+((m.y+T*.03*m.s)%1)*u*35,f=(yy-(by-u*35))/(u*35),xx=x+u+mix(-u*3,u*3,m.x)+mix(0,(m.x-.5)*u*26,f);g.fillStyle=`rgba(255,240,210,${.6*on*m.s})`;g.fillRect(xx,yy,1.5,1.5)});
+  g.fillStyle='#3d312a';g.fillRect(x-u*16,by,u*32,u*2.4);print(x+u,by-u*.2-u*.01,u*22,u*1.2,0)}}
+ /* 1: developer tray: the print comes up slowly */{const x=at(1);if(vis(x)){const devT=id==='reflect'?ease(clamp(E/7)):id==='first'?(st>=1?1:.15):Deck.i>ids.indexOf('reflect')?1:.05;tray(x,by,u,devT,T*1.4);txt('DEVELOPER',x,by+u*15.5,max(10,u*1.8),'rgba(241,228,207,.55)');
+  if(id==='reflect'){const p=clamp(E/7);g.strokeStyle='rgba(255,99,71,.8)';g.lineWidth=2;g.beginPath();g.arc(x+u*21,by-u*9,u*3.2,-PI/2,-PI/2+TAU*p);g.stroke();txt(p<1?'WAIT':'DONE',x+u*21,by-u*9,max(9,u*1.4),RED)}}}
+ /* 2: light box: check the print against a grey scale */{const x=at(2);if(vis(x)){const on=id==='assess'||id==='q1'||(id==='first'&&st>=2);g.fillStyle=on?'rgba(255,245,225,.85)':'#3a2f28';g.fillRect(x-u*17,by-u*12,u*34,u*24);
+  print(x-u*5,by,u*14,u*18,Deck.i>=ids.indexOf('reflect')?1:0);
+  const gx=x+u*5,gw=u*10;for(let k=0;k<5;k++){g.fillStyle=`rgb(${235-k*50},${228-k*49},${215-k*47})`;g.fillRect(gx,by-u*9+k*u*3.6,gw,u*3.6)}
+  if(on){const tgt=2.5+sin(T*.9)*1.6*clamp(1-(E-1)/4)+0;const my=by-u*9+tgt*u*3.6;g.strokeStyle=GLOW;g.lineWidth=2.5;g.strokeRect(gx-u*1,my-u*1.8,gw+u*2,u*3.6);g.beginPath();g.moveTo(x-u*5+u*7,my);g.lineTo(gx-u*1,my);g.setLineDash([3,4]);g.stroke();g.setLineDash([])}
+  txt('LIGHT BOX',x,by+u*15.5,max(10,u*1.8),'rgba(241,228,207,.55)')}}
+ /* step arrow on "first": reflect, then assess */if(id==='first'){const x1=at(1),x2=at(2),yy=by-u*19;if(st>=1){txt('1 REFLECT',x1,yy,max(11,u*2.2),RED)}if(st>=2){txt('2 ASSESS',x2,yy,max(11,u*2.2),RED);const p=clamp(SE*1.2);g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.moveTo(x1+u*9,yy);g.lineTo(mix(x1+u*9,x2-u*9,p),yy);g.stroke()}}
+ /* 3: two rubric test strips filling in, and the 8-minute timer */{const x=at(3);if(vis(x)){const ix=ids.indexOf('base'),act=Deck.i>=ix,prog=Deck.i>ix?1:id==='base'?0:0;
+  [[-1,'LEADERSHIP'],[1,'TEAM DYNAMICS']].forEach(([sd,lab],r)=>{const cx=x+sd*u*10,cy=by-u*1,W=u*17,H=u*26;g.save();g.translate(cx,cy);g.rotate(sd*.03);g.fillStyle=PAPER;g.fillRect(-W/2,-H/2,W,H);g.fillStyle='rgba(200,50,30,.14)';g.fillRect(-W/2,-H/2,W,H);
+   txt(lab,0,-H/2+u*2.4,max(8,u*1.5),'#5a3a2a');for(let row=0;row<6;row++)for(let c=0;c<4;c++){const cx2=-W/2+u*1.5+c*(W-u*3)/4,cy2=-H/2+u*5+row*u*3.4;g.strokeStyle='rgba(60,40,30,.5)';g.lineWidth=1;g.strokeRect(cx2,cy2,(W-u*3)/4-u*.4,u*2.8)}
+   if(act){const n=id==='base'?0:id==='rubrics'?(st>=2?clamp((SE-.3)/5)*6:0):6;for(let row=0;row<6;row++){if(row>=n)break;const c=(row*7+r*3)%4,cx2=-W/2+u*1.5+c*(W-u*3)/4,cy2=-H/2+u*5+row*u*3.4,f=clamp(n-row);g.fillStyle=`rgba(200,50,30,${.75*f})`;g.fillRect(cx2+u*.4,cy2+u*.4,((W-u*3)/4-u*1.2)*f,u*2)}}
+   g.restore()});
+  if(id==='rubrics'&&st>=3||id==='q2'){const tx2=x,ty2=by-u*24,R=u*4.2,p=id==='rubrics'?(SE/16)%1:0;g.fillStyle='#120c0a';g.beginPath();g.arc(tx2,ty2,R+u*.8,0,TAU);g.fill();g.fillStyle='rgba(255,99,71,.85)';g.beginPath();g.moveTo(tx2,ty2);g.arc(tx2,ty2,R,-PI/2,-PI/2+TAU*(1-p));g.closePath();g.fill();txt('8:00',tx2,ty2+R+u*2.6,max(11,u*2),RED)}
+  if(id==='rubrics'&&st>=1){const n=floor(clamp(SE*1.5,0,3));['YEAR 1','YEAR 2','YEAR 3'].forEach((y,k)=>{if(k<n||st>1)txt(y,x-u*16+k*u*16,by+u*16.5,max(10,u*1.8),RED)})}
+  else txt('TEST STRIPS',x,by+u*16.5,max(10,u*1.8),'rgba(241,228,207,.55)')}}
+ /* 4: a friend's loupe over the print: ideas spark */{const x=at(4);if(vis(x)){g.fillStyle='rgba(255,245,225,.8)';g.fillRect(x-u*17,by-u*12,u*34,u*24);print(x-u*4,by,u*16,u*20,1);
+  const lx=x-u*4+sin(T*.7)*u*4,ly=by-u*2+cos(T*.9)*u*3;g.strokeStyle='#1c1410';g.lineWidth=u*1.4;g.beginPath();g.arc(lx,ly,u*5,0,TAU);g.stroke();g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(lx,ly,u*4.4,0,TAU);g.fill();
+  hand(lx+u*13,ly+u*6,u,-2.5,'#6b4b3a');
+  if(id==='fb'){for(let k=0;k<3;k++){const a=(T*.6+k/3)%1,px=lx+u*7+a*u*10,py=ly-u*6-a*u*9-k*u*2;g.fillStyle=`rgba(255,99,71,${1-a})`;g.fillRect(px-u*.7,py-u*.7,u*1.4,u*1.4)}txt('IDEAS',lx+u*13,ly-u*17,max(10,u*1.8),RED)}
+  txt('SECOND EYE',x,by+u*15.5,max(10,u*1.8),'rgba(241,228,207,.55)')}}
+ /* 5: two pairs of hands work the enlarger together */{const x=at(5);if(vis(x)){g.fillStyle='#3a2e27';g.fillRect(x-u*1.5,by-u*40,u*3,u*40);g.fillStyle='#4a3b31';g.fillRect(x-u*10,by-u*34,u*20,u*10);
+  const k=id==='help'?sin(T*1.6):0;g.fillStyle='#2a201a';g.beginPath();g.arc(x+u*11,by-u*29,u*3,0,TAU);g.fill();g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.moveTo(x+u*11,by-u*29);g.lineTo(x+u*11+cos(T*1.6)*u*2.6,by-u*29+sin(T*1.6)*u*2.6);g.stroke();
+  hand(x+u*16+k*u*.5,by-u*28,u,PI,'#7a5542');hand(x-u*16,by-u*8+k*u*.6,u,0,'#5c4033');hand(x+u*16,by-u*6-k*u*.6,u,PI,'#7a5542');
+  const cg=g.createLinearGradient(0,by-u*24,0,by);cg.addColorStop(0,'rgba(255,235,200,.25)');cg.addColorStop(1,'rgba(255,235,200,.06)');g.fillStyle=cg;g.beginPath();g.moveTo(x-u*3,by-u*24);g.lineTo(x+u*3,by-u*24);g.lineTo(x+u*10,by);g.lineTo(x-u*10,by);g.closePath();g.fill();
+  txt('TOGETHER',x,by+u*15.5,max(10,u*1.8),'rgba(241,228,207,.55)')}}
+ /* 6: the drying line with prints and goal tags */{const x=at(6.3);if(vis(x)){const ly=by-u*30;g.strokeStyle='#8c7563';g.lineWidth=1.5;g.beginPath();g.moveTo(x-u*40,ly);g.quadraticCurveTo(x,ly+u*3,x+u*40,ly);g.stroke();
+  const gi=ids.indexOf('goals'),n=Deck.i>gi?2:id==='goals'?st:0;
+  [[-u*20,'PERSONAL'],[0,''],[u*20,'PROFESSIONAL']].forEach(([dx,lab],k)=>{const sw=sin(T*1.1+k)*.04,px=x+dx,py=ly+u*1.4+u*12;g.save();g.translate(px,ly+u*1.4);g.rotate(sw);g.translate(-px,-(ly+u*1.4));print(px,py,u*15,u*20,1);g.fillStyle='#c4a57d';g.fillRect(px-u*1,ly-u*.6,u*2,u*3.2);
+   const show=lab&&(k===0?n>=1:n>=2);if(show){g.fillStyle=RED;g.fillRect(px-u*7.5,py+u*11.5,u*15,u*3.4);txt(lab,px,py+u*13.2,max(8,u*1.5),'#1a0f0b')}g.restore()})}}
+ g.globalAlpha=1;
+ /* discussion: a circle of small light dots for the speakers */if(id==='talk'){const cx=at(6.3),cy=by+u*16,R=u*12;for(let k=0;k<8;k++){const a=k/8*TAU,on=k===(st*3)%8&&st>0;g.fillStyle=on?RED:'rgba(241,228,207,.35)';g.beginPath();g.ellipse(cx+cos(a)*R,cy+sin(a)*R*.25,u*(on?1.4:1),u*(on?1.4:1)*.6,0,0,TAU);g.fill()}}
+ /* shade behind the notes */if(wide){const s2=g.createLinearGradient(0,0,w*.48,0);s2.addColorStop(0,`rgba(14,10,9,${.92-lights*.2})`);s2.addColorStop(.75,`rgba(14,10,9,${.75-lights*.2})`);s2.addColorStop(1,'rgba(14,10,9,0)');g.fillStyle=s2;g.fillRect(0,0,w*.48,h)}else{const s2=g.createLinearGradient(0,h*.44,0,h*.54);s2.addColorStop(0,'rgba(14,10,9,0)');s2.addColorStop(1,'rgba(14,10,9,.94)');g.fillStyle=s2;g.fillRect(0,h*.44,w,h*.56)}
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('film');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'A';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

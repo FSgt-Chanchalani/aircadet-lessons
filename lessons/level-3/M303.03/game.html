@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop the Print</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.03, practise self-assessment. In the lesson's red-lit darkroom each team rocks its own developer tray; right answers bring the print of you up out of the paper, wrong answers let in a light leak that fogs it back. Solo or two teams, pass and steal, a match-up, rapid fire and a feedback-or-assistance sorting challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the patient darkroom tutor: quiet, steady, "take your time, look closely".
+   IDEA: the lesson's darkroom. Each team has a developer tray with a print of a cadet in it. Every right answer brings the picture up a little more; a wrong answer is a light leak that fogs it back. First clear print wins.
+   PICTURE: two trays on the dark bench under the red safelight, liquid rocking, the image coming up; a white flash and fog on a mistake; red sparks when a print is done.
+   COLOUR and TYPE: darkroom black and brown, safelight red, print-paper cream. Barlow Condensed for questions, Barlow for answers, a monospace for labels and timers.
+   LAYOUT: the question and choices on the left on a dark card; the trays on the right; on a phone the trays sit between them. */
+:root{--dark:#0e0a09;--card:#17100e;--txt:#f1e4cf;--mute:#a99683;--red:#ff6347;--glow:#c8321e;--paper:#efe2cb;--ok:#8fd19e}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:1;margin:0;text-wrap:balance}
+.box{border:1px solid rgba(241,228,207,.28);background:var(--card)}
+.lab{font:500 12px/1 ui-monospace,"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#1a0f0b;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ff7f68}.go:disabled{background:#3a2c26;color:var(--mute)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:#2a1d17}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(50px,8.5vw,92px);font-weight:300;letter-spacing:.03em}#menu p{margin:.6em 0 1.2em;color:var(--mute)}#menu p b{color:var(--red)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid rgba(241,228,207,.5);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:#2a1d17;border-color:var(--red)}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(43vw,650px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.7vw,4.7vh),40px)}
+#qb .who{margin:10px 0 0;font:500 12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+#tm{height:4px;background:#2a1d17;margin-top:12px}#tm b{display:block;height:100%;background:var(--red);transform-origin:left}
+#pass{margin-top:12px;border:1px solid rgba(241,228,207,.6);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--red);color:var(--red)}
+#opts,#task{position:absolute;left:3vw;width:min(43vw,650px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 60px;border:1px solid rgba(241,228,207,.35);background:#1d1411;font-size:clamp(17px,min(1.65vw,2.9vh),23px)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:44px;display:grid;place-items:center;background:#2a1d17;color:var(--mute);font:500 15px ui-monospace,monospace}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);color:#10200f}
+.opt.no{border-color:var(--red);color:var(--red)}.opt.no::before{background:var(--red);color:#1a0f0b}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:10px 14px 10px 56px;border:1px solid rgba(241,228,207,.35);background:#1d1411}
+#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:42px;display:grid;place-items:center;background:#2a1d17;color:var(--mute);font:500 14px ui-monospace,monospace}
+#task .piece.in{border-color:var(--red)}#task .piece.in::before{background:var(--red);color:#1a0f0b}
+#task .check{margin-top:6px;justify-self:start;background:var(--red);color:#1a0f0b;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#3a2c26;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(43vw,650px);padding:16px 22px;border-left:6px solid var(--ok);background:var(--card)}
+#fb.bad{border-left-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,64px)}#end h2{font:500 13px ui-monospace,monospace;margin:24px 0 10px;color:var(--red);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2a1d17}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}#task .piece{min-height:44px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.03 · Review game</p>
+ <h1>Develop the Print</h1>
+ <p>Your team has a print in the developer. Every right answer brings the picture up; a wrong answer is a <b>light leak</b> that fogs it back. First clear print wins. Stuck? Pass the tray to the other team.</p>
+ <fieldset><legend class="lab">Trays</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Lights off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New print</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const RED='#ff6347',PAPER='#efe2cb',MONO='ui-monospace,"Courier New",monospace';
+const sections=[
+ {name:'Reflection and self-assessment',k:4,questions:[
+  ['What is reflection?',['Long and careful consideration','A quick guess','A score from your officer'],'Reflection: long and careful consideration.',0,'refl'],
+  ['What is self-assessment?',['Assessing your own actions, attitudes or performance','Grading a friend','A test from your instructor'],'Self-assessment: assessment or evaluation of oneself, or one’s actions, attitudes or performance.',0,'sa'],
+  ['You want to self-assess your drill. What comes first?',['Reflect on yourself','Fill in the rubric fast','Ask for a score'],'To self-assess correctly, reflection about oneself must take place before the self-assessment.',0,'order'],
+  ['When does reflection usually happen?',['Right after an action','A year later','Only before an action'],'Usually reflection takes place directly after an action is taken.',0,'when'],
+  ['Does reflection always have to be about yourself?',['No, it can be about anything','Yes, always','Only about your team'],'Reflection can take place at any time and does not have to be about oneself.',0,'about'],
+  ['Self-assessment is a cornerstone of…',['Assessment for learning','Drill','Physical fitness'],'Self-assessment is a cornerstone of assessment for learning.',0,'corner'],
+  ['What does self-assessment help you find?',['Areas to improve','Someone to blame','A new uniform'],'It is an excellent way to identify areas for self-improvement.',0,'improve']],
+  rounds:[{type:'match',make:()=>({q:'Match each word to what it means.',pairs:[['Reflection','Long and careful consideration'],['Self-assessment','Evaluating your own actions and performance'],['Feedback','Advice from others'],['Assistance','Collaboration with others'],['Baseline','Where you are now']],why:'The key words of the lesson.'})}]},
+ {name:'Your baseline',k:3,questions:[
+  ['What do the two rubrics in the activity cover?',['Core leadership qualities and positive team dynamics','Drill and dress','Fitness and sports'],'One rubric is for core leadership qualities, one for positive team dynamics.',0,'rub'],
+  ['Before you fill in the rubrics, think back on…',['Your last three years in cadets','Only today','Your next summer'],'Reflect on your last three years in the program before completing the rubrics.',0,'years'],
+  ['What is the activity trying to find?',['Your baseline','Your final mark','The best cadet'],'The goal is a baseline level of your core leadership qualities and positive team dynamics.',0,'base'],
+  ['How long do you get to complete the two rubrics?',['Eight minutes','Two minutes','Thirty minutes'],'Cadets get eight minutes to complete the two rubrics.',0,'time'],
+  ['You reach a new category on the rubric. You…',['Reflect on it, then mark it','Mark the top box every time','Skip it'],'Reflect on each category on the rubric before completing it.',0,'each']],
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Quick, before the print fogs.',items:[['Reflect before you self-assess',true],['Reflection is a quick guess',false],['Self-assessment helps you see what to improve',true],['You should throw your rubrics away after the lesson',false],['Reflection can be about anything',true],['The rubrics show your baseline',true],['You get one minute for the rubrics',false]],secs:25,why:'Reflect first, then self-assess. Keep the rubrics to track progress.'})}]},
+ {name:'Feedback and assistance',k:4,questions:[
+  ['Feedback from others comes in the form of…',['Advice','Collaboration','A grade'],'Feedback, in the form of advice, should give you ideas to improve.',0,'fb'],
+  ['Assistance from others comes in the form of…',['Collaboration','A lecture','A reward'],'Assistance, in the form of collaboration, should help you improve performance.',0,'as'],
+  ['Feedback and assistance guide you to meet…',['Personal and professional goals','Only fitness goals','Nobody’s goals'],'They help make sure all goals, personal and professional, are being met.',0,'goals'],
+  ['Improving your PACER time is an example of a…',['Personal goal','Professional goal','Team rule'],'The guide gives a better PACER time as a personal goal.',0,'pers'],
+  ['Becoming a better instructor is an example of a…',['Professional goal','Personal goal','Rubric'],'The guide gives becoming a better instructor as a professional goal.',0,'prof'],
+  ['The lesson is over. What do you do with your rubrics?',['Keep them safe at home','Throw them out','Give them to a friend'],'Keep the rubrics somewhere safe: you will look at them again to track progress.',0,'keep']],
+  task:()=>({q:'Put the steps in order.',order:['Reflect on yourself','Complete the self-assessment','Seek feedback and assistance','Look at your rubric later to track progress'],why:'Reflect, then self-assess, then seek feedback and assistance, and track your progress.'}),
+  rounds:[{type:'custom',make:()=>{const all=[['A friend gives you an idea to speak more clearly','F'],['Your instructor advises you on your drill','F'],['A senior cadet plans a lesson with you','A'],['A teammate trains with you for the PACER','A']];let list,val={};return{q:'Sort each moment: feedback (advice) or assistance (working together)? Tap to switch.',why:'Feedback is advice that gives ideas. Assistance is collaboration: working on it together.',answer:all.map(a=>a[0]+': '+(a[1]==='F'?'feedback':'assistance')).join('; '),
+   mount(box,done){list=all.slice().sort(()=>random()-.5);val={};const bs=list.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=t;b.onclick=()=>{val[i]=val[i]==='F'?'A':'F';draw()};return b});
+    const chk=document.createElement('button');chk.type='button';chk.className='check';chk.textContent='Check';
+    const draw=()=>{bs.forEach((b,i)=>{b.dataset.n=val[i]||'?';b.classList.toggle('in',!!val[i])});chk.disabled=Object.keys(val).length<list.length};
+    chk.onclick=()=>{let good=0;list.forEach((a,i)=>{if(val[i]===a[1])good++});done(good===list.length,good/list.length,good+' of '+list.length+' sorted right')};box.replaceChildren(...bs,chk);draw()},stop(){}}}}]}
+];
+const GOAL=1400,trays=[{dev:0,fog:0,fx:[]},{dev:0,fog:0,fx:[]}],sparks=[];let T=0,lt=0;
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>min(100,Math.round(n/GOAL*100))+'% developed',scoreName:'Your print',teamNames:['Tray A','Tray B'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;const t=trays[team];t.fx.push({t:T,ok:ok||gain>0});if(!(ok||gain>0)&&gain<0)t.fog=1;if((ok||gain>0)&&!RM)for(let k=0;k<12;k++)sparks.push({team,t:T,a:random()*TAU,v:.4+random()})},
+  show(){fit()},menu(){trays.forEach(t=>{t.dev=0;t.fog=0;t.fx=[]})}}});
+document.getElementById('start').addEventListener('click',()=>trays.forEach(t=>{t.dev=0;t.fog=0;t.fx=[]}));
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function txt(t,x,y,sz,col,al='center'){g.font=`500 ${sz}px ${MONO}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function print(W,H,dev,fog){g.fillStyle=PAPER;g.fillRect(-W/2,-H/2,W,H);const a=clamp(dev);
+ g.fillStyle=`rgba(60,48,40,${a*.35})`;g.fillRect(-W/2+W*.06,-H/2+H*.06,W*.88,H*.88);g.save();g.beginPath();g.rect(-W/2+W*.06,-H/2+H*.06,W*.88,H*.88);g.clip();
+ g.fillStyle=`rgba(30,22,18,${a*.92})`;g.beginPath();g.ellipse(0,H*.52,W*.42,H*.4,0,PI,TAU);g.fill();g.beginPath();g.ellipse(0,-H*.02,W*.17,H*.2,0,0,TAU);g.fill();
+ g.beginPath();g.moveTo(-W*.2,-H*.18);g.lineTo(W*.2,-H*.24);g.lineTo(W*.16,-H*.32);g.lineTo(-W*.18,-H*.27);g.closePath();g.fill();g.fillStyle=`rgba(185,140,60,${a*.8})`;g.fillRect(-W*.05,-H*.28,W*.05,H*.04);g.restore();
+ if(fog>0){g.fillStyle=`rgba(120,110,100,${fog*.6})`;g.fillRect(-W/2,-H/2,W,H)}}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame,S=min(w,h)/100;const wl=g.createLinearGradient(0,0,0,h);wl.addColorStop(0,'#1b1210');wl.addColorStop(1,'#0e0a09');g.fillStyle=wl;g.fillRect(0,0,w,h);
+ const fl=.85+.08*sin(T*7)+.05*sin(T*13.1),sx=w*.86,sy=h*.08;const sg=g.createRadialGradient(sx,sy,2,sx,sy,max(w,h)*.7);sg.addColorStop(0,`rgba(200,50,30,${.5*fl})`);sg.addColorStop(.35,`rgba(200,50,30,${.14*fl})`);sg.addColorStop(1,'rgba(200,50,30,0)');g.fillStyle=sg;g.fillRect(0,0,w,h);
+ g.fillStyle=`rgba(255,${90+40*fl|0},70,.9)`;g.fillRect(sx-S*5,sy-S*1.4,S*10,S*2.8);
+ const BY=h*.5;g.fillStyle='#24180f';g.fillRect(0,BY,w,h-BY);g.fillStyle='rgba(255,99,71,.16)';g.fillRect(0,BY,w,2);
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.18;ah=h*.7}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+12;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-12-ay)}
+  const n=G.teams.length;
+  G.teams.forEach((tm,i)=>{const t=trays[i],tgt=clamp((tm.score||0)/GOAL);t.dev+=(tgt-t.dev)*(RM?1:1-exp(-dt*.9));t.fog=max(0,t.fog-dt*.5);
+   const cw=aw/n,cx=ax+cw*(i+.5),lab=max(10,min(S*1.7,15)),TW=min(cw*.84,(ah-lab*4)*1.3),TH=TW*.72,cy=ay+lab*2+TH/2+(ah-lab*4-TH)/2;
+   const last=t.fx[t.fx.length-1],age=last?T-last.t:9,good=last&&last.ok&&age<1.4,rock=T*(good?3.5:1.2);
+   g.save();g.translate(cx,cy);g.rotate(sin(rock)*.025);g.fillStyle='#2c2420';g.fillRect(-TW/2-4,-TH/2-4,TW+8,TH+8);g.fillStyle='#1a1512';g.fillRect(-TW/2,-TH/2,TW,TH);
+   print(TW*.62,TH*.76,t.dev,t.fog);g.fillStyle='rgba(200,50,30,.12)';g.fillRect(-TW/2,-TH/2,TW,TH);
+   g.strokeStyle='rgba(255,120,90,.22)';g.lineWidth=1.2;for(let k=0;k<5;k++){const yy=-TH/2+TH*(.15+k*.18)+sin(rock+k)*3;g.beginPath();g.moveTo(-TW/2+3,yy);g.bezierCurveTo(-TW*.15,yy+sin(rock*1.3+k)*5,TW*.15,yy-sin(rock*1.3+k)*5,TW/2-3,yy);g.stroke()}
+   if(last&&!last.ok&&age<1.2){g.fillStyle=`rgba(255,250,240,${.7*(1-age/1.2)})`;g.beginPath();g.moveTo(TW*.5,-TH*.5);g.lineTo(TW*.1,-TH*.5);g.lineTo(-TW*.3,TH*.5);g.lineTo(TW*.2,TH*.5);g.closePath();g.fill()}
+   g.restore();
+   const act=n===2&&G.cur===i&&G.phase==='q';txt((n===2?tm.name:'Your tray').toUpperCase()+(act?' · YOUR TURN':''),cx,cy-TH/2-lab*1.3,lab,act?RED:'rgba(241,228,207,.75)');
+   txt(min(100,Math.round(tgt*100))+'% DEVELOPED',cx,cy+TH/2+lab*1.4,lab,tgt>=1?RED:'rgba(241,228,207,.6)');
+   for(let k=sparks.length-1;k>=0;k--){const p=sparks[k];if(p.team!==i)continue;const a=T-p.t;if(a>1.4){sparks.splice(k,1);continue}g.fillStyle=`rgba(255,99,71,${1-a/1.4})`;const r=a*p.v*TW*.5;g.fillRect(cx+cos(p.a)*r-2,cy+sin(p.a)*r*.7-2,4,4)}
+  })}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
