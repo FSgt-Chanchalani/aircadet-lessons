@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Chart</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M203.01, leadership within a peer setting. Each team lights the stars of its Big Dipper with right answers, then follows the pointers to the North Star. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an older cadet: warm and encouraging.
+   IDEA: the lesson's star atlas. Each team charts the Big Dipper star by star, then follows the pointer stars to the North Star: their goals.
+   PICTURE: one night-sky chart per team; a right answer lights the next star (named for a Level Two responsibility) and draws the line; the eighth step reaches Polaris; a wrong answer passes a cloud over the chart.
+   COLOUR and TYPE: atlas night blue, parchment cream, star gold. Barlow Condensed spaced capitals, Barlow for questions.
+   LAYOUT: question and answers on the left; the charts on the right; on a phone the charts sit between the question and the answers. */
+:root{--panel:#0b1733;--inset:#0f1d3e;--txt:#efe6cf;--eng:#9aa4bd;--ok:#f3c45a;--amb:#e8806a;--no:#e8806a;--edge:rgba(239,230,207,.4)}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1px solid rgba(239,230,207,.45);background:#0f1d3e}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#1a1406;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ffd77e}.go:disabled{background:rgba(239,230,207,.3);color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#1a2d5a;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#1a2d5a;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#13244b;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#1a2d5a;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#1a1406}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#2a0a04}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#13244b}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#1a2d5a;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#1a1406}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#1a1406;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:rgba(239,230,207,.3);color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#1a2d5a}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M203.01 · Review game</p>
+ <h1>Star Chart</h1>
+ <p>Each right answer lights the next star of your team's Big Dipper. Light all seven, then follow the pointers to the North Star. A wrong answer clouds your sky. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Charts</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Look up</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New night</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const GOLD='#f3c45a',CREAM='#efe6cf';
+const sections=[
+ {name:'Level Two responsibilities',k:8,questions:[
+  ['Why follow the chain of command?',['So information is passed up and down with no gaps','So you can skip your supervisor','So only officers know things'],'Following the chain of command prevents gaps in the information flow.',0,'r1'],
+  ['A good leader never asks others to…',['Do more than the leader is willing to give','Follow the rules','Wear the uniform'],'A good leader will never ask more of their followers than they are willing to give themselves.',0,'r2'],
+  ['How should a Level Two cadet treat new recruits?',['Firm, fair and friendly','By yelling to get attention','By ignoring them'],'No one is impressed by a Level Two cadet who yells. Be firm, fair and friendly.',0,'r3'],
+  ['What makes a Level Two cadet respected and influential?',['Being consistent and approachable','Being loud','Being strict only with new cadets'],'A respected Level Two cadet is consistent with people and situations, and approachable.',0,'r4'],
+  ['Which is a physical way to show respect?',['Eye contact, proper tone, standing straight','Looking at your phone','Slouching'],'Proper tone of voice, looking people in the eyes and standing up straight.',0,'r5'],
+  ['Cleaning up before anyone asks is an example of…',['Displaying initiative','Following orders','Setting goals'],'Doing small tasks before being told shows initiative.',0,'r6'],
+  ['What do goals let people do?',['Turn ideas into results','Avoid work','Skip parade nights'],'Goals allow people to turn ideas into results.',0,'r7'],
+  ['Working toward your goals shows…',['Commitment','Rank','Luck'],'By setting goals and working toward them, a Level Two cadet shows commitment.',0,'r8'],
+  ['Where can you find your squadron’s specific Level Two duties?',['The squadron Standing Orders','A cadet’s phone','The summer course list'],'Squadron-specific responsibilities are in the Standing Orders or from the CO / Training Officer.',0,'r9']]},
+ {name:'Goal mapping',k:5,questions:[
+  ['In this lesson, a short-term goal is one you can reach within…',['Three months','Three years','One day'],'Short-term goals can be achieved within three months.',0,'g1'],
+  ['A long-term goal can be reached by…',['The end of Level Two','Next parade night','Retirement'],'Long-term goals can be achieved by the end of Proficiency Level Two.',0,'g2'],
+  ['Which is an example of a short-term goal?',['Improve your drill','Get promoted','Go to summer training'],'Improving drill or uniform, or attending every parade night for three months.',0,'g3'],
+  ['Which is an example of a long-term goal?',['Achieve perfect attendance for the year','Shine your boots tonight','Tie your tie'],'Long-term: getting promoted, perfect attendance, summer training.',0,'g4'],
+  ['How many of each goal do you write on the goal mapping sheet?',['Two short-term and two long-term','One of each','Ten short-term'],'Write two short-term and two long-term goals, with the steps to reach them.',0,'g5'],
+  ['Where should you post your goals?',['Somewhere you will see them at home','Nowhere','On social media'],'Post them in a visible place at home as a reminder.',0,'g6']]}
+];
+sections[0].task=()=>({q:'Put the steps of goal mapping in order.',order:['Brainstorm goals in groups','Write two short-term and two long-term goals','Add the steps to reach each one','Hand it in, then post it at home'],why:'Brainstorm, write your goals, add the steps, hand in and post at home.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each responsibility to what it looks like.',pairs:[['Chain of command','No gaps in the information flow'],['Set the example','Never ask more than you give'],['Firm, fair and friendly','Consistent and approachable'],['Display initiative','Clean up before you are told'],['Set goals','Turn ideas into results']],why:'Seven responsibilities of every Level Two cadet.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Yelling at new recruits earns respect',false],['Respect is earned by showing respect',true],['Being aware of safety hazards is a Level Two responsibility',true],['Short-term goals take more than a year',false],['Attending every parade night for three months is a short-term goal',true],['Getting promoted is a long-term goal',true],['Only officers need to set goals',false]],secs:25,why:'Responsibilities and goal mapping.'})}];
+const STARS=[[13.79,49.31],[13.40,54.93],[12.90,55.96],[12.26,57.03],[11.90,53.69],[11.03,56.38],[11.06,61.75]],NAMES=['CHAIN OF COMMAND','SET THE EXAMPLE','FIRM FAIR FRIENDLY','RESPECTFUL','SAFETY','INITIATIVE','SET GOALS'],STEPS=8,STEP=100;
+let T=0;const fx=[],lit=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(STEPS,max(0,floor(n/STEP)))+' of '+STEPS+' stars',scoreName:'Stars',teamNames:['Chart A','Chart B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){lit[0]=lit[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function chart(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(STEPS,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),cloud=f&&!f.ok&&T-f.t<1.8;
+ lit[team]+=(n-lit[team])*.06;const L=lit[team];
+ const gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#071027');gr.addColorStop(1,'#12224a');g.fillStyle=gr;g.fillRect(x,y,ww,hh);
+ g.strokeStyle=active?GOLD:'rgba(239,230,207,.35)';g.lineWidth=active?2:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ for(let i=0;i<50;i++){const a=Math.sin(i*91.7+team*13)*43758.5,b=Math.sin(i*17.3+team)*9123.4;g.fillStyle='rgba(239,230,207,'+(.2+.3*((i*7)%10)/10)+')';g.fillRect(x+(a-floor(a))*ww,y+(b-floor(b))*hh,1.4,1.4)}
+ g.font='600 12px "Barlow Condensed",sans-serif';g.letterSpacing='2px';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?GOLD:CREAM;g.fillText((label+(active?'  ·  your turn':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle=n===STEPS?GOLD:CREAM;g.fillText(n===STEPS?'NORTH STAR FOUND':n+' / '+STEPS,x+ww-10,y+8);g.letterSpacing='0px';
+ const s=min(ww/26,(hh-30)/24),cx=x+ww*.56,cy=y+hh*.66,P=s=>[0,0],pts=STARS.map(([ra,dec])=>[cx-(ra-12.45)*15*cos(55*PI/180)*s,cy-(dec-55.5)*s]);
+ const seg=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];seg.forEach(([a,b],i)=>{const k=i===6?clamp(L-7+1)*0+clamp(L-6):clamp(L-max(a,b));if(k<=0)return;g.strokeStyle='rgba(243,196,90,.75)';g.lineWidth=1.5;g.beginPath();g.moveTo(pts[a][0],pts[a][1]);g.lineTo(mix(pts[a][0],pts[b][0],k),mix(pts[a][1],pts[b][1],k));g.stroke()});
+ const fs=max(9,min(12,s*.55));pts.forEach((p,i)=>{const on=L>i+.5;g.fillStyle=on?GOLD:'rgba(239,230,207,.45)';const r=on?max(3,s*.32):max(2,s*.2);if(on){g.save();g.shadowColor=GOLD;g.shadowBlur=14}g.beginPath();g.arc(p[0],p[1],r,0,TAU);g.fill();g.restore();
+  if(on&&hh>150){g.font=`600 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=CREAM;g.textAlign='left';g.textBaseline='middle';g.fillText(NAMES[i],p[0]+r+4,p[1]+(i===1||i===4||i===5?fs:-fs*.8))}});
+ if(L>6.5){const[mx,my]=pts[5],[dx,dy]=pts[6],vx=dx-mx,vy=dy-my,len=hypot(vx,vy),k=clamp(L-7),dist=min(len*4,dy-y-34);const px=dx+vx/len*dist*k,py=dy+vy/len*dist*k;g.setLineDash([3,5]);g.strokeStyle='rgba(239,230,207,.6)';g.beginPath();g.moveTo(dx,dy);g.lineTo(px,py);g.stroke();g.setLineDash([]);
+  if(k>.95){g.save();g.shadowColor=GOLD;g.shadowBlur=22;g.fillStyle=GOLD;g.beginPath();g.arc(px,py,max(4,s*.5),0,TAU);g.fill();g.restore();g.font=`700 ${fs*1.2}px "Barlow Condensed",sans-serif`;g.fillStyle=GOLD;g.textAlign='right';g.textBaseline='middle';g.fillText('YOUR GOALS',px-12,py)}}
+ if(cloud){const k=T-f.t,a=sin(PI*clamp(k/1.8));g.fillStyle='rgba(30,40,70,'+(.75*a)+')';for(let i=0;i<6;i++){g.beginPath();g.ellipse(x+ww*(.2+i*.13)+k*20,y+hh*.5+sin(i)*hh*.12,ww*.12,hh*.12,0,0,TAU);g.fill()}g.font='700 16px "Barlow Condensed",sans-serif';g.fillStyle='rgba(232,128,106,'+a+')';g.textAlign='center';g.fillText('CLOUDED OVER',x+ww/2,y+hh/2)}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createRadialGradient(w*.7,h*.4,0,w*.7,h*.4,max(w,h));gr.addColorStop(0,'#12224a');gr.addColorStop(1,'#071027');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.88}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,ch=min((ah-gap*(n-1))/n,wide?aw*.62:999);G.teams.forEach((t,i)=>chart(ax,ay+i*(ch+gap),aw,ch,i,t.name||'Your chart',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
