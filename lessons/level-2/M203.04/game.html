@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migration</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M203.04, positive group dynamics. Each team is a flock of geese flying along the ink-wash lake from the lesson. Every answer is what a group member does; good choices add a goose to the V and carry the flock forward, poor ones bring a headwind. Solo or two teams, pass and steal, rapid-fire, match-up and a listening challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm older cadet on the trip: plain, kind, a little playful.
+   IDEA: the lesson's migration. Each team is a flock; every question is a moment in the group, and your answer is what you do. Good group habits add geese to your V and fly you south; poor ones bring a headwind.
+   PICTURE: the ink-wash lake and mountains on rice paper; two flocks in two lanes of sky with seal-red waypoints along the route to the winter lake.
+   COLOUR and TYPE: rice-paper cream, sumi ink, seal vermilion, autumn ochre. Georgia italic for questions, Barlow for answers, Barlow Condensed for labels.
+   LAYOUT: the question and choices on a paper panel on the left; the flocks on the right; on a phone the flocks fly between the question and the choices. */
+:root{--paper:#f2ead9;--paper2:#e8dcc4;--ink:#1f1d1b;--grey:#6b655c;--seal:#b8321f;--ochre:#b9822a;--ok:#2f6b4a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--seal);outline-offset:2px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+.box{border:1.5px solid var(--ink);background:rgba(242,234,217,.96)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+.lab::before{content:"";display:inline-block;width:.8em;height:.8em;background:var(--seal);margin-right:.6em;vertical-align:-.05em}
+.go{background:var(--seal);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#9c2616}.go:disabled{background:#cbbfa8;color:var(--grey)}
+.alt{border:1.5px solid var(--ink);padding:13px 22px;min-height:50px}.alt:hover{background:var(--paper2)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(52px,9vw,96px)}#menu p{margin:.6em 0 1.2em;color:var(--grey)}#menu p b{color:var(--seal)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1.5px solid var(--ink);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;border:1.5px solid var(--ink)}
+.seg input:checked+span{background:var(--paper2)}.seg input:checked+span::before{background:var(--seal);border-color:var(--seal)}
+#menu small{display:block;margin-top:12px;color:var(--grey);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(44vw,660px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px)}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--seal)}
+#tm{height:4px;background:var(--paper2);margin-top:12px}#tm b{display:block;height:100%;background:var(--seal);transform-origin:left}
+#pass{margin-top:12px;border:1.5px solid var(--ink);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--paper2)}
+#opts,#task{position:absolute;left:3vw;width:min(44vw,660px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 58px;border:1.5px solid var(--ink);background:var(--paper);font-size:clamp(17px,min(1.65vw,2.9vh),23px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;border:2px solid var(--seal);color:var(--seal);font:700 16px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background:var(--paper2)}
+.opt.ok{border-color:var(--ok);color:var(--ok);background:#e3e6d2}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--seal);background:#f0d6cc}.opt.no::before{background:var(--seal);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:10px 14px 10px 54px;border:1.5px solid var(--ink);background:var(--paper)}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:2px solid var(--grey);color:var(--grey);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--paper2);border-color:var(--seal)}#task .piece.in::before{background:var(--seal);border-color:var(--seal);color:#fff}
+#task .check{margin-top:6px;justify-self:start;background:var(--seal);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#cbbfa8;color:var(--grey)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(44vw,660px);padding:16px 22px;border-left:8px solid var(--ok);background:var(--paper)}
+#fb.bad{border-left-color:var(--seal)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--grey)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,64px)}#end h2{font:600 15px "Barlow Condensed",sans-serif;margin:24px 0 10px;color:var(--grey);letter-spacing:.18em;text-transform:uppercase}#sum{color:var(--grey)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--paper2)}.res i b{display:block;height:100%;background:var(--seal)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--grey)}#miss b{display:block;color:var(--ink)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}#task .piece{min-height:44px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M203.04 · Review game</p>
+ <h1>Migration</h1>
+ <p>Your team is a flock flying south. Each question is a moment in the group: choose what a <b>good group member</b> does. Good choices add a goose to your V and carry you forward; poor ones bring a headwind. First to the winter lake wins. Stuck? Pass to the other flock.</p>
+ <fieldset><legend class="lab">Flocks</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Take off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1f1d1b',SEAL='#b8321f',OCHRE='#b9822a',PAPER='#f2ead9';
+const sections=[
+ {name:'Good group members',k:4,questions:[
+  ['You join a new group and think, "Nobody feels the way I do." What is that?',['A common myth','A true fact','A group rule'],'Feeling alone in a new group is common. "Nobody feels the way I do" is a myth.',0,'myth'],
+  ['How do groups develop?',['In predictable ways','Randomly, every time','Only when adults lead'],'All groups develop in predictable ways.',0,'pred'],
+  ['The flight has a goal for the weekend. What do you do?',['Contribute to the group’s goal','Work on your own goal','Wait and watch'],'Good group members contribute to the group’s goal.',0,'goal'],
+  ['A quiet cadet wants to share an idea. You…',['Make it safe for them to share','Talk over them','Laugh at the idea'],'Create a safe environment for others to share their opinions.',0,'safe'],
+  ['The task is boring and nearly done. You…',['Finish the task','Leave early','Let others finish it'],'Good group members finish the task.',0,'finish'],
+  ['In the discussion circle, who speaks?',['One person at a time','Everyone at once','The loudest cadet'],'Ground rule: only one person speaks at a time.',0,'rule1'],
+  ['You think a teammate’s idea won’t work. You…',['Disagree with the idea, not the person','Make fun of them','Stay angry at them'],'You can disagree with ideas but not with the person.',0,'rule2']],
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Fly fast.',items:[['Good group members follow the leader',true],['Showing trust in the group helps it succeed',true],['Esprit de corps means team spirit',true],['In a discussion you must answer every question',false],['You should appreciate others in the group',true],['It is fine to make fun of someone’s idea',false],['Feeling alone in a new group is rare',false]],secs:25,why:'Good group members contribute, trust, keep it safe to share, follow, finish, show esprit de corps and appreciate others.'})}]},
+ {name:'Show it',k:6,questions:[
+  ['You have no new idea in the discussion. How can you still contribute?',['Agree or disagree, or ask a question','Stay quiet','Leave the group'],'Even with no new idea, agree or disagree with others’ suggestions and ask questions.',0,'input'],
+  ['Why should you help set the team’s goals?',['You will work to meet them','The leader is too busy','So you can skip tasks'],'Cadets will work to meet the team’s goals, so they should have a say.',0,'goals'],
+  ['Team goals should match…',['The aims of the cadet organization','What is easiest','One cadet’s wishes'],'Group goals should be consistent with the aims of the cadet organization.',0,'aims'],
+  ['The turtle is safe in its shell. To move ahead it must…',['Stick its neck and feet out','Stay inside','Wait for help'],'Trying new things takes risks. To move ahead, the turtle must stick its neck out.',0,'turtle'],
+  ['Everyone else wants plan A. You think plan B is better. You…',['Say your view respectfully','Keep quiet','Refuse to help'],'Don’t be afraid to give your view, even if it differs. Deal respectfully and be willing to compromise.',0,'view'],
+  ['Why know your teammates’ strengths and weaknesses?',['So the team uses everyone at their best','To tease them','To pick favourites'],'Knowing talents and limits lets the team use all its people to best advantage.',0,'strength'],
+  ['You feel unsure of yourself. Positive self-talk means…',['Think about the things you do well','Compare yourself to others','Ignore your feelings'],'Concentrate on the things you do well and compliment yourself. It builds confidence.',0,'selftalk'],
+  ['Two teammates argue during a task. What should happen?',['Solve it fast, then let it go','Let it grow for a week','Hold a grudge'],'Resolve conflicts quickly at the lowest level. Don’t hold a grudge.',0,'conflict'],
+  ['Your team just finished the task well. You…',['Celebrate and praise each other','Go home without a word','Praise only yourself'],'Celebrate successes: everyone likes to be congratulated.',0,'celebrate']],
+  rounds:[{type:'match',make:()=>({q:'Match each moment to the habit it shows.',pairs:[['You share the work evenly','Be cooperative'],['You try a new job you have never done','Try new things'],['You give your best every time','Be motivated'],['You let the argument go once it’s solved','Resolve conflicts'],['You praise the team in front of others','Celebrate successes']],why:'Ways to display positive group dynamics.'})}]},
+ {name:'Face to face',k:3,questions:[
+  ['Your partner is speaking. You are the listener. You may…',['Show interest with body language only','Add your own story','Give advice'],'The passive partner cannot say a word, but shows keen interest with body language.',0,'listen'],
+  ['What is an open posture?',['No crossed arms or legs, no slouching','Arms crossed, leaning back','Looking at the floor'],'Open body posture: no crossing of the arms or legs and no slouching.',0,'posture'],
+  ['Who should you choose as your partner?',['Someone you don’t know well','Your best friend only','Nobody: work alone'],'Pick someone you do not know well, or would like to know better.',0,'partner'],
+  ['The ability to build trust is based on…',['Communicating openly','Keeping secrets','Never disagreeing'],'Mutual trust is based on being able to communicate openly with the team.',0,'trust'],
+  ['How long does each cadet talk about "What I like about myself"?',['Two minutes','Ten minutes','Ten seconds'],'Each cadet speaks for two minutes, then they switch. The second topic is one minute each.',0,'time']],
+  task:()=>({q:'Put the activity in order.',order:['Find a partner you don’t know well','Sit facing each other','"What I like about myself" (2 min each)','"What I don’t like about myself" (1 min each)','Debrief together'],why:'Partner, sit facing, strengths, then weaknesses, then debrief.'}),
+  rounds:[{type:'custom',make:()=>{const all=[['Nod your head',1],['Lean forward',1],['Smile',1],['Cross your arms',0],['Slouch back',0],['Say "Me too!"',0]];let picks=new Set(),list;return{q:'Your partner is talking. Pick the three things a good listener does.',why:'The listener says nothing and shows keen interest: nodding, leaning forward, smiling, with an open posture.',answer:'Nod your head, lean forward, smile',
+   mount(box,done){list=all.slice().sort(()=>random()-.5);box.style.gridTemplateColumns='1fr 1fr';const bs=list.map(([t,ok],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=t;b.dataset.n='';b.onclick=()=>{picks.has(i)?picks.delete(i):picks.size<3&&picks.add(i);draw()};return b});
+    const chk=document.createElement('button');chk.type='button';chk.className='check';chk.style.gridColumn='1 / -1';chk.textContent='Listen';
+    const draw=()=>{bs.forEach((b,i)=>{b.classList.toggle('in',picks.has(i));b.dataset.n=picks.has(i)?'✓':''});chk.disabled=picks.size<3};
+    chk.onclick=()=>{let good=0;picks.forEach(i=>good+=list[i][1]);done(good===3,good/3,good+' of 3 right')};box.replaceChildren(...bs,chk);draw()},
+   stop(){}}}}]}
+];
+const GOAL=1600,flocks=[{x:0,ok:0,fx:[]},{x:0,ok:0,fx:[]}],leaves=[];let T=0,lt=0;
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>n+' km',scoreName:'Distance',teamNames:['Flock A','Flock B'],
+ on:{answer(ok,team,gain,item,gave){const f=flocks[team];if(gave)return;f.fx.push({t:T,ok:ok||gain>0});if(ok||gain>0){f.ok=min(8,f.ok+1);if(!RM)for(let k=0;k<14;k++)leaves.push({team,t:T,a:random()*TAU,v:.5+random(),c:random()<.6?SEAL:OCHRE})}},
+  show(){fit()},end(){},menu(){flocks.forEach(f=>{f.x=0;f.ok=0;f.fx=[]})}}});
+const _b=document.getElementById('start');_b.addEventListener('click',()=>flocks.forEach(f=>{f.x=0;f.ok=0;f.fx=[]}));
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function ridge(x,seed,amp){return amp*(.55*sin(x*.9+seed)+.3*sin(x*2.3+seed*2.1)+.15*sin(x*5.1+seed*3.7))}
+function goose(x,y,s,ph,col){g.save();g.translate(x,y);const f=sin(ph);g.lineCap='round';
+ g.fillStyle='#4a443d';g.beginPath();g.ellipse(0,0,s*1.15,s*.36,0,0,TAU);g.fill();
+ g.fillStyle=INK;g.beginPath();g.ellipse(-s*1.05,0,s*.3,s*.2,0,0,TAU);g.fill();
+ g.strokeStyle=INK;g.lineWidth=s*.24;g.beginPath();g.moveTo(s*.8,-s*.08);g.quadraticCurveTo(s*1.35,-s*.25,s*1.85,-s*.2);g.stroke();
+ g.beginPath();g.ellipse(s*2,-s*.2,s*.26,s*.17,0,0,TAU);g.fill();g.fillStyle=PAPER;g.beginPath();g.ellipse(s*1.95,-s*.12,s*.1,s*.06,0,0,TAU);g.fill();
+ g.fillStyle=col;g.beginPath();g.moveTo(-s*.4,-s*.1);g.quadraticCurveTo(-s*.1,-s*(.3+1.6*f),s*.15,-s*(.1+1.75*f));g.quadraticCurveTo(s*.4,-s*(.3+.9*f),s*.45,-s*.1);g.closePath();g.fill();g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame,S=min(w,h)/100;g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+ const lead=G.teams.length?max(...G.teams.map(t=>t.score||0)):0,scroll=T*.04+lead/GOAL*3;
+ const HY=h*.78;
+ [[.12,'rgba(31,29,27,.09)',S*16,1.3,S*16],[.3,'rgba(31,29,27,.15)',S*11,4.1,S*7],[.6,'rgba(31,29,27,.24)',S*6,8.2,S*1.5]].forEach(([par,col,amp,seed,base])=>{g.fillStyle=col;g.beginPath();g.moveTo(0,HY);for(let x=0;x<=w+10;x+=8){g.lineTo(x,HY-base-abs(ridge(x/w*3+scroll*par*4,seed,amp)))}g.lineTo(w,HY);g.closePath();g.fill()});
+ const lg=g.createLinearGradient(0,HY,0,h);lg.addColorStop(0,'rgba(107,101,92,.22)');lg.addColorStop(1,'rgba(107,101,92,.05)');g.fillStyle=lg;g.fillRect(0,HY,w,h-HY);
+ g.strokeStyle='rgba(31,29,27,.16)';g.lineWidth=1;for(let k=0;k<16;k++){const y=HY+((k*37)%100)/100*(h-HY)*.9+4,x=((k*211-scroll*w*.5)%(w+200)+w+200)%(w+200)-100;g.beginPath();g.moveTo(x,y);g.lineTo(x+S*(3+(k%4)*2),y);g.stroke()}
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.52;aw=w*.45;ay=h*.1;ah=h*.62}else{ax=w*.04;aw=w*.92;ay=h*.02+qh+14;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.03-ob-14-ay)}
+  const n=G.teams.length;
+  /* paper card behind the route on a phone */if(!wide){g.fillStyle='rgba(242,234,217,.7)';g.fillRect(ax,ay,aw,ah)}
+  /* route waypoints */const x0=ax+aw*.08,x1=ax+aw*.86;const fs=max(11,min(S*1.6,15));g.font=`600 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';
+  G.teams.forEach((t,i)=>{const ly=n===2?ay+ah*(i?.72:.3):ay+ah*.5,f=flocks[i],tgt=clamp((t.score||0)/GOAL);f.x+=(tgt-f.x)*(RM?1:1-exp(-dt*1.5));
+   g.strokeStyle='rgba(31,29,27,.3)';g.setLineDash([3,7]);g.lineWidth=1.2;g.beginPath();g.moveTo(x0,ly+S*4);g.lineTo(x1,ly+S*4);g.stroke();g.setLineDash([]);
+   for(let k=0;k<=4;k++){const px=mix(x0,x1,k/4),done=f.x>=k/4-.001;g.fillStyle=done?SEAL:'rgba(242,234,217,1)';g.strokeStyle=SEAL;g.lineWidth=1.5;g.fillRect(px-S*.7,ly+S*3.3,S*1.4,S*1.4);g.strokeRect(px-S*.7,ly+S*3.3,S*1.4,S*1.4)}
+   g.textAlign='left';g.fillStyle=n===2&&G.cur===i&&G.phase==='q'?SEAL:INK;g.fillText((n===2?t.name:'Your flock').toUpperCase()+(n===2&&G.cur===i&&G.phase==='q'?' · YOUR TURN':''),x0-S*.7,ly+S*5.6);
+   g.textAlign='right';g.fillStyle=INK;g.fillText(k0(t.score),x1+S*.7,ly+S*5.6);
+   const last=f.fx[f.fx.length-1],age=last?T-last.t:9,bad=last&&!last.ok&&age<1.8,good=last&&last.ok&&age<1.4;
+   const s=clamp(min(aw/34,ah/(n===2?16:10)),5,13),lx=mix(x0,x1,f.x)+s*2,sp=s*3.6,cnt=3+f.ok;
+   for(let k=cnt-1;k>=0;k--){const side=k%2?1:-1,row=Math.ceil(k/2),gx=lx-row*sp+(bad?-s*1.2*sin(age*3):0),gy=ly+side*row*sp*.3-s*1.2+sin(T*1.6+k)*s*.25+(bad?sin(age*20+k)*s*.25:0);goose(gx,gy,s*.95,T*(good?12:6.5)+k,i?'#5a3a24':'#2b2723')}
+   if(bad){g.strokeStyle=`rgba(31,29,27,${.5*(1-age/1.8)})`;g.lineWidth=1.5;for(let k=0;k<5;k++){const yy=ly-s*3+k*s*1.2,xx=lx+s*6-((age*s*30+k*s*5)%(s*14));g.beginPath();g.moveTo(xx,yy);g.quadraticCurveTo(xx-s*2,yy-s*.6,xx-s*4,yy);g.stroke()}}
+   if(f.x>=.999){g.textAlign='right';g.font=`italic ${max(16,S*2.6)}px Georgia,serif`;g.fillStyle=SEAL;g.fillText('Winter lake!',x1+S*.7,ly-s*5.2);g.font=`600 ${fs}px "Barlow Condensed",sans-serif`}
+   for(let k=leaves.length-1;k>=0;k--){const L=leaves[k];if(L.team!==i)continue;const a=T-L.t;if(a>1.6){leaves.splice(k,1);continue}g.fillStyle=L.c;g.globalAlpha=1-a/1.6;g.beginPath();g.ellipse(lx+cos(L.a)*L.v*a*s*9,ly-s*1.2+sin(L.a)*L.v*a*s*6+a*a*s*4,s*.45,s*.2,L.a+a*3,0,TAU);g.fill();g.globalAlpha=1}
+  })}
+ requestAnimationFrame(frame)}
+function k0(n){return Math.round(n||0)+' km'}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
