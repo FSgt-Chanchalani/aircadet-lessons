@@ -115,8 +115,12 @@ const sections=[
 ];
 sections[0].task=()=>({q:'Put these parts in order from the butt to the muzzle.',order:['Butt plate','Small of the butt','Trigger guard','Barrel weight'],why:'Butt plate, small of the butt, trigger guard, then the barrel weight near the muzzle.'});
 sections[1].task=()=>({q:'Put these in order from the muzzle back to the butt.',order:['Muzzle','Front sight','Feed track','Butt plate'],why:'From the front: muzzle, front sight, feed track, then the butt plate at the back.'});
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each characteristic of the Daisy 853C to its value.",pairs:[["Calibre", "0.177 (4.5 mm)"], ["Muzzle velocity", "150.8 m per second"], ["Weight", "2.5 kg"], ["Length", "97.8 cm"], ["Action", "Single pump pneumatic, straight pull-bolt"]],why:"These are the characteristics from the lesson."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Red showing on the safety catch means ready to fire", true], ["The bolt must be open to fire", false], ["The pump handle is left partially open for safe rifle status", true], ["The Military Police treat the air rifle as a firearm", true], ["The front sight is a globe sight", true], ["It loads one pellet at a time or with a 5-pellet clip", true], ["The trigger guard is at the muzzle", false], ["Keep the bolt closed when the rifle is out of the case and not firing", false]],secs:25,why:"Review of the parts and characteristics."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(clamp(n/FULL)*100)+'%',scoreName:'Drawing',teamNames:['Team 1','Team 2'],
- on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(it){cur=it.task?null:it.q[3]||null;fit()},end(){cur=null},menu(){cur=null}}});
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(it){cur=(it.task||!it.q)?null:it.q[3]||null;fit()},end(){cur=null},menu(){cur=null}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const FULL=1300;let cur=null,T=0;const fx=[],shown=[0,0];
 /* ---------- the rifle drawing (same geometry as the lesson) ---------- */

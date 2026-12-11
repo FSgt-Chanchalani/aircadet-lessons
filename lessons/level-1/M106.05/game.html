@@ -112,6 +112,10 @@ const sections=[
 sections[1].task=()=>({q:'Put range day in order.',order:['Range briefing','Air rifle handling test','Marksmanship familiarization (firing)','Wash your hands'],why:'Briefing, handling test, firing, then wash your hands.'});
 sections[0].task=()=>({q:'Put ACTS in order.',order:['Assume every firearm is loaded','Control the muzzle direction at all times','Trigger finger off the trigger and out of the guard','See that the firearm is unloaded: prove it safe'],why:'A, C, T, S.'});
 let T=0;const marks=[[],[]];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each part of the range briefing to what it covers.",pairs:[["Range layout", "Danger areas, facilities, ways in and out"], ["Course of fire", "Type, distance, targets, rounds, scoring"], ["Relays", "How many, which one, when"], ["First aid and emergencies", "First aid point, first aider, emergency plan"], ["Personal hygiene", "Wash your hands after ammo or rifles"]],why:"The range briefing comes before any firing."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["You must pass the handling test before firing pellets", true], ["The RSO normally gives the range briefing", true], ["You can skip the briefing if you fired last week", false], ["No red showing means the safety catch is ON", true], ["ACTS: Assume every firearm is loaded", true], ["Washing hands is only needed if they look dirty", false], ["The briefing ends with your questions", true]],secs:25,why:"Briefing, handling test, firing, wash hands."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:10,wrong:0,taskPts:20,unit:n=>max(0,n)+' points',scoreName:'Total',teamNames:['Shooter A','Shooter B'],
  on:{answer(ok,team,gain,item,gave){if(gave)return;marks[team].push({v:ok?(item&&item.task?20:10):0,ok,t:T})},show(){fit()},end(){},menu(){marks[0]=[];marks[1]=[]}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

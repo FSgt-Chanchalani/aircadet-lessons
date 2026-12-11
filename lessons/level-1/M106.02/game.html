@@ -122,6 +122,22 @@ sections[0].task=()=>({q:'Put the first four steps for removing a rifle from its
 sections[1].task=()=>({q:'Put the individual safety precautions in order.',order:['Bolt open fully to the rear','Safety catch ON','Pump lever partially open','Safety rod in the barrel'],why:'Bolt fully to the rear, safety catch ON, pump lever partially open, safety rod in the barrel.'});
 const STEP=100,LIGHTS=['SAFETY CATCH ON','BOLT TO REAR','PUMP PARTLY OPEN','ROD IN BARREL','CASE ARROW SAFE','MUZZLE DOWN-RANGE','FINGER OFF TRIGGER','GLASSES ON','CARRY VERTICAL','ASSUME LOADED','PROVE IT SAFE','HANDS WASHED'],N=LIGHTS.length;
 let T=0,cur=null;const fx=[],shown=[0,0],lit=[0,0],litAt=[[],[]];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each rifle status to what you check.",pairs:[["In the case", "Bolt forward, action not cocked"], ["On the firing line", "Safety ON, bolt to the rear, pump partly open"], ["Off the firing line", "Safety rod in the barrel, seen in the feed track"], ["Safety catch ON", "Pushed right, no red"], ["Safety catch OFF", "Pushed left, red showing"]],why:"Safe rifle status changes with where the rifle is."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Treat the air rifle as if it is loaded", true], ["It's fine to point an empty rifle at a friend", false], ["Carry the rifle vertically to and from the firing point", true], ["Rest your finger on the trigger while walking", false], ["Wear safety glasses or goggles", true], ["Wash your hands after every practice", true], ["The arrow on the case shows the direction of the rifle inside", true], ["Take the safety rod out before you reach the firing line", false]],secs:25,why:"The safety rod comes out once you are on the firing line."})}]);
+sections[sections.length-1].rounds.push({type:'custom',make:()=>{let iv,st={bolt:Math.random()<.5?'fwd':'rear',safety:Math.random()<.5?'OFF':'ON',pump:['closed','open'][Math.floor(Math.random()*2)],rod:'out'};if(st.bolt==='rear'&&st.safety==='ON')st.safety='OFF';
+ const need={bolt:'rear',safety:'ON',pump:'partly open',rod:'in barrel'},cyc={bolt:['fwd','rear'],safety:['ON','OFF'],pump:['closed','partly open','open'],rod:['out','in barrel']},lab={bolt:'Bolt',safety:'Safety catch',pump:'Pump lever',rod:'Safety rod'};
+ return {q:'Real time: make this rifle safe. Individual safety precautions, 20 seconds.',why:'Bolt open fully to the rear, safety catch ON, pump lever partially open, safety rod in the barrel.',answer:'Bolt to the rear, safety ON, pump partly open, rod in the barrel',
+ stop(){clearInterval(iv)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t0=performance.now(),secs=20,btn={};
+  const info=document.createElement('div');info.className='piece';info.style.gridColumn='1 / -1';info.dataset.n='!';info.textContent='Tap each part until it is in safe rifle status.';
+  Object.keys(cyc).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{const c=cyc[k];st[k]=c[(c.indexOf(st[k])+1)%c.length];draw()};btn[k]=b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Rifle is safe';go.style.gridColumn='1 / -1';
+  const draw=()=>{Object.keys(btn).forEach(k=>{btn[k].textContent=lab[k]+': '+st[k];btn[k].dataset.n=st[k]===need[k]?'✓':'';btn[k].classList.toggle('in',st[k]===need[k])})};
+  go.onclick=()=>{const n=Object.keys(need).filter(k=>st[k]===need[k]).length;clearInterval(iv);done(n===4,n/4*(n===4?Math.max(.6,1-(performance.now()-t0)/1000/secs*.4):1))};
+  iv=setInterval(()=>{const left=Math.max(0,secs-(performance.now()-t0)/1000);info.textContent=Math.ceil(left)+' s left. Tap each part until it is in safe rifle status.';if(left<=0){clearInterval(iv);const n=Object.keys(need).filter(k=>st[k]===need[k]).length;done(n===4,n/4)}},200);
+  box.replaceChildren(info,...Object.values(btn),go);draw()}}}});
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>Math.min(N,Math.max(0,floor(n/STEP)))+' of '+N+' green',scoreName:'Lights',teamNames:['Panel A','Panel B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){lit[0]=lit[1]=0;litAt[0]=[];litAt[1]=[]}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

@@ -122,6 +122,10 @@ sections[1].task=()=>({q:'Put the boot polishing steps in order.',order:['Clean 
 sections[0].task=()=>({q:'Put the wedge rules together, from the head up.',order:['Wedge on the right side of the head','Crease point in the centre of the forehead','Front edge 2.5 cm above the right eyebrow','Two air force buttons in the front holes'],why:'Right side, crease centred, 2.5 cm above the eyebrow, two buttons.'});
 const ITEMS=['Trousers','Boots','Shirt','Tie','Jacket','Jacket belt','Nametag','Shoulder badges','Wedge'],N=ITEMS.length,STEP=100;
 let T=0;const fx=[],at=[[],[]];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each uniform rule to its measurement.",pairs:[["Wedge front edge above the right eyebrow", "2.5 cm"], ["Most extra jacket belt left of the buckle", "8 cm"], ["Shoulder badge top below the shoulder seam", "2 cm"], ["Nametag length", "6.3 cm"], ["Longest taper-trimmed hair", "15 cm"]],why:"Measurements from the dress instructions."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["The wedge sits on the right side of the head", true], ["The nametag shows your full name", false], ["Boots are laced side to side", true], ["Shoulder flashes also go on the short sleeve shirt", false], ["Carry a briefcase in your left hand", true], ["Jacket sleeves have a sharp crease", false], ["Grey wool socks go with boots", true], ["Mirrored sunglasses are allowed in uniform", false]],secs:25,why:"Wear and care of the uniform."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' pieces',scoreName:'Pieces',teamNames:['Form A','Form B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){at[0]=[];at[1]=[]}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
@@ -144,7 +148,7 @@ function stand(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(N,max(0,floor
  g.fillStyle='#f6efe0';g.fillRect(x,y,ww,hh);g.strokeStyle=active?RED:INK;g.lineWidth=active?3:1.5;g.strokeRect(x,y,ww,hh);
  g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?RED:INK;g.fillText((label+(active?'  ·  under inspection':'')).toUpperCase(),x+10,y+8);
  g.textAlign='right';g.fillStyle=n===N?RED:INK;g.fillText(n===N?'PASSED INSPECTION':n+' / '+N,x+ww-10,y+8);
- const H=min(hh-36,ww*.9);form(x+ww*.3,y+28,H,n,b);
+ const H=max(30,min(hh-36,ww*.9));form(x+ww*.3,y+28,H,n,b);
  /* checklist */const fs=max(10,min(14,(hh-40)/N*.7));ITEMS.forEach((it,i)=>{const yy=y+32+i*((hh-44)/N);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(x+ww*.58,yy,fs,fs);if(i<n){g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.moveTo(x+ww*.58+2,yy+fs*.5);g.lineTo(x+ww*.58+fs*.4,yy+fs-2);g.lineTo(x+ww*.58+fs+2,yy-2);g.stroke()}
   g.font=`600 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='top';g.fillStyle=i<n?INK:'#9c917e';g.fillText(it.toUpperCase(),x+ww*.58+fs+8,yy)});
  if(fault){const k=T-f.t;g.save();g.translate(x+ww*.3+20,y+hh*.45);g.rotate(-.15+sin(k*10)*.04*(1-k/1.6));g.fillStyle=RED;g.fillRect(-36,-14,72,28);g.fillStyle='#fff';g.font='700 18px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('FAULT',0,1);g.restore()}}

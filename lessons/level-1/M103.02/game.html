@@ -121,6 +121,10 @@ const sections=[
   task:()=>({q:'Put the letters of SMART in order.',order:['Specific','Measurable','Attainable','Realistic','Timely'],why:'SMART: specific, measurable, attainable, realistic, timely.'})}
 ];
 const TOP=1500;
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each SMART letter to its meaning.",pairs:[["Specific", "Say exactly what you want"], ["Measurable", "How often, how long, how you'll track it"], ["Attainable", "People and things that can help"], ["Realistic", "Can you really do it?"], ["Timely", "A start date and a finish date"]],why:"SMART: Specific, Measurable, Attainable, Realistic, Timely."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["A goal is an aim you work toward", true], ["Short-term goals can lead to long-term goals", true], ["A SMART goal has no finish date", false], ["Measurable means you can track progress", true], ["If a goal is too big, make it smaller", true], ["Realistic means as hard as possible", false], ["Running 2 km in two months can be a step toward 5 km", true]],secs:25,why:"Goals are aims you work toward; SMART goals are specific, measurable, attainable, realistic and timely."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:100,wrong:-50,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Height',teamNames:['Red team','Blue team'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

@@ -122,6 +122,40 @@ sections[2].task=()=>({q:'Put the loading steps in order.',order:['Pick up the r
 sections[1].task=()=>({q:'Put the firing steps in order.',order:['Safety catch OFF on the command','Aim at the target','Squeeze the trigger','Safety ON, open bolt, pump lever partly open','Lay the rifle down'],why:'Safety OFF, aim, squeeze; when done, safety ON, bolt open, pump partly open; lay it down.'});
 const STEP=100;let T=0;const holes=[[],[]],seen=[0,0],fx=[];
 function rnd(seed){const x=sin(seed*127.1+311.7)*43758.5453;return x-floor(x)}
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each part of the body to the prone position rule.",pairs:[["Spine", "Straight"], ["Left leg", "Parallel with the spine"], ["Right foot", "Turned out to the right"], ["Butt plate", "In the hollow of the right shoulder"], ["Eye", "5 to 15 cm from the rear sight"]],why:"These are the prone position, holding and aiming rules."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Pump only once per shot", true], ["Pause 3 seconds with the pump handle fully extended", true], ["Put the safety OFF while you load", false], ["Sight alignment is eye, rear sight and front sight", true], ["The line of white is light around the front sight tube", true], ["Grip the fore end tightly with your left hand", false], ["When unloading, move the bolt forward without a pellet", true], ["On the shoulder, the muzzle points behind you", false]],secs:25,why:"Dry fire review of loading, firing and unloading."})}]);
+sections[sections.length-1].rounds.push({type:'custom',make:()=>{let iv,raf,dead=false;
+ const LOAD=['Pick up the rifle (left hand)','Safety catch ON','Pump: hold 3 seconds','Close the pump handle','Load the pellet','Close the bolt'];
+ return {q:'Real time: “Relay, load, commence firing.” Load in order, then aim and fire.',why:'Pick up, safety ON, pump and hold 3 seconds, close the pump, load, close the bolt; then safety OFF, aim, squeeze.',answer:'Load in order, safety OFF, aim, squeeze',
+ stop(){dead=true;clearInterval(iv);cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';let step=0,errs=0,phase='load',hold=0,holdT=0;const t0=performance.now(),secs=45;
+  const info=document.createElement('div');info.className='piece';info.style.gridColumn='1 / -1';info.dataset.n='RSO';
+  const btns=LOAD.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.dataset.i=i;return b});
+  const order=btns.slice().sort(()=>Math.random()-.5);
+  const flash=m=>{info.textContent=m;info.classList.add('no');setTimeout(()=>info.classList.remove('no'),500)};
+  btns.forEach((b,i)=>{
+   if(i===2){b.onpointerdown=e=>{if(phase!=='load')return;if(step!==2){errs++;flash('Cease fire! Wrong order.');return}hold=performance.now();holdT=0};
+    const up=()=>{if(!hold)return;const d=(performance.now()-hold)/1000;hold=0;if(d>=3){b.classList.add('in');b.dataset.n='✓';step=3;info.textContent='Pump handle closed next.'}else{errs++;flash('Hold the pump for the full 3 seconds.');b.textContent=LOAD[2]}};
+    b.onpointerup=up;b.onpointerleave=up}
+   else b.onclick=()=>{if(phase!=='load')return;if(i!==step){errs++;flash('Cease fire! Wrong order.');return}b.classList.add('in');b.dataset.n='✓';step++;info.textContent=step<LOAD.length?'Good. Next step.':'Loaded. Safety OFF, aim, squeeze.';if(step===LOAD.length)fire()}});
+  const cv=document.createElement('canvas');cv.style.gridColumn='1 / -1';cv.style.width='100%';cv.style.height='190px';cv.style.display='none';cv.style.touchAction='none';
+  const sq=document.createElement('button');sq.type='button';sq.className='check';sq.textContent='Safety OFF';sq.style.gridColumn='1 / -1';sq.style.display='none';
+  let off=false,wx=0,wy=0;
+  function fire(){phase='fire';btns.forEach(b=>b.style.display='none');cv.style.display='block';sq.style.display='';const g=cv.getContext('2d');
+   const draw=t=>{if(dead)return;const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}g.setTransform(d,0,0,d,0,0);
+    g.fillStyle='#e9e6dc';g.fillRect(0,0,W,H);const k=t/1000;wx=Math.sin(k*1.3)*.5+Math.sin(k*2.9)*.35;wy=Math.cos(k*1.7)*.45+Math.sin(k*3.7)*.3;
+    const R=H*.42,cx=W/2,cy=H/2;g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='#f6f3ea';g.fillRect(0,0,W,H);
+    const bx=cx+wx*R*.55,by=cy+wy*R*.55;g.fillStyle='#111';g.beginPath();g.arc(bx,by,R*.26,0,7);g.fill();g.restore();
+    g.lineWidth=R*.13;g.strokeStyle='#222';g.beginPath();g.arc(cx,cy,R*.62,0,7);g.stroke();g.lineWidth=R*.2;g.strokeStyle='#555';g.beginPath();g.arc(cx,cy,R+R*.1,0,7);g.stroke();
+    g.font='700 13px system-ui';g.fillStyle='#111';g.textAlign='left';g.fillText(off?'SAFETY OFF: squeeze when the bull is centred':'Safety is ON',8,18);raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw)}
+  sq.onclick=()=>{if(phase!=='fire')return;if(!off){off=true;sq.textContent='Squeeze the trigger';info.textContent='Aim: bull centred in the front sight, then squeeze.';return}
+   phase='done';const dist=Math.hypot(wx,wy)*.55,ring=Math.max(0,Math.min(10,Math.round(10-dist*10)));cancelAnimationFrame(raf);clearInterval(iv);
+   const time=(performance.now()-t0)/1000,frac=Math.max(.1,Math.min(1,ring/10-errs*.1-Math.max(0,time-25)/100));info.textContent='Shot scored '+ring+'. Mistakes: '+errs+'.';setTimeout(()=>done(ring>=7&&errs<=1,frac,'Shot scored '+ring+', mistakes '+errs),700)};
+  iv=setInterval(()=>{const left=Math.max(0,secs-(performance.now()-t0)/1000);if(phase==='load')info.textContent=info.classList.contains('no')?info.textContent:Math.ceil(left)+' s. Step '+(step+1)+' of 6: tap the next step'+(step===2?' (press and HOLD for 3 s)':'')+'.';
+   if(left<=0&&phase!=='done'){phase='done';cancelAnimationFrame(raf);clearInterval(iv);done(false,step/12,'Out of time at step '+(step+1)+' of 6')}},250);
+  box.replaceChildren(info,...order,cv,sq)}}}});
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>max(0,n)+' pts',scoreName:'Score',teamNames:['Lane 1','Lane 2'],
  on:{answer(ok,team,gain,item,gave){if(gave)return;const n=holes[team].length+1,a=rnd(n*7+team*31)*TAU,r=ok?rnd(n*13+team)*.38:.62+rnd(n*3+team*5)*.3;holes[team].push({a,r,ok,t:T});fx.push({t:T,team,ok})},show(){fit()},end(){},menu(){holes[0]=[];holes[1]=[]}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
@@ -132,7 +166,7 @@ function plate(x,y,ww,hh,team,label,active){g.fillStyle='#141311';g.fillRect(x,y
  g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?'#cf2a1f':'#f1ece0';g.fillText((label+(active?'  ·  on the firing point':'')).toUpperCase(),x+10,y+8);
  g.textAlign='right';g.fillStyle='#f1ece0';g.fillText(Math.round(seen[team])+' PTS',x+ww-10,y+8);
  /* target card */
- const R=min(ww*.3,(hh-40)*.42),cx=wide?x+ww*.36:x+ww*.3,cy=y+hh/2+8;
+ const R=min(ww*.3,(hh-40)*.36),cx=wide?x+ww*.36:x+ww*.3,cy=y+hh/2+8;
  g.fillStyle='#f1ece0';g.fillRect(cx-R*1.2,cy-R*1.2,R*2.4,R*2.4);
  for(let i=5;i>=1;i--){g.beginPath();g.arc(cx,cy,R*i/5,0,TAU);g.fillStyle=i<=3?'#141311':'#f1ece0';g.fill();g.strokeStyle=i<=3?'#f1ece0':'#141311';g.lineWidth=1;g.stroke()}
  const hs=holes[team],f=fx.filter(e=>e.team===team).pop();

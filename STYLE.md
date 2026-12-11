@@ -109,3 +109,11 @@ Question bank: at least 12 questions, covering every teaching point, all from th
 ## 6. Quality check before publishing
 
 Run `python3 tools/check.py <ID>`. It opens the slides and game in a headless browser at desktop and phone sizes, steps through every slide, starts both game modes, tests pass and steal, checks the plan's minutes, and fails on any console error. Fix everything it reports. Then look at the screenshots it saves in `/tmp/check/<ID>/` and fix anything that overlaps, is cut off, or is hard to read.
+
+## Game variety
+
+Every game mixes round types, not only three-choice questions. Use TeamGame's `rounds` on a section:
+- `match`: 4 or 5 pairs to match up (terms to meanings, commands to actions, ranks to badges, rules to measurements).
+- `rapid`: 6 to 8 true/false statements in 25 seconds.
+- `custom`: a real-time challenge where the lesson is a skill, set in the lesson's world (examples: M106.02 make the rifle safe, M106.03 load in order, hold the pump, aim and fire, M108.01 react to words of command). `mount(box, done)` builds it inside #task with the game's own .piece, .opt and .check classes; call `done(ok, fraction, message)`.
+All content still comes only from the guide. Show-answer and pass must still work for every round.

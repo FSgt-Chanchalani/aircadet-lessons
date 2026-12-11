@@ -116,6 +116,10 @@ const sections=[
   ['Which is NOT part of a successful team?',['Gossip and backstabbing','Communication','A common goal'],'Teams need trust, not gossip or behaviour aimed at making someone look bad.',0,'c5']],
   task:()=>({q:'Put the Human Knot in order.',order:['Stand in a circle','Right hand: take a hand across','Left hand: the same','Untangle without letting go'],why:'Circle, right hands, left hands, then untangle without letting go.'})}
 ];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each part of a successful team to what it looks like.",pairs:[["Communication", "Sharing information both ways"], ["Cooperation and support", "Helping each other get it done"], ["Common goal", "Everyone working toward the same aim"], ["Esprit de corps", "Pride and belonging"]],why:"A successful team has communication, cooperation and support, a common goal and esprit de corps."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Teamwork includes everyone for a better outcome", true], ["Teamwork makes tasks harder", false], ["Esprit de corps means pride and belonging", true], ["A successful team needs a common goal", true], ["Teambuilding activities build communication", true], ["Good teams don't need to talk", false]],secs:25,why:"Teamwork includes everyone, makes tasks easier and builds communication."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:100,wrong:0,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Gold','Cyan'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()}}});
 function fit(){const r=document.documentElement.style;r.setProperty('--oh',(document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight)+'px');r.setProperty('--qh',document.getElementById('qb').offsetHeight+'px')}addEventListener('resize',fit);

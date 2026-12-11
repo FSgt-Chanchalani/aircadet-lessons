@@ -113,6 +113,20 @@ const sections=[
 sections[1].task=()=>({q:'Put these in the order you would hear them.',order:['ATTEN—TION','STAND AT EASE','STAND—EASY','SQUAD (back to stand at ease)'],why:'Attention, stand at ease, stand easy, then SQUAD brings you back to stand at ease.'});
 sections[0].task=()=>({q:'Put the attention points in order, from the feet up.',order:['Heels together and in line','Feet turned out at 30 degrees','Shoulders level, square to the front','Head erect, eyes steady'],why:'Heels, feet, shoulders, head.'});
 const N=8,STEP=100;let T=0;const fx=[],at=[[],[]];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each word of command to the action.",pairs:[["STAND AT EASE BY NUMBERS, SQUAD—ONE", "Bend the left knee"], ["STAND—EASY", "Close hands, arms to attention, relax"], ["SQUAD (at stand easy)", "Back to stand at ease"], ["ATTEN—TION (from stand at ease)", "Both movements at once, timing ONE"]],why:"Words of command for the three positions."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["At attention the feet are turned out at 30 degrees", true], ["At stand at ease the heels are 25 cm apart", true], ["At stand at ease the thumbs are hooked together", false], ["Stand easy can be ordered from attention", false], ["At stand easy you may talk", false], ["At attention the thumbs line up with the trouser seam", true], ["Coming to attention, the foot goes down toe first, then heel", true]],secs:25,why:"Attention, stand at ease and stand easy."})}]);
+sections[sections.length-1].rounds.push({type:'custom',make:()=>{let tm,dead=false;
+ return {q:'Real time: listen for the word of command and tap the right position, fast.',why:'ATTEN—TION, STAND AT EASE, STAND—EASY (only from stand at ease), SQUAD (back to stand at ease).',answer:'Attention / Stand at ease / Stand easy, on each command',
+ stop(){dead=true;clearTimeout(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr';const seq=[];let cur='att';for(let i=0;i<7;i++){const opts=cur==='att'?[['STAND AT EASE','ease']]:cur==='ease'?[['ATTEN—TION','att'],['STAND—EASY','easy']]:[['SQUAD','ease']];const o=opts[Math.floor(Math.random()*opts.length)];seq.push(o);cur=o[1]}
+  let n=0,good=0;const cmd=document.createElement('div');cmd.className='piece';cmd.style.gridColumn='1 / -1';cmd.style.fontSize='1.4em';cmd.style.minHeight='80px';cmd.dataset.n='📣';
+  const names={att:'Attention',ease:'Stand at ease',easy:'Stand easy'},bs={};['att','ease','easy'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=names[k];b.dataset.n=k==='att'?'1':k==='ease'?'2':'3';b.onclick=()=>pick(k);bs[k]=b});
+  const say=t=>{try{const u=new SpeechSynthesisUtterance(t.replace('—',' '));u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  const next=()=>{if(dead)return;if(n>=seq.length){done(good>=5,good/seq.length,good+' of '+seq.length+' commands right');return}cmd.textContent=seq[n][0];say(seq[n][0]);Object.values(bs).forEach(b=>b.classList.remove('ok','no'));clearTimeout(tm);tm=setTimeout(()=>{n++;next()},3000)};
+  const pick=k=>{if(n>=seq.length)return;const ok=k===seq[n][1];if(ok)good++;bs[k].classList.add(ok?'ok':'no');clearTimeout(tm);n++;setTimeout(next,450)};
+  box.replaceChildren(cmd,bs.att,bs.ease,bs.easy);setTimeout(next,600)}}}});
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' at attention',scoreName:'Cadets',teamNames:['Squad 1','Squad 2'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){at[0]=[];at[1]=[]}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

@@ -158,6 +158,10 @@ sections[0].task=()=>({q:'Put these cadet ranks in order, lowest first.',order:[
 sections[1].task=()=>({q:'Put these officer ranks in order, lowest first.',order:['Officer Cadet','Second Lieutenant','Captain','Major','Colonel'],why:'OCdt, 2Lt, Capt, Maj, Col.'});
 const CAD=['AC','LAC','CPL','FCPL','SGT','FSGT','WO2','WO1'],CADN=['Air Cadet','Leading Air Cadet','Corporal','Flight Corporal','Sergeant','Flight Sergeant','WO Second Class','WO First Class'],TOP=CAD.length-1,STEP=100;
 let T=0;const fx=[],seen=[0,0],at=[0,0];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each cadet rank to its badge.",pairs:[["Leading Air Cadet", "A propeller"], ["Corporal", "Two chevrons"], ["Sergeant", "Three chevrons"], ["Flight Sergeant", "Three chevrons and a crown"], ["Warrant Officer Second Class", "A crown in a wreath"]],why:"Cadet rank badges from LAC to WO II."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["A Captain wears two thick braids", true], ["An Officer Cadet wears one thick braid", false], ["A Lieutenant wears one thick and one thin braid", true], ["A Major wears three thick braids", false], ["A Colonel wears four thick braids", true], ["A General has four maple leaves in a diamond", true], ["WO I is the highest cadet rank", true], ["An Air Cadet wears one chevron", false]],secs:25,why:"Officer braid and general officer maple leaves."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>CADN[min(TOP,max(0,floor(n/STEP)))],scoreName:'Rank',teamNames:['Candidate A','Candidate B'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){seen[0]=seen[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

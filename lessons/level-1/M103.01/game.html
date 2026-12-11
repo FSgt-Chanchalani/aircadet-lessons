@@ -121,6 +121,10 @@ const sections=[
 const PHR=[[['Respect the','leader and','other team','members'],['Admit','mistakes and','learn from','experience']],[['Accept other','team members','for who','they are'],['Know','the job','and be','prepared'],['Communicate','clearly','with','others']]];
 sections.forEach((s,l)=>s.task=()=>{const p=PHR[l][Math.floor(Math.random()*PHR[l].length)];return{q:'Unscramble this responsibility. Tap the pieces in order.',order:p,why:'It is one of the nine responsibilities of a follower in a team.'}});
 const COURSE=1400; /* metres to the finish */
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each responsibility to what it means.",pairs:[["Respect", "Respect the leader and what teammates think"], ["Cooperate", "Together you get more done"], ["Admit mistakes", "Learn from experience"], ["Accept criticism", "Use ideas to do better"], ["Assume responsibility", "Take on the jobs the leader gives you"]],why:"These are five of a follower's responsibilities."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Being honest builds trust in a team", true], ["A good follower ignores the team's goal", false], ["Communication means speaking and listening", true], ["You should hide your mistakes from the team", false], ["Accept team members for who they are", true], ["Constructive criticism should be ignored", false], ["Knowing the job means being organized and prepared", true], ["Only the leader needs to know the goal", false]],secs:25,why:"A good follower is honest, communicates both ways, owns mistakes and knows the goal."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Yellow crew','Blue crew'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:performance.now()/1000,ok,team})},show(){},end(){}}});
 

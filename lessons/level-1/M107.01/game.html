@@ -118,6 +118,10 @@ sections[0].task=()=>({q:'Put these POs in number order.',order:['Citizenship (1
 const STOPS=['Social Relations','Citizenship','Community Service','Leadership','Fitness','Activities','Marksmanship','Cadet Knowledge','Drill','CF Fam','Radio','Aviation','Aerospace','Terminal'];
 const NS=STOPS.length-1,STEP=100,TC=['#e2231a','#0067b1'];
 let T=0;const pos=[0,0],fx=[];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each PO number to its subject.",pairs:[["101", "Citizenship"], ["103", "Leadership"], ["106", "Air Rifle Marksmanship"], ["108", "Drill and Ceremonial"], ["190", "Aircrew Survival"]],why:"Each subject area is a performance objective with a number."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["PO stands for performance objective", true], ["Band can be optional training", true], ["Aircrew Survival includes an overnight exercise", true], ["Radio Communication teaches the phonetic alphabet", true], ["Leadership is PO 108", false], ["You build a model rocket in Aerospace", true], ["Optional training replaces mandatory training", false]],secs:25,why:"Level One has seventeen POs plus optional training."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(NS,max(0,floor(n/STEP)))+' of '+NS+' stations',scoreName:'Stations',teamNames:['Red line','Blue line'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

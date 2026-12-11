@@ -113,6 +113,10 @@ const sections=[
 sections[1].task=()=>({q:'Put these in the order they open, earliest summer first.',order:['Basic Aviation (year 2)','Glider Pilot Scholarship (year 3)','Power Pilot Scholarship (year 4)','International Air Cadet Exchange (year 5)'],why:'Year 2, year 3, year 4, year 5.'});
 const STOPS=[['Greenwood',44.98,-64.92],['Bagotville',48.33,-70.99],['Trenton',44.10,-77.58],['Penhold',52.13,-113.87],['Albert Head',48.39,-123.48],['Whitehorse',60.72,-135.06]],N=STOPS.length,STEP=100;
 let T=0;const fx=[],pos=[0,0];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each course to the first summer you can take it.",pairs:[["General Training", "The summer after Level One"], ["Basic Survival", "Summer of year 2"], ["Glider Pilot Scholarship", "Summer of year 3"], ["Oshkosh Trip", "Summer of year 4"], ["International Air Cadet Exchange", "Summer of year 5"]],why:"From the official guide. Check this year's list with your squadron."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["GT is two weeks long", true], ["Whitehorse is a GT location", true], ["Power Pilot Scholarship is three weeks", false], ["Most basic courses are three weeks", true], ["Drill is common training shared with sea and army cadets", false], ["GT includes an aircrew survival exercise", true]],secs:25,why:"GT and summer program areas."})}]);
+/*ROUNDS*/
 TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' centres',scoreName:'Centres',teamNames:['Bus 1','Bus 2'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);

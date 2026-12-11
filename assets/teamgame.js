@@ -9,7 +9,10 @@
      #fb (hidden) with h2, p and a button
      #end (hidden) with h1, p#sum, .res, #mw containing ul#miss, buttons #again and #prac
    TeamGame.init({
-     sections: [{name, k, questions: [[question, [right, wrong, wrong], why, pic?, topic?], ...], task?: () => ({q, order: [...], why})}],
+     sections: [{name, k, questions: [[question, [right, wrong, wrong], why, pic?, topic?], ...], task?: () => ({q, order: [...], why}),
+       rounds?: [{type: 'match', make: () => ({q, pairs: [[left, right], ...], why})},
+                 {type: 'rapid', make: () => ({q, items: [[statement, true|false], ...], secs, why})},
+                 {type: 'custom', make: () => ({q, why, answer, mount(box, done) {...; done(ok, fractionOfPoints)}, stop()})}]}],
      right: 100, wrong: -40, taskPts: 150, start: 0,
      unit: n => n + ' m', scoreName: 'Distance', teamNames: ['Team 1', 'Team 2'],
      on: {show(item, team), answer(ok, team, gain, item, gave), pass(from, to), end(teams), menu()}
@@ -30,6 +33,7 @@
       const take = q => { if (got.length >= want || got.includes(q) || (q[4] && used.has(q[4]))) return; got.push(q); if (q[4]) used.add(q[4]) };
       pics.slice(0, needPics).forEach(take); pool.forEach(take);
       sh(got).forEach(q => out.push({ l, q })); if (s.task) out.push({ l, task: 1 });
+      (s.rounds || []).forEach((r, ri) => { const at = Math.floor(Math.random() * (out.length + 1)); out.splice(Math.max(1, at), 0, { l, round: ri }) });
     });
     return out;
   }
@@ -46,13 +50,15 @@
   function show(st = null) {
     if (!(window._acl && window._acl())) return;
     G.item = items[ix]; G.steal = st; G.cur = G.teams.indexOf(who()); seq = []; $('#fb').hidden = true;
-    const it = G.item, t = who(), task = !!it.task; if (task && st === null) it.d = C.sections[it.l].task();
+    if (G.item.d && G.item.d.stop) try { G.item.d.stop() } catch (e) {}
+    const it = G.item, t = who(), rnd = it.round !== undefined, task = !!it.task || rnd; if (it.task && st === null) it.d = C.sections[it.l].task(); if (rnd) { const R = C.sections[it.l].rounds[it.round]; it.type = R.type; it.d = R.make() }
     $('#qb h2').textContent = task ? it.d.q : it.q[0];
-    const w = $('#qb .who'); if (w) { w.textContent = [npl > 1 ? t.name : '', G.steal !== null ? 'Steal: right scores, wrong costs nothing' : '', task ? 'Task' : ''].filter(Boolean).join(' · '); w.hidden = !w.textContent }
+    const w = $('#qb .who'); if (w) { w.textContent = [npl > 1 ? t.name : '', G.steal !== null ? 'Steal: right scores, wrong costs nothing' : '', rnd ? ({ match: 'Match up', rapid: 'Rapid fire', custom: 'Challenge' }[it.type] || 'Task') : task ? 'Task' : ''].filter(Boolean).join(' · '); w.hidden = !w.textContent }
     const pb = $('#pass'); pb.hidden = false; pb.disabled = false; pb.textContent = npl > 1 && G.steal === null ? 'Pass to ' + G.teams[(ix + 1) % npl].name : 'Show answer';
-    const tm = $('#tm'); if (tm) tm.hidden = task || !G.limit;
+    const tm = $('#tm'); if (tm) tm.hidden = rnd ? it.type !== 'rapid' : (task || !G.limit);
     const o = $('#opts'), k = $('#task'); o.hidden = task; k.hidden = !task;
-    if (task) {
+    k.style.gridTemplateColumns = '';
+    if (rnd) { round(it, k) } else if (task) {
       const chk = document.createElement('button'); chk.type = 'button'; chk.className = 'check'; chk.textContent = 'Check';
       const btns = sh(it.d.order.map((s, i) => i)).map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'piece'; b.textContent = it.d.order[i]; b.dataset.i = i;
         b.onclick = () => { if (G.phase !== 'q') return; const p = seq.indexOf(i); p < 0 ? seq.push(i) : seq.splice(p, 1); draw() }; return b });
@@ -64,16 +70,45 @@
     }
     G.phase = 'q'; tStart = performance.now() / 1000; G.left = G.limit; scores(); on('show', it, G.cur);
   }
-  function answer(ok, gave, btn) {
-    if (G.phase !== 'q') return; G.phase = 'fb'; const t = who(), it = G.item, task = !!it.task;
-    const gain = ok ? (task ? (C.taskPts || 150) : (C.right || 100)) : (gave || G.steal !== null) ? 0 : (C.wrong || 0);
+  function mkBtn(cls, text) { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; return b }
+  function round(it, k) {
+    const d = it.d;
+    if (it.type === 'match') {
+      const L = d.pairs.map((p, i) => i), R = sh(L), pick = {}; let sel = null;
+      k.style.gridTemplateColumns = '1fr 1fr';
+      const lb = L.map(i => { const b = mkBtn('piece mL', d.pairs[i][0]); b.dataset.n = String.fromCharCode(65 + i); b.onclick = () => { if (G.phase !== 'q') return; sel = i; draw() }; return b });
+      const rb = R.map(i => { const b = mkBtn('piece mR', d.pairs[i][1]); b.dataset.i = i; b.onclick = () => { if (G.phase !== 'q' || sel === null) return; Object.keys(pick).forEach(x => { if (pick[x] === sel) delete pick[x] }); pick[i] = sel; sel = null; draw() }; return b });
+      const chk = mkBtn('check', 'Check'); chk.style.gridColumn = '1 / -1';
+      const draw = () => { lb.forEach((b, i) => b.classList.toggle('in', i === sel || Object.values(pick).includes(i))); rb.forEach(b => { const v = pick[b.dataset.i]; b.dataset.n = v === undefined ? '' : String.fromCharCode(65 + v); b.classList.toggle('in', v !== undefined) }); chk.disabled = Object.keys(pick).length < L.length };
+      chk.onclick = () => { const right = L.filter(i => pick[i] === i).length; answer(right === L.length, false, null, right / L.length) };
+      const rows = []; for (let i = 0; i < L.length; i++) rows.push(lb[i], rb[i]); k.replaceChildren(...rows, chk); draw();
+    } else if (it.type === 'rapid') {
+      const list = sh(d.items), secs = d.secs || 25; let n = 0, good = 0, t0 = performance.now();
+      const st = document.createElement('div'); st.className = 'piece rapid'; st.style.gridColumn = '1 / -1'; st.style.minHeight = '84px'; st.style.fontSize = '1.15em';
+      const tb = mkBtn('opt', 'True'), fb = mkBtn('opt', 'False'); tb.dataset.n = 'T'; fb.dataset.n = 'F'; k.style.gridTemplateColumns = '1fr 1fr';
+      const score = document.createElement('div'); score.className = 'piece'; score.style.gridColumn = '1 / -1'; score.dataset.n = '✓';
+      const nxt = () => { if (n >= list.length) return end(); st.textContent = list[n][0]; st.dataset.n = n + 1; score.textContent = good + ' right so far'; };
+      const pickA = v => { if (G.phase !== 'q') return; const ok = list[n][1] === v; if (ok) good++; const b = v ? tb : fb; b.classList.add(ok ? 'ok' : 'no'); setTimeout(() => b.classList.remove('ok', 'no'), 250); n++; nxt() };
+      tb.onclick = () => pickA(true); fb.onclick = () => pickA(false);
+      const end = () => { clearInterval(d._iv); if (G.phase !== 'q') return; d._res = good + ' of ' + list.length; answer(good >= Math.ceil(list.length * .6), false, null, good / list.length) };
+      d._iv = setInterval(() => { const left = Math.max(0, secs - (performance.now() - t0) / 1000), bar = $('#tm b'); if (bar) bar.style.transform = `scaleX(${left / secs})`; if (left <= 0) end() }, 100);
+      d.stop = () => clearInterval(d._iv); d.answerText = list.map(x => x[0] + ' (' + (x[1] ? 'true' : 'false') + ')').join('; ');
+      k.replaceChildren(st, tb, fb, score); nxt(); G._keys = e => { if (e.key === 't' || e.key === 'T' || e.key === '1') pickA(true); if (e.key === 'f' || e.key === 'F' || e.key === '2') pickA(false) };
+    } else if (it.type === 'custom') {
+      k.style.gridTemplateColumns = ''; k.replaceChildren(); d.mount(k, (ok, frac, msg) => { if (G.phase === 'q') { d._msg = msg; answer(ok, false, null, frac) } });
+    }
+  }
+  function answer(ok, gave, btn, frac) {
+    if (G.phase !== 'q') return; G.phase = 'fb'; G._keys = null; const t = who(), it = G.item, rnd = it.round !== undefined, task = !!it.task || rnd; if (it.d && it.d.stop) try { it.d.stop() } catch (e) {}
+    const full = task ? (C.taskPts || 150) : (C.right || 100), part = rnd && frac !== undefined && !gave ? Math.round(full * frac / 10) * 10 : null;
+    const gain = part !== null && part > 0 ? part : ok ? full : (gave || G.steal !== null) ? 0 : (C.wrong || 0);
     const a0 = t.score; t.score = Math.max(0, t.score + gain); t.n++; if (ok) t.ok++; it.res = ok;
     $('#pass').hidden = true; document.querySelectorAll('#opts .opt').forEach((b, i) => { b.disabled = true; if (opts[i] === 0) b.classList.add('ok'); else if (b === btn) b.classList.add('no') });
     document.querySelectorAll('#task button').forEach(b => b.disabled = true);
     const f = $('#fb'); f.classList.toggle('bad', !ok);
-    f.querySelector('h2').textContent = gave ? 'Answer shown' : ok ? (G.steal !== null ? 'Stolen! +' : 'Correct, +') + fmt(t.score - a0) : (t.score !== a0 ? 'Not quite, −' + fmt(a0 - t.score) : 'Not quite, nothing lost');
-    const right = task ? it.d.order.join(' → ') : it.q[1][0];
-    f.querySelector('p').textContent = (ok ? '' : 'Answer: ' + right + '. ') + (task ? it.d.why : it.q[2]);
+    f.querySelector('h2').textContent = gave ? 'Answer shown' : (!ok && t.score > a0) ? 'Partly right, +' + fmt(t.score - a0) : ok ? (G.steal !== null ? 'Stolen! +' : 'Correct, +') + fmt(t.score - a0) : (t.score !== a0 ? 'Not quite, −' + fmt(a0 - t.score) : 'Not quite, nothing lost');
+    const right = rnd ? (it.type === 'match' ? it.d.pairs.map(p => p[0] + ' = ' + p[1]).join('; ') : it.type === 'rapid' ? (it.d._res ? 'You got ' + it.d._res + '. ' : '') + it.d.answerText : ((it.d._msg ? it.d._msg + '. ' : '') + (it.d.answer || ''))) : task ? it.d.order.join(' → ') : it.q[1][0];
+    f.querySelector('p').textContent = (ok && !(rnd && it.type === 'rapid') ? '' : (rnd ? '' : 'Answer: ') + right + (right ? '. ' : '')) + (task ? (it.d.why || '') : it.q[2]);
     f.querySelector('button').textContent = ix + 1 < items.length ? 'Next' : 'See results';
     f.hidden = false; scores(); on('answer', ok, G.cur, t.score - a0, it, !!gave); f.querySelector('button').focus({ preventScroll: true });
   }
@@ -86,19 +121,20 @@
     $('#sum').textContent = npl > 1 ? G.teams.map(t => `${t.name}: ${fmt(t.score)}, ${t.ok} of ${t.n} correct`).join('. ') + '.' : `${ok} of ${items.length} correct.`;
     $('#end .res').replaceChildren(...C.sections.map((s, l) => { const its = items.filter(i => i.l === l); if (!its.length) return ''; const k = its.filter(i => i.res).length, d = document.createElement('div'); d.innerHTML = '<span></span><i><b></b></i><span></span>'; d.children[0].textContent = s.name; d.querySelector('b').style.width = k / its.length * 100 + '%'; d.children[2].textContent = k + '/' + its.length; return d }).filter(Boolean));
     const miss = items.filter(i => !i.res); $('#mw').hidden = $('#prac').hidden = !miss.length;
-    $('#miss').replaceChildren(...miss.map(i => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = i.task ? i.d.q : i.q[0]; li.append(b, i.task ? i.d.order.join(' → ') + '. ' + i.d.why : i.q[1][0] + '. ' + i.q[2]); return li }));
+    $('#miss').replaceChildren(...miss.map(i => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = (i.task || i.round !== undefined) ? i.d.q : i.q[0]; li.append(b, i.round !== undefined ? (i.d.why || '') : i.task ? i.d.order.join(' → ') + '. ' + i.d.why : i.q[1][0] + '. ' + i.q[2]); return li }));
     on('end', G.teams); $('#again').focus({ preventScroll: true });
   }
-  G.tick = function () { if (G.phase === 'q' && G.limit && !G.item.task) { G.left = Math.max(0, G.limit - (performance.now() / 1000 - tStart)); const b = $('#tm b'); if (b) b.style.transform = `scaleX(${G.left / G.limit})`; if (G.left <= 0) answer(false) } };
+  G.tick = function () { if (G.phase === 'q' && G.limit && !G.item.task && G.item.round === undefined) { G.left = Math.max(0, G.limit - (performance.now() / 1000 - tStart)); const b = $('#tm b'); if (b) b.style.transform = `scaleX(${G.left / G.limit})`; if (G.left <= 0) answer(false) } };
   G.init = function (cfg) {
     C = cfg; $('#menu').addEventListener('submit', e => { e.preventDefault(); begin() });
     $('#pass').onclick = pass; $('#fb button').onclick = next;
     $('#again').onclick = () => { $('#end').hidden = true; $('#menu').hidden = false; G.phase = 'menu'; on('menu') };
-    $('#prac').onclick = () => begin(sh(items.filter(i => !i.res).map(i => i.task ? { l: i.l, task: 1 } : { l: i.l, q: i.q })));
+    $('#prac').onclick = () => begin(sh(items.filter(i => !i.res).map(i => i.round !== undefined ? { l: i.l, round: i.round } : i.task ? { l: i.l, task: 1 } : { l: i.l, q: i.q })));
     addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (G.phase === 'q' && G._keys) { G._keys(e); return }
       if (G.phase === 'q' && (e.key === 'p' || e.key === 'P')) pass();
-      else if (G.phase === 'q' && !G.item.task && '123'.includes(e.key) && e.key) { const b = document.querySelectorAll('#opts .opt')[+e.key - 1]; b && b.click() }
+      else if (G.phase === 'q' && !G.item.task && G.item.round === undefined && '123'.includes(e.key) && e.key) { const b = document.querySelectorAll('#opts .opt')[+e.key - 1]; b && b.click() }
     });
     timer = setInterval(G.tick, 100);
   };
