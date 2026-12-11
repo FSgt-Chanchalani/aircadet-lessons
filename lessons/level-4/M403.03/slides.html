@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lift-off: Motivate Team Members</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.03, motivate team members. A rocket launch from the pad to orbit: extrinsic motivators are side boosters that burn bright and fall away (a short-term boost), intrinsic motivation is the main engine that takes time to light but keeps burning, team rockets follow the leader's example, and seven kinds of praise are the mission calls on the way up to orbit.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a launch director on the mission net: calm, confident, building excitement.
+   IDEA: motivation is what lifts a team. Outside rewards are boosters: a big push that burns out. Inside motivation is the main engine: slow to light, but it keeps you climbing. The deck is one flight, from the pad to orbit.
+   PICTURE: a rocket on the pad, steam, countdown, lift-off; the camera rides with it as the sky darkens from blue to black, clouds stream past, the side boosters flare and drop away, the main engine settles into a steady flame, small team rockets rise up after it, mission calls light up for each kind of praise, and it reaches orbit above the curve of the Earth.
+   COLOUR and TYPE: sky blue to space black, white rocket with launch orange, flame yellow, mission-screen green. Barlow Condensed for mission labels and readouts, Barlow for sentences.
+   LAYOUT: the mission notes on the left over a dark band; the rocket on the right; an altitude readout and mission clock top right. Navigation is a row of small altitude marks. */
+:root{--space:#05070f;--sky:#3d7fc4;--white:#f4f6fa;--orange:#ff6b2c;--flame:#ffd23f;--green:#4fe39a;--mute:#9aa6b8}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--space);color:var(--white);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(37vw,600px);display:flex;flex-direction:column;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .55s .2s,transform .55s .2s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--flame)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(62px,min(8.6vw,14vh),144px);text-transform:uppercase}h2{font-size:clamp(32px,min(3.7vw,6.5vh),60px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+.col p.qt{font:italic 600 clamp(24px,min(2.8vw,5vh),44px)/1.2 Barlow,sans-serif;border-left:4px solid var(--orange);padding-left:.6em}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.32em;width:.75em;height:.75em;border:2px solid var(--mute)}
+.ls li.in::before{background:var(--green);border-color:var(--green);box-shadow:0 0 10px var(--green)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid rgba(244,246,250,.3);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--flame)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:var(--green)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--flame);font-size:1.08em}
+#alt{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:6px;z-index:5;align-items:flex-end}
+#alt button{appearance:none;width:8px;border:0;padding:0;background:#2a3346;cursor:pointer}
+#alt button.done{background:var(--white)}#alt button.cur{background:var(--orange)}
+#alt button:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#alt{bottom:2.6vh;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-a="0"><div class="col"><p class="k">EO M403.03 · 60 min</p><h1>Lift-off</h1><p>How a team leader <b>motivates</b> the team.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-a="0"><div class="col"><p class="k">Countdown</p><h2>Why it matters</h2><p>Motivation is the <b>key ingredient</b> for success in cadets.</p><p>Your job: help the team <b>reach goals</b>, learn new skills, and feel <b>appreciated</b>.</p></div></section>
+
+<section class="slide" data-id="act" data-a="3" data-steps="3"><div class="col"><p class="k">Part 1 · Activity · 20 min</p><h2>Two kinds of fuel</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Group A: <b>extrinsic</b>. Group B: <b>intrinsic</b>. Read the handout, list examples on a flip chart.</li>
+ <li data-s="2">Pair up, one from each group. Explain yours; your partner <b>paraphrases</b>.</li>
+ <li data-s="3"><b>Swap</b> handouts.</li></ul></div></section>
+<section class="slide" data-id="ext" data-a="14" data-steps="2"><div class="col"><p class="k">Part 1 · Extrinsic motivators</p><h2>Boosters: from outside</h2><p>Rewards: <b>grades, badges, trophies</b>.</p><ul class="ls" data-steps="2"><li data-s="1"><strong>Advantage</strong>People work hard, even on a dull task.</li><li data-s="2"><strong>Disadvantage</strong>Only a <b>short-term</b> boost.</li></ul></div></section>
+<section class="slide" data-id="int" data-a="30" data-steps="2"><div class="col"><p class="k">Part 1 · Intrinsic motivators</p><h2>The main engine: from inside</h2><p>Satisfaction from the <b>task itself</b>. No reward needed.</p><ul class="ls" data-steps="2"><li data-s="1"><strong>Advantage</strong>It keeps going on its own.</li><li data-s="2"><strong>Disadvantage</strong>It <b>takes time</b> to develop.</li></ul></div></section>
+
+<section class="slide" data-id="quote" data-a="44"><div class="col"><p class="k">Part 2 · Why encourage intrinsic motivation · 5 min</p><p class="qt">"Leaders do things right, and they do the right things."</p><p class="s" style="margin-top:1em">Reflect: which kind of motivation should your team use?</p></div></section>
+<section class="slide" data-id="ex" data-a="58" data-steps="2"><div class="col"><p class="k">Part 2 · Lead by example</p><h2>They'll follow your flight path</h2><ul class="ls" data-steps="2"><li data-s="1">Wear your uniform right because it's <b>right</b>, not for a reward.</li><li data-s="2">Your team sees it, and <b>imitates</b> you.</li></ul><p class="s" style="margin-top:1em">Ask: other examples you've seen?</p></div></section>
+<section class="slide" data-id="q1" data-a="66"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">Why do intrinsically motivated leaders finish tasks?</span><div class="ans" data-s="1"><span>They believe the tasks are <b>worth doing</b>.</span></div></li>
+ <li><span class="q">What happens when a leader shows intrinsic motivation?</span><div class="ans" data-s="2"><span>The team sees it as something to <b>imitate</b>.</span></div></li>
+ <li><span class="q">An example?</span><div class="ans" data-s="3"><span>Answers will vary.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="when" data-a="80"><div class="col"><p class="k">Part 3 · When and how · 25 min</p><h2>Every opportunity</h2><p>Motivate at <b>every opportunity</b>.</p><p>Your best tool: <b>praise</b>, before, during and after a task. In front of others when you can.</p></div></section>
+<section class="slide" data-id="how" data-a="90" data-steps="7" data-go="1"><div class="col"><p class="k">Part 3 · Praise, call by call</p><ul class="ls" data-steps="7">
+ <li data-s="1"><b>Effort</b> and perseverance</li>
+ <li data-s="2">Using <b>different strategies</b></li>
+ <li data-s="3"><b>Improvement</b></li>
+ <li data-s="4">Learning something <b>new</b></li>
+ <li data-s="5"><b>Finishing</b> the task</li>
+ <li data-s="6"><b>Thank</b> each member</li>
+ <li data-s="7">Give the <b>credit to the team</b></li></ul></div></section>
+<section class="slide" data-id="talk" data-a="110"><div class="col"><p class="k">Part 3 · Group discussion</p><h2>Mission debrief</h2><p class="s">Circle up. One speaker at a time. You can pass.</p><ul class="ls"><li>When could a leader <b>praise</b>? What might they say?</li><li>When were <b>you</b> praised? How did it feel?</li><li>Why is praise such a strong <b>motivator</b>?</li></ul></div></section>
+<section class="slide" data-id="end" data-a="140"><div class="col"><p class="k">Orbit</p><h2>Keep them climbing</h2><p>Motivate your team to <b>reach goals</b>, learn <b>new skills</b>, and feel <b>appreciated</b>.</p></div></section>
+
+<nav id="alt" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const ORANGE='#ff6b2c',FLAME='#ffd23f',GREEN='#4fe39a',WHITE='#f4f6fa',MUTE='#9aa6b8';
+const CALLS=['EFFORT','STRATEGY','IMPROVEMENT','NEW SKILL','TASK COMPLETE','THANK YOU','TEAM CREDIT'];
+let T=0,lt=0,A=0,last=-1,stepT=0,lastStep=-1,boost=1,bSep=-1,core=0,team=0,tilt=0;
+const clouds=[...Array(26)].map((_,i)=>({a:2+i*1.6+random()*1.2,x:random(),s:.6+random()*.9}));
+const stars=[...Array(220)].map(()=>({x:random(),y:random(),m:random()}));
+const puffs=[];const debris=[];
+function sky(a){const t=clamp(a/100);const top=[mix(110,4,t),mix(170,7,t),mix(225,18,clamp(t*1.1))],bot=[mix(190,12,t),mix(220,20,t),mix(245,40,t)];const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,`rgb(${top.map(v=>v|0)})`);gr.addColorStop(1,`rgb(${bot.map(v=>v|0)})`);return gr}
+function rocket(x,y,s,o){g.save();g.translate(x,y);g.rotate(o.tilt);
+ const fl=(len,wd,cx)=>{const L=len*(1+.15*sin(T*40+cx)+.1*sin(T*23));const gr=g.createLinearGradient(0,0,0,L);gr.addColorStop(0,'#fff6c8');gr.addColorStop(.3,FLAME);gr.addColorStop(1,'rgba(255,107,44,0)');g.fillStyle=gr;g.beginPath();g.moveTo(cx-wd,0);g.quadraticCurveTo(cx,L*1.1,cx+wd,0);g.closePath();g.fill()};
+ /* boosters */if(o.boost>0&&o.sep<4){g.globalAlpha=clamp(1-o.sep/4);[-1,1].forEach(sd=>{const bx=sd*s*1.15,by=o.sep>0?o.sep*s*8:0,br=o.sep>0?sd*o.sep*.8:0;g.save();g.translate(bx+sd*(o.sep>0?o.sep*s*1.5:0),by);g.rotate(br);if(o.bflame>0){g.save();g.translate(0,s*4.2);fl(s*4*o.bflame,s*.4,0);g.restore()}
+  g.fillStyle='#d8dde6';g.fillRect(-s*.42,-s*2.6,s*.84,s*6.8);g.fillStyle=ORANGE;g.fillRect(-s*.42,-s*.6,s*.84,s*.4);g.beginPath();g.moveTo(-s*.42,-s*2.6);g.lineTo(0,-s*3.6);g.lineTo(s*.42,-s*2.6);g.closePath();g.fillStyle='#c4cad5';g.fill();g.restore()});g.globalAlpha=1}
+ /* core flame */if(o.core>0){g.save();g.translate(0,s*4.6);fl(s*6*o.core,s*.55*o.core+.01,0);g.restore()}
+ /* body */g.fillStyle=WHITE;g.fillRect(-s*.7,-s*4,s*1.4,s*8.4);g.fillStyle='#cfd5df';g.fillRect(s*.2,-s*4,s*.5,s*8.4);g.fillStyle=ORANGE;g.fillRect(-s*.7,s*1.5,s*1.4,s*.5);g.fillRect(-s*.7,-s*2.2,s*1.4,s*.25);
+ g.fillStyle=WHITE;g.beginPath();g.moveTo(-s*.7,-s*4);g.quadraticCurveTo(-s*.6,-s*6.2,0,-s*7);g.quadraticCurveTo(s*.6,-s*6.2,s*.7,-s*4);g.closePath();g.fill();
+ g.fillStyle='#1a2236';g.beginPath();g.arc(0,-s*3,s*.32,0,TAU);g.fill();g.strokeStyle='#cfd5df';g.lineWidth=2;g.stroke();
+ g.fillStyle=ORANGE;[-1,1].forEach(sd=>{g.beginPath();g.moveTo(sd*s*.7,s*2.6);g.lineTo(sd*s*1.5,s*4.5);g.lineTo(sd*s*.7,s*4.4);g.closePath();g.fill()});
+ g.fillStyle='#2a3140';g.beginPath();g.moveTo(-s*.5,s*4.4);g.lineTo(s*.5,s*4.4);g.lineTo(s*.65,s*4.9);g.lineTo(-s*.65,s*4.9);g.closePath();g.fill();g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,E=T-Deck.t0;
+ const tA=+d.a+(id==='how'?st*2.5:0);const prevA=A;A+=(tA-A)*(RM?1:1-exp(-dt*.8));const vel=(A-prevA)/max(dt,.001);
+ const i=Deck.i,ix=k=>ids.indexOf(k);
+ /* booster life: attached and idle until the activity; flaring on "extrinsic"; burnt out and dropped from "intrinsic" on */
+ const bfl=i<ix('act')?0:i===ix('act')?.7:i===ix('ext')?1.2:0;const sepT=i>=ix('int')?1:0;bSep+=((sepT?1:0)*60-max(bSep,0))*(RM?1:1-exp(-dt*.35));if(!sepT)bSep=-1;
+ const coreT=i<ix('act')?(id==='why'?.15+.1*sin(T*8):0):i===ix('ext')?.35:i===ix('int')?(st>=2?clamp((T-stepT)*.4)*1:.55):1;core+=(coreT-core)*(RM?1:1-exp(-dt*2));
+ team+=((i>=ix('ex')&&(id!=='ex'||st>=1)?1:0)-team)*(RM?1:1-exp(-dt*.7));tilt+=((id==='end'?1.15:0)-tilt)*(RM?1:1-exp(-dt*.6));
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=sky(A);g.fillRect(0,0,w,h);
+ const S=min(w,h)/100,RX=wide?w*.72:w*.5,RY=wide?h*.5:h*.24,PX=6*S;/* px per km */
+ /* stars fade in as the sky darkens */const sa=clamp((A-45)/50);if(sa>0)stars.forEach(s=>{g.fillStyle=`rgba(255,255,255,${sa*(.3+.7*s.m)*(.7+.3*sin(T*2+s.x*50))})`;g.fillRect(s.x*w,s.y*h,1.4,1.4)});
+ /* Earth curve at orbit */const ek=clamp((A-100)/40);if(ek>0){const r=w*2.2,cy=h*1.02+r-ek*h*.28;const gr=g.createRadialGradient(w*.6,cy,r*.98,w*.6,cy,r*1.03);gr.addColorStop(0,'#2d74c4');gr.addColorStop(.6,'rgba(110,190,255,.8)');gr.addColorStop(1,'rgba(110,190,255,0)');g.fillStyle=gr;g.beginPath();g.arc(w*.6,cy,r*1.03,0,TAU);g.fill();g.fillStyle='#1d5aa0';g.beginPath();g.arc(w*.6,cy,r,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.25)';for(let k=0;k<8;k++){g.beginPath();g.ellipse(w*(.2+k*.12)+sin(T*.1+k)*20,cy-r+h*.02+(k%3)*8,40,6,0,0,TAU);g.fill()}}
+ /* ground, pad and tower */const gy=RY+S*5+A*PX;if(gy<h+50){g.fillStyle='#3d5a3a';g.fillRect(0,gy,w,h);g.fillStyle='#6e7787';g.fillRect(RX-S*9,gy-S*1,S*18,S*1.2);g.strokeStyle='#8a93a3';g.lineWidth=2;const tx=RX-S*6;g.beginPath();g.moveTo(tx,gy-S);g.lineTo(tx,gy-S*16);g.moveTo(tx-S*1.4,gy-S);g.lineTo(tx-S*1.4,gy-S*16);for(let k=0;k<15;k+=1.5){g.moveTo(tx-S*1.4,gy-S-k*S);g.lineTo(tx,gy-S*2.5-k*S)}g.stroke();
+  if(A<1.5&&id!=='title'||A<.3){for(let k=0;k<2;k++)puffs.push({x:RX+(random()-.5)*S*6,y:gy-S*1.5,vx:(random()-.5)*S*12,vy:-random()*S*4,r:S*(1+random()*2),t:T})}}
+ /* countdown */if(id==='why'){const c=10-floor(E%11);g.font=`800 ${S*9}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.18)';g.textAlign='center';g.textBaseline='middle';g.fillText(c>0?String(c):'LIFT-OFF',RX,RY-S*22)}
+ /* clouds stream past */clouds.forEach(c=>{const y=RY-(c.a*10-A)*PX*1.0;if(y<-80||y>h+80)return;const x=((c.x*1.4-.2)*w);g.fillStyle=`rgba(255,255,255,${.6*clamp(1-A/70)})`;for(let k=0;k<4;k++){g.beginPath();g.ellipse(x+k*S*4*c.s,y+sin(k)*S,S*5*c.s,S*2*c.s,0,0,TAU);g.fill()}});
+ /* speed lines when climbing fast */if(vel>1.2&&!RM){g.strokeStyle=`rgba(255,255,255,${clamp((vel-1.2)/8)*.5})`;g.lineWidth=1.5;for(let k=0;k<14;k++){const x=(k*137+T*0)%w,y=((k*91+T*vel*40)%(h+200))-100;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+S*6);g.stroke()}}
+ /* exhaust smoke */const emit=core>.2||bfl>0;if(emit&&!RM)for(let k=0;k<3;k++)puffs.push({x:RX+(random()-.5)*S*1.5,y:RY+S*9,vx:(random()-.5)*S*5,vy:S*(8+random()*10)+vel*PX*.6,r:S*(.6+random()),t:T});
+ for(let k=puffs.length-1;k>=0;k--){const p=puffs[k],age=T-p.t;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*S*2.5;if(age>2.4||p.y>h+50){puffs.splice(k,1);continue}g.fillStyle=`rgba(235,238,245,${.4*(1-age/2.4)*clamp(1-A/90)+.05})`;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}
+ /* team rockets follow the leader's path */if(team>.02){[[-1,.7],[1,.55],[-.4,.4]].forEach(([dx,sc],k)=>{const tx=RX+dx*S*14,ty=RY+S*(24+k*6)*(1+(1-team)*2)+sin(T*1.5+k)*S;g.globalAlpha=clamp(team*1.4);rocket(tx,ty,S*sc,{tilt:tilt,boost:0,core:.8,sep:0,bflame:0});g.globalAlpha=1})}
+ /* the leader's rocket */const shake=(A<2&&id!=='title'&&id!=='why')||vel>3?sin(T*60)*S*.15:0;rocket(RX+shake,RY,S*2.1,{tilt,boost:1,bflame:bfl,core,sep:bSep>0?bSep/60*6:0});
+ if(bSep>0&&bSep<40&&id==='int'&&st===0){g.font=`700 ${max(14,S*2.4)}px "Barlow Condensed",sans-serif`;g.fillStyle=FLAME;g.textAlign='center';g.fillText('BOOSTERS BURNT OUT',RX,RY+S*30)}
+ /* mission panel: altitude and clock */const px=w-S*26-12,py=S*3+40;g.fillStyle='rgba(5,10,20,.6)';g.fillRect(px-S*6,py,S*32,S*11);g.strokeStyle='rgba(79,227,154,.5)';g.lineWidth=1;g.strokeRect(px-S*6+.5,py+.5,S*32-1,S*11-1);
+ g.font=`600 ${max(11,S*1.5)}px "Barlow Condensed",sans-serif`;g.fillStyle=MUTE;g.textAlign='left';g.textBaseline='top';g.fillText('ALTITUDE',px-S*4.5,py+S*1.2);g.fillText('ENGINE',px+S*11,py+S*1.2);
+ g.font=`700 ${max(18,S*4)}px "Barlow Condensed",sans-serif`;g.fillStyle=GREEN;g.fillText((A).toFixed(1)+' KM',px-S*4.5,py+S*3.6);g.fillStyle=core>.7?GREEN:core>.1?FLAME:MUTE;g.fillText(core>.7?'STEADY':core>.1?'IGNITING':'OFF',px+S*11,py+S*3.6);
+ /* praise calls light up like mission GO calls */if(d.go){const cx=wide?w*.9:w*.5,cy0=wide?h*.3:h*.05,ch=S*3.4;CALLS.forEach((c,k)=>{const on=k<st,cur=k===st-1,y=cy0+k*ch*1.15;if(!wide)return;g.fillStyle=on?(cur?'rgba(79,227,154,.25)':'rgba(79,227,154,.1)'):'rgba(255,255,255,.04)';g.fillRect(cx-S*9,y,S*18,ch);g.strokeStyle=on?GREEN:'rgba(255,255,255,.15)';g.strokeRect(cx-S*9+.5,y+.5,S*18-1,ch-1);g.font=`700 ${max(12,ch*.42)}px "Barlow Condensed",sans-serif`;g.fillStyle=on?GREEN:MUTE;g.textAlign='left';g.textBaseline='middle';g.fillText(c,cx-S*8,y+ch/2);g.textAlign='right';g.fillText(on?'GO':'—',cx+S*8,y+ch/2)})}
+ /* shade behind the notes */if(wide){const sg=g.createLinearGradient(0,0,w*.46,0);sg.addColorStop(0,'rgba(5,7,15,.55)');sg.addColorStop(1,'rgba(5,7,15,0)');g.fillStyle=sg;g.fillRect(0,0,w*.46,h)}else{const sg=g.createLinearGradient(0,h*.4,0,h*.6);sg.addColorStop(0,'rgba(5,7,15,0)');sg.addColorStop(1,'rgba(5,7,15,.85)');g.fillStyle=sg;g.fillRect(0,h*.4,w,h*.6)}
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('alt');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.style.height=(6+i*1.6)+'px';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

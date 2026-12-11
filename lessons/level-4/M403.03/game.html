@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Control</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M403.03, motivating team members. Teams are flight directors; each question is a call to the crew, and right calls fire their rocket up a stage toward orbit. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the flight director on the loop: crisp, calm, rising excitement.
+   IDEA: the lesson's launch. Each team is a flight director with its own rocket; every question is a call you make to your crew, and the rocket answers it.
+   PICTURE: two rockets side by side under a sky that darkens to space with altitude marks up the side. A good call fires the engine and climbs a stage; a bad call makes it sputter and sink. Eight stages reach orbit.
+   COLOUR and TYPE: sky blue to space black, white rockets with launch orange, flame yellow, mission-screen green. Barlow Condensed for mission labels, Barlow for questions.
+   LAYOUT: the call and the choices on the left on a mission screen; the rockets on the right; on a phone the rockets sit between them. */
+:root{--panel:#0d1424;--inset:#070b16;--txt:#f4f6fa;--eng:#9aa6b8;--ok:#4fe39a;--amb:#ffd23f;--no:#ff6b2c;--edge:#f4f6fa}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid rgba(79,227,154,.45);background:rgba(7,11,22,.92)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#0c0d0f;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#5ff09a}.go:disabled{background:#2a3550;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#16203a;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#16203a;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#0b1120;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#16203a;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#0b1120}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#16203a;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#0c0d0f;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#2a3550;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#16203a}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M403.03 · Review game</p>
+ <h1>Mission Control</h1>
+ <p>You're the flight director. Every question is a moment in the mission: make the <b>call</b> that motivates your crew. A good call fires your engine up a stage; a bad call makes it sputter. First to orbit, eight stages up, wins. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Rockets</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per call</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Go for launch</button>
+ <small>Tap a call, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Launch again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const ORANGE='#ff6b2c',FLAME='#ffd23f',GREEN='#4fe39a',WHITE='#f4f6fa';
+const sections=[
+ {name:'Two kinds of fuel',k:5,questions:[
+  ['A cadet works hard only to win the trophy. What fuels them?',['Extrinsic motivation','Intrinsic motivation','Neither'],'Extrinsic motivators come from outside: rewards like trophies, badges and grades.',0,'f1'],
+  ['A cadet shines their boots because they take pride in it. What fuels them?',['Intrinsic motivation','Extrinsic motivation','A reward'],'Intrinsic motivation comes from inside: satisfaction from the task itself.',0,'f2'],
+  ['The downside of extrinsic rewards?',['Only a short-term boost','They take years to develop','They never work'],'Extrinsic rewards produce short-term results and a brief boost in morale.',0,'f3'],
+  ['The downside of intrinsic motivation?',['It takes time to develop','It only lasts a day','It costs money'],'Intrinsic motivation is learned and takes time to develop.',0,'f4'],
+  ['The plus side of extrinsic rewards?',['People work hard even on dull tasks','They last forever','No effort is needed'],'Extrinsically motivated people may work hard even with little interest in the task.',0,'f5'],
+  ['Over time, people fuelled only by rewards…',['Are only satisfied when rewarded','Stop needing rewards','Become leaders'],'Over time, extrinsically motivated people are only satisfied when they receive a reward.',0,'f6']]},
+ {name:'Lead by example',k:3,questions:[
+  ['Why does a team leader wear the uniform correctly?',['Because it’s the right thing to do','For a reward','Only for inspections'],'A leader takes pride in the uniform without needing an outside reward.',0,'e1'],
+  ['Your team sees you motivated from within. They may…',['Start to imitate it','Lose interest','Ask for prizes'],'Team members see it as an attribute to imitate.',0,'e2'],
+  ['"Leaders do things right, and…"',['"they do the right things."','"they get rewards."','"they give orders."'],'Leaders do things right, and they do the right things.',0,'e3'],
+  ['Why do intrinsically motivated leaders finish tasks?',['They believe the tasks are worth it','They fear punishment','For points'],'They believe the goals and tasks are worth accomplishing.',0,'e4']]},
+ {name:'Praise on the mission',k:6,questions:[
+  ['A cadet has kept at a hard knot for 20 minutes. Your call:',['“Great perseverance. Keep going!”','“Hurry up.”','Say nothing'],'Praise effort and perseverance during a task.',0,'p1'],
+  ['A team member found a clever new way to set up the room.',['Praise the new strategy','Tell them to do it the old way','Ignore it'],'Praise the use of different strategies: creative thinking is a leadership tool.',0,'p2'],
+  ['Your flight’s drill is sharper than last week.',['Praise the improvement','Say it’s still not perfect','Wait until it’s perfect'],'Praise improvement when a task is done better than before.',0,'p3'],
+  ['The CO congratulates you on the team’s great work.',['Give the credit to the team','Take the credit','Say nothing'],'Give credit to the team; it boosts morale.',0,'p4'],
+  ['When should a team leader motivate the team?',['At every opportunity','Only at the end','Only when asked'],'In Level Four, motivate team members at every opportunity.',0,'p5'],
+  ['Where is praise most powerful?',['In front of others','In private only','In writing only'],'Praise in front of others when possible; it makes team members feel valued.',0,'p6'],
+  ['A cadet just learned to read a map.',['Encourage the new skill','Say it’s easy','Move on'],'Encourage team members when they learn something new.',0,'p7']]}
+];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Extrinsic? True or false. Go fast.',items:[['A trophy is an extrinsic motivator',true],['Pride in a job well done is extrinsic',false],['A badge is an extrinsic motivator',true],['Enjoying the task itself is intrinsic',true],['Intrinsic motivation needs a physical reward',false],['Grades are an extrinsic motivator',true],['Extrinsic rewards give a long-lasting boost',false]],secs:25,why:'Extrinsic motivators come from outside; intrinsic from inside.'})}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each moment to the praise it deserves.',pairs:[['Kept trying for an hour','Effort and perseverance'],['Did it faster than last time','Improvement'],['Tried a clever new way','Different strategies'],['The team finished the job','Completion and team credit']],why:'Ways team leaders praise.'})}];
+const STG=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0],puffs=[];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(STG,max(0,floor(n/STEP)))+' of '+STG+' stages',scoreName:'Altitude',teamNames:['Rocket A','Rocket B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function rocket(x,y,s,fl,col){g.save();g.translate(x,y);if(fl>0){const L=s*6*fl*(1+.15*sin(T*40));const gr=g.createLinearGradient(0,s*4.6,0,s*4.6+L);gr.addColorStop(0,'#fff6c8');gr.addColorStop(.3,FLAME);gr.addColorStop(1,'rgba(255,107,44,0)');g.fillStyle=gr;g.beginPath();g.moveTo(-s*.5,s*4.6);g.quadraticCurveTo(0,s*4.6+L*1.1,s*.5,s*4.6);g.fill()}
+ g.fillStyle=WHITE;g.fillRect(-s*.7,-s*4,s*1.4,s*8.4);g.fillStyle='#cfd5df';g.fillRect(s*.2,-s*4,s*.5,s*8.4);g.fillStyle=col;g.fillRect(-s*.7,s*1.5,s*1.4,s*.5);g.fillStyle=WHITE;g.beginPath();g.moveTo(-s*.7,-s*4);g.quadraticCurveTo(-s*.6,-s*6.2,0,-s*7);g.quadraticCurveTo(s*.6,-s*6.2,s*.7,-s*4);g.fill();g.fillStyle=col;[-1,1].forEach(sd=>{g.beginPath();g.moveTo(sd*s*.7,s*2.6);g.lineTo(sd*s*1.5,s*4.5);g.lineTo(sd*s*.7,s*4.4);g.closePath();g.fill()});g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame,best=G.teams.length?max(...G.teams.map(t=>(t.score||0)/STEP)):0,tt=clamp(best/STG);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,`rgb(${mix(90,4,tt)|0},${mix(150,7,tt)|0},${mix(210,18,tt)|0})`);gr.addColorStop(1,`rgb(${mix(170,12,tt)|0},${mix(205,20,tt)|0},${mix(240,40,tt)|0})`);g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let k=0;k<120;k++){g.fillStyle=`rgba(255,255,255,${tt*(.3+.5*((k*37)%10)/10)})`;g.fillRect((k*137)%w,(k*71)%h,1.4,1.4)}
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.06;ah=h*.88}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,s=clamp(ah/70,3,11),gy=ay+ah-s*6,topY=ay+s*8;
+  /* altitude ladder */g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.font=`700 ${max(11,s*1.6)}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='middle';for(let k=0;k<=STG;k++){const y=mix(gy,topY,k/STG);g.beginPath();g.moveTo(ax+4,y);g.lineTo(ax+aw-4,y);g.setLineDash([3,6]);g.stroke();g.setLineDash([]);g.fillStyle='rgba(255,255,255,.6)';g.fillText(k===STG?'ORBIT':k===0?'PAD':'STAGE '+k,ax+6,y-8)}
+  g.fillStyle='#3d5a3a';g.fillRect(ax,gy+s*5,aw,ay+ah-gy-s*5);
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(STG,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.4));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6,good=f&&f.ok&&age<1.6,act=n===2&&G.cur===i&&G.phase==='q';
+   const x=ax+aw*(n===2?(i?.7:.38):.55),y=mix(gy,topY,pos[i]/STG)+(bad?sin(age*40)*s*.4:0);
+   const fl=good?1.2:bad?(sin(age*30)>0?.25:0):(abs(tgt-pos[i])>.05?1:.35);
+   if(fl>.3&&random()<.6)puffs.push({x:x+(random()-.5)*s,y:y+s*6,vx:(random()-.5)*s*4,vy:s*6,r:s*.6,t:T});if(bad&&random()<.5)puffs.push({x:x,y:y+s*5,vx:(random()-.5)*s*6,vy:s*2,r:s,t:T,dark:1});
+   rocket(x,y,s,fl,i?'#1fa39a':ORANGE);
+   g.font=`700 ${max(12,s*1.8)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=act?FLAME:WHITE;g.fillText((n===2?t.name:'Your rocket').toUpperCase()+(act?' · YOUR CALL':''),x,gy+s*8);
+   if(floor(tgt)>=STG){g.fillStyle=GREEN;g.fillText('IN ORBIT!',x,topY-s*9)}});
+  for(let k=puffs.length-1;k>=0;k--){const p=puffs[k],a=T-p.t;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*s*2;if(a>1.6){puffs.splice(k,1);continue}g.fillStyle=p.dark?`rgba(60,60,70,${.6*(1-a/1.6)})`:`rgba(235,238,245,${.45*(1-a/1.6)})`;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
