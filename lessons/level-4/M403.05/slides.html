@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M403.05 Participate in a Mentoring Relationship</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.05, participate in a mentoring relationship. A pottery studio: on a spinning wheel, a mentor's hands and a cadet's hands shape one pot together, step by step through a formal mentoring session (getting acquainted, setting goals, meeting goals and expectations, concluding), with the feedback ground rules as tools on the shelf and a glazed pot at the end.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an experienced potter teaching at the wheel: patient, warm, practical.
+   IDEA: mentoring is shaping a pot together. The cadet's hands do the work; the mentor's hands steady and guide. Each step of a session is a stage of the pot, and trust is the centred clay everything rests on.
+   PICTURE: a sunlit pottery studio. The wheel always spins, throwing rings move up the wet clay, water drips, and the pot grows from a lump to a tall vase as the lesson goes on; the feedback rules are six tools that light up on the shelf; two wheels appear for the role-play; the finished pot is glazed in the kiln's glow.
+   COLOUR and TYPE: plaster white, wheel wood, wet clay brown, fired orange for key words, glaze teal. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: notes on the left; the wheel and shelf on the right; on a phone the studio is on top. Navigation is a row of small pots. */
+:root{--plaster:#f1e9de;--wood:#8a5a3c;--clay:#b8734f;--ink:#2e2420;--fire:#c0502c;--glaze:#2f7f8a;--mute:#7d6f66}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--plaster);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--glaze)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:.05em;top:.3em;width:.7em;height:.7em;border:2px solid var(--ink);border-radius:50% 50% 40% 40%}
+.ls li.in::before{background:var(--clay)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--fire)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:var(--glaze)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--fire);font-size:1.08em}
+#pots{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:7px;z-index:5;align-items:flex-end}
+#pots button{appearance:none;width:12px;height:14px;border:0;padding:0;background:#d6c7b6;cursor:pointer;clip-path:polygon(30% 0,70% 0,70% 15%,100% 50%,85% 100%,15% 100%,0 50%,30% 15%)}
+#pots button.done{background:var(--clay)}#pots button.cur{background:var(--glaze)}
+#pots button:focus-visible{outline:2px solid var(--fire);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#pots{bottom:2.6vh;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-pot="0"><div class="col"><p class="k">EO M403.05 · 60 min</p><h1 class="lt">Participate in a Mentoring Relationship</h1><p>Shaping a cadet's leadership, <b>together</b>.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-pot="0"><div class="col"><p class="k">Why it matters</p><h2>Hands on, both of you</h2><p>Mentoring grows <b>leadership</b> and <b>communication</b>.</p><p>It helps resolve conflict and brings <b>constructive feedback</b>.</p></div></section>
+
+<section class="slide" data-id="rel" data-pot="1" data-steps="3"><div class="col"><p class="k">Part 1 · Review · 5 min</p><h2>The relationship</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Two people, focused on <b>self-development</b>. Both learn.</li>
+ <li data-s="2">Purpose: share experience so the cadet moves on with <b>confidence</b>.</li>
+ <li data-s="3">Benefits: the cadet grows <b>independent</b>; the mentor <b>inspired</b> them.</li></ul></div></section>
+<section class="slide" data-id="brings" data-pot="1" data-steps="4"><div class="col"><p class="k">Part 1 · What each one brings</p><h2>Both pairs of hands</h2><ul class="ls" data-steps="4">
+ <li data-s="1">Both choose the match. Built on <b>trust</b>.</li>
+ <li data-s="2">Open to <b>new things</b>. Takes courage.</li>
+ <li data-s="3">Feedback <b>both ways</b>.</li>
+ <li data-s="4">Learn from the mentor's <b>example</b>, failures too. Come <b>prepared</b>.</li></ul></div></section>
+<section class="slide" data-id="q1" data-pot="1"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">Basic benefit for the cadet being mentored?</span><div class="ans" data-s="1"><span>Grows skills; becomes more <b>independent</b>.</span></div></li>
+ <li><span class="q">The foundations of mentoring?</span><div class="ans" data-s="2"><span><b>Expanding boundaries</b> and <b>increasing knowledge</b>.</span></div></li>
+ <li><span class="q">Some mentoring activities?</span><div class="ans" data-s="3"><span>Reflection, self-assessment, talking about successes, problems, failures.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="fi" data-pot="2" data-steps="2"><div class="col"><p class="k">Part 2 · Discussion · 5 min</p><h2>Formal or informal</h2><ul class="ls" data-steps="2">
+ <li data-s="1"><strong>Formal</strong><b>Regular meetings</b>, agreed expectations, specific goals.</li>
+ <li data-s="2"><strong>Informal</strong>Coaching <b>on the spot</b>, right after the task.</li></ul><p class="s" style="margin-top:.8em">Which suits you? Which is used more here? Examples?</p></div></section>
+
+<section class="slide" data-id="ps" data-pot="2"><div class="col"><p class="k">Part 3 · A formal session · 10 min</p><h2>The three Ps</h2><p>Mentoring is about <b>results</b>.</p><p><b>People</b>, <b>performance</b> and <b>positive outcomes</b>.</p></div></section>
+<section class="slide" data-id="steps" data-pot="2" data-steps="4"><div class="col"><p class="k">Part 3 · Four steps</p><h2>From lump to pot</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><strong>1. Get acquainted</strong>Build trust. <b>Active listening</b> matters most.</li>
+ <li data-s="2"><strong>2. Set goals</strong><b>SMART</b>, and in writing.</li>
+ <li data-s="3"><strong>3. Meet goals and expectations</strong>How? Praise, or account for misses.</li>
+ <li data-s="4"><strong>4. Conclude</strong>New goals, <b>encourage</b>, book the next session.</li></ul></div></section>
+<section class="slide" data-id="q2" data-pot="6"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">The three Ps of mentoring?</span><div class="ans" data-s="1"><span><b>People</b>, <b>performance</b>, <b>positive outcomes</b>.</span></div></li>
+ <li><span class="q">A mentor's most important skill?</span><div class="ans" data-s="2"><span><b>Active listening.</b></span></div></li>
+ <li><span class="q">The four steps?</span><div class="ans" data-s="3"><span>Get acquainted, set goals, meet goals and expectations, conclude.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="trust" data-pot="6" data-steps="3"><div class="col"><p class="k">Part 4 · Demonstration · 10 min</p><h2>Trust holds it together</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Keep it <b>professional</b>. Friendly, but not friends.</li>
+ <li data-s="2">Keep it <b>confidential</b>.</li>
+ <li data-s="3">Use the <b>feedback ground rules</b>.</li></ul></div></section>
+<section class="slide" data-id="rules" data-pot="6" data-steps="6" data-tools="1"><div class="col"><p class="k">Part 4 · Feedback ground rules</p><h2>Six tools</h2><ul class="ls" data-steps="6">
+ <li data-s="1">Focus on what you <b>observed</b>.</li><li data-s="2">Focus on <b>behaviour</b>.</li><li data-s="3">Keep it <b>neutral</b>.</li><li data-s="4">Use it to <b>inform</b>.</li><li data-s="5">Make it <b>supportive</b>.</li><li data-s="6">Keep it <b>simple</b>.</li></ul></div></section>
+<section class="slide" data-id="demo" data-pot="6" data-steps="4"><div class="col"><p class="k">Part 4 · Watch a session</p><h2>Instructor and one cadet</h2><p class="s">Read the demonstration scenario first.</p><ul class="ls" data-steps="4">
+ <li data-s="1">Sit across. <b>Introduce</b> yourselves.</li>
+ <li data-s="2">Set goals, if not set yet.</li>
+ <li data-s="3">Review: "How are things going? What would you <b>improve</b>?"</li>
+ <li data-s="4">Plan: old goals or new. <b>Encourage</b>. Book the next one.</li></ul></div></section>
+<section class="slide" data-id="q3" data-pot="6"><div class="col"><p class="k">Check</p><ol class="qc">
+ <li><span class="q">How does a mentor build trust?</span><div class="ans" data-s="1"><span><b>Professional</b>, <b>confidential</b>, feedback ground rules.</span></div></li>
+ <li><span class="q">Did the session go well? Why?</span><div class="ans" data-s="2"><span>Answers will vary.</span></div></li>
+ <li><span class="q">How did the mentor listen actively?</span><div class="ans" data-s="3"><span>Answers will vary.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="role" data-pot="7" data-steps="3"><div class="col"><p class="k">Part 5 · Role-play · 20 min</p><h2>Your turn at the wheel</h2><ul class="ls" data-steps="3">
+ <li data-s="1">Pairs. One gets <b>Scenario 1</b>, the other <b>Scenario 2</b>.</li>
+ <li data-s="2">Mentor runs all <b>four steps</b>.</li>
+ <li data-s="3">After about <b>10 minutes</b>, swap roles.</li></ul></div></section>
+<section class="slide" data-id="end" data-pot="8"><div class="col"><p class="k">Closing</p><h2>Trust is the foundation</h2><p>Mentoring builds <b>trust</b>, and trust is the foundation of <b>leadership</b>.</p><p class="s">This year you can mentor a junior cadet, and be mentored by a senior.</p></div></section>
+
+<nav id="pots" aria-label="Slides"></nav>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const INK='#2e2420',CLAY='#b8734f',CLAYD='#8f5338',FIRE='#c0502c',GLAZE='#2f7f8a',WOOD='#8a5a3c',MUTE='#7d6f66';
+/* pot shapes: [height, bottom radius, belly radius, neck radius, lip radius, hollow 0..1] */
+const SHAPE=[[.32,.62,.7,.6,.5,0],[.4,.5,.52,.5,.5,0],[.5,.44,.46,.44,.44,.25],[.32,.62,.7,.6,.5,0],[.38,.55,.55,.5,.48,.45],[.7,.36,.38,.36,.38,.9],[.82,.3,.48,.22,.3,1],[.82,.3,.48,.22,.3,1],[.84,.3,.5,.22,.31,1]];
+const STEPSHAPE=[2,3,4,5,6];/* "steps" slide: lump, acquainted (centred), goals (opened), meet (walls), conclude (vase) */
+const TOOLS=['OBSERVED','BEHAVIOUR','NEUTRAL','INFORM','SUPPORTIVE','SIMPLE'];
+let T=0,lt=0,last=-1,stepT=0,lastStep=-1;const P=[...SHAPE[0]];const drops=[];let glaze=0,twin=0,kiln=0,mentorK=1;
+function potPath(cx,by,R,H,s,t){/* returns left/right edge points of the pot profile */const pts=[];const n=24;for(let i=0;i<=n;i++){const f=i/n;let r;if(f<.45)r=mix(s[1],s[2],sin(f/.45*PI/2));else if(f<.85)r=mix(s[2],s[3],(f-.45)/.4);else r=mix(s[3],s[4],(f-.85)/.15);r*=R*(1+.012*sin(t*20+f*9));pts.push([r,by-f*H])}return pts}
+function drawPot(cx,by,R,H,s,t,gl){const pts=potPath(cx,by,R,H,s,t);const col=gl>0?`rgb(${mix(184,47,gl)|0},${mix(115,127,gl)|0},${mix(79,138,gl)|0})`:CLAY;
+ const gr=g.createLinearGradient(cx-R,0,cx+R,0);gr.addColorStop(0,gl>0?'#1f5560':CLAYD);gr.addColorStop(.35,col);gr.addColorStop(.6,col);gr.addColorStop(1,gl>0?'#1a4a53':CLAYD);g.fillStyle=gr;g.beginPath();pts.forEach(([r,y],i)=>i?g.lineTo(cx-r,y):g.moveTo(cx-r,y));for(let i=pts.length-1;i>=0;i--)g.lineTo(cx+pts[i][0],pts[i][1]);g.closePath();g.fill();
+ /* throwing rings travel up while it spins */if(gl<.5){g.strokeStyle='rgba(60,30,20,.22)';g.lineWidth=1.2;for(let k=0;k<7;k++){const f=((k/7+t*.15)%1);const i=floor(f*24),[r,y]=pts[i];g.beginPath();g.ellipse(cx,y,r*.98,r*.08,0,0,PI);g.stroke()}}
+ else{g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.ellipse(cx-R*.25,by-H*.5,R*.08,H*.28,0,0,TAU);g.fill()}
+ /* the opening */const [lr,ly]=pts[pts.length-1];if(s[5]>.05){g.fillStyle=gl>0?'#163c44':'#6e3d28';g.beginPath();g.ellipse(cx,ly,lr*.86,lr*.16*(.4+s[5]*.6),0,0,TAU);g.fill()}else{g.fillStyle=CLAY;g.beginPath();g.ellipse(cx,ly,lr,lr*.18,0,PI,TAU);g.fill()}
+ return pts}
+function handPair(cx,y,r,col,side,k,sz){/* a hand resting on the clay: a rounded mitten with fingers */if(k<=0)return;g.save();g.globalAlpha=k;g.translate(cx+side*r,y);g.scale(side,1);g.fillStyle=col;g.beginPath();g.ellipse(sz*.9,0,sz*1.1,sz*.62,-.15,0,TAU);g.fill();for(let i=0;i<4;i++){g.beginPath();g.ellipse(-sz*.05,-sz*.42+i*sz*.3,sz*.42,sz*.14,0,0,TAU);g.fill()}
+ g.fillStyle=col==='#e2b08c'?'#2f7f8a':'#4a3b33';g.fillRect(sz*1.7,-sz*.55,sz*2.2,sz*1.1);g.restore()}
+function wheel(cx,by,R,t){/* wheel head and splash pan */g.fillStyle='#5c3b28';g.beginPath();g.ellipse(cx,by+R*.32,R*2.1,R*.42,0,0,TAU);g.fill();g.fillStyle='#d9d1c6';g.beginPath();g.ellipse(cx,by+R*.12,R*1.45,R*.26,0,0,TAU);g.fill();g.fillStyle='#9b9389';g.beginPath();g.ellipse(cx,by+R*.06,R*1.3,R*.2,0,0,TAU);g.fill();
+ g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.4;for(let k=0;k<6;k++){const a=t*6+k*PI/3;g.beginPath();g.moveTo(cx+cos(a)*R*.3,by+R*.06+sin(a)*R*.05);g.lineTo(cx+cos(a)*R*1.25,by+R*.06+sin(a)*R*.19);g.stroke()}}
+function label(t,x,y,sz,col,al='center'){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
+ if(Deck.i!==last){last=Deck.i;lastStep=-1}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
+ const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,E=T-Deck.t0,SE=RM?9:T-stepT;
+ const si=id==='steps'?STEPSHAPE[min(st,4)]:+d.pot;const tgt=SHAPE[si];for(let k=0;k<6;k++)P[k]+=(tgt[k]-P[k])*(RM?1:1-exp(-dt*1.6));
+ glaze+=((id==='end'?1:0)-glaze)*(RM?1:1-exp(-dt*.8));twin+=((id==='role'?1:0)-twin)*(RM?1:1-exp(-dt*2));kiln+=((id==='end'?1:0)-kiln)*(RM?1:1-exp(-dt*1));
+ mentorK+=(((id==='fi'&&st===2)?(sin(T*1.2)>.4?1:0):1)-mentorK)*(RM?1:1-exp(-dt*5));
+ g.setTransform(dpr,0,0,dpr,0,0);
+ /* plaster wall with window light */g.fillStyle='#f1e9de';g.fillRect(0,0,w,h);const lg=g.createLinearGradient(w*.55,0,w*.95,h);lg.addColorStop(0,'rgba(255,240,205,.55)');lg.addColorStop(1,'rgba(255,240,205,0)');g.fillStyle=lg;g.beginPath();g.moveTo(w*.6,0);g.lineTo(w*.95,0);g.lineTo(w*.85,h);g.lineTo(w*.45,h);g.closePath();g.fill();
+ const B=wide?{x:w*.46,y:h*.05,w:w*.5,h:h*.86}:{x:w*.03,y:h*.02,w:w*.94,h:h*.42},u=min(B.w,B.h)/100;
+ /* shelf with tools (feedback rules) and finished pots */const shy=B.y+B.h*.2;g.fillStyle=WOOD;g.fillRect(B.x+B.w*.05,shy,B.w*.9,u*1.6);g.fillStyle='#6d452e';g.fillRect(B.x+B.w*.05,shy+u*1.6,B.w*.9,u*.6);
+ const shown=id==='rules'?st:['demo','q3','role','end'].includes(id)?6:0;TOOLS.forEach((t,k)=>{const x=B.x+B.w*(.12+k*.152),on=k<shown,cur=id==='rules'&&k===st-1,lift=cur?sin(clamp(SE*3)*PI/2)*u*3:0;g.globalAlpha=on?1:.28;
+  g.strokeStyle=INK;g.fillStyle=on?(cur?FIRE:'#a2734f'):'#c8b8a6';g.lineWidth=2;
+  if(k===0){g.beginPath();g.ellipse(x,shy-u*3-lift,u*2.4,u*1.4,0,0,TAU);g.fill()}else if(k===1){g.fillRect(x-u*2.6,shy-u*2.5-lift,u*5.2,u*2)}else if(k===2){g.beginPath();g.moveTo(x,shy-u*6-lift);g.lineTo(x,shy-lift);g.stroke();g.fillRect(x-u*.6,shy-u*2-lift,u*1.2,u*2)}else if(k===3){g.beginPath();g.moveTo(x-u*2.6,shy-u*.5-lift);g.quadraticCurveTo(x,shy-u*5-lift,x+u*2.6,shy-u*.5-lift);g.stroke()}else if(k===4){g.beginPath();g.arc(x,shy-u*2.2-lift,u*2,0,TAU);g.fill()}else{g.fillRect(x-u*.4,shy-u*6-lift,u*.8,u*5);g.fillStyle=on?'#e8d2a8':'#ddd';g.fillRect(x-u*.8,shy-u*1.4-lift,u*1.6,u*1.4)}
+  g.globalAlpha=1;if(on)label(t,x,shy+u*4.2,max(11,u*2),cur?FIRE:INK)});
+ /* kiln glow at the end */if(kiln>.02){const kx=B.x+B.w*.86,ky=B.y+B.h*.66;g.fillStyle='#5a4a40';g.fillRect(kx-u*8,ky-u*10,u*16,u*20);const kg=g.createRadialGradient(kx,ky,0,kx,ky,u*30);kg.addColorStop(0,`rgba(255,140,60,${.55*kiln*(.8+.2*sin(T*3))})`);kg.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=kg;g.fillRect(kx-u*30,ky-u*30,u*60,u*60);g.fillStyle=`rgba(255,170,80,${kiln})`;g.fillRect(kx-u*5,ky-u*3,u*10,u*6);label('KILN',kx,ky+u*7,max(12,u*2.2),'#f1e9de')}
+ /* one or two wheels */const R=u*16,H=u*50,wy=B.y+B.h*.88;const wheels=twin>.5?[[B.x+B.w*.3,.72],[B.x+B.w*.7,.72]]:[[B.x+B.w*(kiln>.5?.42:.5),1]];
+ wheels.forEach(([cx,sc],wi)=>{const r=R*sc,hh=H*sc;wheel(cx,wy,r,T);const pts=drawPot(cx,wy,r,hh*P[0]/.84,P,T,glaze);
+  /* water drips from the sponge */if(!RM&&glaze<.5&&random()<dt*1.5)drops.push({x:cx+(random()-.5)*r,y:wy-hh*P[0]-u*6,v:0,t:T});
+  /* hands: cadet's (light sleeve) and mentor's (dark sleeve) on the clay */if(glaze<.5){const hy=wy-hh*P[0]*mix(.35,.75,clamp(P[0])),i=floor(clamp((wy-hy)/(hh*P[0]/.84*1.0))*24),rr=pts[min(24,max(0,i))][0];
+   handPair(cx,hy,rr,'#e2b08c',-1,1,u*3.4*sc);handPair(cx,hy-u*5*sc,rr*.95,'#c99a78',1,mentorK,u*3.7*sc);
+   if(wi===0&&twin<.5&&['rel','brings','steps','trust','demo'].includes(id)){label('CADET',cx-rr-u*8*sc,hy+u*4.5,max(12,u*2.4),MUTE);label('MENTOR',cx+rr+u*8*sc,hy-u*9,max(12,u*2.4),MUTE)}}
+  if(twin>.5)label(wi?'SCENARIO 2':'SCENARIO 1',cx,wy+u*10,max(12,u*2.6),FIRE)});
+ for(let i=drops.length-1;i>=0;i--){const dd=drops[i];dd.v+=u*60*dt;dd.y+=dd.v*dt;if(dd.y>wy){drops.splice(i,1);continue}g.fillStyle='rgba(120,160,180,.7)';g.beginPath();g.arc(dd.x,dd.y,u*.4,0,TAU);g.fill()}
+ /* what the pot stands for right now */const lab=id==='steps'?['','GET ACQUAINTED','SET GOALS','MEET GOALS','CONCLUDE'][st]:id==='ps'?'PEOPLE · PERFORMANCE · POSITIVE OUTCOMES':id==='fi'?['','FORMAL: REGULAR MEETINGS','INFORMAL: ON THE SPOT'][st]:id==='trust'?['','PROFESSIONAL','CONFIDENTIAL','GROUND RULES'][st]:'';
+ if(lab){const k=clamp(SE*2.5),sz=clamp(u*3.4,15,34);g.globalAlpha=k;g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(lab).width+sz;const ly=B.y+B.h*.33;g.fillStyle=INK;g.fillRect(B.x+B.w/2-tw/2,ly,tw,sz*1.5);label(lab,B.x+B.w/2,ly+sz*.78,sz,'#f1e9de');g.globalAlpha=1}
+ requestAnimationFrame(frame)}
+const nb=document.getElementById('pots');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
