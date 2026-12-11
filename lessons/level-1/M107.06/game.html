@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summer Tour</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.06, summer training opportunities. Each team's bus tours the summer training centres from Greenwood to Whitehorse; right answers drive to the next centre. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: summer road trip: upbeat, quick.
+   IDEA: a cross-country tour of the summer training centres. Each team's bus visits the centres from east to west.
+   PICTURE: each team has its own dot map of Canada (plotted by latitude and longitude) with the six training centres; a right answer drives the bus to the next centre and stamps a kraft luggage tag; a wrong answer shows a DETOUR sign.
+   COLOUR and TYPE: lake green, kraft tags, sun yellow for visited centres, white text. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left; the maps on the right; on a phone the maps sit between the question and the answers. */
+:root{--panel:#0e5f63;--inset:#0a4649;--txt:#ffffff;--eng:#a9d1cf;--ok:#ffc94a;--amb:#ff8a5c;--no:#ff8a5c;--edge:rgba(255,255,255,.45)}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1px solid rgba(255,255,255,.4);background:#0a4649}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#2a1f12;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ffd97a}.go:disabled{background:rgba(255,255,255,.3);color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:rgba(255,255,255,.12);border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:rgba(255,255,255,.12);margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#0c5256;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#2a1f12}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#3a1004}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#0c5256}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#2a1f12}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#2a1f12;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:rgba(255,255,255,.3);color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:rgba(255,255,255,.12)}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M107.06 · Review game</p>
+ <h1>Summer Tour</h1>
+ <p>Your team's bus tours the summer training centres from Greenwood to Whitehorse. Every right answer drives to the next centre. A wrong answer means a detour. First bus to Whitehorse wins. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Buses</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Hit the road</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Tour again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const SUN='#ffc94a',KRAFT='#d8b888';
+const sections=[
+ {name:'General Training',k:6,questions:[
+  ['How long is General Training (GT)?',['Two weeks','Six weeks','One weekend'],'GT is two weeks long.',0,'g1'],
+  ['Who goes to GT?',['Cadets who have finished Level One','Only Level Four cadets','Only officers'],'GT is for qualified level one cadets.',0,'g2'],
+  ['Which of these is a GT location?',['Penhold, Alberta','Toronto, Ontario','Regina, Saskatchewan'],'Penhold is one of the centres.',0,'g3'],
+  ['Which of these is a GT location?',['Greenwood, Nova Scotia','Halifax, Nova Scotia','Moncton, New Brunswick'],'Greenwood, NS.',0,'g4'],
+  ['Which GT centre is in the Yukon?',['Whitehorse','Albert Head','Bagotville'],'Whitehorse, YT.',0,'g5'],
+  ['Common training at GT is shared with…',['Sea and army cadets','Only air cadets','Adults'],'Common training is also done by sea and army cadets at their GT.',0,'g6'],
+  ['Which is elemental (air cadets only) training at GT?',['An aircrew survival exercise','Fitness and sports','Leadership'],'Aircrew survival is elemental training; the others are common training.',0,'g7'],
+  ['What is one aim of GT?',['Get used to life at a summer training centre','Earn a pilot licence','Go overseas'],'GT familiarizes cadets with life at the CSTC and introduces all summer program areas.',0,'g8']]},
+ {name:'Future summers',k:6,questions:[
+  ['When can you first take most basic courses?',['The summer of year 2','The summer of year 1','The summer of year 5'],'Basic courses open in the summer of year two.',0,'f1'],
+  ['How long is the Glider Pilot Scholarship?',['Six weeks','Two weeks','Three weeks'],'Six weeks, from the summer of year three.',0,'f2'],
+  ['How long is the Power Pilot Scholarship?',['Seven weeks','Three weeks','One week'],'Seven weeks, from the summer of year four.',0,'f3'],
+  ['When can you first go on the Oshkosh Trip?',['The summer of year 4','The summer of year 2','Any summer'],'The Oshkosh Trip opens in the summer of year four.',0,'f4'],
+  ['Which opens latest, in the summer of year 5?',['International Air Cadet Exchange','Basic Leadership','Basic Survival'],'The International Air Cadet Exchange, from the summer of year five.',0,'f5'],
+  ['How long are most basic courses?',['Three weeks','Six weeks','One week'],'Basic courses are three weeks.',0,'f6'],
+  ['Which is a summer training area?',['Aircrew survival','Car repair','Cooking'],'Areas: aviation, leadership, aircrew survival, aviation technology and aerospace, fitness and sports, marksmanship, band, trips and exchanges.',0,'f7'],
+  ['Air Rifle Marksmanship Instructor is how long?',['Six weeks','Two weeks','Three weeks'],'Six weeks, from the summer of year three.',0,'f8']]}
+];
+sections[1].task=()=>({q:'Put these in the order they open, earliest summer first.',order:['Basic Aviation (year 2)','Glider Pilot Scholarship (year 3)','Power Pilot Scholarship (year 4)','International Air Cadet Exchange (year 5)'],why:'Year 2, year 3, year 4, year 5.'});
+const STOPS=[['Greenwood',44.98,-64.92],['Bagotville',48.33,-70.99],['Trenton',44.10,-77.58],['Penhold',52.13,-113.87],['Albert Head',48.39,-123.48],['Whitehorse',60.72,-135.06]],N=STOPS.length,STEP=100;
+let T=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' centres',scoreName:'Centres',teamNames:['Bus 1','Bus 2'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function mapPanel(x,y,ww,hh,team,label,active){const G=TeamGame,n=min(N,max(0,floor((G.teams[team]?.score||0)/STEP))),f=fx.filter(e=>e.team===team).pop(),det=f&&!f.ok&&T-f.t<1.5;
+ pos[team]+=(n-pos[team])*.04;
+ g.fillStyle='#0a4649';g.fillRect(x,y,ww,hh);g.strokeStyle=active?SUN:'rgba(255,255,255,.35)';g.lineWidth=active?3:1;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?SUN:'#fff';g.fillText((label+(active?'  ·  your turn to drive':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle=n===N?SUN:det?'#ff8a5c':'#fff';g.fillText(n===N?'TOUR COMPLETE':det?'DETOUR':n+' / '+N+' CENTRES',x+ww-10,y+8);
+ const L0=-141,L1=-58,A0=42,A1=64,px=x+16,py=y+30,pw=ww-32,ph=hh-44,P=(la,lo)=>[px+(lo-L0)/(L1-L0)*pw,py+(A1-la)/(A1-A0)*ph];
+ g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;for(let lo=-140;lo<=-60;lo+=10){const[xx]=P(0,lo);g.beginPath();g.moveTo(xx,py);g.lineTo(xx,py+ph);g.stroke()}
+ /* route */const pts=STOPS.map(s=>P(s[1],s[2]));g.setLineDash([5,6]);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);
+ const pp=pos[team];g.strokeStyle=SUN;g.lineWidth=3;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);const k=floor(clamp(pp-1,0,N-1)),fr=clamp(pp-1,0,N-1)-k;for(let i=1;i<=k;i++)g.lineTo(pts[i][0],pts[i][1]);if(pp>1&&k<N-1)g.lineTo(mix(pts[k][0],pts[k+1][0],fr),mix(pts[k][1],pts[k+1][1],fr));if(pp>=1)g.stroke();
+ const fs=max(10,min(13,ww*.025));STOPS.forEach((s,i)=>{const[sx,sy]=pts[i],v=i<n;g.fillStyle=v?SUN:'#fff';g.globalAlpha=v?1:.6;g.beginPath();g.arc(sx,sy,v?6:4,0,TAU);g.fill();g.globalAlpha=1;
+  g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=v?'#fff':'rgba(255,255,255,.55)';g.textAlign=i<3?'right':'left';g.textBaseline='middle';g.fillText(s[0].toUpperCase(),sx+(i<3?-9:9),sy+(i===1?-10:i===0?10:i===4?8:0))});
+ /* bus */let bx,by;if(pp<1){bx=pts[0][0]+30*(1-pp);by=pts[0][1]+12*(1-pp)}else{const kk=k;bx=mix(pts[kk][0],pts[min(N-1,kk+1)][0],fr);by=mix(pts[kk][1],pts[min(N-1,kk+1)][1],fr)}
+ const sh=det?sin(T*30)*2:0;g.save();g.translate(bx+sh,by-10);g.fillStyle=SUN;g.fillRect(-14,-7,28,12);g.fillStyle='#0a4649';for(let i=0;i<3;i++)g.fillRect(-11+i*8,-5,6,4);g.fillStyle='#1a1a1a';g.beginPath();g.arc(-8,6,3,0,TAU);g.arc(8,6,3,0,TAU);g.fill();g.restore();
+ /* stamped tags */for(let i=0;i<n;i++){const tx=x+ww-16-(n-1-i)*22,ty=y+hh-26;g.fillStyle=KRAFT;g.fillRect(tx-16,ty,18,12);g.fillStyle='#0a4649';g.beginPath();g.arc(tx-12,ty+4,1.6,0,TAU);g.fill()}
+ if(det){g.save();g.translate(x+ww*.5,y+hh*.5);g.rotate(-.08);g.fillStyle='#ff8a5c';g.fillRect(-48,-15,96,30);g.fillStyle='#2a1f12';g.font='700 18px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('DETOUR',0,1);g.restore()}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0e5f63');gr.addColorStop(1,'#0a4649');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12,mh=min((ah-gap*(n-1))/n,wide?aw*.55:999);G.teams.forEach((t,i)=>mapPanel(ax,ay+i*(mh+gap),aw,mh,i,t.name||'Your bus',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

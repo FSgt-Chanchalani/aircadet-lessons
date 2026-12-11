@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pack for Summer: Discuss Summer Training Opportunities</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.06, discuss summer training opportunities. Courses are luggage tags hung on a summer-by-summer clothesline: General Training (two weeks) and its training centres plotted on a map of Canada, then aviation, leadership, aircrew survival, aviation technology and aerospace, fitness and sports, marksmanship, band, and trips and exchanges.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly older cadet telling you where you can go. Upbeat, specific: weeks and which summer.
+   IDEA: packing for summer camp. Every course is a luggage tag; the tags hang on clotheslines, one line per summer, so you can see what opens up each year.
+   PICTURE: a deep lake-green field; kraft luggage tags on strings, each with the course name, the weeks, and the summer it opens; the topic's tags swing forward while the rest hang back; for the locations, a dot map of Canada plotted from real coordinates.
+   COLOUR and TYPE: lake green, kraft tan tags, sun yellow for highlights, white text. Barlow Condensed for tags and labels, Barlow for sentences.
+   LAYOUT: text on the left; the clotheslines or the map on the right; a row of small tags along the bottom is the navigation. */
+:root{--lake:#0e5f63;--deep:#0a4649;--kraft:#d8b888;--ink:#2a1f12;--sun:#ffc94a;--txt:#ffffff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--lake);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .15s}
+.k{margin:0 0 .7em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sun)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(56px,min(7.4vw,13vh),124px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);opacity:.8}
+b{font-weight:600}.y{color:var(--sun)}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(4px,.9vh,10px);font-size:clamp(14px,min(1.45vw,2.6vh),21px)}
+.ls li{position:relative;padding-left:1.3em;transition:opacity .3s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.62em;height:.42em;background:var(--kraft)}
+.ls[data-steps] li{opacity:.32}.ls[data-steps] li.in{opacity:1}
+.ls small{display:block;opacity:.75;font-size:.85em}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
+.qc li{border-top:2px solid rgba(255,255,255,.7);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(18px,min(1.9vw,3.3vh),28px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--sun)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.45vw,2.6vh),21px);color:var(--sun)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#tags{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5;align-items:flex-start;border-top:1.5px solid rgba(255,255,255,.5);padding-top:6px}
+#tags button{appearance:none;flex:1;max-width:30px;height:16px;border:0;padding:0;background:rgba(216,184,136,.35);cursor:pointer;clip-path:polygon(0 25%,25% 0,100% 0,100% 100%,0 100%)}
+#tags button.done{background:rgba(216,184,136,.8)}#tags button.cur{background:var(--sun);height:22px}
+#tags button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
+ #tags{bottom:2.4vh;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title" data-v="lines"><div class="col"><p class="k">EO M107.06 · 30 min</p><h1>Pack for summer</h1><p>Where you can go after Level One, and what opens up in the summers after that.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
+<section class="slide" data-id="why" data-v="lines"><div class="col"><p class="k">Why this matters</p><h2>Plan your summers</h2><p>Know what you can go to <b>this summer</b>, and start thinking about the courses you want in <b>future summers</b>.</p><p class="s">Course names, lengths and places can change from year to year. Your squadron will have this summer's list.</p></div></section>
+
+<section class="slide" data-id="gt" data-v="gt"><div class="col"><p class="k">1 · General Training (GT) · 15 min</p><h2>Your first summer</h2><p><b class="y">Two weeks</b> at a cadet summer training centre (CSTC).</p><p>GT gets you used to <b>life at the centre</b>, introduces <b>every summer training area</b>, and builds on your air cadet basics.</p></div></section>
+<section class="slide" data-id="map" data-v="map" data-steps="6"><div class="col"><p class="k">GT · Where</p><h2>Training centres</h2><ul class="ls" data-steps="6">
+ <li data-s="1">Whitehorse, Yukon</li><li data-s="2">Albert Head, British Columbia</li><li data-s="3">Penhold, Alberta</li><li data-s="4">Trenton, Ontario</li><li data-s="5">Bagotville, Quebec</li><li data-s="6">Greenwood, Nova Scotia</li></ul></div></section>
+<section class="slide" data-id="common" data-v="gt" data-steps="4"><div class="col"><p class="k">GT · Common training</p><h2>Same as sea and army cadets</h2><ul class="ls" data-steps="4">
+ <li data-s="1"><b>Leadership</b><small>Participate as a member of a team</small></li>
+ <li data-s="2"><b>Fitness and sports</b><small>Participate in physical activities</small></li>
+ <li data-s="3"><b>Air rifle marksmanship</b><small>Recreational marksmanship with the cadet air rifle</small></li>
+ <li data-s="4"><b>General cadet knowledge</b><small>Adapt to the CSTC environment</small></li></ul></div></section>
+<section class="slide" data-id="elem" data-v="gt" data-steps="8"><div class="col"><p class="k">GT · Elemental training</p><h2>Only for air cadets</h2><ul class="ls" data-steps="8">
+ <li data-s="1"><b>Citizenship</b> activities</li><li data-s="2">A <b>drill</b> competition</li><li data-s="3"><b>Music</b> familiarization</li><li data-s="4"><b>Aviation</b> activities</li><li data-s="5"><b>Aerospace</b> activities</li><li data-s="6"><b>Aerodrome operations</b> activities</li><li data-s="7">Tour an <b>aircraft manufacturing and maintenance</b> facility</li><li data-s="8">An <b>aircrew survival</b> exercise</li></ul></div></section>
+<section class="slide" data-id="q1" data-v="gt"><div class="col"><ol class="qc">
+ <li><span class="q">How long is GT?</span><div class="ans" data-s="1"><span>Two weeks.</span></div></li>
+ <li><span class="q">Name one place GT is held.</span><div class="ans" data-s="2"><span>Whitehorse, Albert Head, Penhold, Trenton, Bagotville or Greenwood.</span></div></li>
+ <li><span class="q">Name two things you do at GT.</span><div class="ans" data-s="3"><span>Any two: teamwork, physical activities, marksmanship, adapting to the CSTC, citizenship, a drill competition, music, aviation, aerospace, aerodrome operations, a maintenance facility tour, an aircrew survival exercise.</span></div></li></ol></div></section>
+
+<section class="slide" data-id="areas" data-v="lines" data-hl="all"><div class="col"><p class="k">2 · Summer program areas · 10 min</p><h2>What opens up later</h2><p>Each line is a summer. Each tag is a course: its length, and the first summer you can take it.</p><p class="s">Most <b>basic</b> courses are three weeks and open in your <b>second summer</b>.</p></div></section>
+<section class="slide" data-id="avi" data-v="lines" data-hl="avi"><div class="col"><p class="k">Area · Aviation</p><h2>Aviation</h2><ul class="ls"><li><b>Basic Aviation</b>: 3 weeks, from the summer of year 2</li><li><b>Advanced Aviation</b>: 3 weeks, from year 3</li><li><b>Glider Pilot Scholarship</b>: 6 weeks, from year 3</li><li><b>Power Pilot Scholarship</b>: 7 weeks, from year 4</li></ul></div></section>
+<section class="slide" data-id="lead" data-v="lines" data-hl="lead"><div class="col"><p class="k">Areas · Leadership and survival</p><h2>Leadership and aircrew survival</h2><ul class="ls"><li><b>Basic Leadership</b>: 3 weeks, from year 2</li><li><b>Leadership and Ceremonial Instructor</b>: 6 weeks, from year 3</li><li><b>Basic Survival</b>: 3 weeks, from year 2</li><li><b>Survival Instructor</b>: 6 weeks, from year 3</li></ul></div></section>
+<section class="slide" data-id="tech" data-v="lines" data-hl="tech"><div class="col"><p class="k">Area · Aviation technology and aerospace</p><h2>Tech and aerospace</h2><ul class="ls"><li><b>Basic Aviation Technology and Aerospace</b>: 3 weeks, from year 2</li><li><b>Advanced Aerospace</b>: 6 weeks, from year 3</li><li><b>Advanced Aviation Technology, Airport Operations</b>: 6 weeks, from year 3</li><li><b>Advanced Aviation Technology, Aircraft Maintenance</b>: 6 weeks, from year 3</li></ul></div></section>
+<section class="slide" data-id="fit" data-v="lines" data-hl="fit"><div class="col"><p class="k">Areas · Fitness and marksmanship</p><h2>Fitness, sports and marksmanship</h2><ul class="ls"><li><b>Basic Fitness and Sports</b>: 3 weeks, from year 2</li><li><b>Fitness and Sports Instructor</b>: 6 weeks, from year 3</li><li><b>Air Rifle Marksmanship Instructor</b>: 6 weeks, from year 3</li></ul></div></section>
+<section class="slide" data-id="band" data-v="lines" data-hl="band"><div class="col"><p class="k">Areas · Music</p><h2>Military band and pipe band</h2><ul class="ls"><li><b>Basic Musician</b>: 3 weeks, from year 2</li><li><b>Intermediate Musician</b>: 6 weeks, from year 3</li><li><b>Advanced Musician</b>: 6 weeks, from year 3</li></ul><p class="s" style="margin-top:.6em">Military band and pipe band each have all three levels.</p></div></section>
+<section class="slide" data-id="trips" data-v="lines" data-hl="trips"><div class="col"><p class="k">Area · Trips and exchanges</p><h2>Trips and exchanges</h2><ul class="ls"><li><b>Oshkosh Trip</b>: 3 weeks, from the summer of year 4</li><li><b>International Air Cadet Exchange</b>: 3 weeks, from the summer of year 5</li></ul></div></section>
+<section class="slide" data-id="q2" data-v="lines" data-hl="y2"><div class="col"><ol class="qc">
+ <li><span class="q">Which courses open in the summer of year 2?</span><div class="ans" data-s="1"><span>Basic Aviation, Basic Leadership, Basic Survival, Basic Aviation Technology and Aerospace, Basic Fitness and Sports, Military Band and Pipe Band Basic Musician.</span></div></li>
+ <li><span class="q">Name three summer training areas.</span><div class="ans" data-s="2"><span>Aviation, leadership, aircrew survival, aviation technology and aerospace, fitness and sports, air rifle marksmanship, military band, pipe band, trips and exchanges.</span></div></li></ol></div></section>
+<section class="slide" data-id="end" data-v="lines" data-hl="all"><div class="col"><p class="k">Bags packed</p><h2>Start with GT, then choose</h2><p>Many cadets go to a summer training centre after Level One.</p><p>Know your options for your <b>first summer</b>, and start thinking about the ones after.</p></div></section>
+
+<nav id="tags" aria-label="Slides"></nav>
+<div class="credit">Powered by FSgt Chanchalani</div>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
+const KRAFT='#d8b888',INK='#2a1f12',SUN='#ffc94a';
+/* courses: [name, weeks, first summer, area] */
+const C=[['Basic Aviation',3,2,'avi'],['Advanced Aviation',3,3,'avi'],['Glider Pilot Scholarship',6,3,'avi'],['Power Pilot Scholarship',7,4,'avi'],
+ ['Basic Leadership',3,2,'lead'],['Leadership & Ceremonial Instr.',6,3,'lead'],['Basic Survival',3,2,'lead'],['Survival Instructor',6,3,'lead'],
+ ['Basic Av. Tech & Aerospace',3,2,'tech'],['Advanced Aerospace',6,3,'tech'],['Adv. Av. Tech: Airport Ops',6,3,'tech'],['Adv. Av. Tech: Aircraft Maint.',6,3,'tech'],
+ ['Basic Fitness & Sports',3,2,'fit'],['Fitness & Sports Instructor',6,3,'fit'],['Marksmanship Instructor',6,3,'fit'],
+ ['Military Band Basic',3,2,'band'],['Military Band Intermediate',6,3,'band'],['Military Band Advanced',6,3,'band'],['Pipe Band Basic',3,2,'band'],['Pipe Band Intermediate',6,3,'band'],['Pipe Band Advanced',6,3,'band'],
+ ['Oshkosh Trip',3,4,'trips'],['Int’l Air Cadet Exchange',3,5,'trips']];
+const CSTC=[['Whitehorse',60.72,-135.06],['Albert Head',48.39,-123.48],['Penhold',52.13,-113.87],['Trenton',44.10,-77.58],['Bagotville',48.33,-70.99],['Greenwood',44.98,-64.92]];
+/* a coarse set of real coastline-ish reference points for context: major cities as faint dots */
+const REF=[[49.28,-123.12],[53.55,-113.49],[50.45,-104.61],[49.90,-97.14],[43.65,-79.38],[45.42,-75.70],[45.50,-73.57],[46.81,-71.21],[44.65,-63.57],[47.56,-52.71],[62.45,-114.37],[63.75,-68.52],[46.24,-63.13],[45.96,-66.64]];
+let T=0,E=0,swing={};
+function tag(x,y,ww,hh,c,on,k){/* luggage tag hanging from (x,y) on a string */const sw=RM?0:sin(T*1.6+x*.05)*(on?.05:.025);g.save();g.translate(x,y);g.rotate(sw);
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(0,hh*.25);g.stroke();g.translate(0,hh*.25);
+ const a=on?1:.3,lw=ww;g.globalAlpha=a*k;g.fillStyle=on?KRAFT:'#b99a6e';g.beginPath();g.moveTo(-lw/2+hh*.25,0);g.lineTo(lw/2,0);g.lineTo(lw/2,hh);g.lineTo(-lw/2,hh);g.lineTo(-lw/2,hh*.25);g.closePath();g.fill();
+ g.fillStyle='#0e5f63';g.beginPath();g.arc(-lw/2+hh*.32,hh*.32,max(2,hh*.08),0,TAU);g.fill();
+ g.font='700 10px "Barlow Condensed",sans-serif';const unit=g.measureText(c[0].toUpperCase()).width/10;const fs=max(8,min(hh*.28,(lw-hh*.7)/unit));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='left';g.textBaseline='middle';if(!c.blank)g.fillText(c[0].toUpperCase(),-lw/2+hh*.55,hh*.36);
+ if(!c.blank){g.font=`700 ${min(hh*.3,fs*1.3)}px "Barlow Condensed",sans-serif`;g.fillStyle=on?'#a03b12':INK;g.fillText(c[1]+' WEEKS',-lw/2+hh*.55,hh*.72)}g.restore();g.globalAlpha=1}
+function lines(hl,k){let ax,ay,aw,ah;if(wide){ax=w*.44;aw=w*.53;ay=h*.07;ah=h*.8}else{ax=w*.04;aw=w*.92;ay=h*.03;ah=h*.38}
+ const years=[2,3,4,5],rows=years.length,rh=ah/rows;
+ years.forEach((yr,ri)=>{const ly=ay+ri*rh+14;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(ax,ly);g.lineTo(ax+aw,ly);g.stroke();
+  g.font=`700 ${max(11,rh*.13)}px "Barlow Condensed",sans-serif`;g.fillStyle=hl==='y2'&&yr===2?SUN:'#fff';g.textAlign='left';g.textBaseline='bottom';g.fillText('SUMMER OF YEAR '+yr,ax,ly-3);
+  const list=C.filter(c=>c[2]===yr),big=list.filter(c=>hl===c[3]||(hl==='y2'&&yr===2)),small=list.filter(c=>!big.includes(c));
+  /* small blank tags for everything not in focus */
+  const cw=min(26,aw/24),chh=cw*.75;small.forEach((c,i)=>{const o=Object.assign([...c],{blank:1});tag(ax+aw-cw/2-i*(cw+4),ly,cw,chh,o,hl==='all',k)});
+  g.font=`600 ${max(10,rh*.1)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.7)';g.textAlign='right';g.textBaseline='bottom';g.fillText(list.length+(list.length===1?' COURSE':' COURSES'),ax+aw,ly-3);
+  if(big.length){const per=big.length>4?4:big.length,tw=min((aw-small.length*(cw+4)-20)/per-8,aw*.36),th=min(rh*.42,tw*.42);
+   big.forEach((c,i)=>{const r2=floor(i/per),ci=i%per;tag(ax+tw/2+ci*(tw+8),ly+r2*th*1.15,tw,th,c,true,k)})}
+})}
+function gt(k){/* a single big GT tag */let cx,cy,s;if(wide){cx=w*.7;cy=h*.18;s=min(w*.26,h*.42)}else{cx=w/2;cy=h*.05;s=min(w*.6,h*.3)}
+ tag(cx,cy,s,s*.55,['General Training (GT)',2,1,'gt'],true,k);
+ g.font=`700 ${s*.09}px "Barlow Condensed",sans-serif`;g.fillStyle=SUN;g.textAlign='center';g.textBaseline='top';g.fillText('YOUR FIRST SUMMER, AFTER LEVEL ONE',cx,cy+s*.75)}
+function map(step,k){/* equirectangular plot of Canada's south from lon -141..-52, lat 42..64 */let ax,ay,aw,ah;if(wide){ax=w*.44;aw=w*.53;ay=h*.12;ah=h*.68}else{ax=w*.04;aw=w*.92;ay=h*.04;ah=h*.34}
+ const L0=-141,L1=-52,A0=41,A1=66,sx=aw/(L1-L0),sy=ah/(A1-A0),P=(la,lo)=>[ax+(lo-L0)*sx,ay+(A1-la)*sy];
+ g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;for(let lo=-140;lo<=-55;lo+=10){const[x]=P(0,lo);g.beginPath();g.moveTo(x,ay);g.lineTo(x,ay+ah);g.stroke()}for(let la=45;la<=65;la+=5){const[,y]=P(la,0);g.beginPath();g.moveTo(ax,y);g.lineTo(ax+aw,y);g.stroke()}
+ /* 49th parallel reference */const[,y49]=P(49,0),[x49]=P(0,-95);g.setLineDash([4,5]);g.strokeStyle='rgba(255,255,255,.3)';g.beginPath();g.moveTo(P(49,-123)[0],y49);g.lineTo(x49,y49);g.stroke();g.setLineDash([]);
+ g.font='600 11px "Barlow Condensed",sans-serif';g.fillStyle='rgba(255,255,255,.4)';g.textAlign='left';g.fillText('49° N',P(49,-122.5)[0]+4,y49-6);
+ REF.forEach(([la,lo])=>{const[x,y]=P(la,lo);g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(x,y,2,0,TAU);g.fill()});
+ CSTC.forEach(([n,la,lo],i)=>{const[x,y]=P(la,lo),on=step>i,now=step===i+1;g.globalAlpha=k*(on||step===0?1:.35);
+  const r=now?9+sin(T*5)*2:6;g.fillStyle=on||step===0?SUN:'#fff';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.strokeStyle='#0a4649';g.lineWidth=2;g.stroke();
+  g.font=`700 ${max(12,aw*.022)}px "Barlow Condensed",sans-serif`;g.fillStyle='#fff';g.textAlign=i>=3?'right':'left';g.textBaseline='middle';g.fillText(n.toUpperCase(),x+(i>=3?-14:14),y+(i===1?10:i===4?-10:0));g.globalAlpha=1});
+ g.font='600 11px "Barlow Condensed",sans-serif';g.fillStyle='rgba(255,255,255,.45)';g.textAlign='right';g.fillText('Plotted by latitude and longitude. Faint dots: major cities for reference.',ax+aw,ay+ah+16)}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0e5f63');gr.addColorStop(1,'#0a4649');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ /* sun glints on the lake */g.fillStyle='rgba(255,201,74,.06)';for(let i=0;i<30;i++){const x=(i*173+T*6)%w,y=h*.55+(i*53)%(h*.45);g.fillRect(x,y,30+(i%5)*10,2)}
+ const sec=secs[Deck.i],v=sec.dataset.v,k=RM?1:clamp(E/.5);
+ if(v==='lines')lines(sec.dataset.hl||'all',k);else if(v==='gt')gt(k);else if(v==='map')map(Deck.step,k);
+ requestAnimationFrame(frame)}
+const tb=document.getElementById('tags');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tb.appendChild(b)});
+Deck.init({onChange(i){[...tb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
