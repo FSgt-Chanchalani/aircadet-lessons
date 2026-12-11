@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summit Push</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.01, the role of a team leader. Each team climbs a mountain, one pitch per right answer, to plant a flag on the summit. Solo or two teams, with pass and steal, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an expedition leader calling the next pitch: brisk and encouraging.
+   IDEA: the lesson's mountain. Each team climbs from base camp to the summit, one pitch per right answer.
+   PICTURE: one slate mountain per team with a dashed route and eight pitch markers; the team's orange climber moves up a pitch for each right answer and slips back down a little on a wrong one; a flag goes up at the summit.
+   COLOUR and TYPE: mountain sky, slate rock, snow white, expedition orange, rope yellow. Barlow Condensed small capitals, Barlow for questions.
+   LAYOUT: question and answers on the left; the mountains on the right; on a phone the mountains sit between the question and the answers. */
+:root{--panel:#e9eff2;--inset:#ffffff;--txt:#1d2b36;--eng:#6b7d88;--ok:#2f6f8f;--amb:#ff6a2b;--no:#ff6a2b;--edge:#1d2b36}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:1.5px solid #1d2b36;background:#fff}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#245a74}.go:disabled{background:#b8c3ca;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e9eff2;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e9eff2;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e9eff2;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e9eff2;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#b8c3ca;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e9eff2}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.01 · Review game</p>
+ <h1>Summit Push</h1>
+ <p>Each team climbs its own mountain. Every right answer climbs one pitch; a wrong answer slips you back. Eight pitches to the summit. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend class="lab">Rope teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the climb</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Climb again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1d2b36',SLATE='#3d5566',SLATE2='#5b7586',ORANGE='#ff6a2b',ROPE='#e8b923',MUTE='#6b7d88';
+const sections=[
+ {name:'The leadership team model',k:5,questions:[
+  ['The Cadet Program’s leadership is based on what kind of model?',['A leadership team model','A single-leader model','A rank-only model'],'In the Cadet Program, leadership is based on a team model.',0,'m1'],
+  ['Where does a year three cadet sit in the model?',['Team leader','Peer leader','Activity leader'],'In years three and four, cadets become team leaders.',0,'m2'],
+  ['Who are the activity managers?',['The squadron staff','Year five cadets','Peer leaders'],'Squadron staff act as the activity managers, the final level.',0,'m3'],
+  ['As you move up the model, your leadership responsibilities…',['Increase','Decrease','Stay the same'],'More is expected of you, and your responsibilities increase.',0,'m4'],
+  ['On every level, who should mentor you?',['Someone in the level above','Someone in the level below','No one'],'Cadets on every level should be mentored by someone in the level above.',0,'m5'],
+  ['Why is the model called fluid?',['Who is in each level changes with the activity','It changes every week','Anyone can skip levels'],'It depends on the situation; personnel in each level change with the activity.',0,'m6']]},
+ {name:'Core leadership competencies',k:7,questions:[
+  ['How many core leadership competencies are there?',['Six','Three','Nine'],'Intrapersonal and interpersonal management, teamwork, effective communication, applied leadership, mentorship.',0,'c1'],
+  ['Intrapersonal management is how cadets…',['Control themselves','Get along with others','Relay information'],'Intrapersonal management is how cadets control themselves.',0,'c2'],
+  ['Resolving a disagreement with a "win-win" solution is part of…',['Interpersonal management','Teamwork','Mentorship'],'Dealing with interpersonal conflict respectfully is part of interpersonal management.',0,'c3'],
+  ['Forming, storming, norming, performing, adjourning are…',['The stages of team development','Parts of effective communication','Ranks'],'Taking part in the stages of team development is part of teamwork.',0,'c4'],
+  ['Asking questions to make sure instructions are clear is part of…',['Interpreting information','Receiving information','Debriefing'],'To interpret information correctly, ask the person who gave it questions.',0,'c5'],
+  ['Applied leadership is how cadets…',['Practise influencing and managing others','Control themselves','Choose their friends'],'Applied leadership is how cadets practise influencing and managing others.',0,'c6'],
+  ['In mentoring, who is the trainee?',['The cadet being mentored','The mentor','The staff'],'The cadet being mentored is the trainee; the mentor is the advisor or guide.',0,'c7'],
+  ['Being on time and dressed correctly is an example of…',['Exercising self-management','Debriefing the team','Team-building'],'Self-management means taking charge of your own life.',0,'c8'],
+  ['After leading an assignment, you should…',['Reflect and self-assess','Forget about it','Wait for someone else to review it'],'Practise reflection and self-assessment after each assignment.',0,'c9']]},
+ {name:'Year three opportunities',k:3,questions:[
+  ['What are the Level Three team leader opportunities?',['Mentoring and completing a leadership assignment','Leading the whole squadron','Running the range'],'Performing the role of a mentor, and completing a leadership assignment.',0,'o1'],
+  ['One simple way to be a mentor is…',['The buddy system with a year one cadet','Inspecting the squadron','Teaching every class'],'Partnering up with a year one cadet: the buddy system.',0,'o2'],
+  ['Which is an example of a leadership assignment?',['Setting up a classroom','Writing the training schedule','Planning summer training'],'Examples: classroom set up, making sure the building is cleaned up, helping with a survival exercise.',0,'o3']]}
+];
+sections[0].task=()=>({q:'Put the leadership team model in order, from the bottom level to the top.',order:['Followers / team members','Peer leaders','Team leaders','Activity leaders','Activity managers'],why:'Year 1, year 2, years 3 and 4, years 5 and beyond, then staff.'});
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each competency to what it is.',pairs:[['Intrapersonal management','How you control yourself'],['Interpersonal management','How you get along with others'],['Teamwork','Effective action in a group'],['Effective communication','Relaying information successfully'],['Applied leadership','Influencing and managing others']],why:'Five of the six core leadership competencies.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Year one cadets are followers / team members',true],['Year three cadets are activity leaders',false],['Communication moves up, down and across the model',true],['Losing your temper gives the power to someone else',true],['Information can only be received in writing',false],['Mentorship has two roles: mentor and cadet being mentored',true],['Leadership assignments are never evaluated',false]],secs:25,why:'The role of a team leader.'})}];
+const PITCH=8,STEP=100;let T=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>min(PITCH,max(0,floor(n/STEP)))+' of '+PITCH+' pitches',scoreName:'Height',teamNames:['Rope A','Rope B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function mountain(x,y,ww,hh,team,label,active){const G=TeamGame,sc=G.teams[team]?.score||0,n=min(PITCH,max(0,floor(sc/STEP))),f=fx.filter(e=>e.team===team).pop(),slip=f&&!f.ok&&T-f.t<1.2;
+ const target=min(PITCH,max(0,sc/STEP));pos[team]+=(target-pos[team])*.06;
+ g.fillStyle='#dfe8ee';g.fillRect(x,y,ww,hh);g.strokeStyle=active?ORANGE:INK;g.lineWidth=active?2.5:1.2;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+ const nar=ww<260;g.font='600 12px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?ORANGE:INK;g.fillText((label+(active&&!nar?'  ·  your turn':'')).toUpperCase(),x+12,y+12);
+ g.textAlign='right';g.fillStyle=n===PITCH?ORANGE:slip?ORANGE:MUTE;g.fillText(n===PITCH?'SUMMIT':slip?'SLIP!':'PITCH '+n+' / '+PITCH,x+ww-12,y+12);
+ const P={x:x+ww*.5,y:y+hh*.16},L={x:x+ww*.06,y:y+hh*.94},R={x:x+ww*.94,y:y+hh*.94};
+ g.fillStyle=SLATE;g.beginPath();g.moveTo(L.x,L.y);g.lineTo(P.x,P.y);g.lineTo(R.x,R.y);g.closePath();g.fill();g.fillStyle=SLATE2;g.beginPath();g.moveTo(P.x,P.y);g.lineTo(R.x,R.y);g.lineTo(P.x+ww*.05,R.y);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.moveTo(P.x,P.y);g.lineTo(mix(P.x,R.x,.22),mix(P.y,R.y,.22));g.lineTo(mix(P.x,R.x,.13),mix(P.y,R.y,.18));g.lineTo(P.x,mix(P.y,R.y,.24));g.lineTo(mix(P.x,L.x,.16),mix(P.y,L.y,.2));g.lineTo(mix(P.x,L.x,.22),mix(P.y,L.y,.22));g.closePath();g.fill();
+ const pts=[];for(let i=0;i<=PITCH;i++){const t=i/PITCH,yy=mix(L.y-hh*.03,P.y,t),half=(yy-P.y)/(L.y-P.y)*(R.x-L.x)/2;pts.push({x:P.x+(i%2?-.35:.35)*half*(i===PITCH?0:1),y:yy})}
+ g.setLineDash([4,4]);g.strokeStyle=ROPE;g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.setLineDash([]);
+ pts.forEach((p,i)=>{if(i===0||i===PITCH)return;g.fillStyle=i<=n?ORANGE:'rgba(255,255,255,.6)';g.beginPath();g.moveTo(p.x,p.y-4);g.lineTo(p.x+4,p.y);g.lineTo(p.x,p.y+4);g.lineTo(p.x-4,p.y);g.fill()});
+ const pf=clamp(pos[team],0,PITCH),i0=floor(min(pf,PITCH-1e-6)),k=pf-i0,a=pts[i0],b=pts[i0+1],cx=mix(a.x,b.x,k),cy=mix(a.y,b.y,k)+(slip?sin((T-f.t)*20)*2:0),s=max(5,min(ww,hh)*.022);
+ g.fillStyle=ORANGE;g.beginPath();g.arc(cx,cy-s*2.2,s*.8,0,TAU);g.fill();g.strokeStyle=ORANGE;g.lineWidth=max(2,s*.45);g.beginPath();g.moveTo(cx,cy-s*1.4);g.lineTo(cx,cy);g.stroke();
+ if(n===PITCH){g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(P.x,P.y);g.lineTo(P.x,P.y-s*5);g.stroke();g.fillStyle=ORANGE;g.beginPath();g.moveTo(P.x,P.y-s*5);g.lineTo(P.x+s*3.5+sin(T*3)*s*.3,P.y-s*4.1);g.lineTo(P.x,P.y-s*3.2);g.fill()}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#e9eff2';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12;if(n===2){const pw=(aw-gap)/2;G.teams.forEach((t,i)=>mountain(ax+i*(pw+gap),ay,pw,wide?min(ah,pw*1.4):ah,i,t.name,G.cur===i&&G.phase==='q'))}else mountain(ax,ay,aw,ah,0,'Your rope team',false)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
