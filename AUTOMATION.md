@@ -46,3 +46,7 @@ Push with `git -c push.negotiate=true push origin main`. If it is rejected becau
 
 ## Shared kit
 assets/kit.js, and the encoded block between the /*KIT*/ markers in assets/deck.js and assets/teamgame.js, are built from tools/kit.src.js by tools/build_kit.py. Never edit or remove them. Deck and TeamGame stop working without the kit. Lessons do not add their own corner credit.
+
+## Materials
+Every plan.json has a `materials` list: `[{"name": "...", "qty": "One per cadet", "file": "materials/<Name>.pdf", "note": "..."}]` (`qty`, `file`, `note` optional).
+If the guide has something to print or show (an Attachment or handout), extract those pages from official-guide.pdf into `lessons/<level>/<ID>/materials/` with qpdf (`qpdf official-guide.pdf --pages official-guide.pdf 7-8 -- "materials/<Name>.pdf"`), skip blank pages, and list it with `file`. Never extract anything from a QSP; if the guide says a sheet comes from the QSP, list it with a note to get it from the Training Officer.
