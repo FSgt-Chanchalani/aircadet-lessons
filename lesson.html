@@ -15,6 +15,14 @@
  <h1 id="title">Loading the lesson</h1>
  <div class="l-meta"><dl class="facts" id="facts"></dl><div class="do" id="do"></div></div>
 </section>
+<section class="mode" id="mode" hidden>
+ <h2>How do you want to teach it?</h2>
+ <div>
+  <div class="pre" role="group" aria-label="Teaching mode"><button type="button" data-p="full">Full lesson</button><button type="button" data-p="pres">Presentation only</button><button type="button" data-p="custom">Choose what to use</button></div>
+  <div class="opts" id="opts"></div>
+  <p class="hint" id="hint"></p>
+ </div>
+</section>
 <main class="sheet" id="sheet"></main>
 <p class="src" id="src"></p>
 <footer class="foot"><p>Powered by FSgt Chanchalani<br>© 2026 FSgt Chanchalani. <a href="LICENSE.md" style="text-decoration:underline">CC BY-NC-ND 4.0</a></p><div></div></footer>
@@ -22,35 +30,54 @@
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const id=new URLSearchParams(location.search).get('id')||'';
+const Q=new URLSearchParams(location.search),id=Q.get('id')||'';
 const clock=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const list=(a,c='')=>a&&a.length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 const sec=(t,body)=>`<section><h2>${t}</h2><div>${body}</div></section>`;
+/* what the instructor wants to use; remembered on this device */
+const PARTS=[['plan','Lesson plan'],['mats','Materials and handouts'],['slides','Presentation'],['game','Review game'],['guide','Official guide']];
+const PRE={full:{plan:1,mats:1,slides:1,game:1,guide:1},pres:{plan:0,mats:0,slides:1,game:0,guide:0}};
+let M={preset:'full',...PRE.full};try{Object.assign(M,JSON.parse(localStorage.getItem('aclMode')||'{}'))}catch(e){}
+if(Q.get('mode')==='presentation')Object.assign(M,{preset:'pres'},PRE.pres);if(Q.get('mode')==='full')Object.assign(M,{preset:'full'},PRE.full);
+const saveM=()=>{try{localStorage.setItem('aclMode',JSON.stringify(M))}catch(e){}};
+let L=null,P=null;
 fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{
  const l=d.lessons.find(x=>x.id===id);if(!l){$('#title').textContent='No lesson with that EO number';$('#sheet').innerHTML=sec('Next step','<p>Go back to <a href="lessons.html"><u>all lessons</u></a> and pick one from the list.</p>');return}
- const p=await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ L=l;P=await fetch(`${l.path}/plan.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
  document.title=`${l.eo} ${l.title}`;$('#title').textContent=l.title;
  const F=[['EO',l.eo],['Level',l.level==='Common'?'Common to all levels':l.level],['PO',l.po+', '+l.po_title],['Time',l.minutes?l.minutes+' minutes':'Varies'],['Type',l.mandatory?'Mandatory':'Complementary']];
  $('#facts').innerHTML=F.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
- const ready=l.status==='ready';
- $('#do').innerHTML=(ready?`<a class="main" href="${l.path}/slides.html">Open the presentation</a><a href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(p?'<button type="button" onclick="print()">Print the plan</button><button type="button" id="dl">Download lesson</button>':'');
+ if(l.status==='ready'&&P){$('#mode').hidden=false;
+  $('#mode .pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;M.preset=b.dataset.p;if(PRE[M.preset])Object.assign(M,PRE[M.preset]);saveM();render()};
+  $('#opts').innerHTML=PARTS.filter(([k])=>k!=='guide'||l.official_ig).filter(([k])=>k!=='mats'||(P.materials||[]).length).map(([k,n])=>`<label><input type="checkbox" data-k="${k}"> ${n}</label>`).join('');
+  $('#opts').onchange=e=>{const k=e.target.dataset.k;if(!k)return;M[k]=e.target.checked?1:0;M.preset='custom';saveM();render()}}
+ render();
+}).catch(()=>{$('#title').textContent='The lesson did not load';$('#sheet').innerHTML=sec('Next step','<p>Refresh the page to try again.</p>')});
+function render(){const l=L,p=P,ready=l.status==='ready'&&p,on=k=>!ready||!!M[k];
+ document.querySelectorAll('#mode .pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===M.preset));
+ document.querySelectorAll('#opts input').forEach(i=>i.checked=!!M[i.dataset.k]);
+ const any=PARTS.some(([k])=>M[k]);
+ $('#hint').textContent=!ready?'':M.preset==='pres'?'Only the presentation. Open it and teach from the slides; the plan and handouts stay hidden.':M.preset==='full'?'Everything: the timed plan, the handouts to print, the presentation, the review game and the official guide.':any?'Only what you ticked shows below, and only that goes into the download.':'Tick at least one thing to use.';
+ $('#do').innerHTML=(ready&&on('slides')?`<a class="main" href="${l.path}/slides.html">Open the presentation</a>`:'')+(ready&&on('game')?`<a${on('slides')?'':' class="main"'} href="${l.path}/game.html">Play the review game</a>`:'')+(l.official_ig&&(!ready||on('guide'))?`<a href="${l.path}/official-guide.pdf">Official guide (PDF)</a>`:'')+(ready&&on('plan')?'<button type="button" onclick="print()">Print the plan</button>':'')+(ready&&any?'<button type="button" id="dl">Download</button>':'');
  let h='',notes=[];
  if(l.review)notes.push('This lesson was made automatically. Compare it with the official guide before you teach it.');
  if(!l.official_ig)notes.push('There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.');
  if(notes.length)h+=sec('Before you teach',notes.map(n=>`<p class="warn">${n}</p>`).join(''));
  if(!p){h+=sec('Not built yet','<p>The plan, presentation and game for this lesson are on the way.</p>'+(l.official_ig?'<p>The official guide is ready now.</p>':''))}
  else{
-  h+=sec('Goal',`<p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}`);
-  if(p.before?.length)h+=sec('Before you teach',list(p.before));
-  {const M=p.materials||(p.bring||[]).map(n=>({name:n}));if(M.length)h+=sec('Materials',`<ul class="mats">${M.map(m=>`<li><span class="mn">${esc(m.name)}${m.qty?`<small>${esc(m.qty)}</small>`:''}${m.note?`<small>${esc(m.note)}</small>`:''}</span>${m.file?`<a class="mdl" href="${l.path}/${encodeURI(m.file)}" download>Download to print</a>`:''}</li>`).join('')}</ul>`)}
-  let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div><time>${clock(a)}–${clock(t)}</time><span class="len">${x.minutes} min</span></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<h4>Do</h4>${list(x.do)}`:''}${x.points?.length?`<h4>Teach</h4>${list(x.points)}`:''}${x.say?.length?`<h4>Say</h4>${list(x.say,'say')}`:''}</div></div>`}).join('');
-  h+=sec('Run sheet',`<div class="run">${parts}</div><div class="total"><span>Total</span><span>${t} minutes</span></div>`);
-  if(p.check?.length)h+=sec('Check questions',`<dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl>`);
-  if(p.safety?.length)h+=sec('Safety',list(p.safety));
-  if(p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
+  if(on('plan'))h+=sec('Goal',`<p class="goal">${esc(p.goal)}</p>${p.why?`<p>${esc(p.why)}</p>`:''}`);
+  if(on('plan')&&p.before?.length)h+=sec('Get ready',list(p.before));
+  {const Ms=p.materials||(p.bring||[]).map(n=>({name:n}));if(on('mats')&&Ms.length)h+=sec('Materials',`<ul class="mats">${Ms.map(m=>`<li><span class="mn">${esc(m.name)}${m.qty?`<small>${esc(m.qty)}</small>`:''}${m.note?`<small>${esc(m.note)}</small>`:''}</span>${m.file?`<a class="mdl" href="${l.path}/${encodeURI(m.file)}" download>Download to print</a>`:''}</li>`).join('')}</ul>`)}
+  if(on('plan')){let t=0;const parts=(p.parts||[]).map(x=>{const a=t;t+=x.minutes;return `<div class="part"><div><time>${clock(a)}–${clock(t)}</time><span class="len">${x.minutes} min</span></div><div><h3>${esc(x.name)}</h3>${x.slides?`<span class="sl">Slides ${esc(x.slides)}</span>`:''}${x.do?.length?`<h4>Do</h4>${list(x.do)}`:''}${x.points?.length?`<h4>Teach</h4>${list(x.points)}`:''}${x.say?.length?`<h4>Say</h4>${list(typeof x.say==='string'?[x.say]:x.say,'say')}`:''}</div></div>`}).join('');
+   h+=sec('Run sheet',`<div class="run">${parts}</div><div class="total"><span>Total</span><span>${t} minutes</span></div>`);
+   if(p.check?.length)h+=sec('Check questions',`<dl class="qa">${p.check.map(c=>`<dt>${esc(c.q)}</dt><dd>${esc(c.a)}</dd>`).join('')}</dl>`)}
+  /* safety always shows, whatever is chosen */
+  const sf=Array.isArray(p.safety)?p.safety:p.safety&&p.safety!=='None.'?[p.safety]:[];if(sf.length)h+=sec('Safety',list(sf));
+  if(on('plan')&&p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
  }
- $('#sheet').innerHTML=h;{const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download lesson',3000)})}}$('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':'';
-}).catch(()=>{$('#title').textContent='The lesson did not load';$('#sheet').innerHTML=sec('Next step','<p>Refresh the page to try again.</p>')});
+ $('#sheet').innerHTML=h;
+ const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l,'',{...M}).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download',3000)})};
+ $('#src').textContent=l.official_ig?'Content follows the official Royal Canadian Air Cadets instructional guide for this EO.':''}
 }
 </script>
 </body>
