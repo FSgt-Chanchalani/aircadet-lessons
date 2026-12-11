@@ -17,7 +17,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bp);color:var(--line);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.note{position:absolute;left:4.5vw;top:6vh;width:min(40vw,640px);padding:18px 22px 20px;border:1.5px solid var(--line);background:rgba(15,58,109,.72)}
+.note{position:absolute;left:4.5vw;top:6vh;width:min(40vw,640px);padding:18px 22px 20px;border:1.5px solid var(--line);background:rgba(15,58,109,.94)}
 .note>*{opacity:0;transition:opacity .25s}.slide.on .note>*{opacity:1;transition:opacity .5s .25s}
 .slide.on .note>:nth-child(3){transition-delay:.4s}.slide.on .note>:nth-child(4){transition-delay:.55s}
 .eb{margin:0 0 .5em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--hi)}
@@ -66,7 +66,7 @@ b{color:#fff;font-weight:600}.hi{color:var(--hi)}
 <canvas id="c" aria-hidden="true"></canvas>
 
 <section class="slide" data-id="title"><div class="cover"><p class="eb">EO M106.01 · 30 min</p><h1 class="lt">Identify the Parts and the Characteristics of the Daisy 853c Air Rifle</h1><p>The cadet air rifle, part by part.</p><p class="eb" style="margin-top:18px">Powered by FSgt Chanchalani</p></div></section>
-<section class="slide" data-id="why"><div class="note"><p class="eb">Introduction</p><h2>Why learn the parts?</h2><p>Know how the rifle <b>works</b>, and you can follow directions on the range <b>safely</b>.</p><p class="s">Every rifle in this lesson has been inspected and is safe to handle.</p></div></section>
+<section class="slide" data-id="why"><div class="note"><p class="eb">Introduction</p><h2>Why learn the parts?</h2><p>Know how the rifle <b>works</b>, and you can follow directions on the range <b>safely</b>.</p><p class="s" data-needs="rifles">Every rifle in this lesson has been inspected and is safe to handle.</p><p class="s" data-alt="rifles">No rifles today: find every part on the drawing.</p></div></section>
 
 <section class="slide" data-id="butt"><div class="note"><p class="eb">Part 1 · Butt plate and spacers</p><h2>Butt plate</h2><p>The end of the butt. It sits <b>against your shoulder</b>.</p><p class="s">Spacers are plastic inserts. Add or remove them to change the length.</p></div></section>
 <section class="slide" data-id="grip"><div class="note"><p class="eb">Part 2 · Small of the butt</p><h2>Small of the butt</h2><p>Also called the <b>pistol grip</b>. Your trigger hand holds the rifle here.</p></div></section>
@@ -82,7 +82,7 @@ b{color:#fff;font-weight:600}.hi{color:var(--hi)}
 <section class="slide" data-id="q1"><div class="note"><p class="eb">Quick check · Name the part</p><ol class="qc">
  <li><span class="q">Part 1 on the drawing?</span><div class="a" data-s="1"><span>Safety catch</span></div></li>
  <li><span class="q">Part 2 on the drawing?</span><div class="a" data-s="2"><span>Bolt</span></div></li>
- <li><span class="q">Part 3 on the drawing?</span><div class="a" data-s="3"><span>Small of the butt (pistol grip)</span></div></li></ol><p class="s" style="margin-top:12px">With real rifles: point to a part and have cadets name it.</p></div></section>
+ <li><span class="q">Part 3 on the drawing?</span><div class="a" data-s="3"><span>Small of the butt (pistol grip)</span></div></li></ol><p class="s" style="margin-top:12px" data-needs="rifles">With real rifles: point to a part and have cadets name it.</p><p class="s" style="margin-top:12px" data-alt="rifles">No rifles: cadets come up and point to each part on the screen.</p></div></section>
 
 <section class="slide" data-id="spec1"><div class="note"><p class="eb">Characteristics · Sheet 1</p><h2>How it works</h2><table class="spec"><tr><td>Action</td><td>Single pump pneumatic, straight pull-bolt</td></tr><tr><td>Calibre</td><td>0.177 calibre (4.5 mm)</td></tr><tr><td>Loading</td><td>Single shot, or auto-indexing 5-pellet clip</td></tr><tr><td>Safety</td><td>Manual crossbolt trigger block with red indicator</td></tr></table></div></section>
 <section class="slide" data-id="spec2"><div class="note"><p class="eb">Characteristics · Sheet 2</p><h2>Sights and stock</h2><table class="spec"><tr><td>Front sight</td><td>Global type with interchangeable aperture inserts</td></tr><tr><td>Rear sight</td><td>Fully adjustable peep sight, micrometer click adjustment</td></tr><tr><td>Stock</td><td>Full-length hardwood, adjustable length</td></tr><tr><td>Muzzle velocity</td><td>150.8 metres per second</td></tr></table></div></section>
@@ -105,7 +105,7 @@ const {sin,cos,PI,abs,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(
 let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
 const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
 const LINE='#eaf3ff',HI='#ffc93c',DIM='rgba(234,243,255,.45)';
-let T=0,E=0,S=1,OX=0,OY=0;const X=v=>OX+v*S,Y=v=>OY+v*S;
+let T=0,E=0,S=1,S0=1,OX=0,OY=0;const LS=()=>min(S,S0*1.15);const X=v=>OX+v*S,Y=v=>OY+v*S;
 /* ---------- the rifle, side view, muzzle to the right. Units: 0..100 long ---------- */
 const st={bolt:0,pump:0,safe:1};
 function path(pts,close=true){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));if(close)g.closePath()}
@@ -139,19 +139,19 @@ function rifle(hi=[],o={}){g.lineJoin='round';g.lineCap='round';const draw=o.dra
  if(o.sling||hi.includes('sling')){P.sling();g.strokeStyle=hi.includes('sling')?HI:LINE;g.lineWidth=hi.includes('sling')?4:2;g.stroke()}
  /* wood grain hint */
  g.globalAlpha=.25*clamp(draw*2);g.strokeStyle=LINE;g.lineWidth=.8;for(let i=0;i<3;i++){g.beginPath();g.moveTo(X(5),Y(2+i*2));g.quadraticCurveTo(X(15),Y(1+i*2),X(24),Y(1.5+i*1.5));g.stroke()}g.globalAlpha=1}
-function leader(px,py,lx,ly,label,n){const ax=X(px),ay=Y(py),bx=X(lx),by=Y(ly);g.strokeStyle=HI;g.lineWidth=1.4;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(bx+(lx>px?30:-30),by);g.stroke();
- g.fillStyle=HI;g.beginPath();g.arc(ax,ay,3,0,TAU);g.fill();const f=max(13,S*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';
+function leader(px,py,lx,ly,label,n){const ax=X(px),ay=Y(py),bx=ax+(lx-px)*LS(),by=ay+(ly-py)*LS();g.strokeStyle=HI;g.lineWidth=1.4;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(bx+(lx>px?30:-30),by);g.stroke();
+ g.fillStyle=HI;g.beginPath();g.arc(ax,ay,3,0,TAU);g.fill();const f=max(13,LS()*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';
  const tx=bx+(lx>px?36:-36);g.textAlign=lx>px?'left':'right';if(n){g.fillStyle=HI;const r=f*.72,cx=lx>px?bx+30+r:bx-30-r;g.fillRect(cx-r,by-r,r*2,r*2);g.fillStyle='#0f3a6d';g.textAlign='center';g.fillText(n,cx,by+1);g.textAlign=lx>px?'left':'right';g.fillStyle=HI;g.fillText(label,lx>px?cx+r+6:cx-r-6,by+1)}else{g.fillStyle=HI;g.fillText(label.toUpperCase(),tx,by+1)}}
 function dim(x1,x2,y,label){const a=X(x1),b=X(x2),yy=Y(y);g.strokeStyle=LINE;g.fillStyle=LINE;g.lineWidth=1;g.beginPath();g.moveTo(a,yy);g.lineTo(b,yy);g.moveTo(a,yy-8);g.lineTo(a,yy+8);g.moveTo(b,yy-8);g.lineTo(b,yy+8);g.stroke();
  for(const[x,d]of[[a,1],[b,-1]]){g.beginPath();g.moveTo(x,yy);g.lineTo(x+d*10,yy-4);g.lineTo(x+d*10,yy+4);g.fill()}
- const f=max(14,S*2.4);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(label).width+16;g.fillStyle='#174a86';g.fillRect((a+b)/2-tw/2,yy-f*.7,tw,f*1.4);g.fillStyle=LINE;g.fillText(label,(a+b)/2,yy+1)}
-function inset(cx,cy,r,title,fn){const x=X(cx),y=Y(cy),R=r*S;g.fillStyle='rgba(15,58,109,.9)';g.beginPath();g.arc(x,y,R,0,TAU);g.fill();g.strokeStyle=LINE;g.lineWidth=1.5;g.stroke();
- g.save();g.beginPath();g.arc(x,y,R-2,0,TAU);g.clip();fn(x,y,R);g.restore();const f=max(12,S*1.8);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=LINE;g.textAlign='center';g.textBaseline='top';g.fillText(title.toUpperCase(),x,y+R+6)}
+ const f=max(14,LS()*2.4);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(label).width+16;g.fillStyle='#174a86';g.fillRect((a+b)/2-tw/2,yy-f*.7,tw,f*1.4);g.fillStyle=LINE;g.fillText(label,(a+b)/2,yy+1)}
+function inset(cx,cy,r,title,fn){const x=wide?w*.84:w*.8,y=wide?h*.3:h*.15,R=wide?min(w*.11,h*.15):w*.12;g.fillStyle='rgba(15,58,109,.9)';g.beginPath();g.arc(x,y,R,0,TAU);g.fill();g.strokeStyle=LINE;g.lineWidth=1.5;g.stroke();
+ g.save();g.beginPath();g.arc(x,y,R-2,0,TAU);g.clip();fn(x,y,R);g.restore();const f=max(13,LS()*1.9);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=LINE;g.textAlign='center';g.textBaseline='top';g.fillText(title.toUpperCase(),x,y+R+8)}
 const target=()=>{if(!wide)return;const x=X(112),y=Y(-2),r=S*4;for(let k=4;k>0;k--){g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(x,y,r*k/4,0,TAU);g.stroke()}g.fillStyle=DIM;g.beginPath();g.arc(x,y,r/4,0,TAU);g.fill()};
 /* ---------- each sheet ---------- */
 const SH={
  title(){rifle([],{draw:RM?1:sm(.2,3.2,E)});if(E>2.6||RM){g.globalAlpha=RM?1:sm(2.6,3.4,E);dim(0,98,22,'97.8 cm');g.globalAlpha=1}},
- why(){rifle([]);target();if(!wide)return;const f=max(14,S*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=DIM;g.textAlign='center';g.fillText('MUZZLE ALWAYS DOWN-RANGE',X(112),Y(8))},
+ why(){rifle([]);target();if(!wide)return;const f=max(14,LS()*2.2);g.font=`600 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=DIM;g.textAlign='center';g.fillText('MUZZLE ALWAYS DOWN-RANGE',X(112),Y(8))},
  butt(){rifle(['butt','spacers'],{spacers:1});leader(1,-5,-6,-16,'Butt plate',0);leader(-2.6,8,-8,20,'Spacers',0)},
  grip(){rifle(['grip']);leader(28,8,18,22,'Small of the butt',0)},
  stock(){rifle(['stockRear','fore','grip']);leader(14,0,10,-16,'Stock',0);leader(58,3,60,18,'Fore end',0)},
@@ -169,24 +169,53 @@ const SH={
  q1(){rifle(['safety','bolt','grip']);leader(39,6.2,48,18,'',1);leader(36.5,-10,52,-12,'',2);leader(28,8,18,20,'',3)},
  spec1(){rifle([]);dim(0,98,22,'Single pump pneumatic · 0.177 cal')},
  spec2(){rifle(['front','rear'])},
- size(){rifle([]);dim(0,98,22,'97.8 cm');const f=max(16,S*3);g.font=`700 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=HI;g.textAlign='center';g.fillText('2.5 kg',X(50),Y(-18))},
+ size(){rifle([]);dim(0,98,22,'97.8 cm');const f=max(16,LS()*3);g.font=`700 ${f}px "Barlow Condensed",sans-serif`;g.fillStyle=HI;g.textAlign='center';g.fillText('2.5 kg',X(50),Y(-18))},
  law(){rifle([]);target()},
  q2(){rifle([],{draw:1})},
  end(){rifle(['butt','grip','sling','bracket','trigger','guard','safety','bolt','pump','front','rear','barrel','weight','feed','chamber'],{sling:1})}
+};
+/* ---------- where the camera looks on each sheet: f = point on the rifle, z = zoom, a = where on screen ---------- */
+const CAM={i:-1,t:0,c:null,from:null};
+const tour=(E,pts,dt)=>{const n=pts.length,q=E/dt,i=floor(q)%n,j=(i+1)%n,k=sm(.65,1,q-floor(q));return{f:[mix(pts[i].f[0],pts[j].f[0],k),mix(pts[i].f[1],pts[j].f[1],k)],z:mix(pts[i].z,pts[j].z,k),a:pts[i].a}};
+const SHOT={
+ why:()=>({f:[82,0],z:.95,a:[.62,.66]}),
+ butt:()=>({f:[4,3],z:2.7}),
+ grip:()=>({f:[25,6],z:2.8}),
+ stock:E=>({f:[mix(18,52,(sin(E*.35-1.5)+1)/2),4],z:1.5,a:[.66,.62]}),
+ sling:()=>({f:[50,14],z:1.35,a:[.66,.5]}),
+ trigger:()=>({f:[37.5,8],z:3,a:[.7,.5]}),
+ safety:()=>({f:[39,7],z:2.6,a:[.6,.68],ins:1}),
+ bolt:()=>({f:[38,-7],z:3.2}),
+ pump:()=>({f:[56,6],z:1.7,a:[.64,.6]}),
+ sights:E=>tour(E,[{f:[92,-8],z:3},{f:[35,-9],z:3}],3.5),
+ barrel:()=>({f:[78,-2],z:1.6,a:[.6,.7],ins:1}),
+ feed:()=>({f:[44,-3],z:3.4,a:[.6,.66],ins:1}),
+ q1:E=>tour(E,[{f:[39,6],z:2.6},{f:[37,-9],z:2.6},{f:[27,7],z:2.6},{f:[49,3],z:1.05}],3),
+ spec2:E=>tour(E,[{f:[93,-6],z:2.4},{f:[35,-8],z:2.4},{f:[15,2],z:1.8}],3.4),
+ law:()=>({f:[90,0],z:.9,a:[.6,.66]})
 };
 /* ---------- title block and frame ---------- */
 const secs=[['Intro','title'],['Parts','butt'],['Characteristics','spec1'],['End','end']].map(([n,k])=>({n,i:ids.indexOf(k)}));
 const sb=document.getElementById('secs');secs.forEach((s,j)=>{s.e=(secs[j+1]?secs[j+1].i:N)-1;const b=document.createElement('button');b.type='button';b.textContent=s.n;b.onclick=e=>{e.stopPropagation();Deck.go(s.i)};sb.appendChild(b);s.b=b});
 Deck.init({onChange(i){document.getElementById('sheet').textContent=(i+1)+' of '+N;secs.forEach(s=>s.b.classList.toggle('on',i>=s.i&&i<=s.e))}});
 function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
- g.fillStyle='#174a86';g.fillRect(0,0,w,h);
- for(let x=0;x<w;x+=20){g.fillStyle=x%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(x,0,1,h)}for(let y=0;y<h;y+=20){g.fillStyle=y%100?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(0,y,w,1)}
- g.strokeStyle='rgba(234,243,255,.6)';g.lineWidth=1.5;g.strokeRect(12,12,w-24,h-24);
  const id=ids[Deck.i],cover=id==='title';
+ /* the whole-rifle view (as before): drawing below or beside the text panel */
  if(wide){S=min(w*(cover?.0075:.0068),h*.0105);OX=w*(cover?.36:.42)-50*S;OY=h*(cover?.76:.68)}else{S=w*.0078;OX=w*.5-49*S;OY=h*(cover?.6:.36)}
- if(!wide&&['safety','barrel','feed'].includes(id))OY=h*.42;
- /* keep the drawing clear of the text panel: sit it below the panel, shrinking if needed */
+ S0=wide?min(w*.0068,h*.0105):w*.0078;
  if(wide&&!cover){const n=document.querySelector('section.slide.on .note');if(n){const r=n.getBoundingClientRect(),top=r.bottom+18,bot=h*.84,need=34;if(OY-19*S<top){const sB=min(S,(bot-top)/need),sR=min(S,(w-r.right-60)/104,(h*.8)/need);if(sR>sB){S=sR;OX=r.right+30;OY=max(h*.42,r.top+19*S)}else{S=sB;OX=w*.47-50*S;OY=top+19*S}}}}
+ /* the camera: every sheet looks at its own part of the blueprint */
+ const sh=SHOT[id]?SHOT[id](E):null;let tg;
+ if(!sh){const z=S/S0;tg={x:(w/2-OX)/S,y:(h/2-OY)/S,z:z*(1+.025*sin(T*.5))}}
+ else{const z=wide?sh.z:min(sh.z,2.2),a=wide?(sh.a||[.7,.58]):[.5,sh.ins?.4:.33],Sz=S0*z;tg={x:sh.f[0]+(w/2-a[0]*w)/Sz+sin(T*.31)*1.1/z,y:sh.f[1]+(h/2-a[1]*h)/Sz+cos(T*.23)*.7/z,z}}
+ if(Deck.i!==CAM.i){CAM.from=CAM.c?{...CAM.c}:tg;CAM.t=T;CAM.i=Deck.i}
+ const k=RM?1:sm(0,1.8,T-CAM.t),f=CAM.from,z=1/mix(1/f.z,1/tg.z,k)*(1-.32*sin(PI*k)*(abs(f.x-tg.x)+abs(f.y-tg.y)>4?1:0));
+ CAM.c={x:mix(f.x,tg.x,k),y:mix(f.y,tg.y,k),z};if(k>=1)CAM.from=tg;
+ S=S0*CAM.c.z;OX=w/2-CAM.c.x*S;OY=h/2-CAM.c.y*S;
+ /* the grid moves with the camera */
+ g.fillStyle='#174a86';g.fillRect(0,0,w,h);{let sp=10*S0*CAM.c.z;while(sp<14)sp*=2;while(sp>40)sp/=2;const ox=((OX%(sp*5))+sp*5)%(sp*5),oy=((OY%(sp*5))+sp*5)%(sp*5);
+ for(let n=-5,x=ox-sp*5;x<w;x+=sp,n++){g.fillStyle=(n%5+5)%5?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(x,0,1,h)}for(let n=-5,y=oy-sp*5;y<h;y+=sp,n++){g.fillStyle=(n%5+5)%5?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(0,y,w,1)}}
+ g.strokeStyle='rgba(234,243,255,.6)';g.lineWidth=1.5;g.strokeRect(12,12,w-24,h-24);
  SH[id]&&SH[id]();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }

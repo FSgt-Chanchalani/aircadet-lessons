@@ -37,6 +37,7 @@ out=f'''<!DOCTYPE html>
 {open(os.path.join(HERE,'tail.js')).read().rstrip()}
 }}
 </script>
+<script src="../../../assets/finale.js"></script>
 </body>
 </html>
 '''

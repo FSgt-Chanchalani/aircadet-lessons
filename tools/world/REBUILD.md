@@ -1,11 +1,11 @@
-# Slideshows to rebuild on the world engine
+# Slideshows to bring to life
 
-These decks are still one continuous picture. Rebuild each on `assets/world.js` (STYLE.md "A new scene for every slide"), keep the slide text, the official content and the shared final slide, add full slide swaps for missing materials (STYLE.md "Adapting to what the instructor has"), run `python3 tools/check.py <ID>`, then tick it here in the same commit. Work top to bottom.
+These decks are still one fixed picture. Give each one movement (STYLE.md "Keep moving: a new view for every slide"): keep its own format if it is strong and add a camera that moves around it (like the blueprint in M106.01), or rebuild it on `assets/world.js` if it has no strong format. A journey means movement, not the outdoors. Keep the slide text, the official content and the shared final slide, add full slide swaps for missing materials (STYLE.md "Adapting to what the instructor has"), run `python3 tools/check.py <ID>`, then tick it here in the same commit. Work top to bottom.
 
 - [ ] M103.01 Identify the Responsibilities of a Follower in a Team
 - [ ] M103.02 Map a Personal Goal for the Training Year
 - [ ] M103.03 Participate in Teambuilding Activities
-- [ ] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
+- [x] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
 - [ ] M106.02 Carry Out Safety Precautions on the Cadet Air Rifle
 - [ ] M106.03 Apply Basic Marksmanship Techniques
 - [ ] M106.04 Follow Rules and Commands on an Air Rifle Range
