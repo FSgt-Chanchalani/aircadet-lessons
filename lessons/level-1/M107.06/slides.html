@@ -7,47 +7,53 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.06, discuss summer training opportunities. Courses are luggage tags hung on a summer-by-summer clothesline: General Training (two weeks) and its training centres plotted on a map of Canada, then aviation, leadership, aircrew survival, aviation technology and aerospace, fitness and sports, marksmanship, band, and trips and exchanges.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly older cadet telling you where you can go. Upbeat, specific: weeks and which summer.
-   IDEA: packing for summer camp. Every course is a luggage tag; the tags hang on clotheslines, one line per summer, so you can see what opens up each year.
-   PICTURE: a deep lake-green field; kraft luggage tags on strings, each with the course name, the weeks, and the summer it opens; the topic's tags swing forward while the rest hang back; for the locations, a dot map of Canada plotted from real coordinates.
-   COLOUR and TYPE: lake green, kraft tan tags, sun yellow for highlights, white text. Barlow Condensed for tags and labels, Barlow for sentences.
-   LAYOUT: text on the left; the clotheslines or the map on the right; a row of small tags along the bottom is the navigation. */
-:root{--lake:#0e5f63;--deep:#0a4649;--kraft:#d8b888;--ink:#2a1f12;--sun:#ffc94a;--txt:#ffffff}
+/* VOICE: a camp counsellor on the bus: excited, clear, practical.
+   IDEA: summer training as a road trip. The squadron bus loads duffel bags and pulls away, signs for THIS SUMMER and FUTURE SUMMERS roll past on the highway, the bus arrives at a training centre with a 14-day calendar, a map of Canada traces the route to each centre, the parade square lights up four common-training stations, eight air-cadet vignettes light one by one, a campfire quiz, a crossroads signpost for every program area, a tow plane launching a glider, aircrew survival in the forest, a hangar with a spinning prop, the sports field and range, a bandstand at sunset, a jet flying the arc over a turning globe, and the lake dock with luggage tags.
+   PICTURE: the camera flies between stops while the yellow bus drives across the screen; the sky moves from dawn to day, sunset and night.
+   COLOUR and TYPE: school-bus yellow, lake blue, pine green and signal red; navy labels. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a wash of the sky, the scene right; on a phone the scene is on top. */
+:root{--bg:#a6d6f0;--ink:#16324a;--inkdk:#ffffff;--acc:#c0392b;--accdk:#ffd36b;--lab:#2b4f86;--labdk:#ffe0a0}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--lake);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:4.5vw;top:8vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
-.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .15s}
-.k{margin:0 0 .7em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sun)}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
-h1{font-size:clamp(56px,min(7.4vw,13vh),124px);text-transform:uppercase}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
-.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
-.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);opacity:.8}
-b{font-weight:600}.y{color:var(--sun)}
-.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(4px,.9vh,10px);font-size:clamp(14px,min(1.45vw,2.6vh),21px)}
-.ls li{position:relative;padding-left:1.3em;transition:opacity .3s}
-.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.62em;height:.42em;background:var(--kraft)}
-.ls[data-steps] li{opacity:.32}.ls[data-steps] li.in{opacity:1}
-.ls small{display:block;opacity:.75;font-size:.85em}
-.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
-.qc li{border-top:2px solid rgba(255,255,255,.7);padding-top:8px;counter-increment:q}
-.qc .q{display:block;font:700 clamp(18px,min(1.9vw,3.3vh),28px)/1.1 "Barlow Condensed",sans-serif}
-.qc .q::before{content:counter(q) "  ";color:var(--sun)}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.45vw,2.6vh),21px);color:var(--sun)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
 .qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-#tags{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5;align-items:flex-start;border-top:1.5px solid rgba(255,255,255,.5);padding-top:6px}
-#tags button{appearance:none;flex:1;max-width:30px;height:16px;border:0;padding:0;background:rgba(216,184,136,.35);cursor:pointer;clip-path:polygon(0 25%,25% 0,100% 0,100% 100%,0 100%)}
-#tags button.done{background:rgba(216,184,136,.8)}#tags button.cur{background:var(--sun);height:22px}
-#tags button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
-@media (max-aspect-ratio:105/100){
- .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
- #tags{bottom:2.4vh;gap:2px}
-}
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
-/*EMPH*/.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]),.slide .a b:not([class]){color:var(--sun);font-weight:700;font-size:1.08em}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
 </style>
 </head>
 <body>
@@ -81,68 +87,95 @@ b{font-weight:600}.y{color:var(--sun)}
 <section class="slide" data-id="q2" data-v="lines" data-hl="y2"><div class="col"><ol class="qc">
  <li><span class="q">Which courses open in the summer of year 2?</span><div class="ans" data-s="1"><span>The <b>basic</b> courses: aviation, leadership, survival, technology, fitness, band.</span></div></li>
  <li><span class="q">Name three summer training areas.</span><div class="ans" data-s="2"><span>Aviation, leadership, survival, technology, fitness, marksmanship, band, exchanges.</span></div></li></ol></div></section>
-<section class="slide" data-id="end" data-v="lines" data-hl="all"><div class="fin" data-pal="#14403a,#2a7a6a,#ffd36b" data-fx="leaves" data-qs="sign"><ul class="fin-sum"><li>Your first summer starts with <b>general training</b>.</li><li>Know your options after Level One.</li><li>More opportunities open up in later summers.</li></ul><p class="fin-close">Start thinking about the summers ahead.</p></div></section>
+<section class="slide" data-id="end" data-v="lines" data-hl="all"><div class="fin" data-pal="#0c1a2e,#24406e,#ffd36b" data-fx="sparks" data-qs="sign"><ul class="fin-sum"><li>Your first summer starts with <b>general training</b>.</li><li>Know your options after Level One.</li><li>More opportunities open up in later summers.</li></ul><p class="fin-close">Start thinking about the summers ahead.</p></div></section>
 
-<nav id="tags" aria-label="Slides"></nav>
-
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
-const KRAFT='#d8b888',INK='#2a1f12',SUN='#ffc94a';
-/* courses: [name, weeks, first summer, area] */
-const C=[['Basic Aviation',3,2,'avi'],['Advanced Aviation',3,3,'avi'],['Glider Pilot Scholarship',6,3,'avi'],['Power Pilot Scholarship',7,4,'avi'],
- ['Basic Leadership',3,2,'lead'],['Leadership & Ceremonial Instr.',6,3,'lead'],['Basic Survival',3,2,'lead'],['Survival Instructor',6,3,'lead'],
- ['Basic Av. Tech & Aerospace',3,2,'tech'],['Advanced Aerospace',6,3,'tech'],['Adv. Av. Tech: Airport Ops',6,3,'tech'],['Adv. Av. Tech: Aircraft Maint.',6,3,'tech'],
- ['Basic Fitness & Sports',3,2,'fit'],['Fitness & Sports Instructor',6,3,'fit'],['Marksmanship Instructor',6,3,'fit'],
- ['Military Band Basic',3,2,'band'],['Military Band Intermediate',6,3,'band'],['Military Band Advanced',6,3,'band'],['Pipe Band Basic',3,2,'band'],['Pipe Band Intermediate',6,3,'band'],['Pipe Band Advanced',6,3,'band'],
- ['Oshkosh Trip',3,4,'trips'],['Int’l Air Cadet Exchange',3,5,'trips']];
-const CSTC=[['Whitehorse',60.72,-135.06],['Albert Head',48.39,-123.48],['Penhold',52.13,-113.87],['Trenton',44.10,-77.58],['Bagotville',48.33,-70.99],['Greenwood',44.98,-64.92]];
-/* a coarse set of real coastline-ish reference points for context: major cities as faint dots */
-const REF=[[49.28,-123.12],[53.55,-113.49],[50.45,-104.61],[49.90,-97.14],[43.65,-79.38],[45.42,-75.70],[45.50,-73.57],[46.81,-71.21],[44.65,-63.57],[47.56,-52.71],[62.45,-114.37],[63.75,-68.52],[46.24,-63.13],[45.96,-66.64]];
-let T=0,E=0,swing={};
-function tag(x,y,ww,hh,c,on,k){/* luggage tag hanging from (x,y) on a string */const sw=RM?0:sin(T*1.6+x*.05)*(on?.05:.025);g.save();g.translate(x,y);g.rotate(sw);
- g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(0,hh*.25);g.stroke();g.translate(0,hh*.25);
- const a=on?1:.3,lw=ww;g.globalAlpha=a*k;g.fillStyle=on?KRAFT:'#b99a6e';g.beginPath();g.moveTo(-lw/2+hh*.25,0);g.lineTo(lw/2,0);g.lineTo(lw/2,hh);g.lineTo(-lw/2,hh);g.lineTo(-lw/2,hh*.25);g.closePath();g.fill();
- g.fillStyle='#0e5f63';g.beginPath();g.arc(-lw/2+hh*.32,hh*.32,max(2,hh*.08),0,TAU);g.fill();
- g.font='700 10px "Barlow Condensed",sans-serif';const unit=g.measureText(c[0].toUpperCase()).width/10;const fs=max(8,min(hh*.28,(lw-hh*.7)/unit));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='left';g.textBaseline='middle';if(!c.blank)g.fillText(c[0].toUpperCase(),-lw/2+hh*.55,hh*.36);
- if(!c.blank){g.font=`700 ${min(hh*.3,fs*1.3)}px "Barlow Condensed",sans-serif`;g.fillStyle=on?'#a03b12':INK;g.fillText(c[1]+' WEEKS',-lw/2+hh*.55,hh*.72)}g.restore();g.globalAlpha=1}
-function lines(hl,k){let ax,ay,aw,ah;if(wide){ax=w*.44;aw=w*.53;ay=h*.07;ah=h*.8}else{ax=w*.04;aw=w*.92;ay=h*.03;ah=h*.38}
- const years=[2,3,4,5],rows=years.length,rh=ah/rows;
- years.forEach((yr,ri)=>{const ly=ay+ri*rh+14;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(ax,ly);g.lineTo(ax+aw,ly);g.stroke();
-  g.font=`700 ${max(11,rh*.13)}px "Barlow Condensed",sans-serif`;g.fillStyle=hl==='y2'&&yr===2?SUN:'#fff';g.textAlign='left';g.textBaseline='bottom';g.fillText('SUMMER OF YEAR '+yr,ax,ly-3);
-  const list=C.filter(c=>c[2]===yr),big=list.filter(c=>hl===c[3]||(hl==='y2'&&yr===2)),small=list.filter(c=>!big.includes(c));
-  /* small blank tags for everything not in focus */
-  const cw=min(26,aw/24),chh=cw*.75;small.forEach((c,i)=>{const o=Object.assign([...c],{blank:1});tag(ax+aw-cw/2-i*(cw+4),ly,cw,chh,o,hl==='all',k)});
-  g.font=`600 ${max(10,rh*.1)}px "Barlow Condensed",sans-serif`;g.fillStyle='rgba(255,255,255,.7)';g.textAlign='right';g.textBaseline='bottom';g.fillText(list.length+(list.length===1?' COURSE':' COURSES'),ax+aw,ly-3);
-  if(big.length){const per=big.length>4?Math.ceil(big.length/2):big.length,rows=Math.ceil(big.length/per),tw=min((aw-small.length*(cw+4)-20)/per-8,aw*.36),th=min(rh*.42,tw*.42,rh*.62/rows);
-   big.forEach((c,i)=>{const r2=floor(i/per),ci=i%per;tag(ax+tw/2+ci*(tw+8),ly+r2*th*1.15,tw,th,c,true,k)})}
-})}
-function gt(k){/* a single big GT tag */let cx,cy,s;if(wide){cx=w*.7;cy=h*.18;s=min(w*.26,h*.42)}else{cx=w/2;cy=h*.05;s=min(w*.6,h*.3)}
- tag(cx,cy,s,s*.55,['General Training (GT)',2,1,'gt'],true,k);
- g.font=`700 ${s*.09}px "Barlow Condensed",sans-serif`;g.fillStyle=SUN;g.textAlign='center';g.textBaseline='top';g.fillText('YOUR FIRST SUMMER, AFTER LEVEL ONE',cx,cy+s*.75)}
-function map(step,k){/* equirectangular plot of Canada's south from lon -141..-52, lat 42..64 */let ax,ay,aw,ah;if(wide){ax=w*.44;aw=w*.53;ay=h*.12;ah=h*.68}else{ax=w*.04;aw=w*.92;ay=h*.04;ah=h*.34}
- const L0=-141,L1=-52,A0=41,A1=66,sx=aw/(L1-L0),sy=ah/(A1-A0),P=(la,lo)=>[ax+(lo-L0)*sx,ay+(A1-la)*sy];
- g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;for(let lo=-140;lo<=-55;lo+=10){const[x]=P(0,lo);g.beginPath();g.moveTo(x,ay);g.lineTo(x,ay+ah);g.stroke()}for(let la=45;la<=65;la+=5){const[,y]=P(la,0);g.beginPath();g.moveTo(ax,y);g.lineTo(ax+aw,y);g.stroke()}
- /* 49th parallel reference */const[,y49]=P(49,0),[x49]=P(0,-95);g.setLineDash([4,5]);g.strokeStyle='rgba(255,255,255,.3)';g.beginPath();g.moveTo(P(49,-123)[0],y49);g.lineTo(x49,y49);g.stroke();g.setLineDash([]);
- g.font='600 11px "Barlow Condensed",sans-serif';g.fillStyle='rgba(255,255,255,.4)';g.textAlign='left';g.fillText('49° N',P(49,-122.5)[0]+4,y49-6);
- REF.forEach(([la,lo])=>{const[x,y]=P(la,lo);g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(x,y,2,0,TAU);g.fill()});
- CSTC.forEach(([n,la,lo],i)=>{const[x,y]=P(la,lo),on=step>i,now=step===i+1;g.globalAlpha=k*(on||step===0?1:.35);
-  const r=now?9+sin(T*5)*2:6;g.fillStyle=on||step===0?SUN:'#fff';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.strokeStyle='#0a4649';g.lineWidth=2;g.stroke();
-  g.font=`700 ${max(12,aw*.022)}px "Barlow Condensed",sans-serif`;g.fillStyle='#fff';g.textAlign=i>=3?'right':'left';g.textBaseline='middle';g.fillText(n.toUpperCase(),x+(i>=3?-14:14),y+(i===1?10:i===4?-10:0));g.globalAlpha=1});
- g.font='600 11px "Barlow Condensed",sans-serif';g.fillStyle='rgba(255,255,255,.45)';g.textAlign='right';g.fillText('Plotted by latitude and longitude. Faint dots: major cities for reference.',ax+aw,ay+ah+16)}
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0e5f63');gr.addColorStop(1,'#0a4649');g.fillStyle=gr;g.fillRect(0,0,w,h);
- /* sun glints on the lake */g.fillStyle='rgba(255,201,74,.06)';for(let i=0;i<30;i++){const x=(i*173+T*6)%w,y=h*.55+(i*53)%(h*.45);g.fillRect(x,y,30+(i%5)*10,2)}
- const sec=secs[Deck.i],v=sec.dataset.v,k=RM?1:clamp(E/.5);
- if(v==='lines')lines(sec.dataset.hl||'all',k);else if(v==='gt')gt(k);else if(v==='map')map(Deck.step,k);
- requestAnimationFrame(frame)}
-const tb=document.getElementById('tags');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tb.appendChild(b)});
-Deck.init({onChange(i){[...tb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
-requestAnimationFrame(frame);
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const NAVY='#16324a',CAD='#2b4f86',YEL='#f5c02a',RED='#e0483a',GRN='#2f8a5a',LAKE='#2f7fb0';
+/* ---------- props ---------- */
+function bus(x,y=GY,s=1,mv=0){const G=g();G.save();G.translate(x,y);G.scale(s,s);box(YEL,-11,-8.5,22,7.2);box('#d9a51e',-11,-2.6,22,1.3);for(let i=0;i<5;i++)box('#9fd3ff',-9.6+i*3.8,-7.6,3,2.6);box('#9fd3ff',8.4,-7.6,2.2,3.6);box('#222',-11.4,-1.6,22.8,.7);
+ for(const wx of[-7,6.5]){dot('#222',wx,-.4,1.9);dot('#888',wx,-.4,.8);if(mv){line('#bbb',.2,wx,-.4,wx+cos(W.T*12)*1.6,-.4+sin(W.T*12)*1.6)}}txt('CADETS',-1,-3.9,1.4,'#222');G.restore();
+ if(mv){for(let i=1;i<5;i++){al(.25/i);ell('#ccc',x-12*s-i*2.2,y-1,1.2+i*.5,.8+i*.3)}al(1)}}
+function duffel(x,y,c){ell(c,x,y-1.2,2.2,1.3);line('#222',.25,x-1.2,y-2.2,x+1.2,y-2.2)}
+function pine(x,s=1,c='#2f6a44'){box('#5a3b26',x-.4*s,GY-2*s,.8*s,2*s);for(let i=0;i<3;i++)poly(c,[[x-3.4*s+i*.7*s,GY-2*s-i*2.6*s],[x+3.4*s-i*.7*s,GY-2*s-i*2.6*s],[x,GY-6.4*s-i*2.6*s]])}
+function tent(x,c=RED){poly(c,[[x-5,GY],[x,GY-6],[x+5,GY]]);poly('#3a1a14',[[x-1.2,GY],[x,GY-3.6],[x+1.2,GY]])}
+function fire(x,y=GY,s=1){box('#5a3b26',x-3*s,y-.6,6*s,.8);for(let f=0;f<3;f++){const fh=(3+sin(W.T*9+f*2))*s;poly(['#f2a23a','#e0621e','#ffd56b'][f],[[x-1.6*s+f*.5*s,y-.4],[x+(f-1)*.5*s,y-.4-fh],[x+1.6*s-f*.5*s,y-.4]])}W.dot(rg(x,y-2,14*s,'rgba(255,170,80,.35)','rgba(255,170,80,0)'),x,y-2,14*s);for(let i=0;i<6;i++){const f=(W.T*.5+i/6)%1;al(1-f);dot('#ffb14a',x+sin(i*7+W.T)*2*f,y-3-f*14*s,.3);al(1)}}
+function plane(x,y,s,a=0,c='#fff',tr=RED){const G=g();G.save();G.translate(x,y);G.rotate(a);poly(c,[[s,0],[-s*.6,-s*.2],[-s*.75,0],[-s*.6,s*.2]]);poly(c,[[s*.15,0],[-s*.2,-s*.8],[-s*.38,-s*.8],[-s*.25,0],[-s*.38,s*.8],[-s*.2,s*.8]]);poly(tr,[[-s*.55,0],[-s*.82,-s*.38],[-s*.9,-s*.38],[-s*.78,0]]);G.restore()}
+function glider(x,y,s,a=0){const G=g();G.save();G.translate(x,y);G.rotate(a);poly('#fff',[[s,0],[-s*.8,-s*.08],[-s*.8,s*.08]]);poly('#fff',[[s*.1,-s*.05],[-s*.05,-s*1.3],[-s*.15,-s*1.3],[-s*.1,s*.05]]);poly(RED,[[-s*.7,0],[-s*.85,-s*.3],[-s*.92,-s*.3],[-s*.85,0]]);G.restore()}
+function flag(x,y=GY,c=RED){line('#ccc',.4,x,y,x,y-16);const f=sin(W.T*4);poly(c,[[x,y-16],[x+6,y-15+f*.5],[x+6,y-12.4+f*.5],[x,y-13]])}
+function hut(x,w,c='#d9cdb4'){box(c,x,GY-w*.5,w,w*.5);poly('#4a5a6a',[[x-.6,GY-w*.5],[x+w/2,GY-w*.8],[x+w+.6,GY-w*.5]]);for(let i=0;i<3;i++)box('#9fd3ff',x+w*.12+i*w*.3,GY-w*.36,w*.16,w*.12)}
+function tag(x,y,lab,sub,a=0){const G=g();G.save();G.translate(x,y);G.rotate(a+sin(W.T*1.6+x)*.04);line('#6b4a2e',.2,0,-3,0,0);poly('#d8b47a',[[-6,0],[6,0],[6,6],[-6,6],[-7.5,3]]);dot('#6b4a2e',-5.4,3,.45);G.restore();txt(lab,x+.5,y+2.2,1.7,'#3a2414');if(sub)txt(sub,x+.5,y+4.4,1.5,'#6b4a2e')}
+const LL=(lon,lat)=>[(lon+100)*.72+8,-(lat-52)*1.3+2];/* the map: longitude and latitude to scene units */
+const CA=[[-141,60],[-141,69.6],[-128,70],[-115,68.5],[-95,68.5],[-85,70],[-80,69],[-94,60],[-88,56.5],[-82,52.5],[-79,54.5],[-77,60],[-70,59],[-64,60],[-61,56],[-55,52],[-60,50],[-64,49],[-61,47],[-60,46],[-64,44],[-66,45],[-67,47],[-70,46.5],[-75,45],[-79,43.5],[-83,42],[-82.5,45.5],[-88,48],[-95,49],[-123,49],[-125,48.5],[-128,51],[-131,54],[-133,55],[-130,56],[-137,59],[-141,60]];
+const CSTC=[['WHITEHORSE',-135.05,60.72],['ALBERT HEAD',-123.48,48.39],['PENHOLD',-113.87,52.13],['TRENTON',-77.58,44.1],['BAGOTVILLE',-70.99,48.33],['GREENWOOD',-64.92,44.97]];
+/* 8 elemental activities, each a tiny vignette in a 4x2 grid */
+const VIG=[['CITIZENSHIP',(x,y)=>{box('#d9cdb4',x-4,y-5,8,5);poly('#8a6a45',[[x-5,y-5],[x,y-8],[x+5,y-5]]);person(x+5.5,y,5,{c:CAD,arm:.8})}],
+ ['DRILL',(x,y)=>{for(let i=0;i<4;i++)person(x-4.5+i*3,y,5,{c:CAD,walk:W.T*6})}],
+ ['MUSIC',(x,y)=>{person(x-2,y,5,{c:CAD});dot('#c9a64a',x+1,y-4,1.6);for(let i=0;i<3;i++){const f=(W.T*.6+i/3)%1;al(1-f);txt('♪',x+3+f*4,y-6-f*5,2.2,'#fff');al(1)}}],
+ ['AVIATION',(x,y)=>{glider(x+sin(W.T*.8)*3,y-5+sin(W.T*1.3),3.4)}],
+ ['AEROSPACE',(x,y)=>{const k=(W.T*.4)%1;poly('#fff',[[x-1,y-k*8],[x+1,y-k*8],[x,y-3-k*8]]);box('#ddd',x-1,y-k*8,2,3);for(let i=0;i<4;i++){al(.6-i*.15);dot('#ffb14a',x,y+3+i-k*8,1-i*.2)}al(1)}],
+ ['AERODROME',(x,y)=>{box('#d8d2c4',x-1,y-7,2,7);box('#2b3340',x-2.4,y-9,4.8,2);dot(sin(W.T*4)>0?RED:'#5a1a14',x,y-9.7,.5);box('#4a4f57',x-6,y-.4,12,.8)}],
+ ['AIRCRAFT FACTORY',(x,y)=>{poly('#c7ccd4',[[x-5,y],[x-5,y-4],[x,y-6],[x+5,y-4],[x+5,y]]);box('#39404a',x-3,y-3.2,6,3.2);plane(x,y-1.5,2,0,'#fff',RED)}],
+ ['SURVIVAL',(x,y)=>{poly(GRN,[[x-4,y],[x-1,y-4],[x+2,y]]);fire(x+3.5,y,.45)}]];
+const S={
+ title:{m:'dawn',z:1.1,d(){hut(-34,16,'#c9b89a');pill('SQUADRON',-26,-2,{bg:NAVY});const E=W.E,go=E>5,bx=go?-2+(E-5)*(E-5)*2.2:-2;bus(bx,GY,1.15,go);
+  if(!go){for(let i=0;i<4;i++){const c=clamp((E-i*1.1)/1.4),x=mix(-24,-10,c);if(c<1){person(x,GY,8,{c:CAD,walk:W.T*8+i});duffel(x+2,GY-4,['#3b5f9a','#2f8a5a','#8a3a3a','#555'][i])}}}for(let i=0;i<3;i++)pine(30+i*6,1.1)}},
+ why:{m:'day',z:1.1,d(){/* the highway: two signs roll past, THIS SUMMER then FUTURE SUMMERS */box('#4a4f57',-40,GY-.4,90,3);for(let i=0;i<12;i++){const x=-40+((i*9-W.T*18)%90+90)%90;box('#f2f2f2',x,GY+.9,4,.4)}bus(-6,GY,1,1);
+  const sx=40-((W.E*10)%80);for(const [o,t,c] of[[0,'THIS SUMMER',GRN],[40,'FUTURE SUMMERS',NAVY]]){const x=((sx+o+40)%80)-30;line('#888',.5,x,GY,x,GY-12);pill(t,x,GY-14,{bg:c})}for(let i=0;i<4;i++)pine(((i*23-W.T*6)%90+90)%90-40,.9)}},
+ gt:{m:'day',z:1.08,d(){/* arrival at the training centre: the gate, the huts, the flag, and the 14-day calendar */box('#888',-30,GY-12,1.4,12);box('#888',-10,GY-12,1.4,12);box(NAVY,-30,GY-14,21.4,3);txt('TRAINING CENTRE',-19.3,GY-12.5,1.8,'#fff');flag(-4);
+  hut(4,14);hut(20,14);const d=min(14,floor(W.E*1.4)+1);box('#fff',24,-30,18,15);box(RED,24,-30,18,3.4);txt('2 WEEKS',33,-28.3,1.9,'#fff');for(let i=0;i<14;i++){const cx=25.6+(i%7)*2.3,cy=-24+floor(i/7)*4;txt(String(i+1),cx,cy,1.4,i<d?'#fff':'#333');if(i<d){al(.85);dot(GRN,cx,cy,1);al(1);txt(String(i+1),cx,cy,1.3,'#fff')}}
+  if(W.E<4)bus(mix(-60,-38,smooth(0,3,W.E)),GY,1,W.E<3)}},
+ map:{m:'map',z:1.05,d(){const st=W.ST;/* a map of Canada, the bus route reaches one centre per step */poly('#e8e0c8',CA.map(([a,b])=>LL(a,b)));line('#b9a77a',.3,...CA.flatMap(([a,b])=>LL(a,b)));
+  CSTC.forEach(([n,lo,la],i)=>{const [x,y]=LL(lo,la),on=i<st,cur=i===st-1;if(on&&i>0){const [px,py]=LL(CSTC[i-1][1],CSTC[i-1][2]),k=cur?smooth(0,1.2,W.SE):1;W.g.setLineDash([.8,.8]);line(RED,.4,px,py,mix(px,x,k),mix(py,y,k));W.g.setLineDash([])}
+   dot(on?RED:'#a59a80',x,y,on?1.3:.8);if(cur){al(.5+.4*sin(W.T*5));W.g.strokeStyle=RED;W.g.lineWidth=.3;W.g.beginPath();W.g.arc(x,y,2.6,0,TAU);W.g.stroke();al(1)}if(on)txt(n,x+(i===1?-1:1),y+(i===1||i===3||i===5?3:-2.8),1.7,'#222')});
+  if(st>0){const [x,y]=LL(CSTC[st-1][1],CSTC[st-1][2]);bus(x,y-3.4,.3,0)}}},
+ common:{m:'day',z:1.06,d(){const st=W.ST;/* the parade square with four stations */const P=[[-24,'LEADERSHIP'],[-4,'SPORTS'],[16,'MARKSMANSHIP'],[34,'CAMP LIFE']];
+  P.forEach(([x,lab],i)=>{const on=i===st-1;if(on){al(.25);poly('#fff8c8',[[x-8,GY],[x+8,GY],[x+3,-30],[x-3,-30]]);al(1)}al(i<st||st===0?1:.45);
+   if(i===0)for(let k=0;k<5;k++){const a=k/5*TAU+W.T*.3;person(x+cos(a)*5,GY+sin(a)*.6,6,{c:CAD})}
+   if(i===1){const c=(W.T*.8)%2,bx=x-5+abs(c-1)*10;person(x-6,GY,6.5,{c:CAD,walk:W.T*8});person(x+6,GY,6.5,{c:GRN,walk:W.T*8+2});dot('#fff',bx,GY-1-sin(c*PI)*4,1);dot('#222',bx,GY-1-sin(c*PI)*4,.4)}
+   if(i===2){for(let k=0;k<3;k++){dot('#fff',x+5,GY-10+k*0,0);}dot('#fff',x+5,GY-6,2.6);dot(RED,x+5,GY-6,1.6);dot('#fff',x+5,GY-6,.7);box('#222',x-7,GY-1.2,6,1.2);person(x-6,GY-.5,5,{c:CAD,lean:-1.35})}
+   if(i===3){hut(x-6,12)}al(1);pill(lab,x,-24+(i%2)*5,{bg:on?RED:NAVY,z:2.3})})}},
+ elem:{m:'day',z:1.04,d(){const st=W.ST;/* eight things only air cadets do at GT */VIG.forEach(([lab,f],i)=>{const x=-26+(i%4)*19,y=floor(i/4)?GY:GY-22,on=i<st,cur=i===st-1;
+   box(cur?'rgba(255,248,200,.85)':on?'rgba(255,255,255,.55)':'rgba(255,255,255,.25)',x-9,y-14,18,15.5);al(on||st===0?1:.35);f(x,y-1);al(1);txt(lab,x,y-12,1.6,on?'#16324a':'#5a6a7a')})}},
+ q1:{m:'night',z:1.1,d(){/* quiz around the campfire */fire(4,GY,1.1);for(let i=0;i<6;i++){const a=PI+i/5*PI,x=4+cos(a)*14,y=GY+sin(a)*.6;person(x,y,7.5,{c:CAD,arm:i===W.ST?1:0})}tent(-26,'#5a6a8a');tent(32,'#8a5a3a');for(let i=0;i<3;i++)pine(-36+i*4,1,'#14302a')}},
+ areas:{m:'after',z:1.1,d(){/* a signpost at the crossroads, one arrow per program area */box('#6b4a2e',0,GY-26,1.6,26);const A=['AVIATION','LEADERSHIP','SURVIVAL','TECH','FITNESS','BAND','TRIPS'];
+  A.forEach((t,i)=>{const r=i%2?1:-1,y=-24+i*3.6+sin(W.T*1.2+i)*.2,w=t.length*1.5+4;const x0=r>0?1.6:0;poly(['#2f6a8a','#8a3a3a','#4a6a3a','#5a5a7a','#2f8a5a','#8a6a2a','#6a3a7a'][i],r>0?[[x0,y-1.4],[x0+w,y-1.4],[x0+w+2,y],[x0+w,y+1.4],[x0,y+1.4]]:[[x0,y-1.4],[x0-w,y-1.4],[x0-w-2,y],[x0-w,y+1.4],[x0,y+1.4]]);txt(t,x0+r*(w/2),y,1.7,'#fff')});
+  box('#4a4f57',-40,GY-.4,90,3);bus(-24,GY,1,0);for(let i=0;i<3;i++)person(-12+i*3.4,GY,7,{c:CAD,arm:i===1?1:0})}},
+ avi:{m:'day',z:1.08,d(){/* a tow plane pulls a glider up; the rope releases and the glider soars */const c=(W.E*.12)%1,tx=mix(-30,50,c),ty=GY-2-c*40,rel=c>.55;plane(tx,ty,3.2,-.4,'#fff',RED);
+  const gx=rel?tx-14+(c-.55)*20+sin(W.T)*3:tx-14,gy=rel?ty+8-(c-.55)*10:ty+6;if(!rel)line('#ddd',.15,tx-3,ty+1,gx+3,gy);glider(gx,gy,4,-.3+rel*.25);box('#4a4f57',-40,GY-.2,90,2);hut(26,12,'#c7ccd4');pill('GLIDER',-14,-20,{bg:NAVY});pill('POWER',22,-28,{bg:RED})}},
+ lead:{m:'after',z:1.08,d(){/* aircrew survival in the forest; one cadet leads with a map */for(let i=0;i<7;i++)pine(-36+i*12+(i%2)*3,1.3+(i%3)*.2);poly('#7a5a36',[[0,GY],[6,GY-6],[12,GY]]);line('#5a3b26',.5,6,GY-6,6,GY-8);fire(18,GY,.8);
+  person(-14,GY,8.5,{c:NAVY,arm:.6});box('#efe2c2',-11.5,GY-9.4,3.4,2.6);for(let i=0;i<3;i++)person(-22-i*4,GY,8,{c:CAD,walk:W.T*6+i});pill('LEADERSHIP',-16,-14,{bg:NAVY});pill('SURVIVAL',12,-20,{bg:GRN})}},
+ tech:{m:'day',z:1.06,d(){/* the hangar: an aircraft with its engine open, a spinning prop, airport ops */poly('#c7ccd4',[[-30,GY],[-30,GY-14],[-6,GY-22],[18,GY-14],[18,GY]]);box('#39404a',-24,GY-12,36,12);plane(-6,GY-5,8,0,'#e8ecf2',RED);
+  const a=W.T*14;for(let k=0;k<2;k++)line('#222',.7,2,GY-5,2+cos(a+k*PI)*3.2,GY-5+sin(a+k*PI)*3.2);person(-16,GY,7.5,{c:'#3a3a3a',arm:.6});line('#999',.5,-13.5,GY-8.2,-11.5,GY-6.5);box('#d8d2c4',30,GY-18,3,18);box('#2b3340',28.2,GY-21,6.6,3);dot(sin(W.T*4)>0?RED:'#5a1a14',31.5,GY-21.8,.7);pill('TECH & AEROSPACE',0,-28,{bg:NAVY})}},
+ fit:{m:'noon',z:1.06,d(){/* a sports field and the air rifle range */box('#5fa04a',-36,GY-.2,46,3);line('#fff',.3,-13,GY-.2,-13,GY+2.8);const c=(W.T*.7)%2,bx=-30+abs(c-1)*30;for(let i=0;i<4;i++)person(-30+i*9+sin(W.T+i)*2,GY,7,{c:i%2?CAD:GRN,walk:W.T*9+i});dot('#fff',bx,GY-1-sin(c*PI)*5,1.1);
+  for(let i=0;i<3;i++){box('#222',16+i*7,GY-1,5,1);person(17+i*7,GY-.5,5,{c:CAD,lean:-1.35});dot('#fff',19+i*7,GY-14,1.8);dot(RED,19+i*7,GY-14,1);}pill('SPORTS',-14,-18,{bg:GRN});pill('MARKSMANSHIP',24,-24,{bg:NAVY})}},
+ band:{m:'gold',z:1.08,d(){/* the bandstand at sunset: drums bounce and notes fly */box('#6b3a2a',-28,GY-4,56,4);poly('#8a3a3a',[[-30,GY-22],[30,GY-22],[26,GY-26],[-26,GY-26]]);box('#5a2a1a',-27,GY-22,1.2,18);box('#5a2a1a',25.8,GY-22,1.2,18);
+  for(let i=0;i<6;i++){const x=-20+i*8,b=i%2?sin(W.T*8+i)*.5:0;person(x,GY-4+b,7,{c:i<3?NAVY:'#2a4a2a',arm:.5+.4*sin(W.T*6+i)});if(i%3===0){ell('#eee',x+2,GY-8+b,1.6,1.6)}}for(let i=0;i<8;i++){const f=(W.T*.35+i/8)%1;al(1-f);txt(i%2?'♪':'♫',-20+i*6+sin(f*6)*2,GY-12-f*22,2.6,'#ffe08a');al(1)}pill('MILITARY BAND',-12,-30,{bg:NAVY});pill('PIPE BAND',16,-30,{bg:'#2a4a2a'})}},
+ trips:{m:'day',z:1.06,d(){/* a globe turns while a jet flies the arc to the trip */const G=W.g;dot('#3d7fd0',4,0,18);G.save();G.beginPath();G.arc(4,0,18,0,TAU);G.clip();for(let i=0;i<5;i++){const x=((i*14+W.T*4)%70)-31;ell('#5fa04a',x,-6+i*3,6,3.4)}G.restore();
+  const k=(W.E*.18)%1,a=mix(PI*1.1,PI*1.9,k),px=4+cos(a)*26,py=6+sin(a)*26;W.g.setLineDash([1,1]);line('#fff',.3,...[...Array(21)].flatMap((_,i)=>{const b=mix(PI*1.1,PI*1.9,i/20);return[4+cos(b)*26,6+sin(b)*26]}));W.g.setLineDash([]);plane(px,py,3,a+PI/2,'#fff',RED);pill('OSHKOSH TRIP',-18,-22,{bg:NAVY});pill('INTERNATIONAL EXCHANGE',28,-22,{bg:RED})}},
+ q2:{m:'gold',z:1.1,d(){/* the dock at the lake: luggage tags hang on the line */box(lg(0,GY,0,GY+10,'#5a8ab0','#2a4a6a'),-4,GY-.6,50,12);box('#8a6a45',-10,GY-1.4,22,1.4);for(let i=0;i<4;i++)box('#6b4a2e',-8+i*6,GY-1,1,4);line('#5a3b26',.25,-30,-18,24,-16);
+  ['BASIC','AVIATION','LEADERSHIP','BAND'].forEach((t,i)=>tag(-24+i*13,-17+i*.4,t,'',.05));for(let i=0;i<3;i++)person(-2+i*4,GY-1.4,7,{c:CAD});pine(-34,1.2,'#2a3a2a')}},
+ end:{m:'night',z:1.05,d(){fire(0,GY,1.2);for(let i=0;i<7;i++){const a=PI+i/6*PI,x=cos(a)*15,y=GY+sin(a)*.6;person(x,y,7.5,{c:CAD,arm:.4+.4*sin(W.T*3+i)})}bus(-30,GY,.9,0);tent(28,'#5a6a8a');for(let i=0;i<3;i++)pine(36+i*4,1.1,'#14302a')}}
+};
+W.init({
+ moods:{dawn:{sky:['#2d4a7a','#8a9cc4','#f6c9a0'],hill:['#7b8fb0','#5c7396'],ground:['#4f7a55','#2f5a42'],deco:'#2a5040',dk:1},
+  day:{sky:['#5fb0e6','#a6d6f0','#eef6f2'],hill:['#9fc4b4','#7aa894'],ground:['#7ab062','#4a8a50'],deco:'#2f6a4a'},
+  noon:{sky:['#3f9ee6','#96cff0','#f2f6e6'],hill:['#a9c9a0','#86ad7e'],ground:['#86b45a','#557f3e'],deco:'#3a6a3a'},
+  after:{sky:['#6aa6d6','#c2d6e0','#f4e2c0'],hill:['#a7b6b0','#879f97'],ground:['#7a9f58','#4f7a42'],deco:'#33583c'},
+  map:{sky:['#bfe0ee','#d8ecf2','#eef6f6'],hill:['#c8dcd8','#b0ccc6'],ground:['#a8c8a0','#86ac80'],deco:'#5a8a6a'},
+  gold:{sky:['#2f3c7a','#c0728a','#ffc27a'],hill:['#7b6b98','#57557f'],ground:['#5a6a48','#2f4a3a'],deco:'#2a3a30',dk:1},
+  night:{sky:['#060d24','#14244e','#24406e'],hill:['#162a54','#101f43'],ground:['#1b3a36','#0c2222'],deco:'#0e2a26',stars:1,dk:1}},
+ scenes:S,
+ deco(s,k,c){const hh=s*(1.1+k*.2);W.box('#4a3426',-s*.06,-s*.25,s*.12,s*.25);for(let i=0;i<3;i++){const q=hh*(.42-.1*i),yy=-s*.2-hh*.27*i;W.poly(c,[[-q,yy],[q,yy],[0,yy-hh*.5]])}},
+ traveller(x,y,s,dir,p){const G=W.g;G.translate(x,y+s*.35);G.scale(dir,1);G.globalAlpha=1;bus(0,0,s*.06,1)}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
 }
 </script>
 <script src="../../../assets/present.js"></script>

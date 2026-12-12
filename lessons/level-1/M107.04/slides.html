@@ -7,48 +7,58 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M107.04, state the aim and motto of the air cadet program. A small aircraft skywrites each key word across an evening sky: the mission and vision of the cadet program, the three parts of the aim (citizenship and leadership, physical fitness, sea, land and air activities), and the motto To Learn, To Serve, To Advance.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: warm and proud, but short. These are big statements: say them, then ask what they mean to you.
-   IDEA: skywriting. The program's big words are written across the sky in smoke by a small aircraft, one word per idea, so the class watches each idea appear.
-   PICTURE: an evening sky from deep indigo to rose to gold; a small aircraft trails white smoke that forms the slide's key word (MISSION, VISION, AIM, LEARN, SERVE, ADVANCE); the smoke slowly drifts and softens.
-   COLOUR and TYPE: indigo, rose and gold sky, white smoke and white text, gold for the key phrases. Barlow Condensed for labels, Barlow for statements.
-   LAYOUT: the sky word across the top; the statement in a wide block underneath; small contrail dashes along the bottom are the navigation. */
-:root{--ink:#ffffff;--gold:#ffd37a;--deep:#23255e}
+/* VOICE: an air show announcer: upbeat, proud, short lines.
+   IDEA: the aim and motto of the cadet program, told as one day at an air show. Every slide is a new act: skywriting AIR CADETS at dawn, the squadron photo with a camera flash, a takeoff over the town for the mission, a giant smoke question mark, a climb through the clouds into the sun for the vision, hot air balloons, three jets in formation for the three parts of the aim, a food drive in town, an obstacle course, a sea-land-air panorama, the control tower lighting up answers, banner planes climbing a staircase for To Learn, To Serve, To Advance, parachutists landing with the answers, and fireworks over the hangar at night.
+   PICTURE: the camera flies between acts while a small plane trails smoke; the sky moves from dawn to day, noon, sunset and night.
+   COLOUR and TYPE: air force navy, signal red, gold and sky blue on bright skies; gold for key words on dark skies. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a wash of the sky, the act right; on a phone the act is on top. */
+:root{--bg:#9fcdf0;--ink:#16264a;--inkdk:#ffffff;--acc:#c8352a;--accdk:#ffcf4d;--lab:#2b4f86;--labdk:#ffd9a0}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:5vw;top:47vh;bottom:12vh;width:min(62vw,1000px);display:flex;flex-direction:column;text-shadow:0 1px 2px rgba(35,37,94,.35)}
-.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .6s .5s}
-.k{margin:0 0 .6em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .3em;text-wrap:balance}
-h1{font-size:clamp(46px,min(6vw,10vh),100px)}h2{font-size:clamp(28px,min(3.2vw,5.6vh),52px)}
-.col p{margin:.25em 0;font-size:clamp(16px,min(1.75vw,3.1vh),27px);text-wrap:pretty;max-width:46em}
-.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);opacity:.85}
-.st{font-size:clamp(18px,min(2.05vw,3.6vh),32px)!important;line-height:1.35}
-.st span{transition:color .4s}.st span.in{color:var(--gold)}
-b{font-weight:600}.g{color:var(--gold)}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:6px;border-top:2px solid rgba(255,255,255,.8)}
-.three div{padding:10px 14px 10px 0;opacity:.35;transition:opacity .4s;font-size:clamp(14px,min(1.4vw,2.5vh),21px)}
-.three div.in{opacity:1}.three b{display:block;font:700 clamp(20px,min(2.2vw,3.9vh),34px)/1 "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:6px}
-.qc{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q;grid-template-columns:1fr 1fr}
-.qc li{border-top:2px solid rgba(255,255,255,.8);padding-top:8px;counter-increment:q}
-.qc .q{display:block;font:700 clamp(18px,min(1.85vw,3.2vh),28px)/1.1 "Barlow Condensed",sans-serif}
-.qc .q::before{content:counter(q) "  ";color:var(--gold)}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(14px,min(1.4vw,2.5vh),20px);color:var(--gold)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
 .qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-#trail{position:fixed;left:5vw;right:5vw;bottom:4vh;display:flex;gap:6px;z-index:5;align-items:center}
-#trail button{appearance:none;flex:1;max-width:44px;height:6px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}
-#trail button.done{background:rgba(255,255,255,.75)}#trail button.cur{background:var(--gold);height:10px}
-#trail button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
-@media (max-aspect-ratio:105/100){
- .col{left:5vw;right:5vw;width:auto;top:33vh;bottom:8vh;overflow:hidden}
- .qc{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three div{padding:6px 0}
- #trail{bottom:3vh;gap:3px}
-}
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
-/*EMPH*/.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]),.slide .a b:not([class]){color:var(--gold);font-weight:700;font-size:1.08em}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.st{font-size:clamp(18px,min(2vw,3.4vh),30px);line-height:1.4;margin:0}
+.st span[data-s]{opacity:.35;transition:opacity .4s,color .4s}.st span.in{opacity:1;color:var(--acc);font-weight:600}
+body.dk .st span.in{color:var(--accdk)}
+.three{display:grid;gap:clamp(8px,1.6vh,18px);margin-top:6px}
+.three>div{padding-left:14px;border-left:4px solid currentColor;opacity:.3;transition:opacity .4s;font-size:clamp(15px,min(1.6vw,2.8vh),22px)}
+.three>div.in{opacity:1;border-color:var(--acc)}body.dk .three>div.in{border-color:var(--accdk)}
+.three b{display:block;font:700 1.25em/1.1 "Barlow Condensed",sans-serif;color:var(--acc)}body.dk .three b{color:var(--accdk)}
 </style>
 </head>
 <body>
@@ -78,52 +88,85 @@ b{font-weight:600}.g{color:var(--gold)}
  <li><span class="q">What does “To Learn” mean?</span><div class="ans" data-s="2"><span>Learning from qualified people.</span></div></li>
  <li><span class="q">What does “To Serve” mean?</span><div class="ans" data-s="3"><span>Serving your community and squadron.</span></div></li>
  <li><span class="q">What does “To Advance” mean?</span><div class="ans" data-s="4"><span>Gaining knowledge and passing it on.</span></div></li></ol><p class="s" style="margin-top:.6em">Each part can mean something different to each cadet.</p></div></section>
-<section class="slide" data-id="end" data-sky="PROUD"><div class="fin" data-pal="#14234a,#2a4a8a,#ffcf4d" data-fx="stars" data-qs="cloud"><ul class="fin-sum"><li>Know the cadet program’s <b>mission and vision</b>.</li><li>Know its <b>aim</b>.</li><li>Know the air cadet <b>motto</b>.</li></ul><p class="fin-close">They show what it means to be an air cadet, and give you a reason to be proud.</p></div></section>
+<section class="slide" data-id="end" data-sky="PROUD"><div class="fin" data-pal="#0b1430,#22305e,#ffcf4d" data-fx="sparks" data-qs="cloud"><ul class="fin-sum"><li>Know the cadet program’s <b>mission and vision</b>.</li><li>Know its <b>aim</b>.</li><li>Know the air cadet <b>motto</b>.</li></ul><p class="fin-close">They show what it means to be an air cadet, and give you a reason to be proud.</p></div></section>
 
-<nav id="trail" aria-label="Slides"></nav>
-
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
-/* sample a word into smoke points (normalized to 0..1 width) */
-const cache={};
-function sample(word){if(cache[word])return cache[word];const oc=document.createElement('canvas'),H=140;const cx=oc.getContext('2d');cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;const W=Math.ceil(cx.measureText(word).width)+20;oc.width=W;oc.height=H*1.2;
- cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;cx.fillStyle='#000';cx.textBaseline='middle';cx.fillText(word,10,H*.62);const d=cx.getImageData(0,0,W,oc.height).data,pts=[],st=7;
- for(let x=0;x<W;x+=st)for(let y=0;y<oc.height;y+=st){if(d[(y*W+x)*4+3]>120)pts.push({x:x/W,y:(y/oc.height),j:random()})}
- const r={pts,aspect:W/oc.height};cache[word]=r;return r}
-let T=0,E=0,word='',wordT=0;
-function sky(){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1f2260');gr.addColorStop(.45,'#5b3a86');gr.addColorStop(.75,'#c4587a');gr.addColorStop(1,'#f3a45c');g.fillStyle=gr;g.fillRect(0,0,w,h);
- /* sun low on the horizon */const sx=w*.82,sy=h*1.02;const sg=g.createRadialGradient(sx,sy,0,sx,sy,h*.5);sg.addColorStop(0,'rgba(255,220,150,.75)');sg.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=sg;g.fillRect(0,0,w,h);
- for(let i=0;i<60;i++){const a=clamp(.6-(i*13%100)/100);g.fillStyle=`rgba(255,255,255,${a*.6})`;g.fillRect((i*211)%w,(i*67)%(h*.35),1.5,1.5)}}
-function plane(x,y,s,a){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#fff';g.beginPath();g.moveTo(s,0);g.lineTo(-s*.6,-s*.18);g.lineTo(-s*.7,0);g.lineTo(-s*.6,s*.18);g.closePath();g.fill();
- g.beginPath();g.moveTo(s*.1,0);g.lineTo(-s*.25,-s*.75);g.lineTo(-s*.4,-s*.75);g.lineTo(-s*.25,0);g.lineTo(-s*.4,s*.75);g.lineTo(-s*.25,s*.75);g.closePath();g.fill();
- g.beginPath();g.moveTo(-s*.55,0);g.lineTo(-s*.8,-s*.32);g.lineTo(-s*.88,-s*.32);g.lineTo(-s*.78,0);g.lineTo(-s*.88,s*.32);g.lineTo(-s*.8,s*.32);g.closePath();g.fill();g.restore()}
-function write(text,t){const lines=text.split('|');let ax,ay,aw,ah;if(wide){ax=w*.05;aw=w*.9;ay=h*.05;ah=h*.36}else{ax=w*.05;aw=w*.9;ay=h*.04;ah=h*.25}
- const lh=ah/lines.length;let total=0;const L=lines.map(l=>{const s=sample(l);const hh=min(lh*.95,aw/s.aspect),ww=hh*s.aspect;return{s,ww,hh}});
- const dur=RM?0:2.4;let px=ax,py=ay+ah*.5,pa=0,drew=false;
- L.forEach((o,li)=>{const ox=ax+(aw-o.ww)/2+(lines.length>1?(li-1)*aw*.0:0),oy=ay+li*lh+(lh-o.hh)/2;const t0=li*dur,k=dur?clamp((t-t0)/dur):1;
-  const r=max(3,o.hh*.045);for(const p of o.s.pts){if(p.x>k)continue;const age=dur?(t-t0-p.x*dur):9,drift=min(age,8)*.9;
-   const x=ox+p.x*o.ww+sin(p.j*9+age*.3)*drift*.6,y=oy+p.y*o.hh-drift*.5,rr=r*(1+min(age,6)*.12)*(.8+p.j*.5);
-   g.globalAlpha=clamp(.55-min(age,20)*.012)*clamp(age*3);g.fillStyle='#fff';g.beginPath();g.arc(x,y,rr,0,TAU);g.fill()}
-  g.globalAlpha=1;if(k>0&&k<1){px=ox+k*o.ww;py=oy+o.hh*(.5+.38*sin(k*o.s.pts.length*.02));pa=0;drew=true}});
- if(drew)plane(px+14,py,max(14,ah*.07),pa);
- else if(t<.3)plane(ax+(t/.3)*20,ay+ah*.5,max(14,ah*.07),0);
- else{const k=clamp((t-L.length*dur)/2.2);if(k<1)plane(ax+aw*(.5+k*.6)+L[L.length-1].ww/2*0,ay+ah*(.5-k*.5),max(14,ah*.07)*(1-k*.4),-k*.5)}}
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);sky();
- const sec=secs[Deck.i];let text=sec.dataset.sky||'';
- if(sec.dataset.id==='motto'){text=['TO LEARN','LEARN','SERVE','ADVANCE'][Deck.step]||'ADVANCE';if(Deck.step===0)text='MOTTO'}
- if(text!==word){word=text;wordT=T}
- g.font='700 10px "Barlow Condensed",sans-serif';write(word,T-wordT);
- requestAnimationFrame(frame)}
-const tr=document.getElementById('trail');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};tr.appendChild(b)});
-Deck.init({onChange(i){[...tr.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
-document.fonts.ready.then(()=>{for(const k in cache)delete cache[k]});
-requestAnimationFrame(frame);
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const NAVY='#16264a',CAD='#2b4f86',GOLD='#ffcf4d',RED='#e0483a',SKY='#3d7fd0';
+/* ---------- skywriting: a word sampled into smoke puffs ---------- */
+const SW={};
+function sample(word){if(SW[word])return SW[word];const H=120,oc=document.createElement('canvas'),cx=oc.getContext('2d');cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;const Wd=Math.ceil(cx.measureText(word).width)+16;oc.width=Wd;oc.height=H*1.15;
+ cx.font=`700 ${H}px "Barlow Condensed",sans-serif`;cx.textBaseline='middle';cx.fillText(word,8,H*.6);const d=cx.getImageData(0,0,Wd,oc.height).data,pts=[];const st=Math.max(5,Math.round(Math.sqrt(Wd*oc.height/700)));
+ for(let x=0;x<Wd;x+=st)for(let y=0;y<oc.height;y+=st)if(d[(y*Wd+x)*4+3]>120)pts.push([x/Wd,y/oc.height,Math.random()]);return SW[word]={pts,asp:Wd/oc.height}}
+/* write `word` centred on (cx,cy), `wd` wide, over `dur` seconds starting at time t */
+function skywrite(word,cx,cy,wd,t,dur=2.6,col='#fff'){const s=sample(word),hh=wd/s.asp,x0=cx-wd/2,y0=cy-hh/2,k=W.RM?1:clamp(t/dur),r=hh*.06;
+ for(const [px,py,j] of s.pts){if(px>k)continue;const age=W.RM?6:t-px*dur,dr=min(age,10)*.18;al(clamp(.85-age*.015)*clamp(age*4));dot(col,x0+px*wd+sin(j*9+age*.4)*dr,y0+py*hh-dr*.6,r*(1+min(age,6)*.08)*(.7+j*.6))}al(1);
+ if(k<1){const px=x0+k*wd,py=y0+hh*(.5+.35*sin(k*40));plane(px+2,py,2.4,0,'#fff')}return hh}
+/* ---------- props ---------- */
+function plane(x,y,s,a=0,c='#fff',tr=RED){const G=g();G.save();G.translate(x,y);G.rotate(a);poly(c,[[s,0],[-s*.6,-s*.2],[-s*.75,0],[-s*.6,s*.2]]);poly(c,[[s*.15,0],[-s*.2,-s*.8],[-s*.38,-s*.8],[-s*.25,0],[-s*.38,s*.8],[-s*.2,s*.8]]);poly(tr,[[-s*.55,0],[-s*.82,-s*.38],[-s*.9,-s*.38],[-s*.78,0]]);dot('#9fd3ff',s*.45,-s*.06,s*.12);G.restore()}
+function jet(x,y,s,c,smoke){if(smoke){for(let i=0;i<26;i++){const f=i/26;al((1-f)*.75);ell(smoke,x-s-i*s*.55,y+sin(W.T*2+i*.3)*f*s*.4,s*.35+f*s*.5,s*.25+f*s*.4)}al(1)}plane(x,y,s,0,c,NAVY)}
+function cloud(x,y,r,c='#fff'){dot(c,x,y,r);dot(c,x-r*.95,y+r*.3,r*.7);dot(c,x+r,y+r*.25,r*.75);ell(c,x,y+r*.55,r*1.8,r*.5)}
+function hangar(x,wd,c='#c7ccd4'){const h=wd*.42;poly(c,[[x,GY],[x,GY-h*.6],[x+wd*.5,GY-h],[x+wd,GY-h*.6],[x+wd,GY]]);box('#39404a',x+wd*.18,GY-h*.48,wd*.64,h*.48);for(let i=1;i<5;i++)line('#2a3038',.25,x+wd*.18+i*wd*.128,GY-h*.48,x+wd*.18+i*wd*.128,GY)}
+function tower(x,lit=0){box('#d8d2c4',x-2,GY-20,4,20);box('#2b3340',x-4,GY-25,8,5);for(let i=0;i<4;i++){box(i<lit?GOLD:'#5e7898',x-3.4+i*1.8,GY-24.2,1.4,3.4)}dot(sin(W.T*4)>0?RED:'#5a1a14',x,GY-26.2,.8)}
+function crowd(x0,n,o={}){for(let i=0;i<n;i++){const q=W.R[i+20];person(x0+i*(o.gap||3.6),GY,o.s||8,{c:q[0]>.5?CAD:'#3b5f9a',arm:o.wave?(.6+.4*sin(W.T*5+i)):(q[1]>.7?.9:0)})}}
+function fence(x0,x1){line('#b9bfc8',.35,x0,GY-3.5,x1,GY-3.5);for(let x=x0;x<=x1;x+=3)line('#b9bfc8',.3,x,GY,x,GY-4)}
+function runway(x0,x1){box('#4a4f57',x0,GY-.2,x1-x0,2.4);for(let x=x0+2;x<x1;x+=6)box('#f2f2f2',x,GY+.9,3,.35)}
+function balloon(x,y,r,c1,c2,lab){for(let i=0;i<6;i++){const a0=-PI/2+(i-3)*.45;poly(i%2?c1:c2,[[x,y-r],[x+r*sin((i-3)/3*1.3),y-r*.2],[x+r*sin((i-2)/3*1.3),y-r*.2]])}dot(c1,x,y-r*.3,r*.98);for(let i=-2;i<=2;i++){const G=g();G.save();G.beginPath();G.arc(x,y-r*.3,r*.98,0,TAU);G.clip();box(i%2?c2:c1,x+i*r*.4-r*.2,y-r*1.4,r*.4,r*2.2);G.restore()}poly(c1,[[x-r*.7,y+r*.35],[x+r*.7,y+r*.35],[x+r*.25,y+r*1],[x-r*.25,y+r*1]]);line('#5a3b26',.2,x-r*.25,y+r,x-r*.22,y+r*1.5);line('#5a3b26',.2,x+r*.25,y+r,x+r*.22,y+r*1.5);box('#8a5a34',x-r*.3,y+r*1.5,r*.6,r*.5);if(lab)pill(lab,x,y-r*.3,{bg:'rgba(20,32,64,.85)',z:2.3})}
+function para(x,y,c,lab){poly(c,[[x-6,y-6],[x+6,y-6],[x+4.5,y-9],[x-4.5,y-9]]);ell(c,x,y-9,4.6,1.8);for(const d of[-5.5,0,5.5])line('#ddd',.15,x+d,y-6,x,y);person(x,y+8,6,{c:CAD,arm:1});if(lab)pill(lab,x,y-12.5,{bg:NAVY,z:2.3})}
+function house(x,w,c){box(c,x,GY-w*.6,w,w*.6);poly('#6b3a2a',[[x-.6,GY-w*.6],[x+w/2,GY-w],[x+w+.6,GY-w*.6]]);box(GOLD,x+w*.3,GY-w*.42,w*.18,w*.16);box('#5a3b26',x+w*.62,GY-w*.3,w*.2,w*.3)}
+function fireworks(t){for(let k=0;k<5;k++){const q=W.R[k+90],c=((t*.4+q[0])%1),x=-20+q[1]*50,y=-24+q[2]*14,col=[GOLD,'#ff6b6b','#6bc7ff','#b98cff','#7dffb0'][k];if(c<.25){al(.9);line(col,.4,x,GY,x,mix(GY,y,c/.25));al(1)}else{const f=(c-.25)/.75;for(let i=0;i<18;i++){const a=i/18*TAU,r=f*11;al((1-f)*.95);dot(col,x+cos(a)*r,y+sin(a)*r+f*f*4,.55);al(1)}}}}
+const S={
+ title:{m:'dawn',z:1.12,d(){fence(-36,10);hangar(16,26);tower(-28,1);runway(-40,60);crowd(-30,7,{gap:4.2});skywrite('AIR CADETS',12,-18,58,W.E-.4,3)}},
+ why:{m:'day',z:1.12,d(){/* the squadron photo: rows of cadets, a camera flashes */const fl=(W.E%4)<.15;hangar(-6,44,'#b9c2cc');for(let r=0;r<3;r++)for(let i=0;i<7;i++)person(-10+i*5+(r%2)*2.5,GY-r*3.2,8-r*.4,{c:CAD,arm:r===0&&i===3?1:0});
+  box('#222',36,GY-11,5,3.4);dot('#555',38.5,GY-9.3,1.1);line('#333',.4,37,GY-7.6,35,GY,);line('#333',.4,40,GY-7.6,42,GY);if(fl){al(.6);W.dot(rg(38.5,GY-9,40,'rgba(255,255,255,.9)','rgba(255,255,255,0)'),38.5,GY-9,40);al(1)}pill('YOU BELONG HERE',12,-24,{bg:NAVY})}},
+ mission:{m:'day',z:1.12,d(){const st=W.ST,SE=W.SE;runway(-40,60);for(let i=0;i<4;i++)house(28+i*7,5,['#e8d7b0','#cfe0ea','#f1c9a8','#d6e8c8'][i]);
+  /* step 1 taxi, step 2 roll, step 3 lift off over the town */let x=-28,y=GY-1.6,a=0;if(st===1)x=-28+smooth(0,3,SE)*10;if(st===2)x=-18+((SE*14)%40);if(st>=3){const k=clamp(SE/4);x=-10+k*55;y=GY-1.6-k*k*36;a=-.25*clamp(k*3)}
+  if(st>=2){for(let i=1;i<6;i++){al(.3/i);line('#fff',.4,x-3-i*2.5,y,x-6-i*2.5,y)}al(1)}plane(x,y,3.6,a,'#f4f6fa',RED);
+  if(st>=1)pill(['','PREPARE FOR ADULTHOOD','MEET THE CHALLENGES','IN YOUR COMMUNITY'][min(st,3)],10,-24,{bg:NAVY});crowd(-34,3,{wave:1})}},
+ qm:{m:'day',z:1.12,d(){/* the plane loops a giant question mark in the sky; cadets look up and answer */skywrite('?',14,-12,15,W.E*.9,2.4);crowd(-26,9,{gap:4.6,wave:0});for(let i=0;i<3;i++){const q=(W.E*.5+i*.33)%1;al(1-q);ell('#fff',-22+i*14,GY-12-q*6,3,2);txt('!',-22+i*14,GY-12-q*6,2.6,NAVY);al(1)}}},
+ vision:{m:'noon',z:1.12,d(){const st=W.ST,SE=W.SE;/* climbing through the clouds into the sun */const k=st>=2?1:st===1?smooth(0,2,SE)*.6:0;W.dot(rg(30,-24,26,'rgba(255,236,170,.9)','rgba(255,236,170,0)'),30,-24,26);dot('#ffe9a8',30,-24,5);
+  for(let i=0;i<6;i++){const q=W.R[i+5];cloud(-30+i*14+((W.T*2+q[0]*40)%10),-4+q[1]*8+k*10,4+q[2]*2)}const px=-8+k*20+sin(W.T)*1.5,py=10-k*26;plane(px,py,3.6,-.35*(st<2),'#fff',RED);
+  if(st>=2)pill('LEADERS OF TOMORROW',8,-26,{bg:NAVY});if(st>=3){['FUN','CHALLENGING','ORGANIZED','SAFE'].forEach((t,i)=>{const kk=smooth(i*.25,i*.25+.5,SE);al(kk);balloon(-26+i*13,GY-10-kk*6+sin(W.T*1.4+i)*.8,3.4,[RED,GOLD,SKY,'#3fae6a'][i],'#fff');pill(t,-26+i*13,GY+2,{bg:NAVY,z:2.2});al(1)})}}},
+ qv:{m:'noon',z:1.12,d(){['FUN','CHALLENGING','WELL ORGANIZED','SAFE'].forEach((t,i)=>{const y=GY-12-((W.E*2.2+i*7)%30)*.6;balloon(-24+i*16,y+sin(W.T+i)*1.2,4.4,[RED,GOLD,SKY,'#3fae6a'][i],'#fff');pill(t,-24+i*16,y+12,{bg:NAVY,z:2.3})});crowd(-30,4,{wave:1,gap:5})}},
+ aim:{m:'day',z:1.12,d(){const st=W.ST,SE=W.SE;/* three jets fly in formation, one per part of the aim */const C=[[RED,'CITIZENSHIP & LEADERSHIP'],[GOLD,'FITNESS'],[SKY,'SEA, LAND & AIR']];
+  for(let i=0;i<3;i++){if(i>=st)continue;const k=i===st-1?smooth(0,1.6,SE):1,x=mix(-60,18-i*6,k)+sin(W.T*1.2+i)*.8,y=-20+i*8;jet(x,y,3.2,'#f4f6fa',C[i][0]);al(k);pill(C[i][1],x+5,y-4.5,{bg:NAVY,z:2.3,a:'left'});al(1)}tower(-30,st);hangar(30,24);runway(-40,60)}},
+ lead:{m:'day',z:1.12,d(){/* community service in town, a cadet leads */for(let i=0;i<4;i++)house(-18+i*11,8,['#e8d7b0','#cfe0ea','#f1c9a8','#d6e8c8','#efd0e0'][i]);
+  const c=(W.E*.12)%1;for(let i=0;i<4;i++){const x=mix(-30,30,(c+i*.18)%1);person(x,GY,8,{c:CAD,walk:W.T*7+i});box('#c9a66b',x-1.6,GY-8.6,3.2,2.6)}box('#b8865a',28,GY-6,12,6);txt('FOOD DRIVE',34,GY-3,2.2,'#fff');
+  person(-30,GY,9,{c:NAVY,arm:.5+.5*sin(W.T*3)});box('#fff',-27.6,GY-8.4,2.4,3);pill('COMMUNITY SERVICE',12,-24,{bg:NAVY});pill('LEADERSHIP',-28,-18,{bg:RED})}},
+ fit:{m:'noon',z:1.12,d(){/* a run and an obstacle course beside the runway */runway(-40,60);box('#a5523a',8,GY-12,2,12);box('#a5523a',18,GY-12,2,12);line('#5a3b26',.4,9,GY-11,19,GY-11);for(let r=0;r<4;r++)line('#e0d4b8',.3,9,GY-9+r*2.2,19,GY-9+r*2.2);
+  for(let i=0;i<5;i++){const c=(W.E*.15+i*.2)%1,x=mix(-36,46,c),climb=x>8&&x<20,y=climb?GY-sin(PI*(x-8)/12)*10:GY;person(x,y,8,{c:i%2?CAD:'#3b5f9a',walk:W.T*10+i,lean:.08})}
+  pill('FITNESS',-20,-22,{bg:NAVY});pill('RESILIENCY',24,-26,{bg:RED});for(let i=0;i<3;i++){const q=(W.E+i)%3/3;al(1-q);txt('♥',30+i*5,-20-q*8,3,RED);al(1)}}},
+ sla:{m:'day',z:1.12,d(){/* sea | land | air panorama */box(lg(0,GY,0,GY+10,'#3d8fd0','#215b8a'),-40,GY-1,34,12);for(let i=0;i<8;i++){const x=-40+((i*5+W.T*3)%34);line('#cfe8ff',.3,x,GY+1+((i*3)%5),x+2,GY+1+((i*3)%5))}
+  const bx=-24+sin(W.T*.6)*4,by=GY-1+sin(W.T*2)*.6;poly('#fff',[[bx-5,by],[bx+5,by],[bx+3.5,by+2],[bx-3.5,by+2]]);line('#5a3b26',.35,bx,by,bx,by-12);poly('#f4f4f4',[[bx+.3,by-12],[bx+.3,by-1],[bx+7,by-1]]);poly(RED,[[bx-.3,by-10],[bx-.3,by-1],[bx-5,by-1]]);
+  poly('#7c8a7a',[[-6,GY],[8,GY-24],[22,GY]]);poly('#fff',[[5,GY-18],[8,GY-24],[11,GY-18]]);poly(GOLD,[[12,GY],[15,GY-4],[18,GY]]);for(let i=0;i<3;i++)person(-2+i*3.2+((W.E*.6)%6),GY-2-i*2.5,6,{c:CAD,walk:W.T*6+i});
+  const gx=32+sin(W.T*.4)*6,gy=-20+sin(W.T*.7)*3;plane(gx,gy,4.2,sin(W.T*.4)*.12,'#fff',SKY);pill('SEA',-24,-26,{bg:'#215b8a'});pill('LAND',8,-30,{bg:'#4a6a3a'});pill('AIR',32,-30,{bg:NAVY})}},
+ qa:{m:'day',z:1.12,d(){const st=W.ST;/* the control tower lights a window for each answer while a plane loops */tower(-10,st);const a=W.T*.9;jet(20+cos(a)*14,-14+sin(a)*12,2.8,'#f4f6fa','rgba(255,255,255,.7)');runway(-40,60);hangar(22,26);
+  ['AIM','CITIZENS & LEADERS','FITNESS','SEA, LAND & AIR'].forEach((t,i)=>{if(i<st){al(i===st-1?smooth(0,.4,W.SE):1);pill(t,2,-28+i*6,{bg:i===st-1?RED:NAVY,a:'left'});al(1)}})}},
+ motto:{m:'gold',z:1.12,d(){const st=W.ST,SE=W.SE;/* three banner planes climb a staircase in the sunset: learn, serve, advance */W.dot(rg(28,GY,40,'rgba(255,200,120,.8)','rgba(255,200,120,0)'),28,GY,40);dot('#ffd27a',28,GY,7);
+  const B=[['TO LEARN','#fff'],['TO SERVE','#fff'],['TO ADVANCE','#fff']];for(let i=0;i<3;i++){if(i>=st)continue;const k=i===st-1?smooth(0,2,SE):1,x=mix(-70,-16+i*16,k)+sin(W.T+i)*.8,y=14-i*13;
+   line('#333',.2,x-4,y,x-9,y);const w=pill(B[i][0],x-9,y,{bg:[SKY,RED,'#1f9a5a'][i],a:'right',z:2.6});plane(x,y,3,0,'#fff',NAVY)}
+  for(let i=0;i<3;i++){line('rgba(255,255,255,.35)',.3,-36+i*16,GY-i*16+4,-20+i*16,GY-i*16+4)}crowd(-34,5,{wave:1,gap:3.4,s:7})}},
+ qmo:{m:'gold',z:1.12,d(){const st=W.ST;/* parachutists land one by one, each canopy an answer */const L=['MOTTO','LEARN','SERVE','ADVANCE'];for(let i=0;i<4;i++){if(i>=st)continue;const k=i===st-1?smooth(0,2.5,W.SE):1;para(-22+i*15,mix(-34,GY-8,k)+sin(W.T*2+i)*(1-k),[RED,SKY,GOLD,'#1f9a5a'][i],L[i])}
+  plane(((W.T*12)%120)-50,-28,3,0,'#fff',NAVY);crowd(-34,4,{wave:1,gap:3.6,s:7})}},
+ end:{m:'night',z:1.12,d(){fireworks(W.T);hangar(-6,40,'#5a6478');box(GOLD,4,GY-9,12,9);tower(-26,4);runway(-40,60);crowd(-2,9,{wave:1,gap:3.6})}}
+};
+W.init({
+ moods:{dawn:{sky:['#1f2260','#7a4f96','#f3a45c'],hill:['#6a5a8a','#4e4372'],ground:['#56705a','#3a5240'],deco:'#2e4a3c',dk:1},
+  day:{sky:['#4f9de0','#9fcdf0','#e9f4f8'],hill:['#9cb8c8','#7c9cb0'],ground:['#8db06a','#5f8a4a'],deco:'#3a6a44'},
+  noon:{sky:['#2f86d8','#86c2f0','#f2f6ea'],hill:['#a9c2c8','#88a8b4'],ground:['#97b86a','#668c48'],deco:'#3d6a3e'},
+  gold:{sky:['#2b2a6a','#b0567a','#ffb45c'],hill:['#6a4a78','#4c3760'],ground:['#5a5a40','#3a3a2a'],deco:'#2a2a24',dk:1},
+  night:{sky:['#050a1e','#111c44','#22305e'],hill:['#121e40','#0c1530'],ground:['#1a2a2a','#0e1a1a'],deco:'#0e1e1e',stars:1,dk:1}},
+ scenes:S,
+ deco(s,k,c){if(k===0){W.box('#e0483a',-s*.05,-s*.7,s*.1,s*.7);W.poly('#e0483a',[[s*.05,-s*.7],[s*.4,-s*.6],[s*.05,-s*.5]]);return}W.box('#4a3a2a',-s*.05,-s*.35,s*.1,s*.35);W.dot(c,0,-s*.55,s*.3)},
+ traveller(x,y,s,dir,p){const G=W.g;G.translate(x,y);G.scale(dir,1);for(let i=1;i<10;i++){G.globalAlpha=.5*(1-i/10);G.fillStyle='#fff';G.beginPath();G.arc(-s*.3-i*s*.12,Math.sin(W.T*3+i)*s*.02,s*.05+i*s*.012,0,TAU);G.fill()}G.globalAlpha=1;plane(0,0,s*.3,0,'#fff',RED)}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
 }
 </script>
 <script src="../../../assets/present.js"></script>

@@ -13,9 +13,9 @@ These decks are still one fixed picture. Give each one movement (STYLE.md "Keep 
 - [ ] M107.01 Discuss Year One Training
 - [ ] M107.02 Identify Air Cadet and RCAF Officer Ranks
 - [ ] M107.03 Observe Rules and Procedures for the Paying of Compliments
-- [ ] M107.04 State the Aim and Motto of the Air Cadet Program
+- [x] M107.04 State the Aim and Motto of the Air Cadet Program
 - [ ] M107.05 Wear the Air Cadet Uniform
-- [ ] M107.06 Discuss Summer Training Opportunities
+- [x] M107.06 Discuss Summer Training Opportunities
 - [ ] M108.01 Adopt the Positions of Attention, Stand at Ease and Stand Easy
 - [ ] M203.01 Discuss Leadership Within a Peer Setting
 - [ ] M203.02 Discuss the Principles of Leadership
