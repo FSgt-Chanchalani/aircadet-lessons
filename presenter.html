@@ -83,7 +83,8 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 (async()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const U=new URLSearchParams(location.search),ID=U.get('id')||'',miss=(U.get('miss')||'').split(',').filter(Boolean);
-const clock=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');
+const clock=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');/* minutes as h:mm, for plan times */
+const stopwatch=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=String(sec%60).padStart(2,'0');return h?h+':'+String(mm).padStart(2,'0')+':'+ss:mm+':'+ss};
 let L;try{const j=await (await fetch('lessons.json',{cache:'no-cache'})).json();L=(j.lessons||j).find(l=>l.id===ID)}catch(e){}
 if(!L||L.status!=='ready'){$('#t').innerHTML='<small>Presenter view</small>This lesson is not ready yet';return}
 document.title='Presenter: EO '+L.id+' '+L.title;$('#t').innerHTML=`<small>Presenter view · EO ${esc(L.id)}</small>${esc(L.title)}`;
@@ -100,9 +101,18 @@ const q='?pv=1'+(miss.length?'&miss='+encodeURIComponent(miss.join(',')):'');
 const fNow=$('#fNow'),fNext=$('#fNext');fNow.src=L.path+'/slides.html'+q;fNext.src=L.path+'/slides.html'+q;
 const fit=()=>document.querySelectorAll('.screen').forEach(s=>{const f=s.querySelector('iframe');f.style.transform=`scale(${s.clientWidth/1280})`});addEventListener('resize',fit);fit();
 const ready=f=>new Promise(ok=>{const c=()=>{try{const D=f.contentWindow.Deck;if(D&&D.n)return ok(D)}catch(e){}setTimeout(c,100)};c()});
-const DN=await ready(fNow),DX=await ready(fNext);
-const ch=new BroadcastChannel('acl-present-'+ID);let live=0,liveT=0,cur={i:DN.i,s:DN.step};
 let t0=null,acc=0;const elapsed=()=>acc+(t0?(Date.now()-t0)/1000:0);
+function start(){if(t0){acc+=(Date.now()-t0)/1000;t0=null;$('#go').textContent='Resume'}else{t0=Date.now();$('#go').textContent='Pause'}tick()}
+$('#go').onclick=start;$('#reset').onclick=()=>{t0=null;acc=0;$('#go').textContent='Start';tick()};
+let cur={i:0,s:0},liveT=0;
+function tick(){const e=elapsed(),m=e/60;$('#el').textContent=stopwatch(e);$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ const x=partFor(cur.i+1),pace=$('#pace'),mk=$('#mk');if(mk&&total)mk.style.left=Math.min(100,m/total*100)+'%';
+ if(pace&&x){let s='On time',c='';if(!t0&&!acc){s='Press Start when you begin'}else if(m>x.b+.5){s=`Behind by ${Math.ceil(m-x.b)} min`;c='late'}else if(m<x.a-1){s=`Ahead by ${Math.floor(x.a-m)} min`;c='early'}
+  pace.innerHTML=`<span>Lesson ${stopwatch(e)} of ${stopwatch(total*60)}</span><b class="${c}">${s}</b>`}
+ const on=Date.now()-liveT<4000;$('#live').classList.toggle('on',on);$('#live span').textContent=on?'Slides window in step':'Slides window not open'}
+setInterval(tick,500);tick();
+const DN=await ready(fNow),DX=await ready(fNext);
+const ch=new BroadcastChannel('acl-present-'+ID);cur={i:DN.i,s:DN.step};
 function show(){DN.go(cur.i,cur.s);const last=cur.i>=DN.n-1;$('#sNext').classList.toggle('end',last);if(!last)DX.go(cur.i+1,0);
  const st=DN.steps(cur.i);$('#pos').textContent=`Slide ${cur.i+1} of ${DN.n}`+(st?` · step ${cur.s} of ${st}`:'');$('#npos').textContent=last?'':`Slide ${cur.i+2}`;notes()}
 function send(){ch.postMessage({t:'go',i:cur.i,s:cur.s})}
@@ -112,20 +122,13 @@ function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML='<p class
  $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div><h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
   (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?'<h3>Do</h3>'+list(x.do):'')+(x.points&&x.points.length?'<h3>Teach</h3>'+list(x.points):'')+(x.say&&x.say.length?'<h3>Say</h3>'+list(x.say,'say'):'');
  $('#track').innerHTML=parts.map(p=>`<span class="${p===x?'cur':''}" style="left:${p.a/total*100}%;width:calc(${p.minutes/total*100}% - 2px)"></span>`).join('')+'<em id="mk"></em>';tick()}
-function tick(){const e=elapsed(),m=e/60;$('#el').textContent=clock(m);$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
- const x=partFor(cur.i+1),pace=$('#pace'),mk=$('#mk');if(mk&&total)mk.style.left=Math.min(100,m/total*100)+'%';
- if(pace&&x){let s='On time',c='';if(!t0&&!acc){s='Press Start when you begin';c=''}else if(m>x.b+.5){s=`Behind by ${Math.ceil(m-x.b)} min`;c='late'}else if(m<x.a-1){s=`Ahead by ${Math.floor(x.a-m)} min`;c='early'}
-  pace.innerHTML=`<span>Lesson ${clock(m)} of ${clock(total)}</span><b class="${c}">${s}</b>`}
- $('#live').classList.toggle('on',Date.now()-liveT<4000);$('#live span').textContent=Date.now()-liveT<4000?'Slides window in step':'Slides window not open'}
-function start(){if(t0){acc+=(Date.now()-t0)/1000;t0=null;$('#go').textContent='Resume'}else{t0=Date.now();$('#go').textContent='Pause'}tick()}
-$('#go').onclick=start;$('#reset').onclick=()=>{t0=null;acc=0;$('#go').textContent='Start';tick()};
 $('#next').onclick=()=>move(1);$('#back').onclick=()=>move(-1);$('#sNow .cover').onclick=()=>move(1);
 $('#open').onclick=()=>{const w=window.open(L.path+'/slides.html'+(miss.length?'?miss='+encodeURIComponent(miss.join(',')):'')+'#s'+(cur.i+1)+(cur.s?'-'+cur.s:''),'acl-show-'+ID,'popup,width=1280,height=720');if(w)w.focus()};
 ch.onmessage=e=>{const d=e.data||{};liveT=Date.now();if(d.t==='at'&&(d.i!==cur.i||d.s!==cur.s)){cur={i:d.i,s:d.s};show()}if(d.t==='open')send()};
 setInterval(()=>ch.postMessage({t:'hello'}),2000);ch.postMessage({t:'hello'});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(e.target.closest('button')&&(k===' '||k==='Enter'))return;
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();move(1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();move(-1)}});
-setInterval(tick,500);show();fit();
+show();fit();
 })();
 </script>
 </body>

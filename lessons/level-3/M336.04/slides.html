@@ -513,6 +513,8 @@ function moodDk(){const s=L[cur];return s.mf?s.mf().dk:MD[s.m].dk}
 function go(i,s=0){i=clamp(i,0,N-1);if(i===cur&&s===step)return;const t=now();if(i!==cur){dirn=i>cur?1:-1;from={...cam};t0=t;cur=i;ent[i]=t/1000+(RM?0:1.3)}step=s;stepT=t/1000;ui()}
 const next=()=>step<nSteps(cur)?go(cur,step+1):go(cur+1,0),prev=()=>step>0?go(cur,step-1):cur>0&&go(cur-1,nSteps(cur-1));
 ui();
+/* the same controls as the shared slideshow engine, for the presenter view */
+window.Deck={get i(){return cur},get step(){return step},n:N,go,next,prev,steps:nSteps};
 addEventListener('hashchange',()=>{const r=rd();if(r)go(r[0],min(r[1],nSteps(r[0])))});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('button'))return;
  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
