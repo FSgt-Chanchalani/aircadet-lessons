@@ -11,30 +11,31 @@
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav id="tabs" aria-label="Level"></nav></header>
-<section class="hero">
+<header class="top"><a class="brand" href="./">Air Cadet Lessons</a></header>
+<section class="lhero">
  <h1>Lessons</h1>
- <div class="intro">
-  <p class="small"><b id="count">Loading lessons</b><span id="count2"></span></p>
-  <p class="lead">A timed plan, an animated presentation, a review game and the official guide for every proficiency level lesson.</p>
- </div>
+ <p class="lead">A timed plan, an animated presentation, a review game and the official guide for every proficiency level lesson.</p>
+ <p class="small"><b id="count">Loading lessons</b><span id="count2"></span></p>
 </section>
 <div class="bar">
- <label><input type="checkbox" id="mand"> Mandatory only</label>
- <label><input type="checkbox" id="rdy"> Ready to teach only</label>
- <input type="search" id="q" placeholder="Search by EO or topic" aria-label="Search lessons">
- <span class="n" id="shown"></span>
+ <nav class="seg" id="tabs" aria-label="Level"></nav>
+ <div class="filters">
+  <label><input type="checkbox" id="mand"> Mandatory only</label>
+  <label><input type="checkbox" id="rdy"> Ready to teach only</label>
+  <input type="search" id="q" placeholder="Search by EO or topic" aria-label="Search lessons">
+  <span class="n" id="shown"></span>
+ </div>
 </div>
 <main id="list" aria-live="polite"></main>
 <footer class="foot">
  <p>Powered by FSgt Chanchalani<br>© 2026 FSgt Chanchalani. <a href="LICENSE.md" style="text-decoration:underline">CC BY-NC-ND 4.0</a></p>
- <div><p>* Mandatory lesson. Click a lesson to open its page.</p><p>Faded lessons are not built yet. Their official guide is already here.</p></div>
+ <p>* Mandatory lesson. Grey lessons are not built yet; their official guide is already here.</p>
 </footer>
 </div>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LV=[['all','All'],['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['Common','Common to all levels']];
+const LV=[['all','All'],['1','Level 1'],['2','Level 2'],['3','Level 3'],['4','Level 4'],['Common','Common']];
 const lvName=l=>l==='Common'?'Common to all levels':'Level '+l;
 let D=[],st={lv:'all',mand:false,rdy:false};try{Object.assign(st,JSON.parse(localStorage.getItem('acl3')||'{}'))}catch(e){}
 const pl=new URLSearchParams(location.search).get('level');if(pl&&['all','1','2','3','4','Common'].includes(pl))st.lv=pl;
@@ -42,17 +43,16 @@ const save=()=>{try{localStorage.setItem('acl3',JSON.stringify(st))}catch(e){}};
 $('#tabs').append(...LV.map(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.k=k;b.onclick=()=>{st.lv=k;save();draw()};return b}));
 $('#mand').checked=st.mand;$('#rdy').checked=st.rdy;
 $('#mand').onchange=e=>{st.mand=e.target.checked;save();draw()};$('#rdy').onchange=e=>{st.rdy=e.target.checked;save();draw()};$('#q').oninput=draw;
-let alt=0;
-function row(l){const tone=(alt++%2)?'light':'dark',ready=l.status==='ready';
- return `<a class="strip ${tone}${l.mandatory?' mand':''}${ready?'':' todo'}" href="lesson.html?id=${encodeURIComponent(l.id)}"><span class="head"><span class="code"><b>${esc(l.eo)}</b><small>${l.minutes?l.minutes+' min':'Time varies'}</small></span><span class="title"><span class="t">${esc(l.title)}</span><small>${l.mandatory?'Mandatory':'Complementary'}${ready?'':', not built yet'}${l.official_ig?'':', no official guide'}</small></span><span class="go" aria-hidden="true">→</span></span></a>`}
-function draw(){alt=0;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
+function row(l){const ready=l.status==='ready';
+ return `<a class="row${ready?' ready':' todo'}" href="lesson.html?id=${encodeURIComponent(l.id)}"><span class="code">${esc(l.eo)}${l.mandatory?'<i title="Mandatory">*</i>':''}</span><span class="t">${esc(l.title)}${l.official_ig?'':'<small>No official guide</small>'}</span><span class="min">${l.minutes?l.minutes+' min':'Varies'}</span><span class="st">${ready?'Ready':'Not built yet'}</span><span class="go" aria-hidden="true">→</span></a>`}
+function draw(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.lv));
  const q=$('#q').value.trim().toLowerCase();
  const show=D.filter(l=>(st.lv==='all'||String(l.level)===st.lv)&&(!st.mand||l.mandatory)&&(!st.rdy||l.status==='ready')&&(!q||(l.id+' '+l.title+' '+l.po_title+' po '+l.po).toLowerCase().includes(q)));
  $('#shown').textContent=`${show.length} shown`;
  const order=['1','Common','2','3','4'],byL=new Map();show.forEach(l=>{const k=String(l.level);if(!byL.has(k))byL.set(k,new Map());const m=byL.get(k);if(!m.has(l.po))m.set(l.po,[]);m.get(l.po).push(l)});
  let h='';order.filter(k=>byL.has(k)).forEach(k=>{const m=byL.get(k),n=[...m.values()].reduce((a,b)=>a+b.length,0);
-  h+=`<div class="lvl"><h2>${lvName(k)}</h2><span>${n} lesson${n===1?'':'s'}</span></div>`;
-  [...m.keys()].sort().forEach(po=>{const ls=m.get(po).sort((a,b)=>(b.mandatory-a.mandatory)||a.eo.localeCompare(b.eo));h+=`<section class="bay"><h3><b>PO ${esc(po)}</b>${esc(ls[0].po_title)}</h3><div class="rack">${ls.map(row).join('')}</div></section>`})});
+  const rd=[...m.values()].flat().filter(l=>l.status==='ready').length;h+=`<div class="lvl"><h2>${lvName(k)}</h2><span>${rd} of ${n} ready</span></div>`;
+  [...m.keys()].sort().forEach(po=>{const ls=m.get(po).sort((a,b)=>(b.mandatory-a.mandatory)||a.eo.localeCompare(b.eo));h+=`<section class="bay"><h3><b>PO ${esc(po)}</b> ${esc(ls[0].po_title)}</h3>${ls.map(row).join('')}</section>`})});
  $('#list').innerHTML=h||'<p class="none">No lessons match. Clear the search or turn off a filter.</p>'}
 fetch('lessons.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.lessons;const ready=D.filter(l=>l.status==='ready'),m=D.filter(l=>l.mandatory);
  $('#count').textContent=`${ready.length} of ${D.length} lessons ready`;$('#count2').textContent=`${ready.filter(l=>l.mandatory).length} of ${m.length} mandatory lessons done`;draw()})
