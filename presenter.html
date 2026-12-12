@@ -52,6 +52,11 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 .notes li.say{list-style:none;margin-left:-18px;padding-left:14px;border-left:3px solid var(--ink);font-style:italic}
 .notes .note{margin:10px 0 0;padding:10px 12px;border:1px solid var(--ink);font-size:14px}
 .empty{color:var(--ink-2)}
+.onslide{margin:0 0 22px;padding:14px 16px;border:1px solid var(--ink)}
+.onslide h3{margin:0 0 8px!important}
+.onslide .t{margin:0 0 6px;font-size:18px;font-weight:700;line-height:1.25}
+.onslide li{font-size:16px;line-height:1.4}
+
 @media (max-width:900px){main{grid-template-columns:1fr}.now{border-right:0;border-bottom:1px solid var(--rule)}.app{height:auto}}
 </style>
 </head>
@@ -117,9 +122,12 @@ function show(){DN.go(cur.i,cur.s);const last=cur.i>=DN.n-1;$('#sNext').classLis
  const st=DN.steps(cur.i);$('#pos').textContent=`Slide ${cur.i+1} of ${DN.n}`+(st?` · step ${cur.s} of ${st}`:'');$('#npos').textContent=last?'':`Slide ${cur.i+2}`;notes()}
 function send(){ch.postMessage({t:'go',i:cur.i,s:cur.s})}
 function move(d){if(!t0&&!acc)start();d>0?DN.next():DN.prev();cur={i:DN.i,s:DN.step};show();send()}
-function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML='<p class="empty">No plan notes for this slide.</p>';return}
+/* what to say on the current slide: the full text kept in the slide's <aside class="say"> */
+function slideSay(){try{const sec=fNow.contentDocument.querySelectorAll('section.slide')[cur.i],a=sec&&sec.querySelector('aside.say');if(!a)return '';const ps=[...a.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);
+ return ps.length?`<div class="onslide"><h3>On this slide</h3><p class="t">${esc(ps[0])}</p>${ps.length>1?'<ul>'+ps.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}</div>`:''}catch(e){return ''}}
+function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML=slideSay()||'<p class="empty">No plan notes for this slide.</p>';return}
  const k=parts.indexOf(x)+1,list=(a,c='')=>a&&a.length?'<ul>'+(typeof a==='string'?[a]:a).map(v=>`<li class="${c}">${esc(v)}</li>`).join('')+'</ul>':'';
- $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div><h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
+ $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div>${slideSay()}<h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
   (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?'<h3>Do</h3>'+list(x.do):'')+(x.points&&x.points.length?'<h3>Teach</h3>'+list(x.points):'')+(x.say&&x.say.length?'<h3>Say</h3>'+list(x.say,'say'):'');
  $('#track').innerHTML=parts.map(p=>`<span class="${p===x?'cur':''}" style="left:${p.a/total*100}%;width:calc(${p.minutes/total*100}% - 2px)"></span>`).join('')+'<em id="mk"></em>';tick()}
 $('#next').onclick=()=>move(1);$('#back').onclick=()=>move(-1);$('#sNow .cover').onclick=()=>move(1);

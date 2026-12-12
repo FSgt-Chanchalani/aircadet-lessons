@@ -35,3 +35,16 @@
   });
   drop.forEach(function(s){s.remove()});
 })();
+
+/* Few, big words on the slides: what the instructor says is kept in <aside class="say"> for presenter view and the notes. */
+(function(){var st=document.createElement('style');st.textContent=
+'aside.say{display:none!important}'+
+'section.slide h2{font-size:clamp(30px,min(4.4vw,7.2vh),72px)!important;line-height:1.02!important}'+
+'section.slide p.big{font-size:clamp(20px,min(2.5vw,4.2vh),40px)!important;line-height:1.18!important;margin:.25em 0!important}'+
+'section.slide p.big b,section.slide p.big strong{font-size:1em!important}'+
+'section.slide p.big [data-s]{display:block}'+
+'section.slide li.big{font-size:clamp(18px,min(2.15vw,3.7vh),34px)!important;line-height:1.18!important}'+
+'section.slide li.big strong{font-size:1em!important}'+
+'section.slide .qc .q{font-size:clamp(17px,min(1.9vw,3.3vh),30px)!important}'+
+'section.slide .qc .ans{font-size:clamp(16px,min(1.75vw,3vh),27px)!important}';
+document.head.appendChild(st)})();

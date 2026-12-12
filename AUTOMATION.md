@@ -4,7 +4,7 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 
 ## What is where
 
-- `lessons.json`: the master list. One entry per EO, already in build order (`order`). `status` is `todo` or `ready`. `review: true` means made automatically and not yet checked by a person.
+- `lessons.json`: the master list. One entry per EO, already in build order (`order`). `status` is `todo` or `ready`. `review: true` means not yet checked by a person.
 - `source/<level>/<ID>.txt`: the text of the official instructional guide for that EO. Your only source of facts.
 - `lessons/<level>/<ID>/` (the entry's `path`): the lesson folder. `official-guide.pdf` is already there; you add `plan.json`, `slides.html` and `game.html`.
 - `assets/deck.js` and `assets/teamgame.js`: shared navigation and game rules (function only, no look).

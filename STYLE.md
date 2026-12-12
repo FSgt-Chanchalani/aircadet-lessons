@@ -166,3 +166,7 @@ Every plan.json has a `learn` block, shown on the lesson page above the plan and
 - `links`: 3 to 6 outside sources, each `{t, by, u, k, why}` (`k` is Read, Watch, Manual, Policy or Reference). Prefer official Canadian sources (canada.ca, National Defence, Transport Canada, Environment Canada), then trusted educators (NOAA, TED, PBS, universities). Open every URL before adding it; never guess a URL. Never link QSPs.
 - `videos`: 1 to 3 YouTube search phrases (the page turns them into search links, since single videos can't be checked here).
 
+## Few words on the slides, and big
+
+The instructor says most of it. A slide shows the heading and only the key words: usually one to three short lines (`p.big`) or one short line per step (`li.big`), each a few words, shown big. Check questions are short, with a big answer reveal. Everything the instructor needs to say goes in `<aside class="say" hidden>` at the end of each section, one `<p>` per point: presenter view shows it under "On this slide", and the printable slide notes use it. Safety steps stay word for word in the `say` aside and the plan; the slide shows a short keyword per step. `assets/adapt.js` hides the asides and sizes `p.big` and `li.big`.
+
