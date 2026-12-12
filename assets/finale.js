@@ -56,6 +56,11 @@ const st=d.createElement('style');st.textContent=`
 #fin .q.note .bb{border-radius:0!important;background:#fffdf4;transform:rotate(-3deg);box-shadow:4px 6px 0 rgba(0,0,0,.25)}
 #fin .q.note .bb::after{left:40%;top:-5%;bottom:auto;width:20%;height:10%;background:rgba(240,220,150,.85);clip-path:none}
 #fin .q.note b{transform:rotate(-3deg)}
+#fin .qr{position:absolute;right:5vw;bottom:13vh;width:min(15vw,24vh);background:#fff;color:#111;padding:clamp(8px,1vw,14px);opacity:0;transform:translateY(30px) scale(.8);box-shadow:0 .5vw 0 rgba(0,0,0,.25)}
+#fin .qr canvas{position:static;display:block;width:100%;height:auto;image-rendering:pixelated}
+#fin .qr p{margin:.6em 0 0;max-width:0;min-width:100%;font:600 clamp(12px,min(1.05vw,1.9vh),18px)/1.15 Barlow,system-ui,sans-serif;text-align:center}
+#fin .qr p b{display:block;font:800 1.35em/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:${C0}}
+#fin.on .qr{animation:finPop .8s 3s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes finDrop{to{transform:none}}
 @keyframes finBob{0%,100%{translate:0 0}50%{translate:0 -.05em}}
 @keyframes finIn{to{opacity:1;transform:none}}
@@ -69,6 +74,7 @@ const st=d.createElement('style');st.textContent=`
  #fin .sum li{font-size:clamp(14px,3.8vw,18px);padding:9px 12px}
  #fin .q{right:auto;left:50%;top:auto;bottom:9vh;width:min(70vw,320px);margin-left:calc(min(70vw,320px)/-2)}
  #fin .q b{font-size:clamp(30px,9vw,46px)}
+ #fin .qr{display:none}
 }
 @media (prefers-reduced-motion:reduce){#fin *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}`;
 d.head.appendChild(st);
@@ -76,6 +82,10 @@ const L=d.createElement('div');L.id='fin';L.setAttribute('aria-hidden','true');
 const word='The end';
 L.innerHTML=`<canvas></canvas><div class="l"><p class="eo">${(d.title||'').replace(/^(EO \S+).*/,'$1')} · Summary</p><h2 class="end">${[...word].map((c,i)=>c===' '?'<span class="sp"></span>':`<span style="animation-delay:${.15+i*.09}s,${1.4+i*.12}s">${c}</span>`).join('')}</h2><ul class="sum">${sum.map((s,i)=>`<li style="animation-delay:${1+i*.35}s"><i>${i+1}</i><span>${s}</span></li>`).join('')}</ul>${close?`<p class="close">${close.innerHTML}</p>`:''}${note?`<p class="note">${note.innerHTML}</p>`:''}</div><div class="q"><div class="bb"></div><b>Any<br>questions<em>?</em></b></div>`;
 L.querySelector('.q').classList.add(fin.dataset.qs||'bubble');if(QP==='br')L.querySelector('.q').style.cssText='top:auto;bottom:12vh';if(QP==='tc')L.querySelector('.q').style.cssText='right:24vw;top:6vh;width:min(28vw,420px)';d.body.appendChild(L);
+/* QR code: cadets scan it to play this lesson's review game on their own phones */
+try{const id=(d.title.match(/EO ([MC]\d{3}\.\d{2})/)||[])[1],m=/\/lessons\/([^/]+\/[^/]+)\//.exec(location.pathname)||(id&&/^M[1-4]/.test(id)?[0,'level-'+id[1]+'/'+id]:null);if(m&&window.ACLqr&&!fin.hasAttribute('data-noqr')){const url='https://fsgt-chanchalani.github.io/aircadet-lessons/lessons/'+m[1]+'/game.html',q=ACLqr(url),s=4,c=d.createElement('canvas');c.width=c.height=(q.n+2)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let j=0;j<q.n;j++)for(let i=0;i<q.n;i++)if(q.dark(i,j))x.fillRect((i+1)*s,(j+1)*s,s,s);
+ const box=d.createElement('div');box.className='qr';box.appendChild(c);const p=d.createElement('p');p.innerHTML='<b>Review game</b>Scan to play on your phone';box.appendChild(p);if(QP==='br')box.style.cssText='bottom:auto;top:10vh';L.appendChild(box);
+ const snap=()=>{const W=Math.min(innerWidth*.17,innerHeight*.26),dp=devicePixelRatio||1,m=Math.max(2,Math.floor(W*dp/(q.n+2)))/dp;c.style.width=c.style.height=m*(q.n+2)+'px';box.style.width='auto'};snap();addEventListener('resize',snap)}}catch(e){}
 const cv=L.querySelector('canvas'),g=cv.getContext('2d');let w,h,dpr,wide;
 function size(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
 const rgb=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)],c0=rgb(C0),c1=rgb(C1),c2=rgb(C2);

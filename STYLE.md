@@ -152,3 +152,9 @@ Every lesson must still be teachable when something is missing. The lesson page 
 Every deck ends on `data-id="end"` with the shared finale (`assets/finale.js`, loaded at the end of the page). The end section holds only:
 `<div class="fin" data-pal="#deep,#mid,#accent" data-fx="leaves" data-qs="sign"><ul class="fin-sum"><li>…</li><li>…</li><li>…</li></ul><p class="fin-close">…</p><p class="fin-note">(optional instructor note)</p></div>`.
 The lesson's own end scene keeps drawing behind it, so make that scene a strong final picture of the lesson's world. Pick `data-fx` (confetti, leaves, snow, rain, bubbles, balloons, lanterns, sparks, stars, planes, feathers, notes, qmarks) and `data-qs` (bubble, sign, cloud, screen, banner, note) to fit the theme. Three summary points, one closing line; no separate closing slide.
+
+The final slide also shows a QR code to the lesson's review game (drawn by `assets/finale.js` with `assets/qr.js`), so cadets can play on their phones. Keep the bottom right of the end scene clear for it. Every slides.html loads, in this order before `</body>`: `assets/present.js`, `assets/qr.js`, `assets/finale.js` (`tools/world/build.py` adds them).
+
+## Presenter view
+
+`presenter.html?id=<ID>` (button on the lesson page) shows the current slide, the next slide, the plan notes for that part (Do, Teach, Say, adapted when materials are missing), a lesson timer and whether you are ahead or behind. "Open the slides window" opens the slides for the projector; `assets/present.js` keeps both in step. The notes come from each part's `slides` in plan.json, so keep those slide numbers right.
