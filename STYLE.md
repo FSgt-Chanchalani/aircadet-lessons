@@ -158,3 +158,11 @@ The final slide also shows a QR code to the lesson's review game (drawn by `asse
 ## Presenter view
 
 `presenter.html?id=<ID>` (button on the lesson page) shows the current slide, the next slide, the plan notes for that part (Do, Teach, Say, adapted when materials are missing), a lesson timer and whether you are ahead or behind. "Open the slides window" opens the slides for the projector; `assets/present.js` keeps both in step. The notes come from each part's `slides` in plan.json, so keep those slide numbers right.
+
+## Learn it first (for the instructor)
+
+Every plan.json has a `learn` block, shown on the lesson page above the plan and in the printable plan:
+- `brief`: 2 to 4 plain sentences on what the instructor must understand, from the official guide only. Flag known errors in the guide.
+- `links`: 3 to 6 outside sources, each `{t, by, u, k, why}` (`k` is Read, Watch, Manual, Policy or Reference). Prefer official Canadian sources (canada.ca, National Defence, Transport Canada, Environment Canada), then trusted educators (NOAA, TED, PBS, universities). Open every URL before adding it; never guess a URL. Never link QSPs.
+- `videos`: 1 to 3 YouTube search phrases (the page turns them into search links, since single videos can't be checked here).
+
