@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.07 Review Game: Lead Cadets Through a Leadership Assignment</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.07, lead cadets through a leadership assignment. Each team is a film crew shooting eight takes on a studio stage: the right leadership call prints the take, a wrong one means cut, take two.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a first assistant director calling the shots: short and clear.
+   IDEA: the lesson's film studio. Each team is a crew on its own stage with a strip of eight takes to shoot; every question is a moment of the assignment that needs the leader's call.
+   PICTURE: a stage with lamps, a crew in teal, orange and purple, a film strip above. A good call claps the slate and prints a frame; a bad one drops the boom into shot and flashes TAKE 2.
+   COLOUR and TYPE: studio black, tungsten amber, slate red and white. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and slate-style answers on the left, the stages on the right; on a phone the stages sit between them. */
+:root{--bg:#14161c;--card:#f5f1e6;--txt:#16181d;--mute:#5d5a52;--red:#b0222a;--gold:#ffb43a;--edge:#16181d}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--red)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8a1822}.go:disabled{background:#ddd6c8;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#ece4d2}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e4ded0;border:1px solid var(--edge)}
+.seg input:checked+span{background:#ffe6b8}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e4ded0;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#ece4d2}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);background-image:repeating-linear-gradient(135deg,#16181d 0 7px,#f5f1e6 7px 14px);background-size:14px 100%;background-repeat:no-repeat}
+.opt::before{content:attr(data-n);position:absolute;left:24px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#ffe6b8}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card)}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#ffe6b8}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#ddd6c8;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e4ded0}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.07 · Review game</p>
+ <h1>Lead Cadets Through a Leadership Assignment</h1>
+ <p>Your team is a film crew on its own stage, with eight takes to shoot. Each question is a moment in the assignment: the right leadership call <b>claps the slate and prints the take</b>; a wrong one drops the boom into shot: take two. Stuck? Pass to the other crew.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Roll camera</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New shoot</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const AMB='#ffb43a',RED='#c0262d',PAPER='#f5f1e6',TC3=['#1f8a8a','#e07a1f','#7a4ab0'],SKIN='#e7b893';
+const sections=[
+ {name:'Prepare',k:3,questions:[
+  ['You get the assignment and aren’t sure which way the room should face. You…',['Ask the directing staff','Guess and start planning','Ask the team to vote'],'Always ask the directing staff when there is doubt. Make sure you understand the goal before you plan.',0,'goal'],
+  ['Before planning, you walk around the area looking for resources. This is a…',['Reconnaissance','Debrief','Briefing'],'Complete a reconnaissance by looking around the area for resources and boundaries.',0,'recce'],
+  ['Teams A, B and C can all work at once. Doing tasks concurrently…',['Saves time in the end','Wastes resources','Breaks the plan'],'Sometimes tasks can be done concurrently, which will save time in the end.',0,'conc'],
+  ['Who must know the current time and the expected end time?',['Everyone involved','Only the leader','Only the directing staff'],'All members involved in the assignment must be aware of the current time and the expected time of completion.',0,'time'],
+  ['Your plan must…',['Find the tasks, build a process, allocate resources','Only list the end time','Only name the leader'],'Determine the tasks, develop a process to accomplish all tasks, and allocate resources.',0,'plan'],
+  ['One cadet has nothing to do in your plan. Is that OK?',['No: every member must have something to do','Yes, someone can watch','Yes, if they are tired'],'Tasks can go to individuals or teams. All members must have something to do.',0,'all'],
+  ['A complex task should go to…',['A cadet with experience of it','The newest cadet','Nobody'],'The more complex tasks may go to a cadet who has had previous experience with them.',0,'complex']]},
+ {name:'Introduce',k:3,questions:[
+  ['You start the briefing, but two cadets are chatting. You…',['Get everyone’s attention first','Start anyway','Brief only the others'],'Make sure you have the attention of all team members. One cadet not paying attention can affect the end state.',0,'attn'],
+  ['How should you speak in the introduction?',['Loudly, clearly and concisely','Quietly and slowly','For as long as possible'],'Speak loudly, clearly and concisely so the team knows you have faith in your plan.',0,'speak'],
+  ['“Turn the classroom to face the other way. We have five minutes.” This states the…',['Goal','Resources','Tasks'],'The goal is the end state. Include the time requirements.',0,'goalst'],
+  ['When do you show the sketch of the finished room?',['When you state the goal','At the debrief','Never'],'If a sketch is included, show it when stating the goal so everyone sees the result.',0,'sketch'],
+  ['You want to check a cadet understands. You say…',['“What are you going to do?”','“Do you understand?”','“Is everything OK?”'],'“What are you going to do?” is more effective than “Do you understand?” Never ask yes/no questions.',0,'yesno'],
+  ['Why avoid yes/no questions when checking understanding?',['Some cadets are too timid to admit they don’t understand','They take too long','They confuse the leader'],'Some may be too embarrassed or timid to admit they do not completely understand.',0,'why']]},
+ {name:'Conduct',k:3,questions:[
+  ['Team A stacks chairs dangerously high. You…',['Stop the task immediately','Let them finish','Help them stack higher'],'The most important part of supervision is safety. If cadets work unsafely, stop the task immediately.',0,'safe'],
+  ['A cadet stops doing their task. You…',['Correct it immediately','Wait for the debrief','Do it yourself quietly'],'When members are not completing what was asked of them, correct it immediately.',0,'correct'],
+  ['One way to keep team control is to…',['Motivate throughout, and have members motivate each other','Stay silent','Do all the work yourself'],'Motivate throughout the task and encourage team members to motivate each other. It creates a positive environment.',0,'motiv'],
+  ['Halfway through, the teams are far behind time. You…',['Reanalyze and modify the plan','Keep going the same way','End the assignment'],'Keep checking the time. If tasks are too slow or too fast, the plan may need to be reanalyzed.',0,'slow'],
+  ['You have a new plan. What first?',['Have the team stop, then tell them the new plan','Shout it while they work','Only tell Team A'],'Have the team stop, communicate the new plan, then have them implement it.',0,'newplan'],
+  ['A cadet looks stuck. Which question helps?',['“Are you having difficulty with your task?”','“Why are you so slow?”','“Can you go faster?”'],'Asking questions keeps everyone focused and finds who is having difficulty.',0,'ask']]},
+ {name:'Debrief and report',k:3,questions:[
+  ['The room is done. The first step of the debrief is…',['Review the goal','Hand out new tasks','Make a new plan'],'The debrief: review the goal, provide feedback, re-motivate the team.',0,'rev'],
+  ['In the feedback step, the leader first…',['Asks the team for their feedback','Gives everyone a score','Leaves'],'The leader should first ask for feedback on the assignment from the team.',0,'askfb'],
+  ['Your feedback to the cadets focuses on…',['How the team worked together toward a common goal','Who was fastest','Who was late'],'Spend time on how the team worked together to achieve a common goal.',0,'focus'],
+  ['Why re-motivate the team at the end?',['To remind them that working together matters','To give homework','To choose a new leader'],'Cadets need to be reminded of the importance of working together to accomplish an assignment.',0,'remot'],
+  ['When is your feedback session with the directing staff?',['The day after the assignment','A month later','Right away'],'The feedback session takes place the day after the assignment.',0,'day'],
+  ['Your own self-assessment on the rubric…',['Does not affect the directing staff’s results','Replaces their results','Is your final mark'],'The results a cadet gives on their own form shall not affect the results given by the directing staff.',0,'rubric'],
+  ['The after-assignment report helps you…',['Reflect on your performance','Plan the next parade','Grade your team'],'It is a tool to reflect on your performance after a leadership assignment.',0,'aar']]}
+];
+sections[0].task=()=>({q:'Put the five main steps of a leadership assignment in order.',order:['Prepare','Introduce','Conduct','Debrief the team','After-assignment report'],why:'Prepare, introduce, conduct, debrief, then the after-assignment report.'});
+sections[1].task=()=>({q:'Put the introduction in order.',order:['State the assignment','State the goal','Identify the resources','Communicate the overall plan','Assign tasks','Ensure they understand'],why:'The six steps to introduce a leadership assignment.'});
+sections[3].task=()=>({q:'Put the debrief in order.',order:['Review the goal','Provide feedback','Re-motivate the team'],why:'The three steps of a debrief.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each part of preparing.',pairs:[['Ask the directing staff','Understand the goal'],['Reconnaissance','Find resources and boundaries'],['Time appreciation','Time for each stage'],['Planning guide','Tasks, process, resources']],why:'Goal, resources, time appreciation, plan.'})}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each team to its task in the sample.',pairs:[['Team A','Chairs'],['Team B','Desks or tables'],['Team C','Whiteboard and LCD projector']],why:'Rearrange Classroom Space: three teams working at the same time.'})}];
+sections[3].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Ask the team for feedback before giving yours',true],['The feedback session is the same day',false],['Your self-assessment changes the directing staff’s results',false],['Re-motivating reminds the team to work together',true],['“Was the goal met?” is a good feedback question',true],['The debrief has five steps',false],['You complete the report before the feedback session',true]],secs:25,why:'The debrief and the after-assignment report.'})}];
+/* real-time challenge: call the right action for what happens on set */
+const EV=[['Team A is stacking chairs unsafely.','Stop the task'],['A cadet has stopped doing their task.','Correct it now'],['The teams are falling behind time.','Reanalyze the plan'],['The team is losing energy.','Motivate the team']];
+sections[2].rounds=[{type:'custom',make:()=>{let tm=0;const seq=EV.slice().sort(()=>random()-.5);return{q:'On set: make the leader’s call for each moment before the slate runs out.',why:'Safety first, correct right away, reanalyze when behind, motivate throughout.',answer:'Unsafe: stop the task. Not working: correct it now. Behind time: reanalyze the plan. Low energy: motivate.',
+ stop(){clearInterval(tm)},
+ mount(box,done){let i=0,ok=0,left=50,over=false;box.style.gridTemplateColumns='1fr 1fr';const info=document.createElement('p');info.style.cssText='grid-column:1/-1;margin:0 0 4px;padding:12px 14px;background:#16181d;color:#ffb43a;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.04em';
+  const acts=['Stop the task','Correct it now','Reanalyze the plan','Motivate the team'];const bs=acts.map((a,k)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.dataset.n=k+1;b.textContent=a;b.onclick=()=>pick(a);return b});
+  const show=()=>{info.textContent='Take '+(i+1)+' of 4 · '+seq[i][0]+'  ('+Math.ceil(left/10)+' s)'};
+  const next=()=>{i++;left=50;if(i>=seq.length){over=true;clearInterval(tm);done(ok>=3,ok/4,ok+' of 4 calls right');return}show()};
+  const pick=a=>{if(over)return;if(a===seq[i][1]){ok++;FX.push({t:T,ok:true,team:TeamGame.cur})}else FX.push({t:T,ok:false,team:TeamGame.cur});next()};
+  box.replaceChildren(info,...bs);show();tm=setInterval(()=>{if(over)return;left--;if(left<=0)next();else show()},100)}}}}];
+const N=8,STEP=100;let T=0,lt=0;const FX=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' takes',scoreName:'Shoot',teamNames:['Crew A','Crew B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)FX.push({t:T,ok,team})},show(){fit()},end(){},menu(){FX.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function cadet(x,y,s,c,dir,walk,arm){g.save();g.translate(x,y);g.scale(dir,1);g.lineCap='round';const l=walk===undefined?0:sin(walk)*s*.22;g.strokeStyle='#1d2433';g.lineWidth=s*.15;g.beginPath();g.moveTo(0,-s*.4);g.lineTo(l,0);g.moveTo(0,-s*.4);g.lineTo(-l,0);g.stroke();
+ g.fillStyle=c;g.fillRect(-s*.16,-s*.82,s*.32,s*.46);g.strokeStyle=c;g.lineWidth=s*.12;g.beginPath();g.moveTo(s*.08,-s*.76);g.lineTo(s*.08+cos(PI*.42-PI/2*(arm||0))*s*.36,-s*.76+sin(PI*.42-PI/2*(arm||0))*s*.36);g.stroke();g.fillStyle=SKIN;g.beginPath();g.arc(0,-s*.96,s*.145,0,TAU);g.fill();g.fillStyle='#1c2c4a';g.fillRect(-s*.16,-s*1.12,s*.32,s*.09);g.restore()}
+function slate(x,y,s,open){g.save();g.translate(x,y);g.fillStyle='#16181d';g.fillRect(-s,-s*.2,s*2,s*1.3);g.fillStyle='#fff';g.fillRect(-s*.9,s*.35,s*1.8,s*.05);g.fillRect(-s*.9,s*.65,s*1.8,s*.05);g.save();g.translate(-s,-s*.2);g.rotate(-open);g.fillStyle='#16181d';g.fillRect(0,-s*.3,s*2,s*.3);g.fillStyle='#fff';for(let i=0;i<4;i++){g.beginPath();g.moveTo(s*(.1+i*.48),-s*.3);g.lineTo(s*(.3+i*.48),-s*.3);g.lineTo(s*(.45+i*.48),0);g.lineTo(s*(.25+i*.48),0);g.fill()}g.restore();g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0c0d12');bg.addColorStop(1,'#2a201a');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i];
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8,f=FX.filter(e=>e.team===i).pop(),age=f?T-f.t:9;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   g.fillStyle='#231c17';g.fillRect(x0,y0,W,H);for(let k=0;k<10;k++){g.fillStyle='rgba(255,255,255,.025)';g.fillRect(x0+k*W/10,y0,W/20,H)}
+   /* film strip of eight takes */const fy=y0+H*.16,fh=H*.22,fw=W*.9/N;g.fillStyle='#0a0a0a';g.fillRect(x0+W*.04,fy-fh*.22,W*.92,fh*1.44);for(let k=0;k<32;k++){g.fillStyle='#2a2a2a';g.fillRect(x0+W*.05+k*W*.028,fy-fh*.17,W*.012,fh*.1);g.fillRect(x0+W*.05+k*W*.028,fy+fh*1.07,W*.012,fh*.1)}
+   for(let k=0;k<N;k++){const done=k<floor(P+.001),fx_=x0+W*.05+k*fw;g.fillStyle=done?'#e9e4d8':'#1c1c1c';g.fillRect(fx_,fy,fw*.9,fh);if(done){for(let r=0;r<2;r++)for(let c=0;c<3;c++){g.fillStyle='#b08a5a';g.fillRect(fx_+fw*(.12+c*.26),fy+fh*(.3+r*.3),fw*.18,fh*.1)}g.fillStyle='#c9ccd1';g.fillRect(fx_+fw*.25,fy+fh*.82,fw*.4,fh*.07)}else if(k===floor(P)){g.strokeStyle=AMB;g.lineWidth=1.5;g.strokeRect(fx_+1,fy+1,fw*.9-2,fh-2)}}
+   /* the stage floor and crew */const gy=y0+H*.94,s=min(H*.3,W*.1);g.fillStyle='#6b5440';g.fillRect(x0,gy,W,H);
+   const ok=f&&f.ok&&age<1.4,bad=f&&!f.ok&&age<1.8;
+   for(let k=0;k<3;k++){const bx=x0+W*(.42+k*.15)+sin(T*1.2+k+i)*W*.02;cadet(bx,gy,s,TC3[k],k%2?-1:1,T*6+k,ok?1:0);g.fillStyle='#5a6470';g.fillRect(bx+s*.2,gy-s*.55,s*.3,s*.05)}
+   cadet(x0+W*.2,gy,s*1.08,'#c0262d',1,undefined,ok?1:.3);g.fillStyle=AMB;g.fillRect(x0+W*.2-s*.17,gy-s*.75,s*.34,s*.07);
+   slate(x0+W*.08,gy-s*.9,s*.32,ok?(age<.15?.6*(1-age/.15):0):.5);
+   /* lamp */const lx=x0+W*.92;g.strokeStyle='#555';g.lineWidth=2;g.beginPath();g.moveTo(lx,gy);g.lineTo(lx,gy-s*1.4);g.stroke();const flick=bad?(sin(age*40)>0?0:1):1;g.fillStyle='#2a2e36';g.fillRect(lx-s*.25,gy-s*1.6,s*.5,s*.35);g.globalAlpha=.12*flick;g.fillStyle='#ffe6a0';g.beginPath();g.moveTo(lx-s*.25,gy-s*1.45);g.lineTo(x0+W*.3,gy);g.lineTo(x0+W*.75,gy);g.fill();g.globalAlpha=1;
+   /* boom mic dips into shot on a bad call */const bd=bad?sin(min(1,age/.3)*PI/2)*(1-max(0,age-1.3)/.5):0;g.strokeStyle='#888';g.lineWidth=2;g.beginPath();g.moveTo(x0+W*.3,y0+H*.42);g.lineTo(x0+W*.58,y0+H*.42+bd*H*.18);g.stroke();g.fillStyle='#3a3e46';g.fillRect(x0+W*.58-6,y0+H*.42+bd*H*.18-4,16,9);
+   if(bad){g.font=`800 ${max(16,H*.12)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=RED;g.fillText('CUT · TAKE 2',x0+W*.62,y0+H*.62)}
+   if(ok){g.font=`800 ${max(16,H*.12)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=AMB;g.globalAlpha=1-age/1.4;g.fillText('PRINT IT',x0+W*.62,y0+H*.62);g.globalAlpha=1}
+   g.restore();g.strokeStyle=act?AMB:'rgba(245,241,230,.25)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,H*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your crew').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' TAKES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?AMB:PAPER;g.fillRect(x0+6,y0+H*.52,lw+12,fs*1.4);g.fillStyle='#16181d';g.fillText(lab,x0+12,y0+H*.52+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=PAPER;g.fillRect(x0+W-rw-18,y0+H*.52,rw+12,fs*1.4);g.fillStyle='#16181d';g.fillText(r2,x0+W-12,y0+H*.52+fs*.2);
+   if(floor(tgt)>=N){g.font=`800 ${fs*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=AMB;g.fillText("THAT'S A WRAP",x0+W*.6,y0+H*.66)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
