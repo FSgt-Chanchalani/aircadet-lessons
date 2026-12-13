@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M307.01 Review Game: Identify Proficiency Level Three Training Opportunities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M307.01, identify Proficiency Level Three training opportunities. Each team builds its own space station in orbit: right answers dock a new module, wrong ones sound the master alarm, and eight modules complete the station.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm mission commander: steady, clear, proud of the crew.
+   IDEA: the lesson's space station. Each team builds its own station in orbit; every question is a docking.
+   PICTURE: starry space above the curve of the Earth, a long truss with eight docking spots. A right answer docks a module in the team's colour, and solar arrays unfold as the station grows; a wrong one sounds the master alarm while a module drifts away. Eight modules complete the station.
+   COLOUR and TYPE: deep space navy, hull silver, solar gold, orange and teal team colours, signal yellow. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the stations on the right; on a phone the stations sit between them. */
+:root{--bg:#060c22;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M307.01 · Review game</p>
+ <h1>Identify Proficiency Level Three Training Opportunities</h1>
+ <p>Your team builds its own space station in orbit. Each question is a docking: a right answer <b>docks a new module</b>; a wrong one sounds the master alarm. Eight modules complete the station. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start docking</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New station</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#0e1a33',ORA='#ff8a3a',TEAL='#2ab0b0',RED='#e2483a',YEL='#ffd23a',INK='#0e1a33';
+const sections=[
+ {name:'Mandatory modules',k:4,questions:[
+  ['A station shows brochures from local community service groups. Which PO?',['301 Citizenship','302 Community Service','303 Leadership'],'PO 301 Citizenship: recognize the purpose of community service groups in the community.',0,'s301'],
+  ['Sample lesson plans and pictures of instructors teaching belong to…',['309 Instructional Techniques','303 Leadership','307 General Cadet Knowledge'],'PO 309: methods of instruction, instructional aids, plan a lesson, instruct a 15-minute lesson.',0,'s309'],
+  ['A map of past and current operations belongs to…',['320 CF Familiarization','337 Navigation','390 Aircrew Survival'],'PO 320: describe the role of Canada’s air force.',0,'s320'],
+  ['A cloud chart belongs at which module?',['336 Meteorology','331 Principles of Flight','340 Aerospace'],'PO 336: the atmosphere, cloud formation, and the effects of pressure, humidity and temperature.',0,'s336'],
+  ['Mini biographies of Canadian astronauts belong to…',['340 Aerospace','320 CF Familiarization','307 General Cadet Knowledge'],'PO 340: Canadian astronauts and the history of manned space exploration.',0,'s340'],
+  ['Components of a pitot static system belong to…',['370 Aircraft Manufacturing and Maintenance','331 Principles of Flight','337 Navigation'],'PO 370: the pitot static system, aircraft manufacturers, routine inspections.',0,'s370'],
+  ['A topographical map and a compass belong to…',['390 Aircrew Survival','337 Navigation','305 Recreational Sports'],'PO 390: navigate a route using a map and compass.',0,'s390'],
+  ['Measuring distances along a route on an air navigation map is…',['337 Navigation','390 Aircrew Survival','336 Meteorology'],'PO 337: measure distances along a route and determine a position on a map.',0,'s337'],
+  ['Aircraft stability is the Level Three topic for…',['331 Principles of Flight','370 Manufacturing and Maintenance','320 CF Familiarization'],'PO 331: explain principles of flight by identifying aircraft stability.',0,'s331'],
+  ['Preparing a squad for parade and calling drill commands is…',['308 Drill','303 Leadership','309 Instructional Techniques'],'PO 308: direct a squad prior to a parade.',0,'s308'],
+  ['The relationship between the Air Cadet League and DND is covered in…',['307 General Cadet Knowledge','301 Citizenship','320 CF Familiarization'],'PO 307: Level Three training, the ACLC and DND, year three summer training.',0,'s307']]},
+ {name:'Visiting craft',k:4,questions:[
+  ['Complementary training is chosen…',['Based on interest and resources','By every squadron, all of it','Only by the cadets'],'Cadets and squadron staff choose from a variety of topics and activities based on interest and resources.',0,'who'],
+  ['Which PO is only complementary in Level Three?',['311 Summer Biathlon','306 Air Rifle Marksmanship','304 Personal Fitness'],'PO 311 Summer Biathlon: aiming and firing after physical activity, and a recreational biathlon activity.',0,'bia'],
+  ['Complementary Meteorology includes…',['Reading an aviation routine weather report','Cloud formation','Aircraft stability'],'Read an aviation routine weather report, tour a meteorological facility, a flight services specialist.',0,'met'],
+  ['Complementary Personal Fitness and Healthy Living includes…',['Describe stress and create team goals','The muscular component only','Team sports'],'PACER at mid-year, evaluate your activity plan, describe stress, create team goals.',0,'fit'],
+  ['Launching a water rocket is complementary…',['340 Aerospace','331 Principles of Flight','370 Manufacturing'],'Aerospace: stargazing, astronauts, the space program, the night sky, a water rocket, GPS, the ISS and more.',0,'rock'],
+  ['Acting as a member of a ground search and rescue party is complementary…',['390 Aircrew Survival','302 Community Service','320 CF Familiarization'],'Aircrew Survival: maps, contours, direction, blazing, a ground SAR party, declination, camp crafts and more.',0,'sar'],
+  ['Building an aluminum model biplane is complementary…',['370 Aircraft Manufacturing and Maintenance','331 Principles of Flight','340 Aerospace'],'Manufacturing and Maintenance: tasks, materials, power tools, an aluminum model biplane, tours, a speaker.',0,'bip'],
+  ['Complementary Citizenship includes…',['The three branches of the Canadian government','Cloud formation','Calling drill commands'],'The three branches of government, current events, a community service group’s facility and presentation.',0,'cit'],
+  ['Flag drill and drill with arms are complementary…',['308 Drill','309 Instructional Techniques','303 Leadership'],'Drill: ceremonial drill review, drill commands, flag drill, drill with arms.',0,'drl']]},
+ {name:'Building blocks',k:4,questions:[
+  ['A PO is…',['An overall subject','A topic within a subject','A summer course'],'Performance Objectives (POs) are the overall subjects.',0,'po'],
+  ['An EO is…',['A topic within a PO','An overall subject','A squadron'],'Enabling Objectives (EOs) are the topics within each PO.',0,'eo'],
+  ['Mandatory training is…',['The EOs all squadrons must complete','Training chosen by interest','Summer training'],'Mandatory training encompasses the EOs that all squadrons must complete throughout the training year.',0,'mand'],
+  ['After the gallery walk, the instructor…',['Answers questions about the stations','Gives a test','Ends the lesson'],'After the gallery walk, answer any questions the cadets may have, based on the stations they have seen.',0,'after'],
+  ['How long is the gallery walk?',['About 10 minutes','About 30 minutes','About 2 minutes'],'Have the cadets walk around the classroom for approximately 10 minutes.',0,'time'],
+  ['In the matching activity, labels are placed…',['Face up on desks','Face down on the floor','On the projector'],'Place the labels face up on desks throughout the classroom.',0,'face'],
+  ['When should this lesson be scheduled?',['As early as possible in the training year','At the end of the year','In the summer'],'This EO should be scheduled as early as possible in the training year.',0,'early']]}
+];
+sections[0].task=()=>({q:'Dock these modules in PO number order.',order:['Citizenship','Instructional Techniques','Meteorology','Aerospace','Aircrew Survival'],why:'301, 309, 336, 340, 390.'});
+sections[2].task=()=>({q:'Order from biggest to smallest.',order:['The training program','A PO (overall subject)','An EO (topic)'],why:'The program is broken into POs, and POs into EOs.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each PO to what you will do.',pairs:[['308 Drill','Direct a squad prior to a parade'],['309 Instructional Techniques','Instruct a lesson'],['390 Aircrew Survival','Navigate a route using a map and compass'],['320 CF Familiarization','Describe the role of Canada’s air force']],why:'PO descriptions from the gallery walk.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Complementary? True or false. Go fast.',items:[['Launch a water rocket',true],['Identify aircraft stability',false],['Read an aviation weather report',true],['Instruct a 15-minute lesson (PO 309, mandatory)',false],['Execute flag drill',true],['Tour a CF facility',true],['Identify Canadian astronauts (PO 340, mandatory)',false]],secs:25,why:'Stability, the 15-minute lesson and Canadian astronauts are mandatory; the rest are complementary.'})}];
+const ITEMS=[['Identify aircraft stability',0],['Describe the role of Canada’s air force',0],['Explain the formation of clouds',0],['Identify the pitot static system',0],['Direct a squad prior to a parade',0],['Launch a water rocket',1],['Tour a meteorological facility',1],['Execute flag drill',1],['Construct an aluminum model biplane',1],['Act as a member of a ground SAR party',1],['Describe stress',1]];
+sections[1].rounds.push({type:'custom',make:()=>{const a=ITEMS.filter(x=>!x[1]).sort(()=>random()-.5).slice(0,3),b=ITEMS.filter(x=>x[1]).sort(()=>random()-.5).slice(0,3),set=a.concat(b).sort(()=>random()-.5);
+ return{q:'Station module or visiting craft? Tap each to switch between Mandatory and Complementary.',why:'Mandatory: every squadron. Complementary: chosen by interest and resources.',answer:'Mandatory: '+a.map(x=>x[0]).join(', ')+'. Complementary: '+b.map(x=>x[0]).join(', ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1);const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=st[i]===0?1:0;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Dock them';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':st[i]?'  · Complementary':'  · Mandatory');b.dataset.n=st[i]<0?'?':st[i]?'C':'M';b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+(st[i]?TEAL:ORA)});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===st[i]).length;done(ok===6,ok/6,ok+' of 6 docked right')};box.replaceChildren(...bs,go);draw()}}}});
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' modules',scoreName:'Station',teamNames:['Orange station','Teal station'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const STARS=Array.from({length:120},()=>[random(),random(),random()]);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#060c22';g.fillRect(0,0,w,h);for(const s of STARS){g.globalAlpha=.3+.5*s[2]*(.6+.4*sin(T*2+s[0]*40));g.fillStyle='#fff';g.fillRect(s[0]*w,s[1]*h,1.5,1.5)}g.globalAlpha=1;
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?TEAL:ORA,done=floor(P+.02),full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the Earth curving below */g.fillStyle='#0b1636';g.fillRect(x0,y0,W,H);const er=W*1.4;g.fillStyle='#1e5aa8';g.beginPath();g.arc(x0+W/2,y0+H*.92+er,er,0,TAU);g.fill();g.strokeStyle='rgba(122,200,255,.6)';g.lineWidth=3;g.beginPath();g.arc(x0+W/2,y0+H*.92+er,er,PI*1.2,PI*1.8);g.stroke();
+   /* the team's station: a truss with eight docking spots; each right answer docks a module */const ty=y0+H*.46,mw=W*.09,mh=min(H*.2,mw*.6),gap=W*.105,sx=k=>x0+W*.08+k*gap;g.fillStyle='#8a94a6';g.fillRect(x0+W*.04,ty-2,W*.92,4);
+   for(let k=0;k<N;k++){const x=sx(k)+mw/2,on=k<done,arriving=on&&k===done-1&&f&&f.ok&&age<1.2;const dy=arriving?(1-age/1.2)*(-H*.4):0;
+    if(on){g.fillStyle='#d8dee8';g.fillRect(x-mw/2,ty-mh/2+dy,mw,mh);g.fillStyle=col;g.fillRect(x-mw/2,ty-mh/2+dy,mw,mh*.16);g.fillStyle='#1a2a50';g.beginPath();g.arc(x,ty+dy,mh*.24,0,TAU);g.fill();g.fillStyle='#ffd23a';g.globalAlpha=.6+.4*sin(T*3+k);g.beginPath();g.arc(x,ty+dy,mh*.1,0,TAU);g.fill();g.globalAlpha=1}
+    else{g.strokeStyle='rgba(200,208,220,.35)';g.setLineDash([3,3]);g.lineWidth=1.2;g.strokeRect(x-mw/2,ty-mh/2,mw,mh);g.setLineDash([])}}
+   /* solar arrays grow with the station */const wn=min(4,floor(done/2));for(let k=0;k<wn;k++){const x=sx(k*2+1)+mw/2,L=H*.3;for(const sg of[-1,1]){const y1=ty+sg*mh/2,y2=ty+sg*L;g.fillStyle='#e8b04a';g.fillRect(x-1,min(y1,y2),2,abs(y2-y1));g.fillStyle='#24407a';g.fillRect(x-gap*.32,sg<0?y2:y2-L*.5,gap*.64,L*.5);g.strokeStyle='#e8b04a';g.lineWidth=1;g.strokeRect(x-gap*.32,sg<0?y2:y2-L*.5,gap*.64,L*.5)}}
+   /* a wrong answer: master alarm and a module drifting away */if(f&&!f.ok&&age<1.8){const p=age/1.8,x=sx(min(N-1,done))+mw/2+p*W*.2,y=ty+p*H*.3;g.save();g.translate(x,y);g.rotate(p*2);g.fillStyle='#d8dee8';g.fillRect(-mw/2,-mh/2,mw,mh);g.restore();
+    g.globalAlpha=min(1,(1.8-age)*2);const fz=max(13,H*.08);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('MASTER ALARM').width,lx=x0+W*.5,ly=y0+H*.84;g.fillStyle='#0e1a33';g.fillRect(lx-tw/2-10,ly-fz*.7,tw+20,fz*1.4);g.fillStyle=(T*4%1)<.5?'#ff5a4a':'#d23a3a';g.fillText('MASTER ALARM',lx,ly);g.globalAlpha=1}
+   if(full){const p=f&&f.ok?clamp(age*.5):1;g.fillStyle='rgba(255,210,58,'+(.25*(1-p)+.05)+')';g.fillRect(x0,y0,W,H);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw2=g.measureText('STATION COMPLETE').width;g.fillStyle='#0e1a33';g.fillRect(x0+W/2-tw2/2-10,y0+H*.86-fz*.7,tw2+20,fz*1.4);g.fillStyle='#ffd23a';g.fillText('STATION COMPLETE',x0+W/2,y0+H*.86)}
+   g.restore();g.strokeStyle=act?'#ff8a3a':'rgba(200,208,220,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your station').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' MODULES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#24304a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#24304a';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#ffd23a';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
