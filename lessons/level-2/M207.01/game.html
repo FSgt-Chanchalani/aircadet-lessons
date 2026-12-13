@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M207.01 Review Game: Identify Proficiency Level Two Training Opportunities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M207.01, identify Proficiency Level Two training opportunities. Each team rides its own chairlift up the mountain: right answers carry the chair past the next tower, wrong ones stop the lift, and eight towers reach the summit.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a lift operator on a summer morning: cheerful, quick, clear.
+   IDEA: the lesson's chairlift up the mountain. Each team rides its own chair past eight numbered towers to the summit; every question is the next stretch of cable.
+   PICTURE: a green slope under blue sky, far peaks, a cable with towers and yellow number plates, and the team's chair with two cadets. A right answer carries the chair to the next tower and the cadets wave; a wrong one stops the lift and the chair swings. The summit has a red flag.
+   COLOUR and TYPE: meadow green, lift orange and teal, signal yellow plates, navy labels. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the lifts on the right; on a phone the lifts sit between them. */
+:root{--bg:#e2ecdc;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M207.01 · Review game</p>
+ <h1>Identify Proficiency Level Two Training Opportunities</h1>
+ <p>Your team rides its own chairlift up the mountain. Each question is the next stretch of cable: a right answer <b>carries your chair past the next tower</b>; a wrong one stops the lift. Eight towers to the summit. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the lift</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Ride again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1c2a3a',ORA='#f08a24',TEAL='#1f8a8a',RED='#d63a2a',YEL='#ffd23a',INK='#1c2a3a';
+const sections=[
+ {name:'Mandatory stations',k:4,questions:[
+  ['A station plays the PACER beeps. Which PO is it?',['204 Personal Fitness and Healthy Living','205 Recreational Sports','208 Drill'],'PO 204: update your personal activity plan, run the PACER and set new goals.',0,'s204'],
+  ['A station has a spill kit and the Code of Environmental Stewardship. Which PO?',['201 Citizenship','202 Community Service','290 Aircrew Survival'],'PO 201 Citizenship: the role of an environmentally conscious Canadian citizen.',0,'s201'],
+  ['A mat, a cadet air rifle, sample targets and safety glasses make a station for…',['206 Air Rifle Marksmanship','205 Recreational Sports','207 General Cadet Knowledge'],'PO 206: participate in recreational marksmanship activities.',0,'s206'],
+  ['Lighted wands with marshalling instructions belong at…',['260 Aerodrome Operations','231 Principles of Flight','208 Drill'],'PO 260: basic airport operations and air traffic control.',0,'s260'],
+  ['Models of the Colditz paper glider belong at…',['231 Principles of Flight','232 Propulsion','240 Aerospace'],'PO 231: the four forces, lift, drag, axis movement and control surfaces.',0,'s231'],
+  ['The four-stroke cycle and the functions of oil are part of…',['232 Propulsion','270 Aircraft Manufacturing and Maintenance','231 Principles of Flight'],'PO 232: characteristics of piston-powered aircraft.',0,'s232'],
+  ['Which PO covers the Battle of Britain and D-Day?',['230 Aviation History','207 General Cadet Knowledge','202 Community Service'],'PO 230: the Battle of Britain, Remembrance Day, the Battle of the Atlantic and D-Day.',0,'s230'],
+  ['Building a lean-to-style shelter and a simple snare is mandatory in…',['290 Aircrew Survival','240 Aerospace','205 Recreational Sports'],'PO 290: signal fire, lean-to shelter, simple snare, ground-to-air signals, hiking, hand-held radio.',0,'s290'],
+  ['Inventing a space technology item is part of…',['240 Aerospace','270 Aircraft Manufacturing and Maintenance','231 Principles of Flight'],'PO 240: communicating in space, surviving in space, inventing a space technology item.',0,'s240'],
+  ['Turns on the march and forming single file belong to…',['208 Drill','203 Leadership','205 Recreational Sports'],'PO 208: execute drill as a member of a squad.',0,'s208']]},
+ {name:'Complementary trails',k:4,questions:[
+  ['Who chooses complementary training?',['Squadron staff, from a variety of EOs','Every squadron must do all of it','Only the cadets'],'Complementary training gives squadron staff a variety of EOs they can choose to instruct.',0,'who'],
+  ['Which PO is only complementary in Level Two?',['211 Summer Biathlon','206 Air Rifle Marksmanship','204 Personal Fitness'],'Summer Biathlon (PO 211) is complementary: running on alternate terrain, firing with a sling, a competitive activity.',0,'bia'],
+  ['Complementary Personal Fitness and Healthy Living includes…',['The PACER at mid-year and a nutrition plan','Team sports only','Drill with arms'],'Perform the PACER at the mid-point of the year and develop a personal nutrition plan.',0,'fit'],
+  ['Complementary Air Rifle Marksmanship lets you practise…',['Holding, aiming and firing techniques','Drill with arms','Marshalling'],'Practice holding, aiming and firing techniques.',0,'mark'],
+  ['Touring an ATC tower is complementary…',['260 Aerodrome Operations','231 Principles of Flight','201 Citizenship'],'Aerodrome Operations: tour a security facility, an ATC tower and an aerodrome; perform marshalling.',0,'atc'],
+  ['Building a snow cave is complementary…',['290 Aircrew Survival','240 Aerospace','205 Recreational Sports'],'Aircrew Survival: snow cave, solar still, a hike, a survival organization presenter and more.',0,'cave'],
+  ['Touring a political institution is complementary…',['201 Citizenship','202 Community Service','207 General Cadet Knowledge'],'Citizenship: tours of political and environmental institutions, guest speakers, environmental issues.',0,'pol'],
+  ['Visiting a local cadet corps or squadron is complementary…',['207 General Cadet Knowledge','203 Leadership','202 Community Service'],'General Cadet Knowledge: Sea and Army Cadet rank structures, and a visit to a local corps or squadron.',0,'gck']]},
+ {name:'Building blocks',k:4,questions:[
+  ['A PO is…',['An overall subject','A topic within a subject','A summer course'],'Performance Objectives (POs) are the overall subjects.',0,'po'],
+  ['An EO is…',['A topic within a PO','An overall subject','A squadron'],'Enabling Objectives (EOs) are the topics within each PO.',0,'eo'],
+  ['Mandatory training is…',['The EOs all squadrons must complete','Training a squadron may choose','Summer training'],'Mandatory training encompasses the EOs that all squadrons must complete throughout the training year.',0,'mand'],
+  ['"Update Personal Activity Plan" is the statement for…',['PO 204','PO 205','PO 207'],'PO 204 Personal Fitness and Healthy Living: Update Personal Activity Plan.',0,'st204'],
+  ['"Serve in an Air Cadet Squadron" is the statement for…',['PO 207','PO 203','PO 202'],'PO 207 General Cadet Knowledge: Serve in an Air Cadet Squadron.',0,'st207'],
+  ['"Participate in a Field Exercise" is the statement for…',['PO 290','PO 240','PO 260'],'PO 290 Aircrew Survival: Participate in a Field Exercise.',0,'st290'],
+  ['How long is the gallery walk?',['About 10 minutes','About 30 minutes','About 2 minutes'],'Cadets have approximately 10 minutes to walk around the classroom, visiting each station.',0,'time']]}
+];
+sections[0].task=()=>({q:'Put these towers in PO number order.',order:['Citizenship','Drill','Aviation History','Aerodrome Operations','Aircrew Survival'],why:'201, 208, 230, 260, 290.'});
+sections[2].task=()=>({q:'Order from biggest to smallest.',order:['The training program','A PO (overall subject)','An EO (topic)'],why:'The program is broken into POs, and POs into EOs.'});
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each PO to its statement.',pairs:[['PO 201','Identify the Role of an Environmentally Conscious Canadian Citizen'],['PO 208','Execute Drill as a Member of a Squad'],['PO 231','Explain Principles of Flight'],['PO 260','Participate in Aerodrome Operations Activities']],why:'The PO labels and PO statements from Annex B.'})}];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each training aid to its station.',pairs:[['PACER beeps','204'],['Marshalling wands','260'],['Colditz glider','231'],['Signal fire mock-up','290']],why:'Station ideas from the gallery walk.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Complementary? True or false. Go fast.',items:[['Build a snow cave',true],['Run the PACER at mid-year',true],['Identify the four forces',false],['Tour an aviation museum',true],['Construct a lean-to-style shelter',false],['Drill with arms',true],['Invent a space technology item',false]],secs:25,why:'Mandatory: four forces, lean-to shelter, space technology item. The rest are complementary.'})}];
+/* real-time challenge: send each EO up the main lift or down a side trail */
+const ITEMS=[['Identify the four forces',0],['Construct a simple snare',0],['Perform the PACER (fall)',0],['Execute left and right turns on the march',0],['Explain aspects of ATC',0],['Build a snow cave',1],['Tour an ATC tower',1],['Develop a personal nutrition plan',1],['Execute drill with arms',1],['Fly a Colditz glider',1],['Identify parts of a rocket',1]];
+sections[1].rounds.push({type:'custom',make:()=>{const a=ITEMS.filter(x=>!x[1]).sort(()=>random()-.5).slice(0,3),b=ITEMS.filter(x=>x[1]).sort(()=>random()-.5).slice(0,3),set=a.concat(b).sort(()=>random()-.5);
+ return{q:'Main lift or side trail? Tap each to switch between Mandatory and Complementary.',why:'Mandatory: every squadron. Complementary: the squadron chooses.',answer:'Mandatory: '+a.map(x=>x[0]).join(', ')+'. Complementary: '+b.map(x=>x[0]).join(', ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1);const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=st[i]===0?1:0;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Start the lift';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':st[i]?'  · Complementary':'  · Mandatory');b.dataset.n=st[i]<0?'?':st[i]?'C':'M';b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+(st[i]?TEAL:ORA)});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===st[i]).length;done(ok===6,ok/6,ok+' of 6 on the right route')};box.replaceChildren(...bs,go);draw()}}}});
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' towers',scoreName:'Lift',teamNames:['Orange chair','Teal chair'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#cfe2f0');bg.addColorStop(1,'#eef4ea');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,stop=f&&!f.ok&&age<1.6;if(!stop)pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?TEAL:ORA,top=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* sky, far peaks and the slope rising to the summit */const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,i?'#3f7ac8':'#4a86d0');sk.addColorStop(1,'#d8ecf6');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   g.fillStyle='#b8c8d8';g.beginPath();g.moveTo(x0,y0+H*.7);for(let k=0;k<=8;k++)g.lineTo(x0+W*k/8,y0+H*(.42+.12*((k*37)%5)/5));g.lineTo(x0+W,y0+H);g.lineTo(x0,y0+H);g.fill();
+   const sx=k=>x0+W*(.06+.86*k/N),sy=k=>y0+H*(.92-.5*k/N);g.fillStyle='#5a9a50';g.beginPath();g.moveTo(x0,y0+H*.96);g.lineTo(sx(N)+W*.04,sy(N)+H*.06);g.lineTo(x0+W,sy(N)+H*.06);g.lineTo(x0+W,y0+H);g.lineTo(x0,y0+H);g.fill();
+   /* summit flag */const fxp=sx(N)+W*.03,fyp=sy(N)+H*.04;g.fillStyle='#fff';g.fillRect(fxp,fyp-H*.16,2,H*.16);g.fillStyle=RED;g.beginPath();g.moveTo(fxp+2,fyp-H*.16);g.lineTo(fxp+2+W*.04+sin(T*4)*2,fyp-H*.13);g.lineTo(fxp+2,fyp-H*.1);g.fill();
+   /* cable and towers; each tower plate lights as the chair passes */const cy=k=>sy(k)-H*.2;g.strokeStyle='#2a2f38';g.lineWidth=1.5;g.beginPath();g.moveTo(sx(0),cy(0));g.lineTo(sx(N),cy(N));g.stroke();
+   const fs=max(10,min(14,H*.06));for(let k=1;k<=N;k++){const x=sx(k),on=k<=floor(P+.02);g.fillStyle='#5a6676';g.fillRect(x-1.5,cy(k),3,sy(k)-cy(k)+H*.04);g.fillRect(x-8,cy(k)-2,16,3);
+    const pw=fs*1.8;g.fillStyle=on?YEL:'#cfd6de';g.fillRect(x-pw/2,cy(k)-fs*2.2,pw,fs*1.4);g.fillStyle=NAVY;g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(k),x,cy(k)-fs*1.5)}
+   /* the team's chair rides the cable; a wrong answer stops the lift and the chair swings */const cxp=mix(sx(0),sx(N),P/N),cyp=mix(cy(0),cy(N),P/N),sw=stop?sin(age*9)*.35*(1-age/1.6):sin(T*1.6)*.05,s=min(H*.2,W*.06);
+   g.save();g.translate(cxp,cyp);g.rotate(sw);g.strokeStyle='#333';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(0,s);g.stroke();g.fillStyle=col;g.fillRect(-s*.55,s,s*1.1,s*.16);g.fillRect(-s*.55,s*.5,s*.14,s*.6);
+   for(let q=0;q<2;q++){const px=-s*.25+q*s*.5;g.fillStyle=['#2b4f86','#8a3a6a'][q];g.fillRect(px-s*.13,s*.45,s*.26,s*.55);g.fillStyle='#e7b893';g.beginPath();g.arc(px,s*.36,s*.12,0,TAU);g.fill();if(top||(f&&f.ok&&age<1.2)){g.strokeStyle=['#2b4f86','#8a3a6a'][q];g.lineWidth=2;g.beginPath();g.moveTo(px,s*.55);g.lineTo(px+(q?1:-1)*s*.2,s*.1);g.stroke()}}g.restore();
+   if(stop){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(13,H*.08);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('LIFT STOPPED').width,lx=x0+W*.68,ly=y0+H*.8;g.fillStyle=NAVY;g.fillRect(lx-tw/2-10,ly-fz*.7,tw+20,fz*1.4);g.fillStyle='#ff5a4a';g.fillText('LIFT STOPPED',lx,ly);g.globalAlpha=1}
+   g.restore();g.strokeStyle=act?RED:'rgba(26,35,64,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your chair').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' TOWERS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?RED:NAVY;g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=NAVY;g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle=YEL;g.fillText(r2,x0+W-12,y0+6+ls*.2);
+   if(top){g.font=`800 ${ls*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=NAVY;g.fillText('SUMMIT!',x0+W*.68,y0+H*.8)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
