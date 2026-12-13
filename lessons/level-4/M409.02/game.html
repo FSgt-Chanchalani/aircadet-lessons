@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.02 Review Game: Identify Elements of a Positive Learning Environment</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M409.02, elements of a positive learning environment. Each team tends its own patch of coral reef: every right answer plants a coral and brings a fish in; a wrong answer clouds the water and bleaches a coral. Solo or two teams, pass and steal, a set-up-the-classroom challenge, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm dive instructor running a reef restoration day: plain, warm, encouraging.
+   IDEA: the lesson's reef. Each team restores its own patch of reef: a right answer is a choice that makes the place better to live in, so a new coral grows and a fish moves in; a wrong answer stirs up the water and a coral turns white.
+   PICTURE: sunlit water from above, one sandy reef patch per team with eight coral spots, a school that grows with every coral, murk that drifts in on a wrong answer.
+   COLOUR and TYPE: deep turquoise water, sand panels, coral orange and sea-glass teal. Barlow Condensed small capitals, Barlow for questions.
+   LAYOUT: question and answers on the left on sand-coloured slates; the reef patches on the right; on a phone the patches sit between the question and the answers. */
+:root{--water:#0e4f66;--slate:#f3ead4;--ink:#0f2e3a;--mute:#5b6f74;--cor:#e8603c;--teal:#0e7f8a;--ok:#2e9a5a;--no:#c2410c;--edge:#0f2e3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--water);color:var(--ink);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--cor);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--slate);border-top:6px solid var(--teal)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.go{background:var(--cor);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#d24e2a}.go:disabled{background:#b9b2a2;color:#f3ead4}
+.alt{border:1.5px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#fff}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1.5px solid var(--edge);font:600 16px Barlow,sans-serif;background:#fffaf0}
+.seg span::before{content:"";width:10px;height:10px;background:#e3dcc8;border:1px solid var(--edge)}
+.seg input:checked+span{background:var(--teal);color:#fff}.seg input:checked+span::before{background:#fff}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(44vw,660px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cor)}
+#tm{height:5px;background:#e3dcc8;margin-top:12px}#tm b{display:block;height:100%;background:var(--teal);transform-origin:left}
+#pass{margin-top:12px;border:1.5px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#fff}
+#opts,#task{position:absolute;left:3vw;width:min(44vw,660px);top:calc(4vh + var(--qh,200px) + 10px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 60px;background:var(--slate);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:6px solid transparent}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:32px;height:32px;margin-top:-16px;display:grid;place-items:center;background:var(--teal);color:#fff;font:700 16px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background:#fff;border-left-color:var(--teal)}
+.opt.ok{border-left-color:var(--ok);background:#e4f4e6}.opt.ok::before{background:var(--ok)}
+.opt.no{border-left-color:var(--no);background:#f8e1d6}.opt.no::before{background:var(--no)}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 54px;background:var(--slate);font-size:clamp(15px,min(1.5vw,2.7vh),21px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e3dcc8;color:var(--ink);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff;box-shadow:inset 6px 0 0 var(--teal)}#task .piece.in::before{background:var(--teal);color:#fff}
+#task .check{margin-top:6px;justify-self:start;background:var(--cor);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#b9b2a2}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(44vw,660px);padding:16px 22px;border-top-color:var(--ok)}
+#fb.bad{border-top-color:var(--no)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e3dcc8}.res i b{display:block;height:100%;background:var(--teal)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--ink)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:12px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}#task .piece{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M409.02 · Review game</p>
+ <h1>Identify Elements of a Positive Learning Environment</h1>
+ <p>Each team restores its own patch of reef. Every good choice grows a coral and brings a fish home. A poor choice clouds the water and a coral turns white. Grow eight corals. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Divers</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Dive in</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Dive again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,random,abs}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const COR='#e8603c',TEAL='#0e7f8a',SUN='#ffd25e',FC=['#ffb347','#ffd25e','#5fd0e0','#f08aa8','#9ad65a','#ff8a5c','#b9a6ff','#7fe0c0'];
+const sections=[
+ {name:'The physical environment',k:3,questions:[
+  ['Your cadets squint in a dim room. What helps most?',['Bright, natural light','Turn the lights lower','Close the blinds'],'Learners do better in bright light. Lots of natural light is best.',0,'light'],
+  ['The room is hot and stuffy and cadets start acting out. What do you do?',['Open a window or door, or turn on a fan','Turn up the heat','Ignore it'],'Cooler temperatures help relaxation; warmer ones lead to acting out.',0,'air'],
+  ['You may paint the classroom. Which colour do you pick?',['Light orange','Bright red','Dark purple'],'Best colours: yellow, light orange, beige or off-white.',0,'colour'],
+  ['You cannot change the walls. How else do you add colour?',['Make the learning aids colourful','Wear a bright jacket','Dim the lights'],'Handouts, presentations and flip charts should be colourful.',0,'aids'],
+  ['Attention is lagging halfway through. What do you try?',['A short stretching or breathing break','Talk louder','Give a surprise test'],'Movement increases oxygen flow to the brain.',0,'move'],
+  ['How much of the body’s energy does the brain use?',['20%','5%','50%'],'The brain consumes twenty percent of the body’s energy.',0,'brain'],
+  ['Why set up flexible seating?',['So cadets can move between whole and small groups','So cadets can nap','So the instructor can sit'],'Moving from large to small groups adds variety and helps learning.',0,'seat'],
+  ['What is the first priority for the physical environment?',['Safety','Colour','Music'],'The first priority when considering the physical environment is safety.',0,'safety'],
+  ['What should you encourage cadets to drink during lessons?',['Water or fruit juice','Nothing at all','Pop'],'Water is important for good brain function: preferably water or fruit juice.',0,'water']]},
+ {name:'The emotional environment',k:4,questions:[
+  ['A cadet gives a wrong answer. What do you say?',['“Good try. Let’s work it out together.”','“That’s a silly answer.”','Nothing. Move on fast.'],'Wrong answers are research, not failure. Never put them down.',0,'wrong'],
+  ['Your cadets are 13. About how long can you expect them to listen without a break?',['13 minutes','45 minutes','3 minutes'],'As a guide: a maximum of one minute per year of age.',0,'span'],
+  ['How hard should an activity be?',['Just beyond their present level','Far too hard','Always very easy'],'Too hard and they give up; too easy and they get bored.',0,'fun'],
+  ['You have lectured for 20 minutes straight. What is it like?',['Pouring water into a full glass','Filling an empty bucket','Charging a battery'],'Talking beyond ten minutes is like pouring water into a glass that is already full.',0,'ten'],
+  ['Feedback should compare a cadet’s progress to…',['Their own past performance','The best cadet in the class','The instructor'],'Compare current progress to past performance, not to others.',0,'fb'],
+  ['What does a threat do to the brain?',['Moves blood away from the thinking part','Helps it learn faster','Nothing at all'],'Fight or flight moves blood from the frontal cortex, the thinking part of the brain.',0,'threat'],
+  ['Which state is best for learning?',['Relaxed alertness','Fear','Boredom'],'Relaxed alertness lets cadets risk a wrong answer.',0,'relax'],
+  ['A cadet asks you to keep something private. What builds trust?',['Keep it confidential','Tell the class','Joke about it'],'Build trust by keeping your word and keeping information confidential.',0,'trust'],
+  ['How do you start every lesson?',['Say what cadets will know or do by the end','A surprise test','No plan, just start'],'Start by saying what they will learn; end by reminding them what they learned.',0,'start'],
+  ['You want a supportive class. What do you do?',['Lead applause and thank cadets','Single out a weak cadet','Use sarcasm'],'Lead applause, thank cadets for their input and reward effort.',0,'support']]},
+ {name:'Stress',k:4,questions:[
+  ['What is stress?',['The body’s reaction to a perceived threat','A kind of exercise','A type of music'],'Stress is the body’s reaction to a perception of a physical or emotional threat.',0,'def'],
+  ['A roller coaster, finishing an activity, passing a test. These cause…',['Eustress','Distress','No stress'],'Eustress is good stress. It pushes you to do better.',0,'eu'],
+  ['Lack of sleep, accidents, negative relationships. These cause…',['Distress','Eustress','Relaxed alertness'],'Distress is bad stress: worry, anger or pain.',0,'dis'],
+  ['How does music create positive stress?',['It helps the body produce cortisol','It puts cadets to sleep','It hides other noise'],'Music helps the body produce cortisol.',0,'music'],
+  ['How does deep breathing help?',['More oxygen flows to the brain','It slows the brain down','It saves energy'],'Breathing deeply gets more oxygen from the bloodstream to the brain.',0,'breath'],
+  ['How do relaxation techniques control negative stress?',['They trick the body into thinking the threat is gone','They make the threat bigger','They end the lesson early'],'The body relaxes and more oxygen reaches the brain.',0,'relaxq'],
+  ['An activity will take 15 minutes. Your cadets are 12. What do you do?',['Break it into smaller tasks','Run it as it is','Give it 5 minutes'],'One minute per year of age. Break long activities into manageable tasks.',0,'time'],
+  ['Cadets waste time hunting for markers and get frustrated. What did you miss?',['Providing the necessary resources','Playing music','A breathing break'],'Have all equipment and supplies ready in the room.',0,'res'],
+  ['Why use routines, even if cadets complain at first?',['Cadets can predict what happens, which eases stress','Routines are always fun','They make lessons longer'],'Consistent routines let cadets predict what will happen.',0,'routine']],
+  task:()=>({q:'Lead the deep breathing activity. Put the steps in order.',order:['Lie down or sit comfortably','One hand on the chest, one on the belly','Breathe in slowly through the nose','Breathe out slowly through the mouth','Repeat steps three and four a few times'],why:'Feel the hand on the belly rise as you breathe in and lower as you breathe out.'})},
+ {name:'Managing the room',k:4,questions:[
+  ['You raise your hand and say “high five”. What should cadets do?',['Stop, look, raise a hand and say “high five”','Keep working','Clap twice and leave'],'They stop talking or moving, look at you, raise a hand and repeat “high five”.',0,'hi5'],
+  ['An attention signal should be…',['Both auditory and visual','Only a loud shout','Only a written note'],'Both auditory and visual, used consistently.',0,'av'],
+  ['A cadet always finishes first and starts to disrupt. What do you do?',['Give more advanced work','Tell them to sit still','Send them out'],'More advanced work, helping others, or extra work that reinforces the lesson.',0,'quick'],
+  ['One cadet answers every question before anyone else can. What do you do?',['Ask them yes or no questions','Let them answer everything','Ignore all their answers'],'A monopolizer gets questions that need only a brief yes or no.',0,'mono'],
+  ['A cadet asks an off-topic question to avoid the lesson. You say…',['“Not today’s topic. Let’s talk after the lesson.”','Answer it for ten minutes','“That’s a dumb question.”'],'Say it does not relate to the topic and offer to discuss it after.',0,'dist'],
+  ['A shy cadet never speaks. What do you do?',['Encourage them discreetly with short-answer questions','Call them out in front of everyone','Never ask them anything'],'Use their interest as a topic and encourage them discreetly.',0,'quiet'],
+  ['A cadet gets a task wrong. Which feedback helps?',['Say what part is wrong and exactly what to do differently','“That was bad.”','“Just do it again.”'],'Clearly identify what is incorrect and what to do differently.',0,'fbk'],
+  ['Each cadet writes one fact on a paper strip and adds it as a link. Which activity?',['Information chain','Jigsaw worksheet','Road trip'],'Information chain: each fact becomes a link.',0,'chain'],
+  ['What is the best way to manage distractions?',['Prevent them by engaging the cadets','Wait for them to happen','Shout louder'],'The best way is to prevent them by engaging cadets in learning.',0,'prevent'],
+  ['When do disruptions often happen?',['When cadets move from one activity to another','Only at the very start','Never'],'Disruptions often occur during transitions.',0,'when'],
+  ['A cadet always finds fault with your lesson. What do you do?',['Listen, ask for suggestions, offer to talk after','Argue in front of the class','Ignore them'],'Listen, satisfy them if you can, ask for solutions, discuss after the lesson.',0,'crit']],
+  task:()=>({q:'Teach a transition. Put the steps in order.',order:['Call the cadets to attention with the signal','Number the cadets and give each number a task','Give the rules for talking and moving','Explain how to get your attention','Give the time allowed'],why:'Teach the structure, then practise it patiently until the group responds.'})}
+];
+sections[0].rounds=[{type:'custom',make:()=>{const S=[['Lights',['Dim','Bright, natural'],1],['Temperature',['Warm','Cool'],1],['Walls',['Bright red','Light orange','Dark purple'],1],['Seating',['Fixed rows','Flexible'],1]];const st=[0,0,0,0];let box;
+ return{q:'Set up the classroom for learning, then open the room.',why:'Bright light, cool fresh air, yellow, light orange, beige or off-white, and flexible seating.',answer:'Bright natural light, cool, light orange walls, flexible seating',stop(){},
+  mount(b,done){box=b;b.style.gridTemplateColumns='1fr 1fr';const bs=S.map((s,i)=>{const e=document.createElement('button');e.type='button';e.className='piece';e.onclick=()=>{if(TeamGame.phase!=='q')return;st[i]=(st[i]+1)%s[1].length;draw()};return e});
+   const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Open the room';go.style.gridColumn='1 / -1';
+   const draw=()=>bs.forEach((e,i)=>{e.textContent=S[i][0]+': '+S[i][1][st[i]];e.dataset.n='↻';e.classList.toggle('in',st[i]===S[i][2])});
+   go.onclick=()=>{const n=S.filter((s,i)=>st[i]===s[2]).length;done(n===4,n/4,n+' of 4 set right')};b.replaceChildren(...bs,go);draw()}}}}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each strategy to what you do.',pairs:[['Encourage supportiveness','Lead the applause'],['Make learning fun','Challenge just beyond their level'],['Provide processing time','Pairs talk it over'],['Clear routines','Start every lesson the same way']],why:'Strategies for an emotionally safe learning environment.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Stress can come from a threat that is only imagined',true],['Eustress is bad stress',false],['A little cortisol can help memory',true],['The same situation affects everyone the same way',false],['Movement increases oxygen flow to the brain',true],['Chronic stress helps learning',false],['Allow about one minute per year of age for a task',true]],secs:25,why:'Stress and how to manage it.'})}];
+sections[3].rounds=[{type:'match',make:()=>({q:'Match each learner to a solution.',pairs:[['Quick learner','More advanced work'],['Monopolizer','Yes or no questions'],['Distracter','Discuss it after the lesson'],['Know it all','Let others answer too'],['Quiet learner','Encourage discreetly']],why:'Have a plan for each kind of learner.'})}];
+
+const LV=8,STEP=100;let T=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>{const c=floor(abs(n)/STEP);return abs(n)<STEP?'a little':c+(c===1?' coral':' corals')},scoreName:'Your reef',teamNames:['Blue reef','Orange reef'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},pass(){},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const R=Array.from({length:200},(_,i)=>{const s=sin(i*12.9898)*43758.5453;return s-floor(s)});
+function fish(x,y,s,c,dir){g.save();g.translate(x,y);g.scale(dir*s,s);const wag=RM?0:sin(T*8+x)*.35;g.fillStyle=c;g.beginPath();g.moveTo(-2.8,0);g.lineTo(-5.2,-1.8+wag);g.lineTo(-5.2,1.8+wag);g.fill();g.beginPath();g.ellipse(0,0,3.5,1.9,0,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(2,-.4,.6,0,TAU);g.fill();g.fillStyle='#10202a';g.beginPath();g.arc(2.15,-.4,.32,0,TAU);g.fill();g.restore()}
+function coral(x,y,s,c,k,kind){if(k<=0)return;g.save();g.translate(x,y);g.scale(s*k,s*k);g.strokeStyle=c;g.fillStyle=c;g.lineCap='round';
+ if(kind%3===0){const br=(x,y,a,l,d)=>{if(!d)return;const ex=x+cos(a)*l,ey=y+sin(a)*l;g.lineWidth=d*.5;g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);g.stroke();br(ex,ey,a-.45+(RM?0:sin(T+x)*.04),l*.72,d-1);br(ex,ey,a+.4,l*.72,d-1)};br(0,0,-PI/2,4,4)}
+ else if(kind%3===1){g.beginPath();g.ellipse(0,0,6,4.4,0,PI,TAU);g.fill();g.strokeStyle='rgba(120,60,30,.4)';g.lineWidth=.35;for(let i=1;i<4;i++){g.beginPath();g.ellipse(0,0,6-i*1.5,4.4-i*1.1,0,PI,TAU);g.stroke()}}
+ else{for(let i=0;i<9;i++){const a=-PI+.25+i*(PI-.5)/8,p=RM?0:sin(T*1.6+i)*.2;g.lineWidth=.9;g.beginPath();g.moveTo(cos(a)*1.4,0);g.lineTo(cos(a+p)*5.6,sin(a)*5.4);g.stroke()}g.beginPath();g.ellipse(0,0,2.4,1.1,0,0,TAU);g.fill()}
+ g.restore()}
+function patch(x,y,ww,hh,team,label,active){const G=TeamGame,sc=G.teams[team]?.score||0,n=min(LV,max(0,floor(sc/STEP)));pos[team]+=(clamp(sc/STEP,0,LV)-pos[team])*.06;
+ const f=fx.filter(e=>e.team===team).pop(),bad=f&&!f.ok&&T-f.t<2.2,good=f&&f.ok&&T-f.t<1.6;
+ const gr=g.createLinearGradient(x,y,x,y+hh);gr.addColorStop(0,'#1b8aa2');gr.addColorStop(.62,'#0f6a82');gr.addColorStop(.62,'#e3cf9c');gr.addColorStop(1,'#c9b07a');g.fillStyle=gr;g.fillRect(x,y,ww,hh);
+ g.save();g.beginPath();g.rect(x,y,ww,hh);g.clip();
+ for(let i=0;i<5;i++){const bx=x+ww*(.1+i*.2)+sin(T*.3+i)*ww*.03;g.globalAlpha=.08+.05*sin(T*.7+i);g.fillStyle='#fffbe0';g.beginPath();g.moveTo(bx-ww*.03,y);g.lineTo(bx+ww*.03,y);g.lineTo(bx+ww*.09,y+hh*.62);g.lineTo(bx-ww*.01,y+hh*.62);g.fill()}g.globalAlpha=1;
+ const s=min(ww/60,hh/48),gy=y+hh*.66;
+ for(let i=0;i<LV;i++){const cx=x+ww*(.1+(i%4)*.27)+(floor(i/4)?ww*.06:0),cy=gy+(floor(i/4)?hh*.2:0);g.fillStyle='rgba(120,90,50,.25)';g.beginPath();g.ellipse(cx,cy+1,s*3,s*.8,0,0,TAU);g.fill();
+  const k=clamp(pos[team]-i);const bleach=bad&&i===n;coral(cx,cy,s*(floor(i/4)?1.05:.9),bleach?'#f4f1ea':FC[(i*3+team)%8],bleach?1:k,i+team)}
+ const nf=Math.round(pos[team]*1.5)+1;for(let i=0;i<nf;i++){const a=T*.4*(R[i]>.5?1:.8)+R[i+20]*TAU,fxp=x+ww*.5+cos(a)*ww*(.18+R[i+40]*.22),fyp=y+hh*.3+sin(a)*hh*(.08+R[i+60]*.1);fish(fxp,fyp,s*.55,FC[(i+team*2)%8],-sin(a)>0?1:-1)}
+ if(good){const p=(T-f.t)/1.6;for(let i=0;i<10;i++){g.globalAlpha=1-p;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.arc(x+ww*(.15+R[i+80]*.7),gy-p*hh*.5-R[i+100]*20,2+R[i+120]*4,0,TAU);g.stroke()}g.globalAlpha=1}
+ if(bad){const p=(T-f.t)/2.2;for(let i=0;i<12;i++){g.globalAlpha=.5*sin(PI*p);g.fillStyle='#4a5a48';g.beginPath();g.arc(x+ww*(R[i+140]+p*.3-.15),y+hh*(.2+R[i+160]*.5),ww*.09,0,TAU);g.fill()}g.globalAlpha=1}
+ g.restore();g.strokeStyle=active?COR:'rgba(255,255,255,.35)';g.lineWidth=active?4:1.5;g.strokeRect(x+1,y+1,ww-2,hh-2);
+ const th=Math.max(26,min(36,hh*.08));g.fillStyle=active?COR:'#0f2e3a';g.fillRect(x,y+hh-th,ww,th);g.font=`700 ${th*.52}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText((active?'YOUR TURN · ':'')+label.toUpperCase()+' · '+n+' / '+LV+' CORALS',x+ww/2,y+hh-th/2)}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a9cbc');gr.addColorStop(1,'#0a3a52');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<7;i++){const bx=w*(i/7)+sin(T*.2+i)*30;g.globalAlpha=.06;g.fillStyle='#fffbe0';g.beginPath();g.moveTo(bx,0);g.lineTo(bx+50,0);g.lineTo(bx+150,h);g.lineTo(bx+60,h);g.fill()}g.globalAlpha=1;
+ if(!RM)for(let i=0;i<30;i++){const f=(R[i]+T*.03*(1+R[i+30]))%1;g.globalAlpha=.5;g.fillStyle='#fff';g.fillRect(R[i+50]*w,h-f*h,2,2)}g.globalAlpha=1;
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.52;aw=w*.45;ay=h*.08;ah=h*.84}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=12;if(n===2&&wide){const ph=(ah-gap)/2;G.teams.forEach((t,i)=>patch(ax,ay+i*(ph+gap),aw,ph,i,t.name,G.cur===i&&G.phase==='q'))}else if(n===2){const pw=(aw-gap)/2;G.teams.forEach((t,i)=>patch(ax+i*(pw+gap),ay,pw,ah,i,t.name,G.cur===i&&G.phase==='q'))}else patch(ax,ay,aw,min(ah,aw*.85),0,'Your reef',false)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
