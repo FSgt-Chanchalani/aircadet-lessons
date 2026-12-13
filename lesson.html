@@ -61,7 +61,8 @@ function render(focusId){const l=L,p=P,ready=l.status==='ready'&&p;
  /* lead: goal and notices */
  const notes=[];if(l.review)notes.push('This lesson may not be 100% accurate. Check it against the official guide and other trusted sources before you teach it.');
  if(!l.official_ig)notes.push('There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.');
- $('#lead').innerHTML=(p?`<p class="goal">${esc(p.goal)}</p>${p.why?`<p class="why">${esc(p.why)}</p>`:''}`:'')+notes.map(n=>`<p class="warn">${n}</p>`).join('');
+ const dated=l.dated==='summer'?`<div class="dated" role="note"><p class="dh">Summer training changes every year</p><p>This lesson comes from an older guide. Course names, lengths, dates, prerequisites and how to apply may be out of date. Check this year's summer training with your Training Officer, or on <a href="https://www.canada.ca/en/department-national-defence/services/cadets-junior-canadian-rangers/cadets/summer-training/courses.html">the official summer courses page</a>, before you teach it.</p></div>`:'';
+ $('#lead').innerHTML=dated+(p?`<p class="goal">${esc(p.goal)}</p>${p.why?`<p class="why">${esc(p.why)}</p>`:''}`:'')+notes.map(n=>`<p class="warn">${n}</p>`).join('');
  let h='';
  if(!p){h+=sec('Not built yet','<p>The plan, presentation and game for this lesson are on the way.</p>'+(l.official_ig?'<p>The official guide is ready now.</p>':''))}
  else{
