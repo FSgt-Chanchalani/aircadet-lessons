@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M207.02 Review Game: Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M207.02, recognize historical aspects of the Royal Canadian Air Cadets. Each team flies its own yellow Harvard trainer along a newsreel film strip from 1941 to today: right answers fly to the next year as the sepia sky turns to colour, wrong answers make the engine sputter.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a newsreel announcer: calm, proud, quick dates.
+   IDEA: the lesson's newsreel through the decades. Each team flies its own Harvard trainer (yellow or red) along a timeline from 1941 to today; every question is the next stop on the film.
+   PICTURE: each team has its own strip of film: sepia sky that turns to colour as the team moves forward in time, a runway with year posts, and the Harvard. A right answer flies the plane to the next year and lights its plate; a wrong one makes the engine sputter and the plane drops back in a puff of smoke.
+   COLOUR and TYPE: sepia browns, film red, Harvard yellow, air force blue. Barlow Condensed for labels and dates, Barlow for questions.
+   LAYOUT: question and answers on the left, the film strips on the right; on a phone the strips sit between them. */
+:root{--bg:#e9dcc0;--card:#fbf6ea;--txt:#2a1d12;--mute:#6a5440;--red:#b3361f;--gold:#e8b030;--edge:#2a1d12}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #cdbb98}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8e2a16}.go:disabled{background:#d8ccb4;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#f1e6cc}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e4d6b8;border:1px solid var(--edge)}
+.seg input:checked+span{background:#f6e2b0}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e4d6b8;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#f1e6cc}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#f6e2b0}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #cdbb98}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#f6e2b0}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8ccb4;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e4d6b8}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#task .dial{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;cursor:default}
+#task .dial>b{font:800 26px "Barlow Condensed",sans-serif;color:var(--red);min-width:3em;text-align:right}
+#task .dial .ctl{grid-column:1 / -1;display:flex;gap:4px}#task .dial .ctl .opt{min-height:38px;padding:4px 10px;border-left:4px solid var(--gold);flex:1;text-align:center}#task .dial .ctl .opt::before{display:none}
+</style></head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M207.02 · Review game</p>
+ <h1>Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)</h1>
+ <p>Your team flies its own Harvard trainer through the decades, from 1941 to today. A right answer <b>flies you to the next year</b>; a wrong one makes the engine sputter and you drop back. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Roll the film</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const SEP='#3a2a1a',RED='#b3361f',YEL='#e8b030',BLUE='#2f4f86',GOLD='#ffcf6a',CREAM='#f3e6c8';
+const sections=[
+ {name:'The Air Cadet Program',k:5,questions:[
+  ['Newsreel, 1941. Where are many of the first cadet squadrons formed?',['In high schools','At summer camps','On air force bases'],'Cadet squadrons were formed in many high schools.',0,'school'],
+  ['The film rolls to the League\'s first squadrons. Which year is it?',['1941','1946','1968'],'The Air Cadet League was formed in 1940 and raised its first squadrons in 1941.',0,'first'],
+  ['The RCAF enrols one group as commissioned officers. Who?',['Air Cadet instructors','Senior cadets','Squadron sponsors'],'From the outset, the RCAF enrolled Air Cadet instructors as commissioned officers.',0,'officers'],
+  ['The war ends. How many squadrons have been raised?',['374','155','332'],'By the end of World War II: 374 squadrons and 29 000 Air Cadets.',0,'374'],
+  ['The King honours the cadets\' war effort. What does King George VI give?',['The title royal','A new uniform','A Dominion Charter'],'King George VI conferred the title royal, creating the Royal Canadian Sea, Army and Air Cadets.',0,'royal'],
+  ['About how many former Sea, Army and Air Cadets served in World War II?',['Nearly 230 000','About 29 000','About 3000'],'Nearly 230 000 former cadets served in His Majesty\'s forces.',0,'230'],
+  ['After the war, quotas cut Canada\'s cadet force to about…',['75 000','230 000','150 000'],'Quotas reduced the cadet force to about 75 000; many squadrons closed.',0,'quota'],
+  ['What made squadrons grow again in the early 1950s?',['The Korean War','Unification','The title royal'],'The Korean War stimulated growth among squadrons in the early 1950s.',0,'korea'],
+  ['1968, unification. Where is the new directorate of cadets set up?',['Ottawa','Halifax','Winnipeg'],'A directorate of cadets was established in Ottawa to set policy for the Sea, Army and Air Cadets.',0,'dir'],
+  ['The Cadet Instructor List (CIL) is later renamed the…',['Cadet Instructor Cadre (CIC)','Cadet Services of Canada','Area Cadet Office'],'The CIL was later redesignated the Cadet Instructor Cadre (CIC).',0,'cic'],
+  ['July 30, 1975: parliament changes one word in the law. Which change?',['"Boys" became "persons"','"Cadets" became "members"','"Squadrons" became "units"'],'Changing boys to persons let girls become members of the Sea, Army and Air Cadets.',0,'girls'],
+  ['A female cadet company formed soon after 1882. What was it called?',['The Daughters of the Regiment','The Highland Cadet Corps','The Royal Flight'],'The Daughters of the Regiment formed after the Highland Cadet Corps at Guelph Grammar School.',0,'daughters']]},
+ {name:'The uniform',k:4,questions:[
+  ['A store of blue cloth sits unused in England. Who was it ordered for?',['The Russian Army','The Royal Navy','The French Army'],'The cloth was ordered for the Russian Army and went unused after the October Revolution.',0,'russia'],
+  ['When is that blue cloth finally used?',['When the RAF forms at the end of World War I','In 1941','After unification in 1968'],'The new Royal Air Force needed uniforms, so the cloth became RAF and original RCAF uniforms.',0,'raf'],
+  ['What does Air Force blue represent?',['The sky above','The sea','The night'],'"Air Force Blue" represents the sky above.',0,'sky'],
+  ['You put on your wedge cap. Where does it sit?',['Right side, one inch above the right eyebrow','Left side, one inch above the left eyebrow','Straight across the forehead'],'Cap, wedge: centred and worn on the right side of the head, one inch above the right eyebrow.',0,'wear'],
+  ['Open cockpit: goggles and leather helmet on. Where is your wedge cap?',['In a pocket, ready for return to base','Under the seat','Worn over the helmet'],'The wedge cap could be stored in a pocket, ready for use on return to base.',0,'pocket'],
+  ['Rain sweeps the airfield. What can the wedge cap do?',['Its sides pull down to cover the ears','It turns into a hood','It is swapped for a beret'],'The sides unhook and pull down over the ears; the front flap tucks under the chin.',0,'rain'],
+  ['The wedge cap started as the field service cap of the…',['Royal Flying Corps','Russian Army','Royal Navy'],'It began with the Royal Flying Corps, just before World War I.',0,'rfc'],
+  ['The very first Air Cadet uniforms were usually…',['Older, out-of-use RCAF uniforms','New green uniforms','Royal Navy uniforms'],'The original Air Cadet uniform was blue: usually older RCAF uniforms.',0,'old']]},
+ {name:'The Air Cadet League',k:5,questions:[
+  ['Stamp the League\'s Dominion Charter. Which date goes on it?',['April 9, 1941','July 30, 1975','February 1, 1968'],'On April 9, 1941, the Air Cadet League was granted a Dominion Charter.',0,'charter'],
+  ['The charter lets the League operate as a…',['Charitable, non-profit corporation','Branch of the RCAF','Government department'],'The charter authorized a charitable, non-profit corporation.',0,'nonprofit'],
+  ['Who is the League\'s partner from the start?',['The Royal Canadian Air Force','The Canadian Armed Forces','The Royal Flying Corps'],'The charter established the League in partnership with the RCAF.',0,'partner'],
+  ['September 1944, peak war strength. How many officers and instructors?',['1750','374','29 000'],'374 squadrons, over 29 000 cadets, 1750 officers and instructors and 2000 civilians.',0,'1750'],
+  ['October 1943 to June 1944: how many Air Cadets graduate into the RCAF?',['Over 3000','About 300','Over 29 000'],'Over 3000 Air Cadets graduated into the wartime RCAF in that brief period.',0,'3000'],
+  ['After the war, the League hits a low point. About how many cadets?',['11 000','75 000','28 000'],'About 11 000 cadets in 155 squadrons.',0,'low'],
+  ['1946: what does the RCAF introduce for senior cadets?',['Flying Scholarship courses','The wedge cap','The green uniform'],'Flying Scholarship courses gave added importance to the movement.',0,'fly'],
+  ['1961: what does the League celebrate?',['Its 20th anniversary','Its 50th anniversary','Its first squadron'],'By its 20th anniversary, over 150 000 Air Cadets had trained, in 332 squadrons.',0,'20th'],
+  ['February 1, 1968: who becomes the League\'s new partner?',['The Canadian Armed Forces','The Royal Flying Corps','The Royal Air Force'],'Unification ended the RCAF partnership and began one with the Canadian Armed Forces.',0,'newp'],
+  ['1972: the League may grow, by stages, to how many Air Cadets?',['28 000','374','150 000'],'Authority was granted in 1972 for an increase by stages to 28 000 Air Cadets.',0,'28k']]},
+ {name:'Stations and discussion',k:3,questions:[
+  ['Your group arrives at a station. How long do you take notes there?',['5 minutes','15 minutes','1 minute'],'Cadets have 5 minutes at each station.',0,'5min'],
+  ['Time is up. Which way do the groups move?',['Clockwise, to the next station','Counter-clockwise','Wherever they like'],'After five minutes, the groups rotate clockwise.',0,'cw'],
+  ['The discussion starts. How does the group sit?',['In a circle, so all can see everyone','In rows facing the front','Back to back'],'Sit the group in a circle, making sure all cadets can be seen by everyone else.',0,'circle'],
+  ['A cadet does not want to answer yet. What may they do?',['Pass','Leave the circle','Answer for someone else'],'Every cadet gets a chance; cadets must also have the option to pass.',0,'pass'],
+  ['You disagree with what another cadet said. What do you disagree with?',['The idea, not the person','The person','Nothing: agree with everyone'],'You can disagree with ideas but not with the person.',0,'disagree'],
+  ['Which kind of question gets a discussion going?',['One that makes you think','A yes or no question','A trick question'],'Ask questions that provoke thought; avoid yes or no questions.',0,'qs']]}
+];
+sections[0].task=()=>({q:'Roll the film in order, oldest first.',order:['First squadrons raised (1941)','The title royal from King George VI','Growth from the Korean War (early 1950s)','Unification of the Canadian Forces (1968)','Girls may join (1975)'],why:'1941, after World War II, the early 1950s, 1968, 1975.'});
+sections[1].task=()=>({q:'Hang the Air Cadet uniforms in order, oldest first.',order:['Older RCAF blue uniforms','Single green uniform (first worn 1976)','Air Force blue again (1994)'],why:'Blue, then green from 1976, then blue again from 1994.'});
+sections[2].task=()=>({q:'Put the League\'s dates in order, oldest first.',order:['Dominion Charter (April 9, 1941)','Peak war strength (September 1944)','Flying Scholarships (1946)','20th anniversary (1961)','New partner: Canadian Armed Forces (1968)','Growth to 28 000 approved (1972)'],why:'1941, 1944, 1946, 1961, 1968, 1972.'});
+sections[3].task=()=>({q:'Put the station activity steps in order.',order:['Divide into three groups','Each group goes to one station','Take notes for 5 minutes','Rotate clockwise to the next station','Rotate through the remaining stations'],why:'The activity instructions from the guide, in order.'});
+sections[0].rounds=[{type:'rapid',make:()=>({q:'True or false? Quick, the film is rolling.',items:[['The Air Cadet League was formed in 1940',true],['The first squadrons were raised in 1945',false],['King George VI gave the title royal',true],['Unification was in 1968',true],['Before 1975, girls could go to summer camp',false],['The Korean War made squadrons shrink',false],['The CIL later became the CIC',true]],secs:25,why:'League formed 1940; first squadrons 1941; unofficial female cadets could not attend summer camp; the Korean War brought growth.'})}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each number to the League fact.',pairs:[['374','Squadrons at peak war strength, 1944'],['1750','Officers and instructors, 1944'],['155','Squadrons at the post-war low'],['332','Squadrons in 1961'],['150 000','Air Cadets trained by 1961']],why:'From Annex C, significant dates in the Air Cadet League.'})}];
+sections[3].rounds=[{type:'rapid',make:()=>({q:'Ground rule or not? True or false, fast.',items:[['Listen respectfully',true],['Interrupt if your idea is better',false],['Only one person speaks at a time',true],['Make fun of ideas you dislike',false],['Try to understand others',true],['Everyone must answer every question',false]],secs:25,why:'Listen respectfully, don\'t interrupt, one at a time, no one\'s ideas made fun of, try to understand others; cadets may pass.'})}];
+/* challenge: set the year counters on the newsreel */
+const YEARS=[['The wedge cap gets its name',1941],['Unification of the Canadian Forces',1968],['First green Air Cadet uniform worn',1976],['Back to Air Force blue',1994]];
+sections[1].rounds=[{type:'custom',make:()=>{const set=YEARS.slice().sort(()=>random()-.5).slice(0,3);
+ return{q:'Set each newsreel counter to the right year, then roll the film.',why:'Wedge cap named in 1941; unification in 1968; green uniform first worn in 1976; back to blue in 1994.',answer:set.map(x=>x[0]+': '+x[1]).join('. ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const val=set.map(()=>1950);const rows=set.map(([t],i)=>{const r=document.createElement('div');r.className='piece dial';r.dataset.n=i+1;const lab=document.createElement('span');lab.textContent=t;const yr=document.createElement('b');const ctl=document.createElement('span');ctl.className='ctl';
+   [[-10,'−10'],[-1,'−1'],[1,'+1'],[10,'+10']].forEach(([d,s])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=s;b.onclick=()=>{val[i]=clamp(val[i]+d,1900,2000);yr.textContent=val[i];moved[i]=1};ctl.appendChild(b)});yr.textContent=val[i];r.append(lab,yr,ctl);return r});
+  const moved=set.map(()=>0);const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Roll the film';
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===val[i]).length;done(ok===set.length,ok/set.length,ok+' of '+set.length+' years right')};box.replaceChildren(...rows,go)}}}}];
+const N=8,STEP=100,YR=['1941','1944','1946','1961','1968','1975','1976','1994','TODAY'];let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' km',scoreName:'Distance',teamNames:['Yellow Harvard','Red Harvard'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function harvard(x,y,s,a,col){g.save();g.translate(x,y);g.rotate(a);g.scale(s/20,s/20);const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
+ P(col,[[-10,-.9],[6,-1.7],[9,-.7],[9,1],[6,1.7],[-10,.7]]);P(col,[[-10,-.9],[-12.2,-5.2],[-9.4,-5.2],[-7,-1]]);P('rgba(0,0,0,.25)',[[-1.5,.8],[5.5,.8],[4.6,2.4],[-2.4,2.4]]);g.fillStyle='#5a7a90';g.fillRect(-.5,-3,5,1.4);g.fillStyle=SEP;g.fillRect(8.6,-.9,.9,1.8);
+ g.fillStyle=BLUE;g.beginPath();g.arc(-5,0,.9,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-5,0,.55,0,TAU);g.fill();g.fillStyle=RED;g.beginPath();g.arc(-5,0,.3,0,TAU);g.fill();g.fillStyle='rgba(40,30,20,.35)';g.beginPath();g.ellipse(9.9,0,.45,3.6+sin(T*40)*.3,0,0,TAU);g.fill();g.restore()}
+const lerpc=(a,b,p)=>{const A=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),B=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return`rgb(${A.map((v,i)=>v+(B[i]-v)*p|0).join(',')})`};
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#d8c4a0');bg.addColorStop(1,'#efe2c6');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,sput=f&&!f.ok&&age<1.8;pos[i]+=(tgt-pos[i])*(1-exp(-dt*(sput?3:1.6)));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],top=floor(tgt+.001)>=N,prog=P/N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the sky turns from sepia to colour as the team flies forward in time */const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,lerpc('#9a8060','#3f7ac8',prog));sk.addColorStop(1,lerpc('#eadcbc','#d8ecf6',prog));g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   /* film edges with sprocket holes, sliding as the film runs */const sh=max(8,H*.07),off=(T*30)%(sh*2);g.fillStyle='#1e160e';g.fillRect(x0,y0,W,sh);g.fillRect(x0,y0+H-sh,W,sh);g.fillStyle='#e9dcc0';for(let k=-1;k<W/(sh*2)+1;k++){const xx=x0+k*sh*2+off;g.fillRect(xx,y0+sh*.3,sh*.8,sh*.4);g.fillRect(xx,y0+H-sh*.7,sh*.8,sh*.4)}
+   const gy=y0+H-sh-H*.12;g.fillStyle=lerpc('#8a7452','#6a9a50',prog);g.fillRect(x0,gy,W,H*.12);g.fillStyle='#6a6a62';g.fillRect(x0,gy,W,H*.03);
+   const sx=k=>x0+W*(.1+.83*k/N);const fs=max(10,min(14,H*.07));
+   for(let k=0;k<=N;k++){const x=sx(k),on=k<=floor(P+.02);g.fillStyle='#4a3a2a';g.fillRect(x-1,gy-H*.12,2,H*.12);const lab=YR[k];g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const pw=g.measureText(lab).width+fs*.7;g.fillStyle=on?GOLD:'#cdbb98';g.fillRect(x-pw/2,gy-H*.12-fs*1.4,pw,fs*1.4);g.fillStyle=SEP;g.textAlign='center';g.textBaseline='middle';g.fillText(lab,x,gy-H*.12-fs*.68)}
+   /* the team's Harvard; a wrong answer makes the engine sputter and the plane drop */const px=mix(sx(0),sx(N),P/N),base=y0+sh+H*.3,dip=sput?sin(age*PI/1.8)*H*.12:0,ok=f&&f.ok&&age<1.4,py=base+dip+sin(T*1.6+i)*H*.02-(ok?sin(age/1.4*PI)*H*.06:0),s=min(H*.28,W*.11);
+   if(sput){for(let k=0;k<5;k++){const a=age-k*.18;if(a<0)continue;g.globalAlpha=clamp(1-a/1.6)*.7;g.fillStyle='#2a2420';g.beginPath();g.arc(px+s*.5-a*s*.6,py-s*.05+a*s*.2-k*2,s*.08+a*s*.12,0,TAU);g.fill()}g.globalAlpha=1}
+   g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(sx(0)-s*.4,base);g.lineTo(px-s*.5,py);g.stroke();g.setLineDash([]);
+   harvard(px,py,s,sput?sin(age*12)*.12:ok?-.12:0,i?'#d8583a':YEL);
+   if(sput){g.globalAlpha=min(1,(1.8-age)*2);const fz=max(13,H*.08);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('ENGINE SPUTTERS').width,lx=x0+W*.66,ly=y0+H*.5;g.fillStyle=SEP;g.fillRect(lx-tw/2-10,ly-fz*.7,tw+20,fz*1.4);g.fillStyle='#ff8a6a';g.fillText('ENGINE SPUTTERS',lx,ly);g.globalAlpha=1}
+   g.restore();g.strokeStyle=act?RED:'rgba(42,29,18,.35)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your Harvard').toUpperCase()+(act?'  ·  YOUR TURN':''),r2='NOW: '+YR[min(N,floor(tgt+.001))];
+   g.textAlign='left';const lw=g.measureText(lab).width,ly0=y0+sh+6;g.fillStyle=act?RED:SEP;g.fillRect(x0+6,ly0,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,ly0+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=SEP;g.fillRect(x0+W-rw-18,ly0,rw+12,ls*1.4);g.fillStyle=GOLD;g.fillText(r2,x0+W-12,ly0+ls*.2);
+   if(top){g.font=`800 ${ls*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tl='TODAY: LANDED',tw2=g.measureText(tl).width;g.fillStyle=SEP;g.fillRect(x0+W*.5-tw2/2-10,y0+H*.5-ls,tw2+20,ls*2);g.fillStyle=GOLD;g.fillText(tl,x0+W*.5,y0+H*.5)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
