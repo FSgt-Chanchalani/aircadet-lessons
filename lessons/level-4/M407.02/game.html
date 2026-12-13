@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M407.02 Review Game: Discuss Year Four Cadet Summer Training Centre (CSTC) Training Opportunities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M407.02, discuss year four Cadet Summer Training Centre (CSTC) training opportunities. Each team boards its own flight at the gate: right answers walk a traveller aboard, wrong ones flip the board to DELAYED, and a full flight takes off.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly gate agent calling a summer flight: quick, clear, upbeat.
+   IDEA: the lesson's departures hall. Each team has its own gate and airliner with eight seats to fill; every question is a boarding call.
+   PICTURE: the view through the gate window: sky, apron and runway, a jet bridge and an airliner in the team's colour. A right answer walks a traveller aboard and lights a boarding lamp; a wrong one flips the board to DELAYED. A full flight pushes back and climbs away.
+   COLOUR and TYPE: terminal navy, signal yellow, sunrise orange and teal. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the gates on the right; on a phone the gates sit between them. */
+:root{--bg:#dfe4ee;--card:#ffffff;--txt:#1a2340;--mute:#5a6280;--red:#d2502a;--gold:#ffc928;--edge:#1a2340}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M407.02 · Review game</p>
+ <h1>Discuss Year Four Cadet Summer Training Centre (CSTC) Training Opportunities</h1>
+ <p>Your team has its own gate and airliner. Each question is a boarding call: a right answer <b>walks a traveller aboard</b>; a wrong one flips the board to DELAYED. Eight seats to fill, then take off. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start boarding</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New flight</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1a2340',ORA='#e8643a',TEAL='#1f8a8a',RED='#d2502a',YEL='#ffc928',INK='#1a2340';
+const sections=[
+ {name:'Areas of interest',k:4,questions:[
+  ['Officiating, coaching and fitness instruction happen at which gate?',['Fitness and Sports','Leadership','Aircrew Survival'],'Fitness and Sports: officiating, fitness instruction, sports leadership, coaching, rules of sports, personal fitness.',0,'fit'],
+  ['Duties of a range assistant are part of…',['Marksmanship','Aviation Technology','Leadership'],'Marksmanship: air rifle marksmanship, techniques, firing positions, range assistant and basic coach duties.',0,'mark'],
+  ['Shelter, fire and signal construction belong to…',['Aircrew Survival','Aerospace','Fitness and Sports'],'Aircrew Survival: field instruction, map and compass, field leadership, fire, shelter and signals, food and water.',0,'surv'],
+  ['Simulations of life in space are part of…',['Aerospace','Aviation','Aviation Technology'],'Aerospace: space science, simulations of life in space, space missions, history of space exploration.',0,'aero'],
+  ['Aircraft fabrication and aircraft maintenance belong to…',['Aviation Technology','Aviation','Aerospace'],'Aviation Technology: aerodrome operations, aircraft fabrication, construction and maintenance.',0,'tech'],
+  ['Air law, air navigation and pilot decision making belong to…',['Aviation','Aviation Technology','Leadership'],'Aviation: pilot training, meteorology, aero engines, navigation, airmanship, principles of flight, air law, flight safety and more.',0,'avn'],
+  ['Team-building, supervision and ceremonial drill belong to…',['Leadership','Marksmanship','Music'],'Leadership: supervision, team-building, instructional techniques, communication, problem solving, ceremonial drill.',0,'lead'],
+  ['Playing in a pipe and drum band is part of…',['Music','Leadership','Fitness and Sports'],'Music has Military Band Musician and Pipe Band Musician.',0,'mus'],
+  ['How old must a staff cadet be?',['At least 16 on 1 January of that year','At least 14','At least 18 on the first day of camp'],'Staff cadets may not be less than 16 years of age as of the first day of January of the year of advanced training.',0,'staff'],
+  ['Are staff cadets employees?',['No: it is advanced training','Yes, full-time employees','Only in August'],'Staff cadets are not employees. Their participation in CSTC summer training is advanced training.',0,'emp']]},
+ {name:'Year four courses',k:4,questions:[
+  ['Which is a six-week course in an area of common interest?',['Air Rifle Marksmanship Instructor','Survival Instructor','Advanced Aerospace'],'Common interest: Fitness and Sports Instructor, Air Rifle Marksmanship Instructor, and the Military Band and Pipe Band Advanced Musician courses.',0,'ci'],
+  ['What is the only three-week course?',['Advanced Aviation','Advanced Aerospace','Survival Instructor'],'The Advanced Aviation course is the only three-week course offered with the completion of Proficiency Level Three.',0,'three'],
+  ['How long is the Power Pilot Scholarship?',['Seven weeks','Three weeks','Six weeks'],'The PPS is a seven-week course of ground and flying training.',0,'pps'],
+  ['Graduates of the Glider Pilot Scholarship receive…',['Glider wings and a glider pilot licence','A private pilot licence','A marksmanship badge'],'Air Cadet Glider wings and a Transport Canada Pilot Licence – Glider.',0,'gps'],
+  ['The PPS prepares cadets for…',['A Transport Canada Private Pilot Licence','A glider licence','A radio licence'],'The PPS qualifies air cadets for a Transport Canada Private Pilot Licence.',0,'ppl'],
+  ['Which course stimulates an interest in airport operations?',['Advanced Aviation Technology – Airport Operations','Advanced Aerospace','Leadership and Ceremonial Instructor'],'Advanced Aviation Technology – Airport Operations.',0,'ops'],
+  ['Which course builds instructional skills in a field setting?',['Survival Instructor','Advanced Aerospace','Fitness and Sports Instructor'],'Survival Instructor: survival skills plus leadership and instructional skills in a survival / field setting.',0,'si'],
+  ['Which course builds leadership skills in a military band setting?',['Military Band – Advanced Musician','Leadership and Ceremonial Instructor','Pipe Band – Advanced Musician'],'Military Band – Advanced Musician.',0,'mb'],
+  ['Who runs PPS training?',['Member flying schools or clubs','The squadron','The summer training centre staff only'],'Member flying schools or clubs of the Air Transport Association of Canada or l’Association québécoise des transporteurs aériens.',0,'clubs']]},
+ {name:'Prerequisites',k:4,questions:[
+  ['By when must you finish Proficiency Level Three?',['June 30 of the year you attend','The application deadline','December 31'],'Successfully complete Proficiency Level Three by June 30 of the year you wish to attend.',0,'june'],
+  ['By the application deadline you must be…',['Undergoing Proficiency Level Three','Finished Proficiency Level Four','A staff cadet'],'Be undergoing Proficiency Level Three training by the application deadline.',0,'dl'],
+  ['Who must recommend you?',['The squadron Commanding Officer','Your flight sergeant','The summer centre'],'You must be recommended by the squadron Commanding Officer.',0,'co'],
+  ['Which form do you complete?',['A Summer Training Application Form','A range card','A fitness log'],'Complete a Summer Training Application Form.',0,'form'],
+  ['Do you need a year three CSTC course to apply for year four?',['No','Yes, always','Only for Survival'],'Cadets do not have to complete a year three CSTC course to apply for year four CSTC courses.',0,'y3'],
+  ['Which is NOT a listed prerequisite?',['Owning your own uniform kit','Parental consent','Being physically fit'],'Prerequisites: Level Three, physically fit, application form, parental consent, CO recommendation.',0,'not'],
+  ['These prerequisites are for all courses except…',['GPS, PPS and the Advanced Musician courses','Survival Instructor','Advanced Aviation'],'For all courses other than the GPS, PPS and Advanced Musician courses.',0,'exc'],
+  ['When should this lesson happen?',['Before the application deadline','After summer training','At the end of the year'],'This EO should be conducted before the summer training application deadline.',0,'when']]}
+];
+sections[1].task=()=>({q:'Order the courses from shortest to longest.',order:['Advanced Aviation (3 weeks)','Survival Instructor (6 weeks)','Power Pilot Scholarship (7 weeks)'],why:'3 weeks, 6 weeks, 7 weeks.'});
+sections[2].task=()=>({q:'Put these in time order.',order:['Undergoing Level Three by the deadline','Level Three done by June 30','Attend summer training'],why:'Apply while in Level Three, finish it by June 30, then attend.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each activity to its gate.',pairs:[['Fire construction','Aircrew Survival'],['Coaching','Fitness and Sports'],['Aircraft maintenance','Aviation Technology'],['Space missions','Aerospace']],why:'Activities from the areas of interest.'})}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each course to its length.',pairs:[['Advanced Aviation','3 weeks'],['Air Rifle Marksmanship Instructor','6 weeks'],['Power Pilot Scholarship','7 weeks']],why:'The only three-week course, a six-week course and the seven-week PPS.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'On your boarding pass? True or false. Go fast.',items:[['Parental consent',true],['Physically fit',true],['A year three CSTC course',false],['CO recommendation',true],['Summer Training Application Form',true],['Being 18 years old',false],['Level Three done by June 30',true]],secs:25,why:'The prerequisites for three- and six-week courses.'})}];
+/* real-time challenge: send each course to its gate */
+const ITEMS=[['Fitness and Sports Instructor',0],['Air Rifle Marksmanship Instructor',0],['Military Band – Advanced Musician',0],['Pipe Band – Advanced Musician',0],['Leadership and Ceremonial Instructor',1],['Survival Instructor',1],['Advanced Aerospace',1],['Airport Operations',1],['Aircraft Maintenance',1]];
+sections[1].rounds.push({type:'custom',make:()=>{const a=ITEMS.filter(x=>!x[1]).sort(()=>random()-.5).slice(0,3),b=ITEMS.filter(x=>x[1]).sort(()=>random()-.5).slice(0,3),set=a.concat(b).sort(()=>random()-.5);
+ return{q:'Send each six-week course to its gate: tap to switch between Common interest and Air cadet.',why:'Common interest: Fitness and Sports, Marksmanship, the two band courses. Air cadet: Leadership and Ceremonial, Survival, Aerospace, Airport Operations, Aircraft Maintenance.',answer:'Common interest: '+a.map(x=>x[0]).join(', ')+'. Air cadet: '+b.map(x=>x[0]).join(', ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1);const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=st[i]===0?1:0;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Close the gates';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':st[i]?'  · Air cadet':'  · Common');b.dataset.n=st[i]<0?'?':st[i]?'A':'C';b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+(st[i]?TEAL:ORA)});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===st[i]).length;done(ok===6,ok/6,ok+' of 6 at the right gate')};box.replaceChildren(...bs,go);draw()}}}});
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' aboard',scoreName:'Boarding',teamNames:['Orange flight','Teal flight'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* a side-view airliner for each gate */
+function jet(x,y,s,c,tilt=0){g.save();g.translate(x,y);g.rotate(tilt);g.scale(s/30,abs(s)/30);const P=(col,p)=>{g.fillStyle=col;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill()};
+ P('#c8ccd6',[[2,0],[10,0],[-2,6.5],[-6,6.5]]);g.fillStyle='#f4f6fa';g.fillRect(-15,-2,30,4.4);P('#f4f6fa',[[15,-2],[18.5,-.6],[19.2,1],[15,2.4]]);P('#f4f6fa',[[-15,-2],[-19,-1.6],[-15,2.4]]);
+ P(c,[[-14,-2],[-18.5,-9],[-15.5,-9],[-10,-2]]);g.fillStyle=c;g.fillRect(-15,.6,30,.9);g.fillStyle=NAVY;for(let i=0;i<11;i++)g.fillRect(-11+i*2.2,-1,1,1);P('#dde1ea',[[4,1],[12,1],[1,6],[-3,6]]);g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#c8d2e4');bg.addColorStop(1,'#eef1f7');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?TEAL:ORA;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,done=floor(P+.001),full=floor(tgt+.001)>=N;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the view through the gate window: sky, apron, runway */const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,i?'#4a86c8':'#3a76c0');sk.addColorStop(.6,'#cfe0f0');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   const ap=y0+H*.66;g.fillStyle='#8a929e';g.fillRect(x0,ap,W,H);g.fillStyle='#fff';for(let k=0;k<12;k++)g.fillRect(x0+W*k/12+((T*20)%(W/12)),ap+H*.12,W*.04,2);
+   /* the airliner faces the terminal on the right; when full, it pushes back and climbs away to the left */const ps=W*.46,ft=full?(f&&f.ok?age:3):0,run=full?min(1.4,ft*.35):0;const px=x0+W*.42-run*run*W*.45,py=ap-ps*.1-max(0,run-.6)*H*.5,door=px+ps*.47;
+   /* the jet bridge from the terminal, with travellers walking aboard */const bx=x0+W,by=py,bh=ps*.1;g.fillStyle='#3a4666';g.fillRect(x0+W*.9,y0,W*.1,ap-y0);if(!full){g.fillStyle='#5a6280';g.fillRect(door,by-bh/2,bx-door,bh);g.fillStyle='#7a84a0';g.fillRect(door,by-bh/2,bx-door,bh*.18)}
+   jet(px,py,full?-ps:ps,col,full?max(0,run-.6)*.35:0);
+   if(!full&&f&&f.ok&&age<1.4){const p=age/1.4,wx=mix(x0+W*.92,door+ps*.03,p),ws=bh*.8;g.fillStyle=col;g.fillRect(wx-ws*.18,by+bh*.4-ws*.75,ws*.36,ws*.5);g.fillStyle='#e7b893';g.beginPath();g.arc(wx,by+bh*.4-ws*.9,ws*.14,0,TAU);g.fill()}
+   /* the boarding lights: one per traveller aboard */const lr=min(W/(N*3.2),H*.045);for(let k=0;k<N;k++){const lx=x0+W*.06+k*lr*3,ly=y0+H*.86;g.fillStyle=k<done?YEL:'rgba(26,35,64,.25)';g.beginPath();g.arc(lx+lr,ly,lr,0,TAU);g.fill()}
+   /* a wrong answer flips the board to DELAYED */if(f&&!f.ok&&age<1.8){g.globalAlpha=min(1,(1.8-age)*2);const fs=max(13,H*.08);g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('DELAYED').width;g.fillStyle=NAVY;g.fillRect(x0+W*.45-tw/2-10,y0+H*.24-fs*.7,tw+20,fs*1.4);g.fillStyle=(T*4%1)<.5?'#ff5a4a':'#d23a3a';g.fillText('DELAYED',x0+W*.45,y0+H*.24);g.globalAlpha=1}
+   g.restore();g.strokeStyle=act?RED:'rgba(26,35,64,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,H*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your flight').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' ABOARD';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?RED:NAVY;g.fillRect(x0+6,y0+6,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=NAVY;g.fillRect(x0+W-rw-18,y0+6,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+W-12,y0+6+fs*.2);
+   if(full){g.font=`800 ${fs*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=NAVY;g.fillText('DEPARTED',x0+W/2,y0+H*.42)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
