@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M307.03 Review Game: Recognize the Partnership Between the Air Cadet League of Canada (ACLC) and DND</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M307.03, recognize the partnership between the Air Cadet League of Canada (ACLC) and DND. Each team builds its own suspension bridge across the river: a right answer lowers a deck section into place from the League's teal tower or DND's red tower, a wrong one drops it into the river, and a finished span fills with cadets crossing.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a site foreman on the radio: short, clear, steady.
+   IDEA: the lesson's bridge site. Each team builds its own span between a teal League tower and a red DND tower; every question is a moment on the site.
+   PICTURE: a river at dusk. A right answer swings a deck section over on the crane and lowers it into place, alternating from each bank until the halves meet; a wrong one drops the section into the river with a splash. A finished span fills with cadets crossing.
+   COLOUR and TYPE: League teal and DND red on steel grey, river blue and warm sand, gold sparks. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the bridges on the right; on a phone the bridges sit between them. */
+:root{--bg:#1b2f45;--card:#ffffff;--txt:#17222e;--mute:#4e5c6a;--teal:#12857b;--red:#c23b2e;--gold:#f2b134;--edge:#17222e}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--teal);box-shadow:0 0 0 1px #c8d2da}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.go{background:var(--teal);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#0c645c}.go:disabled{background:#d6dde2;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef4f3}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(640px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(26px,3.8vw,44px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e4eaee;border:1px solid var(--edge)}
+.seg input:checked+span{background:#dff3f0}.seg input:checked+span::before{background:var(--teal);border-color:var(--teal)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+#tm{height:5px;background:#e4eaee;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef4f3}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(16px,min(1.6vw,2.9vh),23px);border-left:8px solid #5b6b7d}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e4eaee;font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#eef4f3;border-left-color:var(--gold)}
+.opt.ok{background-color:#dff3e4;color:#1f5a2a;border-left-color:#2e7d3a}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f8dcd8;border-left-color:var(--red)}.opt.no::before{background:var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8d2da;font-size:16px}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e4eaee;color:var(--mute);font:700 14px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#eef4f3}#task .piece.in::before{background:var(--gold);color:var(--txt)}
+#task .piece.up{background:#dff3f0}#task .piece.run{outline:3px solid var(--teal);outline-offset:-3px}
+#task .piece.aclc::before{background:var(--teal);color:#fff}#task .piece.dnd::before{background:var(--red);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--teal);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d6dde2;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e4eaee}.res i b{display:block;height:100%;background:var(--teal)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}#task .piece{min-height:44px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M307.03 · Review game</p>
+ <h1>Recognize the Partnership Between the Air Cadet League of Canada (ACLC) and DND</h1>
+ <p>Your team builds its own bridge across the river, from the League's teal tower and DND's red tower. A right answer <b>lowers a deck section into place</b>; a wrong one drops it in the river. Ten sections and the cadets can cross. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the build</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New bridge</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const TEAL='#12857b',TEALL='#5fd0c2',RED='#c23b2e',REDL='#ff8a7a',GOLD='#f2b134',STEEL='#4a5a6c',CAB='#1e2833';
+const sections=[
+ {name:'Three levels',k:3,questions:[
+  ['You climb the League tower floor by floor. What are the three levels of the ACLC?',['National, provincial and local','National, regional and squadron','Federal, city and local'],'The ACLC has three levels: national, provincial and local. Each works with DND at a comparable level.',0,'lv'],
+  ['The national board meets. How many Canadians sit on the board of governors?',['15','12','450'],'The board of governors is 15 Canadians representing all provinces and territories.',0,'gov'],
+  ['The League\'s full-time head office is in…',['Ottawa','Toronto','Winnipeg'],'The board keeps a full-time headquarters in Ottawa. It works closely with NDHQ.',0,'hq'],
+  ['About how many air cadet squadrons are there in Canada?',['About 450','About 45','About 4 500'],'The national office helps supervise and run about 450 air cadet squadrons.',0,'sq'],
+  ['How many provincial committees are there?',['12','10','15'],'There are 12 provincial committees, including Northwest Ontario and the Northern Territories.',0,'pc'],
+  ['A glider and its tow plane land at the field. Who owns them?',['The provincial committee','The local sponsor','The national board'],'Provincial committees own all gliders, tow aircraft, winches and vehicles used for glider training and familiarization flying.',0,'glider'],
+  ['The provincial committee works with which DND unit to help squadrons?',['The Region Cadet Support Unit (RCSU)','The flying club','The squadron supporters'],'Provincial committees work with their Region Cadet Support Unit (RCSU).',0,'rcsu'],
+  ['The Air Force Association of Canada backs your squadron from the start. It is the…',['Sponsor','Supporter','Provincial committee'],'A sponsor may be a club, an association such as the Air Force Association of Canada, or a group of interested people.',0,'afa'],
+  ['Who creates the sponsoring committee?',['The sponsor','DND','The cadets'],'The sponsor is responsible for creating the sponsoring committee.',0,'create'],
+  ['What is the basic unit of the ACLC?',['The sponsoring committee','The board of governors','The RCSU'],'The sponsoring committee is the basic unit of the ACLC.',0,'basic'],
+  ['A local shop gives money now and then, but is not on the sponsoring committee. It is a…',['Supporter','Sponsor','Governor'],'Supporters are organizations and people not part of the sponsoring committee. They usually give donations from time to time.',0,'sup'],
+  ['The squadron needs training aids that DND does not provide. Who provides them?',['The sponsoring committee','The national board','The supporters only'],'The sponsoring committee provides training aids and equipment not provided by DND.',0,'aids'],
+  ['Your summer training application needs input from the squadron side. Who gives it?',['The sponsoring committee','The flying club','The provincial board'],'The sponsoring committee gives input to cadets\' applications for summer training.',0,'input']]},
+ {name:'Role of the ACLC',k:3,questions:[
+  ['Two cranes lift loads that land right on the cadets. Which two ACLC roles affect you directly?',['Choosing scholarship winners and cadets for national courses','Paying CIC officers and writing syllabi','Buying uniforms and building armouries'],'Two roles directly affect cadets: selecting scholarship recipients and selecting cadets for national summer training courses.',0,'two'],
+  ['The Robert and Mary Dale Scholarship rewards…',['School achievements plus being an outstanding air cadet','Only sports results','Only flying hours'],'It is awarded for secondary school achievements combined with outstanding performance as an air cadet.',0,'dale'],
+  ['The Birchall Scholarship adds one more thing to school and air cadets. What?',['Being a community member','Playing in a band','Living near Ottawa'],'The Leonard and Kathleen Birchall Scholarship also looks at outstanding performance as a community member.',0,'birch'],
+  ['What is the deadline to apply for the Dale or Birchall scholarship?',['May 1 of the entrance year','June 30','December 31'],'The application deadline is May 1 of the entrance year.',0,'may'],
+  ['How many times can one cadet receive the Dale scholarship?',['Once','Twice','Every year'],'This award may be received only once by an individual.',0,'once'],
+  ['A Power Pilot Scholarship graduate wants to keep flying at the local club. Which awards help?',['Pilot Training Achievement Awards','Annual Music Awards for Excellence','The Birchall Scholarship'],'Pilot Training Achievement Awards help PPS graduates cover the first costs of continuing to fly.',0,'pta'],
+  ['CAE sponsors one Power Pilot Scholarship. What does that let DND do?',['Send one more cadet each year','Close a squadron','Buy a new glider'],'The recipient is sponsored by CAE, which allows DND to send one more cadet each year.',0,'onemore'],
+  ['The top male and female cadets on the Power Pilot Scholarship each receive…',['$1 000 towards more flight training','A free glider','A trip to Ottawa'],'The Irvin Erb/Virginia Mitchell Awards give each $1 000 towards further flight training.',0,'erb'],
+  ['Who wins an Annual Music Award for Excellence?',['The top musician in pipes and drums, and in military band','Every band member','The loudest drummer'],'It goes to the top musician in each of the pipes and drums and military band categories.',0,'music'],
+  ['You apply for a national course. How do ACLC members select cadets?',['A review board reviews applications and interviews applicants','A random draw','The fastest runner wins'],'Selection takes the form of a review board: members review applications and interview applicants.',0,'rb'],
+  ['Which is a national course the ACLC may select cadets for?',['International Air Cadet Exchange (IACE)','A regular parade night','Level One training'],'Courses include IACE, PPS, GPS, SLC, FSIC, SIC, AASC, AATC–AM, AATC–AO and the Oshkosh Trip.',0,'iace']]},
+ {name:'ACLC responsibilities',k:2,questions:[
+  ['A town wants a new squadron. Who makes the recommendation?',['The ACLC','DND','The cadets'],'The ACLC makes recommendations for the formation or disbandment of squadrons.',0,'form'],
+  ['A squadron needs extra money. Who provides financial support as required?',['The ACLC','The RCSU','The cadets'],'The ACLC provides financial support to squadrons as required.',0,'money'],
+  ['Who supervises squadron sponsoring committees?',['The ACLC','DND','The supporters'],'The ACLC supervises squadron sponsoring committees.',0,'supv'],
+  ['Who looks after the trust accounts set up for awards to outstanding cadets?',['The ACLC','DND','The squadron CO'],'The ACLC administers trust accounts set up for awards to outstanding cadets.',0,'trust'],
+  ['The ACLC oversees the running of squadrons and their committees…',['In cooperation with DND','All on its own','With the flying club'],'The ACLC oversees, in cooperation with DND, the effective operation of squadrons and sponsoring committees.',0,'coop'],
+  ['A volunteer has done great work. Who identifies and provides an award?',['The ACLC','DND','The RCSU'],'The ACLC identifies and provides awards to recognize commendable cadets\' and volunteers\' performances.',0,'vol']]},
+ {name:'DND responsibilities',k:3,questions:[
+  ['Who provides training, pay and allowances for CIC officers?',['DND','The ACLC','The sponsor'],'DND provides training, pay and allowances for Cadet Instructor Cadre (CIC) officers.',0,'cic'],
+  ['Boxes of materiel arrive at the squadron. DND sends them according to…',['The scale of issue','The scholarship list','The supporters\' wishes'],'DND provides materiel to squadrons in accordance with the scale of issue.',0,'scale'],
+  ['Who provides the facilities and staff for cadet summer training centres?',['DND','The ACLC','The provincial committee'],'DND provides facilities and staff for cadet summer training centres (CSTCs).',0,'cstc'],
+  ['The bus pulls up for directed training. Who provides that transportation?',['DND','The supporters','The national board'],'DND provides transportation for directed training.',0,'trans'],
+  ['Who provides the syllabi and training aids for the program?',['DND','The supporters','The flying club'],'DND provides syllabi and training aids.',0,'syl'],
+  ['The squadron needs a reviewing officer for its annual ceremonial review. Who provides one?',['DND','The sponsor','The cadets'],'DND provides officers or appropriate civilians for annual ceremonial reviews.',0,'rev'],
+  ['Who sets the policy for CIC officers, civilian instructors and cadets?',['DND','The ACLC','The sponsoring committee'],'DND is responsible for policy regarding CIC officers, civilian instructors and cadets.',0,'pol'],
+  ['A cadet needs medical care as authorized by regulations. Who provides it?',['DND','The sponsoring committee','The supporters'],'DND provides medical care as authorized by regulations.',0,'med'],
+  ['Who pays the annual funding allocations and training bonuses?',['DND','The supporters','The national board'],'DND provides funds for annual funding allocations (operation and maintenance) and training bonuses.',0,'fund']]}
+];
+sections[0].task=()=>({q:'Lower the League\'s three levels into place, from the largest area to the smallest.',order:['National','Provincial','Local'],why:'National (all of Canada), provincial (12 committees), local (the squadron\'s sponsor, sponsoring committee and supporters).'});
+sections[1].task=()=>({q:'Put the national course selection in order.',order:['A cadet sends an application','Board members review the applications','Board members interview the applicants'],why:'A review board, where members review applications and interview applicants.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each group to what it is or does.',pairs:[['Sponsor','Creates the sponsoring committee'],['Sponsoring committee','Basic unit of the ACLC'],['Supporter','Donations from outside the committee'],['Provincial committee','Owns the gliders'],['National board','15 Canadians']],why:'The three levels of the ACLC and the groups that back a squadron.'})}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each award to who gets it.',pairs:[['Dale Scholarship','School plus air cadet record'],['Birchall Scholarship','School, air cadet and community'],['Pilot Training Achievement','PPS graduates who keep flying'],['Erb/Mitchell Awards','Top power pilots, $1 000'],['Music Awards for Excellence','Top pipes and drums and band musicians']],why:'National scholarships and awards selected by the ACLC.'})}];
+sections[3].rounds=[{type:'rapid',make:()=>({q:'DND\'s job? True or false. Go fast.',items:[['Materiel by the scale of issue',true],['Supervising sponsoring committees',false],['Pay for CIC officers',true],['Trust accounts for cadet awards',false],['Summer training centres and staff',true],['Recommending a new squadron',false],['Liaison with squadrons',true],['Medical care as authorized',true]],secs:25,why:'DND: supervision, materiel, CIC training and pay, funding, transportation, CSTCs, syllabi, medical care, liaison, reviewing officers, policy. The ACLC: squadron recommendations, financial support, committees, trust accounts, awards, selection.'})}];
+/* real-time challenge: the card activity from the lesson, taped to each bank's board */
+const CARDS=[['Recommend forming or disbanding squadrons','ACLC'],['Financial support to squadrons as required','ACLC'],['Supervise sponsoring committees','ACLC'],['Trust accounts for cadet awards','ACLC'],['Awards for cadets and volunteers','ACLC'],['Select cadets for national courses','ACLC'],['Materiel by the scale of issue','DND'],['Training and pay for CIC officers','DND'],['Transportation for directed training','DND'],['Summer training centre facilities and staff','DND'],['Syllabi and training aids','DND'],['Reviewing officers for ceremonial reviews','DND']];
+sections[2].rounds=[{type:'custom',make:()=>{const a=CARDS.filter(c=>c[1]==='ACLC').sort(()=>random()-.5).slice(0,3),d=CARDS.filter(c=>c[1]==='DND').sort(()=>random()-.5).slice(0,3),set=[...a,...d].sort(()=>random()-.5);
+ return{q:'Six cue cards to tape up. Tap each card to send it to the ACLC board or the DND board.',why:'This is the card activity from the lesson: each responsibility belongs to one partner.',answer:set.map(x=>x[0]+' → '+x[1]).join('; ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1),B=['ACLC','DND'];const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=(st[i]+1)%2;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Tape them up';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0];b.dataset.n=st[i]<0?'?':B[st[i]];b.classList.toggle('aclc',st[i]===0);b.classList.toggle('dnd',st[i]===1)});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===B[st[i]]).length;done(ok===6,ok/6,ok+' of 6 cards on the right board')};box.replaceChildren(...bs,go);draw()}}}}];
+const N=10,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-50,taskPts:150,unit:n=>n>0&&n%STEP===0?(n===STEP?'1 section':n/STEP+' sections'):Math.round(n)+' points',scoreName:'Score',teamNames:['Teal crew','Red crew'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function R(c,x,y,a,b){g.fillStyle=c;g.fillRect(x,y,a,b)}function D(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()}
+function L(c,lw,...p){g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
+function cadet(x,y,s,c,ph){const k=s/10,lg=ph===undefined?0:sin(ph)*k*2;L('#1d2433',k*1.4,x,y-k*4,x+lg,y);L('#1d2433',k*1.4,x,y-k*4,x-lg,y);R(c,x-k*1.6,y-k*8.2,k*3.2,k*4.4);D('#e7b893',x,y-k*9.6,k*1.45);R('#1c2c4a',x-k*1.6,y-k*11.2,k*3.2,k*.9)}
+/* slot order: alternate from each bank so the halves meet in the middle */
+const slot=k=>k%2===0?k/2:N-1-floor(k/2);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#1d2a52');bg.addColorStop(.55,'#7a5a8a');bg.addColorStop(1,'#f0a07a');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(let i=0;i<40;i++){const x=(i*97.3)%w,y=(i*53.1)%(h*.4);g.globalAlpha=.25+.25*sin(T+i);R('#fff',x,y,1.5,1.5)}g.globalAlpha=1;
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q';
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,full=floor(tgt+.001)>=N,drop=f&&!f.ok&&age<2;
+   g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#1a2448');sk.addColorStop(1,'#a8708a');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   /* river, banks, towers, cables */
+   const wy=y0+H*.72,dy=y0+H*.56,tL=x0+W*.2,tR=x0+W*.8,top=y0+H*.2,sp=(tR-tL)/N;
+   const wg=g.createLinearGradient(0,wy,0,y0+H);wg.addColorStop(0,'#3d7da3');wg.addColorStop(1,'#163a56');g.fillStyle=wg;g.fillRect(x0,wy,W,H);
+   for(let k=0;k<8;k++){const q=((k*.37+T*.04)%1);g.globalAlpha=.45;R('#cfe6f2',x0+W*q,wy+4+(k%4)*H*.06,W*.04,1.5);g.globalAlpha=1}
+   R('#6a5a44',x0,dy,W*.12,y0+H-dy);R('#6a5a44',x0+W*.88,dy,W*.12,y0+H-dy);
+   const tw=max(4,W*.014);[[tL,TEAL],[tR,RED]].forEach(([x,c])=>{R(c,x-tw*1.6,top,tw,wy-top+H);R(c,x+tw*.6,top,tw,wy-top+H);for(let y=top+H*.08;y<wy;y+=H*.12)R(c,x-tw*1.6,y,tw*3.2,max(2,H*.012));R(c,x-tw*2,top-H*.03,tw*4,H*.035)});
+   const cyc=x=>{const u=(x-tL)/(tR-tL);return top+(dy-top)*.85*4*u*(1-u)};
+   L(CAB,max(1.5,H*.008),x0+W*.02,dy,tL,top);L(CAB,max(1.5,H*.008),tR,top,x0+W*.98,dy);g.strokeStyle=CAB;g.beginPath();for(let k=0;k<=30;k++){const x=mix(tL,tR,k/30);k?g.lineTo(x,cyc(x)):g.moveTo(x,cyc(x))}g.stroke();
+   R('#3d4a58',x0,dy,W*.2,max(3,H*.025));R('#3d4a58',x0+W*.8,dy,W*.2,max(3,H*.025));
+   /* deck sections placed so far */
+   const done=floor(pos[i]+.001),dh=max(3,H*.025);
+   for(let k=0;k<done;k++){const s=slot(k),x=tL+s*sp;L('#c8d2da',1,x+sp/2,cyc(x+sp/2),x+sp/2,dy);R(s<N/2?TEALL:REDL,x+.5,dy-dh*.4,sp-1,dh*1.4);R('#14202e',x+.5,dy+dh,sp-1,max(1,dh*.3))}
+   /* the crane lowers the newest section */
+   if(f&&f.ok&&age<1.4&&done>0){const s=slot(done-1),x=tL+s*sp,yy=mix(y0+H*.05,dy,clamp(age/1.1));L('#222',1,x+sp/2,y0,x+sp/2,yy);R(GOLD,x+.5,yy,sp-1,dh);if(age>1)for(let j=0;j<8;j++){const a=j/8*TAU,r=(age-1)*H*.2;D(GOLD,x+sp/2+cos(a)*r,dy+sin(a)*r*.5,max(1,H*.008))}}
+   /* a wrong answer: the section slips off the hook into the river */
+   if(drop){const s=slot(min(N-1,done)),x=tL+s*sp+sp/2,yy=min(wy,y0+H*.1+age*age*H*.5);if(yy<wy){g.save();g.translate(x,yy);g.rotate(age*2);R('#5b6b7d',-sp/2,-dh/2,sp-1,dh);g.restore()}else{const a=age-Math.sqrt((wy-y0-H*.1)/(H*.5));for(let j=0;j<7;j++){const ang=PI+j/6*PI;D('#cfe6f2',x+cos(ang)*a*H*.25,wy+sin(ang)*a*H*.25,max(1.5,H*.012))}}
+    const fs=max(13,H*.08);g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.globalAlpha=min(1,(2-age)*2);const tw2=g.measureText('SPLASH').width;R('#14202e',x0+W/2-tw2/2-10,y0+H*.36-fs*.7,tw2+20,fs*1.4);g.fillStyle=REDL;g.fillText('SPLASH',x0+W/2,y0+H*.36);g.globalAlpha=1}
+   /* the crews on each bank, cadets crossing once the span is whole */
+   const cs=min(H*.16,W*.05);cadet(x0+W*.06,dy,cs,'#3a4656');cadet(x0+W*.94,dy,cs,'#3a4656');R(TEALL,x0+W*.06-cs*.16,dy-cs*1.12,cs*.32,cs*.09);R(REDL,x0+W*.94-cs*.16,dy-cs*1.12,cs*.32,cs*.09);
+   if(full){for(let k=0;k<5;k++){const q=(T*.08+k/5)%1;cadet(mix(x0+W*.02,x0+W*.98,q),dy,cs*.85,'#2b4f86',T*8+k)}}
+   g.restore();g.strokeStyle=act?GOLD:'rgba(255,255,255,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,H*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your bridge').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' SECTIONS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?GOLD:(i?RED:TEAL);g.fillRect(x0+6,y0+6,lw+12,fs*1.4);g.fillStyle=act?'#14202e':'#fff';g.fillText(lab,x0+12,y0+6+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#14202e';g.fillRect(x0+W-rw-18,y0+6,rw+12,fs*1.4);g.fillStyle=GOLD;g.fillText(r2,x0+W-12,y0+6+fs*.2);
+   if(full){g.font=`800 ${fs*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const t3='BRIDGE OPEN',w3=g.measureText(t3).width;R('#14202e',x0+W/2-w3/2-10,y0+H*.36-fs,w3+20,fs*2);g.fillStyle=GOLD;g.fillText(t3,x0+W/2,y0+H*.36)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
