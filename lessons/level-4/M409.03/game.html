@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.03 Review Game: Describe Learner Needs</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M409.03, describe learner needs. Each team is the dispatcher of its own model railway line: every right answer sends the team's train on to the next station and fills a wagon; a wrong answer throws the signal to red and rolls the train back. Solo or two teams, pass and steal, a couple-the-wagons challenge, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a railway dispatcher at the control desk: short calls, clear, steady.
+   IDEA: the lesson's model railway. Each team dispatches its own train down its own line of eight stations; every question is a passenger, a wagon or a signal on the layout.
+   PICTURE: a side view of a railway line across a cream and green layout. A right answer gives a green signal, the train steams to the next station and a wagon fills with cargo; a wrong one throws the signal to red and the train rolls back. The last station sets off a whistle of steam.
+   COLOUR and TYPE: signal red, locomotive blue, orange and green, brass and cream. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left as destination boards, the lines on the right; on a phone the lines sit between them. */
+:root{--bg:#16233a;--card:#fbf6ea;--txt:#1d2230;--mute:#5a5f6a;--red:#c8262b;--gold:#d9a53a;--edge:#1d2230;--blue:#2a62b8}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--red)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#9a1a20}.go:disabled{background:#ddd6c8;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#efe6d0}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(30px,4.4vw,52px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e8e0cc;border:1px solid var(--edge)}
+.seg input:checked+span{background:#f6dcd6}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e8e0cc;margin-top:12px}#tm b{display:block;height:100%;background:var(--red);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#efe6d0}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+/* answers are destination boards: dark plate, amber letters */
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:#1d2230;color:#ffd45a;font:600 clamp(17px,min(1.7vw,3vh),24px)/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;border-left:8px solid var(--red)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#fbf6ea;color:#1d2230;font:700 16px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background:#2c3448}
+.opt.ok{background:#1f6a3a;color:#fff;border-left-color:#4bea7a}.opt.ok::before{background:#4bea7a}
+.opt.no{background:#7a1a1e;color:#fff}.opt.no::before{background:var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #cfc4a8}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#f6e8c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#f0dca8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#ddd6c8;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e8b4a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e8e0cc}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M409.03 · Review game</p>
+ <h1>Describe Learner Needs</h1>
+ <p>You are the dispatcher of your own railway line. Each question is a passenger, a wagon or a signal: the right call <b>sends your train to the next station</b> and fills a wagon; a wrong call throws the signal to red and your train rolls back. Eight stations to the end of the line. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Clear the line</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New run</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1d2230',RED='#c8262b',BRASS='#d9a53a',VIS='#2a62b8',AUD='#e07a1f',KIN='#2e8b4a',CREAM='#efe4c8';const CARGO=['#c9a66b','#9ac0e8','#f0b860','#a0c8a0','#e8a0a0','#c8b0e0','#e8d060','#8ad0c8'];
+const sections=[
+ {name:'Making learning stick',k:4,questions:[
+  ['A passenger on the platform asks: "Why do I need this trip?" Deciding why and if material is needed is called…',['Relevant','Retention','Processing time'],'Relevant: deciding why and if the material is necessary to know. Then the learner decides whether to commit it to memory.',0,'rel'],
+  ['You are loading the first lesson. Einstein said make it as simple as possible, but not simpler. So you…',['Teach to the cadets’ level: less is more','Load every fact you know','Make it as hard as you can'],'Teach to the level of the cadets. The level of difficulty decides whether they engage. Less is more with new material.',0,'less'],
+  ['The train stops at three stations to make learning meaningful. Which set is right?',['Reflect, relate, apply','Read, hear, see','Watch, wait, leave'],'Meaningful learning: reflect on prior knowledge, relate to real-life experiences, apply knowledge in future experiences.',0,'mean'],
+  ['Retention means…',['Remembering material after it is presented','Paying attention for 15 minutes','Choosing a learning style'],'Retention is the ability to remember material after it is presented.',0,'retdef'],
+  ['How do you fill the retention wagons faster?',['Repeat the information','Say it only once','Go faster'],'The more information is repeated, the better the retention.',0,'repeat'],
+  ['Which wagon holds the most? Learners retain 90% of what they…',['Say and do','Read','Hear'],'10% read, 26% hear, 30% see, 50% see and hear, 70% say, 90% say and do.',0,'ninety'],
+  ['A cadet is 12. About how long is their attention span?',['About 12 minutes','About 30 minutes','About 2 minutes'],'Attention span is about one minute per year of age, to a maximum of 15.',0,'span'],
+  ['Words, facts and places go to which memory shed?',['Semantic memory','Procedural memory','Automatic memory'],'Semantic: words, facts and places. Episodic: location. Automatic: involuntary response. Procedural: sensory, body.',0,'sem'],
+  ['Processing time lets the train move from working memory to…',['Long-term memory','The next lesson','Short sessions'],'Processing time ("thinking about thinking") moves learning from working memory to long-term memory.',0,'proc'],
+  ['What makes a memory stronger?',['Strong emotions connected to the experience','Sitting still','Reading it once'],'Emotions greatly influence learning: the stronger the emotions, the stronger the memory.',0,'emo']]},
+ {name:'Developmental periods',k:4,questions:[
+  ['A 13-year-old boards. Which line are they on?',['DP 1, experience-based','DP 2, developmental','DP 3, competency'],'DP 1 Experience-Based is 12–14 years.',0,'age1'],
+  ['A 16-year-old boards. Which line?',['DP 2, developmental','DP 1, experience-based','DP 3, competency'],'DP 2 Developmental is 15–16 years.',0,'age2'],
+  ['You start an activity with a DP 1 group. When should it end?',['In that same lesson','Over two to three lessons','Over four or more lessons'],'DP 1: activities in a lesson should end in that same lesson.',0,'len1'],
+  ['A DP 2 project can run for…',['Two to three lessons','One lesson only','A whole year'],'DP 2: activities started in a lesson may extend over two to three lessons.',0,'len2'],
+  ['Your DP 1 passengers need…',['Close supervision','No structure at all','Abstract goals'],'DP 1 cadets require close supervision, concrete and real material, and interaction and activity.',0,'dp1sup'],
+  ['A DP 2 cadet asks: "How do I fit in?" This shows they are…',['Thinking about fairness and their place','In DP 1','Not interested'],'DP 2 cadets are concerned with fairness and ask "how do I fit in?" and "how does this affect me?"',0,'fit'],
+  ['DP 2 cadets are moving from…',['Concrete to abstract','Abstract to concrete','Play to sleep'],'DP 2 is a transition period: from understanding the concrete to understanding the abstract.',0,'abs'],
+  ['Which is needed in every DP?',['Active and interactive lessons','Lots of choice','Abstract goals'],'Active and interactive lessons are emphasized in all three DPs.',0,'active'],
+  ['How much choice do DP 1 cadets get in an activity?',['Minimal','Much','None ever'],'Provide choice: minimal for DP 1, some for DP 2, much for DP 3.',0,'choice'],
+  ['"Lots of play" and "short learning sessions" fit which line?',['DP 1','DP 2','DP 3'],'Attachment L: lots of play and short sessions are DP 1 activities.',0,'play']]},
+ {name:'Learning styles',k:4,questions:[
+  ['A cadet thinks in pictures and enjoys visual aids. Which train?',['Visual','Auditory','Kinaesthetic'],'Visual learners are readers and observers who learn through seeing and think in pictures.',0,'vis'],
+  ['A cadet works well in a loud room and asks questions to check. Which train?',['Auditory','Visual','Kinaesthetic'],'Auditory learners are listeners and talkers, good in louder places, and ask questions to confirm learning.',0,'aud'],
+  ['A cadet learns through moving, touching and doing. Which train?',['Kinaesthetic','Visual','Auditory'],'Kinaesthetic learners are doers who process information through their muscles.',0,'kin'],
+  ['Most people learn best by…',['Seeing','Hearing','Touching'],'Most of the population are visual learners (about 48% on the information sheet).',0,'most'],
+  ['Your class has all three styles. How do you plan?',['Give chances for all three styles','Teach only to visual learners','Let each cadet teach themselves'],'No style is completely independent. Give multiple opportunities for all three styles.',0,'all'],
+  ['Asking directions, a kinaesthetic learner prefers…',['Someone to take them the first time','A written map','Spoken instructions'],'Visual: a map. Auditory: spoken instructions. Kinaesthetic: someone takes them the first time.',0,'dir'],
+  ['You read folding steps aloud and cadets fold with no questions. Which style is that?',['Auditory','Visual','Kinaesthetic'],'Listening to directions and doing them as they are said is the auditory activity (the paper boat).',0,'boat'],
+  ['You fold a box in silence while cadets watch and copy. Which style?',['Kinaesthetic','Auditory','Visual'],'Watching the instructor and performing without words is the kinaesthetic activity (the triangular box).',0,'tri'],
+  ['A tip for auditory learners is…',['Use rhymes, mnemonics and acronyms','Avoid all talking','Use only posters'],'Auditory tips: discussion, rhymes, mnemonics and acronyms, repeat things back.',0,'tipa'],
+  ['A tip for visual learners is…',['Keep visual aids in view long enough','Change pitch and tone','Let them get up and move'],'Visual tips: keep visual aids in view, write out directions, sit where they can see.',0,'tipv']]}
+];
+sections[0].task=()=>({q:'Load the wagons in order: least retained to most retained.',order:['What they read','What they hear','What they see and hear','What they say and do'],why:'10% read, 26% hear, 50% see and hear, 90% say and do.'});
+sections[1].task=()=>({q:'Put the lines in order, youngest first.',order:['DP 1 Experience-Based','DP 2 Developmental','DP 3 Competency'],why:'DP 1 is 12–14, DP 2 is 15–16, DP 3 is 17–18.'});
+sections[2].task=()=>({q:'Put the survey activity in order.',order:['Answer the survey questions','Total your V, A and K','Move to your learning style group'],why:'Answer, total each letter, then move to your group.'});
+sections[0].rounds=[{type:'rapid',make:()=>({q:'True or false? Call it fast.',items:[['Learners retain 10% of what they read',true],['Learners retain 90% of what they hear',false],['Episodic memory is about location',true],['Attention span keeps growing past age 15',false],['Repetition improves retention',true],['Procedural memory is sensory, body-kinaesthetic',true],['Processing time is wasted time',false]],secs:25,why:'Retention, memory types, attention span and processing time.'})}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each planning area to DP 1.',pairs:[['Active and interactive','Yes'],['Structured','Very'],['Provide choice','Minimal'],['Goals','Clear and concrete']],why:'DP 1 needs: active, very structured, minimal choice, clear and concrete goals.'})}];
+/* real-time challenge: couple each tip wagon to the right train */
+const TIPS=[['Write out directions','Visual'],['Sit where they can see clearly','Visual'],['Use posters, pictures and models','Visual'],['Provide discussion','Auditory'],['Have cadets repeat things back','Auditory'],['Read written material aloud','Auditory'],['Use hands-on activities','Kinaesthetic'],['Provide space to move around','Kinaesthetic'],['Use real items in context','Kinaesthetic']];
+const ST3=['Visual','Auditory','Kinaesthetic'],SC=[VIS,AUD,KIN];
+sections[2].rounds=[{type:'custom',make:()=>{const set=ST3.flatMap(s=>TIPS.filter(x=>x[1]===s).sort(()=>random()-.5).slice(0,2)).sort(()=>random()-.5);
+ return{q:'Six tip wagons wait in the yard. Tap each one to couple it to its train.',why:'Visual: see it and read it. Auditory: hear it and say it. Kinaesthetic: move and handle it.',answer:set.map(x=>x[0]+' → '+x[1]).join('; ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1);const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=(st[i]+1)%3;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Couple and depart';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':'  → '+ST3[st[i]]);b.dataset.n=st[i]<0?'?':['V','A','K'][st[i]];b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+SC[st[i]]});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===ST3[st[i]]).length;done(ok===6,ok/6,ok+' of 6 on the right train')};box.replaceChildren(...bs,go);draw()}}}},
+ {type:'match',make:()=>({q:'Match each learner to how they learn.',pairs:[['Visual','Thinks in pictures'],['Auditory','Processes through the ears'],['Kinaesthetic','Processes through the muscles']],why:'From the Learning Styles Information Sheet.'})}];
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>n>0&&n%STEP===0?(n===STEP?'1 station':n/STEP+' stations'):Math.round(n)+' points',scoreName:'Line',teamNames:['Blue line','Green line'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function R(c,x,y,a,b){g.fillStyle=c;g.fillRect(x,y,a,b)}function D(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()}
+function wheel(x,y,r,ph){D(INK,x,y,r);g.strokeStyle='#c9ced6';g.lineWidth=max(1,r*.2);g.beginPath();g.moveTo(x,y);g.lineTo(x+cos(ph)*r*.8,y+sin(ph)*r*.8);g.stroke()}
+/* a loco facing right at x (front), rail y, unit u */
+function loco(x,y,u,c,ph,steam){if(steam)for(let i=0;i<5;i++){const f=(T*.8+i/5)%1;g.globalAlpha=.5*(1-f)*steam;D('#f6f6f6',x-f*7*u,y-10.2*u-f*5*u,(.7+f*2)*u)}g.globalAlpha=1;
+ R(c,x-7*u,y-6.4*u,8.6*u,4*u);D(c,x+1.4*u,y-4.4*u,2*u);R(INK,x-11*u,y-2.8*u,14.2*u,u);R(c,x-11.4*u,y-10*u,4.8*u,7.4*u);R(INK,x-12*u,y-10.9*u,6*u,u);R('#ffe9a8',x-10.4*u,y-9*u,2.8*u,2.4*u);R(INK,x-.6*u,y-9.8*u,1.6*u,3.6*u);D(BRASS,x-3.6*u,y-6.8*u,.9*u);
+ g.fillStyle=INK;g.beginPath();g.moveTo(x+2.6*u,y-2.2*u);g.lineTo(x+4.6*u,y-.3*u);g.lineTo(x+2.6*u,y-.3*u);g.fill();wheel(x-9*u,y-1.3*u,1.3*u,ph);wheel(x-4.6*u,y-1.9*u,1.9*u,ph);wheel(x-.4*u,y-1.9*u,1.9*u,ph+.6)}
+function wagon(x,y,u,c,load,lc,ph){if(load>0)R(lc,x-3.2*u,y-6.6*u-load*3*u,6.4*u,load*3*u+1);R(c,x-3.6*u,y-6.6*u,7.2*u,4*u);R(INK,x-3.9*u,y-2.8*u,7.8*u,.8*u);wheel(x-2.2*u,y-1.3*u,1.2*u,ph);wheel(x+2.2*u,y-1.3*u,1.2*u,ph)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#16233a');bg.addColorStop(.7,'#2a3d5a');bg.addColorStop(1,'#4a5a6a');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(let i=0;i<6;i++){const x=((i*211+T*8)%(w+200))-100,y=h*(.08+.06*(i%3));g.globalAlpha=.12;D('#fff',x,y,40);D('#fff',x+40,y+8,30);D('#fff',x-36,y+10,26)}g.globalAlpha=1;
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const old=pos[i];pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.8));const moving=abs(tgt-pos[i])>.01,act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?KIN:VIS;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,done=floor(tgt+.001),full=done>=N,bad=f&&!f.ok&&age<2;
+   g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#8cc4e8');sk.addColorStop(.7,'#e8eef0');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   /* hills and the layout's green baize */const gy=y0+H*.78;g.fillStyle='#9ab890';g.beginPath();g.moveTo(x0,gy);for(let k=0;k<=20;k++)g.lineTo(x0+W*k/20,gy-H*(.12+.06*sin(k*1.3+i)));g.lineTo(x0+W,gy);g.fill();R('#7aa060',x0,gy,W,H-(gy-y0));
+   /* the line with eight stations */const u=min(H/26,W/(N*14)),sx=k=>x0+W*.12+(W*.82)*k/N;
+   for(let x=x0;x<x0+W;x+=u*2.4)R('#6b4a2e',x,gy-.35*u,u*1.3,u*.9);R('#6a707c',x0,gy-.8*u,W,u*.45);
+   for(let k=1;k<=N;k++){const px=sx(k),reached=k<=done;R(reached?'#b9ab8c':'#a8a090',px-5*u,gy-2.4*u,10*u,2*u);R(reached?(i?KIN:VIS):'#7a7a80',px-.25*u,gy-9*u,.5*u,6.6*u);g.fillStyle=reached?(i?KIN:VIS):'#5a5f6a';g.fillRect(px-2.4*u,gy-11.6*u,4.8*u,2.6*u);
+    g.font=`700 ${max(10,u*2)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(String(k),px,gy-10.2*u)}
+   /* the signal ahead of the train */const nx=sx(min(N,floor(P)+1))-6*u;if(!full){g.strokeStyle=INK;g.lineWidth=max(1,u*.4);g.beginPath();g.moveTo(nx,gy);g.lineTo(nx,gy-12*u);g.stroke();R(INK,nx-u,gy-16*u,2*u,4.4*u);D(bad?RED:'#4a2020',nx,gy-14.8*u,.7*u);D(bad?'#183a22':'#4bea7a',nx,gy-12.9*u,.7*u)}
+   /* the train: wagons fill as stations are reached */const tx=mix(x0+W*.12,sx(N),P/N)+ (bad?sin(T*30)*u*.3:0),ph=tx/(1.9*u);const nw=3;
+   for(let k=0;k<nw;k++){const ld=clamp(P/N*nw-k);wagon(tx-16*u-k*8.2*u,gy,u,'#5a6070',ld,CARGO[(k+i*3)%8],ph)}loco(tx,gy,u,col,ph,moving||act?1:.4);
+   if(f&&f.ok&&age<1.4){g.globalAlpha=1-age/1.4;g.font=`800 ${max(12,u*2.6)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=KIN;g.fillText('GREEN SIGNAL',tx-4*u,gy-17*u-age*10);g.globalAlpha=1}
+   if(bad){g.globalAlpha=min(1,(2-age)*2);const fs=max(13,H*.08);g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw2=g.measureText('RED SIGNAL').width;R(INK,x0+W/2-tw2/2-10,y0+H*.36-fs*.7,tw2+20,fs*1.4);g.fillStyle='#ff5a5a';g.fillText('RED SIGNAL',x0+W/2,y0+H*.36);g.globalAlpha=1}
+   if(full){for(let k=0;k<6;k++){const c=(T*.5+k/6)%1;g.globalAlpha=.6*(1-c);D('#fff',sx(N)+c*W*.06,gy-12*u-c*H*.3,(1+c*4)*u)}g.globalAlpha=1;const fs=max(14,H*.1);g.font=`800 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=RED;g.fillText('END OF THE LINE',x0+W/2,y0+H*.32)}
+   g.restore();g.strokeStyle=act?'#ffd45a':'rgba(255,255,255,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,H*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your line').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,done)+' / '+N+' STATIONS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?'#ffd45a':col;g.fillRect(x0+6,y0+6,lw+12,fs*1.4);g.fillStyle=act?INK:'#fff';g.fillText(lab,x0+12,y0+6+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=INK;g.fillRect(x0+W-rw-18,y0+6,rw+12,fs*1.4);g.fillStyle='#ffd45a';g.fillText(r2,x0+W-12,y0+6+fs*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
