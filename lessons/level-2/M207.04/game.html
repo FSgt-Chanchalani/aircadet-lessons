@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M207.04 Review Game: Identify Year Two CSTC Training Opportunities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M207.04, identify year two CSTC training opportunities. Each team sails its own lake ferry from island to island: right answers reach the next island and light its lantern, wrong ones meet rough water that pushes the ferry back, and calling at all eight islands lights the harbour.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a ferry deckhand calling the stops: quick, clear, friendly.
+   IDEA: the lesson's lake archipelago. Each team sails its own ferry past eight islands; every question is a moment on board, at an island or at the boarding gate.
+   PICTURE: a summer lake with a far shore. A right answer sails the ferry to the next island, where a flag goes up and a lantern lights; a wrong one sends rough water that pushes the ferry back. All eight islands turn the sky to sunset and lanterns rise.
+   COLOUR and TYPE: lake blue, ferry red, cream, sunflower yellow and pine green. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the ferry lanes on the right; on a phone the lanes sit between them. */
+:root{--bg:#10283c;--card:#fbf6ea;--txt:#12283a;--mute:#4d5f6e;--red:#b8301f;--gold:#f2b632;--edge:#12283a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c9d4dc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8a2216}.go:disabled{background:#d6dde2;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef3f5}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#dde6ec;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fde7c2}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#dde6ec;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef3f5}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fde7c2}
+.opt.ok{background-color:#e0f4d0;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f6d2cc}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c9d4dc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fde7c2}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#fbd9a0}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d6dde2;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#dde6ec}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M207.04 · Review game</p>
+ <h1>Identify Year Two CSTC Training Opportunities</h1>
+ <p>Your team sails its own ferry across the lake. Each question is a moment on board: a right answer <b>sails you to the next island</b> and lights its lantern; a wrong one hits rough water and pushes you back. Call at all eight islands. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Cast off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New voyage</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const RED='#c8382a',NAVY='#14324a',YEL='#f2b632',CREAM='#fbf6ea',TEAL='#1f8a8a',GRASS='#5d9a48',SAND='#e6d3a3',PINE='#2f5f3e';
+const sections=[
+ {name:'Specialty areas',k:4,questions:[
+  ['The ferry docks at an island with a sports field. A cadet asks what they will learn there. You say…',['Rules of sports and personal fitness','Fire and shelter building','Aircraft maintenance'],'Fitness and Sports: the rules and regulations of sports, and personal fitness.',0,'fit'],
+  ['A cadet on deck wants to act as a range assistant. Which island do you point to?',['Marksmanship','Leadership','Aviation'],'Marksmanship: acting as a range assistant and carrying out basic marksmanship coaching duties.',0,'mark'],
+  ['Someone wants to practise public speaking and ceremonial drill. Which island?',['Leadership','Music','Aerospace'],'Leadership: leadership, public speaking, problem solving and ceremonial drill.',0,'lead'],
+  ['You hear bagpipes from an island. Which specialty is that?',['Music: Pipe and Drum Musician','Music: Military Musician','Fitness and Sports'],'Pipe and Drum Musician: music theory, ensemble playing, a pipe and drum band and your own music skills.',0,'pipe'],
+  ['A cadet loves weather and aero engines. Steer the ferry to…',['Aviation','Aviation Technology','Aircrew Survival'],'Aviation: meteorology, aero engines, air navigation and airmanship.',0,'avn'],
+  ['On this island cadets fabricate, construct and maintain aircraft. Which one?',['Aviation Technology','Aviation','Aerospace'],'Aviation Technology: aircraft fabrication, construction and maintenance.',0,'tech'],
+  ['Space science and project management. Which island?',['Aerospace','Aviation','Leadership'],'Aerospace: the theoretical and practical principles of space science, and the principles of project management.',0,'aero'],
+  ['Smoke rises from three fires on a beach. Which specialty builds fire, shelter and signals?',['Aircrew Survival','Marksmanship','Fitness and Sports'],'Aircrew Survival: fire, shelter and signal construction, and food and water collection.',0,'surv'],
+  ['A cadet asks which music streams teach music theory. You answer…',['Both Military and Pipe and Drum Musician','Only Pipe and Drum Musician','Neither'],'Both music streams cover music theory, ensemble playing and individual music skills.',0,'theory']]},
+ {name:'Year two courses',k:4,questions:[
+  ['A cadet reads the pier board. How many three-week courses are there in year two?',['Eight','Three','Five'],'Eight: three common courses and five air cadet courses.',0,'eight'],
+  ['Which two music courses can a year two cadet pick?',['Military Band and Pipe and Drum Basic Musician','Intermediate Military Band and Intermediate Pipe Band','Basic Leadership and Basic Aviation'],'Military Band – Basic Musician and Pipe and Drum Musician – Basic Pipe and Drum.',0,'music'],
+  ['A cadet wants to learn aviation history and basic airmanship. Which course?',['Basic Aviation','Basic Aerospace','Basic Survival'],'Basic Aviation: civilian, military and Air Cadet aviation opportunities, aviation history and basic airmanship.',0,'bav'],
+  ['Which course has an emerging leader complete a leadership assignment, plus drill and ceremonial?',['Basic Leadership','Basic Fitness and Sports','Basic Aviation Technology'],'Basic Leadership builds the skills for a leadership assignment in a peer and small group setting, plus drill and ceremonial.',0,'blead'],
+  ['A cadet wants to apply the basic survival pattern. Which course?',['Basic Survival','Basic Aerospace','Basic Leadership'],'Basic Survival: fire, shelter and signal construction, and food and water collection, with lots of practice.',0,'bsurv'],
+  ['Which course covers aircraft fabrication, construction and maintenance?',['Basic Aviation Technology','Basic Aviation','Basic Aerospace'],'Basic Aviation Technology: aircraft fabrication, construction and maintenance, with lots of hands-on practice.',0,'btech'],
+  ['Which course teaches aerospace science and project management?',['Basic Aerospace','Basic Aviation','Basic Survival'],'Basic Aerospace: theoretical and practical principles of aerospace science, and the principles of project management.',0,'baero'],
+  ['Which is a common course, not an air cadet course?',['Basic Fitness and Sports','Basic Survival','Basic Aviation'],'Common courses: Basic Fitness and Sports, Military Band – Basic Musician, Pipe and Drum – Basic Pipe and Drum.',0,'common']]},
+ {name:'Prerequisites',k:3,questions:[
+  ['The ticket booth checks your ticket. By when must Level Two be done?',['June 30 of the year you attend','The application deadline','December 31'],'Successfully complete Proficiency Level Two by June 30 of the year you wish to attend.',0,'june'],
+  ['By the application deadline you must be…',['Undergoing Proficiency Level Two','Finished Proficiency Level Three','At a summer course'],'Be undergoing Proficiency Level Two training by the application deadline.',0,'dl'],
+  ['Which form must you complete?',['A CF 51, including the medical portion','A range card','A flight log'],'Complete a CF 51, including the medical portion.',0,'cf'],
+  ['Who must recommend you before you board?',['The squadron Commanding Officer','Your best friend','The ferry captain'],'You must be recommended by the squadron Commanding Officer.',0,'co'],
+  ['Do you need General Training before your first three-week course?',['No','Yes, always','Only for music'],'Cadets do NOT have to complete General Training (GT) to apply for their first three-week course.',0,'gt'],
+  ['Which is NOT on the prerequisite list?',['Owning a boat','Parental consent','Being physically fit'],'Prerequisites: Level Two, physically fit, CF 51 with medical, parental consent, CO recommendation.',0,'not']]}
+];
+sections[2].task=()=>({q:'Put these in time order.',order:['Undergoing Level Two by the deadline','Level Two done by June 30','Attend summer training'],why:'Apply while in Level Two, finish it by June 30, then attend.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each activity to its island.',pairs:[['Rules of sports','Fitness and Sports'],['Range assistant','Marksmanship'],['Public speaking','Leadership'],['Signal construction','Aircrew Survival'],['Air navigation','Aviation']],why:'Activities from the specialty areas.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'A year two three-week course? True or false. Go fast.',items:[['Basic Survival',true],['Basic Aerospace',true],['Advanced Aviation',false],['Basic Fitness and Sports',true],['Basic Aviation Technology',true],['Glider Pilot Scholarship',false],['Basic Leadership',true],['Basic Aviation',true]],secs:25,why:'The eight: Basic Fitness and Sports, Military Band – Basic Musician, Pipe and Drum – Basic, Basic Leadership, Basic Aviation, Basic Aerospace, Basic Aviation Technology, Basic Survival.'})}];
+/* real-time challenge: check tickets at the boarding gate */
+const PAX=[['Has every item on the list',1],['Has never done General Training',1],['First summer course ever',1],['No parental consent',0],['CF 51 without the medical portion',0],['Not recommended by the CO',0],['Level Two not done by June 30',0],['Not in Level Two by the deadline',0]];
+sections[2].rounds=[{type:'custom',make:()=>{const yes=PAX.filter(p=>p[1]).sort(()=>random()-.5).slice(0,2),no=PAX.filter(p=>!p[1]).sort(()=>random()-.5).slice(0,4),set=[...yes,...no].sort(()=>random()-.5);
+ return{q:'Six cadets at the boarding gate. Tap each one: Board or Hold. Then cast off.',why:'Only cadets who meet every prerequisite board. General Training is not needed for a first three-week course.',answer:set.map(x=>x[0]+' → '+(x[1]?'Board':'Hold')).join('; ')+'.',stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=set.map(()=>-1);const bs=set.map(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=st[i]===1?0:1;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Cast off';go.style.gridColumn='1 / -1';
+  const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':st[i]?'  → Board':'  → Hold');b.dataset.n=st[i]<0?'?':st[i]?'B':'H';b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+(st[i]?'#2e8a3e':RED)});go.disabled=st.some(v=>v<0)};
+  go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===st[i]).length;done(ok===6,ok/6,ok+' of 6 checked right')};box.replaceChildren(...bs,go);draw()}}}}];
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>n>0&&n%STEP===0?(n===STEP?'1 island':n/STEP+' islands'):Math.round(n)+' points',scoreName:'Score',teamNames:['Red ferry','Teal ferry'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function R(c,x,y,a,b){g.fillStyle=c;g.fillRect(x,y,a,b)}function D(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()}
+function P(c,p){g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()}
+function ferry(x,y,s,c,go,dir){g.save();g.translate(x,y+sin(T*1.6+x*.01)*s*.3);g.rotate(sin(T*1.1)*.015);g.scale(s*dir,s);
+ if(go){for(let i=0;i<4;i++){const f=(T*.9+i/4)%1;g.globalAlpha=(1-f)*.6;g.fillStyle='#fff';g.beginPath();g.ellipse(-15-f*14,.6,2+f*4,.4+f*.3,0,0,TAU);g.fill()}g.globalAlpha=1}
+ P('#0e2234',[[-12,0],[12.5,0],[11,1.6],[-11,1.6]]);P(CREAM,[[-13,-3.6],[14.5,-3.6],[12.4,.2],[-12,.2]]);R(c,-12.6,-1.6,26.2,1);R(CREAM,-8,-7.6,14,4.1);for(let i=0;i<6;i++)R('#2b5878',-7+i*2.2,-6.6,1.4,1.4);R(CREAM,-6,-10.2,5,2.7);R(YEL,2.4,-11.4,2.4,3.8);R('#1b1b1b',2.4,-11.8,2.4,.9);
+ for(let i=0;i<3;i++){const f=(T*.4+i/3)%1;g.globalAlpha=(1-f)*.5;D('#e8e8e8',3.6-f*5,-12.6-f*7,.8+f*1.6)}g.globalAlpha=1;g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#6fb6e8');bg.addColorStop(.55,'#cfe6f0');bg.addColorStop(.56,'#3f8dbf');bg.addColorStop(1,'#1d5a8a');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(let i=0;i<24;i++){const x=((i*131.7+T*12*(1+i%3))%(w+60))-30,y=h*.6+(i*37.3)%(h*.38);g.globalAlpha=.25+.2*sin(T*2+i);R('#fff',x,y,10+(i%4)*6,1.5)}g.globalAlpha=1;
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const prev=pos[i];pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.6));const moving=abs(tgt-pos[i])>.02,dir=tgt>=prev-.0001?1:-1;const act=n===2&&G.cur===i&&G.phase==='q',Q=pos[i],col=i?TEAL:RED;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,done=floor(Q+.001),full=floor(tgt+.001)>=N,rough=f&&!f.ok&&age<1.8;
+   g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   const wl=y0+H*.58;const sk=g.createLinearGradient(0,y0,0,wl);sk.addColorStop(0,full?'#3a3c78':'#7fc0ea');sk.addColorStop(1,full?'#ffc27a':'#e4f2f4');g.fillStyle=sk;g.fillRect(x0,y0,W,wl-y0);
+   const wa=g.createLinearGradient(0,wl,0,y0+H);wa.addColorStop(0,full?'#5a6a96':'#4a98c8');wa.addColorStop(1,full?'#2a3a62':'#1d5a8a');g.fillStyle=wa;g.fillRect(x0,wl,W,y0+H-wl);
+   /* far shore */g.fillStyle=full?'#4d4a72':'#7fa898';g.beginPath();g.moveTo(x0,wl);for(let x=0;x<=W;x+=6)g.lineTo(x0+x,wl-H*.06-H*.04*sin(x*.03+i*2)-H*.02*sin(x*.11));g.lineTo(x0+W,wl);g.fill();
+   /* eight islands, each a stop; a stop lights its lantern once the ferry has called there */
+   const sx=k=>x0+W*(.1+.8*k/(N-1)),iy=wl+H*.12,u=min(H*.05,W/N*.09);
+   for(let k=0;k<N;k++){const x=sx(k),on=k<floor(Q+.02);
+    P('#5f5a50',[[x-u*4.6,iy+u*.5],[x+u*4.6,iy+u*.5],[x+u*4,iy-u*.6],[x-u*4,iy-u*.6]]);P(SAND,[[x-u*4,iy],[x+u*4,iy],[x+u*3,iy-u*1.4],[x-u*3,iy-u*1.4]]);P(GRASS,[[x-u*2.8,iy-u*1.3],[x+u*2.8,iy-u*1.3],[x+u*2,iy-u*2],[x-u*2,iy-u*2]]);
+    P(PINE,[[x-u*2.6,iy-u*1.6],[x-u*1.2,iy-u*1.6],[x-u*1.9,iy-u*5]]);R('#555',x+u*1.2,iy-u*6,max(1,u*.25),u*4.5);
+    if(on){P(['#c8382a','#f2b632','#1f8a8a','#6a4a9a'][k%4],[[x+u*1.45,iy-u*6],[x+u*3.4,iy-u*5.4+sin(T*5+k)*u*.2],[x+u*1.45,iy-u*4.8]]);g.globalAlpha=.25+.2*sin(T*3+k);D('#ffe08a',x+u*.4,iy-u*1.8,u*1.6);g.globalAlpha=1;R('#5a4028',x+u*.1,iy-u*2.4,u*.6,u*1.1);D('#ffe08a',x+u*.4,iy-u*2,u*.45)}}
+   /* the ferry sails between islands */const fsz=min(H*.016,W*.0042),fxp=(Q<1?mix(x0+16*fsz*1.15,sx(0),Q):sx(Q-1))-u*.5,fyp=iy+H*.24;ferry(fxp,fyp,fsz*1.15,col,moving,dir);
+   if(rough){g.globalAlpha=min(1,(1.8-age)*1.5);for(let k=0;k<3;k++){const wx=fxp+u*8-age*W*.08+k*u*3;g.strokeStyle='#fff';g.lineWidth=max(2,u*.5);g.beginPath();g.arc(wx,fyp+u*2,u*(3-k*.6),PI,PI*1.9);g.stroke()}
+    const fs2=max(13,H*.08);g.font=`800 ${fs2}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw2=g.measureText('ROUGH WATER').width;R(NAVY,x0+W/2-tw2/2-10,y0+H*.3-fs2*.7,tw2+20,fs2*1.4);g.fillStyle='#fff';g.fillText('ROUGH WATER',x0+W/2,y0+H*.3);g.globalAlpha=1}
+   if(full){for(let k=0;k<6;k++){const q=(T*.15+k/6)%1;g.globalAlpha=sin(PI*q);D(['#ffcf4a','#ff7a4a','#7ad0ff'][k%3],x0+W*(.12+k*.15),y0+H*(.45-q*.35),max(2,H*.018));g.globalAlpha=1}}
+   g.restore();g.strokeStyle=act?YEL:'rgba(255,255,255,.5)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,H*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your ferry').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' ISLANDS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?YEL:col;g.fillRect(x0+6,y0+6,lw+12,fs*1.4);g.fillStyle=act?NAVY:'#fff';g.fillText(lab,x0+12,y0+6+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=NAVY;g.fillRect(x0+W-rw-18,y0+6,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+W-12,y0+6+fs*.2);
+   if(full){g.font=`800 ${fs*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const m='ALL ISLANDS VISITED',mw=g.measureText(m).width;R(NAVY,x0+W/2-mw/2-10,y0+H*.22-fs,mw+20,fs*2);g.fillStyle=YEL;g.fillText(m,x0+W/2,y0+H*.22)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
