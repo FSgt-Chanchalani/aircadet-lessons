@@ -24,7 +24,7 @@
  </aside>
  <main class="sheet" id="sheet"></main>
 </div>
-<footer class="foot"><p>Powered by FSgt Chanchalani<br>© 2026 FSgt Chanchalani. <a href="LICENSE.md" style="text-decoration:underline">CC BY-NC-ND 4.0</a></p><p class="src" id="src"></p></footer>
+<footer class="foot"><p>Powered by FSgt Chanchalani<br>© 2026 FSgt Chanchalani. <a href="LICENSE.md" style="text-decoration:underline">CC BY-NC-ND 4.0</a></p><p class="contact">Questions or ideas? Email <a href="mailto:lakshchan4217@gmail.com">lakshchan4217@gmail.com</a> · <a href="https://github.com/FSgt-Chanchalani">GitHub</a></p><p class="src" id="src"></p></footer>
 </div>
 <script>
 {
@@ -62,6 +62,8 @@ function render(focusId){const l=L,p=P,ready=l.status==='ready'&&p;
  const notes=[];if(l.review)notes.push('This lesson may not be 100% accurate. Check it against the official guide and other trusted sources before you teach it.');
  if(!l.official_ig)notes.push('There is no official instructional guide for this lesson, so it was written from scratch. Check it with your Training Officer.');
  const dated=l.dated==='summer'?`<div class="dated" role="note"><p class="dh">Summer training changes every year</p><p>This lesson comes from an older guide. Course names, lengths, dates, prerequisites and how to apply may be out of date. Check this year's summer training with your Training Officer, or on <a href="https://www.canada.ca/en/department-national-defence/services/cadets-junior-canadian-rangers/cadets/summer-training/courses.html">the official summer courses page</a>, before you teach it.</p></div>`:'';
+ const rep='mailto:lakshchan4217@gmail.com?subject='+encodeURIComponent('Problem with EO '+l.id+' '+l.title)+'&body='+encodeURIComponent('Lesson: EO '+l.id+' '+l.title+'\nPage: '+location.href.split('?')[0]+'?id='+encodeURIComponent(l.id)+'\n\nYour name:\nYour squadron:\n\nWhere is the problem? (plan, slides, game, materials, guide):\nSlide, part or question number:\n\nWhat is wrong:\n\nWhat it should say, and where that comes from (if you know):\n');
+ $('#do').insertAdjacentHTML('beforeend',`<a class="report" href="${rep}">Report a problem with this lesson</a>`);
  $('#lead').innerHTML=dated+(p?`<p class="goal">${esc(p.goal)}</p>${p.why?`<p class="why">${esc(p.why)}</p>`:''}`:'')+notes.map(n=>`<p class="warn">${n}</p>`).join('');
  let h='';
  if(!p){h+=sec('Not built yet','<p>The plan, presentation and game for this lesson are on the way.</p>'+(l.official_ig?'<p>The official guide is ready now.</p>':''))}
