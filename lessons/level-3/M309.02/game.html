@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M309.02 Review Game: Identify Methods of Instruction</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M309.02, methods of instruction. Each team lights up its own cut-open school, one room for each right answer, with a timetable challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the caretaker with the keys: quick and friendly.
+   IDEA: the lesson's cut-open school. Each team has its own dark building and opens it room by room.
+   PICTURE: two buildings with eight rooms each. A right answer lights a room and its class begins; a wrong one dims the last light.
+   COLOUR and TYPE: night navy, black slabs, rooms in mustard, teal, coral, violet and leaf. Barlow Condensed and Barlow.
+   LAYOUT: buildings left, white room signs right; on a phone the buildings sit between. */
+:root{--bg:#1c2233;--card:#fffdf8;--txt:#1d2026;--mute:#5b606b;--pri:#c2410c;--ont:#fff;--sel:#ffe7b0;--rule:#23262e;--hot:#f2a900;--qx:calc(97vw - min(42vw,640px))}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{opacity:.45}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--rule)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#qb h2{padding-right:62px}
+.box{border:0}.opt{border:0;border-bottom:3px solid #f2a900}.opt::before{background:#23262e;color:#fff}.opt.ok,.opt.no{border-bottom-color:transparent}#qb{border-left:10px solid #f2a900}#qb h2{padding-right:62px}.ttl{grid-column:1/-1;background:#23262e;color:#fff;padding:12px 14px;font:700 clamp(19px,3vh,27px)/1.2 "Barlow Condensed",sans-serif;display:flex;justify-content:space-between;gap:10px}.ttl span:last-child{color:#f2a900}.keys{display:grid;gap:5px;grid-template-columns:1fr 1fr}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M309.02 · Review game</p>
+ <h1>Identify Methods of Instruction</h1>
+ <p>Your school is dark. A right answer <b>opens a room and turns on the lights</b>; a wrong one dims the last one. Light all eight rooms. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Unlock the doors</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New school</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide,T=0,lt=0;const fx=[],pos=[0,0],N=8,STEP=100;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const R=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},D=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()},E=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,max(0,a),max(0,b),r,0,TAU);g.fill()};
+const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const tag=(s,x,y,fs,bg,fg,a='left')=>{g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width+fs*.8,x0=a==='left'?x:a==='right'?x-tw:x-tw/2;R(bg,x0,y,tw,fs*1.45);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+tw/2,y+fs*.77)};
+const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;return b};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* live round: prompts come one at a time while a meter drains; each right pick tops it up. cards: [prompt, right]; picks: the buttons */
+function live({q,why,cards,picks,n=6,secs=30,word='Meter',cols=2}){return{type:'custom',make(){const set=shuf(cards).slice(0,n);let iv=0;return{q,why,answer:set.map(c=>c[0]+' → '+c[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+ let k=0,good=0,m=1,last=performance.now();const p=document.createElement('div');p.className='live';p.style.gridColumn='1 / -1';p.innerHTML='<b></b><div class="bar"><i></i></div>';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const nx=()=>{if(k>=set.length)return fin();p.firstChild.textContent=(k+1)+' of '+set.length+'. '+set[k][0]};const fin=()=>{clearInterval(iv);done(good>=Math.ceil(set.length*.7),good/set.length,good+' of '+set.length+' right')};
+ const bs=picks.map(x=>{const b=mk('piece',x);b.dataset.n='•';b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===x;if(ok){good++;m=min(1,m+.25)}else m=max(0,m-.15);b.style.background=ok?'#cfeec0':'#f7c9c2';b.style.color='#111';setTimeout(()=>{b.style.background='';b.style.color=''},260);k++;nx()};return b});
+ iv=setInterval(()=>{const t=performance.now();m-=(t-last)/1000/secs;last=t;p.querySelector('i').style.transform=`scaleX(${clamp(m)})`;if(m<=0)fin()},80);box.replaceChildren(p,...bs);nx()}}}}}
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+
+const NAMES=['North school','South school'],COL=['#c2410c','#1f8a8a'],HOT='#f2a900',SOLO='Your school',WORD='ROOMS',SIDE='right',UNIT=n=>n>0&&n%STEP===0?(n/STEP)+(n===STEP?' room':' rooms'):Math.round(n)+' points';
+const sections=[
+ {name:'Types of lessons',k:3,questions:[
+  ['You look in a room. Cadets ask and answer questions about a topic. Which type of lesson?',['Knowledge lesson','Skill lesson','Field trip'],'In a knowledge lesson, cadets ask and respond to questions and discuss the content.',0,'know'],
+  ['Next room: cadets practise while the instructor watches. Which type of lesson?',['Skill lesson','Knowledge lesson','Interactive lecture'],'In a skill lesson, cadets practise and perform while the instructor observes.',0,'skill'],
+  ['Your skill lesson ends. How do you confirm they learned it?',['Watch them perform the skill','Ask if it was fun','Read your notes again'],'The instructor observes the cadets’ performance to confirm learning.',0,'conf'],
+  ['Your knowledge lesson is not hands-on. What needs extra care?',['Keeping it interesting','Keeping it long','Keeping it quiet'],'It is especially important that knowledge lessons are interesting, because they are not hands-on.',0,'int'],
+  ['What format does a knowledge lesson usually follow?',['The 5 Ws','The 3 Rs','A to Z'],'Who, what, where, when and why.',0,'ws'],
+  ['Cadets at the back can’t see your demonstration. What do you fix?',['How the class is organized','The length of the break','The title of the lesson'],'Organize the class so the demonstration can be seen.',0,'see']]},
+ {name:'Methods of instruction',k:5,questions:[
+  ['You want to introduce a new subject with talk and activity. Which room?',['Interactive lecture','Field trip','Game'],'An interactive lecture combines lecture and interaction. It is good for introducing a new subject.',0,'lec'],
+  ['You show the task, then cadets do it while you watch. Which room?',['Demonstration and performance','Interactive lecture','Field trip'],'Cadets watch the instructor, then perform the skill under supervision.',0,'demo'],
+  ['Cadets debate at tables and move between learning stations. Which room?',['In-class activity','Demonstration and performance','Field trip'],'Learning stations, videos, brainstorming, debating and group work are in-class activities.',0,'icl'],
+  ['Cadets build a product with their own hands. Which room?',['Practical activity','Interactive lecture','Field trip'],'In a practical activity, cadets produce a product, carry out an application or demonstrate a process.',0,'prac'],
+  ['The bus is ready. Cadets will see real-life operations. Which method?',['Field trip','In-class activity','Game'],'A field trip illustrates in real life what was learned in the classroom.',0,'trip'],
+  ['Everyone loves your game, but it teaches nothing. What is wrong?',['It must support learning','It needs more rules','It should take longer'],'Games create interest, but it is critical that they support learning.',0,'game'],
+  ['You need to review last week’s lesson with a big group. Which method fits well?',['Interactive lecture','Field trip','Practical activity'],'Interactive lectures can be used to review previously taught material.',0,'rev']]},
+ {name:'Choosing a method',k:3,questions:[
+  ['You have 10 minutes and no bus. Which factor rules out the field trip?',['Time and resources','The colour of the room','Your rank'],'Time available and resources help decide the method.',0,'time'],
+  ['Your friend says one method is best for everything. What do you say?',['No single method is best for all','Yes, always lecture','Yes, always play games'],'Using a variety of methods can often enhance learning.',0,'best'],
+  ['Two cadets choose different methods for the same topic. Who is right?',['Both can be, with a good reason','Only the first one','Neither'],'Some topics can be taught with more than one method. Choose the most appropriate.',0,'both'],
+  ['Which of these helps you decide the method?',['The needs of the cadets','The weather last year','The length of your name'],'Material, environment, resources, time and the needs of the cadets.',0,'needs'],
+  ['Why change the method from lesson to lesson?',['To create interest','To confuse cadets','To save paper'],'Varying the method creates interest and encourages learning.',0,'vary']]}
+];
+sections[0].task=()=>({q:'You are getting a skill lesson ready. Put the steps in order.',order:['Break the skill into steps','Rehearse the steps','Demonstrate so all can see','Cadets practise under supervision'],why:'Plan it, rehearse it, show it, then let cadets practise.'});
+/* timetable round: send each class to the right room before the bell */
+const CLS=[['Cadets debate in small groups','In-class activity'],['Cadets brainstorm ideas','In-class activity'],['You show the knot, then they tie it','Demonstration'],['They copy each step as you watch','Demonstration'],['A trip to a real airport','Field trip'],['Cadets see real-life operations','Field trip'],['Talk, questions and a short video','Lecture'],['Introduce a new subject by talking with the class','Lecture']];
+sections[1].rounds=[{type:'custom',make(){const set=shuf(CLS).slice(0,6);let iv=0;return{q:'The bell is ringing. Send each class to the right room.',why:'Look at what the cadets are doing: talking, copying, working in groups or going out.',answer:set.map(s=>s[0]+' → '+s[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+  box.style.gridTemplateColumns='1fr 1fr';let k=0,good=0,left=34,last=performance.now();const t=document.createElement('div');t.className='ttl';t.innerHTML='<span></span><span></span>';const bar=document.createElement('div');bar.className='live';bar.style.gridColumn='1/-1';bar.innerHTML='<div class="bar" style="margin-top:0"><i></i></div>';
+  const fin=()=>{clearInterval(iv);done(good>=4,good/set.length,good+' of '+set.length+' classes')},nx=()=>{if(k>=set.length)return fin();t.children[0].textContent=set[k][0];t.children[1].textContent=(k+1)+'/'+set.length};
+  const bs=['Lecture','Demonstration','In-class activity','Field trip'].map((n,i)=>{const b=mk('piece',n);b.dataset.n='▢';b.style.borderLeft='8px solid '+['#f2a900','#1f8a8a','#e0604a','#5b9a4a'][i];b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===n;if(ok)good++;b.style.background=ok?'#cfeec0':'#f7c9c2';setTimeout(()=>b.style.background='',260);k++;nx()};return b});
+  iv=setInterval(()=>{if(!box.contains(t)){clearInterval(iv);return}const n=performance.now();left-=(n-last)/1000;last=n;bar.querySelector('i').style.transform='scaleX('+clamp(left/34)+')';if(left<=0)fin()},80);box.replaceChildren(t,bar,...bs);nx()}}}},
+ {type:'match',make:()=>({q:'Match each method to what happens in the room.',pairs:[['Interactive lecture','Talk plus interaction'],['Demonstration and performance','Show it, then they do it'],['Practical activity','Make a product'],['Game','Fun that supports learning'],['Field trip','Real-life operations']],why:'Five of the six methods in this lesson.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Knowledge and skill are the two types of lessons',true],['One method is best for every lesson',false],['Time available helps decide the method',true],['Brainstorming is an in-class activity',true],['A skill lesson needs no practice',false],['A game must support learning',true],['Prepare your questions before the lesson',true],['A field trip needs no plan',false]],secs:25,why:'All from the three teaching points.'})}];
+/* world: each team's own school, cut open */
+const RC=['#f2a900','#1f8a8a','#e0604a','#6d5bb5','#5b9a4a','#79b8dd','#e8a0a0','#f2a900'];
+const kid=(x,y,s,c,a)=>{R('#1d2433',x-s*.14,y-s*.36,s*.28,s*.36);R(c,x-s*.17,y-s*.78,s*.34,s*.46);L(c,s*.12,x+s*.08,y-s*.7,x+s*.08+cos(1.3-1.6*a)*s*.36,y-s*.7+sin(1.3-1.6*a)*s*.36);D('#e7b893',x,y-s*.9,s*.15);R(c,x-s*.16,y-s*1.08,s*.32,s*.1)};
+function back(){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#0f1426');q.addColorStop(1,'#33426a');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.globalAlpha=.25+.35*abs(sin(i*7+(still?0:T*.8)));R('#fff',(i*197.3)%w,(i*83.7)%(h*.8),1.6,1.6)}g.globalAlpha=1}
+function lane(o){const {i,x,y,W,H,Q,full}=o;R(i?'#1a3140':'#2a2740',x,y,W,H);R('#24402f',x,y+H*.93,W,H*.07);const bw=min(W*.86,H*2.6),bx=x+(W-bw)/2,by=y+H*.28,bh=H*.65;P(i?'#1f5f6a':'#8c3b2e',[[bx-bw*.03,by],[bx+bw/2,y+H*.1],[bx+bw*1.03,by]]);R('#23262e',bx,by,bw,bh);const cw=bw/4,ch=bh/2,m=max(2,bw*.008);
+ for(let k=0;k<8;k++){const c=k%4,r=1-floor(k/4),a=bx+c*cw+m,b=by+r*ch+m,ww=cw-m*2,hh=ch-m*2,f=clamp(Q-k),fl=o.bad>=0&&k===floor(Q)?.5+.5*sin(o.bad*30):1;R('#39404e',a,b,ww,hh);if(f>.02){g.globalAlpha=f*fl;R(RC[k],a,b,ww,hh);g.globalAlpha=.3*f*fl;R('#fff6c8',a,b,ww,hh);g.globalAlpha=f;const s=hh*.52,j=still?.5:.5+.5*sin(T*4+k*2),fy=b+hh-2,cx=a+ww/2;
+   if(k===0){R('#fff',a+ww*.1,b+hh*.16,ww*.34,hh*.34);kid(a+ww*.72,fy,s,'#2b4f86',j)}
+   if(k===1){kid(a+ww*.25,fy,s*1.1,'#2b4f86',.9);kid(a+ww*.55,fy,s*.8,'#e0604a',j);kid(a+ww*.8,fy,s*.8,'#f2a900',j)}
+   if(k===2){E('#fffdf8',cx,fy-s*.4,ww*.2,hh*.06);kid(a+ww*.22,fy,s*.9,'#1f8a8a',j);kid(a+ww*.78,fy,s*.9,'#5b9a4a',1-j)}
+   if(k===3){R('#b98350',a+ww*.12,fy-s*.5,ww*.76,hh*.05);kid(a+ww*.3,fy,s,'#e0604a',j);P('#fff',[[a+ww*.5,fy-s*.6],[a+ww*.85,fy-s*.75],[a+ww*.6,fy-s*.95]])}
+   if(k===4){kid(a+ww*.25,fy-j*hh*.08,s*.9,'#e0604a',1);kid(a+ww*.75,fy-(1-j)*hh*.08,s*.9,'#2b4f86',1);D('#fff',cx+cos(T*2)*ww*.2,b+hh*.3-abs(sin(T*2))*hh*.1,s*.13)}
+   if(k===5){R('#5b9a4a',a,b+hh*.8,ww,hh*.2);const q=still?.4:(T*.3)%1,vx=a+ww*(.1+q*.5);R('#f2a900',vx,b+hh*.52,ww*.3,hh*.26);R('#cfe9f5',vx+ww*.04,b+hh*.57,ww*.2,hh*.09);D('#23262e',vx+ww*.07,b+hh*.8,hh*.07);D('#23262e',vx+ww*.23,b+hh*.8,hh*.07)}
+   if(k===6){['#f2a900','#1f8a8a','#6d5bb5'].forEach((q,n)=>R(q,a+ww*(.14+n*.26),b+hh*.14,ww*.2,hh*.34));kid(cx,fy,s*.9,'#5b9a4a',j)}
+   if(k===7){for(let n=0;n<4;n++)kid(a+ww*(.17+n*.22),fy-(still?0:abs(sin(T*5+n))*hh*.06),s*.8,['#e0604a','#2b4f86','#5b9a4a','#6d5bb5'][n],1)}
+   g.globalAlpha=1}else{g.fillStyle='#69748a';g.font=`700 ${hh*.34}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(k+1,a+ww/2,b+hh*.52)}}
+ if(full)tag('ALL LIGHTS ON',x+W/2,y+H*.14,max(14,H*.08),'#f2a900','#1d2026','c')}
+
+
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:UNIT,scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;back();
+ const G=TeamGame;if(G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=SIDE==='right'?w*.03:w*.49;aw=w*.48;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.02-ob-8-ay)}
+  const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>{const tgt=min(N,(t.score||0)/STEP),d=tgt-pos[i];pos[i]+=d*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x=ax+3,y=ay+rh*i+3,W=aw-6,H=rh-6;g.save();g.beginPath();g.rect(x,y,W,H);g.clip();lane({i,x,y,W,H,Q:pos[i],full:tgt>=N&&pos[i]>N-.05,moving:abs(d)>.02,up:d>=0,good:f&&f.ok&&age<1.8?age:-1,bad:f&&!f.ok&&age<1.8?age:-1,solo:n===1});g.restore();
+   g.globalAlpha=1;g.strokeStyle=act?HOT:'rgba(255,255,255,.35)';g.lineWidth=act?4:1.5;g.strokeRect(x,y,W,H);const fs=max(12,min(18,H*.065));
+   tag((n===2?t.name:SOLO).toUpperCase()+(act?'  ·  YOUR TURN':''),x+6,y+6,fs,act?HOT:COL[i],act?'#14181f':'#fff');tag(min(N,floor(tgt+.001))+' / '+N+' '+WORD,x+W-6,y+6,fs,'#14181f','#fff','right')})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
