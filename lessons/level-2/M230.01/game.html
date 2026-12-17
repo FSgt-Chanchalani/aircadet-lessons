@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M230.01 Review Game: Discuss Aircraft Flown during WWI and WWII</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M230.01, aircraft flown during WWI and WWII. Each team fills its own pop-up book: every right answer folds up a new paper aircraft or ship.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly librarian: short and clear.
+   IDEA: the lesson's pop-up book. Each team fills its own book, one pop-up at a time.
+   PICTURE: an open book per team; eight cut-paper pop-ups stand up from the page with each right answer and fold flat with a wrong one.
+   COLOUR and TYPE: book-cloth red, cream paper, sea green and mustard on wood. Georgia and Barlow.
+   LAYOUT: books at the left, question card and paper answer slips at the right; on a phone the books sit between. */
+:root{--bg:#5b3a26;--card:#fbf4e2;--txt:#2a1d16;--mute:#6a5442;--pri:#b3271e;--ont:#fff;--sel:#f0dfb4;--rule:#c9b48a;--hot:#2f7d78;--head:Georgia,serif;--qx:calc(97vw - min(42vw,640px))}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{opacity:.45}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--rule)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#qb h2{padding-right:62px}
+.opt{border:0;border-left:6px solid #b3271e}.opt.ok,.opt.no{border-left-color:transparent}.opt:nth-child(2){border-left-color:#2f7d78}.opt:nth-child(3){border-left-color:#d79a1e}#qb{border-top:6px solid #b3271e}#qb h2{padding-right:62px;line-height:1.16}.seq{grid-column:1/-1;position:relative;height:clamp(90px,15vh,130px);background:#cfe3ea;border:1px solid var(--rule);overflow:hidden}.seq svg{position:absolute;left:0;top:0;height:100%;width:100%}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M230.01 · Review game</p>
+ <h1>Discuss Aircraft Flown during WWI and WWII</h1>
+ <p>Your team fills its own pop-up book. A right answer <b>makes a new pop-up stand up</b>; a wrong one folds a little away. Fill all eight to finish the book. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the book</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New book</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide,T=0,lt=0;const fx=[],pos=[0,0],N=8,STEP=100;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const R=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},D=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()},E=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,max(0,a),max(0,b),r,0,TAU);g.fill()};
+const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const tag=(s,x,y,fs,bg,fg,a='left')=>{g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width+fs*.8,x0=a==='left'?x:a==='right'?x-tw:x-tw/2;R(bg,x0,y,tw,fs*1.45);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+tw/2,y+fs*.77)};
+const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;return b};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* live round: prompts come one at a time while a meter drains; each right pick tops it up. cards: [prompt, right]; picks: the buttons */
+function live({q,why,cards,picks,n=6,secs=30,word='Meter',cols=2}){return{type:'custom',make(){const set=shuf(cards).slice(0,n);let iv=0;return{q,why,answer:set.map(c=>c[0]+' → '+c[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+ let k=0,good=0,m=1,last=performance.now();const p=document.createElement('div');p.className='live';p.style.gridColumn='1 / -1';p.innerHTML='<b></b><div class="bar"><i></i></div>';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const nx=()=>{if(k>=set.length)return fin();p.firstChild.textContent=(k+1)+' of '+set.length+'. '+set[k][0]};const fin=()=>{clearInterval(iv);done(good>=Math.ceil(set.length*.7),good/set.length,good+' of '+set.length+' right')};
+ const bs=picks.map(x=>{const b=mk('piece',x);b.dataset.n='•';b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===x;if(ok){good++;m=min(1,m+.25)}else m=max(0,m-.15);b.style.background=ok?'#cfeec0':'#f7c9c2';b.style.color='#111';setTimeout(()=>{b.style.background='';b.style.color=''},260);k++;nx()};return b});
+ iv=setInterval(()=>{const t=performance.now();m-=(t-last)/1000/secs;last=t;p.querySelector('i').style.transform=`scaleX(${clamp(m)})`;if(m<=0)fin()},80);box.replaceChildren(p,...bs);nx()}}}}}
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+
+const NAMES=['Red book','Green book'],COL=['#b3271e','#2f7d78'],HOT='#f2c230',SOLO='Your book',WORD='POP-UPS',SIDE='right',UNIT=n=>n>0&&n%STEP===0?(n/STEP)+(n===STEP?' pop-up':' pop-ups'):Math.round(n)+' points';
+const sections=[
+ {name:'Aircraft of WWI',k:3,questions:[
+  ['You turn the page. Three wings pop up, and one seat. Which aircraft?',['Sopwith Triplane','Bristol F.2B','Hawker Hurricane'],'The Sopwith Triplane was a single-seat fighter with three wings, flown by the British.',0,'tri'],
+  ['Five Triplanes with black markings stand up. Who flew them?',['An all-Canadian flight','The Red Baron’s flight','A Polish squadron'],'B Flight of No. 10 Squadron was all Canadian. It was called the Black Flight.',0,'black'],
+  ['Which nickname goes on the Triplane’s label?',['The Tripe','The Brisfit','The Emil'],'It was nicknamed the Tripe or the Tripehound.',0,'nick'],
+  ['The Brisfit page opens. How many seats do you see?',['Two','One','Ten'],'The Bristol F.2B was a two-seater biplane.',0,'bris'],
+  ['Why did Bristol pilots avoid hard turns at first?',['They thought it was weak','It had no guns','It had no wings'],'It was a mistaken belief. The aircraft was strong and manoeuvrable.',0,'weak'],
+  ['How many enemy aircraft did the Black Flight down?',['87','13','373'],'It downed 87 enemy aircraft between May and July 1917.',0,'87']]},
+ {name:'Battle of the Atlantic',k:4,questions:[
+  ['Which battle goes on the page marked “longest campaign of WWII”?',['Battle of the Atlantic','Battle of Britain','Bloody April'],'It went on from September 1939 until May 8, 1945.',0,'long'],
+  ['Supply ships keep getting attacked. What do you do?',['Sail them in a convoy with escorts','Send each ship alone','Stop sending ships'],'Convoys made ships easier to control and protect, by sea and by air.',0,'conv'],
+  ['A submarine hides in mid-ocean. Which aircraft do you send?',['B-24 Liberator','Sopwith Triplane','Spitfire Mk. 1'],'The Liberator had a long range and was a good submarine hunter.',0,'lib'],
+  ['You need a fighter for Canada’s east coast in 1941. Which one?',['Curtiss Kittyhawk','Bristol F.2B','Bf-109'],'The Kittyhawk served first at Dartmouth, Nova Scotia.',0,'kit'],
+  ['The navy page shows 13 vessels. How many by the end?',['373 fighting ships','26 fighting ships','87 fighting ships'],'The Royal Canadian Navy grew from 13 vessels to 373 fighting ships.',0,'navy'],
+  ['What was the fight in the Atlantic about?',['Control of the sea routes','Control of the North Pole','A race to America'],'The sea routes joined the Americas, Europe and Africa.',0,'routes'],
+  ['Most Allied ships lost were which kind?',['Merchant ships','Submarines','Aircraft carriers'],'The vast majority of Allied losses were merchant ships and the civilians who sailed in them.',0,'merch']]},
+ {name:'Battle of Britain',k:4,questions:[
+  ['Where was the Battle of Britain fought?',['Wholly in the air','Mostly at sea','In trenches'],'It was the first major battle fought wholly in the air.',0,'air'],
+  ['Bombers are coming. Which fighter does the RAF like to send at them?',['Hurricane','Triplane','Kittyhawk'],'The Hurricane was a steady gun platform, good against formations of bombers.',0,'hur'],
+  ['Enemy fighters wait higher up. Which fighter do you send?',['Spitfire','Liberator','Bristol F.2B'],'The RAF set up the Spitfires against the fighter escorts.',0,'spit'],
+  ['Your Spitfire starts to shake hard. What is it telling you?',['It is about to stall','It is out of paint','It is going too slowly to see'],'Both RAF fighters shook violently before a stall. That gave the pilot a warning.',0,'stall'],
+  ['What was a drawback of the Hurricane?',['A fuel tank near the pilot','It had only one gun','It could not turn'],'The tank was just behind the cockpit firewall and could catch fire.',0,'tank'],
+  ['Why could pilots see so well from a Spitfire?',['One-piece sliding canopy','No windshield','A second seat'],'Its moulded one-piece canopy gave the best visibility.',0,'can'],
+  ['What did Germany need before it could invade Britain?',['Control of the air','More Triplanes','A longer bridge'],'The Luftwaffe tried to gain air superiority over the RAF, and failed.',0,'sup']]}
+];
+sections[2].task=()=>({q:'Put the four phases of the Battle of Britain in order.',order:['The Channel battles','Attacks on coastal airfields','Attacks on the airfields (critical phase)','Attacks on towns and cities'],why:'From July 10 to the fall of 1940.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each aircraft to its card.',pairs:[['Sopwith Triplane','One seat, three wings'],['Bristol F.2B','Two seats, two wings'],['B-24 Liberator','Ten seats, long range'],['Hurricane','539 km/h'],['Spitfire','589 km/h']],why:'Six aircraft, two wars.'})}];
+/* patrol round: keep the aircraft over the submarine until it is found */
+sections[1].rounds=[{type:'custom',make(){let iv=0;return{q:'Submarine hunt. Move your Liberator and keep the light on the submarine.',why:'The Liberator’s long range made it a good submarine hunter.',answer:'Keep the light on the submarine until the meter is full',stop(){clearInterval(iv)},mount(box,done){box.style.gridTemplateColumns='1fr';const v=document.createElement('div');v.className='seq';v.innerHTML='<svg viewBox="0 0 200 60" preserveAspectRatio="none"><rect y="26" width="200" height="34" fill="#3b8f97"/><path d="M0 30q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v30H0z" fill="#2f7d88"/><polygon class="lt" fill="#fff6b0" opacity=".5"/><g class="sb"><ellipse cy="48" rx="11" ry="3" fill="#33383f"/><rect x="-2" y="42" width="5" height="5" fill="#33383f"/></g><g class="pl"><path d="M-13 12l20-3q6 1 7 3t-7 3l-20-1z" fill="#8b9478" stroke="#fff"/><path d="M-15 5h5v10h-5zM-2 11l8 0-8 9h-5z" fill="#6d7660" stroke="#fff"/></g></svg>';
+  const r=document.createElement('input');r.type='range';r.min=12;r.max=188;r.value=100;r.setAttribute('aria-label','Move the Liberator');const m=document.createElement('div');m.className='live';m.innerHTML='<b>Slide to fly</b><div class="bar"><i></i></div>';box.replaceChildren(v,r,m);
+  let t=0,on=0,last=performance.now(),ph=random()*6;const TOT=16,NEED=7,q=s=>v.querySelector(s);const key=e=>{if(e.key==='ArrowLeft')r.value=+r.value-8;if(e.key==='ArrowRight')r.value=+r.value+8};addEventListener('keydown',key);const end=()=>{clearInterval(iv);removeEventListener('keydown',key)};
+  iv=setInterval(()=>{if(!box.contains(v)){end();return}const n=performance.now(),dt=min(.1,(n-last)/1000);last=n;t+=dt;const s=100+70*sin(t*.55+ph)+14*sin(t*1.3),x=+r.value,hit=abs(s-x)<19;if(hit)on+=dt;q('.sb').setAttribute('transform','translate('+s+',0)');q('.pl').setAttribute('transform','translate('+x+',0)');q('.lt').setAttribute('points',x+',14 '+(x-19)+',54 '+(x+19)+',54');q('.lt').setAttribute('opacity',hit?.75:.4);m.querySelector('i').style.transform='scaleX('+clamp(on/NEED)+')';m.querySelector('b').textContent=hit?'Light on it. Hold!':'Find the submarine';if(on>=NEED){end();done(true,1,'Submarine found')}else if(t>=TOT){end();done(false,clamp(on/NEED)*.9,'It got away')}},40)}}}}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['The Battle of Britain was in 1940',true],['The Hurricane was faster than the Spitfire',false],['Canadian pilots flew in the battle',true],['Both RAF fighters had a Merlin engine',true],['Germany won the Battle of Britain',false],['The Hurricane was a steady gun platform',true],['No. 303 was a Polish squadron',true],['The last phase moved to towns and cities',true]],secs:25,why:'All from the Battle of Britain pages.'})}];
+/* world: two pop-up books seen from the front */
+const line=(c,lw,...p)=>L(c,lw,...p),dot=(c,x,y,r)=>D(c,x,y,r),ell=(c,x,y,a,b,r)=>E(c,x,y,a,b,r),box=(c,x,y,a,b)=>R(c,x,y,a,b);const W={get T(){return T}};
+/* cut paper: every shape has a soft shadow and a white edge */
+const path=(G,p,sm)=>{G.beginPath();if(!sm){p.forEach((q,i)=>i?G.lineTo(q[0],q[1]):G.moveTo(q[0],q[1]))}else{const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s=m(p[n-1],p[0]);G.moveTo(s[0],s[1]);for(let i=0;i<n;i++){const e=m(p[i],p[(i+1)%n]);G.quadraticCurveTo(p[i][0],p[i][1],e[0],e[1])}}G.closePath()};
+function cut(c,p,sm,e=.55){const G=g;G.save();G.translate(.6,.7);G.fillStyle='rgba(30,15,5,.22)';path(G,p,sm);G.fill();G.restore();path(G,p,sm);G.lineJoin='round';if(e){G.strokeStyle='#fffaf0';G.lineWidth=e*2;G.stroke()}G.fillStyle=c;G.fill()}
+const rndl=(x,y,r)=>{dot('#f2c230',x,y,r*1.18);dot('#2c4a86',x,y,r);dot('#fff',x,y,r*.66);dot('#c23026',x,y,r*.36)};
+const prop=(x,y,r,t)=>{const a=abs(cos(t*9));ell('rgba(60,45,30,.18)',x,y,.9,r);line('#4a3524',.9,x,y-r*a,x,y+r*a)};
+/* aircraft, nose to the right, about 44 long, centred on 0,0 */
+function plane(k,c,o={}){const t=T,G=g;c=c||'#7d8a4a';const d=o.d||'#5f6a36';
+ if(k==='tri'||k==='bi'){const two=k==='bi',ws=two?[-9,3.4]:[-11,-4.2,2.6];cut(c,[[-22,-1.6],[-8,-3],[8,-4],[14,-3.4],[14,3],[8,4],[-8,2],[-22,.4]]);cut(d,[[-22,-7],[-17,-7.6],[-14,-2],[-16,.6],[-22,.4]]);G.fillStyle='#fff';if(!o.blk){box('#c23026',-22.6,-6.8,1.4,6.8);box('#fff',-21.2,-6.9,1.4,6.9);box('#2c4a86',-19.8,-7,1.4,7)}cut('#8d8f94',[[11,-4],[16,-3.4],[16,3],[11,3.8]]);
+  ws.forEach((y,i)=>{const s=two?0:(2-i)*.9;cut(i%2?d:c,[[8+s,y-2],[2.4+s,y-2],[-4+s,y+2.2],[4+s,y+2.2]])});const s2=two?0:1.4;line('#4a3524',.7,5+s2,ws[0]-1,5,ws[ws.length-1]);line('#4a3524',.7,0+s2,ws[0]+1.5,-.4,ws[ws.length-1]+1.5);dot('#e7b893',-4.6,-4.4,1.5);box('#4a3524',-6.1,-5.6,2.6,.9);if(two){dot('#e7b893',-9,-4.2,1.5);box('#4a3524',-10.5,-5.4,2.6,.9);line('#333',.7,-10,-4.6,-15,-6.4)}rndl(-13,-.8,1.9);line('#4a3524',.7,6,3,9,9);line('#4a3524',.7,10,3,9,9);dot('#2a1d16',9,9.4,2.5);dot('#b9b2a4',9,9.4,1.1);prop(16.6,-.3,7.5,t)}
+ else if(k==='lib'){cut(c,[[21,-3],[23,0],[21,3.2],[10,4.4],[-14,3],[-24,-1],[-24,-2.6],[-8,-4.6],[14,-5]],1);cut('#bcd9e4',[[19,-3],[14,-5],[12,-3],[18,-1.6]]);cut('#bcd9e4',[[22.6,-1.6],[23.4,1.4],[20,1.6],[20,-1.6]],1);cut(d,[[-27,-9],[-20,-9],[-19,-5],[-20,2],[-26,2],[-27,-3]],1);cut(d,[[9,-4.6],[2,-4.8],[-9,6],[-9,8.6],[-4,8.4]]);[[7,-1.6],[2.6,3.4]].forEach(([x,y])=>{cut('#8d8f94',[[x+4,y-1.8],[x+4,y+1.8],[x-4,y+1.4],[x-4,y-1.4]]);prop(x+4.8,y,5,t+x)});rndl(-14,-.6,2)}
+ else{const K={spit:{f:[[21,-.8],[17,-3.2],[8,-4.4],[-3,-4.4],[-12,-2.8],[-22,-1.6],[-22,.4],[-10,2.4],[5,3.4],[17,2.6]],cn:[[4,-3.8],[2,-7.4],[-2.6,-7.2],[-5,-3.8]],t:[[-15,-2],[-18.6,-8.4],[-22.6,-7.4],[-23,0]],w:[[7,1.4],[7.4,3.4],[0,12],[-6,14],[-7,10],[-5,2]],s:1},
+   hur:{f:[[21,-.8],[16,-3.6],[6,-5.4],[-3,-6],[-12,-4],[-22,-1.8],[-22,.6],[-10,3.4],[5,4],[17,3]],cn:[[5,-5],[3,-8.8],[-4,-8.4],[-7,-5]],t:[[-14,-3],[-17,-9],[-22,-9],[-23,0]],w:[[7,1.6],[7,4],[1,13],[-6,13.4],[-7.4,11],[-5,2]],s:1},
+   kit:{f:[[20,-1.4],[16,-3.8],[6,-4.8],[-4,-4.6],[-12,-3],[-22,-1.4],[-22,.6],[-10,3],[4,4],[12,5.4],[18,4.2],[20,1.4]],cn:[[4,-4.2],[2,-7.6],[-4,-7.2],[-8,-4]],t:[[-14,-2],[-18,-8.6],[-22,-8],[-23.4,0]],w:[[6,2],[6,4],[-1,13],[-8,13.6],[-8,11],[-6,2]],s:0}}[k];
+  cut(c,K.f,1);cut('#bfe0ea',K.cn,1,.4);cut(d,K.t,1);if(!o.blk){box('#c23026',-18.4,-5.6,1.1,4);box('#fff',-17.3,-5.2,1.1,3.6);box('#2c4a86',-16.2,-4.6,1.1,3)}cut(d,K.w,K.s);if(o.tank){cut('#d9472b',[[4,-2],[1,-2.4],[1,1.6],[4,1.6]],0,.3)}rndl(-10,-.8,2);ell('#4a3524',20,-.6,2,1.9);prop(21,-.6,7.5,t)}}
+
+function back(){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#a9d0dc');q.addColorStop(.45,'#e6dcbc');q.addColorStop(.46,'#8a5a38');q.addColorStop(1,'#5b3a26');g.fillStyle=q;g.fillRect(0,0,w,h)}
+function lane(o){const {i,x,y,W:WW,H,Q,full}=o;const sky=g.createLinearGradient(0,y,0,y+H);sky.addColorStop(0,i?'#b9dcd2':'#a9d0dc');sky.addColorStop(1,'#f3e8c8');g.fillStyle=sky;g.fillRect(x,y,WW,H);R('#8a5a38',x,y+H*.66,WW,H*.34);const cx=x+WW/2,bw=WW*.46,ty=y+H*.6,by=y+H*.95;
+ P(COL[i],[[cx-bw*.98,ty-H*.02],[cx+bw*.98,ty-H*.02],[cx+bw*1.04,by+H*.03],[cx-bw*1.04,by+H*.03]]);P('#fbf4e2',[[cx,ty+H*.02],[cx-bw*.92,ty],[cx-bw*.99,by-H*.01],[cx,by]]);P('#f3e8c8',[[cx,ty+H*.02],[cx+bw*.92,ty],[cx+bw*.99,by-H*.01],[cx,by]]);
+ const K=[['tri','#8a6a3c'],['black','#23201e'],['bi','#7d8a4a'],['ship',''],['lib','#8b9478'],['kit','#7d8a4a'],['hur','#7d8a4a'],['spit','#6f8a66']];const s=min(WW*.0046,H*.0092);
+ for(let k=0;k<8;k++){const c=k%4,r=floor(k/4),f=clamp(Q-k),px=cx+(c-1.5)*WW*.225,base=r?y+H*.9:y+H*.68;g.globalAlpha=.8;R('#d9c79a',px-s*14,base-1,s*28,2);g.globalAlpha=1;if(f<.02)continue;const j=f>=1&&!still?1+.03*sin(T*2+k):1,up=f*j*(o.bad>=0&&k===floor(Q)?1-.3*sin(o.bad*12)*exp(-o.bad*2):1),yy=base-H*(r?.13:.24);g.save();g.translate(px,base);g.scale(1,max(.03,up));g.translate(0,yy-base);R('#efe3c6',-s*.8,0,s*1.6,base-yy);g.scale(s,s);if(K[k][0]==='ship'){cut('#7b8792',[[-18,0],[20,0],[14,8],[-14,8]]);cut('#a9b3bb',[[-8,0],[-8,-7],[6,-7],[6,0]]);cut('#59656f',[[-3,-7],[-3,-13],[2,-13],[2,-7]])}else if(K[k][0]==='black')plane('tri','#23201e',{d:'#111',blk:1});else plane(K[k][0],K[k][1],{d:K[k][0]==='tri'?'#6b4f2a':undefined});g.restore()}
+ if(o.good>=0&&!still)for(let k=0;k<12;k++){const a=k/12*TAU,rr=o.good*WW*.22;g.globalAlpha=1-o.good/1.8;P(['#b3271e','#d79a1e','#2f7d78'][k%3],[[cx+cos(a)*rr,y+H*.4+sin(a)*rr*.5],[cx+cos(a)*rr+6,y+H*.4+sin(a)*rr*.5+3],[cx+cos(a)*rr+1,y+H*.4+sin(a)*rr*.5+8]]);g.globalAlpha=1}
+ if(full)tag('BOOK COMPLETE',cx,y+H*.46,max(14,H*.08),'#b3271e','#fff','c')}
+
+
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:UNIT,scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;back();
+ const G=TeamGame;if(G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=SIDE==='right'?w*.03:w*.49;aw=w*.48;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.02-ob-8-ay)}
+  const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>{const tgt=min(N,(t.score||0)/STEP),d=tgt-pos[i];pos[i]+=d*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x=ax+3,y=ay+rh*i+3,W=aw-6,H=rh-6;g.save();g.beginPath();g.rect(x,y,W,H);g.clip();lane({i,x,y,W,H,Q:pos[i],full:tgt>=N&&pos[i]>N-.05,moving:abs(d)>.02,up:d>=0,good:f&&f.ok&&age<1.8?age:-1,bad:f&&!f.ok&&age<1.8?age:-1,solo:n===1});g.restore();
+   g.globalAlpha=1;g.strokeStyle=act?HOT:'rgba(255,255,255,.35)';g.lineWidth=act?4:1.5;g.strokeRect(x,y,W,H);const fs=max(12,min(18,H*.065));
+   tag((n===2?t.name:SOLO).toUpperCase()+(act?'  ·  YOUR TURN':''),x+6,y+6,fs,act?HOT:COL[i],act?'#14181f':'#fff');tag(min(N,floor(tgt+.001))+' / '+N+' '+WORD,x+W-6,y+6,fs,'#14181f','#fff','right')})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

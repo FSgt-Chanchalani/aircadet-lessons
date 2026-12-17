@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M230.01 Discuss Aircraft Flown during WWI and WWII</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M230.01. A pop-up history book: the Sopwith Triplane, Bristol Fighter, Liberator, Kittyhawk, Hurricane and Spitfire fold up off the page, with the Battle of the Atlantic and the Battle of Britain.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a museum guide turning the pages of a favourite book: plain, calm, respectful.
+   IDEA: a pop-up history book. Every slide is a new spread, and the paper stands up as each fact is told.
+   PICTURE: cut-paper aircraft with white edges on paper tabs; black triplanes; a paper ocean with a convoy; ships that multiply; a map with an air gap; a calendar of four phases; two fighters in a speed race.
+   COLOUR and TYPE: book-cloth red, cream paper, sea green, sky blue and mustard on a wooden table. Georgia for headings, Barlow for lines.
+   LAYOUT: words on a cream library card at the left with a red punched margin; navigation is a row of page tabs. On a phone the card sits under the book. */
+:root{--bg:#5b3a26;--ink:#2a1d16;--inkdk:#2a1d16;--acc:#b3271e;--accdk:#b3271e;--lab:#8a5a1a;--labdk:#8a5a1a}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+
+.col{bottom:auto;left:3vw;top:8vh;width:min(36vw,590px);background:#fbf4e2;color:#2a1d16;padding:3.2vh 2vw 3.2vh calc(2vw + 26px);min-height:38vh;border-top:2px solid #b3271e}
+.col::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;opacity:1!important;transform:none!important;border-right:2px solid #b3271e;background:radial-gradient(circle,#5b3a26 5px,transparent 5.5px) center/26px 64px}
+section.slide h1,section.slide h2,.qc .q{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:-.01em}
+h2{line-height:1.05!important}
+.ls li::before{width:.5em;height:.5em;top:.36em;transform:rotate(45deg);opacity:.25}
+#nav{left:3vw;right:auto;gap:3px;align-items:flex-end}#nav button{flex:0 0 20px;height:14px;opacity:1;background:#e9dcbc;border-top:3px solid #b3271e}#nav button:nth-child(3n){border-top-color:#2f7d78}#nav button:nth-child(3n+1){border-top-color:#d79a1e}#nav button.done{opacity:.6}#nav button.cur,body.dk #nav button.cur{height:24px;background:#fff}
+@media (max-aspect-ratio:105/100){.col{left:0;right:0;top:auto;bottom:6vh;width:auto;min-height:0;max-height:47vh;padding:16px 5vw 14px 40px}#nav{left:3vw}#nav button{flex-basis:12px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M230.01 · 30 min</p><h1 class="lt">Discuss Aircraft Flown during WWI and WWII</h1><p class="big">Six aircraft. Two wars.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Discuss aircraft flown during WWI and WWII.</p><p>By the end of this lesson you will be able to discuss aircraft flown during WWI and WWII, the Battle of the Atlantic, the Battle of Britain, and the aircraft flown in them.</p></aside></section>
+<section class="slide" data-id="why" data-steps="2"><div class="col"><p class="k">Why it matters</p><h2>Why we learn this</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">See <b>Canada’s part</b></li>
+<li class="big" data-s="2">Know what our <b>parades</b> mean</li></ul></div><aside class="say" hidden><p>Knowing the aircraft helps you understand Canada’s role in these conflicts.</p><p>It also helps you understand the parades that commemorate the men and women who gave their lives.</p></aside></section>
+<section class="slide" data-id="tri" data-steps="3"><div class="col"><p class="k">First World War</p><h2>Sopwith Triplane</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">British <b>fighter</b>, one seat</li>
+<li class="big" data-s="2"><b>Three</b> wings</li>
+<li class="big" data-s="3">Nickname: the <b>Tripe</b></li></ul></div><aside class="say" hidden><p>The Sopwith Triplane was a single-seater triplane fighter used by the British in WWI. Triplane means three wings.</p><p>It was nicknamed the Tripe or the Tripehound.</p><p>It had outstanding manoeuvrability and excellent visibility for the pilot.</p><p>It was in front-line service for less than a year, but it was so successful that it inspired several German triplane designs.</p></aside></section>
+<section class="slide" data-id="black" data-steps="3"><div class="col"><p class="k">First World War</p><h2>The Black Flight</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>All Canadian</b></li>
+<li class="big" data-s="2">Five <b>black</b> Triplanes</li>
+<li class="big" data-s="3"><b>87</b> enemy aircraft</li></ul></div><aside class="say" hidden><p>B Flight of No. 10 Squadron was all Canadian and flew Triplanes. It was called the Black Flight because of the black markings on its airplanes.</p><p>The aircraft were named Black Maria, Black Sheep, Black Prince, Black Roger and Black Death.</p><p>It downed 87 enemy aircraft between May and July 1917.</p></aside></section>
+<section class="slide" data-id="bris" data-steps="3"><div class="col"><p class="k">First World War</p><h2>Bristol F.2B Fighter</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Two</b> seats, two wings</li>
+<li class="big" data-s="2">Nickname: <b>Brisfit</b></li>
+<li class="big" data-s="3">Easy to turn, <b>heavily armed</b></li></ul></div><aside class="say" hidden><p>The Bristol Fighter was a versatile, manoeuvrable, heavily armed two-seater biplane. Biplane means two sets of wings.</p><p>It became one of the most successful fighters of the war.</p></aside></section>
+<section class="slide" data-id="advice" data-steps="3"><div class="col"><p class="k">First World War</p><h2>A poor start</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Told: <b>no hard turns</b></li>
+<li class="big" data-s="2">Six met the <b>Red Baron</b></li>
+<li class="big" data-s="3"><b>Four</b> were shot down</li></ul></div><aside class="say" hidden><p>It was introduced to the Western Front during Bloody April by inexperienced pilots and observers of 48 Squadron.</p><p>People believed, by mistake, that the aircraft was weak. Pilots were told to avoid violent manoeuvres in combat.</p><p>Six Bristol Fighters met Manfred von Richthofen, the Red Baron, and his flight of five Albatros D.III near Douai in northern France. The fight lasted almost 30 minutes. Four Bristol Fighters were shot down.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What type of aircraft was the Triplane?</span><div class="ans" data-s="1"><span>A one-seat British <b>fighter</b></span></div></li>
+<li><span class="q">Name an aircraft of the Black Flight.</span><div class="ans" data-s="2"><span>Black <b>Maria, Sheep, Prince, Roger</b> or <b>Death</b></span></div></li>
+<li><span class="q">Which two-seater became a great success?</span><div class="ans" data-s="3"><span>The <b>Bristol</b> F.2B</span></div></li></ol></div><aside class="say" hidden><p>Q1. What type of aircraft was the Sopwith Triplane? A single-seater triplane fighter used by the British in WWI.</p><p>Q2. What were the names of the aircraft in the Black Flight? Black Maria, Black Sheep, Black Prince, Black Roger and Black Death.</p><p>Q3. What plane was the most successful fighter of the war? The guide’s answer is the Bristol F.2B. Its teaching text says one of the most successful.</p></aside></section>
+<section class="slide" data-id="atl" data-steps="3"><div class="col"><p class="k">Second World War</p><h2>Battle of the Atlantic</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>1939 to 1945</b></li>
+<li class="big" data-s="2"><b>Longest</b> campaign of the war</li>
+<li class="big" data-s="3"><b>Allies</b> against <b>Axis</b></li></ul></div><aside class="say" hidden><p>It began at the very start of the war in Europe, in September 1939, and went on until May 8, 1945.</p><p>It was the longest campaign of WWII, and the outcome of the war depended on it.</p><p>It was a struggle between the Allied and Axis powers, mainly Britain and Germany, for control of the sea routes between the Americas, Europe and Africa.</p></aside></section>
+<section class="slide" data-id="convoy" data-steps="3"><div class="col"><p class="k">Battle of the Atlantic</p><h2>Keep the lifeline open</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Germany tried to <b>cut off</b> Britain</li>
+<li class="big" data-s="2">Ships sailed in <b>convoys</b></li>
+<li class="big" data-s="3">Guarded by <b>sea</b> and <b>air</b></li></ul></div><aside class="say" hidden><p>Germany wanted to cut Britain off from overseas supplies. The Allies could only win if North American supplies reached Britain and Europe.</p><p>A convoy is a group of ships that sail together with escorts. Convoys made ships easier to control and protect.</p><p>The RCAF flew patrols from Newfoundland from 1939. Aircraft flew from both sides of the Atlantic and from Iceland, and covered the whole route except a gap of about 483 km in mid-ocean.</p></aside></section>
+<section class="slide" data-id="navy" data-steps="3"><div class="col"><p class="k">Battle of the Atlantic</p><h2>Canada’s navy grows</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Start: <b>13</b> vessels</li>
+<li class="big" data-s="2">End: <b>373</b> fighting ships</li>
+<li class="big" data-s="3"><b>3000</b> people to over <b>90 000</b></li></ul></div><aside class="say" hidden><p>The Royal Canadian Navy began the war with 13 vessels and 3000 men.</p><p>It ended the Battle of the Atlantic with 373 fighting ships and over 90 000 men.</p></aside></section>
+<section class="slide" data-id="cost" data-steps="3"><div class="col"><p class="k">Battle of the Atlantic</p><h2>The cost</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Axis: over <b>700</b> U-boats</li>
+<li class="big" data-s="2">Allies: more than <b>3000</b> ships</li>
+<li class="big" data-s="3"><b>72 000</b> seamen in all</li></ul></div><aside class="say" hidden><p>The Axis powers lost over 700 U-boats and 32 000 seamen. A U-boat is a German submarine.</p><p>The Allied powers lost more than 3000 ships and 40 000 seamen. That makes about 72 000 seamen on both sides.</p><p>Most of the Allied losses were merchant ships, and the civilian seamen and passengers who sailed in them.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">When was the Battle of the Atlantic?</span><div class="ans" data-s="1"><span><b>1939</b> to <b>May 8, 1945</b></span></div></li>
+<li><span class="q">Who fought it?</span><div class="ans" data-s="2"><span><b>Allied</b> and <b>Axis</b> powers</span></div></li>
+<li><span class="q">How many Allied ships were lost?</span><div class="ans" data-s="3"><span>More than <b>3000</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What were the dates? From the start of the war in Europe in September 1939 until May 8, 1945.</p><p>Q2. Who was the struggle between? The Allied and Axis powers, mainly Britain and Germany, for control of the sea routes between the Americas, Europe and Africa.</p><p>Q3. How many ships and people were lost? Axis: over 700 U-boats and 32 000 seamen. Allies: more than 3000 ships and 40 000 seamen.</p></aside></section>
+<section class="slide" data-id="lib" data-steps="3"><div class="col"><p class="k">Over the Atlantic</p><h2>B-24 Liberator</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Bomber with <b>ten</b> seats</li>
+<li class="big" data-s="2">Flew a <b>long</b> way</li>
+<li class="big" data-s="3"><b>Submarine</b> hunter</li></ul></div><aside class="say" hidden><p>The B-24 Liberator was a ten-seat long-range bomber and reconnaissance aircraft. Reconnaissance means going to look and report.</p><p>More were built than any other U.S. aircraft in WWII. It first flew on December 29, 1939.</p><p>It is best known for the long-range raids on the oilfields of Ploesti, Romania in 1942 and 1943, and as a submarine hunter.</p></aside></section>
+<section class="slide" data-id="kit" data-steps="3"><div class="col"><p class="k">Over the coast</p><h2>Curtiss Kittyhawk Mk. 1</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Defended the <b>east coast</b></li>
+<li class="big" data-s="2">Then flew <b>west</b> to Alaska</li>
+<li class="big" data-s="3"><b>Four</b> machine guns</li></ul></div><aside class="say" hidden><p>The Kittyhawk first served at Dartmouth, Nova Scotia, where it was the only fighter unit for east coast defence.</p><p>It then moved to Annette Island, Alaska: the first fighter unit to fly from coast to coast.</p><p>It served with the RCAF from October 9, 1941 to December 16, 1946, mostly in home air defence.</p><p>It had four .50 calibre machine guns in the wings and could carry a drop tank or bombs.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What type of plane was the Liberator?</span><div class="ans" data-s="1"><span>A long-range <b>bomber</b></span></div></li>
+<li><span class="q">What did it hunt?</span><div class="ans" data-s="2"><span><b>Submarines</b></span></div></li>
+<li><span class="q">When did the Kittyhawk serve?</span><div class="ans" data-s="3"><span><b>1941</b> to <b>1946</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What type of plane was the B-24 Liberator? A ten-seat long-range bomber/reconnaissance aircraft.</p><p>Q2. What is it best known for? The long-range raids on the oilfields of Ploesti, Romania in 1942 and 1943, and its effectiveness as a submarine hunter.</p><p>Q3. When did the Kittyhawk serve with the RCAF? From October 9, 1941 to December 16, 1946.</p></aside></section>
+<section class="slide" data-id="brit" data-steps="3"><div class="col"><p class="k">Second World War</p><h2>Battle of Britain</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>1940</b></li>
+<li class="big" data-s="2">Fought <b>wholly in the air</b></li>
+<li class="big" data-s="3">Germany’s first <b>failure</b></li></ul></div><aside class="say" hidden><p>The guide gives the dates as August 8 to October 31, 1940. The first phase, over the Channel, started on July 10.</p><p>It was the first major battle fought wholly in the air. The United Kingdom faced Germany and Italy.</p><p>The Luftwaffe is the German air force. It tried to gain air superiority over the Royal Air Force (RAF) before a planned invasion of Britain. It failed. This was the first time the Nazis were stopped.</p><p>Pilots came from many countries, including Canada, Poland, New Zealand, Czechoslovakia, Belgium, Australia, South Africa, France and Ireland. The highest scoring unit was No. 303 Polish Fighter Squadron.</p></aside></section>
+<section class="slide" data-id="phase" data-steps="4"><div class="col"><p class="k">Battle of Britain</p><h2>Four phases</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">July 10: the <b>Channel</b></li>
+<li class="big" data-s="2">August 8: <b>coastal</b> airfields</li>
+<li class="big" data-s="3">August 24: <b>more airfields</b></li>
+<li class="big" data-s="4">September 7: <b>towns and cities</b></li></ul></div><aside class="say" hidden><p>July 10 to August 11: the Channel battles.</p><p>August 8 to August 23: the early assault against the coastal airfields.</p><p>August 24 to September 6: the Luftwaffe targets the airfields. This was the critical phase.</p><p>September 7 onward: the day attacks switch to British towns and cities.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What year was the Battle of Britain?</span><div class="ans" data-s="1"><span><b>1940</b></span></div></li>
+<li><span class="q">Who was it between?</span><div class="ans" data-s="2"><span>The <b>United Kingdom</b>, and Germany and Italy</span></div></li>
+<li><span class="q">Name two other countries whose pilots flew.</span><div class="ans" data-s="3"><span><b>Canada, Poland</b> and many more</span></div></li></ol></div><aside class="say" hidden><p>Q1. What were the dates? The guide’s answer is August 8, 1940 until October 31, 1940.</p><p>Q2. Who was the battle between? The Allied Forces and Axis powers: the United Kingdom, and Germany and Italy.</p><p>Q3. Name two other countries involved. Poland, New Zealand, Canada, Czechoslovakia, Belgium, Australia, South Africa, France, Ireland, the United States, Jamaica, Palestine and Southern Rhodesia (Zimbabwe).</p></aside></section>
+<section class="slide" data-id="hur" data-steps="3"><div class="col"><p class="k">Battle of Britain</p><h2>Hawker Hurricane Mk. I</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">A <b>steady</b> gun platform</li>
+<li class="big" data-s="2">Sent after <b>bombers</b></li>
+<li class="big" data-s="3">Weak point: <b>fuel tank</b></li></ul></div><aside class="say" hidden><p>A single-seater fighter with a Rolls-Royce Merlin engine and eight Browning machine guns, four in each wing.</p><p>It was less twitchy than the Spitfire and a more stable gun platform. The RAF liked to send Hurricanes against bombers.</p><p>Its drawback was a fuel tank just behind the cockpit firewall. It could catch fire and badly burn the pilot before he could bail out.</p></aside></section>
+<section class="slide" data-id="spit" data-steps="3"><div class="col"><p class="k">Battle of Britain</p><h2>Spitfire Mk. 1</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Best <b>view</b> for the pilot</li>
+<li class="big" data-s="2">Sent after <b>fighters</b></li>
+<li class="big" data-s="3">Same <b>Merlin</b> engine</li></ul></div><aside class="say" hidden><p>A similar single-seater fighter with the same Merlin engine and eight Browning machine guns.</p><p>Its one-piece sliding moulded canopy gave the best visibility, so the pilot had a better chance of spotting an enemy.</p><p>The RAF set up the Spitfires against the fighter escorts waiting higher up.</p></aside></section>
+<section class="slide" data-id="race" data-steps="3"><div class="col"><p class="k">Battle of Britain</p><h2>Side by side</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Hurricane: <b>539 km/h</b></li>
+<li class="big" data-s="2">Spitfire: <b>589 km/h</b></li>
+<li class="big" data-s="3">Both <b>shake</b> before a stall</li></ul></div><aside class="say" hidden><p>Maximum speeds: Hurricane 539 km/h, Spitfire 589 km/h.</p><p>Both gave plenty of warning of a stall by shaking violently. The German Bf-109 gave no warning, so its pilots were afraid to push it. That let the RAF fighters out-turn it.</p><p>Both were easy to fly and forgiving with new pilots. Armour in the front and back protected the pilot.</p><p>Both were slower in a power dive, and the engine could cut out under negative g.</p></aside></section>
+<section class="slide" data-id="chk5" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Top speed of the Hurricane?</span><div class="ans" data-s="1"><span><b>539 km/h</b></span></div></li>
+<li><span class="q">Top speed of the Spitfire?</span><div class="ans" data-s="2"><span><b>589 km/h</b></span></div></li>
+<li><span class="q">What was a drawback of the Hurricane?</span><div class="ans" data-s="3"><span>The <b>fuel tank</b> near the pilot</span></div></li></ol></div><aside class="say" hidden><p>Q1. Maximum speed of the Hurricane? 539 km/h.</p><p>Q2. Maximum speed of the Spitfire Mark 1? 589 km/h.</p><p>Q3. A drawback to the Hurricane? A fuel tank just behind the cockpit firewall, which could catch fire and severely burn the pilot before he managed to bail out.</p><p>End of lesson: What were the nicknames of the Sopwith Triplane? The Tripe or the Tripehound. What was the longest campaign of WWII? The Battle of the Atlantic. Which plane was less twitchy than the Spitfire? The Hawker Hurricane.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#3a1512,#7a2a1e,#f0b93a" data-fx="planes" data-qs="banner"><ul class="fin-sum"><li>WWI: the <b>Triplane</b> and the <b>Bristol Fighter</b>.</li><li>The <b>Atlantic</b>: Liberators and Kittyhawks guarded the way.</li><li>The <b>Battle of Britain</b>: Hurricanes and Spitfires held the sky.</li></ul><p class="fin-close">On parade, remember the people who flew them.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,ease,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const RED='#b3271e',SEA='#2f7d78',MUS='#d79a1e',INK='#2a1d16',CRM='#fbf4e2',SKY='#8cc0d6',OLV='#7d8a4a';
+/* cut paper: every shape has a soft shadow and a white edge */
+const path=(G,p,sm)=>{G.beginPath();if(!sm){p.forEach((q,i)=>i?G.lineTo(q[0],q[1]):G.moveTo(q[0],q[1]))}else{const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s=m(p[n-1],p[0]);G.moveTo(s[0],s[1]);for(let i=0;i<n;i++){const e=m(p[i],p[(i+1)%n]);G.quadraticCurveTo(p[i][0],p[i][1],e[0],e[1])}}G.closePath()};
+function cut(c,p,sm,e=.55){const G=g();G.save();G.translate(.6,.7);G.fillStyle='rgba(30,15,5,.22)';path(G,p,sm);G.fill();G.restore();path(G,p,sm);G.lineJoin='round';if(e){G.strokeStyle='#fffaf0';G.lineWidth=e*2;G.stroke()}G.fillStyle=c;G.fill()}
+const rndl=(x,y,r)=>{dot('#f2c230',x,y,r*1.18);dot('#2c4a86',x,y,r);dot('#fff',x,y,r*.66);dot('#c23026',x,y,r*.36)};
+const prop=(x,y,r,t)=>{const a=abs(cos(t*9));ell('rgba(60,45,30,.18)',x,y,.9,r);line('#4a3524',.9,x,y-r*a,x,y+r*a)};
+/* aircraft, nose to the right, about 44 long, centred on 0,0 */
+function plane(k,c,o={}){const t=W.T,G=g();c=c||'#7d8a4a';const d=o.d||'#5f6a36';
+ if(k==='tri'||k==='bi'){const two=k==='bi',ws=two?[-9,3.4]:[-11,-4.2,2.6];cut(c,[[-22,-1.6],[-8,-3],[8,-4],[14,-3.4],[14,3],[8,4],[-8,2],[-22,.4]]);cut(d,[[-22,-7],[-17,-7.6],[-14,-2],[-16,.6],[-22,.4]]);G.fillStyle='#fff';if(!o.blk){box('#c23026',-22.6,-6.8,1.4,6.8);box('#fff',-21.2,-6.9,1.4,6.9);box('#2c4a86',-19.8,-7,1.4,7)}cut('#8d8f94',[[11,-4],[16,-3.4],[16,3],[11,3.8]]);
+  ws.forEach((y,i)=>{const s=two?0:(2-i)*.9;cut(i%2?d:c,[[8+s,y-2],[2.4+s,y-2],[-4+s,y+2.2],[4+s,y+2.2]])});const s2=two?0:1.4;line('#4a3524',.7,5+s2,ws[0]-1,5,ws[ws.length-1]);line('#4a3524',.7,0+s2,ws[0]+1.5,-.4,ws[ws.length-1]+1.5);dot('#e7b893',-4.6,-4.4,1.5);box('#4a3524',-6.1,-5.6,2.6,.9);if(two){dot('#e7b893',-9,-4.2,1.5);box('#4a3524',-10.5,-5.4,2.6,.9);line('#333',.7,-10,-4.6,-15,-6.4)}rndl(-13,-.8,1.9);line('#4a3524',.7,6,3,9,9);line('#4a3524',.7,10,3,9,9);dot('#2a1d16',9,9.4,2.5);dot('#b9b2a4',9,9.4,1.1);prop(16.6,-.3,7.5,t)}
+ else if(k==='lib'){cut(c,[[21,-3],[23,0],[21,3.2],[10,4.4],[-14,3],[-24,-1],[-24,-2.6],[-8,-4.6],[14,-5]],1);cut('#bcd9e4',[[19,-3],[14,-5],[12,-3],[18,-1.6]]);cut('#bcd9e4',[[22.6,-1.6],[23.4,1.4],[20,1.6],[20,-1.6]],1);cut(d,[[-27,-9],[-20,-9],[-19,-5],[-20,2],[-26,2],[-27,-3]],1);cut(d,[[9,-4.6],[2,-4.8],[-9,6],[-9,8.6],[-4,8.4]]);[[7,-1.6],[2.6,3.4]].forEach(([x,y])=>{cut('#8d8f94',[[x+4,y-1.8],[x+4,y+1.8],[x-4,y+1.4],[x-4,y-1.4]]);prop(x+4.8,y,5,t+x)});rndl(-14,-.6,2)}
+ else{const K={spit:{f:[[21,-.8],[17,-3.2],[8,-4.4],[-3,-4.4],[-12,-2.8],[-22,-1.6],[-22,.4],[-10,2.4],[5,3.4],[17,2.6]],cn:[[4,-3.8],[2,-7.4],[-2.6,-7.2],[-5,-3.8]],t:[[-15,-2],[-18.6,-8.4],[-22.6,-7.4],[-23,0]],w:[[7,1.4],[7.4,3.4],[0,12],[-6,14],[-7,10],[-5,2]],s:1},
+   hur:{f:[[21,-.8],[16,-3.6],[6,-5.4],[-3,-6],[-12,-4],[-22,-1.8],[-22,.6],[-10,3.4],[5,4],[17,3]],cn:[[5,-5],[3,-8.8],[-4,-8.4],[-7,-5]],t:[[-14,-3],[-17,-9],[-22,-9],[-23,0]],w:[[7,1.6],[7,4],[1,13],[-6,13.4],[-7.4,11],[-5,2]],s:1},
+   kit:{f:[[20,-1.4],[16,-3.8],[6,-4.8],[-4,-4.6],[-12,-3],[-22,-1.4],[-22,.6],[-10,3],[4,4],[12,5.4],[18,4.2],[20,1.4]],cn:[[4,-4.2],[2,-7.6],[-4,-7.2],[-8,-4]],t:[[-14,-2],[-18,-8.6],[-22,-8],[-23.4,0]],w:[[6,2],[6,4],[-1,13],[-8,13.6],[-8,11],[-6,2]],s:0}}[k];
+  cut(c,K.f,1);cut('#bfe0ea',K.cn,1,.4);cut(d,K.t,1);if(!o.blk){box('#c23026',-18.4,-5.6,1.1,4);box('#fff',-17.3,-5.2,1.1,3.6);box('#2c4a86',-16.2,-4.6,1.1,3)}cut(d,K.w,K.s);if(o.tank){cut('#d9472b',[[4,-2],[1,-2.4],[1,1.6],[4,1.6]],0,.3)}rndl(-10,-.8,2);ell('#4a3524',20,-.6,2,1.9);prop(21,-.6,7.5,t)}}
+
+/* t: seconds since step s was revealed */
+const ago=s=>W.ST>s?9:W.ST===s?W.SE:-1;
+/* pop: stands up from the page with a springy fold */
+function pop(x,y,t,d,o={}){if(t<0)return;t=W.RM?9:t-(o.dl||0);if(t<0)return;const k=t>1.4?1:1-Math.exp(-5*t)*cos(t*11),G=g();G.save();G.translate(x,y);G.transform(1,0,(1-k)*.5,max(.02,k),0,0);d();G.restore()}
+/* a paper tab that holds a flyer above the page */
+const tab=(x,y,y2)=>{line('#efe3c6',1.4,x,y,x,y2);line('rgba(60,30,10,.2)',.3,x+.7,y,x+.7,y2)};
+function book(a,b,o={}){box(lg(0,0,0,60,'#8a5a38','#6b4128'),-125,3,250,90);for(let i=0;i<7;i++)box('rgba(40,15,0,.13)',-125,7+i*i*1.5,250,.5+i*.12);
+ poly('rgba(20,8,0,.3)',[[-35,12],[57,12],[64,36],[-42,36]]);poly(o.c||RED,[[-31,9],[53,9],[60,33.4],[-38,33.4]]);
+ for(let i=2;i>=0;i--){poly(i?'#e9dcbc':a,[[11,13+i*.7],[-28,10+i*.9],[-34,30+i],[11,32+i*.8]]);poly(i?'#e9dcbc':b||a,[[11,13+i*.7],[50,10+i*.9],[56,30+i],[11,32+i*.8]])}
+ poly('rgba(60,30,10,.16)',[[11,13],[8,12.8],[7,31.9],[11,32]]);poly('rgba(60,30,10,.08)',[[11,13],[14,12.8],[15,31.9],[11,32]]);
+ /* a page turning as the slide opens */const t=W.RM?9:W.E-.7;if(t<1&&W.cur){const p=clamp(t),q=cos(p*PI),h=sin(p*PI);poly('#f6ecd2',[[11,13],[11+39*q,10-h*22],[11+45*q,30-h*26],[11,32]])}}
+const up=t=>W.E-1.1-(t||0);
+const cloud=(x,y,s)=>cut('#fffdf6',[[x-6*s,y+1*s],[x-5*s,y-2*s],[x-2*s,y-2.4*s],[x,y-4.6*s],[x+3*s,y-2.8*s],[x+6*s,y-1.6*s],[x+6*s,y+1.2*s]],1,.3);
+function waves(y,c,n=3){for(let j=0;j<n;j++){const p=[];for(let i=0;i<=22;i++){const x=-31+i*3.9;p.push([x,y+j*5+(i%2?-1.2:1.2)+sin(W.T*1.4+j)*.5])}p.push([55,y+j*5+6],[-31,y+j*5+6]);cut(c[j%c.length],p,1,.35)}}
+const ship=(x,y,s,c='#7b8792')=>{const G=g();G.save();G.translate(x,y+sin(W.T*1.6+x)*.6);G.scale(s,s);cut(c,[[-9,0],[10,0],[7,4],[-7,4]]);cut('#a9b3bb',[[-4,0],[-4,-3.4],[3,-3.4],[3,0]]);cut(c,[[-1.4,-3.4],[-1.4,-6.6],[1,-6.6],[1,-3.4]]);G.restore()};
+const sub=(x,y,s)=>{const G=g();G.save();G.translate(x,y+sin(W.T+x)*.5);G.scale(s,s);cut('#4a4f57',[[-10,0],[-6,-1.8],[7,-1.8],[10,0],[7,1.8],[-6,1.8]],1);cut('#4a4f57',[[-2,-1.6],[-1.4,-4.6],[2,-4.6],[2.6,-1.6]]);G.restore()};
+const fly=(k,x,y,s,c,o={})=>{const G=g();G.save();G.translate(x,y+(W.RM?0:sin(W.T*1.3+x*.3)*.8));G.rotate((o.r||0)+(W.RM?0:sin(W.T*.9+x)*.025));G.scale(o.f?-s:s,s);plane(k,c,o);G.restore()};
+const marks=(ds)=>{/* quick check spread: three paper flaps */const st=W.ST;for(let i=0;i<3;i++){const x=-18+i*29;pop(x,24,up(i*.15),()=>{cut(CRM,[[-11,-26],[11,-26],[11,0],[-11,0]]);const on=st>i;if(on){const t=ago(i+1),G=g();G.save();G.beginPath();G.rect(-10.6,-25.6,21.2,25.2);G.clip();box([SKY,'#bcd7c0','#f0d492'][i],-11,-26,22,26);G.translate(0,-13);G.scale(.42*min(1,t*3),.42*min(1,t*3));ds[i]();G.restore()}else txt(String(i+1),0,-13,15,[RED,SEA,MUS][i])})}};
+const card=(s,x,y,w,c=CRM,f=INK,z=3.4)=>{cut(c,[[x-w/2,y-3.6],[x+w/2,y-3.6],[x+w/2,y+3.6],[x-w/2,y+3.6]]);txt(s,x,y,z,f)};
+const poppy=(x,y,s)=>{line('#4f7a3c',.5*s,x,y,x+sin(W.T+x)*.4,y+7*s);for(let i=0;i<4;i++)ell('#c8261c',x+cos(i*PI/2+.4)*1.5*s,y+sin(i*PI/2+.4)*1.3*s,1.8*s,1.5*s);dot('#1c1412',x,y,.9*s)};
+
+const S={
+ title:{m:'sky',z:.92,d(){book(SKY,'#a8d0dc');cloud(-20,-26,1.3);cloud(44,-33,1);[['tri',-12,-6,.8,'#8a6a3c',.1],['spit',34,-12,.95,OLV,.35],['lib',10,-28,.85,'#8b9478',.6]].forEach(([k,x,y,s,c,t])=>pop(x,24,up(t),()=>{tab(0,0,y-24);fly(k,0,y-24,s,c,{d:k==='tri'?'#6b4f2a':undefined})}))}},
+ why:{m:'dawn',z:1,d(){book('#cfe0b4','#dbe6bf');pop(12,21,up(),()=>{cut('#d9d4c6',[[-9,0],[-9,-4],[9,-4],[9,0]]);cut('#c9c3b2',[[-6,-4],[-4,-34],[4,-34],[6,-4]]);cut('#d9d4c6',[[-6,-34],[0,-39],[6,-34]]);line('#a59f8d',.8,0,-28,0,-14);line('#a59f8d',.8,-3,-24,3,-24)});
+  if(W.ST>=1)[-24,40].forEach((x,i)=>pop(x,20,ago(1)-i*.2,()=>{line('#8a6a3c',1,0,0,0,-34);const w=sin(W.T*2+i)*1;const f=[[0,-34],[16,-33+w],[16,-23+w],[0,-24]];cut('#fff',f);box(RED,0,-33.8,4,10);box(RED,12,-33+w,4,10);poly(RED,[[8,-31.6+w*.5],[9.4,-28.6+w*.5],[8,-25.4+w*.5],[6.6,-28.6+w*.5]])}));
+  if(W.ST>=2)for(let i=0;i<11;i++)pop(-28+i*8,30-(i%3)*4,ago(2)-i*.06,()=>poppy(0,-7,.9))}},
+ tri:{m:'sky',z:1.05,d(){book('#c9dba0','#b9d08c');cloud(-22,-28,1);cloud(40,-30,1.3);pop(10,24,up(),()=>{tab(-4,0,-26);tab(4,0,-26);fly('tri',0,-28,1.35,'#8a6a3c',{d:'#6b4f2a'})});if(W.ST>=2)[-41,-31,-21].forEach((y,i)=>pop(38,y+24,ago(2)-i*.25,()=>{line(INK,.5,-6,0,-16,0);cut(MUS,[[-4,-3.4],[4,-3.4],[4,3.4],[-4,3.4]]);txt(String(i+1),0,0,4.6,INK)}));if(W.ST>=3)pop(10,28,ago(3),()=>card('THE TRIPE',0,-5,30,RED,'#fff',5))}},
+ black:{m:'dawn',z:.95,d(){book('#e2c48a','#d8b878');const N=['MARIA','SHEEP','PRINCE','ROGER','DEATH'];cloud(6,-34,1);N.forEach((n,i)=>{const x=-21+i*16,y=-20+(i%2)*17-(i===2?3:0);pop(x,24,up(i*.14),()=>{tab(0,0,y-24);fly('tri',0,y-24,.56,W.ST>=2?'#23201e':'#8a6a3c',{d:W.ST>=2?'#111':'#6b4f2a',blk:W.ST>=2})});if(W.ST>=2)pop(x,y+9,ago(2)-i*.12,()=>card(n,0,0,13.4,'#23201e','#fff',2.7))});if(W.ST>=1)pop(-18,31,ago(1),()=>card('ALL CANADIAN',0,-5,27,RED,'#fff',3.8));if(W.ST>=3)pop(36,31,ago(3),()=>{const n=floor(min(87,ago(3)*60));cut(RED,[[-14,-14],[14,-14],[14,0],[-14,0]]);txt(String(n),0,-7,11,'#fff')})}},
+ bris:{m:'sky',z:1.08,d(){book('#b9d08c','#c9dba0');cloud(38,-30,1.2);pop(8,24,up(),()=>{tab(-6,0,-22);tab(4,0,-22);fly('bi',0,-24,1.4,OLV)});if(W.ST>=1)pop(-3,-5,ago(1),()=>{line(INK,.5,-2,-1,-5,-8);card('PILOT AND OBSERVER',2,-21,36,MUS,INK,3.2)});if(W.ST>=2)pop(10,29,ago(2),()=>card('BRISFIT',0,-4,26,RED,'#fff',5));if(W.ST>=3){const p=(W.T*1.3)%1;for(let i=0;i<3;i++)dot('#f2a23a',32+((p+i/3)%1)*18,-2-((p+i/3)%1)*1,.8)}}},
+ advice:{m:'storm',z:.92,d(){book('#b8b2a0','#a9a391');cloud(-18,-30,1.2);cloud(26,-34,1);if(W.ST<2)pop(8,24,up(),()=>{tab(0,0,-24);const k=W.ST>=1?0:sin(W.T*1.2)*.3;fly('bi',0,-26,1.2,OLV,{r:k})});if(W.ST===1)pop(8,30,ago(1),()=>card('FLY GENTLY',0,-6,34,'#fff',RED,5));
+  if(W.ST>=2){const dn=W.ST>=3?ago(3):-1;for(let i=0;i<6;i++){const x=-25+(i%3)*14,y=-24+floor(i/3)*18,hit=i<4&&dn>=0,p=hit?clamp((dn-i*.3)/1.6):0;al(1-p);fly('bi',x,y+p*30,.42,OLV,{r:p*.7});al(1)}for(let i=0;i<5;i++)fly('bi',30+(i%2)*13,-32+i*9,.42,i?'#8e959a':'#c23026',{f:1,d:i?'#767d82':'#96201a',blk:1});pop(36,31,ago(2),()=>card('RED BARON’S FLIGHT',0,-6,34,RED,'#fff',3.2));}if(W.ST>=3)pop(-12,31,ago(3)-1,()=>card('4 OF 6 LOST',0,-6,28,INK,'#fff',4))}},
+ chk1:{m:'sky',z:1,d(){book('#f1e2b8');marks([()=>plane('tri','#8a6a3c',{d:'#6b4f2a'}),()=>plane('tri','#23201e',{d:'#111',blk:1}),()=>plane('bi',OLV)])}},
+ atl:{m:'sea',z:.92,d(){book('#4f9aa0','#4f9aa0');/* map: two coasts and the ocean between */pop(-22,24,up(),()=>cut('#b9c98a',[[-12,0],[-12,-40],[2,-42],[8,-34],[2,-27],[6,-20],[-1,-12],[2,0]]));pop(44,24,up(.2),()=>cut('#d8c489',[[12,0],[12,-40],[2,-41],[-3,-33],[2,-26],[-5,-18],[-2,-8],[-6,0]]));pop(34,4,up(.35),()=>cut('#d8c489',[[-3,0],[-4,-9],[0,-13],[2,-6],[4,0]]));
+  const p=(W.T*.1)%1;for(let i=0;i<3;i++)ship(mix(-10,28,(p+i/3)%1),12-sin((p+i/3)%1*PI)*13,.55);waves(20,['#2f7d88','#3b8f97','#2a6f78'],2);
+  if(W.ST>=1)pop(11,-12,ago(1),()=>{cut(CRM,[[-17,-19],[17,-19],[17,0],[-17,0]]);box(RED,-17,-19,34,5);txt('SEPTEMBER 1939',0,-9.6,3.6,INK);txt('TO MAY 1945',0,-4.6,3.6,INK)});if(W.ST>=3){pop(-22,30,ago(3),()=>card('ALLIES',0,-5,20,'#2c4a86','#fff',4));sub(24,18,.7);sub(8,23,.6);pop(42,30,ago(3)-.3,()=>card('AXIS',0,-5,18,'#3b3b40','#fff',4))}}},
+ convoy:{m:'sea',z:1,d(){book('#4f9aa0','#4f9aa0');const st=W.ST;waves(4,['#6fb0b2','#57a0a4'],1);if(st>=2)for(let i=0;i<6;i++)pop(-14+(i%3)*22+floor(i/3)*8,12+floor(i/3)*8,ago(2)-i*.1,()=>ship(0,-2,.8,['#8a5a3a','#6f7f5a','#7b6a8a'][i%3]));else pop(10,12,up(),()=>ship(0,-3,1.6,'#8a5a3a'));waves(17,['#3b8f97','#2f7d88'],2);
+  if(st===1){sub(-18+sin(W.T*.6)*4,21,1);sub(40+cos(W.T*.5)*4,24,1);line('#fff',.7,-8+((W.T*.6)%1)*10,18,-4+((W.T*.6)%1)*10,17)}
+  if(st>=3){ship(-26,27,.8,'#59656f');ship(49,27,.8,'#59656f');pop(-24,28,ago(3),()=>0);[[-12,-26],[36,-30]].forEach(([x,y],i)=>pop(x,6,ago(3)-i*.2,()=>{tab(0,0,y-6);fly('lib',0,y-6,.75,'#8b9478')}));}
+  if(st>=3)card('AIR AND SEA ESCORTS',12,-8,38,CRM,INK,3.2)}},
+ navy:{m:'sea',z:.95,d(){book('#4f9aa0','#4f9aa0');const st=W.ST;const n=st>=2?13+floor(clamp(ago(2)/2.2)*47):13;for(let i=0;i<n;i++){const r=floor(i/12),c=i%12;if(i<13&&W.E-1.1<i*.05)continue;ship(-24+c*6.3+(r%2)*2,24-r*6.2,.34,i<13?RED:'#59656f')}if(st>=1)pop(-18,-12,ago(1),()=>card('13',0,-6,14,RED,'#fff',7));if(st>=2)pop(12,-12,ago(2)-1.2,()=>card(String(373),0,-6,20,'#59656f','#fff',7));if(st>=3)pop(42,-12,ago(3),()=>{for(let i=0;i<5;i++)person(-9+i*4.4,-10-(i%2),8,{c:'#1d2d52',hc:'#fff'});card('90 000',0,-6,23,MUS,INK,6)})}},
+ cost:{m:'dusk',z:1,d(){book('#35606e','#35606e',{c:'#4a1d18'});const st=W.ST;waves(6,['#3d6f7c','#345f6c','#2b4f5c'],3);if(st>=1){sub(-20,20,1.1);sub(-8,27,.9);al(.6);for(let i=0;i<8;i++)dot('#fff',-20+sin(i*3)*6,16-((W.T*.3+i/8)%1)*9,.5);al(1);pop(-16,0,ago(1),()=>card('700 U-BOATS',0,-6,31,'#3b3b40','#fff',4.4))}if(st>=2){const G=g();[[20,16],[36,21],[46,13]].forEach(([x,y],i)=>{G.save();G.translate(x,y);G.rotate(.28+i*.06);ship(0,0,.85,'#8a5a3a');G.restore()});pop(34,0,ago(2),()=>card('3000 SHIPS',0,-6,30,'#2c4a86','#fff',4.4))}
+  if(st>=3){/* a wreath on the water */const t=ago(3);al(clamp(t));for(let i=0;i<22;i++){const a=i/22*TAU;ell('#2f5f3a',11+cos(a)*8,-25+sin(a)*8,2.6,1.4,a)}for(let i=0;i<7;i++){const a=i/7*TAU+.3;dot('#c8261c',11+cos(a)*8,-25+sin(a)*8,1.5);dot('#1c1412',11+cos(a)*8,-25+sin(a)*8,.5)}al(1)}}},
+ chk2:{m:'sea',z:1,d(){book('#f1e2b8');marks([()=>{txt('1939',0,-6,16,RED);txt('TO 1945',0,12,13,INK)},()=>{ship(-12,-8,1.4,'#2c4a86');sub(10,14,1.5)},()=>{[[-10,-10],[12,0],[-8,14]].forEach(([x,y])=>ship(x,y,1.1,'#8a5a3a'))}])}},
+ lib:{m:'sea',z:1.02,d(){book('#4f9aa0','#57a0a4');const st=W.ST;cloud(-18,-32,1);const bob=st>=2?sin(W.T*.5)*6:0;pop(8,24,up(),()=>{tab(-6,0,-36);tab(6,0,-36);fly('lib',bob,-38,1.45,'#8b9478',{d:'#6d7660'})});waves(14,['#3b8f97','#2f7d88'],2);
+  if(st===1)for(let i=0;i<10;i++){const x=-20+i*7;pop(x,30,ago(1)-i*.07,()=>{dot('#e7b893',0,-6,2);box('#6b4f2a',-2,-8.4,4,1.6);cut('#54613a',[[-2.6,-3.8],[2.6,-3.8],[3,1],[-3,1]])})}
+  if(st===2){const p=clamp(ago(2)/2);W.g.setLineDash([2,1.6]);line(RED,.9,-28,10,-28+80*p,10-sin(p*PI)*6);W.g.setLineDash([])}
+  if(st>=3){sub(14+sin(W.T*.4)*6,20,1.3);const a=.14+.06*sin(W.T*3);al(a+.12);poly('#fff6b0',[[8+bob,-8],[4+sin(W.T*.4)*6,20],[26+sin(W.T*.4)*6,20]]);al(1);pop(38,31,ago(3),()=>card('FOUND IT',0,-3,22,RED,'#fff',4))}}},
+ kit:{m:'dawn',z:1,d(){book('#a9c58a','#a9c58a');const st=W.ST;/* Canada as a paper strip from coast to coast */pop(10,20,up(),()=>{cut('#7fa868',[[-34,0],[-38,-9],[-30,-16],[-16,-15],[-6,-18],[6,-14],[16,-17],[28,-12],[40,-7],[36,0]],1);for(let i=0;i<6;i++)cut('#5d8a50',[[-30+i*3.5,-8],[-28+i*3.5,-13],[-26+i*3.5,-8]],0,.3)});[[46,12,'DARTMOUTH',1],[-22,12,'ALASKA',2]].forEach(([x,y,n,s])=>{if(st>=s)pop(x,y,ago(s),()=>{line(INK,.8,0,0,0,-9);dot(RED,0,-9,2.2);card(n,s===1?-4:0,5,s===1?24:18,CRM,INK,3)})});
+  const p=st>=2?ease(clamp(ago(2)/3.4)):0,x=mix(30,-4,p);pop(x,4,up(.3),()=>{tab(0,0,-24);fly('kit',0,-26,1.05,OLV,{f:1})});if(st>=3)for(let i=0;i<4;i++){const q=(W.T*1.6+i*.2)%1;line('#f2a23a',.7,x-16-q*16,-24+i*1.8,x-19-q*16,-24+i*1.8)}}},
+ chk3:{m:'sea',z:1,d(){book('#f1e2b8');marks([()=>plane('lib','#8b9478',{d:'#6d7660'}),()=>sub(0,0,1.8),()=>plane('kit',OLV)])}},
+ brit:{m:'sky',z:.98,d(){book('#9fc48a','#5aa0b4');const st=W.ST;/* the island, the Channel and two sides */pop(-12,23,up(),()=>{cut('#8fbf74',[[-18,0],[-16,-12],[-8,-14],[-6,-26],[0,-34],[4,-26],[2,-18],[10,-10],[16,-4],[14,0]],1);for(let i=0;i<5;i++)box('#fffdf6',6+i*2,-3,1.6,3.4)});pop(46,23,up(.2),()=>cut('#d8c489',[[10,0],[10,-18],[0,-13],[-7,-5],[-8,0]]));
+  if(st>=1)pop(12,-24,ago(1),()=>card('1940',0,-8,22,RED,'#fff',7));if(st>=2){for(let i=0;i<4;i++){const a=W.T*.5+i*PI/2;fly(i%2?'spit':'hur',12+cos(a)*25,-12+sin(a)*10,.42,OLV,{f:sin(a)>0?1:0})}[0,1].forEach(i=>{const a=W.T*.5+i*PI+.8;fly('kit',12+cos(a)*15,-12+sin(a)*6,.36,'#8e959a',{f:sin(a)>0?1:0,d:'#6d747a',blk:1})})}if(st>=3)pop(14,33,ago(3),()=>card('INVASION STOPPED',0,-5,36,INK,'#fff',3.8))}},
+ phase:{m:'dawn',z:.98,d(){book('#f1e2b8');const st=W.ST,C=[SEA,MUS,RED,'#3b3b40'],D=['JULY 10','AUG 8','AUG 24','SEPT 7'];for(let i=0;i<4;i++){const x=-20+i*20.6,on=st>i;pop(x,25,up(i*.12),()=>{cut(on?CRM:'#e3d3a8',[[-9,-44],[9,-44],[9,0],[-9,0]]);box(C[i],-9,-44,18,7);txt(D[i],0,-40.4,3.5,'#fff');if(!on){txt(String(i+1),0,-18,11,'#c3ae7c');return}const G=g(),t=ago(i+1);G.save();G.beginPath();G.rect(-9,-37,18,37);G.clip();box([SKY,'#cfe3c0','#cfe3c0','#f0c38a'][i],-9,-37,18,37);
+   if(i===0){for(let j=0;j<3;j++)box(['#3b8f97','#2f7d88','#2a6f78'][j],-9,-12+j*4+sin(W.T*2+j)*.6,18,9)}
+   if(i===1){poly('#3b8f97',[[-9,0],[-9,-10],[9,-5],[9,0]]);poly('#8fbf74',[[-9,-10],[9,-20],[9,-5]]);poly('#cfc9bb',[[-2,-11],[7,-15],[8,-13],[-1,-9]])}
+   if(i===2){box('#8fbf74',-9,-16,18,16);poly('#cfc9bb',[[-7,-3],[-4,-3],[4,-15],[2,-15]]);poly('#cfc9bb',[[4,-3],[7,-3],[-2,-14],[-4,-14]])}
+   if(i===3){for(let j=0;j<5;j++){box(['#6b4f5a','#7b5a50'][j%2],-9+j*3.7,-12-(j*5)%7,3.4,20);box('#ffe59a',-8+j*3.7,-8,1,1.4)}}
+   for(let j=0;j<3;j++)fly('spit',-5+j*5+((W.T*2)%4),-30+j*4,.13,OLV);G.restore()})}}},
+ chk4:{m:'sky',z:1,d(){book('#f1e2b8');marks([()=>txt('1940',0,0,21,RED),()=>{fly('spit',0,-10,.8,OLV);fly('kit',0,14,.8,'#8e959a',{f:1,d:'#6d747a',blk:1})},()=>{for(let i=0;i<5;i++)person(-16+i*8,14,22,{c:['#2b4f86','#6b4f2a','#54613a','#3b3b40',RED][i],hc:'#4a3524'})}])}},
+ hur:{m:'sky',z:1.1,d(){book('#b9d08c','#c9dba0');const st=W.ST;cloud(-16,-30,1);pop(8,24,up(),()=>{tab(-4,0,-26);tab(4,0,-26);fly('hur',0,-28,1.35,OLV,{tank:st>=3})});if(st>=1&&st<3){[-2.5,0,2.5].forEach((y,i)=>{const q=(W.T*2+i*.3)%1;line('#f2a23a',.8,38+q*12,-1+y,42+q*12,-1+y)})}if(st===2)pop(42,-12,ago(2),()=>{tab(0,24,-8);fly('lib',0,-12,.5,'#8e959a',{d:'#6d747a'})});if(st>=3){const r=6+sin(W.T*4);W.g.strokeStyle=RED;W.g.lineWidth=.9;W.g.beginPath();W.g.arc(11,-4,r,0,TAU);W.g.stroke();pop(34,-10,ago(3),()=>{line(RED,.8,-16,3,-5,-6);card('FUEL TANK',2,-11,24,RED,'#fff',4)})}}},
+ spit:{m:'dawn',z:1.1,d(){book('#c9dba0','#b9d08c');const st=W.ST;cloud(38,-32,1.1);const y=st>=2?-34:-27;pop(8,24,up(),()=>{tab(-4,0,y);tab(4,0,y);fly('spit',0,y-1,1.38,'#6f8a66',{d:'#536b4c'})});if(st===1){al(.28);poly('#fff6b0',[[7,-13],[50,-38],[54,-6]]);poly('#fff6b0',[[4,-13],[-30,-36],[-34,-10]]);al(1);pop(34,30,ago(1),()=>card('CLEAR VIEW',0,-3,26,SEA,'#fff',4))}if(st===2)[0,1].forEach(i=>fly('kit',-18+i*52,12+i*3,.5,'#8e959a',{d:'#6d747a',blk:1,f:i}));if(st>=3){pop(30,31,ago(3),()=>card('MERLIN ENGINE',0,-4,32,MUS,INK,4));for(let i=0;i<3;i++){const q=(W.T+i/3)%1;al(1-q);dot('#fff',24-q*16,-7+i-q*3,1+q*2);al(1)}}}},
+ race:{m:'sky',z:.95,d(){book('#b9d08c','#c9dba0');const st=W.ST;[['hur',539,-22,OLV,MUS,1],['spit',589,-2,'#6f8a66',SEA,2]].forEach(([k,v,y,c,b,s],i)=>{const on=st>=s,t=on?ago(s):-1,p=on?ease(clamp(t/1.8)):0,len=v/589*66;cut('#efe3c6',[[-26,y+9],[44,y+9],[44,y+13],[-26,y+13]]);if(on)box(b,-26,y+9.5,len*p,3);const sh=st>=3?sin(W.T*40)*.7:0;pop(0,24,up(i*.2),()=>{const x=-14+(len-14)*p;tab(x,y-14,y-24);fly(k,x+sh,y-24+sh,.62,c)});if(on)card(floor(v*p)+' km/h',-12,y+11,24,b,i?'#fff':INK,4)});if(st>=3)pop(10,31,ago(3),()=>card('SHAKING = STALL WARNING',0,-4,46,RED,'#fff',3.6))}},
+ chk5:{m:'dawn',z:1,d(){book('#f1e2b8');marks([()=>{txt('539',0,-4,22,RED);txt('km/h',0,14,10,INK)},()=>{txt('589',0,-4,22,SEA);txt('km/h',0,14,10,INK)},()=>plane('hur',OLV,{tank:1})])}},
+ end:{m:'dusk',z:.86,d(){book('#d9b070','#cfa364',{c:'#4a1d18'});for(let i=0;i<9;i++)pop(-26+i*9,30-(i%2)*5,up(i*.08),()=>poppy(0,-7,.8));[['tri',-18,-20,.62,'#8a6a3c'],['lib',12,-30,.7,'#8b9478'],['spit',-6,-2,.62,OLV],['hur',30,-10,.62,OLV]].forEach(([k,x,y,s,c],i)=>pop(x,20,up(.3+i*.2),()=>{tab(0,0,y-20);fly(k,0,y-20,s,c)}))}}
+};
+/* on a phone the whole spread fits the width */
+for(const k in S){const d=S[k].d;S[k].d=()=>{if(!W.wide){g().scale(.88,.88);g().translate(-11,4)}d()}}
+const M=(a,b,c,dk)=>({sky:[a,b,c],hill:[c,c],ground:['#8a5a38','#6b4128'],deco:'#5b3a26',...(dk?{}:{})});
+W.init({moods:{sky:M('#7fb6cf','#a9d0dc','#d9e8dc'),dawn:M('#e9b27a','#f0cf9c','#f7e6c2'),sea:M('#5f9aa8','#8fc0c4','#cfe2d8'),storm:M('#7d8288','#a3a6a6','#c9c6ba'),dusk:M('#3a2f4a','#8a4f52','#e0a06a')},
+ scenes:S,
+ deco(s,k,c){/* things on the table between books */if(k===0){W.box('#b3271e',-s*.6,-s*.3,s*1.2,s*.3);W.box('#2f7d78',-s*.5,-s*.55,s*1.1,s*.25)}else if(k===1){W.dot('#d79a1e',0,-s*.3,s*.3)}else W.line('#d79a1e',s*.12,-s*.6,0,s*.5,-s*.35)},
+ traveller(x,y,s,dir){const G=W.g;G.translate(x,y);G.scale(s/22*dir,s/22);plane('spit','#7d8a4a')}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
