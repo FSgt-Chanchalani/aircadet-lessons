@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M230.02 Review Game: Discuss Significant Events in 20th Century Canadian Military History</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M230.02, significant events in 20th century Canadian military history. Each team restores its own stained-glass memorial window, one pane for each right answer, with a sky watch challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: quiet, short and respectful.
+   IDEA: the lesson's hall of windows. Each team restores its own memorial window, pane by pane.
+   PICTURE: two arched windows in a stone wall. A right answer sets a lit pane of coloured glass; a wrong one lets a pane go dim. Eight panes finish a poppy, a dove, a ship and an aircraft.
+   COLOUR and TYPE: limestone, slate and bronze with ruby, cobalt, amber and green glass. Barlow Condensed and Barlow.
+   LAYOUT: windows left, stone tablets right; on a phone the windows sit between. */
+:root{--bg:#cfc7b6;--card:#f4efe4;--txt:#2b2f38;--mute:#5f5a4e;--pri:#9c1c28;--ont:#fff;--sel:#e4d7b8;--rule:#a97c3a;--hot:#2f5ca8;--qx:calc(97vw - min(42vw,640px))}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{opacity:.45}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--rule)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#qb h2{padding-right:62px}
+.box{border:2px solid #a97c3a}#qb h2{padding-right:62px}.opt{border:2px solid #a97c3a}.opt::before{background:#2b2f38;color:#fff}.opt.ok,.opt.no{border-color:transparent}.sky{grid-column:1/-1;position:relative;height:clamp(130px,23vh,200px);background:#a9c6dc;border:2px solid #2b2f38;overflow:hidden}.sky svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M230.02 · Review game</p>
+ <h1>Discuss Significant Events in 20th Century Canadian Military History</h1>
+ <p>Your team restores its own memorial window. A right answer <b>lights a pane of glass</b>; a wrong one lets a pane go dim. Finish all eight panes. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Begin</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New window</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide,T=0,lt=0;const fx=[],pos=[0,0],N=8,STEP=100;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const R=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},D=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()},E=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,max(0,a),max(0,b),r,0,TAU);g.fill()};
+const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const tag=(s,x,y,fs,bg,fg,a='left')=>{g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width+fs*.8,x0=a==='left'?x:a==='right'?x-tw:x-tw/2;R(bg,x0,y,tw,fs*1.45);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+tw/2,y+fs*.77)};
+const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;return b};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* live round: prompts come one at a time while a meter drains; each right pick tops it up. cards: [prompt, right]; picks: the buttons */
+function live({q,why,cards,picks,n=6,secs=30,word='Meter',cols=2}){return{type:'custom',make(){const set=shuf(cards).slice(0,n);let iv=0;return{q,why,answer:set.map(c=>c[0]+' → '+c[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+ let k=0,good=0,m=1,last=performance.now();const p=document.createElement('div');p.className='live';p.style.gridColumn='1 / -1';p.innerHTML='<b></b><div class="bar"><i></i></div>';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const nx=()=>{if(k>=set.length)return fin();p.firstChild.textContent=(k+1)+' of '+set.length+'. '+set[k][0]};const fin=()=>{clearInterval(iv);done(good>=Math.ceil(set.length*.7),good/set.length,good+' of '+set.length+' right')};
+ const bs=picks.map(x=>{const b=mk('piece',x);b.dataset.n='•';b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===x;if(ok){good++;m=min(1,m+.25)}else m=max(0,m-.15);b.style.background=ok?'#cfeec0':'#f7c9c2';b.style.color='#111';setTimeout(()=>{b.style.background='';b.style.color=''},260);k++;nx()};return b});
+ iv=setInterval(()=>{const t=performance.now();m-=(t-last)/1000/secs;last=t;p.querySelector('i').style.transform=`scaleX(${clamp(m)})`;if(m<=0)fin()},80);box.replaceChildren(p,...bs);nx()}}}}}
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+
+const NAMES=['Blue window','Green window'],COL=['#2f5ca8','#2f7a55'],HOT='#e0a030',SOLO='Your window',WORD='PANES',SIDE='right',UNIT=n=>n>0&&n%STEP===0?(n/STEP)+(n===STEP?' pane':' panes'):Math.round(n)+' points';
+const sections=[
+ {name:'Remembrance Day',k:5,questions:[
+  ['The clock in the window shows 11:00. What happened on November 11, 1918?',['The fighting of WWI stopped','D-Day began','The first Remembrance Day'],'The armistice ended the fighting at 11:00 a.m. on November 11, 1918.',0,'arm'],
+  ['What does armistice mean?',['The end of fighting','A kind of medal','A parade'],'An armistice is when the fighting in a conflict stops.',0,'mean'],
+  ['It is 1919. How will Canada mark its first Armistice Day?',['Two minutes of silence at 11:00','A football game','An air show'],'King George V asked everyone to stop and be silent for two minutes.',0,'sil'],
+  ['Veterans are asked which day it should be. What do they say?',['November 11, the real date','Any Monday','The first day of spring'],'Veterans felt it should be on the actual anniversary.',0,'date'],
+  ['In 1931 the name changes. What is the new name?',['Remembrance Day','Victory Day','Veterans’ Week'],'The new name puts the emphasis on memory and on the soldiers who died.',0,'name'],
+  ['How many Canadians were killed in the First World War?',['About 60 000','About 267','About 340'],'It was a profound loss for the country.',0,'loss'],
+  ['You are at the cenotaph and a bugle plays. Which call comes first?',['Last Post','Reveille','O Canada'],'Last Post is played first, followed by Reveille.',0,'bug'],
+  ['You watch the largest ceremony on television. Where is it?',['Ottawa','Halifax','Vancouver'],'It is held at the National War Memorial in Ottawa.',0,'ott'],
+  ['Who is the Silver Cross Mother?',['A mother who lost a child in action','The head of the army','A bugler'],'She attends the ceremony in Ottawa.',0,'scm'],
+  ['Who do we remember on November 11?',['The dead of all the wars, and peacekeeping','Only soldiers of WWI','Only pilots'],'WWI, WWII, the Korean War, other conflicts and peacekeeping.',0,'who']]},
+ {name:'D-Day',k:3,questions:[
+  ['Which date goes on the D-Day window?',['June 6, 1944','November 11, 1918','April 1, 1964'],'D-Day was June 6, 1944.',0,'date2'],
+  ['Where did the Canadians land?',['Juno Beach','Dartmouth','Malton'],'Juno was the Canadian beach, one of five.',0,'juno'],
+  ['Why was D-Day one day late?',['Bad weather','Not enough ships','A holiday'],'There was bad weather in the English Channel.',0,'wx'],
+  ['How many Canadians were in the airborne force that landed behind the defences?',['450','28','11'],'450 Canadians jumped from aircraft or landed in gliders.',0,'para'],
+  ['Who were among the first Canadians into action?',['Airmen and sailors','Bus drivers','Cooks'],'Canadian airmen and sailors were among the first into action.',0,'first'],
+  ['How many Canadian soldiers died on D-Day?',['340','60 000','4'],'340 died, 574 were wounded and 47 were taken prisoner.',0,'died']]},
+ {name:'Aircraft of D-Day',k:3,questions:[
+  ['Ground crew are painting the Spitfires. What are they adding?',['Black and white stripes','Red stars','Squadron names'],'Invasion stripes were painted on the day before D-Day.',0,'str'],
+  ['Which heavy guns did Halifax LW170 help to bomb?',['Guns that threatened the invasion fleet','Guns in Ottawa','Guns on friendly ships'],'It took part in the bombing on the morning of June 6, 1944.',0,'guns'],
+  ['Which aircraft carried the heaviest bomb of WWII?',['Lancaster','Spitfire','Halifax'],'The Lancaster carried the Grand Slam.',0,'heavy'],
+  ['Where in Canada were Lancasters built?',['Malton, Ontario','Nanaimo, B.C.','Gander, Newfoundland'],'A total of 420 Lancaster Xs were built in Malton.',0,'malt'],
+  ['What did RCAF Lancasters do after the war?',['Rescue, photos and sea patrol','Nothing','Carried mail to France'],'They did photo reconnaissance, air/sea rescue and maritime reconnaissance until 1964.',0,'after'],
+  ['What did Halifax LW170 do late in the war?',['Weather patrols','Air shows','Pilot training in Ottawa'],'It was repaired and flew with a weather patrol squadron.',0,'hw']]}
+];
+sections[0].task=()=>({q:'Put these events in order, first to last.',order:['The armistice ends WWI','First two minutes of silence','First Remembrance Day','D-Day','The RCAF retires the Lancaster'],why:'1918, 1919, 1931, 1944 and 1964.'});
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each number to what it counts.',pairs:[['5','Landing beaches'],['1','Canadian beach'],['171','Allied squadrons'],['450','Canadian paratroopers'],['47','Canadians taken prisoner']],why:'All about June 6, 1944.'})}];
+/* sky watch: is it marked as a friend? */
+const PLN=st=>`<g stroke="#1a1c22" stroke-width=".7" stroke-linejoin="round"><path d="M21-.8Q17-4 8-4.4L-3-4.4-12-2.8-22-1.6V.4L-10 2.4 5 3.4 17 2.6z" fill="#6f7f45"/><path d="M4-4Q1-8-3-7L-5-4z" fill="#cfe3ee"/><path d="M-15-2L-18.6-8.4-22.6-7.4-23 0z" fill="#57683a"/><path d="M7 1.4L7.4 3.4 0 13-6 14-7 10-5 2z" fill="#57683a"/></g>${st?'<g>'+[0,1,2,3,4].map(i=>`<path d="M${-5.4-i*.3} ${3.4+i*1.6}L${6.6-i*1.2} ${2.9+i*1.6}V${4.5+i*1.6}L${-5.7-i*.3} ${5+i*1.6}z" fill="${i%2?'#111':'#fff'}"/><rect x="${-16.6+i*1.4}" y="-2.4" width="1.4" height="3.8" fill="${i%2?'#111':'#fff'}"/>`).join('')+'</g>':''}<circle cx="-7.4" cy="-.9" r="2" fill="#2f5ca8"/><circle cx="-7.4" cy="-.9" r="1.1" fill="#fff"/><circle cx="-7.4" cy="-.9" r=".6" fill="#b5202e"/>`;
+sections[2].rounds=[{type:'custom',make(){const set=shuf([1,1,1,1,0,0,0]).slice(0,6);let iv=0;return{q:'Sky watch. Look for the stripes. Signal “friend” or “not marked” before it flies away.',why:'On D-Day, the black and white stripes told friendly fighters not to shoot.',answer:'Stripes mean friend. No stripes means not marked',stop(){clearInterval(iv)},mount(box,done){box.style.gridTemplateColumns='1fr 1fr';let k=0,good=0,t=0,last=performance.now(),sel=0;const LEN=2.9;const v=document.createElement('div');v.className='sky';v.innerHTML='<svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMid slice"><g fill="#fff" opacity=".75"><ellipse cx="40" cy="14" rx="18" ry="4"/><ellipse cx="150" cy="22" rx="24" ry="5"/><ellipse cx="90" cy="50" rx="26" ry="5"/></g><g class="p"></g></svg>';const p=v.querySelector('.p'),a=mk('opt','Friend'),b=mk('opt','Not marked');a.dataset.n='◀';b.dataset.n='▶';
+  const end=()=>{clearInterval(iv);removeEventListener('keydown',key);done(good>=4,good/set.length,good+' of '+set.length+' right')};const put=()=>{p.innerHTML='<g transform="scale(1.25)">'+PLN(set[k])+'</g>';t=0;sel=0};
+  const pick=s=>{if(sel||k>=set.length)return;sel=1;const ok=s===set[k];if(ok)good++;v.style.outline='6px solid '+(ok?'#2f9a5a':'#c0392b');setTimeout(()=>v.style.outline='',300);t=max(t,LEN*.8)};a.onclick=()=>pick(1);b.onclick=()=>pick(0);const key=e=>{if(e.key==='ArrowLeft')pick(1);if(e.key==='ArrowRight')pick(0)};addEventListener('keydown',key);
+  iv=setInterval(()=>{if(!box.contains(v)){clearInterval(iv);removeEventListener('keydown',key);return}const n=performance.now();t+=min(.1,(n-last)/1000);last=n;const f=t/LEN;p.setAttribute('transform','translate('+mix(8,192,f)+','+(30+8*sin(f*5+k))+') rotate('+(6*cos(f*5+k))+')');if(f>=1){k++;if(k>=set.length)end();else put()}},33);box.replaceChildren(v,a,b);put()}}}},
+ {type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['The Lancaster had four engines',true],['Invasion stripes were red and gold',false],['LW170 was a Halifax',true],['The Lancaster helped sink the Tirpitz',true],['Stripes told friendly fighters to shoot',false],['The stripes went on the day before D-Day',true],['The RCAF retired the Lancaster in 1964',true],['The Lancaster was a glider',false]],secs:25,why:'All from the aircraft of D-Day.'})}];
+/* world: each team restores its own arched window */
+const gl=(c,p,lw,sm)=>{g.beginPath();if(sm){const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s=m(p[n-1],p[0]);g.moveTo(s[0],s[1]);for(let i=0;i<n;i++){const e=m(p[i],p[(i+1)%n]);g.quadraticCurveTo(p[i][0],p[i][1],e[0],e[1])}}else p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.strokeStyle='#1a1c22';g.lineWidth=lw;g.lineJoin='round';g.stroke()};
+const PC=[['#2f5ca8','#8fb9dc'],['#e0a030','#e9ddb8'],['#2f7a55','#a8c88a'],['#6a4a8c','#b9a0d0'],['#8fb9dc','#d6e4ee'],['#b5202e','#e08a80'],['#e0a030','#f0d9a8'],['#2f5ca8','#6f9ac4']];
+/* motifs, drawn in a box 20 x 20 centred on 0,0 */
+const MO=[l=>{gl('#f4f0e2',[[-2,9],[-2,-2],[-6,-2],[-6,-5],[-2,-5],[-2,-9],[2,-9],[2,-5],[6,-5],[6,-2],[2,-2],[2,9]],l)},
+ l=>{D('#1a1c22',0,0,8.4);D('#f4f0e2',0,0,7.6);L('#1a1c22',1.2,0,0,-2.4,-4);L('#1a1c22',1,0,0,0,-6.2)},
+ l=>{for(let i=0;i<4;i++){const a=i*PI/2+PI/4;gl(i%2?'#b5202e':'#d2323c',[[0,0],[cos(a-.9)*7,sin(a-.9)*7],[cos(a)*11,sin(a)*11],[cos(a+.9)*7,sin(a+.9)*7]],l,1)}D('#1a1c22',0,0,2.4)},
+ l=>{gl('#d9d2c3',[[-8,9],[-8,6],[8,6],[8,9]],l);gl('#ece6d6',[[-4,6],[-3,-8],[0,-10],[3,-8],[4,6]],l);L('#a97c3a',1,0,-5,0,3);L('#a97c3a',1,-2,-2.6,2,-2.6)},
+ l=>{gl('#8f97a3',[[-9,1],[9,1],[6,6],[-6,6]],l);gl('#c3cad6',[[-4,1],[-4,-3],[3,-3],[3,1]],l);gl('#8f97a3',[[-1,-3],[-1,-8],[1,-8],[1,-3]],l);gl('#2f5ca8',[[-10,6],[-5,5],[0,7],[5,5],[10,7],[10,10],[-10,10]],l)},
+ l=>{gl('#f4f0e2',[[-8,-1],[-6,-8],[0,-11],[6,-8],[8,-1]],l,1);L('#1a1c22',.5,-5,-2.4,0,4);L('#1a1c22',.5,5,-2.4,0,4);gl('#6f7f45',[[-1.6,4],[1.6,4],[1.6,9],[-1.6,9]],l);D('#e7b893',0,3,1.5)},
+ l=>{gl('#6f7f45',[[10,0],[4,-2.2],[-6,-1.6],[-10,-1],[-10,.8],[-4,1.6],[6,1.6]],l,1);gl('#57683a',[[3,0],[-3,7],[-6,7],[-2,0]],l);gl('#57683a',[[-7,-1],[-8.6,-5],[-10.6,-4.6],[-10.4,0]],l);for(let i=0;i<3;i++)L(i%2?'#111':'#fff',1.1,-3.6-i*.6,3+i*1.2,1.4-i*1.1,3+i*1.2)},
+ l=>{gl('#f4f0e2',[[8,-1],[4,-3],[-4,-1],[-10,-3],[-8,3],[0,4],[6,2]],l,1);gl('#fff',[[2,-1],[-1,-9],[-7,-9],[-4,0]],l,1)}];
+function back(){R('#cfc7b6',0,0,w,h);const s=max(40,h/11);g.globalAlpha=.16;for(let r=0;r<13;r++){L('#5a503c',1.5,0,r*s,w,r*s);for(let c=0;c<w/(s*2.2)+1;c++)L('#5a503c',1.5,(c+(r%2)*.5)*s*2.2,r*s,(c+(r%2)*.5)*s*2.2,(r+1)*s)}g.globalAlpha=1}
+function lane(o){const {i,x,y,W,H,Q,full}=o;R('#bdb39e',x,y,W,H);const s=H/6;g.globalAlpha=.16;for(let r=1;r<6;r++)L('#5a503c',1.2,x,y+r*s,x+W,y+r*s);g.globalAlpha=1;
+ const ww=min(W*.8,H*2.3),hh=H*.86,X0=x+(W-ww)/2,Y0=y+H*.1,arch=e=>{g.beginPath();g.moveTo(X0-e,Y0+hh+e);g.lineTo(X0-e,Y0+hh*.3);g.quadraticCurveTo(X0+ww/2,Y0-hh*.14-e*2,X0+ww+e,Y0+hh*.3);g.lineTo(X0+ww+e,Y0+hh+e);g.closePath()};
+ arch(8);g.fillStyle='#8d8370';g.fill();g.save();arch(0);g.clip();const cw=ww/4,ch=hh/2;
+ for(let k=0;k<8;k++){const c=k%4,r=1-floor(k/4),a=X0+c*cw,b=Y0+r*ch,f=clamp(Q-k),lit=f*(o.bad>=0&&k===floor(Q)?.6+.4*sin(o.bad*14):1),cy=r?b+ch*.5:b+ch*.6;R('#4a4c54',a,b,cw,ch);
+  g.save();g.beginPath();g.rect(a,b,cw,ch);g.clip();const pc=PC[k];for(let m=0;m<8;m++){const u=m/8*TAU+.3+k,v=u+TAU/8,rr=max(cw,ch)*1.2;const sh=.5+.5*sin((still?0:T*.9)+m*1.7+k);g.globalAlpha=1;gl(lit>.02?pc[(m+k)%2]:(m%2?'#50535c':'#5a5d66'),[[a+cw/2,cy],[a+cw/2+cos(u)*rr,cy+sin(u)*rr],[a+cw/2+cos(v)*rr,cy+sin(v)*rr]],1.6);if(lit>.02){g.globalAlpha=.16*sh;P('#fff',[[a+cw/2,cy],[a+cw/2+cos(u)*rr,cy+sin(u)*rr],[a+cw/2+cos(v)*rr,cy+sin(v)*rr]])}}
+  if(lit>.02){g.globalAlpha=1;g.translate(a+cw/2,cy);const z=min(cw,ch)/24*(.6+.4*f);g.scale(z,z);MO[k](.7);g.setTransform(dpr,0,0,dpr,0,0);if(lit<1){g.globalAlpha=(1-lit)*.6;R('#4a4c54',a,b,cw,ch)}}else{g.globalAlpha=1;g.fillStyle='#8a8d96';g.font=`700 ${ch*.3}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(k+1,a+cw/2,cy)}g.restore();g.globalAlpha=1}
+ for(let c=1;c<4;c++)L('#1a1c22',3.4,X0+c*cw,Y0,X0+c*cw,Y0+hh);L('#1a1c22',3.4,X0,Y0+ch,X0+ww,Y0+ch);
+ if((full||o.good>=0)&&!still){const f=full?(T*.2)%1:o.good/1.8;g.globalAlpha=.3;P('#fff6d8',[[X0-ww*.2+f*ww*1.4,Y0],[X0-ww*.1+f*ww*1.4,Y0],[X0-ww*.3+f*ww*1.4,Y0+hh],[X0-ww*.4+f*ww*1.4,Y0+hh]]);g.globalAlpha=1}
+ g.restore();arch(0);g.strokeStyle='#1a1c22';g.lineWidth=4;g.stroke();if(full)tag('WINDOW COMPLETE',x+W/2,y+H*.5,max(14,H*.08),'#2b2f38','#fff','c')}
+
+
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:UNIT,scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;back();
+ const G=TeamGame;if(G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=SIDE==='right'?w*.03:w*.49;aw=w*.48;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.02-ob-8-ay)}
+  const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>{const tgt=min(N,(t.score||0)/STEP),d=tgt-pos[i];pos[i]+=d*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x=ax+3,y=ay+rh*i+3,W=aw-6,H=rh-6;g.save();g.beginPath();g.rect(x,y,W,H);g.clip();lane({i,x,y,W,H,Q:pos[i],full:tgt>=N&&pos[i]>N-.05,moving:abs(d)>.02,up:d>=0,good:f&&f.ok&&age<1.8?age:-1,bad:f&&!f.ok&&age<1.8?age:-1,solo:n===1});g.restore();
+   g.globalAlpha=1;g.strokeStyle=act?HOT:'rgba(255,255,255,.35)';g.lineWidth=act?4:1.5;g.strokeRect(x,y,W,H);const fs=max(12,min(18,H*.065));
+   tag((n===2?t.name:SOLO).toUpperCase()+(act?'  ·  YOUR TURN':''),x+6,y+6,fs,act?HOT:COL[i],act?'#14181f':'#fff');tag(min(N,floor(tgt+.001))+' / '+N+' '+WORD,x+W-6,y+6,fs,'#14181f','#fff','right')})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
