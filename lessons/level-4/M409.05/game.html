@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.05 Review Game: Instruct a 30-Minute Lesson</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M409.05, instruct a 30-minute lesson. Each team fills its own stage: every right answer brings in a new musician, with a challenge to set the minutes of a 30-minute lesson.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the stage manager: short cues, calm voice.
+   IDEA: the lesson's concert hall. Each team builds its own orchestra, one musician at a time.
+   PICTURE: two stages with red curtains and eight marked places. A right answer brings in a musician who starts to play; a wrong one brings a sour note.
+   COLOUR and TYPE: velvet maroon, gold, ivory and black. Georgia italic and Barlow.
+   LAYOUT: stages left, ivory programme cards right; on a phone the stages sit between. */
+:root{--bg:#2a0d15;--card:#fff6e0;--txt:#2a0d15;--mute:#6d4a44;--pri:#8f1d33;--ont:#fff6e0;--sel:#ffe0a0;--rule:#c99a52;--hot:#c8821a;--head:Georgia,serif;--qx:calc(97vw - min(42vw,640px))}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{opacity:.45}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--rule)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#qb h2{padding-right:62px}
+#qb h2,#menu h1{font-style:italic}#qb{border-top:6px solid #c8821a}#qb h2{padding-right:62px;line-height:1.16}.opt{border:0;border-right:8px solid #8f1d33}.opt.ok,.opt.no{border-right-color:transparent}.opt::before{background:#8f1d33;color:#fff6e0}.mins{grid-column:1/-1;background:var(--card);border:1px solid var(--rule);padding:5px 14px;display:grid;grid-template-columns:minmax(0,1fr) 44px 3em 44px;gap:8px;align-items:center;font-weight:600}.mins button{min-height:42px;background:#8f1d33;color:#fff6e0;font-size:24px}.mins b{text-align:center;font:700 25px "Barlow Condensed",sans-serif}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M409.05 · Review game</p>
+ <h1>Instruct a 30-Minute Lesson</h1>
+ <p>Your stage is empty. A right answer <b>brings in a musician</b>; a wrong one brings a sour note. Fill all eight places to start the concert. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Raise the curtain</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New concert</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide,T=0,lt=0;const fx=[],pos=[0,0],N=8,STEP=100;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const R=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},D=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()},E=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,max(0,a),max(0,b),r,0,TAU);g.fill()};
+const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const tag=(s,x,y,fs,bg,fg,a='left')=>{g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width+fs*.8,x0=a==='left'?x:a==='right'?x-tw:x-tw/2;R(bg,x0,y,tw,fs*1.45);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+tw/2,y+fs*.77)};
+const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;return b};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* live round: prompts come one at a time while a meter drains; each right pick tops it up. cards: [prompt, right]; picks: the buttons */
+function live({q,why,cards,picks,n=6,secs=30,word='Meter',cols=2}){return{type:'custom',make(){const set=shuf(cards).slice(0,n);let iv=0;return{q,why,answer:set.map(c=>c[0]+' → '+c[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+ let k=0,good=0,m=1,last=performance.now();const p=document.createElement('div');p.className='live';p.style.gridColumn='1 / -1';p.innerHTML='<b></b><div class="bar"><i></i></div>';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const nx=()=>{if(k>=set.length)return fin();p.firstChild.textContent=(k+1)+' of '+set.length+'. '+set[k][0]};const fin=()=>{clearInterval(iv);done(good>=Math.ceil(set.length*.7),good/set.length,good+' of '+set.length+' right')};
+ const bs=picks.map(x=>{const b=mk('piece',x);b.dataset.n='•';b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===x;if(ok){good++;m=min(1,m+.25)}else m=max(0,m-.15);b.style.background=ok?'#cfeec0':'#f7c9c2';b.style.color='#111';setTimeout(()=>{b.style.background='';b.style.color=''},260);k++;nx()};return b});
+ iv=setInterval(()=>{const t=performance.now();m-=(t-last)/1000/secs;last=t;p.querySelector('i').style.transform=`scaleX(${clamp(m)})`;if(m<=0)fin()},80);box.replaceChildren(p,...bs);nx()}}}}}
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+
+const NAMES=['Red stage','Gold stage'],COL=['#8f1d33','#b5761a'],HOT='#ffc45a',SOLO='Your stage',WORD='MUSICIANS',SIDE='right',UNIT=n=>n>0&&n%STEP===0?(n/STEP)+(n===STEP?' musician':' musicians'):Math.round(n)+' points';
+const sections=[
+ {name:'Getting ready',k:3,questions:[
+  ['Two minutes before your lesson. What do you give the assessor?',['A copy of your lesson plan','Your only lesson plan','A note saying good luck'],'The assessor follows your lesson with their own copy.',0,'copy'],
+  ['How do you check that everyone will be able to see?',['Sit in the back row and look','Stand at the front and guess','Ask after the lesson'],'Check the view from the worst seat before the class comes in.',0,'see'],
+  ['You plan to use the projector. What do you do first?',['Test it before the class arrives','Test it in front of the class','Hope it works'],'Test every aid before the lesson.',0,'test'],
+  ['What is the best way to practise your timing?',['Rehearse out loud with a timer','Read the plan once in your head','Skip the practice'],'Rehearsing out loud shows you how long each part really takes.',0,'reh'],
+  ['Your lesson plan is like a musician’s score. How do you use it?',['Glance at it, then look up','Read every word aloud','Leave it at home'],'Know it well enough to look at your class.',0,'score']]},
+ {name:'Teaching the lesson',k:5,questions:[
+  ['The class sits down. What do you do first?',['Get their attention','Hand out the test','Start the last teaching point'],'Open with a question, an object or a short story.',0,'att'],
+  ['A cadet whispers, “Why are we learning this?” Where should that answer be?',['In the introduction','Only in the conclusion','Nowhere'],'The introduction says what they will learn and why it matters.',0,'why'],
+  ['You finish the first teaching point. What next?',['Confirm they understood it','Start the next one right away','Dismiss the class'],'Confirm each teaching point before you go on.',0,'conf'],
+  ['You have talked for a long time and eyes are closing. What do you do?',['Get cadets doing something','Talk faster','Turn off the lights'],'Involve the class: ask, discuss, practise or play.',0,'inv'],
+  ['You want everyone to think about your question. What do you do?',['Ask, pause, then name a cadet','Name a cadet, then ask','Answer it yourself'],'The pause gives everyone time to think.',0,'ask'],
+  ['The back row leans forward to hear you. What do you change?',['Speak louder','Speak faster','Face the board'],'Speak to the back row.',0,'loud'],
+  ['You are running late. What can you shorten?',['An extra example','The conclusion','The confirmation'],'Keep the confirmation and the conclusion.',0,'late'],
+  ['In the conclusion you remember a new fact. What do you do?',['Save it for another time','Teach it now as a new point','Start the lesson again'],'The conclusion sums up. It is not for new material.',0,'new']]},
+ {name:'Feedback',k:3,questions:[
+  ['A cadet just finished teaching. Who speaks first about how it went?',['The cadet who taught','The loudest person','Nobody'],'Ask the instructor first: What went well? What would you change?',0,'first'],
+  ['Which feedback helps most?',['“Pause after you ask a question.”','“That was fine.”','“You are not a good speaker.”'],'It is specific, it is about the teaching, and it says what to do.',0,'spec'],
+  ['Someone gives you feedback. What do you do?',['Listen, thank them, write it down','Explain why they are wrong','Walk away'],'You can use it the next time you teach.',0,'take'],
+  ['How many things should you ask someone to improve at once?',['One or two','Ten','Everything you saw'],'One or two clear points are easier to act on.',0,'one'],
+  ['What is feedback about?',['The teaching','The person','The weather'],'Talk about what they did, not who they are.',0,'about']]}
+];
+sections[1].task=()=>({q:'Put the parts of the lesson in order.',order:['Get attention','Say what and why','Teach and confirm each point','Confirm the whole lesson','Sum up and say what comes next'],why:'Introduction, body, conclusion.'});
+/* timing round: share out the 30 minutes */
+sections[0].rounds=[{type:'custom',make(){const a=[2,3,4][floor(random()*3)],c0=[4,5,6][floor(random()*3)],c=(30-a-c0)%2?c0+1:c0,t=(30-a-c)/2;return{q:`Fill 30 minutes: introduction ${a}, conclusion ${c}, two equal teaching points.`,why:'Knowing the minutes for each part is how you finish on time.',answer:`Introduction ${a}, each teaching point ${t}, conclusion ${c}`,mount(box,done){box.style.gridTemplateColumns='1fr';const N=['Introduction','Teaching point 1','Teaching point 2','Conclusion'],v=[1,6,6,1],want=[a,t,t,c];const tot=document.createElement('div');tot.className='live';tot.innerHTML='<b></b><div class="bar"><i></i></div>';const out=[];
+  const draw=()=>{const s=v.reduce((x,y)=>x+y,0);tot.querySelector('b').textContent='Total: '+s+' of 30 minutes';tot.querySelector('i').style.transform='scaleX('+min(1,s/30)+')';out.forEach((b,i)=>b.textContent=v[i])};
+  const rows=N.map((n,i)=>{const d=document.createElement('div');d.className='mins';const l=document.createElement('span');l.textContent=n;const m=mk('','−'),p=mk('','+'),b=document.createElement('b');m.setAttribute('aria-label','Less: '+n);p.setAttribute('aria-label','More: '+n);m.onclick=()=>{v[i]=max(1,v[i]-1);draw()};p.onclick=()=>{v[i]=min(25,v[i]+1);draw()};out.push(b);d.append(l,m,b,p);return d});
+  const k=mk('check','Check');k.onclick=()=>{const r=v.filter((x,i)=>x===want[i]).length;done(r===4,r/4,r+' of 4 parts right')};k.style.cssText='margin:0;justify-self:stretch';const ft=document.createElement('div');ft.style.cssText='display:grid;grid-template-columns:1fr auto;gap:6px';ft.append(tot,k);box.replaceChildren(...rows,ft);draw()}}}}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match what you see to what to do.',pairs:[['Blank faces','Confirm, then explain again'],['Sleepy class','Start an activity'],['Back row can’t hear','Speak louder'],['Five minutes left','Go to the conclusion'],['Nobody answers','Pause, then name a cadet']],why:'Watch your class and react, like a conductor.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Good feedback is specific',true],['Feedback should be about the person',false],['Say what went well, too',true],['Feedback works best soon after the lesson',true],['Give ten things to fix at once',false],['Write down the feedback you get',true],['Ask the instructor how it went first',true],['Only bad lessons need feedback',false]],secs:25,why:'Kind, clear and specific.'})}];
+/* world: two small stages */
+function mus(k,x,y,s,c,q,hr){const u=s/10,b=q||still?0:sin(T*6+x*.02);g.save();g.translate(x,y-(q?0:abs(b)*u*.3));g.scale(u,u);g.lineCap='round';R('#16161c',-1.7,-4.4,3.4,4.4);P(c,[[-1.8,-8.3],[1.8,-8.3],[2,-3.6],[-2,-3.6]]);D('#e7b893',0,-9.8,1.45);g.fillStyle=hr;g.beginPath();g.arc(0,-10.1,1.5,PI,TAU);g.fill();
+ if(k===0){E('#a8501e',2,-8,2.1,.9,-.35);L('#3a1a0a',.4,3.6,-8.6,5.6,-9.4);L('#fff6e0',.3,1+b*1.6,-11,3.4+b*1.6,-5.6)}
+ if(k===1){E('#a8501e',1.6,-3.6,1.7,2.8);L('#3a1a0a',.5,1.6,-6.2,1.2,-10.4);L('#fff6e0',.3,-1.4+b*1.4,-3.8,4.4+b*1.4,-4.6)}
+ if(k===2){L('#ffc45a',.7,1.2,-8.8,5.4,-8.8);P('#ffc45a',[[5.2,-9.2],[7,-10.4],[7,-7.4],[5.2,-8.4]])}
+ if(k===3){R('#94243a',1.2,-4.6,5,4.4);R('#fff6e0',1.2,-5,5,.8);L('#b5713a',.5,1,-7.4,3.2,-5.6+b*1.4);L('#b5713a',.5,2.4,-8,4.6,-5.6-b*1.4)}
+ if(k===4)L('#dfe6ee',.6,.6,-8.9,6,-8.4);
+ if(k===5){g.strokeStyle='#ffc45a';g.lineWidth=.7;g.beginPath();g.arc(2.6,-6.6,1.7,0,TAU);g.stroke();P('#ffc45a',[[3.8,-5.6],[6.2,-6.4],[5.4,-3.4]])}
+ if(k===6){R('#1a0b10',1,-6,6,6);R('#fff6e0',1,-6.8,6,.9)}
+ if(k===7){P('#e0a030',[[1.4,-1],[6,-1],[4.4,-9.6],[1.4,-8]]);for(let i=0;i<4;i++)L('#fff6e0',.2,2+i,-1,1.8+i*.8,-8.4)}
+ g.lineCap='butt';g.restore()}
+const nt=(x,y,s,c)=>{E(c,x,y,1.5*s,1.1*s,-.35);L(c,.45*s,x+1.35*s,y-.3*s,x+1.35*s,y-6*s);P(c,[[x+1.35*s,y-6*s],[x+3.4*s,y-3.8*s],[x+3*s,y-3*s],[x+1.35*s,y-4.6*s]])};
+function back(){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#1d0a10');q.addColorStop(1,'#4a1824');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<14;i++){g.globalAlpha=.05;R('#ffc45a',i*w/13-((still?0:T*3)%(w/13)),0,w/40,h)}g.globalAlpha=1}
+function lane(o){const {i,x,y,W,H,Q,full}=o;const q=g.createLinearGradient(0,y,0,y+H);q.addColorStop(0,'#2a0d15');q.addColorStop(1,i?'#6a3a1a':'#6a2234');g.fillStyle=q;g.fillRect(x,y,W,H);R('#b5713a',x,y+H*.62,W,H*.38);for(let k=0;k<12;k++)L('rgba(40,10,0,.3)',1,x+W*(.5+(k-5.5)*.085),y+H*.62,x+W*(.5+(k-5.5)*.13),y+H);R('#e0a030',x,y+H*.965,W,H*.035);
+ g.globalAlpha=.15;P('#ffe7a8',[[x+W*.46,y],[x+W*.54,y],[x+W*.82,y+H*.94],[x+W*.18,y+H*.94]]);g.globalAlpha=1;
+ const C=['#2f5f8f','#3f7f5a','#8a3f6a','#c8821a','#4a5a9a','#3a7a80','#b0485a','#5f7a3a'],s=min(H*.34,W*.14);
+ for(let k=0;k<8;k++){const r=k<4?1:0,c=k%4,px=x+W*(.2+c*.195)+(r?0:W*.04),py=y+H*(r?.93:.7),f=clamp(Q-k);g.globalAlpha=.35;E('#ffe7a8',px+s*.1,py,s*.32,s*.07);g.globalAlpha=1;if(f<.02)continue}
+ for(const k of [4,5,6,7,0,1,2,3]){const r=k<4?1:0,c=k%4,px=x+W*(.2+c*.195)+(r?0:W*.04),py=y+H*(r?.93:.7),f=clamp(Q-k);if(f<.02)continue;const sour=o.bad>=0&&k===floor(Q);mus(k,mix(x-s,px,ease(f)),py,s,C[k],f<.97,['#3a2418','#111','#7a4a1e'][k%3]);if(f>.97&&!still){const z=(T*.4+k*.21)%1;g.globalAlpha=(1-z)*.8;nt(px+s*.2+sin(T*2+k)*s*.1,py-s*1.05-z*H*.16,s*.035,'#ffc45a');g.globalAlpha=1}}
+ const cw=W*.07;for(const d of [0,1])for(let k=0;k<3;k++){const u=cw/3,a=d?x+W-cw+k*u:x+k*u;P(k%2?'#94243a':'#7a1a2c',[[a,y],[a+u+.5,y],[a+u+.5+sin(T+k)*2,y+H*.66],[a+sin(T+k)*2,y+H*.66]])}
+ if(o.bad>=0){g.globalAlpha=1-o.bad/1.8;tag('SOUR NOTE',x+W/2,y+H*.2,max(14,H*.08),'#fff6e0','#8f1d33','c');g.globalAlpha=1}
+ if(full)tag('THE CONCERT BEGINS',x+W/2,y+H*.2,max(14,H*.08),'#ffc45a','#2a0d15','c')}
+
+
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:UNIT,scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;back();
+ const G=TeamGame;if(G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=SIDE==='right'?w*.03:w*.49;aw=w*.48;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.02-ob-8-ay)}
+  const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>{const tgt=min(N,(t.score||0)/STEP),d=tgt-pos[i];pos[i]+=d*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x=ax+3,y=ay+rh*i+3,W=aw-6,H=rh-6;g.save();g.beginPath();g.rect(x,y,W,H);g.clip();lane({i,x,y,W,H,Q:pos[i],full:tgt>=N&&pos[i]>N-.05,moving:abs(d)>.02,up:d>=0,good:f&&f.ok&&age<1.8?age:-1,bad:f&&!f.ok&&age<1.8?age:-1,solo:n===1});g.restore();
+   g.globalAlpha=1;g.strokeStyle=act?HOT:'rgba(255,255,255,.35)';g.lineWidth=act?4:1.5;g.strokeRect(x,y,W,H);const fs=max(12,min(18,H*.065));
+   tag((n===2?t.name:SOLO).toUpperCase()+(act?'  ·  YOUR TURN':''),x+6,y+6,fs,act?HOT:COL[i],act?'#14181f':'#fff');tag(min(N,floor(tgt+.001))+' / '+N+' '+WORD,x+W-6,y+6,fs,'#14181f','#fff','right')})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
