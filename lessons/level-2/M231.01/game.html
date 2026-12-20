@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.01 Review Game: Identify the Four Forces That Act Upon an Aircraft</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.01, identify the four forces that act upon an aircraft. An 8-bit flying game: right answers add lift and the team's aircraft climbs, with a rising-air challenge, a name-the-force challenge and a balance-the-forces challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the flying-club instructor: short orders, you fly.
+   IDEA: the lesson's 8-bit flying game. Each team flies its own aircraft up its own strip of sky.
+   PICTURE: a right answer makes lift greater than weight, so the aircraft climbs. A wrong one makes weight greater than lift, so it sinks. From the runway, through the clouds, to the stars.
+   COLOUR and TYPE: the four force colours, dithered skies, cream words on deep indigo. Barlow Condensed and pixel letters.
+   LAYOUT: two tall game screens left, the indigo panel with the question right; on a phone the screens sit between. */
+:root{--bg:#211d45;--card:#16132e;--txt:#fff6dc;--mute:#bcb6ea;--pri:#ffd24a;--ont:#16132e;--sel:#3c3674;--rule:#5a52a0;--qx:calc(98vw - min(44vw,700px))}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+.scr{position:fixed;image-rendering:crisp-edges;image-rendering:pixelated;outline:5px solid #16132e;display:none}.scr.act{outline-color:#ffd24a}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--pri);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:4px solid var(--rule)}
+.lab{font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:800 19px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}.go:hover{filter:brightness(1.1)}
+.alt{border:2px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(20px,3.2vw,36px)}
+#menu h1{font-size:clamp(28px,4vw,46px);line-height:1.05}#menu p{margin:.6em 0 1.1em;color:var(--mute)}#menu p.lab{color:var(--pri);margin:0 0 10px}#menu p b{color:var(--txt)}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:2px solid var(--rule);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:12px;height:12px;border:2px solid var(--rule)}
+.seg input:checked+span{background:var(--sel);border-color:var(--pri)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx);top:3.5vh;width:min(44vw,700px);padding:14px 20px 16px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),40px);line-height:1.1;padding-right:58px}
+#qb .who{margin:10px 0 0;font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pri)}
+#tm{height:8px;background:var(--sel);margin-top:12px}#tm b{display:block;height:100%;background:#4fe283;transform-origin:left}
+#pass{margin-top:12px;border:2px solid var(--rule);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx);width:min(44vw,700px);top:calc(3.5vh + var(--qh,200px) + 10px);display:grid;gap:7px}
+.opt{position:relative;text-align:left;min-height:62px;padding:11px 16px 11px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),26px);border:3px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;background:var(--rule);color:#fff;font:700 20px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#1d5a36;border-color:#4fe283}.opt.ok::before{background:#4fe283;color:#16132e}
+.opt.no{background-color:#6b2230;border-color:#ff7a6e}.opt.no::before{background:#ff7a6e;color:#16132e}.opt:disabled{cursor:default;color:var(--txt)}
+#task .piece{position:relative;text-align:left;color:var(--txt);min-height:48px;padding:8px 12px 8px 50px;background:var(--card);border:3px solid var(--rule);font-size:clamp(15px,min(1.4vw,2.6vh),21px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:8px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:2px dashed var(--rule);color:var(--mute);font:700 16px "Barlow Condensed",sans-serif}
+#task .rapid{display:flex;align-items:center}
+#task .piece.in{background:var(--sel);border-color:var(--pri)}#task .piece.in::before{background:var(--pri);border:0;color:var(--ont)}
+#task .check,#task .hold{margin-top:4px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 28px;font:800 18px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}#task .check:disabled,#task .hold:disabled{background:#6a648f;color:#d9d5f5}
+#task .hold{justify-self:stretch;min-height:62px;font-size:21px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#task .hold.down{background:#4fe283}
+#task .live{background:var(--card);border:3px solid var(--rule);padding:9px 14px;font:700 clamp(18px,min(1.8vw,3.2vh),28px)/1.15 "Barlow Condensed",sans-serif}
+#task .view canvas{display:block;width:100%;image-rendering:crisp-edges;image-rendering:pixelated;border:4px solid #5a52a0}
+#task .four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#task .four button{min-height:60px;background:var(--card);border:3px solid var(--rule);font:800 clamp(15px,min(1.5vw,2.7vh),24px) "Barlow Condensed",sans-serif;padding:4px}#task .four button:hover:not(:disabled){background:var(--sel)}
+#task .set{display:grid;grid-template-columns:4.6em repeat(3,1fr);gap:5px;align-items:center;font:700 clamp(15px,min(1.4vw,2.6vh),22px) "Barlow Condensed",sans-serif}#task .set button{min-height:42px;background:var(--card);border:3px solid var(--rule);font:inherit;padding:2px}#task .set button.in{background:var(--pri);color:var(--ont);border-color:var(--pri)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx);bottom:4vh;width:min(44vw,700px);padding:14px 20px;border-color:#4fe283;max-height:62vh;overflow:auto}
+#fb.bad{border-color:#ff7a6e}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--txt);font-size:17px}
+#end .box{width:min(860px,100%);padding:clamp(20px,3.2vw,36px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(34px,5vw,58px)}#end h2{font-size:20px;margin:22px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;background:var(--sel)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:10px 13px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3.6vh;gap:5px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3.6vh}.opt{min-height:52px;padding:7px 10px 7px 56px}#task .piece{min-height:43px;padding:5px 6px 5px 42px;font-size:14px}#task .piece::before{left:6px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" class="scr" aria-hidden="true"></canvas><canvas id="v0" class="scr" aria-hidden="true"></canvas><canvas id="v1" class="scr" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M231.01 · Review game</p>
+ <h1>Identify the Four Forces That Act Upon an Aircraft</h1>
+ <p>Your aircraft is on the runway. A right answer gives you <b>more lift than weight</b>: you climb. A wrong one gives you <b>more weight than lift</b>: you sink. Climb past the clouds to the stars.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the engine</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New flight</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+/* ---- a small 8-bit picture engine: everything is plotted pixel by pixel on a low-resolution screen ---- */
+const {sin,cos,PI,min,max,abs,floor,round,hypot,atan2,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const INK='#16132e',CRM='#fff6dc',LFT='#3fd06f',WGT='#ff5448',THR='#ffcb2e',DRG='#b06bff',YEL='#ffc21a',WHT='#ffffff';
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16),CC={};
+const col=h=>CC[h]??(CC[h]=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0);
+let D,TM,SC,W=1,H=1,X0=0,X1=1,Y0=0,Y1=1,AL=1,M=[1,0,0,1,0,0],LAY=0,bb=[0,0,0,0],TLX=0,TLY=0,T=0;
+const screen_=c=>({c,x:c.getContext('2d'),W:0,H:0,sky:{}});
+const fit_=(s,a,b)=>{a=max(8,a|0);b=max(8,b|0);if(s.W===a&&s.H===b)return;s.W=a;s.H=b;s.c.width=a;s.c.height=b;s.im=s.x.createImageData(a,b);s.d=new Uint32Array(s.im.data.buffer);s.t=new Uint32Array(a*b);s.sky={}};
+const use=s=>{SC=s;D=s.d;TM=s.t;W=s.W;H=s.H;X0=Y0=0;X1=W;Y1=H;AL=1;M=[1,0,0,1,W/2|0,H/2|0];TLX=TLY=0};
+const flush=()=>SC.x.putImageData(SC.im,0,0);
+let CIR=null;
+const hl=(y,a,b,c)=>{if(y<Y0||y>=Y1)return;if(CIR){const z=(y+.5-CIR[1])/CIR[2],d=CIR[2]*Math.sqrt(max(0,1-z*z));a=max(a,round(CIR[0]-d));b=min(b,round(CIR[0]+d))}a=max(X0,a);b=min(X1,b);if(a>=b)return;if(LAY){bb[0]=min(bb[0],a);bb[1]=max(bb[1],b);bb[2]=min(bb[2],y);bb[3]=max(bb[3],y+1)}const o=y*W;if(AL>=1)D.fill(c,o+a,o+b);else for(let x=a,r=(y&3)*4;x<b;x++)if(BAY[r+(x&3)]<AL)D[o+x]=c};
+const tp=(x,y)=>[M[0]*x+M[2]*y+M[4],M[1]*x+M[3]*y+M[5]];
+const at=(x,y,r,s,f)=>{const m=M,c=cos(r)*s,n=sin(r)*s,[e,g]=tp(x,y);M=[m[0]*c+m[2]*n,m[1]*c+m[3]*n,m[2]*c-m[0]*n,m[3]*c-m[1]*n,e,g];f();M=m};
+const flip=f=>{const m=M;M=[-m[0],-m[1],m[2],m[3],m[4],m[5]];f();M=m};
+const al=(a,f)=>{const o=AL;AL=o*clamp(a);if(AL>.03)f();AL=o};
+const clip=(x,y,a,b,f)=>{const o=[X0,X1,Y0,Y1],[p,q]=tp(x,y),[r,s]=tp(x+a,y+b);X0=max(X0,round(p));Y0=max(Y0,round(q));X1=min(X1,round(r));Y1=min(Y1,round(s));if(X1>X0&&Y1>Y0)f();[X0,X1,Y0,Y1]=o};
+const P=(c,p)=>{c=col(c);const q=p.map(v=>tp(v[0],v[1]));let a=1e9,b=-1e9;for(const v of q){a=min(a,v[1]);b=max(b,v[1])}a=max(Y0,round(a));b=min(Y1,round(b));for(let y=a;y<b;y++){const r=[],m=y+.5;for(let i=0,j=q.length-1;i<q.length;j=i++){const u=q[i],v=q[j];if((u[1]>m)!==(v[1]>m))r.push(u[0]+(m-u[1])*(v[0]-u[0])/(v[1]-u[1]))}r.sort((u,v)=>u-v);for(let i=0;i+1<r.length;i+=2)hl(y,round(r[i]),max(round(r[i])+1,round(r[i+1])),c)}};
+const R=(c,x,y,a,b)=>{if(a<=0||b<=0)return;if(abs(M[1])>1e-4)return P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]]);const p=tp(x,y),q=tp(x+a,y+b),k=col(c),u=round(min(p[0],q[0])),v=max(u+1,round(max(p[0],q[0])));for(let i=round(p[1]),e=max(i+1,round(q[1]));i<e;i++)hl(i,u,v,k)};
+const O=(c,x,y,a,b=a)=>{if(a<=0||b<=0)return;if(abs(M[1])>1e-4){const p=[];for(let i=0;i<20;i++)p.push([x+a*cos(i*TAU/20),y+b*sin(i*TAU/20)]);return P(c,p)}const [e,f]=tp(x,y),s=abs(M[0]),k=col(c);a*=s;b*=s;for(let i=round(f-b);i<round(f+b);i++){const z=(i+.5-f)/b,d=a*Math.sqrt(max(0,1-z*z));hl(i,round(e-d),round(e+d),k)}};
+const L=(c,t,...p)=>{const s=hypot(M[0],M[1]);for(let i=0;i+3<p.length;i+=2){const [a,b,d,e]=[p[i],p[i+1],p[i+2],p[i+3]];if(t*s<1.6){const [x,y]=tp(a,b),[u,v]=tp(d,e),n=max(1,round(max(abs(u-x),abs(v-y)))),k=col(c);for(let j=0;j<=n;j++){const X=round(x+(u-x)*j/n-.5),Y=round(y+(v-y)*j/n-.5);hl(Y,X,X+1,k)}}else{const l=hypot(d-a,e-b)||1,q=-(e-b)/l*t/2,w=(d-a)/l*t/2;P(c,[[a+q,b+w],[d+q,e+w],[d-q,e-w],[a-q,b-w]])}}};
+/* a sprite: drawn on its own layer, then given a dark one-pixel outline */
+const spr=(f,ol=INK)=>{if(LAY)return f();const d=D,a=AL,o=col(ol);D=TM;AL=1;LAY=1;bb=[W,0,H,0];f();LAY=0;D=d;AL=a;const x0=max(X0,bb[0]-1),x1=min(X1,bb[1]+1),y0=max(Y0,bb[2]-1),y1=min(Y1,bb[3]+1);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*W+x;let v=TM[i];if(!v&&((x>0&&TM[i-1])||(x<W-1&&TM[i+1])||(y>0&&TM[i-W])||(y<H-1&&TM[i+W])))v=o;if(v&&(a>=1||BAY[(y&3)*4+(x&3)]<a))D[i]=v}for(let y=max(0,bb[2]);y<bb[3];y++)TM.fill(0,y*W+bb[0],y*W+bb[1])};
+/* 5 x 7 letters */
+const FN={};
+[['A','7E1111117E'],['B','7F49494936'],['C','3E41414122'],['D','7F4141221C'],['E','7F49494941'],['F','7F09090901'],['G','3E4149497A'],['H','7F0808087F'],['I','00417F4100'],['J','2040413F01'],['K','7F08142241'],['L','7F40404040'],['M','7F020C027F'],['N','7F0408107F'],['O','3E4141413E'],['P','7F09090906'],['Q','3E4151215E'],['R','7F09192946'],['S','4649494931'],['T','01017F0101'],['U','3F4040403F'],['V','1F2040201F'],['W','3F4038403F'],['X','6314081463'],['Y','0708700807'],['Z','6151494543'],['0','3E4141413E'],['1','00427F4000'],['2','4261514946'],['3','2141454B31'],['4','1814127F10'],['5','2745454539'],['6','3C4A494930'],['7','0171090503'],['8','3649494936'],['9','064949291E'],['=','1414141414'],['>','4122140800'],['<','0814224100'],['?','0201510906'],['-','0808080808'],['+','08083E0808'],['/','2010080402'],[':','0036360000'],['.','0060600000'],[',','0050300000'],['×','2214081422']].forEach(([k,h])=>{let a=[];for(let i=0;i<10;i+=2)a.push(parseInt(h.slice(i,i+2),16));while(a.length&&!a[0])a.shift();while(a.length&&!a[a.length-1])a.pop();FN[k]=a});
+const tw=(s,z=1)=>{let n=0;for(const c of s)n+=c===' '?4:(FN[c]||[0,0,0]).length+1;return(n-1)*z};
+const TX=(s,x,y,c=CRM,o={})=>{const z=o.s||1,w=tw(s,z);let [a,b]=tp(x,y);a=round(a-(o.a==='left'?0:o.a==='right'?w:w/2));b=round(b-3.5*z);const k=col(c);for(const ch of s){if(ch===' '){a+=4*z;continue}const f=FN[ch]||[0,0,0];f.forEach((v,i)=>{for(let r=0;r<7;r++)if(v>>r&1)for(let q=0;q<z;q++)hl(b+r*z+q,a+i*z,a+i*z+z,k)});a+=(f.length+1)*z}};
+/* a word on a plate, always kept inside its screen */
+const lab=(s,x,y,o={})=>{const z=o.s||1,w=tw(s,z)+8*z,h=11*z+(z>1?0:2);let [a,b]=tp(x,y);a=round(a-(o.a==='left'?0:o.a==='right'?w:w/2));a=clamp(a,TLX+3,TLX+W-w-3);b=round(clamp(b-h/2,TLY+3,TLY+H-h-3));const m=M;M=[1,0,0,1,a,b];R(INK,-1,-1,w+2,h+2);R(o.bg||CRM,0,0,w,h);TX(s,w/2,h/2,o.fg||INK,{s:z});M=m;return w};
+/* sky in stepped, dithered bands */
+const hx=(a,b,p)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),u=f(a),v=f(b);return'#'+u.map((q,i)=>round(mix(q,v[i],p)).toString(16).padStart(2,'0')).join('')};
+const sky=(...s)=>{const k=s.join()+W+'x'+H;let b=SC.sky[k];if(!b){b=SC.sky[k]=new Uint32Array(W*H);const n=12,pal=[];for(let i=0;i<=n;i++){const u=i/n*(s.length-1),j=min(s.length-2,floor(u));pal.push(col(hx(s[j],s[j+1],u-j)))}for(let y=0;y<H;y++){const v=y/H*n;for(let x=0;x<W;x++)b[y*W+x]=pal[min(n,floor(v+BAY[(y&3)*4+(x&3)]))]}}
+ const dx=round(TLX),dy=round(TLY);for(let y=max(Y0,dy);y<min(Y1,dy+H);y++){const a=max(X0,dx),e=min(X1,dx+W);if(e>a)D.set(b.subarray((y-dy)*W+a-dx,(y-dy)*W+e-dx),y*W+a)}};
+/* scenery; the aircraft fly left, so the world slides to the right */
+const wrap=(v,n)=>((v%n)+n)%n;
+const cloud=(x,y,s,c='#ffffff',d='#cfe4f5')=>{R(d,x-13*s,y,26*s,4*s);O(c,x-7*s,y-1*s,6*s,5*s);O(c,x+1*s,y-4*s,8*s,7*s);O(c,x+9*s,y,5*s,4*s);R(c,x-13*s,y,26*s,2*s)};
+const clouds=(n,sp,o={})=>{const w=W+80;for(let i=0;i<n;i++){const s=.7+(i*37%10)/12,x=wrap(i*w/n*1.0+i*23+T*sp*s,w)-w/2,y=(o.y0??-70)+wrap(i*41,o.h??90);cloud(x,y,s,o.c,o.d)}};
+const wind=(n,sp,o={})=>{const w=o.w||W+40;for(let i=0;i<n;i++){const l=8+(i*7)%14,x=(o.x||0)+wrap(i*61+T*sp*(1+(i%3)*.25),w)-w/2,y=(o.y||0)+((i*53)%100/100-.5)*(o.h||H);R(o.c||WHT,x,y,l,1)}};
+const stars=n=>{for(let i=0;i<n;i++){if(sin(T*(1+i%4)+i)>-.6)R(i%5?CRM:YEL,(i*73)%W-W/2,(i*47)%(H*.7|0)-H/2,1,1)}};
+const tree=(x,y,s,c='#1f7a4d')=>{R('#6b3f2a',x-1*s,y-4*s,2*s,4*s);P(c,[[x-6*s,y-3*s],[x+6*s,y-3*s],[x,y-12*s]]);P(c,[[x-5*s,y-8*s],[x+5*s,y-8*s],[x,y-17*s]])};
+const hills=(y,a,f,sp,c)=>{const k=col(c),x0=-W/2|0,[ox,oy]=tp(0,0);for(let x=x0;x<=W/2;x++){const u=x-T*sp,h=a*(.5+.3*sin(u*f)+.2*sin(u*f*2.3+1));const X=round(ox+x),a0=round(oy+y-h);if(X<X0||X>=X1)continue;for(let q=max(Y0,a0),e=min(Y1,round(oy+H/2+2));q<e;q++)D[q*W+X]=k}};
+const ground=(y,sp,o={})=>{R(o.c||'#4caf5a',-W/2-2,y,W+4,H);R(o.t||'#8fdc6a',-W/2-2,y,W+4,2);for(let r=0;r<6;r++)for(let i=0;i<9;i++){const x=wrap(i*29+r*13+T*sp*(1+r*.25),W+30)-W/2-15;R(o.d||'#3a9450',x,y+6+r*9+r*r,5+r,2)}if(o.tr)for(let i=0;i<o.tr;i++)tree(wrap(i*W*1.3/o.tr+T*sp,W*1.3)-W*.65,y+1,.9+(i%3)*.25)};
+/* arrows for the four forces */
+const arr=(c,x,y,dx,dy,n,o={})=>{if(n<3)return;const w=(o.w||9)/2,h=min(n,o.hd||11),q=w+4.5;spr(()=>{const f=(u,v)=>[x+dx*u-dy*v,y+dy*u+dx*v];P(c,[f(0,-w),f(n-h,-w),f(n-h,w),f(0,w)]);P(c,[f(n-h,-q),f(n,0),f(n-h,q)]);if(n-h>3)P(hx(c,'#ffffff',.45),[f(1,-w+1),f(n-h,-w+1),f(n-h,-w+2.2),f(1,-w+2.2)])})};
+/* the aircraft, nose to the left. Units: about 44 long */
+const plane=(x,y,s,r=0,o={})=>spr(()=>at(x,y,r,s,()=>{const b=o.b||CRM,a=o.a||'#e8452f',k='#2b2850';
+ if(o.gear!==0){L('#7d7a99',.9,-12,3,-12.5,7);L('#7d7a99',.9,2,3,2.5,7);O(k,-12.5,8,1.9);O(k,2.5,8,1.9)}
+ P(a,[[14,-3],[19,-12.5],[23,-12.5],[22,-1]]);P(b,[[-21,0],[-20,-2.4],[-12,-3.8],[-7.5,-8.6],[2,-9],[7,-5.4],[22,-3],[22.5,-.8],[6,4],[-11,4.4],[-19.5,3]]);P(a,[[-20.5,-.2],[22.5,-1.6],[22,-.2],[-20.5,1.5]]);P('#58b7e8',[[-10.6,-4],[-7,-7.6],[-3.4,-7.8],[-3.4,-4]]);P('#58b7e8',[[-2,-7.8],[1.6,-7.8],[4.6,-4.4],[-2,-4]]);
+ P(hx(a,'#16132e',.25),[[-8,2],[-4,.8],[8,2.6],[2,3.8],[-6,3.8]]);const e=(o.el||0);at(17,-2.2,e,1,()=>R(a,0,-.8,7.5,1.6));if(o.eng){R('#ff9a3c',-19,-1.8,7.5,4.2);R(k,-18,-.8,1,2.4);R(k,-16,-.8,1,2.4);R(k,-14,-.8,1,2.4)}
+ R('#7d7a99',-23,-.6,2.4,1.8);const q=o.prop===0?6:abs(sin(T*(o.ps||17)+x))*8;R(CRM,-23.2,-q,1.1,q*2+1)}));
+const jet=(x,y,s,r=0,o={})=>spr(()=>at(x,y,r,s,()=>{const b=o.b||'#dfe6f5',k='#4b5fb5';const f=6+sin(T*30)*2.5;P('#ffcb2e',[[21,-1.5],[21+f,0],[21,1.8]]);P(k,[[10,-2.5],[18,-11],[22,-11],[20,-1]]);P(b,[[-26,.6],[-14,-2.6],[18,-3],[21,-1.6],[21,2],[-12,2.6]]);P('#58b7e8',[[-14,-2.4],[-9,-5],[-3,-4.8],[0,-2.6]]);P(k,[[-4,.6],[12,2],[17,4.4],[8,4.4]])}));
+const glider=(x,y,s,r=0,o={})=>spr(()=>at(x,y,r,s,()=>{const b=o.b||YEL;P(b,[[15,-2],[18,-10],[21.5,-10],[21.5,0]]);P(b,[[-18,.4],[-16,-2.6],[-11,-4.6],[-4,-4.4],[20,-2],[21,0],[2,2.4],[-9,3.2],[-16,2.2]]);P('#58b7e8',[[-15.2,-2.6],[-11,-4.2],[-5,-4],[-5,-1.6],[-14.6,-1.2]]);P(WHT,[[-5,-5.6],[7,-4.6],[7,-3.6],[-5,-4]]);R(WHT,16,-10.6,7.5,1.5);O(INK,-8,3.6,1.5)}));
+/* glider and powered aircraft from above, nose up */
+const topG=(x,y,s,o={})=>spr(()=>at(x,y,0,s,()=>{const n=o.span||44;P(WHT,[[-n,-1.5],[0,-5],[n,-1.5],[n,.5],[0,2],[-n,.5]]);P(YEL,[[0,-15],[2.4,-11],[2.4,-2],[1,20],[-1,20],[-2.4,-2],[-2.4,-11]]);R('#58b7e8',-1.2,-11,2.4,5);R(WHT,-7,18,14,3)}));
+const topP=(x,y,s)=>spr(()=>at(x,y,0,s,()=>{P('#e8452f',[[-21,-6],[21,-6],[21,2],[-21,2]]);P(CRM,[[0,-17],[3.4,-13],[3.4,0],[1.6,17],[-1.6,17],[-3.4,0],[-3.4,-13]]);R('#58b7e8',-2.2,-9,4.4,4);R('#e8452f',-8,14,16,4);R('#7d7a99',-abs(sin(T*17))*7,-18,abs(sin(T*17))*14+1,1.2)}));
+const paperG=(x,y,s,r=0)=>spr(()=>at(x,y,r,s,()=>{P('#ffffff',[[-18,2],[14,-6],[15,0],[8,1]]);P('#c9cfe8',[[-18,2],[8,1],[10,6]]);P('#e9edf9',[[14,-6],[17,-8],[17,-2],[15,0]])}));
+const cad=(x,y,s,o={})=>spr(()=>at(x,y,o.lean||0,s,()=>{const g=o.walk===undefined?0:sin(o.walk)*3;L('#24305f',2.2,0,-8,g,0);L('#24305f',2.2,0,-8,-g,0);R('#2f4da0',-2.6,-16,5.2,9);R('#f0b58c',-2,-21,4.2,4.8);R('#1c2650',-2.6,-22.6,5.6,2.4);R(INK,-1.4,-19.4,1,1);L('#24408a',1.8,0,-14.5,...(o.arm||[-1,-8]))}));
+const bike=(x,y,s,o={})=>spr(()=>at(x,y,0,s,()=>{const t=o.tuck||0,a=T*-9;[-9,9].forEach(u=>{O('#2b2850',u,0,5.6);O(o.bgk||'#9fd8f2',u,0,4);L('#8d8aa8',.5,u+cos(a)*4,sin(a)*4,u-cos(a)*4,-sin(a)*4)});L('#e8452f',1.3,9,0,3,-8,-6,-8,0,0,9,0);L('#e8452f',1.3,-9,0,-6,-9);L('#2b2850',1,-6,-9,-8.5,-10);
+ const hx_=mix(-1,-5,t),hy=mix(-24,-16.5,t),k=sin(a)*2.5;L('#24305f',2.2,4,-10,-1.5,-6+k*.5,0+cos(a)*2,k);L('#2f4da0',3.4,4,-10.5,hx_+.8,hy+5);L('#24408a',1.6,hx_+.6,hy+6.5,-7.8,-10);O('#f0b58c',hx_-.2,hy+.6,2.7,3);P('#ffcb2e',[[hx_-3.6,hy-.6],[hx_-2.6,hy-2.8],[hx_,hy-3.8],[hx_+2.6,hy-2.9],[hx_+3.6,hy],[hx_+3,hy+.6]]);R(INK,hx_-1.9,hy+.1,.9,.9)}));
+const chute=(x,y,s,o={})=>spr(()=>at(x,y,0,s,()=>{[-13,-5,5,13].forEach(u=>L('#fff6dc',.5,u,-18,0,0));P('#e8452f',[[-15,-18],[-13,-26],[-6,-31],[0,-32],[6,-31],[13,-26],[15,-18]]);P(CRM,[[-5,-18],[-5,-25],[-2,-32],[2,-32],[5,-25],[5,-18]]);R('#2f4da0',-2,0,4,7);R('#f0b58c',-1.6,-3.6,3.4,3.6);L('#24305f',1.5,-1,7,-2,11);L('#24305f',1.5,1,7,2,11)}));
+const globe=(x,y,r,o={})=>{spr(()=>{O('#2f7fd8',x,y,r);clipO(x,y,r,()=>{const s=T*5;[[0,-.4,.5,.28],[.9,.3,.45,.35],[1.8,-.2,.4,.4],[2.7,.45,.5,.2]].forEach(([a,b,c,d])=>{const u=wrap(a*r+s,r*3.6)-r*1.4;O('#4caf5a',x+u,y+b*r,c*r,d*r);O('#4caf5a',x+u+c*r*.6,y+b*r+d*r*.6,c*r*.5,d*r*.6)})});if(o.core){O('#ffcb2e',x,y,o.core+3);O('#ff5448',x,y,o.core)}})};
+/* keep drawing inside a circle */
+const clipO=(x,y,r,f)=>{const [e,g]=tp(x,y),s=abs(M[0]);CIR=[e,g,r*s];f();CIR=null};
+const bar=(x,y,h,v,c,s)=>{R(INK,x-6,y-1,12,h+2);R('#4a4670',x-5,y,10,h);const n=floor(h/5),k=round(v*n);for(let i=0;i<k;i++)R(c,x-4,y+h-(i+1)*5+1,8,4);if(s)lab(s,x,y+h+9)};
+/* a wing cut across, with air lines that follow it */
+const FOIL=(()=>{const q=[],n=14;for(let i=0;i<=2*n;i++){const u=abs(i-n)/n,x=.5*(1-cos(PI*u)),t=.7*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4),c=.16*(x-x*x);q.push([x-.5,-(c+(i<n?-1:1)*t)])}return q})();
+const wing=(x,y,s,r=0,c=CRM)=>spr(()=>at(x,y,r,s,()=>P(c,FOIL)));
+const flow=(x,y,s,n,o={})=>{for(let i=0;i<n;i++){const v=(i+.5)/n-.5,up=v<0?-1:1,b=abs(v);for(let k=0;k<9;k++){const u=wrap(k/9*2.6+T*.5+i*.13,2.6)-1.3;for(let j=0;j<7;j++){const a=u+j*.018,hm=Math.exp(-a*a*5)*(up<0?.2:.05)*Math.exp(-b*2.2),dn=a>.1?(a-.1)*.14*Math.exp(-b*2):0;R(o.c||WHT,x+a*s,y+(v*(o.h||1.1)+up*hm*1.2+dn)*s,2,1)}}}};
+const DAY=['#2f8fe0','#6cc1f2','#c9ecf7'],still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=q=>document.querySelector(q);
+const bob=(a=2,f=1.3,o=0)=>sin(T*f+o)*a;
+const el=(t,c,s)=>{const b=document.createElement(t);if(t==='button')b.type='button';b.className=c||'';if(s)b.textContent=s;return b};
+/* a small game screen for the challenges, 200 pixels wide */
+const view=(a,b)=>{const d=el('div','view'),c=el('canvas');d.append(c);const s=screen_(c);fit_(s,a,b);return{d,s}};
+const on=(s,f)=>{const k=SC;use(s);f();flush();if(k)use(k)};
+
+/* challenge: fly the glider home. Circle inside rising air to gain height */
+const soar=()=>{let raf=0,off=null;return{q:'Fly the glider to the field. Hold the button to circle inside rising air.',why:'A glider always glides down through the air. Rising air can carry it back up, so it can go farther.',answer:'Circle where the air is rising to gain height, then glide on',stop(){cancelAnimationFrame(raf);if(off)off()},mount(box,done){
+ const v=view(200,104),b=el('button','hold','Release the tow rope');let st='wait',x=0,y=50,dn=false,last=0,cir=0,res='';const END=420,TH=[95,205,315],near=u=>TH.some(t=>abs(t-u)<19);
+ const press=()=>{if(b.disabled)return;if(st==='wait'){st='fly';b.textContent='Hold to circle';return}dn=true;b.classList.add('down')},rel=()=>{dn=false;b.classList.remove('down')};
+ b.onpointerdown=e=>{e.preventDefault();b.focus();press()};b.oncontextmenu=e=>e.preventDefault();b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press()}};b.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();rel()}};addEventListener('pointerup',rel);addEventListener('pointercancel',rel);off=()=>{removeEventListener('pointerup',rel);removeEventListener('pointercancel',rel)};
+ const loop=ms=>{const t=ms/1000,dt=min(.04,last?t-last:0);last=t;if(st==='fly'){if(dn){cir+=dt*4;y+=(near(x)?15:-4.2)*dt}else{x+=27*dt;y-=4.2*dt}y=min(y,78);if(y<=0||x>=END){st='down';const ok=x>=END;res=ok?'HOME':'LANDED EARLY';b.disabled=true;setTimeout(()=>done(ok,ok?1:min(.5,floor(x/END*10)/10),ok?'You reached the field':'You landed '+Math.round(END-x)+' m short'),900)}}
+  const P_=u=>40-(u-x),gy=u=>40-u;/* the world slides right */
+  on(v.s,()=>{sky('#58a8d8','#f6d9a0','#ffe9b8');const o=T;T=x/6+o*.3;clouds(3,6,{y0:-54,h:20});T=o;R('#d9a441',-100,40,200,20);R('#f3cf6a',-100,40,200,2);for(let i=0;i<22;i++){const X=P_(i*27-60);if(X>-110&&X<110)i%3?R('#c08a2c',X,45+(i%2)*4,8,2):tree(X,41,.7)}
+   TH.forEach(u=>{const X=P_(u);if(X<-140||X>140)return;R('#8a5a3a',X-13,37,26,5);for(let i=0;i<22;i++){const q=wrap(i/22+T*.35,1);R(i%3?'#ff8a4a':'#ffffff',X+cos(i*2.4+T*2)*mix(9,17,q),mix(36,-52,q),2,3)}});
+   const F=P_(END+14);if(F<130){R('#3fae5a',F-30,39,60,4);L(INK,1,F,40,F,22);P('#e8452f',[[F+1,22],[F+11,25],[F+1,29]])}
+   const gx=40+(dn&&st==='fly'?cos(cir)*12:0);glider(gx,gy(y)-5,.8,st==='fly'&&!dn?-.1:0);if(dn&&near(x)&&st==='fly')arr(LFT,gx+31,gy(y),0,-1,18,{w:5,hd:7});
+   R(INK,-96,-49,104,7);R('#4a4670',-95,-48,102,5);R(THR,-95,-48,102*clamp(x/END),5);TX('FIELD',12,-45,INK,{a:'left'});if(st==='down')lab(res,0,-8,{s:2,bg:res==='HOME'?LFT:WGT,fg:res==='HOME'?INK:'#ffffff'})});
+  raf=requestAnimationFrame(loop)};
+ box.replaceChildren(v.d,b);raf=requestAnimationFrame(loop)}}};
+
+/* challenge: an arrow lights up, name the force */
+const names=()=>{let raf=0,to=0;const F=[['LIFT',LFT],['WEIGHT',WGT],['THRUST',THR],['DRAG',DRG]];return{q:'An arrow lights up. Tap the name of that force. Eight in a row.',why:'Lift acts up, weight down, thrust forward and drag back.',answer:'Up is lift, down is weight, forward is thrust, back is drag',stop(){cancelAnimationFrame(raf);clearTimeout(to)},mount(box,done){
+ const v=view(200,104),r=el('div','four'),lv=el('div','live');let n=0,good=0,k=floor(random()*4),flash=0,hit=true,was=k,dir=1;const nxt=()=>{const o=k;while(k===o)k=floor(random()*4);if(n===4)dir=-1};
+ const say=()=>lv.textContent=n<8?`Arrow ${n+1} of 8. ${good} right so far.`:`${good} of 8 right.`;
+ F.forEach(([s,c],i)=>{const b=el('button','',s);b.onclick=()=>{if(n>7)return;hit=i===k;was=k;if(hit)good++;flash=performance.now();n++;say();if(n<8)nxt();else{r.querySelectorAll('button').forEach(q=>q.disabled=true);to=setTimeout(()=>done(good>=7,good/8,good+' of 8 right'),700)}};r.append(b)});
+ const loop=()=>{on(v.s,()=>{sky(...DAY);clouds(3,14*dir,{y0:-50,h:70});const f=performance.now()-flash<420&&flash,G='#8d8aa8',A=[[-4,-17,0,-1],[-4,10,0,1],[-40,1,-1,0],[40,-2,1,0]],go=()=>{plane(0,0,1.6);A.forEach(([x,y,dx,dy],i)=>{const o=f?i===was:i===k&&n<8;arr(f&&o?F[i][1]:o?'#ffffff':G,x,y,dx,dy,(i<2?26:34)+(o?sin(T*9)*2:0),{w:o?11:8,hd:12})})};dir>0?go():flip(go);if(f)lab(hit?F[was][0]:'IT WAS '+F[was][0],dir*-56,-40,{bg:hit?LFT:WGT,fg:hit?INK:'#ffffff'});if(dir<0&&!f)lab('NOW FLYING RIGHT',-46,43,{bg:YEL})});raf=requestAnimationFrame(loop)};
+ box.replaceChildren(v.d,lv,r);say();loop()}}};
+
+/* challenge: set lift and thrust so the aircraft does what the order says */
+const trim=()=>{let raf=0,to=0;const J=[['Fly straight and level.',1,1],['Climb. Keep the same speed.',2,1],['Slow down. Stay level.',1,0],['Descend and speed up.',0,2]];return{q:'Set lift and thrust to carry out each order.',why:'Lift against weight decides climb or descend. Thrust against drag decides faster or slower.',answer:'Level: both equal. Climb: more lift than weight. Slow down: less thrust than drag. Descend and speed up: less lift than weight, more thrust than drag',stop(){cancelAnimationFrame(raf);clearTimeout(to)},mount(box,done){
+ const v=view(200,80),lv=el('div','live'),S=[el('div','set'),el('div','set')],go=el('button','check','Fly the order');let k=0,ok=0,set=[0,0],cur=[0,0],px=0,py=0,flash=0,hit=true,last=0;const bt=[[],[]];
+ [['LIFT',['< weight','= weight','> weight']],['THRUST',['< drag','= drag','> drag']]].forEach(([s,o],i)=>{S[i].append(el('span','',s));o.forEach((t,j)=>{const b=el('button','',t);b.onclick=()=>{if(k>3)return;set[i]=j;draw()};bt[i].push(b);S[i].append(b)})});
+ const draw=()=>{bt.forEach((r,i)=>r.forEach((b,j)=>b.classList.toggle('in',set[i]===j)));lv.textContent=k<4?`Order ${k+1} of 4: ${J[k][0]}`:`${ok} of 4 orders right.`};
+ go.onclick=()=>{if(k>3)return;hit=set[0]===J[k][1]&&set[1]===J[k][2];if(hit)ok++;flash=performance.now();k++;if(k>3){go.disabled=true;to=setTimeout(()=>done(ok===4,ok/4,ok+' of 4 orders right'),800)}draw()};
+ const loop=ms=>{const t=(ms||0)/1000,dt=min(.04,last?t-last:0);last=t;[0,1].forEach(i=>cur[i]+=(set[i]-1-cur[i])*min(1,dt*5));px+=(90+70*cur[1])*dt;py+=24*cur[0]*dt;
+  on(v.s,()=>{sky(...DAY);for(let i=0;i<5;i++)cloud(wrap(i*61+px*.6,260)-130,wrap(i*37+py,110)-55,.7+(i%3)*.15);for(let i=0;i<8;i++)R(WHT,wrap(i*47+px*1.5,240)-120,wrap(i*29+py*1.4,120)-60,12+10*cur[1],1);const r=cur[0]*.16,y=4-cur[0]*2;plane(0,y,1.3,r);arr(LFT,-3,y-12,0,-1,17+cur[0]*8,{w:8,hd:10});arr(WGT,-3,y+6,0,1,18,{w:8,hd:10});arr(THR,-36,y+1,-1,0,30+cur[1]*15,{w:8,hd:11});arr(DRG,35,y-2,1,0,30,{w:8,hd:11});if(flash&&performance.now()-flash<700)lab(hit?'ORDER DONE':'NOT THE ORDER',-52,31,{bg:hit?LFT:WGT,fg:hit?INK:'#ffffff'})});raf=requestAnimationFrame(loop)};
+ box.replaceChildren(v.d,lv,...S,go);draw();loop()}}};
+
+const sections=[
+ {name:'Weight and drag',k:3,questions:[
+  ['You let go of a wrench in the hangar. It drops. What pulls it down?',['Gravity','Drag','Thrust'],'Weight is the result of gravity.',0,'grav'],
+  ['Your aircraft tips to the left. Which way does its weight act now?',['Toward the centre of the Earth','Toward the left wing','Toward the tail'],'Weight always acts vertically downward, toward the centre of the Earth.',0,'dir'],
+  ['An Air Cadet glider waits on the grass. What takes it up?',['A tow-plane','Its own engine','A parachute'],'Air Cadet gliders are towed to their altitude by a tow-plane.',0,'tow'],
+  ['The tow-plane pulls you higher. What does your glider gain?',['Energy','Fuel','Drag only'],'An aircraft gains energy as it gains altitude.',0,'energy'],
+  ['You race your friend on bicycles. How do you cut the drag?',['Lower your head and shoulders','Sit up tall','Hold your arms out'],'A smaller, lower shape meets less resistance from the air.',0,'bike'],
+  ['You must design a very fast aircraft. What shape do you draw?',['Sleek and streamlined','Wide and square','Short and tall'],'The faster an aircraft is designed to fly, the sleeker it is likely to be.',0,'sleek'],
+  ['You jump and open your parachute. How does it slow you down?',['It catches air to make drag','It cuts through the air','It makes thrust'],'A parachute is designed to maximize drag.',0,'chute'],
+  ['A designer says, “My aircraft has no drag.” What do you answer?',['You can only make drag smaller','That is normal','Only gliders have drag'],'Design can minimize drag but cannot avoid it entirely.',0,'zero']],
+  task:()=>({q:'Put this glider flight in order.',order:['The tow-plane pulls the glider up','The glider gains altitude and energy','The glider is released','It spends its energy on the way down','It is back on the ground'],why:'The energy gained on tow can be spent quickly or slowly.'}),
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Every aircraft has weight',true],['On a windy walk you feel drag',true],['Drag pushes an aircraft forward',false],['A long, slow descent spends energy slowly',true],['A winch can launch a glider',true],['Drag is never useful',false],['Weight has no effect on aircraft design',false],['Pilots can use drag to control flight',true]],secs:25,why:'Drag is the resistance of the air. Designers fight it, but pilots can also use it.'})}]},
+ {name:'Thrust, lift and gliders',k:3,questions:[
+  ['You want your glider to slide forward over the air. What do you do with the nose?',['Lower it','Point it straight up','Nothing'],'With its nose lowered, the glider slides forward over the air below.',0,'nose'],
+  ['Your glider has no engine. What does it trade for forward motion?',['Height','Fuel','Wing size'],'It spends the energy it gained on tow: it trades descent for forward motion.',0,'trade'],
+  ['You let go of your paper glider and it keeps going. Which law is at work?',['An object in motion tends to stay in motion','What goes up stays up','Heavy things never move'],'This is Newton’s first law of motion.',0,'newton'],
+  ['This aircraft has huge wings and no propeller. Why are the wings so big?',['To make lift without an engine','To carry more fuel','To make more weight'],'A glider depends on its wings to develop lift without help from an engine.',0,'big'],
+  ['A glider is parked. Its wings make no lift. What is missing?',['Air moving over and under them','A coat of paint','A heavier tail'],'Air must move over and under the wing.',0,'air'],
+  ['Your glide ratio is 30 to 1. You lose 1 metre of height. How far forward do you go?',['30 metres','3 metres','1 metre'],'Glide ratio is the distance forward compared to the altitude lost.',0,'ratio'],
+  ['You can make one part larger to get more lift. Which one?',['The wing','The wheel','The seat'],'Generally, the larger the wing, the more lift can be developed.',0,'larger'],
+  ['The instructor says “Release.” How do you let go of your paper glider?',['Gently','As hard as you can','Straight up at the lights'],'Release it gently and only when told.',0,'gentle']],
+  task:()=>({q:'Fold the paper glider. Tap the steps in order.',order:['Fold the paper down the centre','Fold the two upper corners to the centreline','Fold the two folded corners to the centreline','Fold the plane in half','Fold one wing down, flip, fold the other','Open it and fold the wing tips up'],why:'These are the steps on the handout.'}),
+  rounds:[{type:'custom',make:soar}]},
+ {name:'Powered aircraft',k:3,questions:[
+  ['You climb into a powered aircraft. What makes its thrust?',['A propeller or jet, run by the engine','The tail','The wheels'],'A powered aircraft can generate thrust by running its engine.',0,'eng'],
+  ['You bolt an engine onto a glider. What is the price?',['More weight and more drag','Less weight','No more lift'],'The engine adds weight. The propeller and engine body add drag.',0,'price'],
+  ['Two aircraft switch to gliding: one is a glider, one has an engine. Which usually goes farther?',['The glider','The one with the engine','They always tie'],'A powered aircraft will usually not have the high glide ratio of a glider.',0,'far'],
+  ['It is a day with no wind. You are released in a glider. What happens?',['You soon return to Earth','You stay up all day','You climb'],'Without rising air, even the most skilful pilot will soon be back on the ground.',0,'calm'],
+  ['Which force can help overcome both weight and drag?',['Thrust','Weight','Drag'],'The wings can turn thrust into lift.',0,'both'],
+  ['Your engine is running. Where does the energy for thrust come from?',['Burning fuel','The paint','The tail'],'The energy of burning fuel is turned into thrust.',0,'fuel'],
+  ['What turns your thrust into lift?',['The wings','The wheels','The windows'],'Thrust moves the aircraft through the air, and the wings make lift.',0,'wings']],
+  rounds:[{type:'match',make:()=>({q:'Match each word to its meaning.',pairs:[['Weight','Pull of gravity'],['Drag','Resistance of the air'],['Thrust','Moves the aircraft forward'],['Lift','Made by the wings'],['Equilibrium','Forces are in balance']],why:'In equilibrium, lift equals weight and thrust equals drag.'})},{type:'custom',make:names},{type:'custom',make:trim}]}
+];
+
+/* each team's strip of sky. 100 m of score is one step of 46 pixels */
+const TEAM=['Red crew','Blue crew'],LOOK=[{b:CRM,a:'#e8452f'},{b:'#dff0ff',a:'#2f5fd0'}],COL=['#e8452f','#2f5fd0'];
+const SK=[['#2f8fe0','#6cc1f2','#c9ecf7'],['#2a7fd6','#58b4ea','#a5dcf5'],['#2a5fb8','#3f8fd8','#7cc8f0'],['#2b3f92','#5a6cc0','#c98ab0'],['#1f2468','#4a3f8c','#a8608c'],['#12103a','#2a2460','#5a3a80'],['#0d0b26','#16133a','#2c2660']];
+const scr=[0,1].map(i=>screen_($('#v'+i))),bgS=screen_($('#bg')),pos=[0,0],fx=[];let w,h,wide,dp,lt=0,T0=0;
+function strip(i,q,f){const A=q,st=46,cy=min(20,H*.12),base=cy+A*st+16;/* y of the runway */
+ const a=clamp(A/10*(SK.length-1),0,SK.length-1),n=floor(a),m=round((a-n)*8)/8,s=SK[n].map((c,k)=>hx(c,SK[min(SK.length-1,n+1)][k],m));sky(...s);if(A>6)al((A-6)/3,()=>stars(40));
+ if(A>8){const my=-H/2+18+(12-min(12,A))*8;const mx=W/2-58;O('#fff1c4',mx,my+32,8);O('#e0cf98',mx-3,my+30,2.2);O('#e0cf98',mx+3,my+35,1.6)}
+ for(let k=0;k<14;k++){const yy=base-60-k*37;if(yy>-H/2-20&&yy<H/2+20&&k<11)cloud(wrap(k*67+T*(6+k%3*3),W+70)-W/2-35,yy,.7+(k%3)*.2)}
+ if(base<H/2+60){const g=base;if(g<H/2+30)hills(g+3,22,.05,0,'#5aa887');R('#4caf5a',-W/2,g,W,H);R('#8fdc6a',-W/2,g,W,2);R('#4a4670',-W/2,g+7,W,12);for(let k=0;k<7;k++)R(CRM,wrap(k*22+(A<.05?0:T*26),W+20)-W/2-10,g+12,11,2);tree(-W/2+9,g+2,.9);tree(W/2-9,g+2,1.1)}
+ for(let k=1;k<26;k++){const yy=base-16-k*st;if(yy<-H/2-4||yy>H/2+4)continue;for(let x=-W/2;x<W/2;x+=8)R(k<=A+.01?LFT:CRM,x,yy,4,1);if((yy-6-cy<-19*min(1.5,W/74)-4||yy-6-cy>9*min(1.5,W/74)+4)&&yy>-H/2+42&&yy<H/2-22){const s=k*100+' M';[[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>TX(s,W/2-5+a,yy-6+b,INK,{a:'right'}));TX(s,W/2-5,yy-6,k<=A+.01?'#8dffb0':CRM,{a:'right'})}}
+ const age=f?T0-f.t:99,up=f&&f.ok&&age<2.2,dn=f&&!f.ok&&age<1.9,sc=min(1.5,W/74),y=cy+(A<.03?5:bob(1.5)),x=-4+(dn&&!still?sin(T0*30)*2*Math.exp(-age*2):0);if(A>.03)wind(5,90,{y:cy,h:50});
+ plane(x,y,sc,up?.2*sin(PI*min(1,age/2.2)):dn?-.2*sin(PI*min(1,age/1.9)):0,LOOK[i]);
+ if(up){arr(LFT,x-3,y-10*sc,0,-1,22+sin(T*8)*2,{w:9,hd:12});arr(WGT,x-3,y+6*sc,0,1,11,{w:6,hd:7});lab('LIFT > WEIGHT',0,y+34*min(1.2,sc),{bg:LFT})}
+ if(dn){arr(LFT,x-3,y-10*sc,0,-1,11,{w:6,hd:7});arr(WGT,x-3,y+6*sc,0,1,20+sin(T*8)*2,{w:9,hd:12});lab('WEIGHT > LIFT',0,y-32*min(1.2,sc),{bg:WGT,fg:'#ffffff'})}}
+const fitQ=()=>document.documentElement.style.setProperty('--qh',$('#qb').offsetHeight+'px');addEventListener('resize',fitQ);
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Altitude',teamNames:TEAM,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T0,ok:ok||gain>0,team})},show(){fitQ()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+const place=(s,x,y,a,b,u)=>{const z=max(1,floor(a*dp/u+.02));fit_(s,a*dp/z,b*dp/z);const k=s.c.style;k.display='block';k.left=x+'px';k.top=y+'px';k.width=s.W*z/dp+'px';k.height=s.H*z/dp+'px'};
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=T0=now;T=still?1.3:now;w=innerWidth;h=innerHeight;wide=w/h>1.05;dp=min(devicePixelRatio||1,3);const G=TeamGame;
+ if(G.phase==='menu'||!G.teams.length||G.phase==='end'){scr.forEach(s=>s.c.style.display='none');const z=max(2,round(h*dp/200));fit_(bgS,Math.ceil(w*dp/z),Math.ceil(h*dp/z));const k=bgS.c.style;k.display='block';k.left=k.top=0;k.outline='0';k.width=bgS.W*z/dp+'px';k.height=bgS.H*z/dp+'px';use(bgS);const e=G.phase==='end';sky(...(e?['#12103a','#2a2460','#a8608c']:DAY));if(e)stars(60);clouds(9,12,e?{c:'#d9b0d0',d:'#8a5a90',y0:-80,h:130}:{y0:-90,h:130});hills(96,30,.04,8,e?'#3a2a60':'#5aa887');ground(84,40,{tr:10,...(e?{c:'#2f5a4c',t:'#5f9a70',d:'#264a40'}:{})});const x=wrap(-T*26,W+100)-W/2-50;plane(x,-66+bob(4),1.3,0,LOOK[0]);plane(wrap(x+W/2+50+120,W+100)-W/2-50,60+bob(3,1.1,2),1.3,0,LOOK[1]);flush()}
+ else{bgS.c.style.display='none';const n=G.teams.length,qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;let ax,ay,aw,ah;if(wide){const qx=$('#qb').getBoundingClientRect().left;ax=w*.02;aw=qx-w*.02-ax;ay=h*.035;ah=h*.92}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+10;const ob=max($('#opts').offsetHeight,$('#task').offsetHeight)||200;ah=max(90,h-h*.036-ob-12-ay)}
+  const gap=14,cw=(aw-(n-1)*gap)/n;scr.forEach((s,i)=>{if(i>=n){s.c.style.display='none';return}const t=G.teams[i],tg=(t.score||0)/100,d=tg-pos[i];pos[i]=abs(d)<.004?tg:pos[i]+d*(1-Math.exp(-dt*2));const act=n===2&&G.cur===i&&G.phase==='q';s.c.classList.toggle('act',act);place(s,ax+i*(cw+gap),ay,cw,ah,wide?(n===1?130:88):(n===1?150:84));use(s);strip(i,pos[i],fx.filter(e=>e.team===i).pop());lab((n===2?t.name:'Altitude').toUpperCase(),-W/2+3,-H/2+10,{a:'left',bg:COL[i],fg:'#ffffff'});lab(round(t.score)+' M',-W/2+3,-H/2+25,{a:'left',bg:YEL});if(act)lab('YOUR TURN',0,H/2-9,{bg:YEL});flush()})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
