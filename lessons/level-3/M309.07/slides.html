@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M309.07 Instruct a 15-Minute Lesson</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M309.07, instruct a 15-minute lesson. An indoor climbing gym: the camera climbs one tall wall of colourful holds as cadets hand over their lesson plans, take a route number, set up the area, teach for 15 minutes on a live timer, get assessed and feedback, and ring the bell at the debrief.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an encouraging climbing coach at the bottom of the wall: steady, warm, proud of every climb.
+   IDEA: teaching your first 15-minute lesson is climbing your first route. One tall wall of an indoor climbing gym, and the deck climbs it slide by slide (height marks go up): a climber on an orange route, a lesson plan handed to the assessor, numbered route tags for the order, a whiteboard rolled into place, a climber going up while lesson plan, method and aid light up, a big live 15-minute timer where each click starts the next cadet, the assessment form with its grey areas, feedback and the next cadet, a summit bell for the debrief, and three walls side by side for big groups.
+   PICTURE: warm grey wall panels with bolt holes, bright resin holds in six colours, an orange rope.
+   COLOUR and TYPE: wall grey, navy ink, orange, blue, green, yellow, violet and pink holds. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a pale wash, the wall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e9e6df;--ink:#1e2230;--inkdk:#ffffff;--acc:#d8432c;--accdk:#ffcc2e;--lab:#2f5fc8;--labdk:#9fc0ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M309.07 · 90 min</p><h1 class="lt">Instruct a 15-Minute Lesson</h1><p class="big">Your turn to <b>teach</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Instruct a 15-Minute Lesson.</p><p>By the end of this lesson you will have instructed a 15-minute lesson using a lesson plan, an appropriate method of instruction and an appropriate instructional aid.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Practise with friends</h2><p class="big">Practise, get feedback, build <b>confidence</b></p></div><aside class="say" hidden><p>Instructing a 15-minute lesson gives you the chance to practise instructional techniques with your peers and to receive feedback to further develop your confidence.</p></aside></section>
+<section class="slide" data-id="plan"><div class="col"><p class="k">Step 1</p><h2>Hand in your plan</h2><p class="big">Your lesson plan goes to the <b>assessor</b></p></div><aside class="say" hidden><p>Activity, 85 minutes. Each cadet gives a copy of their lesson plan to the assessor.</p></aside></section>
+<section class="slide" data-id="order"><div class="col"><p class="k">Step 2</p><h2>The order</h2><p class="big">Who teaches <b>when</b></p></div><aside class="say" hidden><p>Decide the order in which cadets will instruct their lessons.</p></aside></section>
+<section class="slide" data-id="prep"><div class="col"><p class="k">Step 3</p><h2>Set up</h2><p class="big">Prepare the <b>area</b></p></div><aside class="say" hidden><p>One cadet prepares the classroom or training area for their lesson: presentation aids (whiteboard, flip chart or projector) and anything they requested.</p></aside></section>
+<section class="slide" data-id="teach" data-steps="3"><div class="col"><p class="k">Step 4</p><h2>Teach 15 minutes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">A written lesson <b>plan</b></li>
+<li class="big" data-s="2">A suitable <b>method</b></li>
+<li class="big" data-s="3">A suitable <b>aid</b></li></ul></div><aside class="say" hidden><p>One cadet instructs a 15-minute lesson using a written lesson plan,</p><p>an appropriate method of instruction,</p><p>and an appropriate instructional aid, as prepared in EO M309.06, Plan a Lesson.</p></aside></section>
+<section class="slide" data-id="timer" data-steps="12"><div class="col"><p class="k">Lesson timer</p><p class="big">Click to start each <b>lesson</b></p></div><aside class="say" hidden><p>A 15-minute timer for the lessons. Each click starts the next cadet's 15 minutes; the bar turns red with two minutes left.</p></aside></section>
+<section class="slide" data-id="assess"><div class="col"><p class="k">Step 5</p><h2>Assess</h2><p class="big">The assessment <b>form</b></p></div><aside class="say" hidden><p>Assess the lesson using the Instructional Techniques Assessment Form (from your Training Officer).</p><p>The grey areas of the form are those that apply to the 309 PC. The rest of the form is for assessment for learning: feedback to help cadets improve, and an introduction to the instructional techniques assessment they will meet in later levels.</p></aside></section>
+<section class="slide" data-id="feed" data-steps="2"><div class="col"><p class="k">Steps 6 and 7</p><h2>Feedback, then next</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Feedback</b> after each lesson</li>
+<li class="big" data-s="2">Next cadet <b>sets up</b></li></ul></div><aside class="say" hidden><p>When the lesson is complete, give the cadet feedback.</p><p>Repeat steps 3 to 6 until every cadet has instructed a lesson.</p></aside></section>
+<section class="slide" data-id="brief" data-steps="3"><div class="col"><p class="k">Debrief</p><h2>At the top</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Best</b> practices</li>
+<li class="big" data-s="2"><b>Trends</b> and what to improve</li>
+<li class="big" data-s="3"><b>Re-motivation</b></li></ul></div><aside class="say" hidden><p>Debrief the whole group, focusing on: best practices;</p><p>general trends and key areas for improvement;</p><p>and re-motivation, highlighting the effort and accomplishments of the group.</p></aside></section>
+<section class="slide" data-id="groups"><div class="col"><p class="k">Big group?</p><h2>Split it up</h2><p class="big">More groups, more <b>instructors</b></p></div><aside class="say" hidden><p>If the group is large, divide it into smaller groups and assign other instructors to help with assessment and feedback.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="confetti" data-pal="#1c2232,#ffcc2e,#ff5a36" data-qs="banner"><ul class="fin-sum"><li>Hand in your <b>plan</b>; teach your <b>15 minutes</b>.</li><li><b>Plan</b>, <b>method</b> and <b>aid</b>, every time.</li><li>Use the <b>feedback</b> to grow.</li></ul><p class="fin-close">Practising with your peers builds the skills and confidence to become a competent instructor.</p><p class="fin-note">More practice time is available in EO C309.03.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+const WALL='#d9d6cf',WALL2='#c9c5bc',INK='#1e2230',HOLD=['#ff5a36','#2f7bff','#22b573','#ffcc2e','#a35cff','#ff4fa3'],ROPE='#ff8a1e';
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+let LEVEL=0;/* how high up the wall this slide is: the climb goes up through the deck */
+/* ---------- an indoor climbing gym: one tall wall, climbed slide by slide ---------- */
+function wall(){box(WALL,-140,-90,280,200);const G=g();G.strokeStyle='rgba(0,0,0,.06)';G.lineWidth=.3;for(let x=-140;x<140;x+=24){G.beginPath();G.moveTo(x,-90);G.lineTo(x,110);G.stroke()}
+ const off=(LEVEL*40)%24;for(let y=-90-off;y<110;y+=24){G.beginPath();G.moveTo(-140,y);G.lineTo(140,y);G.stroke()}
+ /* bolt holes and scattered holds, shifted as we climb */for(let i=0;i<60;i++){const q=W.R[i],x=-130+q[0]*260,y=((q[1]*220+LEVEL*40)%220)-100;al(.35);dot('#8f8b82',x,y,.35);al(1);if(i%3===0){al(.45);hold(x+3,y+2,1+q[2]*1.6,HOLD[i%6],q[2]*6);al(1)}}
+ /* height marks on the left edge */for(let k=-2;k<6;k++){const y=60-k*24+((LEVEL*40)%24);const m=floor(LEVEL*40/24)+k;if(m<0)continue;box(INK,43,y,4,.4);al(.6);txt(m*2+' m',40,y+.8,1.8,INK);al(1)}}
+function hold(x,y,r,c,a=0){const G=g();G.save();G.translate(x,y);G.rotate(a);G.fillStyle=c;G.beginPath();G.moveTo(r,0);for(let i=1;i<7;i++){const t=i/7*TAU,rr=r*(.75+.25*sin(i*2.3));G.lineTo(cos(t)*rr,sin(t)*rr)}G.closePath();G.fill();G.fillStyle='rgba(0,0,0,.18)';G.beginPath();G.arc(r*.2,r*.25,r*.45,0,TAU);G.fill();G.fillStyle='#555';G.beginPath();G.arc(0,0,r*.15,0,TAU);G.fill();G.restore()}
+/* a climber: hips at (x,y), reaching with a pose 0..1 */
+function climber(x,y,s,c='#2f7bff',reach=0){const G=g();G.save();G.translate(x,y);G.scale(s,s);const r=sin(reach*PI);G.strokeStyle=INK;G.lineCap='round';G.lineWidth=1.3;
+ G.beginPath();G.moveTo(0,0);G.lineTo(-3,5);G.lineTo(-2,9);G.moveTo(0,0);G.lineTo(3,4);G.lineTo(4,8);G.stroke();
+ G.strokeStyle=c;G.lineWidth=2.2;G.beginPath();G.moveTo(0,0);G.lineTo(0,-7);G.stroke();G.strokeStyle=INK;G.lineWidth=1.2;G.beginPath();G.moveTo(0,-6);G.lineTo(-4,-9-r*2);G.lineTo(-5,-13-r*3);G.moveTo(0,-6);G.lineTo(4,-8);G.lineTo(5,-12+r);G.stroke();
+ G.fillStyle='#f0c8a0';G.beginPath();G.arc(0,-9.4,1.8,0,TAU);G.fill();G.fillStyle=c;G.beginPath();G.arc(0,-10,1.9,PI,TAU);G.fill();box(ROPE,-1.6,-.6,3.2,1.2);G.restore()}
+function stander(x,y,s,c='#2f5fc8'){const G=g();G.save();G.translate(x,y);G.scale(s,s);G.strokeStyle=INK;G.lineCap='round';G.lineWidth=1.3;G.beginPath();G.moveTo(-1.2,0);G.lineTo(-1.6,-6);G.moveTo(1.2,0);G.lineTo(1.6,-6);G.stroke();G.fillStyle=c;G.beginPath();G.roundRect(-2.6,-13,5.2,7.5,1.4);G.fill();G.beginPath();G.moveTo(-2.4,-12);G.lineTo(-4,-7);G.moveTo(2.4,-12);G.lineTo(4,-7);G.stroke();G.fillStyle='#f0c8a0';G.beginPath();G.arc(0,-15.2,2,0,TAU);G.fill();G.fillStyle=INK;G.beginPath();G.arc(0,-15.8,2.05,PI,TAU);G.fill();G.restore()}
+function rope(x1,y1,x2,y2,sag=3){const G=g();G.strokeStyle=ROPE;G.lineWidth=.5;G.beginPath();G.moveTo(x1,y1);G.quadraticCurveTo((x1+x2)/2+sag,(y1+y2)/2,x2,y2);G.stroke()}
+function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+function route(x,y0,y1,c){for(let i=0;i<7;i++){const t=i/6,yy=mix(y0,y1,t),xx=x+sin(i*1.7)*5;hold(xx,yy,1.8,c,i);box(c,xx-1.6,yy+2.2,3.2,.5)}}
+/* a clipboard (lesson plan or assessment form) */
+function clip(x,y,w,h,rows,c='#fff',p=1){fp('#b98a4c',[x-w/2-1,y-h/2-1,x+w/2+1,y-h/2-1,x+w/2+1,y+h/2+1,x-w/2-1,y+h/2+1]);box(c,x-w/2,y-h/2,w,h);box('#8a8f9c',x-3,y-h/2-2,6,2.4);for(let i=0;i<rows;i++){if(i/rows>p)break;box(i%3===1?'#cfcac0':'#dad6cc',x-w/2+2,y-h/2+3+i*(h-5)/rows,(w-4)*(i%2?.7:.9),1.2)}}
+const S={
+ title:{m:'gym',L:0,z:1.25,d(){route(14,34,-24,HOLD[0]);const k=(W.T*.15)%1,i=floor(k*6),e=sm((k*6)%1),y=mix(30-i*9.5,30-(i+1)*9.5,e);climber(14+sin(i*1.7)*3,y,1.2,'#2f7bff',e);rope(14,y,14,-30,2);word('15:00',34,-18,5,HOLD[0],pr(.6,.4))}},
+ why:{m:'gym',L:1,z:1.25,d(){/* practise with your peers, get feedback, gain confidence */route(4,34,-22,HOLD[1]);const y=10+sin(W.T*.6)*4;climber(6,y,1.2,'#22b573',.5+.5*sin(W.T));rope(6,y,6,-30);stander(30,34,1.3*.9);pill('NICE MOVE!',30,14,{bg:HOLD[2],z:2.4});word('CONFIDENCE',4,-26,3,HOLD[1],pr(.6,.6))}},
+ plan:{m:'gym',L:2,z:1.25,d(){/* step 1: give your lesson plan to the assessor */const k=sm(pr(1.2,.3));stander(-4,26,1.4*.9);stander(32,26,1.4*.9);clip(mix(2,22,k),mix(12,14,k),10,13,6);word('LESSON PLAN',mix(2,22,k),3,2.4,INK,pr(.5,.2));word('ASSESSOR',32,32,2.4,HOLD[1],pr(.5,1))}},
+ order:{m:'gym',L:3,z:1.25,d(){/* step 2: decide the order: one route tag per cadet */for(let i=0;i<6;i++){const x=-14+i*10,k=sm(pr(.4,.2+i*.2));route(x,34,-14,HOLD[i]);al(k);fp(HOLD[i],[x-3,-24,x+3,-24,x+3,-19,x-3,-19]);txt(String(i+1),x,-20.4,2.6,'#fff');al(1)}word('THE ORDER',12,42,3,INK,pr(.5,1.4))}},
+ prep:{m:'gym',L:4,z:1.25,d(){/* step 3: the next cadet prepares the area */const k=sm(pr(1.2,.3));fp('#2a3550',[-18,32,42,32,42,40,-18,40]);for(let i=0;i<5;i++)box('#3b4a6e',-16+i*12,33,10,6);/* whiteboard */box('#fff',0,-18+20*(1-k),24,16);box(INK,0,-18+20*(1-k),24,.8);box(INK,0,-2.8+20*(1-k),24,.8);
+  for(let i=0;i<3;i++)box(HOLD[i],3+i*6,-12+20*(1-k),4,1);stander(-8,22,1.4*.9);word('SET UP THE AREA',12,-22,3,INK,pr(.5,.6))}},
+ teach:{m:'gym',L:5,z:1.25,d(){/* step 4: instruct 15 minutes, with a lesson plan, a method and an aid */const st=W.ST;route(6,34,-24,HOLD[3]);const y=20-W.E*1.2%30;climber(8,max(-14,20-W.E*2),1.2,'#a35cff',(W.T*.8)%1);rope(8,max(-14,20-W.E*2),8,-32);
+  const L=['LESSON PLAN','METHOD','AID'];L.forEach((s,i)=>{if(st>i)pill(s,32,-12+i*10,{bg:[HOLD[0],HOLD[1],HOLD[2]][i],z:2.6})})}},
+ timer:{m:'gym',L:5.5,z:1.25,d(){/* a 15-minute lesson timer: each click starts the next cadet */const st=W.ST,left=st>0?max(0,900-W.SE):900,mm=floor(left/60),ss=floor(left%60),G=g();
+  G.fillStyle=INK;G.beginPath();G.roundRect(-14,-16,52,34,3);G.fill();const t=(st>0?mm:15)+':'+String(st>0?ss:0).padStart(2,'0');txt(t,12,8,14,left<=120&&st>0?HOLD[0]:HOLD[3]);
+  const p=1-left/900;box('#3a4258',-10,12,44,2);box(left<=120?HOLD[0]:HOLD[2],-10,12,44*p,2);txt(st>0?'CADET '+st:'CLICK TO START',12,-9,3,'#fff');if(st>0&&left<=0)pill('TIME',12,26,{bg:HOLD[0],z:3})}},
+ assess:{m:'gym',L:6,z:1.25,d(){/* step 5: assess with the Instructional Techniques Assessment Form */clip(12,8,30,40,10,'#fff',pr(1.6,.3));for(let i=0;i<4;i++){box('#b9b6ae',0,-5+i*9,24,4)}word('GREY = 309 PC',12,36,2.6,INK,pr(.5,1.4));const k=(W.T*.6)%1;fp(INK,[30-k*4,-8+k*20,33-k*4,-11+k*20,34-k*4,-10+k*20,31-k*4,-7+k*20])}},
+ feed:{m:'gym',L:7,z:1.25,d(){/* step 6: feedback after each lesson; then the next cadet */const st=W.ST;stander(-2,26,1.5*.9);stander(26,26,1.5*.9);if(st>=1){pill('FEEDBACK',12,4,{bg:HOLD[2],z:3})}if(st>=2){const k=stp(1,.8);al(k);route(38,30,-14,HOLD[4]);climber(38,mix(30,12,k),1,'#ff4fa3',.5);al(1);word('NEXT CADET',38,-20,2.8,HOLD[4],k)}}},
+ brief:{m:'gym',L:8,z:1.25,d(){/* the debrief at the top: best practices, trends, re-motivation */const st=W.ST;fp('#e9e6df',[-20,4,44,4,44,8,-20,8]);
+  /* the summit bell */const sw=sin(W.T*4)*.3*(st>=3?1:0),G=g();G.save();G.translate(36,-14);G.rotate(sw);fp('#d9a441',[-4,0,4,0,5,7,-5,7]);dot('#a8782a',0,8,1.2);G.restore();line(INK,.6,36,-20,36,-14);
+  for(let i=0;i<3;i++)climber(-6+i*12,2,1.1,HOLD[i+1],0);const L=['BEST PRACTICES','TRENDS TO IMPROVE','RE-MOTIVATION'];L.forEach((s,i)=>{if(st>i)pill(s,6,16+i*8,{bg:[HOLD[2],HOLD[1],HOLD[0]][i],z:2.4})})}},
+ groups:{m:'gym',L:8.5,z:1.25,d(){/* large group: split it, with more instructors */for(let w=0;w<3;w++){const x=-10+w*22,k=sm(pr(.5,.2+w*.3));al(k);fp(['#cfcac0','#d4d0c7','#cbc6bb'][w],[x-9,-22,x+9,-22,x+9,30,x-9,30]);route(x,26,-16,HOLD[w*2]);climber(x+1,8-w*6,1,HOLD[w+1],.4);stander(x,38,1.1*.9);al(1)}word('MORE INSTRUCTORS',12,-28,2.8,INK,pr(.5,1.2))}},
+ end:{m:'gymdk',L:9,z:1.2,d(){route(12,30,-20,HOLD[3]);climber(13,-14,1.3,'#2f7bff',.2);rope(13,-14,13,-30)}}
+};
+const FIT={title:[1.05,14,8],why:[1.1,12,6],plan:[1.15,12,14],order:[1.05,12,6],prep:[1.05,12,8],teach:[1.1,14,6],timer:[1.25,12,4],assess:[1.15,12,8],feed:[1.05,15,8],brief:[1.15,12,10],groups:[1.05,12,6],end:[1.1,12,6]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8],LV=S[k].L||0;S[k].d=function(){LEVEL=LV;k==='end'?box('#1c2232',-140,-90,280,200):wall();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{gym:{sky:[WALL,WALL,WALL],hill:[WALL,WALL],ground:[WALL,WALL],deco:WALL},gymdk:{sky:['#1c2232','#1c2232','#1c2232'],hill:['#1c2232','#1c2232'],ground:['#1c2232','#1c2232'],deco:'#1c2232',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
