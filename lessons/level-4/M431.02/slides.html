@@ -131,7 +131,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
 const PANEL='#23262c',PANEL2='#2c3038',FACE='#0c0d10',WHT='#f2f2ee',RED='#e2342a',YEL='#ffc61a',GRN='#2fbf5a',AMB='#ffb020',SKY='#3a6ab8',EARTH='#8a5a2a',CYAN='#5ad8ff';
 /* ---------- one long cockpit panel at night: each slide looks at a different part of it ---------- */
-const PT=-4;/* top edge of the panel */
+const PT=-22;/* top edge of the panel */
 function panel(){box(PANEL,-130,PT,260,120);box('#1a1c21',-130,PT,260,1.4);for(let x=-126;x<130;x+=9.6)dot('#3a3e46',x,PT+3,.35);
  /* the windscreen frame above: the night outside shows through */box('#15171b',-130,-80,260,3);for(let x=-120;x<130;x+=60)poly('#15171b',[[x-1.5,-80],[x+1.5,-80],[x+3.4,PT],[x-.4,PT]])}
 function bezel(x,y,r){dot('#111',x,y,r+1.4);dot('#3a3e46',x,y,r+.9);dot(FACE,x,y,r);for(let i=0;i<4;i++){const a=PI/4+i*PI/2;dot('#55595f',x+cos(a)*(r+.45),y+sin(a)*(r+.45),.35)}}
@@ -165,30 +165,33 @@ function gyro(x,y,r){/* a rotor in its gimbal: the gimbal tumbles, the rotor hol
  G.strokeStyle=AMB;G.lineWidth=1;G.beginPath();G.ellipse(x,y,r*.7,r*.22,0,0,TAU);G.stroke();for(let i=0;i<6;i++){const a=t*12+i;dot(AMB,x+cos(a)*r*.7,y+sin(a)*r*.22,.35)}line(WHT,.4,x,y-r*.9,x,y+r*.9)}
 const F=14,FX=16,FY=13;/* the focus instrument */
 const S={
- title:{m:'night',z:1.15,d(){panel();ASI(-10,14,7,110+sin(W.T*.6)*8);AI(10,14,7,sin(W.T*.4)*.08,sin(W.T*.3)*.2);ALT(30,14,7,4500+W.E*40);TC(-10,32,7,sin(W.T*.3)*.3,sin(W.T*.5)*.3);HI(10,32,7,(W.E*4)%360);VSI(30,32,7,sin(W.T*.4)*600)}},
- why:{m:'night',z:1.3,d(){panel();ASI(-4,13,8,100);AI(14,13,8,0,0);ALT(32,13,8,3000);label('SIX BASIC INSTRUMENTS',14,-1)}},
- ps:{m:'night',z:1.25,d(){panel();schematic(14,16,W.ST)}},
- conn:{m:'night',z:1.25,d(){panel();schematic(14,16,2);if(W.ST>=1)label('ASI: PITOT + STATIC',4,32,AMB);if(W.ST>=2)label('ALT · VSI: STATIC ONLY',28,32,CYAN)}},
- block:{m:'night',z:1.3,d(){panel();/* the pitot tube on the wing, with ice creeping on and the heater melting it */const x=14,y=14;box('#3a4658',x-20,y-2,30,4);line(WHT,.8,x+10,y,x+20,y);const ice=W.ST>=0?(sin(W.T*.5)*.5+.5):0;al(ice);box('#bfe8ff',x+16,y-1.4,5,2.8);al(1);label('PITOT HEAT',x,y+10,AMB);al(1-ice);label('CLEAR',x+18,y-6,GRN);al(1)}},
- asi:{m:'night',z:1.35,d(){panel();ASI(FX,FY,F,mix(60,170,(sin(W.T*.4)+1)/2),W.ST)}},
- asierr:{m:'night',z:1.35,d(){panel();ASI(FX,FY,F,95+sin(W.T*7)*W.ST*1.5);const L=['DENSITY','POSITION','LAG','ICING','WATER'];L.forEach((t,i)=>{if(W.ST>i)label(t,35,-1+i*6.4,AMB)})}},
- asidef:{m:'night',z:1.3,d(){panel();ASI(4,FY,11,104);const L=[['IAS','100'],['CAS','102'],['EAS','101'],['TAS','118']];L.forEach(([a,b],i)=>{if(W.ST>i){box('#000',22,1+i*6.2,20,4.6);txt(a,25,3.3+i*6.2,1.6,AMB,{a:'left'});txt(b+' KT',40,3.3+i*6.2,1.6,WHT,{a:'right'})}});txt('example',32,27,1.2,'#778')}},
- alt:{m:'night',z:1.35,d(){panel();ALT(FX-4,FY,F,2000+W.E*90);/* the aneroid capsule breathes with pressure */const k=sin(W.T*1.2);ell('#8a94a6',33,FY,4+k*.8,2.2);ell('#6a7486',33,FY,3+k*.6,1.4);label('ANEROID CAPSULE',31,FY+6,WHT)}},
- alterr:{m:'night',z:1.3,d(){panel();ALT(6,FY,10,4000);label('READS 4 000',6,FY+13,WHT);/* the true height is lower: the aircraft over the ground */const tr=W.ST>=1?1:0;al(.4+.6*tr);label('REALLY 3 000',30,FY+13,RED);al(1);ALT(30,FY,10,mix(4000,3000,clamp(W.SE*.5)*(W.ST>=1?1:0)))}},
- altdef:{m:'night',z:1.3,d(){panel();ALT(4,FY,11,5000);const L=['INDICATED','PRESSURE','DENSITY','ABSOLUTE'];L.forEach((t,i)=>{if(W.ST>i)label(t,32,2+i*6.2,AMB)})}},
- vsi:{m:'night',z:1.35,d(){panel();const tgt=sin(W.T*.35)*1200,lag=sin(W.T*.35-.8)*1200;VSI(FX,FY,F,lag);label('LAG: A FEW SECONDS',FX,FY+19,AMB)}},
- act:{m:'night',z:1.25,d(){panel();const k=floor(W.E/5)%3,v=[[125,0,0],[0,8900,0],[0,0,-900]][k];ASI(-6,FY,8,k===0?125:60);ALT(12,FY,8,k===1?8900:1000);VSI(30,FY,8,k===2?-900:0);const sel=[-6,12,30][k];al(.5+.5*sin(W.T*6));frame(AMB,.6,sel-10,FY-10,20,20);al(1);const c=5-(W.E%5);label(String(Math.ceil(c))+' S',sel,FY+15,AMB)}},
- gyro:{m:'night',z:1.35,d(){panel();gyro(FX,FY,12);if(W.ST>=1)label('RIGIDITY IN SPACE',FX,FY+17,AMB);if(W.ST>=2)label('PRECESSION: 90°',FX,FY-17+1,CYAN)}},
- power:{m:'night',z:1.3,d(){panel();const L=[['ENGINE VACUUM',AMB],['VENTURI',CYAN],['ELECTRIC',GRN]];L.forEach(([t,c],i)=>{const x=-2+i*20,on=W.ST>i;dot('#0c0d10',x,FY,7);al(on?1:.25);const G=g();G.save();G.translate(x,FY);G.rotate(W.T*(on?8:0));for(let j=0;j<6;j++){G.rotate(PI/3);box(c,-.4,-5.6,.8,4)}G.restore();al(1);if(on)label(t,x,FY+10,c)})}},
- hi:{m:'night',z:1.35,d(){panel();HI(FX,FY,F,(W.E*6)%360);label('RESET EVERY 15 MIN',FX,FY+19,AMB)}},
- ai:{m:'night',z:1.35,d(){panel();AI(FX,FY,F,sin(W.T*.5)*.15,sin(W.T*.35)*.35);label('PITCH AND BANK',FX,FY+19,AMB)}},
- turn:{m:'night',z:1.35,d(){panel();const sk=W.ST>=2?sin(W.T*.8)*.8:0;TC(FX,FY,F,W.ST>=1?.35:0,sk);if(W.ST>=1)label('RATE ONE: 3° A SECOND',FX,FY-18,AMB);if(W.ST>=2)label(sk>.3?'SKID':sk<-.3?'SLIP':'BALANCED',FX,FY+19,sk>.3||sk<-.3?RED:GRN);if(W.ST>=3)label('+ RATE OF ROLL',FX,FY+25,CYAN)}},
- aoa:{m:'night',z:1.35,d(){panel();const v=(sin(W.T*.5)+1)/2;AOA(FX-10,FY,11,v);/* the wing's chord line meets the relative airflow */const x=28,y=FY,a=mix(-.05,.32,v),G=g();G.save();G.translate(x,y);G.rotate(-a);poly('#dfe4ea',[[-6,0],[-4,-1.2],[2,-1],[6,0],[2,.5],[-4,.6]]);line(AMB,.25,-8,0,8,0);G.restore();for(let i=0;i<3;i++){const k=(W.T*.8+i/3)%1;line(CYAN,.2,x-12+k*4,y+i-1,x-8+k*4,y+i-1)}if(v>.85)label('STALL WARNING',x,y+9,RED)}},
- mach:{m:'night',z:1.35,d(){panel();const m=(sin(W.T*.35)+1)*.6;MACH(FX,FY,F,m);label('AIRSPEED ÷ SPEED OF SOUND',FX,FY+19,AMB)}},
- chk1:{m:'night',z:1.3,d(){panel();gyro(6,FY,8);HI(30,FY,9,(W.E*6)%360)}},
- chk2:{m:'night',z:1.3,d(){panel();ALT(-6,FY,7,3500);TC(12,FY,7,.35,0);MACH(30,FY,7,.8)}},
- end:{m:'dawn',z:1.15,d(){panel();AI(0,16,8,0,0);ASI(20,16,8,105);ALT(40,16,8,6500)}}
+ title:{m:'night',z:1.15,d(){ASI(-10,14,7,110+sin(W.T*.6)*8);AI(10,14,7,sin(W.T*.4)*.08,sin(W.T*.3)*.2);ALT(30,14,7,4500+W.E*40);TC(-10,32,7,sin(W.T*.3)*.3,sin(W.T*.5)*.3);HI(10,32,7,(W.E*4)%360);VSI(30,32,7,sin(W.T*.4)*600)}},
+ why:{m:'night',z:1.3,d(){ASI(-4,13,8,100);AI(14,13,8,0,0);ALT(32,13,8,3000);label('SIX BASIC INSTRUMENTS',14,-1)}},
+ ps:{m:'night',z:1.25,d(){schematic(14,16,W.ST)}},
+ conn:{m:'night',z:1.25,d(){schematic(14,16,2);if(W.ST>=1)label('ASI: PITOT + STATIC',4,32,AMB);if(W.ST>=2)label('ALT · VSI: STATIC ONLY',28,32,CYAN)}},
+ block:{m:'night',z:1.3,d(){/* the pitot tube on the wing, with ice creeping on and the heater melting it */const x=14,y=14;box('#3a4658',x-20,y-2,30,4);line(WHT,.8,x+10,y,x+20,y);const ice=W.ST>=0?(sin(W.T*.5)*.5+.5):0;al(ice);box('#bfe8ff',x+16,y-1.4,5,2.8);al(1);label('PITOT HEAT',x,y+10,AMB);al(1-ice);label('CLEAR',x+18,y-6,GRN);al(1)}},
+ asi:{m:'night',z:1.35,d(){ASI(FX,FY,F,mix(60,170,(sin(W.T*.4)+1)/2),W.ST)}},
+ asierr:{m:'night',z:1.35,d(){ASI(FX,FY,F,95+sin(W.T*7)*W.ST*1.5);const L=['DENSITY','POSITION','LAG','ICING','WATER'];L.forEach((t,i)=>{if(W.ST>i)label(t,35,-1+i*6.4,AMB)})}},
+ asidef:{m:'night',z:1.3,d(){ASI(4,FY,11,104);const L=[['IAS','100'],['CAS','102'],['EAS','101'],['TAS','118']];L.forEach(([a,b],i)=>{if(W.ST>i){box('#000',22,1+i*6.2,20,4.6);txt(a,25,3.3+i*6.2,1.6,AMB,{a:'left'});txt(b+' KT',40,3.3+i*6.2,1.6,WHT,{a:'right'})}});txt('example',32,27,1.2,'#778')}},
+ alt:{m:'night',z:1.35,d(){ALT(FX-4,FY,F,2000+W.E*90);/* the aneroid capsule breathes with pressure */const k=sin(W.T*1.2);ell('#8a94a6',33,FY,4+k*.8,2.2);ell('#6a7486',33,FY,3+k*.6,1.4);label('ANEROID CAPSULE',31,FY+6,WHT)}},
+ alterr:{m:'night',z:1.3,d(){ALT(6,FY,10,4000);label('READS 4 000',6,FY+13,WHT);/* the true height is lower: the aircraft over the ground */const tr=W.ST>=1?1:0;al(.4+.6*tr);label('REALLY 3 000',30,FY+13,RED);al(1);ALT(30,FY,10,mix(4000,3000,clamp(W.SE*.5)*(W.ST>=1?1:0)))}},
+ altdef:{m:'night',z:1.3,d(){ALT(4,FY,11,5000);const L=['INDICATED','PRESSURE','DENSITY','ABSOLUTE'];L.forEach((t,i)=>{if(W.ST>i)label(t,32,2+i*6.2,AMB)})}},
+ vsi:{m:'night',z:1.35,d(){const tgt=sin(W.T*.35)*1200,lag=sin(W.T*.35-.8)*1200;VSI(FX,FY,F,lag);label('LAG: A FEW SECONDS',FX,FY+19,AMB)}},
+ act:{m:'night',z:1.25,d(){const k=floor(W.E/5)%3,v=[[125,0,0],[0,8900,0],[0,0,-900]][k];ASI(-6,FY,8,k===0?125:60);ALT(12,FY,8,k===1?8900:1000);VSI(30,FY,8,k===2?-900:0);const sel=[-6,12,30][k];al(.5+.5*sin(W.T*6));frame(AMB,.6,sel-10,FY-10,20,20);al(1);const c=5-(W.E%5);label(String(Math.ceil(c))+' S',sel,FY+15,AMB)}},
+ gyro:{m:'night',z:1.35,d(){gyro(FX,FY,12);if(W.ST>=1)label('RIGIDITY IN SPACE',FX,FY+17,AMB);if(W.ST>=2)label('PRECESSION: 90°',FX,FY-17+1,CYAN)}},
+ power:{m:'night',z:1.3,d(){const L=[['ENGINE VACUUM',AMB],['VENTURI',CYAN],['ELECTRIC',GRN]];L.forEach(([t,c],i)=>{const x=-2+i*20,on=W.ST>i;dot('#0c0d10',x,FY,7);al(on?1:.25);const G=g();G.save();G.translate(x,FY);G.rotate(W.T*(on?8:0));for(let j=0;j<6;j++){G.rotate(PI/3);box(c,-.4,-5.6,.8,4)}G.restore();al(1);if(on)label(t,x,FY+10,c)})}},
+ hi:{m:'night',z:1.35,d(){HI(FX,FY,F,(W.E*6)%360);label('RESET EVERY 15 MIN',FX,FY+19,AMB)}},
+ ai:{m:'night',z:1.35,d(){AI(FX,FY,F,sin(W.T*.5)*.15,sin(W.T*.35)*.35);label('PITCH AND BANK',FX,FY+19,AMB)}},
+ turn:{m:'night',z:1.35,d(){const sk=W.ST>=2?sin(W.T*.8)*.8:0;TC(FX,FY,F,W.ST>=1?.35:0,sk);if(W.ST>=1)label('RATE ONE: 3° A SECOND',FX,FY-18,AMB);if(W.ST>=2)label(sk>.3?'SKID':sk<-.3?'SLIP':'BALANCED',FX,FY+19,sk>.3||sk<-.3?RED:GRN);if(W.ST>=3)label('+ RATE OF ROLL',FX,FY+25,CYAN)}},
+ aoa:{m:'night',z:1.35,d(){const v=(sin(W.T*.5)+1)/2;AOA(FX-10,FY,11,v);/* the wing's chord line meets the relative airflow */const x=28,y=FY,a=mix(-.05,.32,v),G=g();G.save();G.translate(x,y);G.rotate(-a);poly('#dfe4ea',[[-6,0],[-4,-1.2],[2,-1],[6,0],[2,.5],[-4,.6]]);line(AMB,.25,-8,0,8,0);G.restore();for(let i=0;i<3;i++){const k=(W.T*.8+i/3)%1;line(CYAN,.2,x-12+k*4,y+i-1,x-8+k*4,y+i-1)}if(v>.85)label('STALL WARNING',x,y+9,RED)}},
+ mach:{m:'night',z:1.35,d(){const m=(sin(W.T*.35)+1)*.6;MACH(FX,FY,F,m);label('AIRSPEED ÷ SPEED OF SOUND',FX,FY+19,AMB)}},
+ chk1:{m:'night',z:1.3,d(){gyro(6,FY,8);HI(30,FY,9,(W.E*6)%360)}},
+ chk2:{m:'night',z:1.3,d(){ALT(-6,FY,7,3500);TC(12,FY,7,.35,0);MACH(30,FY,7,.8)}},
+ end:{m:'dawn',z:1.15,d(){AI(0,16,8,0,0);ASI(20,16,8,105);ALT(40,16,8,6500)}}
 };
+/* fill the space: the panel stays put, the instruments on it are drawn large */
+const FIT={title:[1.15,10,18],why:[1.15,14,7],ps:[1.2,16,17],conn:[1.2,16,18],block:[1.6,16,14],asi:[1.5,16,13],asierr:[1.45,21,13],asidef:[1.25,17,14],alt:[1.5,18,13],alterr:[1.4,18,16],altdef:[1.4,15,12],vsi:[1.35,16,16],act:[1.15,12,11],gyro:[1.5,16,13],power:[1.15,18,10],hi:[1.35,16,16],ai:[1.35,16,16],turn:[1.2,16,17],chk1:[1.4,19,13],aoa:[1.45,15,14],mach:[1.3,16,16],chk2:[1.25,12,9],end:[1.15,20,12]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.35,16,14];S[k].d=function(){panel();const G=g();G.save();G.translate(11,15);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{night:{sky:['#05070f','#0b1430','#1a2a50'],hill:['#0c1222','#101830'],ground:['#0a0e18','#060810'],deco:'#0c1222',stars:1,dk:1},
   dawn:{sky:['#0a1030','#5a3a6a','#f08a4a'],hill:['#2a2040','#3a2a4a'],ground:['#1a1428','#120e1e'],deco:'#2a2040',stars:1,dk:1}},
