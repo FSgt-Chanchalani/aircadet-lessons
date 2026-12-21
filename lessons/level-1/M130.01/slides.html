@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.01 Identify Aircraft as Military, Civilian and Cadet</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M130.01, identify aircraft as military, civilian and cadet. A collector's binder of aircraft cards: the camera turns through its pages as grey military cards, blue civilian cards and yellow cadet cards flip face up, with a memory-match grid for the game.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an enthusiastic plane-spotter showing off a collection: friendly, quick, full of facts.
+   IDEA: aircraft identification as a collector's binder of aircraft cards. Every slide is a new page: grey military cards with their CC, CF, CH, CT and CP codes, a yellow search-and-rescue card, blue civilian cards, yellow and blue cadet cards, check pages with names hidden until the answer, and a five by four memory grid where two cards flip and match.
+   PICTURE: a navy binder, cream pages in plastic sleeves; side-view silhouettes with spinning propellers and rotors; cards flip face up as they are named.
+   COLOUR and TYPE: binder navy, page cream, military grey, civilian blue, cadet yellow and blue, SAR yellow. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a pale wash, the binder right; on a phone the binder is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e4da;--ink:#1a1f2b;--inkdk:#ffffff;--acc:#c8331c;--accdk:#f2c230;--lab:#1f4fa0;--labdk:#8ac4ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M130.01 · 60 min</p><h1 class="lt">Identify Aircraft as Military, Civilian and Cadet</h1><p class="big">Military, civilian or <b>cadet</b>?</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Identify Aircraft as Military, Civilian and Cadet.</p><p>By the end of this lesson you will have identified military, civilian and cadet aircraft.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Know what you see</h2><p class="big">Air shows, tours, <b>fam flights</b></p></div><aside class="say" hidden><p>Basic aircraft identification creates a base of understanding for further aviation topics.</p><p>It adds value to aerodrome tours, air shows and familiarization flying, and fosters an interest in the military and civilian aviation communities.</p></aside></section>
+<section class="slide" data-id="mil"><div class="col"><p class="k">Military aircraft</p><h2>Military aircraft</h2><p class="big"><b>Grey</b> or camouflage</p><p class="big">Search and rescue: <b>yellow</b> and red</p></div><aside class="say" hidden><p>Military aircraft are used for training, transport, maritime patrol, defence, and search and rescue (SAR).</p><p>Most are painted flat grey or camouflage for low visibility. High-visibility SAR aircraft are painted bright yellow and red.</p><p>Present at least 11 aircraft, with at least one from each category, and include aircraft common to your community. Check which aircraft are still in service.</p></aside></section>
+<section class="slide" data-id="codes" data-steps="5"><div class="col"><p class="k">Military aircraft</p><h2>The letters tell you</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1"><strong>CC</strong>Transport</li>
+<li class="big" data-s="2"><strong>CF</strong>Fighters</li>
+<li class="big" data-s="3"><strong>CH</strong>Helicopters</li>
+<li class="big" data-s="4"><strong>CT</strong>Trainers</li>
+<li class="big" data-s="5"><strong>CP</strong>Patrol</li></ul></div><aside class="say" hidden><p>Canadian military aircraft names begin with letters that give their category: CC carriers (transport), CF fighters (defence), CH helicopters, CT trainers and CP patrol.</p></aside></section>
+<section class="slide" data-id="cc" data-steps="4"><div class="col"><p class="k">Transport · CC</p><h2>Carriers</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>CC-130 Hercules</strong>Four turboprops, big tail</li>
+<li class="big" data-s="2"><strong>CC-177 Globemaster III</strong>Huge, long-range transport</li>
+<li class="big" data-s="3"><strong>CC-138 Twin Otter</strong>Wheels, skis or floats</li>
+<li class="big" data-s="4"><strong>CC-150 Polaris</strong>Military airliner</li></ul></div><aside class="say" hidden><p>CC-130 Hercules: a multipurpose transport for troops, equipment and cargo, also used for SAR and air-to-air refuelling. Rear cargo ramp, rugged gear; four turboprop engines, high wings and a distinctively large tail.</p><p>CC-177 Globemaster III: moves large amounts of people and equipment over long distances; can land on unpaved runways as short as 3 500 feet. Crew of three.</p><p>CC-138 Twin Otter: a STOL utility transport for the North; lands on water, land, snow and ice with wheels, skis or floats. Twin turboprops.</p><p>CC-150 Polaris: the military version of the Airbus A310-300 airliner, for long-range transport of personnel and equipment; two engines, low wings.</p></aside></section>
+<section class="slide" data-id="cfct" data-steps="3"><div class="col"><p class="k">Fighters and trainers · CF, CT</p><h2>Fighters and trainers</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>CF-188 Hornet</strong>Twin angled tail fins</li>
+<li class="big" data-s="2"><strong>CT-114 Tutor</strong>The Snowbirds' jet</li>
+<li class="big" data-s="3"><strong>CT-156 Harvard II</strong>Turboprop trainer</li></ul></div><aside class="say" hidden><p>CF-188 (CF-18) Hornet: a high-performance twin-engine jet fighter for air-to-air combat or ground attack. It has a "spoof" canopy painted underneath, and is most easily identified by its angled twin vertical tail fins.</p><p>CT-114 Tutor: flown by the Snowbirds air demonstration squadron; designed and built in Canada. Single jet engine, low wings and a T-tail.</p><p>CT-156 Harvard II: an agile turboprop trainer used in the early stages of pilot training.</p></aside></section>
+<section class="slide" data-id="ch" data-steps="4"><div class="col"><p class="k">Helicopters · CH</p><h2>Helicopters</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>CH-146 Griffon</strong>Skids, camouflage</li>
+<li class="big" data-s="2"><strong>CH-147 Chinook</strong>Two rotors</li>
+<li class="big" data-s="3"><strong>CH-148 Cyclone</strong>Ship-borne</li>
+<li class="big" data-s="4"><strong>CH-149 Cormorant</strong>SAR, bright yellow</li></ul></div><aside class="say" hidden><p>CH-146 Griffon: utility transport tactical helicopter for airlift, surveillance, casualty evacuation, SAR and relief. Four-blade main rotor, landing skids, camouflage.</p><p>CH-147 Chinook: twin-engine medium-to-heavy-lift helicopter for troops, equipment and supplies, and SAR support.</p><p>CH-148 Cyclone: Canada's main ship-borne maritime helicopter, for surface and subsurface surveillance, utility and SAR.</p><p>CH-149 Cormorant: a SAR helicopter with three engines driving a five-bladed rotor, rear-ramp access and retractable landing gear; painted bright yellow.</p></aside></section>
+<section class="slide" data-id="cp"><div class="col"><p class="k">Patrol · CP</p><h2>Patrol</h2><p class="big">CP-140 Aurora</p><p class="big">Look for the <b>tail boom</b></p></div><aside class="say" hidden><p>CP-140 Aurora: a maritime patrol aircraft with special sensing equipment to detect and monitor boats and submarines.</p><p>The prominent tail boom is its most obvious feature. Four turboprop engines and low wings.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">This one?</span><div class="ans" data-s="1"><span>Military, <b>CC-130 Hercules</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="2"><span>Military, <b>CT-114 Tutor</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="3"><span>Military, <b>CH-146 Griffon</b></span></div></li></ol></div><aside class="say" hidden><p>Show the CC-130 Hercules, CT-114 Tutor and CH-146 Griffon (Figures in the guide, or the slide) and ask: What aircraft is this?</p><p>Amend the questions to the aircraft you presented.</p></aside></section>
+<section class="slide" data-id="civ"><div class="col"><p class="k">Civilian aircraft</p><h2>Civilian aircraft</h2><p class="big">Many <b>colours</b></p><p class="big">At civilian <b>aerodromes</b></p></div><aside class="say" hidden><p>Civilian aircraft are used for recreation, training, and transporting people and cargo.</p><p>They have a wide range of paint schemes and use more colours than military aircraft. They are seen at civilian aerodromes.</p></aside></section>
+<section class="slide" data-id="civ2" data-steps="5"><div class="col"><p class="k">Civilian aircraft</p><h2>Five to know</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1"><strong>Cessna 172</strong>High wing, single prop</li>
+<li class="big" data-s="2"><strong>Piper PA-28</strong>Low wing, single prop</li>
+<li class="big" data-s="3"><strong>Boeing 737</strong>Twin jet, WestJet</li>
+<li class="big" data-s="4"><strong>Airbus A320</strong>Twin jet, Air Canada</li>
+<li class="big" data-s="5"><strong>Bombardier 415</strong>Water bomber</li></ul></div><aside class="say" hidden><p>Cessna 172: common for primary flight training and familiarization flying; four seats, high wings, tricycle gear, single propeller.</p><p>Piper PA-28 Cherokee: recreational and training aircraft; low wings, tricycle gear, single propeller.</p><p>Boeing 737: a popular short- to medium-range jet for 85 to 189 passengers; flown by airlines including WestJet and Sunwing. Low wings, two turbofans under the wings.</p><p>Airbus A320: a popular jet for 100 to 220 passengers, flown by Air Canada. Low wings, two turbofans; its cockpit uses more computer technology than the Boeing.</p><p>Bombardier 415: a high-wing, all-metal amphibian, the only aircraft specifically designed for aerial firefighting.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">This one?</span><div class="ans" data-s="1"><span>Civilian, <b>Piper PA-28</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="2"><span>Civilian, <b>Boeing 737</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="3"><span>Civilian, <b>Cessna 172</b></span></div></li></ol></div><aside class="say" hidden><p>Show the Piper PA-28, Boeing 737 and Cessna 172 and ask: What aircraft is this?</p></aside></section>
+<section class="slide" data-id="cadet" data-steps="4"><div class="col"><p class="k">Cadet aircraft</p><h2>Yellow and blue</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>SGS 2-33A</strong>Two-seat training glider</li>
+<li class="big" data-s="2"><strong>Bellanca Scout</strong>Tow plane, tail-dragger</li>
+<li class="big" data-s="3"><strong>L-19 Bird Dog</strong>Tow plane, rear window</li>
+<li class="big" data-s="4"><strong>Cessna 182P</strong>Tow plane, four seats</li></ul></div><aside class="say" hidden><p>Cadet aircraft (aircraft owned by the cadet program) are used for training and familiarization flying, and are usually painted bright yellow and blue.</p><p>Schweizer SGS 2-33A: the Air Cadet Gliding Program's glider; sturdy, two seats in tandem, high wings; launched by auto-tow, winch or tow-plane.</p><p>Bellanca Scout: a two-seat tandem, high-wing, tail-dragger tow plane.</p><p>L-19 Bird Dog: also a two-seat tandem, high-wing tail-dragger, with a rear window and more of a bend to the fuselage.</p><p>Cessna 182P: a tow plane with a rear window and four seats, and tricycle landing gear.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">This one?</span><div class="ans" data-s="1"><span>Cadet, <b>L-19 Bird Dog</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="2"><span>Cadet, <b>SGS 2-33A</b></span></div></li>
+<li><span class="q">This one?</span><div class="ans" data-s="3"><span>Cadet, <b>Bellanca Scout</b></span></div></li></ol></div><aside class="say" hidden><p>Show the L-19 Bird Dog, Schweizer SGS 2-33A and Bellanca Scout and ask: What aircraft is this?</p></aside></section>
+<section class="slide" data-id="game" data-steps="3"><div class="col"><p class="k">Game · 25 min</p><h2>Memory match</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Groups of <b>4</b> or less</li>
+<li class="big" data-s="2">Turn over <b>two</b> cards</li>
+<li class="big" data-s="3">Match + name it = <b>keep</b></li></ul></div><aside class="say" hidden><p>Divide cadets into groups of four or less and give each group one set of matching cards, laid face down in a five by four grid.</p><p>The first cadet turns two cards over. No match: turn them back, next cadet. A match the cadet can't name: turn them back, next cadet. A match the cadet names: keep the pair and take another turn.</p><p>Repeat as time allows, mixing the cards. Circulate, help, and make sure pairs are named correctly before they are removed. Participation confirms the lesson.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#1f2a44,#f2c230,#2a7ad8" data-qs="banner"><ul class="fin-sum"><li><b>Military</b>: grey or camouflage; SAR is yellow and red.</li><li><b>Civilian</b>: many colours, at civilian aerodromes.</li><li><b>Cadet</b>: bright yellow and blue.</li></ul><p class="fin-close">Aircraft identification is a fun way to get involved in aviation.</p><p class="fin-note">Use it on field trips, fam flights, and any time you see an aircraft.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const BIND='#1f2a44',PAGE='#f4f1ea',SLEEVE='rgba(255,255,255,.28)',INK='#1a1f2b',MIL='#5e6a78',MILBG='#c9d0d8',CIV='#2a7ad8',CIVBG='#dceaf8',CAD='#f2c230',CADBG='#fff1bf',CADB='#1f4fa0',RED='#d8402a';
+/* ---------- a collector's binder of aircraft cards: every slide is a different page ---------- */
+function binder(){box(BIND,-130,-90,260,180);box(PAGE,-120,-80,240,160);for(let y=-74;y<80;y+=30)line('#d8d2c4',.2,-120,y,120,y);for(let i=0;i<3;i++){dot('#c8c0b0',-116,-50+i*50,2.2);dot(BIND,-116,-50+i*50,1.4)}}
+/* side-view silhouettes, about 20 long, drawn around (0,0) */
+function sil(a,c,s=1){const G=g();G.save();G.scale(s*(a.flip?-1:1),s);const k=a.kind;
+ if(k==='heli'){const L=a.len||16;ell(c,0,0,L*.42,3.2);poly(c,[[L*.3,-1],[L*.75,-1.6],[L*.8,-.6],[L*.3,1]]);poly(c,[[L*.72,-1.6],[L*.82,-5],[L*.86,-1.4]]);
+  const rot=(W.T*12)%1;if(a.rotor==='tandem'){line(c,.5,-L*.25,-3.2,-L*.25,-4.6);line(c,.5,L*.3,-3.2,L*.3,-5.2);box(c,-L*.25-L*.38*abs(cos(rot*PI)),-4.9,L*.76*abs(cos(rot*PI))+.1,.5);box(c,L*.3-L*.38*abs(sin(rot*PI)),-5.5,L*.76*abs(sin(rot*PI))+.1,.5)}
+  else{line(c,.5,0,-3.2,0,-4.6);box(c,-L*.55*abs(cos(rot*PI)),-4.9,L*1.1*abs(cos(rot*PI))+.1,.5)}
+  if(a.skids){line(c,.4,-L*.3,4.6,L*.25,4.6);line(c,.3,-L*.2,3,-L*.2,4.6);line(c,.3,L*.15,3,L*.15,4.6)}else{dot(c,-L*.2,3.8,.9);dot(c,L*.15,3.8,.9)}G.restore();return}
+ const L=a.len||22,H=a.fat||2.4;/* fuselage */poly(c,[[-L*.5,-H*.4],[-L*.42,-H*.5],[L*.3,-H*.5],[L*.45,-H*.2],[L*.5,H*.1],[L*.44,H*.5],[-L*.3,H*.5],[-L*.5,0]]);
+ if(a.kind==='glider'){poly(c,[[-L*.5,-H*.4],[-L*.5,-H*3],[-L*.42,-H*3],[-L*.36,-H*.4]]);box(c,-L*.05,-H*.62,L*.4,.6);dot(c,0,H*.6,.6);G.restore();return}
+ /* tail */const t=a.tail||'normal';if(t==='t'){poly(c,[[-L*.5,-H*.4],[-L*.52,-H*2.8],[-L*.4,-H*2.8],[-L*.34,-H*.4]]);box(c,-L*.58,-H*2.9,L*.24,.6)}else if(t==='big'){poly(c,[[-L*.5,-H*.4],[-L*.5,-H*3.4],[-L*.38,-H*3.4],[-L*.28,-H*.4]])}else if(t==='twin'){poly(c,[[-L*.5,-H*.4],[-L*.58,-H*2.4],[-L*.46,-H*2.4],[-L*.34,-H*.4]]);al(.6);poly(c,[[-L*.44,-H*.4],[-L*.52,-H*2.2],[-L*.42,-H*2.2],[-L*.3,-H*.4]]);al(1)}
+ else{poly(c,[[-L*.5,-H*.4],[-L*.52,-H*2.3],[-L*.42,-H*2.3],[-L*.32,-H*.4]])}if(t==='boom')box(c,-L*.62,-H*.15,L*.14,H*.3);
+ /* wing */const wy=a.wing==='high'?-H*.55:H*.3;box(c,-L*.08,wy-.35,L*.34,.8);if(a.wing==='high'&&a.strut)line(c,.35,L*.05,wy,L*.1,H*.4);
+ /* engines */for(let e=0;e<(a.eng||0);e++){const ex=L*.12-e*L*.08;if(a.prop){box(c,ex,wy-.6,L*.08,1.2);const sp=(W.T*15+e)%1;line(c,.35,ex+L*.08+.3,wy-2*abs(cos(sp*PI)),ex+L*.08+.3,wy+2*abs(cos(sp*PI)))}else ell(c,ex+L*.04,wy+1,L*.06,.9)}
+ if(a.nose){const sp=(W.T*15)%1;line(c,.4,L*.5+.3,-2.6*abs(cos(sp*PI)),L*.5+.3,2.6*abs(cos(sp*PI)))}
+ /* gear */if(a.gear==='tail'){line(c,.3,L*.25,H*.5,L*.28,H*1.6);dot(c,L*.28,H*1.6,.7);dot(c,-L*.46,H*.6,.4)}else if(a.gear!=='none'){line(c,.3,L*.38,H*.5,L*.38,H*1.4);dot(c,L*.38,H*1.5,.5);line(c,.3,0,H*.5,0,H*1.4);dot(c,0,H*1.5,.6)}
+ if(a.hull){poly(c,[[-L*.3,H*.5],[L*.44,H*.5],[L*.3,H*1.1],[-L*.1,H*1.1]])}G.restore()}
+const A={
+ hercules:{kind:'prop',wing:'high',eng:2,prop:1,tail:'big',fat:3.4,len:22},globemaster:{kind:'jet',wing:'high',eng:2,tail:'t',fat:3.6,len:26},otter:{kind:'prop',wing:'high',eng:1,prop:1,strut:1,len:18,fat:2.4},polaris:{kind:'jet',wing:'low',eng:1,len:26,fat:3},
+ hornet:{kind:'jet',wing:'low',eng:0,tail:'twin',len:20,fat:1.8,gear:'tri'},tutor:{kind:'jet',wing:'low',eng:0,tail:'t',len:16,fat:2},harvard:{kind:'prop',wing:'low',eng:0,nose:1,len:16,fat:2},
+ griffon:{kind:'heli',skids:1,len:16},chinook:{kind:'heli',rotor:'tandem',len:22},cyclone:{kind:'heli',len:18},cormorant:{kind:'heli',len:20},aurora:{kind:'prop',wing:'low',eng:2,prop:1,tail:'boom',len:24,fat:2.8},
+ c172:{kind:'prop',wing:'high',nose:1,strut:1,len:15,fat:2},pa28:{kind:'prop',wing:'low',nose:1,len:15,fat:2},b737:{kind:'jet',wing:'low',eng:1,len:26,fat:2.8},a320:{kind:'jet',wing:'low',eng:1,len:26,fat:2.8},cl415:{kind:'prop',wing:'high',eng:1,prop:1,hull:1,tail:'t',len:20,fat:2.6,gear:'none'},
+ glider:{kind:'glider',len:16,fat:1.6},scout:{kind:'prop',wing:'high',nose:1,strut:1,gear:'tail',len:14,fat:1.8},birddog:{kind:'prop',wing:'high',nose:1,strut:1,gear:'tail',len:14,fat:1.8},c182:{kind:'prop',wing:'high',nose:1,strut:1,len:15,fat:2.1}};
+const CATC={mil:[MILBG,MIL,'#fff'],sar:['#ffe9a0','#d89a00',INK],civ:[CIVBG,CIV,'#fff'],cad:[CADBG,CADB,'#fff']};
+/* a card in its plastic sleeve; flip 0..1 turns it face up */
+function card(x,y,w,h,cat,ac,name,code,flip=1,on=1){const f=clamp(flip),sx=abs(cos((1-f)*PI)),[bg,fg,tc]=CATC[cat];const G=g();G.save();G.translate(x,y);G.scale(max(.02,sx),1);
+ box('rgba(0,0,0,.18)',-w/2+.6,-h/2+.8,w,h);if(f<.5){box(BIND,-w/2,-h/2,w,h);frame('#c8b070',.4,-w/2+1,-h/2+1,w-2,h-2);txt('?',0,0,4,'#c8b070')}
+ else{box('#fff',-w/2,-h/2,w,h);box(bg,-w/2+.8,-h/2+.8,w-1.6,h*.62);al(on?1:.35);G.save();G.translate(0,-h*.12);sil(A[ac],fg,w/30);G.restore();box(fg,-w/2+.8,h*.2,w-1.6,h*.3-.8);txt(code||'',0,h*.27,1.4,tc);txt(name,0,h*.39,1.6,tc);al(1)}
+ G.restore();al(.5);box(SLEEVE,x-w/2-.6,y-h/2-.6,w+1.2,2);al(1)}
+const pop=(i,d=.5)=>clamp((W.ST-i)*1)>0?clamp(((W.ST===i+1?W.SE:9))*2):0;
+const S={
+ title:{m:'page',z:1.25,d(){const L=[['mil','hercules','HERCULES','CC-130'],['civ','c172','CESSNA 172','CIVILIAN'],['cad','glider','SGS 2-33A','CADET'],['mil','hornet','HORNET','CF-18'],['civ','b737','BOEING 737','CIVILIAN'],['cad','scout','SCOUT','CADET']];L.forEach(([c,a,n,k],i)=>card(-6+(i%3)*19,-12+floor(i/3)*25,17,23,c,a,n,k,clamp(W.E*1.2-i*.25)))}},
+ why:{m:'page',z:1.3,d(){card(2,0,22,30,'mil','tutor','TUTOR','CT-114');card(28,0,22,30,'cad','birddog','BIRD DOG','CADET',clamp(W.E-.5));txt('AIR SHOWS · TOURS · FAM FLIGHTS',15,22,2,INK)}},
+ mil:{m:'page',z:1.3,d(){card(-2,-12,18,24,'mil','hercules','HERCULES','CC-130');card(18,-12,18,24,'mil','griffon','GRIFFON','CH-146');card(38,-12,18,24,'mil','aurora','AURORA','CP-140');card(8,14,18,24,'sar','cormorant','CORMORANT','CH-149');txt('GREY OR CAMOUFLAGE',28,16,2,INK);txt('SAR: YELLOW, RED',28,22,2,'#b07a00')}},
+ codes:{m:'page',z:1.25,d(){const L=[['CC','TRANSPORT','globemaster'],['CF','FIGHTERS','hornet'],['CH','HELICOPTERS','chinook'],['CT','TRAINERS','harvard'],['CP','PATROL','aurora']];L.forEach(([c,n,a],i)=>{const on=W.ST>i;const x=-6+(i%3)*19,y=-12+floor(i/3)*25;if(on)card(x,y,17,23,'mil',a,n,c,pop(i));else{box('#e8e2d4',x-8.5,y-11.5,17,23);txt(c,x,y,3,'#b8b0a0')}})}},
+ cc:{m:'page',z:1.25,d(){const L=[['hercules','HERCULES','CC-130'],['globemaster','GLOBEMASTER III','CC-177'],['otter','TWIN OTTER','CC-138'],['polaris','POLARIS','CC-150']];L.forEach(([a,n,c],i)=>card(-1+(i%2)*26,-11+floor(i/2)*25,24,23,i?'mil':'mil',a,n,c,W.ST>i?pop(i):0))}},
+ cfct:{m:'page',z:1.25,d(){const L=[['hornet','HORNET','CF-18'],['tutor','TUTOR (SNOWBIRDS)','CT-114'],['harvard','HARVARD II','CT-156']];L.forEach(([a,n,c],i)=>card([-1,25,12][i],[-11,-11,14][i],24,23,'mil',a,n,c,W.ST>i?pop(i):0))}},
+ ch:{m:'page',z:1.25,d(){const L=[['griffon','GRIFFON','CH-146','mil'],['chinook','CHINOOK','CH-147','mil'],['cyclone','CYCLONE','CH-148','mil'],['cormorant','CORMORANT','CH-149','sar']];L.forEach(([a,n,c,k],i)=>card(-1+(i%2)*26,-11+floor(i/2)*25,24,23,k,a,n,c,W.ST>i?pop(i):0))}},
+ cp:{m:'page',z:1.3,d(){card(12,-2,34,30,'mil','aurora','AURORA','CP-140');txt('TAIL BOOM',-4,-20,2,RED);line(RED,.4,-4,-18,-4,-7)}},
+ chk1:{m:'page',z:1.25,d(){const L=[['hercules','HERCULES','CC-130'],['tutor','TUTOR','CT-114'],['griffon','GRIFFON','CH-146']];L.forEach(([a,n,c],i)=>card(-4+i*19,0,17,23,'mil',a,W.ST>i?n:'?',W.ST>i?c:'',1))}},
+ civ:{m:'page',z:1.3,d(){card(2,-2,22,28,'civ','a320','AIRBUS A320','CIVILIAN');card(28,-2,22,28,'civ','cl415','BOMBARDIER 415','CIVILIAN');txt('MANY COLOURS · CIVILIAN AIRPORTS',15,18,1.9,INK)}},
+ civ2:{m:'page',z:1.25,d(){const L=[['c172','CESSNA 172'],['pa28','PIPER PA-28'],['b737','BOEING 737'],['a320','AIRBUS A320'],['cl415','BOMBARDIER 415']];L.forEach(([a,n],i)=>card(-6+(i%3)*19,-12+floor(i/3)*25,17,23,'civ',a,n,['HIGH WING','LOW WING','JET','JET','FIREFIGHTER'][i],W.ST>i?pop(i):0))}},
+ chk2:{m:'page',z:1.25,d(){const L=[['pa28','PIPER PA-28'],['b737','BOEING 737'],['c172','CESSNA 172']];L.forEach(([a,n],i)=>card(-4+i*19,0,17,23,'civ',a,W.ST>i?n:'?',W.ST>i?'CIVILIAN':'',1))}},
+ cadet:{m:'page',z:1.25,d(){const L=[['glider','SGS 2-33A GLIDER'],['scout','BELLANCA SCOUT'],['birddog','L-19 BIRD DOG'],['c182','CESSNA 182P']];L.forEach(([a,n],i)=>card(-1+(i%2)*26,-11+floor(i/2)*25,24,23,'cad',a,n,i?'TOW PLANE':'GLIDER',W.ST>i?pop(i):0))}},
+ chk3:{m:'page',z:1.25,d(){const L=[['birddog','L-19 BIRD DOG'],['glider','SGS 2-33A'],['scout','BELLANCA SCOUT']];L.forEach(([a,n],i)=>card(-4+i*19,0,17,23,'cad',a,W.ST>i?n:'?',W.ST>i?'CADET':'',1))}},
+ game:{m:'page',z:1.25,d(){/* a 5 by 4 memory grid: two cards flip, match, and stay */const t=W.E%6;for(let r=0;r<4;r++)for(let c=0;c<5;c++){const i=r*5+c,x=-8+c*10.4,y=-16+r*12.6;const pair=(i===6||i===13),f=pair&&t>1&&t<5?1:0;card(x,y,9.4,11.8,'mil','hornet','HORNET','CF-18',f)}}},
+ end:{m:'pagedk',z:1.2,d(){const L=[['mil','hornet','HORNET','CF-18'],['civ','a320','AIRBUS A320','CIVILIAN'],['cad','glider','SGS 2-33A','CADET']];L.forEach(([c,a,n,k],i)=>card(-2+i*19,0,17,23,c,a,n,k))}}
+};
+const FIT={title:[1.12,14,0],why:[1.3,15,0],mil:[1.05,20,0],codes:[1.1,15,0],cc:[1.25,12,1],cfct:[1.25,12,1],ch:[1.25,12,1],cp:[1.2,14,-2],chk1:[1.25,17,0],civ:[1.3,15,0],civ2:[1.12,14,0],chk2:[1.25,17,0],cadet:[1.25,12,1],chk3:[1.25,17,0],game:[1.2,13,3],end:[1.35,17,0]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.2,14,0];S[k].d=function(){if(k==='end')box(BIND,-130,-90,260,180);else binder();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{page:{sky:['#e8e4da','#e8e4da','#e8e4da'],hill:['#e8e4da','#e8e4da'],ground:['#d8d2c4','#d8d2c4'],deco:'#e8e4da'},pagedk:{sky:[BIND,BIND,BIND],hill:[BIND,BIND],ground:[BIND,BIND],deco:BIND,dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
