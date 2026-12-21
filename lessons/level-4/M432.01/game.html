@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M432.01 Review Game: Describe Fuel Systems</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M432.01, describe fuel systems. Each team fills its own fuel tank an eighth at a time: right answers send fuel down the line and spin the propeller faster, wrong ones make the engine sputter, with a set-the-mixture challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm maintenance engineer: practical, quick, encouraging.
+   IDEA: the lesson's fuel line. Each team fills its own tank in eighths; every question is more fuel to the engine.
+   PICTURE: a pale engineering sheet with a grid: a tank filling with blue fuel, a glass fuel line with flowing droplets, and an engine whose propeller turns faster as the tank fills. A right answer adds an eighth; a wrong one makes the engine SPUTTER. A full tank reads ENGINE RUNNING. A set-the-mixture challenge asks rich or leaner for each phase.
+   COLOUR and TYPE: drafting white, fuel blue, orange and blue team colours. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the tanks on the right; on a phone the tanks sit between them. */
+:root{--bg:#d8dee8;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M432.01 · Review game</p>
+ <h1>Describe Fuel Systems</h1>
+ <p>Your team fills its own fuel tank. Each question is an eighth of a tank: a right answer <b>sends more fuel to the engine</b>; a wrong one makes it sputter. Fill the tank to run the engine. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Fuel up</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Drain and refill</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1c2433',ORA='#ff9a2a',TEAL='#2f7fe0',RED='#e0402c',YEL='#ff9a2a',INK='#1c2433';
+const sections=[
+ {name:'Fuel systems',k:4,questions:[
+  ['What does an aircraft fuel system do?',['Stores and delivers the right amount of fuel in all phases of flight','Cools the cabin','Measures airspeed'],'It stores and delivers the proper amount of fuel for all phases of flight.',0,'f1'],
+  ['Which is a part of the fuel system?',['The fuel selector valve','The pitot tube','The rudder'],'Tanks, selector valve, lines and filters, quantity gauge, primer.',0,'f2'],
+  ['A low-wing aircraft uses which feed system?',['Pressure feed','Gravity feed','Venturi feed'],'Low-wing aircraft use an engine-driven pump: pressure feed.',0,'f3'],
+  ['A high-wing, low-powered light aircraft uses…',['Gravity feed','Pressure feed','Fuel injection only'],'The tank sits high enough for fuel to flow down by gravity.',0,'f4'],
+  ['Which pump starts the fuel flowing before the engine runs?',['The booster pump','The engine-driven pump','The primer'],'A booster pump creates the pressure to start the flow.',0,'f5'],
+  ['Auxiliary electric pumps are for…',['Emergency situations','Taxiing only','Filling the tanks'],'Auxiliary electric pumps are for emergencies.',0,'f6'],
+  ['The fuel selector valve lets the pilot…',['Choose a tank, or shut off the flow','Read the fuel pressure','Mix fuel with air'],'Select the desired tank, or shut off the flow from the tanks.',0,'f7'],
+  ['Where are the approved fuel types listed?',['In the pilot operating handbook','On the propeller','In the logbook only'],'The approved types are specified in the pilot operating handbook.',0,'f8'],
+  ['73 octane fuel is…',['73% octane and 27% heptane','73% heptane','73 litres of fuel'],'The octane rating is the percentage of octane to heptane.',0,'f9'],
+  ['In grade 100/130, the 130 is the…',['Rich mixture performance number','Lean mixture number','Fuel weight'],'First number lean, second number rich.',0,'f10']]},
+ {name:'Carburetors',k:4,questions:[
+  ['The carburetor…',['Measures, vaporizes and mixes fuel with air','Stores the fuel','Cools the oil'],'It measures, vaporizes, mixes and delivers the mixture.',0,'c1'],
+  ['A lean mixture makes the engine run…',['Hotter','Cooler','Faster'],'A lean mixture burns slower, exposing the cylinder walls to heat longer.',0,'c2'],
+  ['In the venturi, the air speeds up and…',['Creates low pressure that draws in fuel','Freezes','Pushes fuel back to the tank'],'Fast air, low pressure: fuel is drawn in.',0,'c3'],
+  ['Moving the throttle forward…',['Opens the throttle valve: more power','Closes the valve: less power','Shuts off the fuel'],'Forward opens the throttle valve and increases power.',0,'c4'],
+  ['Fuel/air proportions are calculated by…',['Weight','Volume','Colour'],'By weight, not volume.',0,'c5'],
+  ['Climbing higher without adjusting, the mixture becomes…',['Over-rich','Too lean','Perfect'],'Thinner air weighs less, so the mixture becomes over-rich.',0,'c6'],
+  ['What does the mixture control adjust?',['The fuel drawn from the nozzle','The air filter','The propeller pitch'],'It adjusts the amount of fuel drawn from the nozzle.',0,'c7'],
+  ['Carburetor ice can form between…',['−5 °C and +30 °C in moist air','Only below −20 °C','Only above +40 °C'],'From minus 5 to plus 30 degrees Celsius, in certain moist conditions.',0,'c8'],
+  ['What melts carburetor ice?',['Heated air from the carb heat control','A booster pump','More throttle'],'Heated air is directed into the carburetor air intake.',0,'c9']]},
+ {name:'Fuel injection',k:3,questions:[
+  ['In fuel injection, fuel is delivered…',['Near the intake valve, under pressure','Through a venturi','By gravity only'],'A control valve supplies pressurized fuel near the intake valve.',0,'i1'],
+  ['Which is an advantage of fuel injection?',['No carburetor icing','More carburetor ice','Uneven fuel'],'It eliminates the hazard of carburetor icing.',0,'i2'],
+  ['Fuel injection gives better cooling because it…',['Eliminates lean hot mixtures in distant cylinders','Adds water','Runs slower'],'More uniform distribution means no lean, hot cylinders.',0,'i3'],
+  ['Throttle ice can occur below…',['5 °C','30 °C','−30 °C'],'Throttle ice can occur when the temperature is less than 5 degrees Celsius.',0,'i4'],
+  ['Where can impact ice gather?',['Bends, impact tubes and the air filter','The fuel tank cap','The wing tips'],'Impact ice gathers in bends, impact tubes and the air filter.',0,'i5'],
+  ['Why does leaning save money?',['Better fuel economy','It uses more fuel','It is not allowed'],'Leaning gives better fuel economy and a lower cost of operation.',0,'i6']]}
+];
+sections[0].task=()=>({q:'Follow the fuel: put these in order for a gravity-feed aircraft.',order:['Wing tank','Fuel selector valve','Carburetor','Cylinder'],why:'Fuel flows down from the tank, past the selector, to the carburetor and into the cylinders.'});
+sections[1].task=()=>({q:'Order the float carburetor\u2019s job.',order:['Fuel fills the float chamber','Air speeds through the venturi','Low pressure draws the fuel in','The throttle valve sends the mix to the cylinders'],why:'Float chamber, venturi, fuel drawn in, throttle valve.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each pump to its job.',pairs:[['Engine-driven pump','Keeps fuel flowing'],['Electric pumps','Emergencies'],['Booster pump','Starts the flow'],['Pressure gauge','Reads fuel pressure']],why:'The pressure-feed system.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'Fuel injection advantage? True or false. Go fast.',items:[['More uniform fuel to all cylinders',true],['Better cooling',true],['Carburetor ice is more likely',false],['Saves fuel',true],['More power',true],['Needs a float chamber',false]],secs:25,why:'The advantages of fuel injection.'})}];
+/* real-time challenge: set the mixture for each phase */
+const PH=[['Takeoff at high power',0],['Cruising along',1],['Climbing at full power',0],['Level cruise at a higher altitude',1],['Go-around at full power',0],['Long cross-country cruise',1]];
+sections[1].rounds=[{type:'custom',make:()=>{const set=PH.slice().sort(()=>random()-.5).slice(0,4);let at=0,ok=0;return{q:'Set the mixture: tap Rich or Leaner for each phase of the flight.',why:'Rich mixtures for high power settings; leaner mixtures for cruise.',answer:set.map(p=>p[0]+': '+(p[1]?'leaner':'rich')).join(' · '),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const show=()=>{const p=set[at];const h=document.createElement('p');h.style.cssText='grid-column:1/-1;margin:0;font:800 22px Barlow Condensed,sans-serif';h.textContent=(at+1)+' of 4 · '+p[0];const bs=['Rich','Leaner'].map((l,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=l;b.onclick=()=>{if(i===p[1])ok++;at++;if(at>=set.length)done(ok===set.length,ok/set.length,ok+' of '+set.length+' set right');else show()};return b});box.replaceChildren(h,...bs)};show()}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' eighths',scoreName:'Fuel',teamNames:['Orange tank','Blue tank'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#d8dee8';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#2f7fe0':'#ff9a2a',full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#eef1f5';g.fillRect(x0,y0,W,H);g.strokeStyle='#d8dee8';g.lineWidth=1;for(let x=x0;x<x0+W;x+=W/24){g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+H);g.stroke()}for(let y=y0;y<y0+H;y+=W/24){g.beginPath();g.moveTo(x0,y);g.lineTo(x0+W,y);g.stroke()}
+   /* the tank fills an eighth at a time */const tx=x0+W*.05,ty=y0+H*.22,tw=W*.38,th=H*.66;g.fillStyle='#dfe5ee';g.fillRect(tx,ty,tw,th);const lv=P/N;g.fillStyle='#2f7fe0';g.fillRect(tx,ty+th*(1-lv)+sin(T*2)*2*(lv>0),tw,th*lv);g.strokeStyle='#6a7486';g.lineWidth=2;g.strokeRect(tx,ty,tw,th);for(let k=1;k<N;k++){g.beginPath();g.moveTo(tx+tw-10,ty+th*k/N);g.lineTo(tx+tw,ty+th*k/N);g.stroke()}
+   g.fillStyle=col;g.font=`800 ${max(12,H*.07)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(floor(tgt+.001)+'/8',tx+tw/2,ty+th*.2);
+   /* the fuel line to the engine; droplets flow when there is fuel */const ly=ty+th*.85,ex=x0+W*.78;g.fillStyle='rgba(150,170,200,.4)';g.fillRect(tx+tw,ly-5,ex-tx-tw,10);if(P>.05&&!bad){g.fillStyle='#2f7fe0';g.fillRect(tx+tw,ly-3,ex-tx-tw,6);g.fillStyle='#8ac4ff';for(let x=tx+tw+((T*60)%24);x<ex;x+=24){g.beginPath();g.arc(x,ly,2.5,0,TAU);g.fill()}}
+   /* the engine and propeller: it turns faster as the fuel builds up */const r=min(W*.16,H*.3),cy=y0+H*.5;g.fillStyle='#9aa4b2';g.fillRect(ex-r*.4,cy-r*.5,r*.8,r);g.save();g.translate(ex+r*.6,cy);const spin=full?T*30:P>0&&!bad?T*(2+P*2):(bad?sin(age*10)*.3:0);g.rotate(spin);g.fillStyle='#4a3a2a';for(let k=0;k<2;k++){g.rotate(PI);g.beginPath();g.moveTo(-r*.08,0);g.lineTo(-r*.06,-r*.95);g.lineTo(r*.06,-r*.95);g.lineTo(r*.08,0);g.fill()}g.restore();g.fillStyle='#6a7486';g.beginPath();g.arc(ex+r*.6,cy,r*.12,0,TAU);g.fill();
+   const say=(s,c)=>{const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;const tw2=g.measureText(s).width;g.fillStyle='#1c2433';g.fillRect(x0+W*.62-tw2/2-10,y0+H*.86-fz*.7,tw2+20,fz*1.4);g.fillStyle=c;g.fillText(s,x0+W*.62,y0+H*.86)};
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);say('SPUTTER!','#ff6a4a');g.globalAlpha=1}if(full)say('ENGINE RUNNING','#ff9a2a');
+   g.restore();g.strokeStyle=act?col:'rgba(0,0,0,.25)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your tank').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' FULL';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#1c2433';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#1c2433';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle=col;g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
