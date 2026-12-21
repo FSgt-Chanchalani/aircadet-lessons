@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.02 Describe the Production of Lift by an Aircraft Wing</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M231.02, describe the production of lift by an aircraft wing. A giant chalkboard: the camera moves across it as chalk drawings draw themselves, from the four forces and Newton's laws to a venturi tube, a wing with streamlines, a paper strip and two balloons, angle of attack, a stall and an index-card airfoil.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a lively physics teacher with chalk on their sleeves: quick, curious, always drawing.
+   IDEA: how a wing makes lift, worked out across one giant chalkboard. Every slide is a new patch of the board where chalk drawings draw themselves: the four forces, air parcels obeying Newton's laws, a balance weighing air, a venturi tube with pressure gauges, a wing with fast blue streamlines above and slow pink ones below, a paper strip rising, two balloons swinging together, the angle of attack, two wings for angle and speed, a stall breaking the airflow, and an index-card airfoil climbing in a fan.
+   PICTURE: slate green, chalk smudges, a wooden ledge with chalk and a duster; dots of air keep flowing.
+   COLOUR and TYPE: chalk white with yellow, blue, pink and green chalk. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a dark wash, the board right; on a phone the board is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#1a3026;--ink:#ffffff;--inkdk:#ffffff;--acc:#ffe27a;--accdk:#ffe27a;--lab:#8ad0ff;--labdk:#8ad0ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M231.02 · 60 min</p><h1 class="lt">Describe the Production of Lift by an Aircraft Wing</h1><p class="big">How a wing makes <b>lift</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe the Production of Lift by an Aircraft Wing.</p><p>By the end of this lesson you will be expected to describe the production of lift by an aircraft wing.</p></aside></section>
+<section class="slide" data-id="rev"><div class="col"><p class="k">Review</p><h2>Four forces</h2><p class="big">Lift, weight, thrust, drag</p></div><aside class="say" hidden><p>Review from EO M231.01: the four forces that act upon an aircraft (lift, weight, thrust and drag) and the condition of equilibrium.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>The key to flight</h2><p class="big">The base for every <b>principle of flight</b></p></div><aside class="say" hidden><p>It is important to learn how an aircraft wing produces lift so that you can understand later, related principles of flight.</p></aside></section>
+<section class="slide" data-id="newton" data-steps="3"><div class="col"><p class="k">Air is a fluid</p><h2>Air follows Newton</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>1st law</strong>Moving air keeps moving</li>
+<li class="big" data-s="2"><strong>2nd law</strong>A force changes its motion</li>
+<li class="big" data-s="3"><strong>3rd law</strong>Wing pushes air: air pushes back</li></ul></div><aside class="say" hidden><p>Newton's first law: air, being a gaseous fluid, tends to remain in motion when it is moving.</p><p>Newton's second law: a force must be applied to change the air's motion.</p><p>Newton's third law: the wing applies a force that changes the motion of air, and develops lift through an opposite and equal reaction.</p><p>Check: How does air follow each of Newton's three laws?</p></aside></section>
+<section class="slide" data-id="mass"><div class="col"><p class="k">Air is a fluid</p><h2>Air has mass</h2><p class="big">Enough to <b>fly</b> on</p></div><aside class="say" hidden><p>The fact that air has mass is very important in aviation. Even though air's mass is less than that of most solids, it is still great enough to let an aircraft fly and control its own flight.</p></aside></section>
+<section class="slide" data-id="bern"><div class="col"><p class="k">Bernoulli's principle</p><h2>Faster air, lower pressure</h2><p class="big">Speed <b>up</b>, pressure <b>down</b></p></div><aside class="say" hidden><p>Air behaves like a fluid since it has pressure and speed. As airspeed increases, its pressure drops. Show Figure A-1.</p><p>This is an inverse relationship: if air speed increases, pressure decreases; if speed decreases, pressure increases. This part of Bernoulli's Principle is often called the venturi principle.</p></aside></section>
+<section class="slide" data-id="shape"><div class="col"><p class="k">Bernoulli's principle</p><h2>The wing's shape</h2><p class="big"><b>Lower</b> pressure above</p><p class="big"><b>Higher</b> pressure below</p></div><aside class="say" hidden><p>The wing is given a shape that takes advantage of Bernoulli's Principle to make the air change direction. A wing uses Bernoulli's Principle to deflect air, which causes an equal and opposite reaction.</p><p>The shape of the wing is carefully calculated to decrease pressure above while increasing pressure below.</p><p>Check: What relationship exists between air speed and air pressure? What is the wing's connection between Newton's third law and Bernoulli's Principle? What is a wing's shape calculated to do?</p></aside></section>
+<section class="slide" data-id="paper" data-steps="4"><div class="col"><p class="k">Activity · 5 min</p><h2>Paper airfoil</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Tear a sheet in half</li>
+<li class="big" data-s="2">Curve it over a pencil</li>
+<li class="big" data-s="3">Blow gently over it</li>
+<li class="big" data-s="4">It <b>rises</b></li></ul></div><aside class="say" hidden><p>Half the class does this at their desks while the other half does the balloons; then switch. Show Figure A-2.</p><p>Tear an 8 1/2 x 11 sheet vertically into two pieces. Curve one end gently over a pencil. Blow gently over the paper.</p><p>The air does not push the paper down: the paper behind the curve rises toward the moving air, because the air pressure over it drops as the air moves faster. The curve enhances the effect.</p></aside></section>
+<section class="slide" data-id="balloons"><div class="col"><p class="k">Activity · 5 min</p><h2>Two balloons</h2><p class="big">Blow <b>between</b> them</p></div><aside class="say" hidden><p>Hang two long, well-inflated balloons at shoulder height, 15 cm apart, in a draft-free area so they hang very still. (Or use helium balloons with strings weighted to the floor, floating a metre high.)</p><p>Each cadet approaches slowly, one at a time, and blows gently between them: the balloons move toward each other, not apart.</p><p>With a single balloon, blow beside it: it moves toward the moving air.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Paper rises: why?</span><div class="ans" data-s="1"><span>Lower pressure above; still air below <b>pushes up</b></span></div></li>
+<li><span class="q">Balloons: why?</span><div class="ans" data-s="2"><span>Still air pushes them into <b>moving air</b></span></div></li>
+<li><span class="q">Why curve it?</span><div class="ans" data-s="3"><span>The curve <b>enhances</b> the effect</span></div></li></ol></div><aside class="say" hidden><p>Q1. Why does the paper airfoil rise when a cadet blows over it? Air pressure over the paper drops as the air moves, so the still air below pushes it up.</p><p>Q2. Why do balloons move toward moving air? Moving air pressure is lower, so still air pushes the balloon into the moving air.</p><p>Q3. Why was the paper curved before blowing over it? The curvature enhances the effect of the lowered air pressure.</p></aside></section>
+<section class="slide" data-id="aoa" data-steps="3"><div class="col"><p class="k">Angle of attack</p><h2>Top, bottom and angle</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Top</strong>Curved out: faster, lower pressure</li>
+<li class="big" data-s="2"><strong>Bottom</strong>Slowed: higher pressure</li>
+<li class="big" data-s="3"><strong>Angle of attack</strong>The underside's tilt into the air</li></ul></div><aside class="say" hidden><p>A wing is an airfoil because of its cross-sectional shape. The top surface is curved outward (convex): the air flowing over it moves faster, which results in lower pressure above the wing. Show Figure B-1.</p><p>Below the wing, the air is deliberately slowed to increase its pressure: the surface curves slightly inward (concave) and the wing slopes so it is slightly higher at the front (leading edge) than at the back (trailing edge).</p><p>This angle of the wing's under-surface, which meets the moving air, is the wing's angle of attack. Use a model aircraft to show that the angle of attack increases when the nose is raised.</p></aside></section>
+<section class="slide" data-id="more" data-steps="2"><div class="col"><p class="k">Angle of attack</p><h2>More lift</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">More <b>angle</b>, more lift</li>
+<li class="big" data-s="2">More <b>speed</b>, more lift</li></ul></div><aside class="say" hidden><p>The greater the angle of attack, the more air the under-surface meets, generating more lift: a direct relationship between angle of attack and lift.</p><p>Increasing the wing's speed also makes it meet more air, generating more lift: a direct relationship between speed and lift.</p></aside></section>
+<section class="slide" data-id="stall"><div class="col"><p class="k">Angle of attack</p><h2>There is a limit</h2><p class="big">Too much angle: <b>stall</b></p></div><aside class="say" hidden><p>There is a limit to the lift from increasing the angle of attack. Long before the wing becomes vertical, it stops generating lift above, often abruptly. The wing "stalls" and stops generating lift.</p><p>Check: Which surface of a wing is curved outward? (The top.) What shape is often given to the underside? (A slight inward, or concave, curve.) What happens to air pressure under a wing as angle of attack increases? (It increases.) Show Figure C-1.</p></aside></section>
+<section class="slide" data-id="build" data-steps="5"><div class="col"><p class="k">Activity · 25 min</p><h2>Build and fly an airfoil</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">Fold and tape: curved top</li>
+<li class="big" data-s="2">Two holes, thickest part</li>
+<li class="big" data-s="3">Two 5 cm straw pieces</li>
+<li class="big" data-s="4">Skewers into the base</li>
+<li class="big" data-s="5">Fan on: which way climbs?</li></ul></div><aside class="say" hidden><p>Each cadet gets an index card.</p><p>Fold it in half. Tape the top down to the bottom half so about 6 mm (1/4 inch) of the bottom shows, leaving the top curved and the bottom flat: an airfoil cross-section.</p><p>Punch (or poke with a sharp pencil) two sets of holes in the thickest part. Cut two 5 cm (2 inch) pieces of straw and fit them through the holes.</p><p>Set the airfoil on the base and slip a skewer or unbent paper clip through each straw into the base.</p><p>Use the hairdryer or fan to move air over it. Try it flat side down, then flat side up, and note which way it climbs best. Participation confirms this teaching point.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Top surface?</span><div class="ans" data-s="1"><span><b>Lowers</b> pressure above</span></div></li>
+<li><span class="q">Underside?</span><div class="ans" data-s="2"><span><b>Raises</b> pressure below</span></div></li>
+<li><span class="q">Lift at a given speed?</span><div class="ans" data-s="3"><span>The <b>angle of attack</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. How does the top surface of a wing generate lift? By lowering air pressure over the wing.</p><p>Q2. How does the under-surface of a wing generate lift? By raising air pressure under the wing.</p><p>Q3. What determines how much lift is produced by a wing at a given speed? The angle of attack.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="confetti" data-pal="#1a3026,#ffe27a,#8ad0ff" data-qs="banner"><ul class="fin-sum"><li>Air acts like a fluid and follows <b>Newton's laws</b>.</li><li>Faster air, <b>lower pressure</b>: lower above, higher below.</li><li>More <b>angle</b> or <b>speed</b>, more lift, until the stall.</li></ul><p class="fin-close">Airfoils are the most common way to make lift, and the best for long, level flight.</p><p class="fin-note">Next: more principles of flight.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor,atan2,hypot}=Math;const g=()=>W.g;
+const BOARD='#1f3a2e',CH='#eef2ea',YEL='#ffe27a',PINK='#ff9ab0',BLUE='#8ad0ff',GRN='#a8f0a0',ORA='#ffb46a';
+/* ---------- one giant chalkboard: every slide is a different patch of it ---------- */
+function board(){box(BOARD,-130,-80,260,160);for(let i=0;i<70;i++){const q=W.R[i%200];al(.06+q[2]*.06);ell('#cfe0d4',-128+q[0]*256,-78+q[1]*150,6+q[2]*16,1.5+q[2]*3,q[0]);al(1)}
+ /* the wooden ledge with chalk and a duster */box('#7a5230',-130,43,260,3);box('#5a3a20',-130,46,260,30);box('#fff',-6,41.6,5,1.4);box(YEL,2,41.6,4,1.4);box('#3a3a40',20,40,9,3);box('#c8b090',20,39.4,9,1)}
+/* a chalk stroke: wobbly, with a drawing progress p (0..1) */
+function chalk(c,w,pts,p=1){const G=g();G.strokeStyle=c;G.lineWidth=w;G.lineCap='round';G.lineJoin='round';const n=pts.length/2;let len=0,L=[0];for(let i=1;i<n;i++){len+=hypot(pts[i*2]-pts[i*2-2],pts[i*2+1]-pts[i*2-1]);L.push(len)}const stop=len*clamp(p);
+ al(.88);G.beginPath();G.moveTo(pts[0],pts[1]);for(let i=1;i<n;i++){if(L[i]<=stop){G.lineTo(pts[i*2]+sin(i*7.3)*.12,pts[i*2+1]+cos(i*5.1)*.12)}else{const f=(stop-L[i-1])/(L[i]-L[i-1]);G.lineTo(mix(pts[i*2-2],pts[i*2],f),mix(pts[i*2-1],pts[i*2+1],f));break}}G.stroke();al(1)}
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d);/* draw-in progress */
+function arrow(c,w,x1,y1,x2,y2,p=1){const x=mix(x1,x2,p),y=mix(y1,y2,p);chalk(c,w,[x1,y1,x,y]);if(p>.95){const a=atan2(y2-y1,x2-x1),h=w*3.2;chalk(c,w,[x-cos(a-.5)*h,y-sin(a-.5)*h,x,y,x-cos(a+.5)*h,y-sin(a+.5)*h])}}
+function word(s,x,y,z,c=CH,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+/* the airfoil, centre (x,y), chord L, tilted by ang (radians, nose up positive) */
+function foilPts(x,y,L,ang){const P=[];for(let i=0;i<=24;i++){const t=i/24,xx=(t-.5)*L,th=.13*L*(1-t)*sqrt(t)*2.2;P.push([xx,-th])}for(let i=24;i>=0;i--){const t=i/24,xx=(t-.5)*L,cv=.025*L*sin(PI*t);P.push([xx,cv])}const c=cos(ang),s=sin(ang);return P.flatMap(([px,py])=>[x+px*c-py*s,y+px*s+py*c])}
+const sqrt=Math.sqrt;
+function foil(x,y,L,ang,p=1,c=CH,w=.55){chalk(c,w,foilPts(x,y,L,ang),p)}
+/* streamlines over and under a wing: dashes move faster above */
+function stream(x,y,L,ang,n=4,spd=1,stall=0){for(let j=0;j<n;j++){const up=j<n/2,off=(up?-(n/2-j):(j-n/2+1))*L*.09;const pts=[];for(let i=0;i<=40;i++){const t=i/40,xx=(t-.5)*L*2.2;const inside=abs(xx)<L*.55;let yy=off+(inside?(up?-1:1)*L*.12*cos(xx/(L*.55)*PI/2)*(1-abs(off)/(L*.5)):0)+(xx>0?xx*sin(ang)*.6:0)*(up?1:.6);
+   if(stall&&up&&xx>-L*.1)yy+=sin(t*30+W.T*8)*L*.05*stall;pts.push(x+xx,y+yy)}
+  al(.55);chalk(up?BLUE:PINK,.25,pts);al(1);const k=(W.T*(up?.55:.32)*spd+j*.17)%1,i=floor(k*40);dot(up?BLUE:PINK,pts[i*2],pts[i*2+1],.5)}}
+const S={
+ title:{m:'chalk',z:1.25,d(){foil(12,8,40,.08,pr(2));stream(12,8,40,.08,6);arrow(YEL,.8,12,0,12,-20,pr(1,1.8));word('LIFT',18,-18,3,YEL,pr(1,2.4))}},
+ rev:{m:'chalk',z:1.25,d(){/* review: the four forces on a chalk aircraft */const x=12,y=8;chalk(CH,.6,[x-18,y,x+16,y,x+20,y+2,x+16,y+4,x-16,y+4,x-18,y],pr(1.2));chalk(CH,.6,[x-4,y+2,x-10,y+14,x-6,y+14,x+4,y+2],pr(1,.6));chalk(CH,.6,[x-16,y,x-19,y-7,x-16,y-7,x-12,y],pr(1,.8));
+  const a=[[GRN,x,y-2,x,y-22,'LIFT',x+5,y-20],[PINK,x,y+6,x,y+26,'WEIGHT',x+7,y+24],[YEL,x+22,y+2,x+40,y+2,'THRUST',x+34,y-2],[BLUE,x-20,y+2,x-36,y+2,'DRAG',x-30,y-2]];a.forEach(([c,x1,y1,x2,y2,s,tx,ty],i)=>{arrow(c,.8,x1,y1,x2,y2,pr(.8,1.4+i*.4));word(s,tx,ty,2.2,c,pr(.6,1.8+i*.4))})}},
+ why:{m:'chalk',z:1.3,d(){foil(12,4,34,.1,pr(1.5));stream(12,4,34,.1,4);word('PRINCIPLES OF FLIGHT',12,26,2.4,YEL,pr(.8,1.4));chalk(YEL,.4,[-4,29,28,29],pr(.8,1.8))}},
+ newton:{m:'chalk',z:1.25,d(){/* air parcels: keep moving, get pushed, push back */const rows=[[-14,'1ST'],[2,'2ND'],[18,'3RD']];rows.forEach(([yy,s],i)=>{if(W.ST<=i)return;const k=W.ST===i+1?W.SE:9;word(s,-12,yy,2.4,YEL,k);
+   if(i===0)for(let q=0;q<4;q++){const x=-4+((W.T*12+q*12)%44);dot(BLUE,x,yy,1.2)}
+   if(i===1){for(let q=0;q<4;q++){const t=((W.T*.5+q*.25)%1),x=-4+t*44,dy=x>16?-(x-16)*.5:0;dot(BLUE,x,yy+dy,1.2)}arrow(ORA,.6,16,yy+8,16,yy+2,clamp(k))}
+   if(i===2){foil(14,yy,22,.18,1);for(let q=0;q<3;q++){const t=((W.T*.4+q/3)%1);dot(BLUE,mix(-2,34,t),yy+(t>.5?(t-.5)*14:0),1)}arrow(PINK,.6,26,yy+4,30,yy+10,clamp(k));arrow(GRN,.7,14,yy-3,14,yy-12,clamp(k-.4))}})}},
+ mass:{m:'chalk',z:1.3,d(){/* a balance: a box of air still has weight */const a=sin(W.T*.8)*.05;chalk(CH,.6,[12,26,12,4],pr(1));const G=g();G.save();G.translate(12,4);G.rotate(a);chalk(CH,.6,[-20,0,20,0],pr(1,.4));chalk(CH,.5,[-16,0,-16,8],pr(.6,.8));chalk(CH,.5,[16,0,16,8],pr(.6,.8));chalk(BLUE,.5,[-22,8,-10,8,-10,18,-22,18,-22,8],pr(.8,1.2));G.restore();word('AIR',-4,16,2.6,BLUE,pr(.6,1.6));chalk(CH,.6,[4,26,20,26],pr(.6))}},
+ bern:{m:'chalk',z:1.25,d(){/* a venturi tube: faster in the throat, lower pressure on the gauges */const T=[-14,-10,2,-4,14,-4,26,-10,40,-10];chalk(CH,.6,[-14,-10,0,-10,8,-4,18,-4,26,-10,40,-10],pr(1.2));chalk(CH,.6,[-14,14,0,14,8,8,18,8,26,14,40,14],pr(1.2));
+  for(let q=0;q<9;q++){const t=((W.T*.18+q/9)%1),x=mix(-14,40,t),narrow=x>4&&x<22,sp=narrow?2.2:1;const tt=((W.T*.18*sp+q/9)%1);dot(BLUE,mix(-14,40,t),2+sin(q*3)*(narrow?3:7),.8)}
+  [[-6,-10,14],[13,-4,6],[32,-10,14]].forEach(([x,y,h])=>{chalk(CH,.4,[x-1.5,y,x-1.5,y-18,x+1.5,y-18,x+1.5,y],pr(.8,1));const lv=h*(1+.05*sin(W.T*2));box(PINK,x-1.1,y-lv,2.2,lv)});
+  word('FAST',13,2,2.4,YEL,pr(.6,1.6));word('LOW PRESSURE',13,22,2,PINK,pr(.6,2))}},
+ shape:{m:'chalk',z:1.25,d(){foil(12,6,40,.08,pr(1.2));stream(12,6,40,.08,6);const p=pr(.8,1.3);for(let i=0;i<4;i++){word('−',0+i*8,-6,3.4,BLUE,p);word('+',0+i*8,16,3.4,PINK,p)}word('LOWER ABOVE',12,-15,2.2,BLUE,pr(.6,1.8));word('HIGHER BELOW',12,25,2.2,PINK,pr(.6,2.2))}},
+ paper:{m:'chalk',z:1.3,d(){/* a strip curved over a pencil rises when blown over */const st=W.ST,rise=st>=4?clamp(W.SE*.8)*(.8+.2*sin(W.T*3)):st>=3?.4*clamp(W.SE):0;
+  box(YEL,-8,0,14,1.6);poly('#d8b86a',[[6,0],[8,.8],[6,1.6]]);/* pencil */
+  if(st>=1){const P=[];for(let i=0;i<=20;i++){const t=i/20,x=-6+t*36,y=t<.15?-1-t*4:-1.6+(t-.15)*(16-rise*14);P.push(x,y)}chalk(CH,.7,P,st>=2?1:.3)}
+  if(st>=3)for(let q=0;q<4;q++){const k=((W.T*.8+q/4)%1);chalk(BLUE,.35,[-20+k*10,-4-q*1.4,-14+k*20,-4-q*1.4])}if(st>=4)word('IT RISES!',14,-14,2.8,YEL,clamp(W.SE))}},
+ balloons:{m:'chalk',z:1.3,d(){const blow=sin(W.T*.9)>0,k=blow?.5+.5*sin(W.T*1.8):0,dx=4-k*2.4;[[12-dx,PINK],[12+dx,BLUE]].forEach(([x,c])=>{chalk(CH,.3,[12+(x-12)*.3,-24,x,-8]);ell(c,x,0,5,7);al(.3);ell('#fff',x-1.6,-2.6,1.4,2.4);al(1);chalk(c,.4,[x,7,x-.6,9,x+.6,9,x,7])});
+  if(blow){for(let q=0;q<4;q++){const t=((W.T*1.2+q/4)%1);chalk(CH,.3,[12,22-t*30,12,20-t*30])}word('BLOW',12,26,2.4,YEL)}word(blow?'TOGETHER!':'STILL',12,-28+6,2.4,YEL)}},
+ chk1:{m:'chalk',z:1.3,d(){const L=[['PAPER?',-2,-12],['BALLOONS?',26,-12],['CURVE?',12,12]];L.forEach(([s,x,y],i)=>{if(W.ST>i){word(s,x,y,3,YEL,clamp((W.ST===i+1?W.SE:9)*2));chalk(CH,.35,[x-9,y+3,x+9,y+3])}})}},
+ aoa:{m:'chalk',z:1.25,d(){const a=.12+.06*sin(W.T*.6);foil(14,6,40,a,1);stream(14,6,40,a,6);if(W.ST>=1)word('CURVED OUT: FAST, LOW',14,-16,2,BLUE,clamp(W.SE*2));if(W.ST>=2)word('SLOWED: HIGH',14,24,2,PINK,clamp((W.ST===2?W.SE:9)*2));
+  if(W.ST>=3){/* the chord line and the airflow meet at the angle of attack */chalk(YEL,.35,[14-24*cos(a),6+24*sin(a),14+24*cos(a),6-24*sin(a)]);chalk(CH,.35,[-12,6,40,6]);const G=g();G.strokeStyle=YEL;G.lineWidth=.35;G.beginPath();G.arc(-6,6,6,-a,0);G.stroke();word('ANGLE OF ATTACK',-8,0,1.8,YEL)}}},
+ more:{m:'chalk',z:1.25,d(){/* two wings side by side: more angle, more speed, longer lift arrows */const a1=W.ST>=1?.22:.08;foil(0,10,22,a1,1);arrow(GRN,.7,0,4,0,4-(W.ST>=1?18:8),1);word('ANGLE',0,24,2.2,YEL);
+  const sp=W.ST>=2?2.2:1;foil(28,10,22,.08,1);stream(28,10,22,.08,4,sp);arrow(GRN,.7,28,4,28,4-(W.ST>=2?18:8),1);word('SPEED',28,24,2.2,YEL)}},
+ stall:{m:'chalk',z:1.25,d(){const t=clamp(W.E*.25),a=mix(.1,.5,t),st=t>.75?clamp((t-.75)*4):0;foil(14,6,40,a,1);stream(14,6,40,a,6,1,st);arrow(GRN,.8,14,-2,14,-2-mix(12,20,t)*(1-st*.8),1);if(st>.2)word('STALL',14,-22,3.6,PINK,st)}},
+ build:{m:'chalk',z:1.25,d(){/* the index-card airfoil on two skewers, lifted by the fan */const st=W.ST,lift=st>=5?(.5+.5*sin(W.T*1.4)):0;box('#c8b090',-8,24,40,4);chalk(CH,.5,[2,24,2,-14]);chalk(CH,.5,[22,24,22,-14]);
+  if(st>=1){const y=14-lift*16;foil(12,y,26,0,1,CH,.7);if(st>=2){dot(YEL,4,y-1,.8);dot(YEL,20,y-1,.8)}if(st>=3){box(YEL,1,y-2,2,4);box(YEL,21,y-2,2,4)}}
+  if(st>=4)word('BASE',12,26,1.8,'#3a2a14');if(st>=5){chalk(CH,.6,[-18,4,-12,0,-12,16,-18,12,-18,4]);for(let q=0;q<4;q++){const k=((W.T*.9+q/4)%1);chalk(BLUE,.3,[-10+k*10,2+q*3.5,-4+k*14,2+q*3.5])}word('FAN',-15,20,2,YEL)}}},
+ chk2:{m:'chalk',z:1.3,d(){foil(12,2,34,.12,1);stream(12,2,34,.12,4);const L=[['TOP?',-2,-16,BLUE],['UNDERSIDE?',26,-16,PINK],['HOW MUCH?',12,22,YEL]];L.forEach(([s,x,y,c],i)=>{if(W.ST>i)word(s,x,y,2.6,c,clamp((W.ST===i+1?W.SE:9)*2))})}},
+ end:{m:'chalk',z:1.2,d(){foil(14,4,44,.08,1);stream(14,4,44,.08,6);arrow(YEL,.9,14,-4,14,-24,1);word('LIFT',21,-22,3,YEL)}}
+};
+const FIT={title:[1.15,12,4],rev:[.95,12,5],why:[1.2,12,10],mass:[1.6,4,12],bern:[1.12,13,4],shape:[1.15,12,5],paper:[1.3,14,-2],balloons:[1.55,12,2],chk1:[1.5,12,0],aoa:[1.1,14,4],more:[1.3,14,6],stall:[1.15,14,2],build:[1.25,8,6],chk2:[1.25,12,3],end:[1.15,14,0],newton:[1.05,14,2]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.15,12,4];S[k].d=function(){board();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{chalk:{sky:['#16281f','#1a3026','#1a3026'],hill:['#16281f','#16281f'],ground:['#14241c','#14241c'],deco:'#16281f',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
