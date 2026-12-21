@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M432.02 Review Game: Describe Propeller Systems</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M432.02, describe propeller systems. Each team flies its own twin turboprop over the sea toward an island runway: every right answer is one more propeller turn along a corkscrew trail, a wrong one slips back, and eight turns land it with reverse thrust; with a set-the-pitch challenge for each phase of flight.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly charter pilot on a sunny coastal run: clear, confident, a little proud of the old twin.
+   IDEA: the lesson's coastal flight. Each team flies its own twin turboprop toward an island runway; every question is one propeller turn.
+   PICTURE: blue sky, drifting clouds, the sea below and a sandy island with a runway. A right answer moves the aircraft one pitch forward, its blade tips leaving a yellow corkscrew trail; a wrong one slips back with SLIP. Eight turns land it, and the blades reverse: REVERSE: STOPPED. A challenge has the team set fine, coarse, feather or reverse for each phase of flight against the clock.
+   COLOUR and TYPE: sky blue, sea blue, white aircraft with red or blue stripes, charcoal blades, yellow tips. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the flights on the right; on a phone they sit between them. */
+:root{--bg:#5fb6e6;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M432.02 · Review game</p>
+ <h1>Describe Propeller Systems</h1>
+ <p>Your team flies its own twin over the sea to an island runway. Each question is a propeller turn: a right answer <b>moves you one pitch forward</b>; a wrong one slips back. Eight turns land you. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start engines</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#14263a',ORA='#d23c2a',TEAL='#1f7fa6',RED='#d23c2a',YEL='#f3c623',INK='#14263a';
+const sections=[
+ {name:'Propellers',k:4,questions:[
+  ['What does the propeller provide?',['Thrust to pull or push the airplane','Lift to hold the airplane up','Oil pressure for the engine'],'The propeller provides the thrust to pull, or in some cases push, the airplane through the air.',0,'p1'],
+  ['A propeller is a rotating…',['Airfoil','Rudder','Piston'],'A rotating airfoil that pushes air backward along a corkscrew (helical) path.',0,'p2'],
+  ['What is propeller torque?',['Drag on the blades that rolls the aircraft the other way','The turning force at the crankshaft','The thrust at the blade tips'],'Propeller torque is drag: the aircraft tends to roll opposite to the propeller\u2019s rotation.',0,'p3'],
+  ['Where is the blade angle highest?',['At the hub','At the tip','In the middle'],'The highest angle (pitch) is at the hub and the smallest at the tip.',0,'p4'],
+  ['A propeller attached aft of the engine that pushes is a…',['Pusher','Tractor','Spinner'],'Pushers are behind the engine; tractors are in front and pull.',0,'p5'],
+  ['Pitch is…',['The distance a propeller travels forward in one revolution','The number of blades','The speed of the tip'],'Pitch: the distance in feet a propeller travels forward in one revolution.',0,'p6'],
+  ['Which pitch gives a fast cruise with good fuel economy?',['Coarse','Fine','Negative'],'Coarse pitch: high cruise speed at comparatively low rpm.',0,'p7']]},
+ {name:'Types',k:4,questions:[
+  ['Who sets the blade angle on a fixed pitch propeller?',['The manufacturer','The pilot in flight','The ground crew before each flight'],'Fixed pitch: set by the manufacturer as the best compromise.',0,'t1'],
+  ['Which propeller can be changed only on the ground?',['Adjustable pitch','Controllable pitch','Constant speed'],'Adjustable pitch: changed on the ground.',0,'t2'],
+  ['Which propeller adjusts itself to keep the rpm the pilot set?',['Constant speed','Fixed pitch','Adjustable pitch'],'Constant speed: the blade angles adjust automatically.',0,'t3'],
+  ['Name the three ways to adjust pitch.',['Mechanical, hydraulic, electrical','Manual, magnetic, solar','Fixed, fine, coarse'],'Mechanical, hydraulic and electrical.',0,'t4'],
+  ['Oil pressure is lost on a single-engine aircraft. The propeller goes to…',['Fine pitch','Feather','Reverse'],'Fine pitch, so the engine develops the most power it can.',0,'t5']]},
+ {name:'Feather and reverse',k:4,questions:[
+  ['What is feathering?',['Blades at extreme coarse pitch, stopped','Blades at fine pitch, spinning fast','Blades at a negative angle'],'Feathered: extreme coarse pitch and the blades stop turning.',0,'f1'],
+  ['Which aircraft use feathering?',['Multi-engine aircraft','Gliders','Every training aircraft'],'Feathering is used on multi-engine aircraft.',0,'f2'],
+  ['Why feather a dead engine\u2019s propeller?',['Less drag, damage and vibration','More thrust','To start the engine'],'It reduces drag, possible damage to the engine and excessive vibration.',0,'f3'],
+  ['Propeller reversing is used to…',['Help stop the aircraft on the ground','Climb faster','Cruise further'],'At slow speed, to help stop the aircraft once on the ground.',0,'f4'],
+  ['What pitch angle is used for reversing?',['Negative','Fine','Extreme coarse'],'A negative pitch angle.',0,'f5']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each word to its meaning.',pairs:[['Tractor','Pulls from the front'],['Pusher','Pushes from behind'],['Theoretical pitch','Forward in a perfect fluid'],['Practical pitch','Forward in real air'],['Fine pitch','Takeoff and climb'],['Coarse pitch','Fast cruise']].sort(()=>random()-.5).slice(0,4),why:'Propeller words from the lesson.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Variable pitch propeller? True or false. Go fast.',items:[['Adjustable pitch',true],['Fixed pitch',false],['Controllable pitch',true],['Constant speed',true],['Set by the manufacturer, never changed',false],['Pilot changes it in flight',true]],secs:25,why:'Adjustable, controllable and constant speed propellers are variable pitch.'})}];
+/* real-time challenge: set the right pitch for each phase of the flight */
+const PH=[['Takeoff','Fine'],['Climb','Fine'],['Cruise','Coarse'],['One engine fails (twin)','Feather'],['Slow, on the ground, stopping','Reverse']];
+sections[2].rounds=[{type:'custom',make:()=>{let tm;return{q:'Set the pitch for each phase of the flight. Five phases, 15 seconds.',why:'Fine for takeoff and climb, coarse for cruise, feather a dead engine, reverse to stop.',answer:PH.map(p=>p[0]+': '+p[1]).join(' · '),stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 26px Barlow Condensed,sans-serif';let left=15,n=0,fin=0;const head=()=>{t.textContent=(n<PH.length?PH[n][0].toUpperCase():'')+'  \u00b7  '+left+'s'};head();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/PH.length,msg)};
+  const bs=['Fine','Coarse','Feather','Reverse'].map(s=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='52px';b.onclick=()=>{if(fin)return;if(PH[n][1]===s){n++;if(n===PH.length){end(true,'all five set')}else head()}else{b.classList.add('no');end(false,PH[n][0]+' needs '+PH[n][1].toLowerCase())}};return b});
+  box.replaceChildren(t,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' turns',scoreName:'Turns',teamNames:['Red stripe','Blue stripe'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const CL=Array.from({length:10},()=>[random(),random(),random()]);
+function P(c,a){g.fillStyle=c;g.beginPath();g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()}
+function plane(x,y,s,stripe,spin,ang){g.save();g.translate(x,y);g.rotate(ang);g.scale(s,s);P('#c9ccd3',[-14,-2,-22,-10,-18.5,-10,-10,-2]);P('#fbfbf7',[-20,-1,-18,-3,10,-3.2,14,-2.2,16,0,14,2.2,10,3,-16,1.4]);g.fillStyle=stripe;g.fillRect(-18,-.2,30,1);g.fillStyle='#38506e';for(let i=0;i<7;i++)g.fillRect(-6+i*2.6,-2.1,1.4,1.4);P('#dfe2e6',[2,-3.4,10,-3.4,11,-2.4,10,-1.6,2,-1.8]);
+ /* the propeller: spinning, or with a negative angle while reversing */const a=T*30*spin;for(let i=0;i<3;i++){const sn=sin(a+i*TAU/3);g.fillStyle='#2b2f38';g.fillRect(11.6,-2.5,.8,4.2*sn);g.fillStyle='#f3c623';g.fillRect(11.6,-2.5+4*sn,.8,.4)}g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#5fb6e6');bg.addColorStop(1,'#d9f0fa');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.4):tgt)-pos[i])*(1-exp(-dt*2));const act=n===2&&G.cur===i&&G.phase==='q',Pp=pos[i],col=i?'#2d6fd6':'#d23c2a',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#8fd0f0');sk.addColorStop(1,'#d9f0fa');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   for(const c of CL){const cx=x0+((c[0]*W-T*8*(1+c[2]))%W+W)%W,cy=y0+H*(.15+c[1]*.4);g.globalAlpha=.7;g.fillStyle='#fff';g.beginPath();g.ellipse(cx,cy,W*.05,H*.03,0,0,TAU);g.fill();g.beginPath();g.ellipse(cx+W*.03,cy-H*.015,W*.035,H*.025,0,0,TAU);g.fill()}g.globalAlpha=1;
+   /* sea and the island runway at the far end */const sy=y0+H*.74;g.fillStyle='#1f7fa6';g.fillRect(x0,sy,W,H-H*.74);g.fillStyle='#f1d9a6';g.beginPath();g.ellipse(x0+W*.79,sy+2,W*.24,H*.05,0,PI,TAU);g.fill();g.fillStyle='#5b6270';g.fillRect(x0+W*.6,sy-H*.035,W*.38,H*.035);g.fillStyle='#fff';for(let k=0;k<6;k++)g.fillRect(x0+W*(.62+k*.06),sy-H*.02,W*.03,2);
+   /* one propeller turn per right answer: the tip's corkscrew trail behind the aircraft */const start=x0+W*.12,stepW=W*.075,px=start+Pp*stepW,land=clamp((Pp-7)/1),py=mix(y0+H*.42,sy-H*.035-3.4*min(W/105,H/30),land*land)+sin(T*1.3+i)*H*.012*(1-land)+(bad?sin(age*30)*3*(1-age/1.6):0),s=min(W/105,H/30);
+   g.strokeStyle='rgba(243,198,35,.9)';g.lineWidth=2;g.setLineDash([4,3]);g.beginPath();for(let k=0;k<=80;k++){const u=k/80,xx=start+(px-start)*u;g.lineTo(xx+12*s,py-2.5*s+sin(u*Pp*TAU)*4*s)}g.stroke();g.setLineDash([]);
+   plane(px,py,s,col,full?-1:1,-.04*(1-land));
+   const ls=max(12,min(17,H*.07));
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('SLIP').width;g.fillStyle='#d23c2a';g.fillRect(px-tw/2-10,py-H*.2-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('SLIP',px,py-H*.2);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.09),s2='REVERSE: STOPPED';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#14263a';g.fillRect(x0+W/2-tw/2-10,y0+H*.3-fz*.7,tw+20,fz*1.4);g.fillStyle='#f3c623';g.fillText(s2,x0+W/2,y0+H*.3)}
+   g.restore();g.strokeStyle=act?col:'rgba(20,38,58,.35)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your aircraft').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' TURNS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#14263a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#14263a';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#f3c623';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
