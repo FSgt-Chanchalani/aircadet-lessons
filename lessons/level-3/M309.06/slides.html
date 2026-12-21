@@ -124,7 +124,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
 const PAPER='#f4efe2',INK='#24458f',RED='#e2553b',YEL='#f4b62a',GRN='#2a9d6f',LAV='#8a6ad8',GRY='#b9b3a4',DK='#1d2433';
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---------- an event planner's floor plan on blue graph paper ---------- */
@@ -139,7 +139,7 @@ function tick(x,y,s,p=1,c=GRN){al(clamp(p*2));dot(c,x,y,s);stroke('#fff',s*.28,[
 function chair(x,y,a,c=RED,s=1){const G=g();G.save();G.translate(x,y);G.rotate(a);rr(c,-1.6*s,-1.6*s,3.2*s,3.2*s,.6*s);rr(DK,-1.9*s,-2.3*s,3.8*s,.9*s,.4*s);G.restore()}
 function room(x,y,w,h,p=1){stroke(INK,.7,[x+w*.3,y,x,y,x,y+h,x+w,y+h,x+w,y,x+w*.45,y],p);/* door swing */const G=g();G.strokeStyle=INK;G.lineWidth=.25;G.beginPath();G.arc(x+w*.3,y,w*.15,0,PI/2);G.stroke()}
 /* the instructor (a star) and the screen at the front of the room */
-function front(x,y){box(DK,x-9,y-5,18,1.2);poly(YEL,[x,y-2.6,x+1,y-.4,x+3.2,y-.3,x+1.4,y+1,x+2,y+3.2,x,y+1.9,x-2,y+3.2,x-1.4,y+1,x-3.2,y-.3,x-1,y-.4])}
+function front(x,y){box(DK,x-9,y-5,18,1.2);fp(YEL,[x,y-2.6,x+1,y-.4,x+3.2,y-.3,x+1.4,y+1,x+2,y+3.2,x,y+1.9,x-2,y+3.2,x-1.4,y+1,x-3.2,y-.3,x-1,y-.4])}
 /* seating arrangements: 12 chairs each; instructor at (12,-14) */
 const IX=12,IY=-14;
 const AR={
@@ -187,7 +187,7 @@ const S={
   box(DK,IX-9,IY-5,18,1.2);al(1-k);for(let i=0;i<6;i++){const q=W.R[i+60];stroke('#7a7f8c',.5,[IX-8+q[0]*14,IY-4.6,IX-6+q[0]*14+q[1]*3,IY-4.2])}al(1);
   for(let i=0;i<14;i++){const q=W.R[i+70];al(1-k);const x=-10+q[0]*44,y=-6+q[1]*34;rr(['#c9b99a','#e9e2d0','#b5c3d6'][i%3],x,y,2.4,1.6,.4);al(1)}
   /* the bin */rr('#8a8f9c',32,26,5,5,.8);al(1-k);for(let i=0;i<4;i++)rr('#e9e2d0',32+i,23-i*.6,2,2,.3);al(1);
-  seats('u','u',0);if(k>.9){for(let i=0;i<5;i++){const a=W.T*2+i*1.3;al(.6+.4*sin(a));poly(YEL,[34+i*-8,-18+sin(i)*4,35+i*-8,-17+sin(i)*4,34+i*-8,-16+sin(i)*4,33+i*-8,-17+sin(i)*4]);al(1)}}
+  seats('u','u',0);if(k>.9){for(let i=0;i<5;i++){const a=W.T*2+i*1.3;al(.6+.4*sin(a));fp(YEL,[34+i*-8,-18+sin(i)*4,35+i*-8,-17+sin(i)*4,34+i*-8,-16+sin(i)*4,33+i*-8,-17+sin(i)*4]);al(1)}}
   word(k>.5?'READY':'MESSY',12,40,3.4,k>.5?GRN:RED)}},
  seat:{m:'plan',z:1.25,d(){/* five seating arrangements: the chairs glide into each one */const st=W.ST,K=['line','u','chev','horse','semi','line'],N=['','U-SHAPED','CHEVRON','HORSESHOE','SEMICIRCLE','STANDARD IN LINE'];
   room(-14,-22,52,56,1);front(IX,IY);seats(st===0?'line':K[st-1],K[st],st===0?0:stp(st-1,.8));if(st>0)pill(N[st],12,40,{bg:INK,z:2.6})}},
