@@ -139,24 +139,26 @@ const P={
 function seqCard(x,y,i,lab,on,age){card(x,y,12,8,on?lab:'',(i%2?-.04:.05),{z:2.6,ty:.6});txt(String(i+1),x-4.4,y-2.4,1.6,'#9a8a7a');if(on)tick(x+3.6,y+2.2,.7,age*2.5)}
 const Y={title:0,why:-26,purp:-10,plan:18,qual:-20,write:10,fam:-30,types1:0,types2:-28,never:12,seq:-8,act:22,chk:-14,end:4};
 const S={
- title:{m:'lamp',z:1.25,d(){cork();card(4,-4,26,16,'CASE 309.04',-.03,{z:3.4,ty:1,plain:1,bg:'#d8b878'});txt('QUESTIONING',4,2.2,2,INK);polaroid(-12,-14,9,P.q,'WHO?',1,-.12);polaroid(28,-14,9,P.q,'WHY?',1,.1);polaroid(24,12,9,P.q,'HOW?',1,-.06);str(-12,-18.5,4,-11,28,-18.5);str(4,-11,24,7.5);lens(10+sin(W.T*.6)*12,4+cos(W.T*.5)*5,5)}},
- why:{m:'lamp',z:1.35,d(){cork();card(10,-2,30,12,'WHAT DO THEY KNOW?',.03,{z:2.6,ty:.8});sticky(32,-14,'CONFIDENCE',YEL,.08,1.6);str(10,-7,32,-18);lens(4+sin(W.T*.7)*10,0,5.5)}},
- purp:{m:'lamp',z:1.25,d(){cork();sticky(8,0,'WHY ASK?','#ff9a8a',0,2.2);const L=[['KNOW?',P.know,-10,-14],['INTEREST',P.spark,26,-14],['GUIDE',P.guide,-10,14],['CONFIRM',P.check,26,14]];
+ title:{m:'lamp',z:1.25,d(){card(4,-4,26,16,'CASE 309.04',-.03,{z:3.4,ty:1,plain:1,bg:'#d8b878'});txt('QUESTIONING',4,2.2,2,INK);polaroid(-12,-14,9,P.q,'WHO?',1,-.12);polaroid(28,-14,9,P.q,'WHY?',1,.1);polaroid(24,12,9,P.q,'HOW?',1,-.06);str(-12,-18.5,4,-11,28,-18.5);str(4,-11,24,7.5);lens(10+sin(W.T*.6)*12,4+cos(W.T*.5)*5,5)}},
+ why:{m:'lamp',z:1.35,d(){card(10,-2,30,12,'WHAT DO THEY KNOW?',.03,{z:2.6,ty:.8});sticky(32,-14,'CONFIDENCE',YEL,.08,1.6);str(10,-7,32,-18);lens(4+sin(W.T*.7)*10,0,5.5)}},
+ purp:{m:'lamp',z:1.25,d(){sticky(8,0,'WHY ASK?','#ff9a8a',0,2.2);const L=[['KNOW?',P.know,-10,-14],['INTEREST',P.spark,26,-14],['GUIDE',P.guide,-10,14],['CONFIRM',P.check,26,14]];
   L.forEach(([l,pc,x,y],i)=>{const on=W.ST>i;if(on)str(8,-4.6,x,y-4.8);polaroid(x,y,10,pc,l,on,(i%2?.06:-.05))})}},
- plan:{m:'lamp',z:1.3,d(){cork();card(10,0,30,22,'',-.02,{});const k=W.E*.7;['WHAT TO ASK','WHEN','HOW'].forEach((t,i)=>{const a=clamp(k-i);al(a);txt(t,-1,-5+i*5,2.2,BLUE,{a:'left'});al(1)});const px=-1+min(3,k)%1*16,py=-5+min(2,floor(k))*5+1;line('#2a2a30',.6,px,py,px+4,py-6);poly(YEL,[[px,py],[px+.6,py-1],[px-.2,py-.6]])}},
- qual:{m:'lamp',z:1.25,d(){cork();card(-4,0,30,13,'',.02,{});txt('"WHAT DOES BEING A GOOD',-4,-.6,1.6,INK);txt('CADET MEAN TO YOU?"',-4,2.6,1.6,INK);const L=['BRIEF','CLEAR','CHALLENGE','NOT TOO HARD','RELEVANT'];
+ plan:{m:'lamp',z:1.3,d(){card(10,0,30,22,'',-.02,{});const k=W.E*.7;['WHAT TO ASK','WHEN','HOW'].forEach((t,i)=>{const a=clamp(k-i);al(a);txt(t,-1,-5+i*5,2.2,BLUE,{a:'left'});al(1)});const px=-1+min(3,k)%1*16,py=-5+min(2,floor(k))*5+1;line('#2a2a30',.6,px,py,px+4,py-6);poly(YEL,[[px,py],[px+.6,py-1],[px-.2,py-.6]])}},
+ qual:{m:'lamp',z:1.25,d(){card(-4,0,30,13,'',.02,{});txt('"WHAT DOES BEING A GOOD',-4,-.6,1.6,INK);txt('CADET MEAN TO YOU?"',-4,2.6,1.6,INK);const L=['BRIEF','CLEAR','CHALLENGE','NOT TOO HARD','RELEVANT'];
   L.forEach((t,i)=>{const x=[24,36,24,36,30][i],y=[-16,-16,0,0,15][i],on=W.ST>i;sticky(x,y,on?t:'',on?YEL:'#e8d8a0',(i%2?.06:-.05),1.4);if(on)tick(x+3,y+2.6,.6,(W.ST===i+1?W.SE:9)*2.5)});lens(-4+sin(W.T*.8)*9,0,6)}},
- write:{m:'lamp',z:1.4,d(){cork();/* a typewriter-fresh card: the question types itself */const s='Q1. WHY ASK QUESTIONS?',n=min(s.length,floor(W.E*9));card(12,-2,30,12,'',.02,{});txt(s.slice(0,n)+((W.T*2)%1<.5?'_':''),0,-1,2.2,INK,{a:'left'});sticky(32,-14,'AHEAD',YEL,.1,2)}},
- fam:{m:'lamp',z:1.3,d(){cork();const a=W.ST>=1,b=W.ST>=2;card(-2,-6,22,14,a?'PARTICIPATORY':'',-.03,{z:2.2,ty:.4});card(28,-6,22,14,b?'EVALUATIVE':'',.04,{z:2.2,ty:.4});if(a)txt('DURING',-2,0,1.6,BLUE);if(b)txt('START · END',28,0,1.6,BLUE);if(a&&b)str(-2,-12,28,-12)}},
- types1:{m:'lamp',z:1.25,d(){cork();const L=[['LEAD-OFF',P.lead,-6],['FOLLOW-UP',P.follow,14],['OVERHEAD',P.many,34]];L.forEach(([l,pc,x],i)=>{const on=W.ST>i;polaroid(x,0,12,pc,l,on,(i-1)*.05);if(on&&i)str(L[i-1][2],-6,x,-6)})}},
- types2:{m:'lamp',z:1.25,d(){cork();const L=[['DIRECT',P.one,0],['RELAY',P.relay,26]];L.forEach(([l,pc,x],i)=>{const on=W.ST>i;polaroid(x,0,13,pc,l,on,(i?.05:-.05))});if(W.ST>=2)str(0,-6.5,26,-6.5)}},
- never:{m:'lamp',z:1.35,d(){cork();card(10,-2,28,14,'"I DON\'T KNOW."',-.02,{z:3,ty:-1});txt('I\'LL FIND OUT.',10,3,2.2,BLUE);const a=sin(W.T*2)*.06;sticky(32,-12,'NO ESCAPE',`#ff9a8a`,a,1.5)}},
- seq:{m:'lamp',z:1.25,d(){cork();const L=['POSE','PAUSE','POUNCE','PONDER','PRAISE'];L.forEach((t,i)=>{const x=-12+i*12.4,y=(i%2?6:-6),on=W.ST>i;seqCard(x,y,i,t,on,W.ST===i+1?W.SE:9);if(on&&i)str(x-12.4,(i%2?-6:6)-3,x,y-3)})}},
- act:{m:'lamp',z:1.3,d(){cork();card(6,-12,30,9,'GOLDILOCKS AND THE THREE BEARS',.02,{z:1.7,ty:.8,plain:1,bg:'#ffe8c8'});[[-4,6,3.2],[8,6,2.5],[18,6,1.8]].forEach(([x,y,s],i)=>{card(x,y,9,9,'',(i-1)*.05,{plain:1});const G=g();G.save();G.translate(x,y+1);P.bowl(s);G.restore();if(i===2){al(.5+.5*sin(W.T*3));txt('JUST RIGHT',x,y-2.6,1.2,GRN);al(1)}});sticky(32,4,'5 CADETS',YEL,.08,1.6)}},
- chk:{m:'lamp',z:1.35,d(){cork();lens(10+sin(W.T*.6)*14,0,7);for(let i=0;i<4;i++){const on=W.ST>i;sticky(-6+i*11,-16+(i%2)*6,on?'✓':'?',on?'#9ae0a8':YEL,(i%2?.06:-.06),2.6)}}},
- end:{m:'lamp',z:1.2,d(){cork();card(12,0,28,16,'CASE CLOSED',-.04,{z:3.6,ty:0,plain:1,bg:'#d8b878'});al(.85);const G=g();G.save();G.translate(12,0);G.rotate(-.2);frame(RED,.6,-12,-4,24,8);G.restore();al(1)}}
+ write:{m:'lamp',z:1.4,d(){/* a typewriter-fresh card: the question types itself */const s='Q1. WHY ASK QUESTIONS?',n=min(s.length,floor(W.E*9));card(12,-2,30,12,'',.02,{});txt(s.slice(0,n)+((W.T*2)%1<.5?'_':''),0,-1,2.2,INK,{a:'left'});sticky(32,-14,'AHEAD',YEL,.1,2)}},
+ fam:{m:'lamp',z:1.3,d(){const a=W.ST>=1,b=W.ST>=2;card(-2,-8,24,20,a?'PARTICIPATORY':'',-.03,{z:2.4,ty:-1});card(28,4,24,20,b?'EVALUATIVE':'',.04,{z:2.4,ty:-1});if(a)txt('DURING',-2,-3,1.8,BLUE);if(b)txt('START · END',28,9,1.8,BLUE);if(a&&b)str(-2,-17,28,-5)}},
+ types1:{m:'lamp',z:1.25,d(){const L=[['LEAD-OFF',P.lead,-6],['FOLLOW-UP',P.follow,14],['OVERHEAD',P.many,34]];L.forEach(([l,pc,x],i)=>{const on=W.ST>i,y=i===1?8:-6;polaroid(x,y,13,pc,l,on,(i-1)*.05);if(on&&i)str(L[i-1][2],(i===1?-6:8)-6.5,x,y-6.5)})}},
+ types2:{m:'lamp',z:1.25,d(){const L=[['DIRECT',P.one,0],['RELAY',P.relay,26]];L.forEach(([l,pc,x],i)=>{const on=W.ST>i;polaroid(x,0,13,pc,l,on,(i?.05:-.05))});if(W.ST>=2)str(0,-6.5,26,-6.5)}},
+ never:{m:'lamp',z:1.35,d(){card(10,-2,28,14,'"I DON\'T KNOW."',-.02,{z:3,ty:-1});txt('I\'LL FIND OUT.',10,3,2.2,BLUE);const a=sin(W.T*2)*.06;sticky(32,-12,'NO ESCAPE',`#ff9a8a`,a,1.5)}},
+ seq:{m:'lamp',z:1.25,d(){const L=['POSE','PAUSE','POUNCE','PONDER','PRAISE'];L.forEach((t,i)=>{const x=-12+i*12.4,y=(i%2?9:-9),on=W.ST>i;seqCard(x,y,i,t,on,W.ST===i+1?W.SE:9);if(on&&i)str(x-12.4,(i%2?-9:9)-3,x,y-3)})}},
+ act:{m:'lamp',z:1.3,d(){card(6,-12,30,9,'GOLDILOCKS AND THE THREE BEARS',.02,{z:1.7,ty:.8,plain:1,bg:'#ffe8c8'});[[-4,6,3.2],[8,6,2.5],[18,6,1.8]].forEach(([x,y,s],i)=>{card(x,y,9,9,'',(i-1)*.05,{plain:1});const G=g();G.save();G.translate(x,y+1);P.bowl(s);G.restore();if(i===2){al(.5+.5*sin(W.T*3));txt('JUST RIGHT',x,y-2.6,1.2,GRN);al(1)}});sticky(32,4,'5 CADETS',YEL,.08,1.6)}},
+ chk:{m:'lamp',z:1.35,d(){lens(10+sin(W.T*.6)*14,0,7);for(let i=0;i<4;i++){const on=W.ST>i;sticky(2+(i%2)*14,-14+floor(i/2)*14,on?'✓':'?',on?'#9ae0a8':YEL,(i%2?.06:-.06),2.6)}}},
+ end:{m:'lamp',z:1.2,d(){card(12,0,28,16,'CASE CLOSED',-.04,{z:3.6,ty:0,plain:1,bg:'#d8b878'});al(.85);const G=g();G.save();G.translate(12,0);G.rotate(-.2);frame(RED,.6,-12,-4,24,8);G.restore();al(1)}}
 };
-Object.keys(S).forEach(k=>{S[k].y=Y[k]||0;S[k].z=(S[k].z||1.25)*1.1;const d0=S[k].d;S[k].d=function(){const G=g();G.save();G.translate(-7,9);d0.call(this);G.restore()}});
+/* fill the space: the cork stays put, everything pinned to it is drawn large */
+const FIT={title:[1.22,8,-1],why:[1.35,13,-6],purp:[1.4,8,0],plan:[2,10,0],qual:[1.08,11,0],write:[1.6,17,-7],fam:[1.25,13,-2],types1:[1.2,14,0],types2:[1.6,13,0],never:[1.55,16,-6],seq:[1.02,12.8,0],act:[1.38,14,-3],chk:[1.45,13,-5],end:[2,12,0]};
+Object.keys(S).forEach(k=>{S[k].y=Y[k]||0;S[k].z=1.25;const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.2,12,0];S[k].d=function(){cork();const G=g();G.save();G.translate(10,13);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{lamp:{sky:['#2a2320','#2a2320','#2a2320'],hill:['#2a2320','#2a2320'],ground:['#241e1a','#241e1a'],deco:'#2a2320',dk:1}},
  scenes:S,
