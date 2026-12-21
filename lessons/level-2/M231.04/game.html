@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.04 Review Game: Describe the Axial Movements of an Aircraft</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.04, describe the axial movements of an aircraft. Each team has its own model aircraft in a brass gimbal: every right answer flies the next manoeuvre (roll, pitch, yaw, banks, climb, descent, a climbing turn) and lights a lamp, with a name-the-movement challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a quiet museum guide beside a beautiful instrument: precise, unhurried, pleased by how it moves.
+   IDEA: the lesson's gimbal. Each team has its own model aircraft inside brass rings; every question is a manoeuvre.
+   PICTURE: a dark museum case; the 3D model sits in three brass rings on a stand. A right answer plays the next manoeuvre (roll, pitch, yaw, bank left, climb, bank right, descend, climbing turn) and lights its lamp; a wrong one makes the model WOBBLE. Eight lamps read ALL EIGHT FLOWN and the model rolls on. A challenge has the team name the movement they see (roll, pitch or yaw), six in 15 seconds.
+   COLOUR and TYPE: navy, brass, white and yellow model with red or blue wings, yellow lamps. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the gimbals on the right; on a phone they sit between them. */
+:root{--bg:#121a2b;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M231.04 · Review game</p>
+ <h1>Describe the Axial Movements of an Aircraft</h1>
+ <p>Your team has its own model aircraft in a brass gimbal. Each question is a manoeuvre: a right answer <b>flies the next one</b> and lights a lamp; a wrong one makes it wobble. Fly all eight. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the sequence</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#121a2b',ORA='#ff5a4a',TEAL='#4aa8ff',RED='#ff5a4a',YEL='#ffd23f',INK='#121a2b';
+function rot3(p,ro,pi,ya){let [x,y,z]=p;let c=cos(ro),s=sin(ro);[y,z]=[y*c-z*s,y*s+z*c];c=cos(pi);s=sin(pi);[x,z]=[x*c-z*s,x*s+z*c];c=cos(ya);s=sin(ya);[x,y]=[x*c-y*s,x*s+y*c];return[x,y,z]}
+function proj3(p,cx,cy,s){let [x,y,z]=p;let c=cos(-.75),sn=sin(-.75);[x,y]=[x*c-y*sn,x*sn+y*c];c=cos(.38);sn=sin(.38);[x,z]=[x*c-z*sn,x*sn+z*c];return[cx+y*s,cy-z*s,x]}
+const F3=[[10,0,0],[6,-1.1,1.2],[6,1.1,1.2],[6,1.1,-1],[6,-1.1,-1],[-12,-.4,.6],[-12,.4,.6],[-12,.4,0],[-12,-.4,0]];
+const MODEL3=[[[F3[0],F3[1],F3[2]],'#ff6a4a'],[[F3[0],F3[2],F3[3]],'#ff6a4a'],[[F3[0],F3[3],F3[4]],'#ff6a4a'],[[F3[0],F3[4],F3[1]],'#ff6a4a'],[[F3[1],F3[2],F3[6],F3[5]],'#e8ecf3'],[[F3[2],F3[3],F3[7],F3[6]],'#e8ecf3'],[[F3[3],F3[4],F3[8],F3[7]],'#e8ecf3'],[[F3[4],F3[1],F3[5],F3[8]],'#e8ecf3'],
+ [[[3.5,-15,1.2],[3.5,15,1.2],[-.5,15,1.2],[-.5,-15,1.2]],'#f2c230'],[[[-9.5,-5.5,.4],[-9.5,5.5,.4],[-12.5,5.5,.4],[-12.5,-5.5,.4]],'#f2c230'],[[[-9,0,.5],[-12.5,0,.6],[-13,0,5],[-11,0,5]],'#f2c230'],[[[5.2,-.8,1.25],[5.2,.8,1.25],[2.6,.8,1.4],[2.6,-.8,1.4]],'#6fa8ff']];
+function drawPlane3(G,cx,cy,s,ro,pi,ya,wing){const L=[.3,-.4,.85];const P=MODEL3.map(([pts,c],k)=>{const w=pts.map(p=>rot3(p,ro,pi,ya));const q=w.map(p=>proj3(p,cx,cy,s));const a=[w[1][0]-w[0][0],w[1][1]-w[0][1],w[1][2]-w[0][2]],b=[w[2][0]-w[0][0],w[2][1]-w[0][1],w[2][2]-w[0][2]];const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];const nl=Math.hypot(...n)||1;const d=abs((n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/nl);return{q,c:(k>=8&&k<=10&&wing)?wing:c,z:q.reduce((t,v)=>t+v[2],0)/q.length,sh:.55+.45*d}});
+ P.sort((a,b)=>a.z-b.z);P.forEach(({q,c,sh})=>{G.fillStyle=c;G.beginPath();q.forEach((v,i)=>i?G.lineTo(v[0],v[1]):G.moveTo(v[0],v[1]));G.closePath();G.fill();G.fillStyle=`rgba(0,0,0,${(1-sh)*.7})`;G.fill();G.strokeStyle='rgba(10,14,24,.6)';G.lineWidth=1;G.stroke()})}
+const sections=[
+ {name:'Axes',k:4,questions:[
+  ['Why does an aircraft have exactly three axes?',['It moves in three-dimensional space','It has three engines','It has three control surfaces'],'Three dimensions: an axis for each.',0,'a1'],
+  ['Where is the centre of gravity?',['Where the three axes meet','At the nose','At the wing tips'],'The centre of gravity is where the three axes intersect.',0,'a2'],
+  ['Which axis runs from the nose to the tail?',['Longitudinal','Lateral','Vertical'],'Longitudinal: lengthwise, nose to tail.',0,'a3'],
+  ['Which axis runs from wingtip to wingtip?',['Lateral','Longitudinal','Vertical'],'Lateral: wingtip to wingtip.',0,'a4'],
+  ['Which axis is at right angles to the other two, straight up and down?',['Vertical','Lateral','Longitudinal'],'Vertical: through the centre of gravity, at right angles to the others.',0,'a5'],
+  ['The centre of gravity is the point through which all ___ acts.',['Weight','Lift','Thrust'],'It is the balance point, through which all weight acts downwards.',0,'a6']]},
+ {name:'Movements',k:4,questions:[
+  ['Roll is movement about the…',['Longitudinal axis','Lateral axis','Vertical axis'],'Roll: about the longitudinal axis.',0,'m1'],
+  ['Pitch is movement about the…',['Lateral axis','Vertical axis','Longitudinal axis'],'Pitch: about the lateral axis.',0,'m2'],
+  ['Yaw is movement about the…',['Vertical axis','Lateral axis','Longitudinal axis'],'Yaw: about the vertical axis.',0,'m3'],
+  ['The nose moves up and down. This is…',['Pitch','Roll','Yaw'],'Nose up and down is pitch, about the lateral axis.',0,'m4'],
+  ['One wing dips and the other rises. This is…',['Roll','Pitch','Yaw'],'Roll, about the longitudinal axis.',0,'m5']]},
+ {name:'Turns',k:4,questions:[
+  ['A turn using only yaw makes the aircraft…',['Sideslip','Climb','Stall'],'A yaw-only turn makes the aircraft skid sideways: sideslip.',0,'t1'],
+  ['A normal level turn uses movement about which axes?',['Longitudinal and vertical (roll and yaw)','Only the lateral axis','Only the vertical axis'],'A bank uses roll and yaw together.',0,'t2'],
+  ['Which manoeuvre needs all three axes at once?',['A climbing turn','Straight and level flight','A straight climb'],'A climbing or descending turn adds pitch to roll and yaw.',0,'t3'],
+  ['A cyclist in a fast turn leans in. That lean is like…',['Roll','Pitch','Thrust'],'Leaning into the turn is rolling.',0,'t4'],
+  ['The words pitch, roll and yaw were borrowed from…',['The sea and ships','Car racing','Horse riding'],'Ships have pitched, yawed and rolled for thousands of years.',0,'t5']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each movement to its axis.',pairs:[['Roll','Longitudinal axis'],['Pitch','Lateral axis'],['Yaw','Vertical axis'],['Centre of gravity','Where the axes meet']],why:'Roll, pitch and yaw about the three axes.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Is this movement a ROLL? True or false. Go fast.',items:[['Banking the wings',true],['Nose up and down',false],['Turning about the longitudinal axis',true],['Nose side to side',false],['Turning about the lateral axis',false],['One wingtip up, the other down',true]],secs:25,why:'Roll is about the longitudinal axis: the wings bank.'})}];
+/* real-time challenge: name the movement you see */
+sections[2].rounds=[{type:'custom',make:()=>{let tm,raf;return{q:'Watch the model. Is it rolling, pitching or yawing? Six in 15 seconds.',why:'Roll: longitudinal axis. Pitch: lateral axis. Yaw: vertical axis.',answer:'Roll banks the wings, pitch moves the nose up and down, yaw moves the nose side to side.',stop(){clearInterval(tm);cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 20px Barlow Condensed,sans-serif';const c=document.createElement('canvas');c.width=480;c.height=300;const big=innerWidth>1100&&innerHeight>700;c.style.cssText=(big?'width:288px;height:180px;':'width:192px;height:120px;')+'grid-column:1/-1;justify-self:center;background:#121a2b';
+  const K=['Roll','Pitch','Yaw'];let left=15,n=0,fin=0,cur=floor(random()*3),t0=performance.now();const head=()=>{t.textContent=n+' / 6  \u00b7  '+left+'s'};head();const X=c.getContext('2d');
+  const loop=()=>{const u=(performance.now()-t0)/1000,a=sin(u*3.2)*.55;X.fillStyle='#121a2b';X.fillRect(0,0,480,300);drawPlane3(X,240,150,7.2,cur===0?a:0,cur===1?a*.7:0,cur===2?a:0);raf=requestAnimationFrame(loop)};loop();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);cancelAnimationFrame(raf);done(ok,ok?1:n/6,msg)};
+  const bs=K.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='48px';b.onclick=()=>{if(fin)return;if(i===cur){n++;head();if(n>=6)end(true,'six in a row');else{let nx;do{nx=floor(random()*3)}while(nx===cur&&random()<.6);cur=nx;t0=performance.now()}}else end(false,'that was '+K[cur].toLowerCase())};return b});
+  box.replaceChildren(t,c,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' manoeuvres',scoreName:'Manoeuvres',teamNames:['Red gimbal','Blue gimbal'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const MAN=[['ROLL',1,0,0],['PITCH',0,1,0],['YAW',0,0,1],['BANK LEFT',-1,0,.6],['CLIMB',0,-1,0],['BANK RIGHT',1,0,-.6],['DESCEND',0,1,0],['CLIMBING TURN',1,-1,1]];
+const LAST=[-9,-9];
+function ringG(cx,cy,s,R,n,ro,pi,ya,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=48;i++){const t=i/48*TAU;const p=n==='x'?[0,cos(t)*R,sin(t)*R]:n==='y'?[cos(t)*R,0,sin(t)*R]:[cos(t)*R,sin(t)*R,0];const q=proj3(rot3(p,ro,pi,ya),cx,cy,s);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0c1220');bg.addColorStop(1,'#1a2438');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*3));const act=n===2&&G.cur===i&&G.phase==='q',col=i?'#4aa8ff':'#ff5a4a',lv=floor(tgt+.001),full=lv>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#111827';g.fillRect(x0,y0,W,H);
+   const s=min(W/62,H/38),cx=x0+W*.42,cy=y0+H*.52;
+   /* the manoeuvre just earned plays out for two seconds */const k=f&&f.ok&&age<2.2&&lv>0?lv-1:-1,ph=k>=0?sin(clamp(age/2)*PI):0,m=k>=0?MAN[k]:[0,0,0,0];let ro=m[1]*ph*.9,pi=m[2]*ph*.45,ya=m[3]*ph*.8;
+   if(bad){const wob=sin(age*18)*.25*(1-age/1.6);ro+=wob;pi+=wob*.5}if(full){ro+=T*1.2;pi=sin(T*.8)*.2}
+   g.strokeStyle='#a8782a';g.lineWidth=3;g.beginPath();g.moveTo(cx,cy+18*s);g.lineTo(cx,cy+24*s);g.stroke();ringG(cx,cy,s,19,'z',0,0,0,'#d9a441',2.5);ringG(cx,cy,s,17,'x',ro,0,0,'#d9a441',2.5);ringG(cx,cy,s,15,'y',ro,pi,0,'#d9a441',2.5);drawPlane3(g,cx,cy,s*.9,ro,pi,ya,col);
+   /* eight lamps, one per manoeuvre */const ls=max(11,min(16,H*.065));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='middle';for(let q=0;q<N;q++){const lx=x0+W*.76,ly=y0+H*(.17+q*.1),on=q<lv;g.fillStyle=on?col:'#2a3348';g.beginPath();g.arc(lx,ly,ls*.38,0,TAU);g.fill();g.fillStyle=on?'#f3f5fa':'#56607a';g.fillText(MAN[q][0],lx+ls*.7,ly)}
+   if(k>=0&&age<1.6){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.09);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd23f';g.fillText(MAN[k][0],cx,y0+H*.12);g.globalAlpha=1}
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.09);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('WOBBLE').width;g.fillStyle='#ff5a4a';g.fillRect(cx-tw/2-10,y0+H*.12-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('WOBBLE',cx,y0+H*.12);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.09),s2='ALL EIGHT FLOWN';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#ffd23f';g.fillRect(cx-tw/2-10,y0+H*.12-fz*.7,tw+20,fz*1.4);g.fillStyle='#121a2b';g.fillText(s2,cx,y0+H*.12)}
+   g.restore();g.strokeStyle=act?col:'rgba(255,255,255,.2)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your gimbal').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=lv+' / '+N;
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#26304a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#26304a';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#ffd23f';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

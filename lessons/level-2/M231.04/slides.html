@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.04 Describe the Axial Movements of an Aircraft</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M231.04, describe the axial movements of an aircraft. A model aircraft turns inside a brass gimbal in a dark museum: glowing red, green and blue axes cross at the centre of gravity, the model rolls, pitches and yaws, skids in a yaw-only turn, banks and climbs, and a ship rocks on the sea at the end.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a quiet museum guide beside a beautiful instrument: precise, unhurried, pleased by how it moves.
+   IDEA: the axes of an aircraft, shown with a model aircraft inside a brass gimbal in a dark museum hall. The model is drawn in 3D and turns live: three glowing axes (red longitudinal, green lateral, blue vertical) cross at a pulsing yellow centre of gravity; it rolls, pitches and yaws with curved arrows; a yaw-only turn skids, a bank uses roll and yaw, a cyclist leans into a turn, a climbing turn uses all three; cadets sit in a circle around it for the discussion; and the end shows a sailing ship pitching and rolling on the sea, where the words come from.
+   PICTURE: deep navy hall, soft light shafts, brass rings and stand; a white model with yellow wings and a red nose.
+   COLOUR and TYPE: navy, brass, white, yellow; red, green and blue for the three axes. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a dark wash, the gimbal right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e9edf5;--ink:#121a2b;--inkdk:#ffffff;--acc:#c8331c;--accdk:#ffd23f;--lab:#1f4fa0;--labdk:#d9a441}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M231.04 · 30 min</p><h1 class="lt">Describe the Axial Movements of an Aircraft</h1><p class="big">Roll, pitch and <b>yaw</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe the Axial Movements of an Aircraft.</p><p>By the end of this lesson you will be expected to identify the three axes of an aircraft and describe its movement about them.</p></aside></section>
+<section class="slide" data-id="rev"><div class="col"><p class="k">Review</p><h2>Four forces</h2><p class="big">Lift, weight, thrust, drag</p></div><aside class="say" hidden><p>Review EO M231.01, The Four Forces That Act Upon an Aircraft: weight, drag, thrust, lift, and the state of equilibrium.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>How aircraft turn</h2><p class="big">The base for <b>flight control</b></p></div><aside class="say" hidden><p>It is important to learn about aircraft axes and axial movement so that you can understand later, related principles of flight.</p></aside></section>
+<section class="slide" data-id="dims" data-steps="3"><div class="col"><p class="k">Axes · 5 min</p><h2>Three dimensions</h2><p class="big">Three ways to <b>turn</b></p></div><aside class="say" hidden><p>Aircraft operate in a three-dimensional space, so there are three corresponding ways they can turn.</p><p>Each of the three has an associated axis of motion: the longitudinal axis,</p><p>the lateral axis,</p><p>and the vertical axis. Show Figure A-1 (slide or handout).</p></aside></section>
+<section class="slide" data-id="cg"><div class="col"><p class="k">Axes</p><h2>Centre of gravity</h2><p class="big">Every turn is about the <b>balance point</b></p></div><aside class="say" hidden><p>When an aircraft is airborne it can move in almost any direction. All movement takes place around the centre of gravity: the aircraft's balance point, the point through which all weight acts downwards.</p><p>The centre of gravity is the point where the three axes intersect.</p></aside></section>
+<section class="slide" data-id="axes" data-steps="3"><div class="col"><p class="k">Axes</p><h2>Three axes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Longitudinal</strong>Nose to tail</li>
+<li class="big" data-s="2"><strong>Lateral</strong>Wingtip to wingtip</li>
+<li class="big" data-s="3"><strong>Vertical</strong>Straight up and down</li></ul></div><aside class="say" hidden><p>An axis is an imaginary line through the centre of gravity, around which the aircraft rotates. The aircraft may rotate around one, two or all three axes at the same time.</p><p>The longitudinal axis runs lengthwise through the fuselage from the nose to the tail, through the centre of gravity.</p><p>The lateral axis runs from wingtip to wingtip through the centre of gravity.</p><p>The vertical axis runs vertically through the centre of gravity, at right angles to the other axes.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Why three axes?</span><div class="ans" data-s="1"><span>Three <b>dimensions</b></span></div></li>
+<li><span class="q">Centre of gravity?</span><div class="ans" data-s="2"><span>Where the axes <b>meet</b></span></div></li>
+<li><span class="q">Their names?</span><div class="ans" data-s="3"><span>Longitudinal, lateral, <b>vertical</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Why does an aircraft have exactly three axes of motion? It operates in three-dimensional space and needs an axis for each dimension.</p><p>Q2. Where is an aircraft's centre of gravity located? At the intersection of the three axes.</p><p>Q3. What are the three axes called? Longitudinal, lateral and vertical.</p></aside></section>
+<section class="slide" data-id="roll"><div class="col"><p class="k">Movements · 10 min</p><h2>Roll</h2><p class="big">About the <b>longitudinal</b> axis</p></div><aside class="say" hidden><p>Use a model aircraft. Rolling: movement of an aircraft about the longitudinal axis is called roll.</p></aside></section>
+<section class="slide" data-id="pitch"><div class="col"><p class="k">Movements</p><h2>Pitch</h2><p class="big">About the <b>lateral</b> axis</p></div><aside class="say" hidden><p>Pitching: movement of an aircraft about the lateral axis is called pitch.</p></aside></section>
+<section class="slide" data-id="yaw"><div class="col"><p class="k">Movements</p><h2>Yaw</h2><p class="big">About the <b>vertical</b> axis</p></div><aside class="say" hidden><p>Yawing: movement of an aircraft about the vertical axis is called yaw. Show Figure A-1 again, pointing out roll, pitch and yaw.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">What is roll?</span><div class="ans" data-s="1"><span>About the <b>longitudinal</b> axis</span></div></li>
+<li><span class="q">What is pitch?</span><div class="ans" data-s="2"><span>About the <b>lateral</b> axis</span></div></li>
+<li><span class="q">What is yaw?</span><div class="ans" data-s="3"><span>About the <b>vertical</b> axis</span></div></li></ol></div><aside class="say" hidden><p>Q1. What is roll? Movement about the longitudinal axis.</p><p>Q2. What is pitch? Movement about the lateral axis.</p><p>Q3. What is yaw? Movement about the vertical axis.</p></aside></section>
+<section class="slide" data-id="slip" data-steps="2"><div class="col"><p class="k">Discussion · 5 min</p><h2>More than one axis</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Yaw only: it <b>skids</b></li>
+<li class="big" data-s="2">Roll + yaw: a <b>bank</b></li></ul></div><aside class="say" hidden><p>Group discussion. An aircraft can move about one axis at a time, but it does not have to. It can climb or descend using only pitch, but moving about all three axes together is needed for efficient flight. Show Figure A-1.</p><p>With a model aircraft, show that a turn using only yaw makes the aircraft sideslip.</p><p>An aircraft normally banks in a level turn: movement about the longitudinal and vertical axes together.</p></aside></section>
+<section class="slide" data-id="bike"><div class="col"><p class="k">Discussion</p><h2>Like a bicycle</h2><p class="big"><b>Lean</b> into the turn</p></div><aside class="say" hidden><p>Riding a bicycle around a high-speed turn, you yaw to make the turn, but efficient cycling means leaning (rolling) slightly into it. A turn without leaning would be slow and inefficient: the mark of a beginner cyclist.</p></aside></section>
+<section class="slide" data-id="climb"><div class="col"><p class="k">Discussion</p><h2>All three at once</h2><p class="big">A <b>climbing</b> turn</p></div><aside class="say" hidden><p>A climbing or descending turn adds movement about the lateral axis too: roll, yaw and pitch together. Demonstrate a climbing turn with the model.</p><p>Discussion: sit in a circle; one person speaks at a time; you can disagree with ideas, not with people; you may pass. Ask: Can an aircraft turn around one axis at a time? Why? What axial movements are normally used in a level turn? Why? What manoeuvre needs all three axes at once? Why? How does an aircraft bank? Reinforce good answers.</p></aside></section>
+<section class="slide" data-id="brain"><div class="col"><p class="k">Brainstorm · 5 min</p><h2>How could you control it?</h2><p class="big">Think outside the <b>box</b></p></div><aside class="say" hidden><p>Group discussion: brainstorm ways to control yaw, roll and pitch. The usual way is only one of many that have been tried and used successfully over the years. Hint: a space shuttle and a helicopter both use different methods at different times.</p><p>Ask: How might a pilot control the aircraft's movements in flight? How might yaw be controlled? Pitch? Roll? Reinforce good answers; participation confirms the teaching point.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="stars" data-pal="#121a2b,#d9a441,#ff5a4a" data-qs="banner"><ul class="fin-sum"><li>Three axes meet at the <b>centre of gravity</b>.</li><li><b>Roll</b>: longitudinal. <b>Pitch</b>: lateral. <b>Yaw</b>: vertical.</li><li>Efficient turns use more than one axis.</li></ul><p class="fin-close">The names of the axes and movements come from the sea, where ships have pitched, yawed and rolled for thousands of years.</p><p class="fin-note">End of lesson: name each movement and its axis.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const BG='#121a2b',BRASS='#d9a441',BR2='#a8782a',RED='#ff5a4a',GRN='#45d483',BLU='#4aa8ff',WH='#f3f5fa',YEL='#ffd23f',PLANE='#e8ecf3';
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---------- a brass gimbal in a dark museum: a model aircraft turns about its three axes ---------- */
+function hall(){box(lg(0,-90,0,110,'#0c1220','#121a2b','#1a2438'),-140,-90,280,200);const G=g();G.save();G.globalAlpha=.07;G.fillStyle=BRASS;G.beginPath();G.ellipse(12,46,60,8,0,0,TAU);G.fill();G.restore();
+ for(let i=0;i<5;i++){al(.04);fp('#fff',[-90+i*50,-90,-70+i*50,-90,-40+i*50,110,-60+i*50,110]);al(1)}}
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+/* 3D: body axes x forward, y right wing, z up. R = yaw * pitch * roll */
+function rot(p,ro,pi,ya){let [x,y,z]=p;let c=cos(ro),s=sin(ro);[y,z]=[y*c-z*s,y*s+z*c];c=cos(pi);s=sin(pi);[x,z]=[x*c-z*s,x*s+z*c];c=cos(ya);s=sin(ya);[x,y]=[x*c-y*s,x*s+y*c];return[x,y,z]}
+const VIEW={az:-.75,el:.38};
+function proj(p,cx,cy,s){let [x,y,z]=p;let c=cos(VIEW.az),sn=sin(VIEW.az);[x,y]=[x*c-y*sn,x*sn+y*c];c=cos(VIEW.el);sn=sin(VIEW.el);[x,z]=[x*c-z*sn,x*sn+z*c];return[cx+y*s,cy-z*s,x]}
+const F=[[10,0,0],[6,-1.1,1.2],[6,1.1,1.2],[6,1.1,-1],[6,-1.1,-1],[-12,-.4,.6],[-12,.4,.6],[-12,.4,0],[-12,-.4,0]];
+const MODEL=[[[F[0],F[1],F[2]],'#ff6a4a'],[[F[0],F[2],F[3]],'#ff6a4a'],[[F[0],F[3],F[4]],'#ff6a4a'],[[F[0],F[4],F[1]],'#ff6a4a'],
+ [[F[1],F[2],F[6],F[5]],PLANE],[[F[2],F[3],F[7],F[6]],PLANE],[[F[3],F[4],F[8],F[7]],PLANE],[[F[4],F[1],F[5],F[8]],PLANE],
+ [[[3.5,-15,1.2],[3.5,15,1.2],[-.5,15,1.2],[-.5,-15,1.2]],'#f2c230'],[[[-9.5,-5.5,.4],[-9.5,5.5,.4],[-12.5,5.5,.4],[-12.5,-5.5,.4]],'#f2c230'],[[[-9,0,.5],[-12.5,0,.6],[-13,0,5],[-11,0,5]],'#f2c230'],
+ [[[5.2,-.8,1.25],[5.2,.8,1.25],[2.6,.8,1.4],[2.6,-.8,1.4]],'#6fa8ff']];
+function plane3(cx,cy,s,ro=0,pi=0,ya=0){const L=[.3,-.4,.85];const P=MODEL.map(([pts,c])=>{const w=pts.map(p=>rot(p,ro,pi,ya));const q=w.map(p=>proj(p,cx,cy,s));const a=[w[1][0]-w[0][0],w[1][1]-w[0][1],w[1][2]-w[0][2]],b=[w[2][0]-w[0][0],w[2][1]-w[0][1],w[2][2]-w[0][2]];let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];const nl=hypot(...n)||1;const d=abs((n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/nl);return{q,c,z:q.reduce((t,v)=>t+v[2],0)/q.length,sh:.55+.45*d}});
+ P.sort((a,b)=>a.z-b.z);const G=g();P.forEach(({q,c,sh})=>{G.fillStyle=c;G.beginPath();q.forEach((v,i)=>i?G.lineTo(v[0],v[1]):G.moveTo(v[0],v[1]));G.closePath();G.fill();G.fillStyle=`rgba(0,0,0,${(1-sh)*.7})`;G.fill();G.strokeStyle='rgba(10,14,24,.6)';G.lineWidth=.15;G.stroke()})}
+/* an axis line through the centre of gravity, in body direction d */
+function axis(cx,cy,s,d,c,ro,pi,ya,len=20,p=1){const a=rot(d.map(v=>v*len),ro,pi,ya),b=rot(d.map(v=>-v*len),ro,pi,ya);const A=proj(a,cx,cy,s),B=proj(b,cx,cy,s);const G=g();G.save();G.strokeStyle=c;G.lineWidth=.5;G.setLineDash([1.4,.9]);G.shadowColor=c;G.shadowBlur=6;G.beginPath();G.moveTo(mix(cx,B[0],p),mix(cy,B[1],p));G.lineTo(mix(cx,A[0],p),mix(cy,A[1],p));G.stroke();G.restore();if(p>.95)dot(c,A[0],A[1],.9)}
+/* a circular arrow around a body axis, showing rotation */
+function spin(cx,cy,s,d,c,ro,pi,ya,r=7,off=14,ph=0){const u=d[0]?[0,1,0]:[1,0,0],v=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]];const pts=[];for(let i=0;i<=30;i++){const t=ph+i/30*PI*1.5,p=[0,1,2].map(k=>d[k]*off+u[k]*cos(t)*r+v[k]*sin(t)*r);pts.push(proj(rot(p,ro,pi,ya),cx,cy,s))}
+ const G=g();G.save();G.strokeStyle=c;G.lineWidth=.6;G.shadowColor=c;G.shadowBlur=6;G.beginPath();pts.forEach((q,i)=>i?G.lineTo(q[0],q[1]):G.moveTo(q[0],q[1]));G.stroke();const e=pts[30],f=pts[27],a=atan2(e[1]-f[1],e[0]-f[0]);fp(c,[e[0]+cos(a)*1.4,e[1]+sin(a)*1.4,e[0]+cos(a+2.4)*1.6,e[1]+sin(a+2.4)*1.6,e[0]+cos(a-2.4)*1.6,e[1]+sin(a-2.4)*1.6]);G.restore()}
+/* the gimbal: three brass rings */
+function ring(cx,cy,s,R,n,ro,pi,ya,c=BRASS,w=.9){const pts=[];for(let i=0;i<=48;i++){const t=i/48*TAU;let p=n==='x'?[0,cos(t)*R,sin(t)*R]:n==='y'?[cos(t)*R,0,sin(t)*R]:[cos(t)*R,sin(t)*R,0];pts.push(proj(rot(p,ro,pi,ya),cx,cy,s))}const G=g();G.strokeStyle=c;G.lineWidth=w;G.beginPath();pts.forEach((q,i)=>i?G.lineTo(q[0],q[1]):G.moveTo(q[0],q[1]));G.stroke()}
+function stand(cx,cy,s,R){box(BR2,cx-1,cy+R*s*.9,2,12);fp(BR2,[cx-10,cy+R*s*.9+12,cx+10,cy+R*s*.9+12,cx+13,cy+R*s*.9+15,cx-13,cy+R*s*.9+15])}
+function word(s,x,y,z,c=WH,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+const AX={lon:[[1,0,0],RED,'LONGITUDINAL'],lat:[[0,1,0],GRN,'LATERAL'],ver:[[0,0,1],BLU,'VERTICAL']};
+const S={
+ title:{m:'mus',z:1.25,d(){const t=W.T,ro=sin(t*.7)*.5,pi=sin(t*.5)*.3,ya=t*.25;stand(12,6,1,24);ring(12,6,1,24,'z',0,0,ya*.0);ring(12,6,1,21,'x',ro,0,0);ring(12,6,1,18,'y',ro,pi,0);plane3(12,6,1,ro,pi,ya*.0+sin(t*.4)*.4)}},
+ rev:{m:'mus',z:1.25,d(){plane3(12,8,1.15,0,0,0);const A=[[GRN,12,0,12,-16,'LIFT',18,-14],[YEL,12,14,12,30,'WEIGHT',20,28],[BLU,26,0,40,-6,'THRUST',38,-10],[RED,-2,14,-16,20,'DRAG',-14,26]];A.forEach(([c,x1,y1,x2,y2,s,tx,ty],i)=>{const p=pr(.6,.3+i*.3);if(p<=0)return;line(c,.8,x1,y1,mix(x1,x2,p),mix(y1,y2,p));word(s,tx,ty,2.6,c,p)})}},
+ why:{m:'mus',z:1.25,d(){const t=W.T;plane3(12,8,1.2,sin(t*.8)*.4,sin(t*.6)*.2,sin(t*.5)*.3)}},
+ dims:{m:'mus',z:1.25,d(){/* three-dimensional space: three directions, three ways to turn */const st=W.ST;plane3(12,8,1,0,0,0);[['lon',0],['lat',1],['ver',2]].forEach(([k,i])=>{if(st>i){const [d,c]=AX[k];axis(12,8,1,d,c,0,0,0,22,stp(i,1))}});word('3 D',-12,-20,5,YEL,pr(.6,.3))}},
+ cg:{m:'mus',z:1.25,d(){/* everything turns about the centre of gravity, where the axes meet */const t=W.T,ro=sin(t*.8)*.35,pi=sin(t*.6)*.2,ya=sin(t*.5)*.3;plane3(12,8,1.15,ro,pi,ya);Object.values(AX).forEach(([d,c])=>axis(12,8,1.15,d,c,ro,pi,ya,20,1));
+  const k=.6+.4*sin(t*3);dot(YEL,12,8,1.8*k+.6);dot(BG,12,8,.6);line(YEL,.4,12,8,26,-14);word('CENTRE OF GRAVITY',26,-17,2.6,YEL,pr(.6,.4))}},
+ axes:{m:'mus',z:1.25,d(){/* the three axes, one at a time */const st=W.ST;plane3(12,8,1.15,0,0,0);[['lon',0,[34,18]],['lat',1,[-14,-6]],['ver',2,[16,-24]]].forEach(([k,i,[tx,ty]])=>{if(st>i){const [d,c,nm]=AX[k],p=stp(i,1);axis(12,8,1.15,d,c,0,0,0,24,p);word(nm,tx,ty,2.8,c,p)}})}},
+ roll:{m:'mus',z:1.25,d(){const ro=sin(W.T*.9)*.8;const [d,c]=AX.lon;axis(12,8,1.2,d,c,0,0,0,24);plane3(12,8,1.2,ro,0,0);spin(12,8,1.2,d,c,0,0,0,7,13,W.T*.5);word('ROLL',12,34,4.4,c,pr(.5,.2))}},
+ pitch:{m:'mus',z:1.25,d(){const pi=sin(W.T*.9)*.5;const [d,c]=AX.lat;axis(12,8,1.2,d,c,0,0,0,24);plane3(12,8,1.2,0,pi,0);spin(12,8,1.2,d,c,0,0,0,6,18,W.T*.5);word('PITCH',12,34,4.4,c,pr(.5,.2))}},
+ yaw:{m:'mus',z:1.25,d(){const ya=sin(W.T*.9)*.6;const [d,c]=AX.ver;axis(12,8,1.2,d,c,0,0,0,18);plane3(12,8,1.2,0,0,ya);spin(12,8,1.2,d,c,0,0,0,8,12,W.T*.5);word('YAW',12,34,4.4,c,pr(.5,.2))}},
+ chk1:{m:'mus',z:1.25,d(){const t=W.T;plane3(12,8,1.1,sin(t*.7)*.3,0,sin(t*.5)*.3);['WHY THREE?','WHERE IS THE CG?','THEIR NAMES?'].forEach((s,i)=>{if(W.ST>i)pill(s,12,[-20,32,38][i],{bg:[YEL,RED,BLU][i],z:2.8})})}},
+ chk2:{m:'mus',z:1.25,d(){const t=W.T,k=floor(t/2.5)%3;plane3(12,8,1.15,k===0?sin(t*2)*.6:0,k===1?sin(t*2)*.4:0,k===2?sin(t*2)*.5:0);['ROLL?','PITCH?','YAW?'].forEach((s,i)=>{if(W.ST>i)pill(s,[-8,12,32][i],34,{bg:[RED,GRN,BLU][i],z:3})})}},
+ slip:{m:'mus',z:1.25,d(){/* yaw only: the aircraft skids sideways. Roll and yaw together: a proper banked turn */const st=W.ST,t=W.T;
+  if(st<2){const ya=sin(t*.8)*.5;plane3(12,6,1.1,0,0,ya);const A=proj([18,0,0],12,6,1.1),B=proj(rot([18,0,0],0,0,ya),12,6,1.1);line(WH,.5,12,6,B[0],B[1]);if(st>=1){line(YEL,.7,12,6,A[0],A[1]);word('SIDESLIP',12,30,3.4,YEL,stp(0))}else word('YAW ONLY',12,30,3.4,BLU,pr(.5,.3))}
+  else{const ro=.55+sin(t*.8)*.1,ya=t*.4%TAU;plane3(12,6,1.1,ro,0,sin(t*.4)*.5);word('BANK: ROLL + YAW',12,30,3.4,GRN,stp(1))}}},
+ bike:{m:'mus',z:1.25,d(){/* a cyclist leans into a fast turn: the same idea */const lean=sin(W.T*.8)*.35,G=g();G.save();G.translate(12,24);G.rotate(lean);G.strokeStyle=WH;G.lineWidth=.8;G.beginPath();G.arc(-8,0,5,0,TAU);G.stroke();G.beginPath();G.arc(8,0,5,0,TAU);G.stroke();line(BRASS,.8,-8,0,-2,-9,6,-9,8,0);line(BRASS,.8,-2,-9,0,0,-8,0);line(BRASS,.8,6,-9,5,-12,8,-12);dot(WH,-1,-16,2.2);line(WH,1.2,-1,-14,1,-9);line(WH,1,1,-12,6,-11);G.restore();word('LEAN INTO THE TURN',12,38,3,YEL,pr(.6,.4))}},
+ climb:{m:'mus',z:1.25,d(){/* a climbing turn: roll, yaw and pitch all at once */const t=W.T*.6;for(let i=0;i<40;i++){const u=t-i*.08,px=12+cos(u)*20,py=20-((u*4)%60+60)%60*0+sin(u)*6-(i*0);al(.6*(1-i/40));dot(YEL,12+cos(u)*18,14+sin(u)*7+i*.35,.6);al(1)}
+  const x=12+cos(t)*18,y=14+sin(t)*7;plane3(x,y,.85,.5,.25,t+PI/2);Object.values(AX).forEach(([d,c],i)=>pill(['ROLL','PITCH','YAW'][i],-10+i*22,-22,{bg:c,z:2.4}));word('CLIMBING TURN',12,40,3,WH,pr(.6,.4))}},
+ talk:{m:'mus',z:1.25,d(){/* group discussion: sit in a circle around the model */const t=W.T;plane3(12,6,.8,sin(t*.7)*.4,sin(t*.5)*.2,t*.3);for(let i=0;i<8;i++){const a=i/8*TAU+.2,x=12+cos(a)*28,y=10+sin(a)*16;person(x,y,1.1,['#ff8a65','#ffd23f','#45d483','#4aa8ff'][i%4]);if((floor(t*.7)%8)===i){pill('?',x,y-8,{bg:YEL,z:2.6})}}}},
+ brain:{m:'mus',z:1.25,d(){/* brainstorm: how else could you turn an aircraft? */const t=W.T;plane3(12,8,1,sin(t*.6)*.3,0,sin(t*.4)*.3);const I=['CONTROL SURFACES?','THRUSTERS?','ROTORS?','SHIFT THE WEIGHT?'];I.forEach((s,i)=>{const p=pr(.6,.4+i*.5);if(p<=0)return;const a=i/4*TAU-.6,x=12+cos(a)*26,y=8+sin(a)*20;al(p);pill(s,x,y,{bg:[RED,BLU,GRN,YEL][i],z:2.8});al(1)})}},
+ end:{m:'musdk',z:1.2,d(){/* the words come from the sea: a ship pitches and rolls */const t=W.T;for(let i=0;i<3;i++){const G=g();G.strokeStyle=['#2b6ea8','#3a86c8','#5aa2e0'][i];G.lineWidth=1.2;G.beginPath();for(let x=-30;x<=60;x+=2)G.lineTo(x,22+i*4+sin(x*.15+t*1.5+i)*1.6);G.stroke()}
+  const G=g();G.save();G.translate(12,18+sin(t*1.5)*1);G.rotate(sin(t*1.1)*.12);fp('#7a4a22',[-16,0,16,0,12,6,-12,6]);box('#d9a441',-.5,-22,1,22);fp('#f3f5fa',[0,-21,12,-4,0,-4]);fp('#e6e8ee',[-1,-19,-11,-5,-1,-5]);G.restore()}}
+};
+const FIT={title:[1.15,12,8],rev:[1,12,8],why:[1.3,12,8],dims:[1.05,12,8],cg:[1.1,12,8],axes:[1,12,6],roll:[1.1,12,10],pitch:[1.1,12,10],yaw:[1.1,12,10],chk1:[1,12,10],chk2:[1.05,12,12],slip:[1.2,12,10],bike:[1.4,12,14],climb:[1,12,10],talk:[1,12,10],brain:[1,12,8],end:[1.3,12,12]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){hall();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{mus:{sky:['#0c1220','#121a2b','#1a2438'],hill:['#1a2438','#1a2438'],ground:['#121a2b','#121a2b'],deco:'#1a2438',dk:1},musdk:{sky:['#0c1220','#121a2b','#1a2438'],hill:['#1a2438','#1a2438'],ground:['#121a2b','#121a2b'],deco:'#1a2438',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
