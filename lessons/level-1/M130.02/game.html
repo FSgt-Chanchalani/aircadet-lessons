@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.02 Review Game: Describe the Main Components of an Airplane</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M130.02, describe the main components of an airplane. Each team builds its own plastic model airplane: every right answer snaps the next part off the sprue and onto the model, from fuselage to propeller, with a tap-the-part challenge on a top-view model.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a patient hobby-shop model builder: calm, careful, delighted when parts click together.
+   IDEA: the lesson's model kit. Each team builds its own model airplane; every question is a part.
+   PICTURE: a cream instruction sheet; a grey sprue holds the parts. A right answer flies the next part off the sprue into place (fuselage, wing, fin, stabilizer, main gear, nose gear, cowling, propeller) with a numbered step circle; a wrong one flashes WRONG PART. Eight parts read MODEL COMPLETE and the propeller spins. A challenge has the team tap the named part (aileron, flap, elevator, wing tip, leading edge, stabilizer) on a top-view model against the clock.
+   COLOUR and TYPE: cream paper, black line art, yellow or blue plastic, grey gear, red cowling. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the models on the right; on a phone they sit between them. */
+:root{--bg:#fbf8f1;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M130.02 · Review game</p>
+ <h1>Describe the Main Components of an Airplane</h1>
+ <p>Your team builds its own model airplane. Each question is a part: a right answer <b>snaps the next part into place</b>; a wrong one is the wrong part. Eight parts finish the model. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the kit</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New kit</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1b1d22',ORA='#d8432c',TEAL='#2a5bd7',RED='#d8432c',YEL='#f2c230',INK='#1b1d22';
+const sections=[
+ {name:'Fuselage',k:4,questions:[
+  ['Which of these is NOT an aircraft?',['A car','A hot air balloon','A hang-glider'],'An aircraft is a device used or intended to be used for flight in the air.',0,'f1'],
+  ['An airplane gets its lift from…',['Wings that stay fixed','Spinning rotors','Hot air'],'An airplane is power-driven, heavier than air, with lift from fixed wings.',0,'f2'],
+  ['The body of the aircraft is the…',['Fuselage','Empennage','Cowling'],'The fuselage carries the crew, passengers and cargo.',0,'f3'],
+  ['Where do the pilot and crew operate the aircraft?',['The cockpit','The empennage','The nacelle'],'The cockpit (crew flight deck) is part of the fuselage.',0,'f4'],
+  ['Which is one of the five main components?',['Landing gear','Seat belts','Radio'],'Fuselage, wings, empennage, landing gear and propulsion system.',0,'f5']]},
+ {name:'Wings and tail',k:4,questions:[
+  ['The main job of the wings is to…',['Produce lift','Carry the cargo','Cool the engine'],'The wings support the aircraft in flight by producing lift.',0,'w1'],
+  ['Where the wing meets the fuselage is the…',['Wing root','Wing tip','Trailing edge'],'Wing root: where the wing meets the fuselage.',0,'w2'],
+  ['The front edge of the wing is the…',['Leading edge','Trailing edge','Wing tip'],'Leading edge: the front edge, root to tip.',0,'w3'],
+  ['Ailerons control…',['Roll','Pitch','Yaw'],'The ailerons move opposite ways and control roll.',0,'w4'],
+  ['Flaps are used for…',['Slower, controlled takeoff and landing','Steering on the ground','Rolling the aircraft'],'Flaps give more controlled flight at slower airspeeds.',0,'w5'],
+  ['The elevator controls…',['Pitch: nose up and down','Yaw: side to side','Roll: banking'],'The elevator, moved by the control column, controls pitch.',0,'w6'],
+  ['The rudder is moved by the…',['Rudder pedals','Control column','Flap lever'],'The rudder pedals move the rudder, which controls yaw.',0,'w7'],
+  ['Which tail parts do NOT move?',['The stabilizers','The elevator and rudder','All of them move'],'The horizontal and vertical stabilizers do not move.',0,'w8']]},
+ {name:'Gear and propulsion',k:4,questions:[
+  ['Landing gear that folds into the wings or fuselage is…',['Retractable','Fixed','Tricycle'],'Retractable gear folds up; fixed gear stays in place.',0,'g1'],
+  ['A wheel under the nose is the ___ configuration.',['Tricycle','Tail dragger','Conventional'],'Nose wheel, also called tricycle.',0,'g2'],
+  ['A tail dragger has its extra wheel under the…',['Tail','Nose','Wing tip'],'Tail wheel: conventional, or tail dragger.',0,'g3'],
+  ['A jet engine that turns a propeller is a…',['Turboprop','Piston engine','Glider'],'A jet used to power a propeller is a turboprop.',0,'g4'],
+  ['The cowling, or nacelle, is like a car\u2019s…',['Hood','Tires','Steering wheel'],'It encloses the engine, streamlines the airplane and cools the engine.',0,'g5']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each part to its group.',pairs:[['Cockpit','Fuselage'],['Aileron','Wings'],['Rudder','Empennage'],['Nose wheel','Landing gear'],['Cowling','Propulsion system']].sort(()=>random()-.5).slice(0,4),why:'The five main components.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Part of the empennage? True or false. Go fast.',items:[['Rudder',true],['Aileron',false],['Elevator',true],['Vertical stabilizer',true],['Flap',false],['Horizontal stabilizer',true],['Cowling',false]],secs:25,why:'The empennage: horizontal stabilizer, elevator, vertical stabilizer and rudder.'})}];
+/* real-time challenge: tap the named part on the model */
+const TP={AILERON:(x,y)=>x>-1&&x<2.4&&abs(y)>20.5&&abs(y)<30,FLAP:(x,y)=>x>-1&&x<2.4&&abs(y)>2.6&&abs(y)<18.5,ELEVATOR:(x,y)=>x>-24.5&&x<-21&&abs(y)<9.5,'HORIZONTAL STABILIZER':(x,y)=>x>-21&&x<-16.6&&abs(y)>1&&abs(y)<9.5,'WING TIP':(x,y)=>x>2&&x<8.5&&abs(y)>25&&abs(y)<31,'LEADING EDGE':(x,y)=>x>5.6&&x<9&&abs(y)>2.6&&abs(y)<30};
+sections[1].rounds.push({type:'custom',make:()=>{const names=Object.keys(TP).sort(()=>random()-.5).slice(0,4);let tm;return{q:'Tap the part I name on the model. Four parts, 15 seconds.',why:'Ailerons and flaps are on the trailing edge; the elevator is hinged to the horizontal stabilizer.',answer:names.join(', '),stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const t=document.createElement('p');t.style.cssText='margin:0;text-align:center;font:800 20px Barlow Condensed,sans-serif';const c=document.createElement('canvas');c.width=480;c.height=300;const big=innerWidth>1100&&innerHeight>700;c.style.cssText=(big?'width:288px;height:180px;':'width:192px;height:120px;')+'max-width:100%;justify-self:center;background:#fbf8f1;border:2px solid #1b1d22;cursor:crosshair;touch-action:manipulation';
+  let left=15,n=0,fin=0;const head=()=>{t.textContent='TAP: '+(names[n]||'')+'  \u00b7  '+left+'s'};head();const K=4.6,CX=250,CY=150,x=c.getContext('2d');
+  const P=(col,a)=>{x.fillStyle=col;x.beginPath();x.moveTo(CX+a[0]*K,CY+a[1]*K);for(let i=2;i<a.length;i+=2)x.lineTo(CX+a[i]*K,CY+a[i+1]*K);x.closePath();x.fill();x.strokeStyle='#1b1d22';x.lineWidth=2;x.stroke()};
+  const draw=(hit)=>{x.fillStyle='#fbf8f1';x.fillRect(0,0,480,300);P('#f2c230',[0,-2.4,8,-2.4,8,-30,0,-30]);P('#f2c230',[0,2.4,8,2.4,8,30,0,30]);for(const sg of[-1,1]){P('#f2c230',[-.4,sg*21,2,sg*21,2,sg*29.4,-.4,sg*29.4]);P('#f2c230',[-.4,sg*3,2,sg*3,2,sg*18,-.4,sg*18]);P('#f2c230',[-21,sg*1,-17,sg*1,-17,sg*9,-21,sg*9])}P('#f2c230',[-24,-9,-21,-9,-21,9,-24,9]);P('#f2c230',[-24,-1.2,10,-2.6,16,-2.2,19,-1,19,1,16,2.2,10,2.6,-24,1.2]);P('#d8432c',[19,-1.8,21.5,-1.2,21.5,1.2,19,1.8]);
+   if(hit){x.fillStyle=hit[2]?'rgba(42,157,111,.8)':'rgba(216,67,44,.8)';x.beginPath();x.arc(hit[0],hit[1],10,0,6.3);x.fill()}};draw();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/names.length,msg)};
+  c.onclick=e=>{if(fin)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*480/r.width,py=(e.clientY-r.top)*300/r.height,lx=(px-CX)/K,ly=(py-CY)/K,ok=TP[names[n]](lx,ly);draw([px,py,ok]);if(ok){n++;if(n===names.length)end(true,'all four found');else head()}else end(false,'that was not the '+names[n].toLowerCase())};
+  box.replaceChildren(t,c);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}});
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' parts',scoreName:'Parts',teamNames:['Yellow kit','Blue kit'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* side view parts in build order, each with where it flies in from */
+const PARTS=[['FUSELAGE',[-18,-1.5,-6,-4.6,8,-4.6,14,-3,14,2.8,8,3.2,-18,1],0,-14],['WING',[-5,-6.6,10,-6.6,10.8,-5.6,-5,-5.4],0,-16],['FIN',[-24,-10,-20,-10,-15,-1.4,-19,-1.4],-10,-14],['STABILIZER',[-25,-.7,-15,-.7,-15,.7,-25,.7],-12,8],['MAIN GEAR',[1,3,3,3,5,8.5,3.6,8.5],0,12],['NOSE GEAR',[11.4,2.8,12.6,2.8,12.6,8,11.4,8],4,12],['COWLING',[14,-3,19,-2.2,21,0,19,2.2,14,2.8],12,0],['PROPELLER',[21,-6,21.8,-6,21.8,6,21,6],14,-8]];
+function P2(c,a,lw){g.fillStyle=c;g.beginPath();g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill();g.strokeStyle='#1b1d22';g.lineWidth=lw;g.stroke()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#fbf8f1';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.6));const act=n===2&&G.cur===i&&G.phase==='q',Pp=pos[i],col=i?'#5b8de8':'#f2c230',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#fffdf8';g.fillRect(x0,y0,W,H);
+   /* a grey sprue at the left, parts leave it as they are built */const s=min(W/62,H/30),cx=x0+W*.56,cy=y0+H*.56+(full?sin(T*2)*H*.03:0);g.strokeStyle='#9aa0a8';g.lineWidth=3;g.strokeRect(x0+W*.04,y0+H*.28,W*.14,H*.6);g.beginPath();g.moveTo(x0+W*.11,y0+H*.28);g.lineTo(x0+W*.11,y0+H*.88);g.stroke();
+   for(let k=N-1;k>=0;k--){const p=clamp(Pp-k);const [nm,a,ox,oy]=PARTS[k];if(p<=0){g.fillStyle=k<5?col:'#9aa0a8';g.globalAlpha=.6;g.fillRect(x0+W*(.055+(k%2)*.065),y0+H*(.32+floor(k/2)*.13),W*.045,H*.07);g.globalAlpha=1;continue}
+    const e=p*p*(3-2*p);g.save();g.translate(cx+ox*s*3*(1-e),cy+oy*s*2*(1-e));g.scale(s,s);const c=k>=4&&k<6?'#9aa0a8':k===6?'#d8432c':k===7?'#1b1d22':col;
+    if(k===7&&full){const sn=sin(T*30);P2(c,[21,-6*sn,21.8,-6*sn,21.8,6*sn,21,6*sn],.3)}else P2(c,a,.35);if(k===0){g.fillStyle='#8fb4e8';g.fillRect(1,-3.8,2.6,1.6);g.fillRect(4.4,-3.8,2.6,1.6)}if(k===4){g.fillStyle='#1b1d22';g.beginPath();g.arc(4.3,9.6,1.6,0,TAU);g.fill()}if(k===5){g.fillStyle='#1b1d22';g.beginPath();g.arc(12,9,1.2,0,TAU);g.fill()}g.restore()}
+   const ls=max(12,min(17,H*.07));
+   if(f&&f.ok&&age<1.4&&tgt>=1){const k=min(N,floor(tgt+.001))-1;g.globalAlpha=min(1,(1.4-age)*2);g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#1b1d22';g.beginPath();g.arc(x0+W*.86,y0+H*.3,ls*.8,0,TAU);g.fill();g.fillStyle='#fff';g.fillText(String(k+1),x0+W*.86,y0+H*.3);g.fillStyle='#1b1d22';g.fillText(PARTS[k][0],x0+W*.86,y0+H*.3+ls*1.5);g.globalAlpha=1}
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('WRONG PART').width;g.fillStyle='#d8432c';g.fillRect(cx-tw/2-10,y0+H*.2-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('WRONG PART',cx,y0+H*.2);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.09),s2='MODEL COMPLETE';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#2a9d6f';g.fillRect(cx-tw/2-10,y0+H*.18-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText(s2,cx,y0+H*.18)}
+   g.restore();g.strokeStyle=act?'#1b1d22':'rgba(27,29,34,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your kit').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' PARTS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?'#d8432c':'#1b1d22';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#1b1d22';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#f2c230';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
