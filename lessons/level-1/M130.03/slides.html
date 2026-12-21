@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.03 Construct a Model Airplane</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M130.03, construct a model airplane. A giant green cutting mat seen from above: the paper template's own pieces are cut out, glued in layers into a fuselage, given wings, a tail, a thumbtack propeller and binder clip landing gear, then coloured with markers.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a relaxed craft-table helper: one job at a time, shows it, then lets you do it.
+   IDEA: the whole lesson happens on one giant cutting mat. The camera slides, turns and zooms over the mat from job to job, and the guide's own template pieces (1F to 12P) become the airplane.
+   PICTURE: green mat with white grid; white paper pieces with ink outlines, pink scissors, a purple glue stick, a yellow thumbtack, a black binder clip, markers. The model is drawn in 3D from the template's real shapes.
+   COLOUR and TYPE: mat green, paper white, ink, hot pink for the key words, marker yellow and blue. Barlow 800 headings, monospace part codes like the ones printed on the template.
+   LAYOUT: words on a white paper sheet with a dashed cut line, left; the mat right. A yellow ruler along the bottom is the navigation. On a phone the sheet is under the picture. */
+:root{--mat:#17695b;--ink:#1d2b33;--acc:#c9135e;--pap:#fffdf6}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mat);color:var(--ink);font:400 18px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:2.6vw;top:5vh;width:35vw;max-height:80vh;background:var(--pap);padding:clamp(20px,4.4vh,46px) clamp(20px,2.6vw,48px);transform:translateX(-42vw) rotate(-3deg);transition:transform .25s}
+.slide.on .col{transform:none;transition:transform .8s .35s cubic-bezier(.2,.9,.3,1)}
+.col::before{content:"";position:absolute;inset:9px;border:2px dashed #9fb0b4;pointer-events:none}
+.col::after{content:"\2702";position:absolute;left:22%;top:-2px;font:26px/24px "DejaVu Sans","Segoe UI Symbol",sans-serif;color:var(--acc);background:var(--pap);padding:0 3px;height:22px;overflow:hidden}
+.k{margin:0 0 .9em;font:700 clamp(12px,1.05vw,17px)/1 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#17695b}
+h1,h2{font-family:Barlow,sans-serif;font-weight:800;line-height:1;margin:0 0 .4em;letter-spacing:-.015em;text-wrap:balance}
+/*LT*/h1.lt{font-size:clamp(32px,min(4.3vw,7.6vh),74px);line-height:1.02}
+.col p{margin:.25em 0;text-wrap:pretty}.col p.s{font-size:clamp(14px,min(1.2vw,2.2vh),19px);margin-top:1.6em;color:#4c5c63}
+b{font-weight:700}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.6vh,18px);counter-reset:n}
+.ls li{position:relative;padding-left:1.75em;opacity:.28;transition:opacity .35s;counter-increment:n}.ls li.in{opacity:1}
+.ls li::before{content:counter(n);position:absolute;left:0;top:.06em;width:1.2em;height:1.2em;display:grid;place-items:center;background:#dfe6e2;font:700 .8em/1 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.ls li.in::before{background:#ffcf33}
+.qc{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,2vh,20px)}
+.qc li+li{border-top:2px dashed #c6d0d0;padding-top:clamp(10px,2vh,20px)}
+.qc .q{display:block;font-weight:700;line-height:1.15}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p b,.col li b,.qc .ans b{color:var(--acc);font-size:1.08em}
+#nav{position:fixed;left:2.6vw;right:2.6vw;bottom:4vh;height:clamp(24px,4.4vh,40px);background:#ffcf33;display:flex;z-index:5;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#nav button{appearance:none;flex:1;border:0;padding:0;margin:0;cursor:pointer;color:var(--ink);font:700 clamp(10px,1vw,15px)/1 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
+ background:linear-gradient(var(--ink),var(--ink)) 0 0/2px 46% no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#1d2b3399 calc(20% - 1px) 20%) 0 0/100% 24% no-repeat}
+#nav button.done{background-color:#ffe48a}#nav button.cur{background-color:var(--acc);color:#fff}
+#nav button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+body.fin-on .col{display:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:3vw;right:3vw;width:auto;top:52vh;max-height:40vh;padding:22px 24px;transform:translateY(60vh)}
+ .slide .ls{gap:6px}#nav{height:22px;bottom:1.6vh}#nav button{font-size:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.col,.slide.on .col{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M130.03 / 60 min</p><h1 class="lt">Construct a Model Airplane</h1><p class="big">Twelve part numbers, <b>one airplane</b></p><p class="s">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Construct a Model Airplane.</p><p>By the end of this lesson you will have constructed a model airplane.</p><p>Show the completed model you made before class.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Build it to know it</h2><p class="big">You learned the parts. Now <b>prove it</b></p></div><aside class="say" hidden><p>You have learned to identify the components of an airplane. That knowledge will be useful during familiarization flights, hangar visits and other aviation activities.</p><p>Building a model is a way to confirm what you know about airplane components.</p></aside></section>
+<section class="slide" data-id="review" data-steps="5"><div class="col"><p class="k">Review / EO M130.02</p><h2>Name the five parts</h2><ul class="ls"><li class="big" data-s="1">Fuselage</li><li class="big" data-s="2">Wings</li><li class="big" data-s="3">Empennage</li><li class="big" data-s="4">Landing gear</li><li class="big" data-s="5">Propulsion system</li></ul></div><aside class="say" hidden><p>Point to each part before you reveal its name, and let cadets call it out.</p><p>Fuselage: the body. Wings: produce lift. Empennage: the whole tail section. Landing gear: supports the aircraft on the ground. Propulsion system: on this model, the propeller.</p></aside></section>
+
+<section class="slide" data-id="kit"><div class="col"><p class="k">Get ready / 3 min</p><h2>Check your kit</h2><p class="big">Share the <b>glue</b> and the <b>markers</b></p></div><aside class="say" hidden><p>Hand out the instruction sheet (Attachment A) and the paper model template (Attachment B).</p><p>Each cadet needs: one paper model template, one instruction sheet, one thumbtack, one 1-inch binder clip and one pair of scissors. Two cadets share one glue stick. Everyone shares the markers.</p></aside></section>
+<section class="slide" data-id="safe"><div class="col"><p class="k">Safety</p><h2>Take care</h2><p class="big">Thumbtacks, scissors <b>and</b> glue</p></div><aside class="say" hidden><p>Care should be taken when handling the thumbtacks, scissors, and glue.</p></aside></section>
+<section class="slide" data-id="nofly" data-steps="2"><div class="col"><p class="k">Good to know</p><h2>Not built to fly</h2><ul class="ls"><li class="big" data-s="1">Too <b>heavy</b></li><li class="big" data-s="2">No time for glue to <b>dry</b></li></ul></div><aside class="say" hidden><p>The purpose of this model is to show the major components from EO M130.02, not to build a flying model.</p><p>With the propeller and landing gear attached, this model will be too heavy to fly.</p><p>The assembly time in this lesson does not allow enough drying time to make a model that can fly.</p></aside></section>
+
+<section class="slide" data-id="cut" data-steps="2"><div class="col"><p class="k">Step 1 / 10 min</p><h2>Cut out the pieces</h2><ul class="ls"><li class="big" data-s="1">Cut out <b>all</b> of them</li><li class="big" data-s="2">Keep <b>yours</b> together</li></ul></div><aside class="say" hidden><p>Cut out all the airplane pieces.</p><p>Be careful not to mix your pieces with others around you.</p><p>Instructors: walk around, help, and ask cadets to identify parts of the airplane as they cut.</p></aside></section>
+<section class="slide" data-id="fus" data-steps="3"><div class="col"><p class="k">Step 2 / 12 min</p><h2>Stack the fuselage</h2><ul class="ls"><li class="big" data-s="1">Start with <b>1F</b></li><li class="big" data-s="2">Add <b>2</b> to <b>7</b>, both sides</li><li class="big" data-s="3">Line up the <b>edges</b></li></ul></div><aside class="say" hidden><p>Glue pieces 1F through 7R and 7L to build up the fuselage layers. 1F is the middle layer. The L pieces go on the left side and the R pieces go on the right side.</p><p>Carefully align the parts. The arrows all point to the nose.</p><p>Do not glue the wing tabs (on 5L and 5R) or the tail tabs (on 3L and 3R) yet.</p></aside></section>
+<section class="slide" data-id="glue" data-steps="2"><div class="col"><p class="k">Step 2</p><h2>Glue it all</h2><ul class="ls"><li class="big" data-s="1">Cover the <b>whole</b> smaller piece</li><li class="big" data-s="2">Then press it on</li></ul></div><aside class="say" hidden><p>Ensure that the entire contacting surface of a smaller piece being fastened to a larger one is completely covered with glue.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Which piece is in the middle?</span><div class="ans" data-s="1"><span><b>1F</b></span></div></li>
+<li><span class="q">Where does the glue go?</span><div class="ans" data-s="2"><span>All over the <b>smaller</b> piece</span></div></li>
+<li><span class="q">Will this model fly?</span><div class="ans" data-s="3"><span>No, it is too <b>heavy</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Which piece is in the middle of the fuselage? 1F.</p><p>Q2. Where does the glue go? On the entire contacting surface of the smaller piece.</p><p>Q3. Will this model fly? No. With the propeller and landing gear attached it is too heavy.</p></aside></section>
+
+<section class="slide" data-id="wing" data-steps="3"><div class="col"><p class="k">Step 3 / 8 min</p><h2>Layer the wings</h2><ul class="ls"><li class="big" data-s="1"><b>9M</b> under <b>8W</b></li><li class="big" data-s="2"><b>10B</b> under <b>9M</b></li><li class="big" data-s="3">Match the <b>centrelines</b></li></ul></div><aside class="say" hidden><p>Glue 9M to the bottom of wing part 8W.</p><p>Glue 10B to the bottom of 9M.</p><p>Make sure the wing parts are aligned along the centreline.</p></aside></section>
+<section class="slide" data-id="edge" data-steps="2"><div class="col"><p class="k">Step 3</p><h2>Which way is front?</h2><ul class="ls"><li class="big" data-s="1"><b>Leading</b> edge: front</li><li class="big" data-s="2"><b>Trailing</b> edge: back</li></ul></div><aside class="say" hidden><p>Before gluing the wings on, have every cadet point to the leading edge and the trailing edge.</p><p>The arrow on the wing points to the leading edge. It faces the nose. The ailerons and flaps are drawn on the trailing edge.</p><p>Check that the wings are attached facing the correct direction.</p></aside></section>
+<section class="slide" data-id="fit" data-steps="3"><div class="col"><p class="k">Step 3</p><h2>Attach the wings</h2><ul class="ls"><li class="big" data-s="1">Fold down the <b>wing tabs</b></li><li class="big" data-s="2">Glue the tabs</li><li class="big" data-s="3">Press the wings on</li></ul></div><aside class="say" hidden><p>Fold down the wing tabs on the fuselage.</p><p>Apply glue to them.</p><p>Fasten the wing assembly to the fuselage.</p></aside></section>
+<section class="slide" data-id="tail" data-steps="3"><div class="col"><p class="k">Step 4 / 4 min</p><h2>Attach the tail</h2><ul class="ls"><li class="big" data-s="1">Fold down the <b>tail tabs</b></li><li class="big" data-s="2">Glue the tabs</li><li class="big" data-s="3">Press on <b>11S</b></li></ul></div><aside class="say" hidden><p>Fold down the tail tabs on the fuselage.</p><p>Apply glue to them.</p><p>Fasten the horizontal stabilizer, 11S, to the fuselage. Ask: which moving part is drawn on 11S? The elevator.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Top layer of the wings?</span><div class="ans" data-s="1"><span><b>8W</b></span></div></li>
+<li><span class="q">Which edge faces the nose?</span><div class="ans" data-s="2"><span>The <b>leading</b> edge</span></div></li>
+<li><span class="q">What is 11S?</span><div class="ans" data-s="3"><span>Horizontal <b>stabilizer</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Which piece is the top layer of the wings? 8W. 9M goes under it, then 10B.</p><p>Q2. Which edge of the wing faces the nose? The leading edge.</p><p>Q3. What is piece 11S? The horizontal stabilizer.</p></aside></section>
+
+<section class="slide" data-id="prop" data-steps="2"><div class="col"><p class="k">Step 5 / 2 min</p><h2>Attach the propeller</h2><ul class="ls"><li class="big" data-s="1">Pierce the centre of <b>12P</b></li><li class="big" data-s="2">Push the tack into the <b>nose</b></li></ul></div><aside class="say" hidden><p>Pierce the centre of 12P with the thumbtack.</p><p>Push the thumbtack into the centre of the fuselage assembly, at the nose.</p><p>Remind cadets to take care with the thumbtack.</p></aside></section>
+<section class="slide" data-id="gear"><div class="col"><p class="k">Step 6 / 1 min</p><h2>Attach the landing gear</h2><p class="big">Clip it <b>under the wings</b></p></div><aside class="say" hidden><p>Clip the binder clip to the bottom of the fuselage, underneath the wings.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">What holds the propeller?</span><div class="ans" data-s="1"><span>The <b>thumbtack</b></span></div></li>
+<li><span class="q">What is the landing gear?</span><div class="ans" data-s="2"><span>The <b>binder clip</b></span></div></li>
+<li><span class="q">Where does it go?</span><div class="ans" data-s="3"><span>Bottom, under the <b>wings</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What holds the propeller on? The thumbtack, through the centre of 12P into the nose.</p><p>Q2. What do we use for the landing gear? The binder clip.</p><p>Q3. Where does it go? On the bottom of the fuselage, underneath the wings.</p></aside></section>
+<section class="slide" data-id="colour"><div class="col"><p class="k">Step 7 / 5 min</p><h2>Colour your model</h2><p class="big">Any colours <b>you like</b></p></div><aside class="say" hidden><p>Colour the model as desired. Share the markers.</p><p>Instructors: examine the model airplanes to make sure all of the components are assembled correctly.</p></aside></section>
+<section class="slide" data-id="clean" data-steps="2"><div class="col"><p class="k">Step 7</p><h2>Clean up</h2><ul class="ls"><li class="big" data-s="1">Throw out <b>scraps</b></li><li class="big" data-s="2">Return the <b>tools</b></li></ul></div><aside class="say" hidden><p>Clean up. Discard all scrap paper.</p><p>Return the materials. Count the scissors, glue sticks and leftover thumbtacks.</p></aside></section>
+
+<section class="slide" data-id="talk" data-steps="2"><div class="col"><p class="k">Group discussion / 5 min</p><h2>Talk about it</h2><ul class="ls"><li class="big" data-s="1">What did you <b>learn</b> about airplane parts?</li><li class="big" data-s="2">How did it <b>help</b> you understand airplanes?</li></ul></div><aside class="say" hidden><p>Q1. What did you learn about airplane parts from this activity?</p><p>Q2. How did this activity help you understand airplanes better?</p><p>Tips: avoid yes or no questions. Praise answers ("great idea"; "excellent response, can anyone add to that?"). Direct questions to cadets who have not spoken yet.</p></aside></section>
+<section class="slide" data-id="last" data-steps="3"><div class="col"><p class="k">Show it on your model</p><ol class="qc">
+<li><span class="q">What is the landing gear for?</span><div class="ans" data-s="1"><span><b>Supports</b> it, absorbs landing <b>shock</b></span></div></li>
+<li><span class="q">Where are the ailerons?</span><div class="ans" data-s="2"><span><b>Trailing edge</b>, near the wing tip</span></div></li>
+<li><span class="q">What does the rudder do?</span><div class="ans" data-s="3"><span><b>Yaw</b>: side to side</span></div></li></ol></div><aside class="say" hidden><p>Q1. What is the purpose of the landing gear? It supports the aircraft when it is on the ground and absorbs the shock of landing.</p><p>Q2. Where are the ailerons located? They are hinged to the trailing edge of each wing, close to the wing tip.</p><p>Q3. What movement does the rudder produce? The rudder controls the movement called yaw, the side-to-side movement of the aircraft.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#0f4a40,#17695b,#ffcf33" data-qs="note"><ul class="fin-sum"><li>Glue the layers: <b>fuselage</b>, then <b>wings</b>, then <b>tail</b>.</li><li>Thumbtack for the <b>propeller</b>, binder clip for the <b>landing gear</b>.</li><li>The <b>leading edge</b> faces the nose.</li></ul><p class="fin-close">Knowing the main components helps you take part in aviation activities.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,abs,min,max,floor,hypot,exp,PI}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+let sd=5;const R=Array.from({length:400},()=>{sd=(sd*16807)%2147483647;return sd/2147483647});
+const MAT='#17695b',INK='#1d2b33',PAP='#fffdf6',PINK='#e0246f',YEL='#ffcf33',BLU='#2f9be6',ORA='#ff7a2f',GLU='#a97be0';
+let w,h,dpr,wide,U,ox,oy;
+function size(){dpr=min(devicePixelRatio||1,2);if(innerWidth*innerHeight*dpr*dpr>6e6)dpr=Math.sqrt(6e6/(innerWidth*innerHeight));w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;
+ if(wide){U=min(w*.59/100,h*.86/82);ox=w*.69;oy=h*.465}else{U=min(w*.97/100,h*.49/82);ox=w/2;oy=h*.265}}
+addEventListener('resize',size);size();
+/* ---- small drawing kit, scene units: about 100 x 82, centred on 0,0 ---- */
+const poly=(c,p,sw=.35,sc=INK)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(c){g.fillStyle=c;g.fill()}if(sw){g.strokeStyle=sc;g.lineWidth=sw;g.lineJoin='round';g.stroke()}};
+const pt=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i],a[i+1]]);return r};
+const dot=(c,x,y,r)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const box=(c,x,y,a,b,sw=0)=>{g.fillStyle=c;g.fillRect(x,y,a,b);if(sw){g.strokeStyle=INK;g.lineWidth=sw;g.strokeRect(x,y,a,b)}};
+const ln=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const at=(x,y,r,s,f)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);f();g.restore()};
+let SA=1,ZS=1;const al=a=>{g.globalAlpha=clamp(a)*SA};
+const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
+const fpx=z=>max(wide?15:11,z*U);
+function txt(s,x,y,z=2.6,c=INK,o={}){const m=g.getTransform(),k=hypot(m.a,m.b)/dpr,f=fpx(z);g.save();g.translate(x,y);g.scale(1/k,1/k);g.font=`700 ${f}px ${o.sans?'Barlow,sans-serif':MONO}`;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillStyle=c;g.fillText(s,0,f*.05);g.restore()}
+function tag(s,x,y,o={}){const m=g.getTransform(),k=hypot(m.a,m.b)/dpr,f=fpx(o.z||3);g.save();g.translate(x,y);g.scale(1/k,1/k);g.font=`800 ${f}px Barlow,sans-serif`;const tw=g.measureText(s).width,W=tw+f*.9,H=f*1.5;g.fillStyle=o.bg||INK;g.fillRect(-W/2,-H/2,W,H);g.fillStyle=o.fg||'#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,f*.06);g.restore()}
+/* ---- the template's pieces, traced from Attachment B (page units) ---- */
+const T1={ '2L':[230,107,290,104,340,115,362,128,367,140,345,162,295,172,265,192],'3R':[455,97,440,104,431,125,427,170,410,205,437,212,447,436,427,438,428,468,449,468,452,538,463,538,472,255,497,234,492,170,480,115,468,101],'5L':[163,292,232,203,300,199,350,210,373,235,355,258,302,268,271,288,270,305,168,310],'3L':[375,207,386,206,421,487,448,505,446,580,435,630,414,646,395,635,385,600,382,575,363,544,390,533,378,310,357,307,357,280,377,278],'1F':[518,268,503,275,497,290,491,345,476,374,479,480,513,592,517,640,500,650,455,657,430,664,425,685,430,703,455,715,532,720,536,690,553,415,565,405,560,340,545,285,532,272],'5R':[170,324,274,320,274,338,307,356,360,365,380,383,360,405,300,425,244,427,167,343],'2R':[240,435,278,452,330,465,345,480,335,505,290,520,210,522],'4L':[212,550,270,548,325,558,349,581,330,602,278,616,248,636],'4R':[273,637,310,655,365,665,381,683,365,705,320,720,247,724]};
+const T2={'6L':[767,125,830,124,890,140,910,163,890,180,835,192,806,214],'7L':[901,97,965,94,1025,108,1039,127,1020,145,970,153,935,175],'7R':[917,175,957,192,1010,205,1026,220,1015,240,960,253,891,254],'6R':[812,237,850,255,905,265,920,282,905,305,850,322,781,327],'10B':[880,325,910,323,918,528,890,528,875,465,803,429,870,386],'9M':[998,267,1027,266,1047,731,1018,732,975,573,926,501,971,427],'11S':[813,461,846,461,862,598,848,736,814,737,800,626,828,598,800,571],'8W':[1076,73,1145,72,1172,736,1103,739,1049,408],'12P':[924,558,917,572,917,632,910,642,917,653,917,712,924,728,931,712,931,653,938,642,931,632,931,572]};
+const mid=a=>{let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1]}return[x/a.length*2,y/a.length*2]};
+/* ---- the assembled model: f forward, u up, z to the airplane's right; same units as the template ---- */
+const FUS=pt([159,-41,152,-26,137,-20,82,-14,53,1,-53,-2,-165,-36,-213,-40,-223,-23,-230,22,-237,47,-258,52,-276,47,-288,22,-293,-55,-263,-59,12,-76,22,-88,87,-83,142,-68,155,-55]);
+const FIN=pt([-213,-40,-223,-23,-230,22,-237,47,-258,52,-276,47,-288,22,-291,-40]),RUD=pt([-258,52,-276,47,-288,22,-291,-40,-258,-40]);
+const STR=pt([159,-41,152,-26,137,-20,86,-14,51,1,44,-26,-282,-41,-282,-52,1,-61,22,-86,87,-83,142,-68,155,-55]);
+const SAD=pt([159,-55,141,-32,88,-22,57,-2,-51,0,18,-87,86,-91,136,-80]);
+const SML=pt([159,-46,143,-28,88,-18,51,0,25,-87,98,-83,143,-68]);
+const W8=pt([53,333,-16,333,-56,0,-16,-333,53,-333]),W9=pt([53,232,24,232,-9,73,-58,0,-9,-73,24,-232,53,-232]),W10=pt([53,102,24,102,8,40,-60,0,8,-40,24,-102,53,-102]);
+const S11=pt([0,0,-15,138,-49,138,-62,28,-34,0,-62,-28,-49,-138,-15,-138]);
+const te=z=>-56+40*abs(z)/333;
+const PART=k=>k===0?FUS:k===2?STR:k===4?SAD:SML,NAME=k=>k+1;
+/* o: x,y,s place; a,b turn and tilt; t layer gap; L layers glued (0..6); wing/stab/prop/clip 0..1; w9,w10 layer gaps; tw,tt tabs folded 0..1; col colours; lab layer names */
+function model(o){const{x=0,y=0,s=.15,a=-.6,b=.45,t=4,L=6,wing=1,stab=1,prop=1,clip=1,tw=1,tt=1,col={},spin=0,lab=0,wg=4,gl=0,sh=1}=o;
+ const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),P=(f,u,z)=>[x+s*(f*ca+z*sa),y+s*(-u*cb+(-f*sa+z*ca)*sb)];
+ const near=ca>=0?1:-1,front=-sa>=0,lw=.35,A=g.globalAlpha/SA;
+ if(sh){g.save();al(A*.2);const q=P(-20,-190,0);g.fillStyle='#000';g.beginPath();g.ellipse(q[0],q[1],s*250,s*(60+150*sb),0,0,TAU);g.fill();g.restore()}
+ const shade=(c,k)=>{if(!c||c[0]!=='#')return c;const n=parseInt(c.slice(1),16);return`rgb(${(n>>16)*k|0},${(n>>8&255)*k|0},${(n&255)*k|0})`};
+ const cf=col.f||PAP,ce=col.e||PAP,cw=col.w||PAP;
+ const blade=()=>{if(prop<=0)return;const f=162+(1-prop)*90,cu=-46;al(A*min(1,prop*3));const c=col.p||PAP,ps=[[0,85],[7,70],[7,12],[13,0],[7,-12],[7,-70],[0,-85],[-7,-70],[-7,-12],[-13,0],[-7,12],[-7,70]];const cs=cos(spin),sn=sin(spin);
+  if(o.blur){al(A*.35);poly(c,Array.from({length:24},(_,i)=>P(f,cu+85*sin(i/24*TAU),85*cos(i/24*TAU))),0);al(A)}
+  poly(c,ps.map(([z,u])=>P(f,cu+u*cs-z*sn,z*cs+u*sn)),lw);const q=P(f+6,cu,0);dot(INK,q[0],q[1],s*9+.2);dot(YEL,q[0],q[1],s*9);al(A)};
+ const lay=(k,sd)=>{if(L<0)return;const p=k===0?1:clamp(L-k+1);if(p<=0)return;const e=sm(p),z=sd*(k*t+(1-e)*110);al(A*min(1,p*2.5));poly(shade(cf,k===0?.97:sd===near?1:.86),PART(k).map(q=>P(q[0],q[1],z)),lw);
+  if(k===0&&col.e)poly(ce,FIN.map(q=>P(q[0],q[1],z)),lw);
+  if(k===4&&wing<1){const th=tw*PI/2,d=18;const c=gl>0?GLU:PAP;poly(c,[P(-51,0,z),P(57,-2,z),P(54,cos(th)*d,z+sd*sin(th)*d),P(-46,cos(th)*d,z+sd*sin(th)*d)],lw)}
+  if(k===2&&stab<1){const th=tt*PI/2,d=22;const c=o.gt?GLU:PAP;poly(c,[P(-181,-37,z),P(-212,-38,z),P(-212,-38+cos(th)*d,z+sd*sin(th)*d),P(-181,-37+cos(th)*d,z+sd*sin(th)*d)],lw)}
+  if(lab===1&&p>.6){const q=P(120,-54,z);txt(NAME(k)+(k?sd>0?'R':'L':'F'),q[0],q[1],2.3,k?INK:PINK)}al(A)};
+ if(!front)blade();
+ for(let k=6;k>0;k--)lay(k,-near);lay(0,1);for(let k=1;k<=6;k++)lay(k,near);
+ if(clip>0){const dy=-(1-clip)*110,op=(1-clamp((clip-.75)*4))*14;al(A*min(1,clip*3));const c=col.g||'#23272b',zz=6*t+5+op,F0=-6,F1=50,u0=-66+dy,u1=-116+dy;
+  const legs=sg=>{const z=sg*(zz+4);g.strokeStyle='#cfd6da';g.lineWidth=s*6;g.lineJoin='round';g.beginPath();[[8,u1+4,sg*8],[4,u1-34,z*1.5],[14,u1-46,z*1.6],[30,u1-46,z*1.6],[40,u1-34,z*1.5],[36,u1+4,sg*8]].forEach((q,i)=>{const r=P(...q);i?g.lineTo(r[0],r[1]):g.moveTo(r[0],r[1])});g.stroke()};
+  legs(-near);poly(shade(c,.8),[P(F1,u0,zz),P(F1,u0,-zz),P(F1,u1,-10),P(F1,u1,10)],lw);poly(c,[P(F0,u0,near*zz),P(F1,u0,near*zz),P(F1,u1,near*10),P(F0,u1,near*10)],lw,'#8a949a');legs(near);al(A)}
+ if(stab>0){const u=-37+(1-sm(stab))*90,q=S11.map(p=>P(p[0]-170,u,p[1]));al(A*min(1,stab*3));poly(ce,q,lw);for(const sg of[-1,1])poly(col.el||null,[P(-202,u,sg*42),P(-202,u,sg*123),P(-219.6,u,sg*123),P(-230,u,sg*42)],lw*.8);if(lab===2){const r=P(-186,u,near*70);txt('11S',r[0],r[1],2.2)}al(A);
+  poly(ce,FIN.map(p=>P(p[0],p[1],0)),lw)}
+ const fin=()=>{poly(stab>0||col.e?ce:cf,FIN.map(p=>P(p[0],p[1],0)),lw);const yw=o.rud||0;if(col.rud||yw){poly(col.rud||ce,RUD.map(p=>P(-258+(p[0]+258)*cos(yw),p[1],(p[0]+258)*sin(yw))),lw)}else{const m=P(-258,52,0),n=P(-258,-38,0);ln(INK,lw,m[0],m[1],n[0],n[1])}};
+ if(front&&L>=0)fin();
+ if(wing>0){const lift=(1-sm(wing))*120;al(A*min(1,wing*3));
+  [[W10,0,'10B'],[W9,1,'9M'],[W8,2,'8W']].forEach(([W,i,nm])=>{const n=o.wn===undefined?1:[clamp(o.wn-1),clamp(o.wn),1][i];if(n<=0)return;const u=3+lift+i*wg;al(A*min(1,n*2)*min(1,wing*3));const q=W.map(p=>P(p[0]-(1-sm(n))*90,u,p[1]));poly(shade(cw,i===2?1:.88),q,lw);
+   if(i===2){for(const sg of[-1,1]){poly(col.ail||null,[P(-11,u,sg*192),P(-11,u,sg*311),P(te(311),u,sg*311),P(te(192),u,sg*192)],lw*.8);poly(col.flap||null,[P(-11,u,sg*32),P(-11,u,sg*176),P(te(176),u,sg*176),P(te(32),u,sg*32)],lw*.8)}
+    if(o.stripe)for(const sg of[-1,1])poly(o.stripe,[P(53,u,sg*250),P(53,u,sg*285),P(-9,u,sg*285),P(-9,u,sg*250)],0)}
+   if(lab===2){const e=[48,150,285][i],r=P(32,u,near*e);txt(nm,r[0],r[1],2.3)}
+   if(o.cl){const m=P(53,u,0),n2=P(te(0),u,0);g.setLineDash([1,.8]);ln(PINK,.6,m[0],m[1],n2[0],n2[1]);g.setLineDash([])}});al(A)}
+ if(!front&&L>=0)fin();
+ if(front)blade();
+ return P}
+/* ---- the tools ---- */
+function scissors(o=.3,c=PINK){for(const sg of[-1,1]){g.save();g.rotate(sg*o);poly('#d9e0e3',pt([0,-.9,18,-.3*sg-.2,19,0,0,1.1]),.3);g.lineWidth=2;g.strokeStyle=c;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(-6,-sg*1.2);g.stroke();g.beginPath();g.ellipse(-11,-sg*2.4,5.4,3.4,sg*.1,0,TAU);g.stroke();g.restore()}dot(INK,0,0,.8)}
+function gluestick(c=GLU){box(c,-3,-15,6,22,.35);box('#fff',-3,-8,6,8,.3);box('#6b3fb0',-3.4,7,6.8,5,.35);box('#f3ecff',-2.2,-18.5,4.4,3.5,.35);txt('GLUE',0,-4,2,'#6b3fb0')}
+function tack(){poly('#d9e0e3',pt([-.5,2,.5,2,0,10]),.25);g.fillStyle=YEL;g.strokeStyle=INK;g.lineWidth=.35;for(const[y,a,b]of[[2,4.4,1.4],[-1,2.6,3],[-4,4,1.5]]){g.beginPath();g.ellipse(0,y,a,b,0,0,TAU);g.fill();g.stroke()}}
+function clipFlat(){g.strokeStyle='#cfd6da';g.lineWidth=1.1;g.lineJoin='round';for(const sg of[-1,1]){g.beginPath();g.moveTo(-3,sg*4);g.lineTo(-4,sg*13);g.lineTo(-2,sg*15.5);g.lineTo(2,sg*15.5);g.lineTo(4,sg*13);g.lineTo(3,sg*4);g.stroke()}poly('#23272b',pt([-9,-5,9,-5,9,5,-9,5]),.35);box('#3b4248',-9,-.6,18,1.2)}
+function marker(c,l=24){box(c,-l/2,-2,l*.55,4,.3);box('#fff',l*.05,-2,l*.28,4,.3);poly(c,pt([l*.33,-1.3,l*.43,-1,l*.47,0,l*.43,1,l*.33,1.3]),.3)}
+function sheetA(){box(PAP,-11,-14,22,28,.35);for(let i=0;i<3;i++)for(let j=0;j<2;j++){box('#dfe6e2',-9+j*9.5,-9+i*7.5,8.5,6.5)}ln(INK,.6,-7,-11.6,7,-11.6)}
+function pieces(T,skip){for(const k in T){if(k===skip)continue;poly(PAP,pt(T[k]),2.2);const c=({'11S':[776,500],'12P':[887,712],'3L':[415,560],'3R':[463,170],'10B':[893,440],'9M':[985,440]})[k]||mid(T[k]);txt(k,c[0],c[1],1.7)}}
+function sheetB(){box(PAP,-11,-14,22,28,.35);at(0,0,0,.041,()=>{g.translate(-970,-405);for(const k in T2)poly(null,pt(T2[k]),7)})}
+/* place a flat traced piece centred on 0,0 */
+function piece(k,s,c=PAP,lb=1){const a=T1[k]||T2[k],m=mid(a);g.save();g.scale(s,s);g.translate(-m[0],-m[1]);poly(c,pt(a),.35/s);if(lb)txt(k,m[0],m[1],2.4);g.restore()}
+const shadowed=f=>{g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=1.6*ZS*dpr;g.shadowOffsetY=1*ZS*dpr;f();g.restore()};
+/* where the scissors are along an outline */
+function along(a,p){const q=pt(a);q.push(q[0]);let L=0;const d=[];for(let i=1;i<q.length;i++){const e=hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);d.push(e);L+=e}let r=p*L,out=[q[0]];for(let i=0;i<d.length;i++){if(r<=d[i]){const k=r/d[i],P=[mix(q[i][0],q[i+1][0],k),mix(q[i][1],q[i+1][1],k)];out.push(P);return{pts:out,p:P,a:Math.atan2(q[i+1][1]-q[i][1],q[i+1][0]-q[i][0])}}r-=d[i];out.push(q[i+1])}return{pts:out,p:q[0],a:0}}
+/* ---- scenes ---- */
+let T=0,E=0,ST=0,SE=0;const pr=(d=1,o=0)=>sm((E-o)/d),stp=(i,sp=1.2)=>ST>i?(ST===i+1?sm(SE*sp):1):0;
+/* view that glides from step to step */
+const vw=(...a)=>{const i=min(ST,a.length-1);return i?mix(a[i-1],a[i],stp(i-1,.9)):a[0]};
+const PAINT={f:'#2f9be6',w:'#ffcf33',e:'#ffcf33',p:'#e0246f',rud:'#e0246f',ail:'#ff7a2f'};
+const S={
+title(){at(38,-30,-.5+sin(T*.7)*.05,.9,()=>shadowed(()=>scissors(.32+.12*sin(T*2))));at(-38,31,.3,.95,()=>shadowed(()=>marker(BLU)));at(38,33,-.25,.95,()=>shadowed(()=>marker(ORA)));
+ model({x:3,y:2+sin(T*1.1),s:.148,a:-.72+.28*sin(T*.45),b:.55+.1*sin(T*.3),col:PAINT,stripe:PINK,spin:T*22,blur:1})},
+why(){/* pieces lift off the mat, become the airplane, and come apart again */const c=(E+1)%9,k=c<4?sm(c/3.4):c<6.6?1:1-sm((c-6.6)/2);
+ model({x:2,y:0,s:.142,a:mix(-.35,-.8,k),b:.6,t:mix(24,4,k),L:6,wing:mix(.35,1,k),wg:mix(26,4,k),stab:mix(.4,1,k),prop:mix(.2,1,k),clip:mix(.3,1,k),spin:T*(k>.97?20:1),lab:k<.8?1:0})},
+review(){const hot=['f','w','e','g','p'][ST-1],col=hot?{[hot]:hot==='g'?PINK:YEL}:{};if(hot==='p')col.p=PINK;
+ const a=vw(-.7,-.35,-.9,.75,-.3,-1.05),b=vw(.5,.25,.8,.5,.12,.35),s=vw(.145,.17,.142,.2,.17,.14),fx=vw(0,-30,0,-215,20,20),x=3-s*fx*cos(a)*.8,y=2+s*fx*sin(a)*-sin(b)*-.8;
+ model({x,y:y-vw(0,0,0,0,6,2),s,a,b,col,spin:hot==='p'?T*8:.5});if(hot)tag(['FUSELAGE','WINGS','EMPENNAGE','LANDING GEAR','PROPULSION SYSTEM'][ST-1],0,36,{bg:YEL,fg:INK,z:4})},
+kit(){const it=[[-33,-20,1.05,sheetB,'TEMPLATE','1 each'],[0,-20,1.05,sheetA,'INSTRUCTIONS','1 each'],[35,-21,.85,()=>at(3,1,-.9,1,()=>scissors(.3+.08*sin(T*2))),'SCISSORS','1 each'],[-39,19,1.25,()=>at(0,-1,.2,1.2,tack),'THUMBTACK','1 each'],[-14,19,.85,clipFlat,'BINDER CLIP','1 each'],[12,19,.82,()=>gluestick(),'GLUE STICK','1 for two'],[38,19,.85,()=>{[PINK,BLU,ORA].forEach((c,i)=>at(0,-8+i*8,.06*sin(T+i),.9,()=>marker(c)))},'MARKERS','share']];
+ it.forEach(([x,y,s,f,n,q],i)=>{const p=pr(.7,.4+i*.28);if(p<=0)return;al(p);at(x,y-(1-p)*20,0,s*mix(1.3,1,p),()=>shadowed(f));tag(n,x,i<3?-1:35,{z:2.4});txt(q,x,(i<3?3.6:39.6),2.2,'#fff');al(1)})},
+safe(){[[-31,()=>at(0,-3,.25+.1*sin(T*1.4),2.5,tack),'SHARP',YEL],[1,()=>at(0,8,-PI/2,1.45,()=>scissors(.22+.18*abs(sin(T*1.6)))),'SHARP',PINK],[33,()=>at(0,3+sin(T*1.8)*1.5,0,1.35,()=>gluestick()),'STICKY',GLU]].forEach(([x,f,n,c],i)=>{const p=pr(.7,.4+i*.35);al(p);box(PAP,x-14.5,-34,29,60,.4);box(c,x-14.5,26,29,8,.4);g.save();g.beginPath();g.rect(x-14.5,-34,29,60);g.clip();g.translate(x,-2);f();g.restore();txt(n,x,30,3.4,INK,{sans:1});al(1)})},
+nofly(){/* it glides a moment, then the weight wins */const c=(T*.33)%1,fall=ST>=1?1:.25,y=-16+fall*46*c*c*1.1,x=mix(-26,24,c),n=c*c*.5*fall;if(ST<2){box('#0f4a40',-90,33,180,30);g.setLineDash([1.6,1.6]);g.strokeStyle='#fff';g.lineWidth=.5;g.beginPath();for(let i=0;i<=20;i++){const q=i/20;g.lineTo(mix(-26,24,q),-16+fall*46*q*q*1.1)}g.stroke();g.setLineDash([]);
+  al(min(1,c*8,(1-c)*8));at(x,y,n,1,()=>model({s:.13,a:-.35,b:.3,col:ST>=1?{g:PINK,p:PINK}:{},spin:T*20,sh:0}));al(1);
+  if(ST>=1){at(x-6,0,0,1,()=>{});tag('CLIP + PROPELLER = WEIGHT',0,38,{bg:PINK,z:3})}}
+ else{/* wet glue between the layers */const k=stp(1);model({x:-2,y:4,s:.19,a:-.5,b:.35,t:9,wing:0,stab:0,prop:0,clip:0,sh:0});al(k);for(let i=0;i<9;i++){const q=(T*.35+R[i])%1,X=-4+R[i+20]*26;ln(GLU,1.5,X,8+R[i+40]*8,X,10+R[i+40]*8+q*7);dot(GLU,X,11+R[i+40]*8+q*9,1.2)}
+  const X=34,Y=-23;dot(PAP,X,Y,12);g.strokeStyle=INK;g.lineWidth=.6;g.beginPath();g.arc(X,Y,12,0,TAU);g.stroke();for(let i=0;i<12;i++)ln(INK,.5,X+cos(i*PI/6)*10,Y+sin(i*PI/6)*10,X+cos(i*PI/6)*11,Y+sin(i*PI/6)*11);ln(INK,1,X,Y,X+cos(T*.3)*6,Y+sin(T*.3)*6);ln(PINK,.7,X,Y,X+cos(T*3)*9,Y+sin(T*3)*9);tag('GLUE STILL WET',0,38,{bg:'#6b3fb0',z:3});al(1)}},
+cut(){const z2=stp(1);if(z2<1){al(1-z2);const c=ST>=1?(SE*.16)%1.35:0,d=min(1,c);at(0,0,0,.096,()=>{g.translate(-668,-407);
+   poly(PAP,pt([148,60,592,60,592,755,148,755]),3);poly(PAP,pt([745,60,1190,60,1190,755,745,755]),3);
+   pieces(T2);pieces(T1,'1F');const out=c>1?sm((c-1)/.2):0;const pp=pt(T1['1F']);
+   if(c>1){poly('#0f4a40',pp,2.2)}else{g.setLineDash([9,7]);poly(PAP,pp,3);g.setLineDash([]);txt('1F',528,330,1.9,PINK)}
+   if(c>1){g.save();g.translate(80*out,-20*out);shadowed(()=>poly(PAP,pp,3));txt('1F',528,330,1.9,PINK);g.restore()}
+   if(ST>=1&&c<=1){const q=along(T1['1F'],d);g.strokeStyle='#e0246f';g.lineWidth=7;g.lineJoin='round';g.beginPath();q.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();at(q.p[0],q.p[1],q.a,9,()=>{g.translate(-14,0);shadowed(()=>scissors(.12+.22*abs(sin(T*7))))})}});al(1)}
+  if(z2>0){al(z2);const mine=['1F','3R','5L','2R','7R'],yr=['3L','5R','2L','4R','6R'];const M=[[-34,7,.5],[-13,9,.75],[-20,-16,.1],[-37,-24,-.3],[-11,-26,.2]];
+   box('#ffcf33',-48,-37,49,74);box(MAT,-46.5,-35.5,46,71);box('#7fc4b4',5,-37,45,74);box(MAT,6.5,-35.5,42,71);
+   mine.forEach((k,i)=>at(M[i][0]+sin(T+i)*.4,M[i][1]+3,M[i][2]-(k[0]==='1'||k[0]==='3'?.5:0),1,()=>shadowed(()=>piece(k,.086))));yr.forEach((k,i)=>at(M[i][0]+53+sin(T+i)*.4,M[i][1]+3,-M[i][2]+.2,1,()=>shadowed(()=>piece(k,.08,'#bfe3ff'))));
+   tag('YOURS',-23,-36,{bg:YEL,fg:INK,z:3.4});tag('NOT YOURS',27.5,-36,{bg:'#7fc4b4',fg:INK,z:3.4});al(1)}},
+fus(){const n=ST>=3?6:ST===2?min(6,SE*.95):0,cl=ST>=3?stp(2,.7):0,t=mix(24,4,cl);
+ model({x:mix(4,6,cl),y:mix(0,2,cl),s:mix(ST<2?.2:mix(.2,.165,stp(1,1)),.185,cl),a:mix(-.5+.05*sin(T*.5),-.35+.08*sin(T*.6),cl),b:mix(.75,.4,cl),t,L:n,wing:0,stab:0,prop:0,clip:0,tw:0,tt:0,col:ST<1?{}:{},lab:ST>=1&&cl<.9?1:0});
+ if(ST===1)tag('1F: THE MIDDLE',2,34,{bg:PINK,z:3.4});if(ST===2){tag('LEFT SIDE: L',22,-37,{bg:YEL,fg:INK,z:3});tag('RIGHT SIDE: R',-20,37,{bg:YEL,fg:INK,z:3})}if(ST>=3)tag('EDGES IN LINE',2,34,{bg:YEL,fg:INK,z:3.4})},
+glue(){/* the small piece lies face down; the stick covers all of it, then it goes on the bigger piece */const s=.3,cv1=ST>=1?(ST===1?clamp(SE/4.5):1):0,on=stp(1,.8);
+ const big=pt(FUS.flat()).map(p=>[p[0],-p[1]]),sml=pt(SML.flat()).map(p=>[p[0],-p[1]]);
+ const K1=.205,BX=15,BY=mix(-20,-8,on);at(BX,BY,0,K1,()=>{shadowed(()=>poly(PAP,big,1.4));txt('1F',-120,45,2.8,PINK)});
+ const X=mix(-25,BX,on),Y=mix(9,BY,on),K=mix(.36,K1,on);at(X,Y,0,1,()=>{g.scale(K,K);shadowed(()=>poly(PAP,sml,1));
+  if(on<.6){al(1-on*1.6);g.save();g.beginPath();sml.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.clip();g.strokeStyle='#cdb2f2';g.lineWidth=15;g.lineCap='round';g.beginPath();const n=80;let lx=20,ly=0;for(let i=0;i<=n*cv1;i++){const q=i/n;lx=22+q*138;ly=42+(i%2?46:-46);g.lineTo(lx,ly)}g.stroke();g.restore();al(1);
+   if(ST===1&&cv1<1)at(24+cv1*136,42+sin(T*18)*36,.5,3.4,()=>{g.translate(0,18);shadowed(()=>gluestick())})}
+  else txt('2R',100,50,2.8)});
+ if(ST===1&&cv1>=1)tag('ALL COVERED',12,36,{bg:'#6b3fb0',z:3.6});if(ST>=2&&on>.9)tag('LINED UP',2,21,{bg:YEL,fg:INK,z:4});if(ST>=2&&on>.9)at(26,28,.9+.05*sin(T*2),1,()=>shadowed(()=>gluestick()));if(ST<1)at(30,22,.7+.06*sin(T*2),1.1,()=>shadowed(()=>gluestick()))},
+chk1(){const n=ST>=1?6:0;model({x:4,y:-3,s:.17,a:-.55+.2*sin(T*.5),b:.55,t:ST>=2?5:ST>=1?20:18,L:n,wing:0,stab:0,prop:0,clip:0,tw:0,tt:0,lab:ST>=1&&ST<2?1:0,col:{}});if(ST<1)at(4,30,0,1,()=>txt('?',0,0,14,YEL,{sans:1}));if(ST===1)tag('1F IN THE MIDDLE',4,37,{bg:PINK,z:3.2});if(ST>=2)at(-30,22,.6,.9,()=>shadowed(()=>gluestick()));if(ST>=3)tag('TOO HEAVY TO FLY',10,34,{bg:PINK,z:3.6})},
+wing(){const c=stp(2,.8);model({x:0,y:mix(4,2,c),s:mix(.15,.158,c),a:-1.12+.05*sin(T*.5),b:mix(.62,.7,c),L:-1,wing:1,wn:ST>=2?1+stp(1):ST>=1?stp(0):0,wg:mix(100,5,c),stab:0,prop:0,clip:0,lab:2,cl:ST>=3,only:1,sh:0});if(ST>=3)tag('CENTRELINES MATCH',0,35,{bg:PINK,z:3.4})},
+edge(){/* the wing seen from above, nose toward the top */const s=.145,m=p=>[p[1]*s,-p[0]*s*1.55];g.save();g.translate(0,4);shadowed(()=>poly(PAP,W8.map(m),.4));for(const sg of[-1,1]){poly('#e9efec',[[-11,sg*192],[-11,sg*311],[te(311),sg*311],[te(192),sg*192]].map(m),.35);poly('#e9efec',[[-11,sg*32],[-11,sg*176],[te(176),sg*176],[te(32),sg*32]].map(m),.35)}
+ g.setLineDash([1.2,1]);ln(INK,.4,...m([-50,0]),...m([44,0]));g.setLineDash([]);poly(INK,[m([46,0]),m([34,8]),m([34,-8])],0);txt('8W',...m([20,60]),3);
+ const ky=-22+sin(T*2)*1.2;poly(YEL,pt([0,ky-11,8,ky-2,3.4,ky-2,3.4,ky+6,-3.4,ky+6,-3.4,ky-2,-8,ky-2]),.4);tag('NOSE THIS WAY',0,-38,{bg:YEL,fg:INK,z:3.2});
+ if(ST>=1){al(stp(0));ln(PINK,1.8,...m([53,-333]),...m([53,333]));tag('LEADING EDGE',-31,-18,{bg:PINK,z:3.4});al(1)}
+ if(ST>=2){al(stp(1));ln(BLU,1.8,...m([-16,-333]),...m([-56,0]),...m([-16,333]));tag('TRAILING EDGE',0,21,{bg:BLU,fg:INK,z:3.4});txt('AILERON',...m([-46,262]),2.4,'#fff');txt('AILERON',...m([-46,-262]),2.4,'#fff');al(1)}g.restore()},
+fit(){const f=stp(0,.7),gg=stp(1),wn=stp(2,.6);const s=vw(.21,.25,.25,.15),x=vw(2,0,0,2),y=vw(6,4,4,4);
+ model({x,y,s,a:vw(-.6,-.75,-.75,-.75)+.04*sin(T*.6),b:vw(.5,.6,.6,.6),wing:ST>=3?max(.001,wn):0,stab:0,prop:0,clip:0,tw:f,tt:0,gl:gg>.4?1:0});
+ if(ST===2)at(16+sin(T*5)*4,-20,-2.6,.8,()=>shadowed(()=>gluestick()));tag(['WING TABS','FOLD THEM DOWN','GLUE ON TOP','WINGS ON'][ST],0,36,{bg:[INK,YEL,'#6b3fb0',PINK][ST],fg:ST===1?INK:'#fff',z:3.6})},
+tail(){const f=stp(0,.7),gg=stp(1),k=stp(2,.6),s=.235,a=vw(.45,.6,.6,.7)+.03*sin(T*.6),b=.55,fx=-215;const x=2-s*fx*cos(a),y=6+s*(-40)*cos(b)+s*fx*sin(a)*sin(b);
+ model({x,y,s,a,b,wing:1,stab:ST>=3?max(.001,k):0,prop:0,clip:0,tt:f,gt:gg>.4,lab:0,sh:0});
+ if(ST===2)at(-6+sin(T*5)*3,-13,2.6,.8,()=>shadowed(()=>gluestick()));tag(['TAIL TABS','FOLD THEM DOWN','GLUE ON TOP','11S: HORIZONTAL STABILIZER'][ST],0,37,{bg:[INK,YEL,'#6b3fb0',PINK][ST],fg:ST===1?INK:'#fff',z:3.4})},
+chk2(){const hot=ST===1?{w:YEL}:ST>=3?{e:YEL}:{};const a=vw(-.8,-1,-.9,.65)+.08*sin(T*.5);const P=model({x:2,y:2,s:.148,a,b:.7,prop:0,clip:0,col:hot,lab:ST===1?2:0});
+ if(ST===2){const p=P(53,12,-333),q=P(53,12,333);ln(PINK,1.6,p[0],p[1],q[0],q[1]);tag('LEADING EDGE',0,36,{bg:PINK,z:3.6})}if(ST===1)tag('8W ON TOP',0,36,{bg:YEL,fg:INK,z:3.6});if(ST>=3)tag('11S',0,36,{bg:YEL,fg:INK,z:4})},
+prop(){const p2=stp(1,.7);if(p2<1){al(1-p2);at(-6,0,0,1,()=>{const k=ST>=1?sm(SE*.8):0;at(0,0,.45+sin(T*.6)*.04,.4,()=>{const a=T2['12P'].slice();g.translate(-924,-642);shadowed(()=>poly(PAP,pt(a),1.2));dot('#dfe6e2',924,642,8)});txt('12P',7,0,3);const d=(1-k)*22;at(1.5+d*.75,-1.5-d*.75,.785,1.7,()=>{g.translate(0,-9);shadowed(tack)});if(k>.9)for(let i=0;i<8;i++){const q=i*PI/4;ln(YEL,.7,cos(q)*7,sin(q)*7,cos(q)*10,sin(q)*10)}});al(1)}
+ if(p2>0){al(p2);const a=-.95+.08*sin(T*.6),s=.155,b=.35,k=ST>=2?clamp((SE-.4)/1.4):0;model({x:3,y:-3,s,a,b,prop:max(.05,sm(k)),clip:0,spin:k>=1?T*5:.6});tag('INTO THE NOSE',4,37,{bg:PINK,z:3.6});al(1)}},
+gear(){const c=(E%7),k=c<.8?0:sm((c-.8)/1.8),a=-.42+.05*sin(T*.5);model({x:-2,y:-6,s:.19,a,b:.16,clip:max(.02,k),spin:T*3,wing:1});tag('BINDER CLIP',0,37,{bg:PINK,z:3.6});if(k>.95)for(const sg of[-1,1])ln(YEL,.9,sg*13+4,15,sg*18+4,13)},
+chk3(){const col=ST===1?{p:PINK}:ST>=2?{g:PINK}:{};model({x:mix(2,-4,stp(0)),y:-2,s:vw(.15,.19,.18,.18),a:vw(-.8,-1.05,-.45,-.45)+.06*sin(T*.6),b:vw(.5,.3,.15,.15),col,spin:T*4});if(ST)tag(['THUMBTACK','BINDER CLIP','UNDER THE WINGS'][ST-1],0,37,{bg:PINK,z:3.6})},
+colour(){/* marker strokes change one paint scheme into the next */const C=[[YEL,BLU,PINK],[PINK,YEL,BLU],[BLU,ORA,YEL],[ORA,PAP,BLU]],c=E/4,i=floor(c)%4,q=C[i],pv=E<4?[PAP,PAP,PAP]:C[(i+3)%4],k=c%1;const col={w:k>.15?q[0]:pv[0],f:k>.4?q[1]:pv[1],e:k>.6?q[2]:pv[2],p:k>.75?q[1]:pv[1]};
+ model({x:0,y:-4,s:.148,a:-.75+.1*sin(T*.4),b:.65,col,spin:.6});[PINK,YEL,BLU,ORA].forEach((m,j)=>{const act=j===i;at(-36+j*24,act?27+sin(T*9)*1.5:34,act?-.9:-.12+.08*j,.9,()=>shadowed(()=>marker(m,23)))})},
+clean(){g.translate(-2,-19);g.scale(1,1.1);const k=ST>=1?(ST===1?clamp(SE/2.2):1):0,k2=stp(1,.7);/* bin on the left, tray on the right */
+ for(let i=0;i<20;i++){const p=sm(clamp(k*1.7-R[i]*.7)),x0=-40+R[i+30]*80,y0=-14+R[i+60]*18,x=mix(x0,-27+R[i+90]*8-4,p),y=mix(y0,20,p)-sin(p*PI)*14;if(p>=1)continue;at(x,y,R[i+120]*6+p*5,1,()=>poly(PAP,pt([-3,-2,2.5-R[i]*2,-3,4,1,0,3.4,-2.4,1.2]),.35))}
+ poly('#2b3b44',pt([-41,6,-13,6,-16,38,-38,38]),.5);poly('#3b4f5a',pt([-43,1,-11,1,-11,7,-43,7]),.5);txt('SCRAPS',-27,22,3.6,'#fff',{sans:1});
+ poly('#b9793f',pt([4,4,48,4,48,38,4,38]),.5);poly('#8f5a2c',pt([6.5,6.5,45.5,6.5,45.5,35.5,6.5,35.5]),.4);const m=(x0,y0,x,y,r0,r,s,f)=>at(mix(x0,x,k2),mix(y0,y,k2)-sin(k2*PI)*12,mix(r0,r,k2),s,()=>shadowed(f));
+ m(34,-8,23,13,.4+.04*sin(T*2),0,.85,()=>scissors(.16));m(0,-4,41,21,-.5,0,.72,()=>gluestick());m(-32,-8,18,23,.3,0,.85,()=>marker(BLU));m(-16,-13,18,30,-.3,0,.85,()=>marker(PINK));if(k2<.1)txt('TOOLS',26,21,3.6,'#fff',{sans:1})},
+talk(){/* four models meet on the mat, and two speech bubbles */const A=[[-29,-20,-.7,{w:YEL,f:BLU}],[29,-20,.7+PI,{w:PINK,e:PINK}],[-29,22,-.7,{w:BLU,e:ORA,f:PAP}],[29,22,.7+PI,{w:ORA,f:YEL}]];A.forEach(([x,y,a,c],i)=>model({x,y:y+sin(T*1.2+i)*.8,s:.077,a:i%2?PI+.7:-.7,b:.6,col:c,spin:T*3+i}));
+ ['LEARNED?','HELPED?'].forEach((q,i)=>{if(ST<=i)return;const k=stp(i),y=i?14:-14;at(0,y,0,k,()=>{poly(i?YEL:PAP,pt([-17,-8,17,-8,17,8,4,8,-2,13,-3,8,-17,8]),.4);txt(q,0,0,4.6,INK,{sans:1})})})},
+last(){const col=ST===1?{g:PINK}:ST===2?{ail:PINK}:ST>=3?{rud:PINK}:{},yw=ST>=3?sin(T*1.6):0,b=vw(.45,.14,.85,.75);model({x:2,y:ST===1?-6+max(0,sin(T*3))*-2.5:0,s:.15,a:vw(-.7,-.42,-1.05,.55)+yw*.28,b,col,spin:T*(ST>=3?18:3),rud:-yw*.5});if(ST)tag(['LANDING GEAR','AILERONS','RUDDER: YAW'][ST-1],0,37,{bg:PINK,z:3.8})},
+end(){[[-1,19,-.6,{w:PINK,e:PINK,f:YEL}]].forEach(([x,y,a,c],i)=>model({x:x+sin(T*.6+i)*3,y:y+cos(T*.8+i)*2,s:.125,a:a+.15*sin(T*.5+i),b:.55,col:c,spin:T*20,blur:1}))}
+};
+/* ---- the mat and the camera ---- */
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),COLS=5,GX=165,GY=135;
+const STOP=ids.map((id,i)=>{const r=floor(i/COLS),c=r%2?COLS-1-i%COLS:i%COLS;return{id,x:c*GX,y:r*GY,r:[0,.09,-.12,.06,-.05,.13,-.08][i%7]*(i?1:0)}});
+const EX=[];for(let i=0;i<46;i++)EX.push([R[i+150]*GX*COLS-GX/2,R[i+200]*GY*5-GY/2,R[i+250]*6,i%5,[PINK,YEL,BLU,ORA,'#bfe3ff'][i%5]]);
+let cam={x:0,y:0,r:0,z:1},from=null,t0=0,cur=-1,step=0,stT=0,enT=[];
+function mat(vx,vy,rad){g.fillStyle=MAT;g.fillRect(vx-rad,vy-rad,rad*2,rad*2);
+ const L=(st,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();for(let x=Math.ceil((vx-rad)/st)*st;x<vx+rad;x+=st){g.moveTo(x,vy-rad);g.lineTo(x,vy+rad)}for(let y=Math.ceil((vy-rad)/st)*st;y<vy+rad;y+=st){g.moveTo(vx-rad,y);g.lineTo(vx+rad,y)}g.stroke()};
+ if(cam.z>.55)L(5,'rgba(255,255,255,.09)',.18);L(25,'rgba(255,255,255,.26)',.3);
+ g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=.3;g.beginPath();for(let k=-6;k<16;k++){g.moveTo(k*150-600,-600);g.lineTo(k*150+900,900)}g.stroke()}
+function frame(ms){requestAnimationFrame(frame);T=ms/1000;const D=window.Deck;if(!D||D.i===undefined||D.i<0||!STOP[D.i])return;
+ if(D.i!==cur){if(cur<0||RM)from=null;else{from={...cam,i:cur};t0=T}cur=D.i;step=D.step;stT=enT[cur]=T}if(D.step!==step){step=D.step;stT=T}
+ const s=STOP[cur];if(from){const p=clamp((T-t0)/1.5),e=sm(p),d=hypot(s.x-from.x,s.y-from.y),dip=min(.62,d/500);cam={x:mix(from.x,s.x,e),y:mix(from.y,s.y,e),r:mix(from.r,s.r,e),z:1-dip*sin(PI*e)};if(p>=1)from=null}else cam={x:s.x+(RM?0:sin(T*.35)*.5),y:s.y+(RM?0:cos(T*.27)*.4),r:s.r,z:1};
+ const k=U*cam.z;ZS=k;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.save();g.translate(ox,oy);g.scale(k,k);g.rotate(-cam.r);g.translate(-cam.x,-cam.y);const rad=hypot(w,h)/k;mat(cam.x,cam.y,rad);
+ for(const q of EX){/* loose bits of paper between the jobs, never under one */const near=STOP.some(p=>abs(p.x-q[0])<78&&abs(p.y-q[1])<60);if(near)continue;at(q[0],q[1],q[2],1,()=>poly(q[4],q[3]%2?pt([-4,-3,4,-3,3,3,-4,2]):pt([-4,3,4,2,0,-5]),0))}
+ STOP.forEach((p,i)=>{const on=i===cur,pv=from&&i===from.i;if(!on&&!pv)return;SA=on?1:clamp(1-(T-t0)/1.1);if(SA<=0)return;E=on?T-(enT[i]||0):99;ST=on?step:D.steps(i);SE=on?(RM?99:T-stT):99;if(RM)E=99;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=SA;S[p.id]();g.restore();g.globalAlpha=1;g.setLineDash([])});SA=1;g.restore()}
+requestAnimationFrame(frame);
+const nb=document.getElementById('nav');ids.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
