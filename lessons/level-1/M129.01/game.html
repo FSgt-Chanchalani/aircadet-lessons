@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M129.01 Review Game: Recite the Phonetic Alphabet and Numbers</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M129.01, recite the phonetic alphabet and numbers. Each team tunes in its own valve radio: right answers bring the next word of the message through clearly, wrong ones break into static and SAY AGAIN, with a call-sign challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a warm radio operator: clear, crisp, encouraging.
+   IDEA: the lesson's valve radio. Each team tunes in its own message, eight words long; every question is a word.
+   PICTURE: a walnut radio filling the frame: a speaker cloth where the message words light up in two rows, and a glowing dial whose red needle tunes in as the team scores. A wrong answer breaks into static with SAY AGAIN; a full message reads LOUD AND CLEAR. A call-sign challenge has the team tap the phonetic words in order.
+   COLOUR and TYPE: walnut, speaker cloth, dial glow, signal red and teal. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the radios on the right; on a phone the radios sit between them. */
+:root{--bg:#2a1a10;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M129.01 · Review game</p>
+ <h1>Recite the Phonetic Alphabet and Numbers</h1>
+ <p>Your team tunes in its own radio. Each question is one word of the message: a right answer <b>brings the next word through clearly</b>; a wrong one breaks into static. Eight words for loud and clear. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Tune in</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New message</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#2a1a10',ORA='#c8402a',TEAL='#2a8a8a',RED='#c8402a',YEL='#ffcf6a',INK='#1e1008';
+const PH={A:'Alpha',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliet',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-Ray',Y:'Yankee',Z:'Zulu'};
+const NUMS={0:'Zee-ro',1:'Wun',2:'Too',3:'Tree',4:'Fow-er',5:'Fife',6:'Six',7:'Seven',8:'Ait',9:'Nin-er'};
+const pick=(o,k,n=2)=>{const ks=Object.keys(o).filter(x=>x!==k).sort(()=>random()-.5).slice(0,n);return[o[k],...ks.map(x=>o[x])]};
+const L=Object.keys(PH),qs1=L.map(k=>['Say "'+k+'" on the radio.',pick(PH,k),'"'+k+'" is '+PH[k]+'.',0,'l'+k]);
+const qs2=Object.keys(NUMS).map(k=>['How do you say the number '+k+'?',pick(NUMS,k),k+' is "'+NUMS[k].toLowerCase()+'".',0,'n'+k]);
+const sections=[
+ {name:'Alpha to Zulu',k:5,questions:qs1},
+ {name:'Zee-ro to nin-er',k:4,questions:qs2.concat([
+  ['How do you say 5 280?',['Fife too ait zee-ro','Fife tou-sand too hundred ait-ee','Fifty-two eighty'],'Numbers are spoken as single digits, except whole thousands.',0,'x1'],
+  ['How do you say 5 000?',['Fife tou-sand','Fife zee-ro zee-ro zee-ro','Five thousand'],'Whole thousands: "fife tou-sand".',0,'x2'],
+  ['How is a decimal point said on the radio?',['Day-see-mal','Point','Dot'],'Symbols are spoken as words: "day-see-mal".',0,'x3']])},
+ {name:'On the radio',k:3,questions:[
+  ['Why use the phonetic alphabet?',['Letters that sound alike can be confused','It is shorter','It is a secret code'],'To avoid confusion between letters that sound alike, like M and N.',0,'w1'],
+  ['Which two letters does the guide give as sounding alike?',['M and N','A and Z','Q and W'],'M and N sound similar over the radio.',0,'w2'],
+  ['When might you hear call letters on a familiarization flight?',['When the pilot calls the tower','At the cafeteria','During drill'],'The pilot communicates the aircraft\u2019s call letters to the tower.',0,'w3'],
+  ['What do air traffic controllers use phonetic numbers for?',['To give pilots the runway to use','To count passengers','To set the radio volume'],'Controllers tell pilots which runway to use for takeoff and landing.',0,'w4'],
+  ['Why can a misheard message be serious?',['Real danger can come from misinterpretation','It wastes paper','The radio breaks'],'Real danger can occur from misinterpretation of messages.',0,'w5']]}
+];
+sections[0].task=()=>({q:'Spell "TOWER" phonetically, in order.',order:['Tango','Oscar','Whiskey','Echo','Romeo'],why:'T-O-W-E-R.'});
+sections[1].task=()=>({q:'Say runway 27 left to right… then add 9: order these to say "279".',order:['Too','Seven','Nin-er'],why:'Single digits: too, seven, nin-er.'});
+sections[0].rounds=[{type:'match',make:()=>{const ks=L.slice().sort(()=>random()-.5).slice(0,4);return{q:'Match each letter to its word.',pairs:ks.map(k=>[k,PH[k]]),why:'The phonetic alphabet.'}}}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Said right on the radio? True or false. Go fast.',items:[['3 is "tree"',true],['9 is "nine"',false],['4 is "fow-er"',true],['5 is "fife"',true],['8 is "eight"',false],['0 is "zee-ro"',true],['1 is "wun"',true]],secs:25,why:'Phonetic numbers.'})}];
+/* real-time challenge: call your own call sign one word at a time */
+const CALLS=['CFABC','CGKTN','CFRMX','CGDVY','CFJLQ'];
+sections[0].rounds.push({type:'custom',make:()=>{const cs=CALLS[floor(random()*CALLS.length)],letters=cs.split('');let at=0,miss=0;return{q:'Call sign: '+cs.slice(0,1)+'-'+cs.slice(1)+'. Tap the words in order to call it to the tower.',why:'Each letter is said as its phonetic word.',answer:letters.map(k=>PH[k]).join(' '),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr';const pool=[...new Set(letters.concat(L.filter(k=>!letters.includes(k)).sort(()=>random()-.5).slice(0,9-new Set(letters).size)))].sort(()=>random()-.5);
+  const shown=document.createElement('p');shown.style.cssText='grid-column:1/-1;margin:0;font:800 22px Barlow Condensed,sans-serif;letter-spacing:.06em';const upd=()=>shown.textContent=letters.map((k,i)=>i<at?k:'_').join(' ');upd();
+  const bs=pool.map(k=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=PH[k];b.onclick=()=>{if(k===letters[at]){at++;upd();b.animate([{background:'#ffe9a8'},{background:''}],{duration:300});if(at===letters.length)done(miss===0,miss?max(0,1-miss*.2):1,miss?miss+' say again':'Loud and clear')}else{miss++;b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}};return b});box.replaceChildren(shown,...bs)}}}});
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' words',scoreName:'Signal',teamNames:['Red radio','Teal radio'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const MSG=['ALPHA','BRAVO','CHARLIE','DELTA','ECHO','FOXTROT','GOLF','HOTEL'];
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#2a1a10';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#2a8a8a':'#c8402a',full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.8,done=floor(P+.02);
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the walnut radio fills the frame */const wg=g.createLinearGradient(0,y0,0,y0+H);wg.addColorStop(0,'#7e4a26');wg.addColorStop(1,'#5a3018');g.fillStyle=wg;g.fillRect(x0,y0,W,H);
+   /* speaker cloth with the message words lighting up, two rows of four */const cx0=x0+W*.04,cy0=y0+H*.2,cw=W*.92,ch=H*.5;g.fillStyle='#c8a878';g.fillRect(cx0,cy0,cw,ch);g.strokeStyle='rgba(120,90,60,.35)';g.lineWidth=1;for(let x=cx0;x<cx0+cw;x+=5){g.beginPath();g.moveTo(x,cy0);g.lineTo(x,cy0+ch);g.stroke()}
+   const fz=max(11,min(cw/4/6.2,ch*.22));g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+   for(let k=0;k<N;k++){const x=cx0+cw*(.125+(k%4)*.25),y=cy0+ch*(.28+floor(k/4)*.46),on=k<done,just=on&&k===done-1&&f&&f.ok&&age<.6;g.fillStyle=on?(just?'#fff':'#fff6dc'):'rgba(255,246,220,.25)';const bw=cw*.22,bh=ch*.36;g.fillRect(x-bw/2,y-bh/2,bw,bh);if(on){g.strokeStyle=col;g.lineWidth=2;g.strokeRect(x-bw/2,y-bh/2,bw,bh)}g.fillStyle=on?'#1e1008':'rgba(30,16,8,.25)';g.fillText(on?MSG[k]:'· · ·',x,y)}
+   /* the glowing dial: the needle tunes in as the message comes through */const dy=y0+H*.76,dh=H*.14;g.fillStyle='#1a1208';g.fillRect(cx0,dy,cw,dh);g.strokeStyle='#ffcf6a';g.lineWidth=1;for(let k=0;k<=40;k++){const x=cx0+cw*k/40;g.beginPath();g.moveTo(x,dy+2);g.lineTo(x,dy+(k%5?dh*.3:dh*.5));g.stroke()}
+   const nx=cx0+cw*(.08+.84*P/N)+(bad?sin(age*30)*6:0);g.strokeStyle='#e04030';g.lineWidth=3;g.beginPath();g.moveTo(nx,dy-2);g.lineTo(nx,dy+dh+2);g.stroke();
+   if(bad){g.globalAlpha=min(1,(1.8-age)*2);for(let q=0;q<60;q++){g.fillStyle='rgba(60,40,20,.6)';g.fillRect(cx0+random()*cw,cy0+random()*ch,3+random()*8,2)}const s='SAY AGAIN?',fz2=max(14,H*.1);g.font=`800 ${fz2}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width;g.fillStyle='#1e1008';g.fillRect(x0+W/2-tw/2-10,cy0+ch/2-fz2*.7,tw+20,fz2*1.4);g.fillStyle='#ff6a4a';g.fillText(s,x0+W/2,cy0+ch/2);g.globalAlpha=1}
+   if(full){const s='LOUD AND CLEAR',fz2=max(14,H*.1);g.font=`800 ${fz2}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width;g.fillStyle='#1e1008';g.fillRect(x0+W/2-tw/2-10,cy0+ch/2-fz2*.7,tw+20,fz2*1.4);g.fillStyle='#ffcf6a';g.fillText(s,x0+W/2,cy0+ch/2)}
+   g.restore();g.strokeStyle=act?'#ffcf6a':'rgba(0,0,0,.4)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your radio').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' WORDS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#2a1a10';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#2a1a10';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#ffcf6a';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

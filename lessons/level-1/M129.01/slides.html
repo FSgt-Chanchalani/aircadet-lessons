@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M129.01 Recite the Phonetic Alphabet and Numbers</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M129.01, recite the phonetic alphabet and numbers. A valve radio with a long glowing tuning dial: the needle moves from station to station across letter tiles for Alpha to Zulu, the numbers zee-ro to nin-er, call letters, single digits and decimals, a spell-your-name game and hangman.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a warm radio operator in a cosy radio room: clear, unhurried, every word crisp.
+   IDEA: the phonetic alphabet, told along one long valve radio. Every slide tunes to a new stretch of its glowing dial: static breaking up a message, M and N resolving into Mike and November, letter tiles for Alpha to Zulu lighting as the needle passes, call letters, numbers zee-ro to nin-er, single digits and thousands, a decimal, the two games, and over and out.
+   PICTURE: a wooden cabinet, a cream dial glowing with frequencies that run on from slide to slide, a red needle and a speaker cloth with sound bars.
+   COLOUR and TYPE: walnut, dial cream, valve glow, signal red and teal. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a dark wash, the radio right; on a phone the radio is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#2a1a10;--ink:#ffffff;--inkdk:#ffffff;--acc:#ffcf6a;--accdk:#ffcf6a;--lab:#ff8a6a;--labdk:#ff8a6a}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M129.01 · 30 min</p><h1 class="lt">Recite the Phonetic Alphabet and Numbers</h1><p class="big">Say it so they <b>hear</b> it</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Recite the Phonetic Alphabet and Numbers.</p><p>By the end of this lesson you will have recited the phonetic alphabet and numbers.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Clear on the radio</h2><p class="big">Misheard can be <b>dangerous</b></p></div><aside class="say" hidden><p>It is important to know how to properly use the phonetic alphabet and numbers while communicating over a radio. It mitigates any potential confusion when speaking over a radio.</p><p>Real danger can occur from misinterpretation of messages.</p><p>You will use this skill during familiarization flying, airport operations activities and aircrew survival training.</p></aside></section>
+<section class="slide" data-id="mn"><div class="col"><p class="k">The phonetic alphabet</p><h2>M or N?</h2><p class="big">Sounds alike?</p><p class="big">Say a <b>word</b></p></div><aside class="say" hidden><p>The phonetic alphabet is used because letters that sound similar might be confused when said over a radio. An example of similar sounding letters is M and N.</p><p>So each letter of the alphabet is associated with a word that is easily understood over the radio.</p></aside></section>
+<section class="slide" data-id="a1"><div class="col"><p class="k">The phonetic alphabet</p><h2>A to I</h2><p class="big">Say the <b>word</b></p></div><aside class="say" hidden><p>A, Alpha. B, Bravo. C, Charlie. D, Delta. E, Echo. F, Foxtrot. G, Golf. H, Hotel. I, India.</p><p>Have the cadets say each one back.</p></aside></section>
+<section class="slide" data-id="a2"><div class="col"><p class="k">The phonetic alphabet</p><h2>J to R</h2><p class="big">Say the <b>word</b></p></div><aside class="say" hidden><p>J, Juliet. K, Kilo. L, Lima. M, Mike. N, November. O, Oscar. P, Papa. Q, Quebec. R, Romeo.</p></aside></section>
+<section class="slide" data-id="a3"><div class="col"><p class="k">The phonetic alphabet</p><h2>S to Z</h2><p class="big">Say the <b>word</b></p></div><aside class="say" hidden><p>S, Sierra. T, Tango. U, Uniform. V, Victor. W, Whiskey. X, X-Ray. Y, Yankee. Z, Zulu.</p></aside></section>
+<section class="slide" data-id="call"><div class="col"><p class="k">The phonetic alphabet</p><h2>Call letters</h2><p class="big">Pilot to tower</p></div><aside class="say" hidden><p>Use of the phonetic alphabet can be heard on a familiarization flight when the pilot communicates the aircraft's call letters to the tower.</p><p>The letters on the screen are only an example.</p></aside></section>
+<section class="slide" data-id="nums"><div class="col"><p class="k">Phonetic numbers</p><h2>Numbers too</h2><p class="big">Zee-ro to <b>nin-er</b></p></div><aside class="say" hidden><p>Phonetic numbers are used to avoid misunderstandings when using radio communication.</p><p>0, zee-ro. 1, wun. 2, too. 3, tree. 4, fow-er. 5, fife. 6, six. 7, seven. 8, ait. 9, nin-er.</p></aside></section>
+<section class="slide" data-id="digits" data-steps="2"><div class="col"><p class="k">Phonetic numbers</p><h2>One digit at a time</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Single digits</li>
+<li class="big" data-s="2">Whole thousands: <b>tou-sand</b></li></ul></div><aside class="say" hidden><p>Numbers are always spoken as single digits, except for whole thousands.</p><p>For example, 5 280 is spoken "fife too ait zee-ro" and 5 000 is spoken "fife tou-sand".</p></aside></section>
+<section class="slide" data-id="decimal"><div class="col"><p class="k">Phonetic numbers</p><h2>Say the symbols</h2><p class="big"><b>.</b> = day-see-mal</p></div><aside class="say" hidden><p>Symbols are spoken as words over the radio; for example the word decimal, pronounced "day-see-mal", is used where there is a number with a decimal point.</p><p>Air traffic controllers use phonetic numbers to tell pilots what runway to use when taking off and landing.</p><p>The number on the screen is only an example.</p></aside></section>
+<section class="slide" data-id="chk" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Why use it?</span><div class="ans" data-s="1"><span>Letters that <b>sound alike</b></span></div></li>
+<li><span class="q">Say "Y"</span><div class="ans" data-s="2"><span><b>Yankee</b></span></div></li>
+<li><span class="q">Say "4"</span><div class="ans" data-s="3"><span><b>Fow-er</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Why is the phonetic alphabet used? To avoid confusion between letters that sound alike.</p><p>Q2. How is "Y" pronounced using the phonetic alphabet? Yankee.</p><p>Q3. How is the number four pronounced? Fow-er.</p></aside></section>
+<section class="slide" data-id="name" data-steps="3"><div class="col"><p class="k">Game 1 · 5 min</p><h2>Spell your name</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Two groups</li>
+<li class="big" data-s="2">Your name: <b>1 point</b></li>
+<li class="big" data-s="3">A number: <b>1 point</b></li></ul></div><aside class="say" hidden><p>Divide the class into two groups.</p><p>Alternating groups, each cadet spells their first and last name using the phonetic alphabet.</p><p>Give each cadet a number to pronounce.</p><p>For each cadet who spells their name correctly and pronounces the number correctly, the group gets two points (one for the name, one for the number). The group with the most points wins.</p></aside></section>
+<section class="slide" data-id="hang" data-steps="3"><div class="col"><p class="k">Game 2 · 10 min</p><h2>Hangman</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Ask <b>phonetically</b></li>
+<li class="big" data-s="2">Wrong: add a part</li>
+<li class="big" data-s="3">Guess it first</li></ul></div><aside class="say" hidden><p>Divide the class into two groups. Choose a word or phrase with numbers in it (for example, Mission Impossible 3) and write the blanks on the whiteboard. Draw the frame.</p><p>Alternating groups, each group asks for a letter or number phonetically. If it's in the phrase, write it in its blank. If not, draw the next part (head, body, arms, legs, feet) and write the letter on the board so it isn't chosen again.</p><p>The first group to guess the word or phrase wins. If the figure is complete first, both groups lose. Repeat.</p><p>Participation in the games confirms the lesson.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="confetti" data-pal="#2a1a10,#d8402a,#ffcf6a" data-qs="banner"><ul class="fin-sum"><li>Sounds alike? Say the <b>word</b>.</li><li>Numbers one digit at a time; whole <b>thousands</b> as tou-sand.</li><li>Symbols as words: <b>day-see-mal</b>.</li></ul><p class="fin-close">Using the phonetic alphabet and numbers properly makes sure radio messages are sent and understood.</p><p class="fin-note">You will use it on familiarization flights, in airport operations and in aircrew survival.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const WOOD='#6a3a1e',WOOD2='#7e4a26',GLASS='#f4dfa0',GLOW='#ffcf6a',INK='#1e1008',RED='#a8201a',CLOTH='#c8a878',CLOTH2='#b8946a',TEAL='#2a8a8a';
+/* ---------- one long valve radio: every slide is a different stretch of its tuning dial ---------- */
+const DY=33,DH=9,B=-26;
+function cabinet(idx){box(lg(0,-60,0,80,WOOD2,WOOD),-130,-60,260,160);for(let i=0;i<14;i++){const q=W.R[i+idx*3];al(.18);line('#4a2412',.3,-130,-56+i*11+q[0]*4,130,-54+i*11+q[1]*6);al(1)}
+ /* the glowing dial band, with frequencies running on from slide to slide */const G=g();G.fillStyle=rg(0,DY+DH/2,140,'#3a2a14','#1a1208');G.fillRect(-130,DY,260,DH);box('#3a2010',-130,DY-1,260,1);box('#3a2010',-130,DY+DH,260,1);
+ for(let x=-128;x<130;x+=4){const big=(x+128)%20===0;line(GLOW,.18,x,DY+1,x,DY+(big?3.6:2.2));if(big)txt(String(540+idx*120+floor((x+128)/20)*10),x,DY+DH-2.6,1.2,GLOW)}
+ /* the speaker cloth above the dial */box(CLOTH,-130,-70,260,DY-71);for(let x=-130;x<130;x+=1.6)line(CLOTH2,.12,x,-70,x,DY-1.5);for(let y=-70;y<DY-1.5;y+=1.6)line(CLOTH2,.12,-130,y,130,y);box(WOOD,-130,DY-1.5,260,1.5)}
+let NX=null;function needle(x){NX=x}function drawNeedle(x){line(RED,.5,x,DY-1,x,DY+DH+1);dot(RED,x,DY-1.6,.7)}
+function knob(x,y,r,a){dot('#2a1408',x,y,r+.6);dot('#4a2a14',x,y,r);line(GLOW,.5,x,y,x+cos(a)*r*.8,y+sin(a)*r*.8)}
+function bars(x,y,n,wd,ht,c=TEAL){for(let i=0;i<n;i++){const h=ht*(.25+.75*abs(sin(W.T*(3+i*.7)+i)));box(c,x+i*wd*1.4,y-h,wd,h)}}
+/* a letter tile: big letter, its word underneath; lights as the needle passes */
+function tile(x,y,L,word,on,wd=11,ht=11){box('rgba(0,0,0,.25)',x-wd/2+.5,y-ht/2+.6,wd,ht);box(on?'#fff6dc':'#e8d6b0',x-wd/2,y-ht/2,wd,ht);frame(on?RED:'#a08060',.25,x-wd/2,y-ht/2,wd,ht);
+ txt(L,x,y-1.6,3.4,on?INK:'#8a7458');txt(word,x,y+3,1.5,on?RED:'#8a7458')}
+function grid(items,cols,x0,y0,dx,dy,wd,ht){const n=items.length,cur=floor(W.E*1.4)%(n+3);items.forEach(([L,w],i)=>{const x=x0+(i%cols)*dx,y=y0+floor(i/cols)*dy;tile(x,y,L,w,i<=cur||cur>=n,wd,ht)});return cur}
+const A1=[['A','ALPHA'],['B','BRAVO'],['C','CHARLIE'],['D','DELTA'],['E','ECHO'],['F','FOXTROT'],['G','GOLF'],['H','HOTEL'],['I','INDIA']];
+const A2=[['J','JULIET'],['K','KILO'],['L','LIMA'],['M','MIKE'],['N','NOVEMBER'],['O','OSCAR'],['P','PAPA'],['Q','QUEBEC'],['R','ROMEO']];
+const A3=[['S','SIERRA'],['T','TANGO'],['U','UNIFORM'],['V','VICTOR'],['W','WHISKEY'],['X','X-RAY'],['Y','YANKEE'],['Z','ZULU']];
+const NUM=[['0','ZEE-RO'],['1','WUN'],['2','TOO'],['3','TREE'],['4','FOW-ER'],['5','FIFE'],['6','SIX'],['7','SEVEN'],['8','AIT'],['9','NIN-ER']];
+const idx={};
+const S={
+ title:{m:'room',z:1.2,d(){needle(-20+sin(W.T*.4)*40);knob(-6,-14,4,W.T*.4);knob(32,-14,4,-W.T*.3);bars(-1,2,16,1.4,14);txt('ALPHA · BRAVO · CHARLIE',13,8,2,INK)}},
+ why:{m:'room',z:1.3,d(){needle(14);/* static: the message breaks up */const s=sin(W.T*2)>0;for(let i=0;i<40;i++){const q=W.R[(i+floor(W.T*10))%200];al(.6);box('#5a4430',-8+q[0]*42,-22+q[1]*36,1+q[2]*4,.5);al(1)}txt(s?'"…ROGER, M…?"':'"…OR N…?"',13,-4,3,RED)}},
+ mn:{m:'room',z:1.35,d(){needle(3+(W.E>1.5?22:0)*clamp((W.E-1.5)*.6));const k=clamp((W.E-1)*.5);tile(3,-6,'M',k>0?'MIKE':'',k>.5,16,14);tile(25,-6,'N',k>0?'NOVEMBER':'',k>.5,16,14)}},
+ a1:{m:'room',z:1.25,d(){const c=grid(A1,3,-1,-17,14.5,13,12.5,12);needle(-1+(min(c,8)%3)*14.5)}},
+ a2:{m:'room',z:1.25,d(){const c=grid(A2,3,-1,-17,14.5,13,12.5,12);needle(-1+(min(c,8)%3)*14.5)}},
+ a3:{m:'room',z:1.25,d(){const c=grid(A3,3,-1,-17,14.5,13,12.5,12);needle(-1+(min(c,7)%3)*14.5)}},
+ call:{m:'room',z:1.3,d(){needle(14);const L=[['C','CHARLIE'],['F','FOXTROT'],['A','ALPHA'],['B','BRAVO'],['C','CHARLIE']];const cur=floor(W.E*1.2)%(L.length+3);L.forEach(([a,w],i)=>tile(-9+i*9.6,-8,a,w,i<=cur,9,11));txt('C-FABC',13,5,2.6,INK);txt('example',13,9,1.2,'#8a7458')}},
+ nums:{m:'room',z:1.25,d(){const c=grid(NUM,5,-8.5,-10,9.4,13,8.6,11);needle(-8.5+(min(c,9)%5)*9.4)}},
+ digits:{m:'room',z:1.3,d(){needle(14);const a=W.ST>=1,b=W.ST>=2;if(a){txt('5 280',13,-18,3.4,INK);txt('FIFE · TOO · AIT · ZEE-RO',13,-12,2.4,RED)}if(b){txt('5 000',13,0,3.4,INK);txt('FIFE TOU-SAND',13,6,2.4,RED)}}},
+ decimal:{m:'room',z:1.3,d(){needle(14);txt('1 2 1 . 5',13,-16,3.6,INK);txt('WUN TOO WUN DAY-SEE-MAL FIFE',13,-10,2.2,RED);txt('example',13,-6.6,1.2,'#8a7458');bars(-2,12,16,1.4,10)}},
+ chk:{m:'room',z:1.3,d(){needle(14+sin(W.T*.8)*14);for(let i=0;i<3;i++)if(W.ST>i)tile(-1+i*14.5,-6,['?','Y','4'][i],['ALIKE','YANKEE','FOW-ER'][i],1,12.5,12)}},
+ name:{m:'room',z:1.3,d(){needle(14);const L=[['A','ALPHA'],['L','LIMA'],['E','ECHO'],['X','X-RAY']];const cur=floor(W.E*1.2)%(L.length+3);L.forEach(([a,w],i)=>tile(-5+i*11,-10,a,w,i<=cur,10,11));for(let gp=0;gp<2;gp++){txt(gp?'GROUP 2':'GROUP 1',gp?28:0,5,1.6,INK);for(let p=0;p<(gp?3:4);p++)dot(gp?TEAL:RED,(gp?25:-4)+p*2.6,9,.9)}}},
+ hang:{m:'room',z:1.3,d(){needle(14);/* the blanks fill in as letters are called */const got='MISONPBLE3',k=floor(W.E*.9),shown=new Set(got.slice(0,k).split(''));['MISSION','IMPOSSIBLE 3'].forEach((wd,r)=>{let x=-9;for(const ch of wd){if(ch===' '){x+=2;continue}line(INK,.35,x-1.2,-14+r*8,x+1.2,-14+r*8);if(shown.has(ch))txt(ch,x,-16.6+r*8,2.6,INK);x+=3.4}});
+  /* the gallows frame from the guide */const fx=13,fy=15;line(INK,.5,fx-6,fy,fx+4,fy);line(INK,.5,fx-3,fy,fx-3,fy-16,fx+3,fy-16,fx+3,fy-13);if(W.E%9>4)dot(INK,fx+3,fy-11.6,1.4)}},
+ end:{m:'room',z:1.2,d(){needle(14);bars(-4,4,18,1.4,16,RED);txt('OVER AND OUT',13,10,2.6,INK)}}
+};
+/* fill the space: the radio cabinet stays put, everything on it is drawn large */
+const FILL={k:1.45,cx:13,cy:-5,tx:11,ty:1};
+Object.keys(S).forEach((k,i)=>{const d0=S[k].d,f=Object.assign({},FILL,S[k].fill||{});S[k].d=function(){cabinet(i);const G=g();G.save();G.translate(f.tx,f.ty);G.scale(f.k,f.k);G.translate(-f.cx,-f.cy);NX=null;d0.call(this);G.restore();if(NX!==null)drawNeedle(f.tx+f.k*(NX-f.cx))}});
+W.init({
+ moods:{room:{sky:['#2a1a10','#3a2414','#3a2414'],hill:['#2a1a10','#2a1a10'],ground:['#241408','#241408'],deco:'#2a1a10',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

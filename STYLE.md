@@ -170,3 +170,7 @@ Every plan.json has a `learn` block, shown on the lesson page above the plan and
 
 The instructor says most of it. A slide shows the heading and only the key words: usually one to three short lines (`p.big`) or one short line per step (`li.big`), each a few words, shown big. Check questions are short, with a big answer reveal. Everything the instructor needs to say goes in `<aside class="say" hidden>` at the end of each section, one `<p>` per point: presenter view shows it under "On this slide", and the printable slide notes use it. Safety steps stay word for word in the `say` aside and the plan; the slide shows a short keyword per step. `assets/adapt.js` hides the asides and sizes `p.big` and `li.big`.
 
+
+## Fill the picture: almost no blank space
+
+The picture beside the words must fill its space. Draw the main objects big: together they should cover most of the area to the right of the words, from near the top edge to near the bottom, with only a small margin. Big empty patches of background (an empty sky, a bare board, half a screen of floor) are a fault, just like overlaps. If a scene looks small on the contact sheet, scale it up (draw the scene inside a `translate`/`scale` around its centre) or add objects that belong in the world, then check that nothing is cut off at the edges. In games, each team's place should also fill its own frame.
