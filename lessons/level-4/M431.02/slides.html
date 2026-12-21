@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M431.02 Describe Flight Instruments</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M431.02, describe flight instruments. One long cockpit panel at night: the camera moves along it from the pitot static schematic to the airspeed indicator, altimeter and vertical speed indicator, a spinning gyroscope, the heading and attitude indicators, the turn co-ordinator, the angle of attack and Mach indicators, ending at dawn.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flight instructor on a night cross-country: precise, unhurried, sure of the panel.
+   IDEA: flight instruments, seen along one long cockpit panel at night. Each slide looks at a different part of it: all six instruments alive, the pitot static schematic with pitot and static lines lighting, a pitot tube icing and clearing, the airspeed indicator with its colour arcs, the altimeter's needles and aneroid capsule, the VSI lagging behind, readings for the class game, a tumbling gyroscope, three rotor drives, the heading, attitude and turn instruments, the AOA and Mach indicators, and dawn.
+   PICTURE: a dark panel with backlit dials under a windscreen of stars; every instrument moves.
+   COLOUR and TYPE: panel graphite, dial black and white, amber and cyan lines, ASI red, yellow, green and white. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a dark wash, the panel right; on a phone the panel is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#0b1430;--ink:#ffffff;--inkdk:#ffffff;--acc:#ffb020;--accdk:#ffb020;--lab:#5ad8ff;--labdk:#5ad8ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M431.02 · 60 min</p><h1 class="lt">Describe Flight Instruments</h1><p class="big">Read the <b>panel</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe Flight Instruments.</p><p>By the end of this lesson you will be expected to describe flight instruments.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>The basics of flight</h2><p class="big">Used on <b>every</b> flight</p><p class="big">Ready to <b>instruct</b></p></div><aside class="say" hidden><p>It is important to be able to describe flight instruments as they are the basic instruments used during flight.</p><p>It provides knowledge for potential instructional duties and is part of the fundamentals that cadets pursuing future aviation training will require.</p></aside></section>
+<section class="slide" data-id="ps" data-steps="2"><div class="col"><p class="k">Pitot static system</p><h2>Two pressures</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Pitot</strong>Pressure from moving forward</li>
+<li class="big" data-s="2"><strong>Static</strong>Still outside air</li></ul></div><aside class="say" hidden><p>Instruments connected to the pitot static system work on air pressure. There are two types of air pressure in the pitot static system: pitot pressure and static pressure.</p><p>Pitot pressure: the increase in air pressure caused by the forward motion of the aircraft through the air.</p><p>Static pressure: the atmospheric pressure outside the aircraft, not affected by turbulence or motion.</p><p>Show Figure A-1.</p></aside></section>
+<section class="slide" data-id="conn" data-steps="2"><div class="col"><p class="k">Pitot static system</p><h2>What connects where</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>ASI</strong>Pitot and static</li>
+<li class="big" data-s="2"><strong>Altimeter, VSI</strong>Static only</li></ul></div><aside class="say" hidden><p>The airspeed indicator (ASI) is connected to both the pitot pressure source (usually a tube attached to the nose or wing) and the static pressure port(s) (usually a small vent on the side of the aircraft).</p><p>The altimeter and the vertical speed indicator (VSI) are connected only to the static pressure port.</p></aside></section>
+<section class="slide" data-id="block"><div class="col"><p class="k">Pitot static system</p><h2>Keep it clear</h2><p class="big">Walk-around: <b>not blocked</b></p><p class="big">Ice? <b>Pitot heat</b></p></div><aside class="say" hidden><p>Both the pitot tube and static pressure ports should be carefully checked during the walk-around inspection prior to flight to ensure they are not blocked. A blockage will cause an instrument to provide an incorrect reading.</p><p>During flight, the pitot tube can become blocked by ice. Aircraft designed to be flown under instrument flight rules (IFR) have a pitot heater to prevent ice buildup in the pitot tube.</p></aside></section>
+<section class="slide" data-id="asi" data-steps="4"><div class="col"><p class="k">Airspeed indicator</p><h2>ASI colours</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Red line</strong>Never exceed</li>
+<li class="big" data-s="2"><strong>Yellow arc</strong>Caution</li>
+<li class="big" data-s="3"><strong>Green arc</strong>Normal</li>
+<li class="big" data-s="4"><strong>White arc</strong>Flaps</li></ul></div><aside class="say" hidden><p>The ASI is connected to both the pitot pressure source and static pressure port(s) and displays the difference between the two pressures as the speed of the aircraft moving through the air (not over the ground). Show Figure A-2.</p><p>Red: a red line indicates the never exceed speed (VNE).</p><p>Yellow: an arc from the maximum structural cruise (VNO) to the VNE, typically known as the caution range.</p><p>Green: the normal operating range, from the power-off stalling speed (VSL) to the VNO.</p><p>White: the range in which fully extended flaps may be used, from the power-off stalling speed with flaps and gear extended (VSO) to the maximum flaps extended speed (VFE).</p></aside></section>
+<section class="slide" data-id="asierr" data-steps="5"><div class="col"><p class="k">Airspeed indicator</p><h2>ASI errors</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">Density</li>
+<li class="big" data-s="2">Position</li>
+<li class="big" data-s="3">Lag</li>
+<li class="big" data-s="4">Icing</li>
+<li class="big" data-s="5">Water</li></ul></div><aside class="say" hidden><p>Density error: the ASI is calibrated for sea level pressure of 29.92 inches of mercury at 15 degrees Celsius. Temperature and pressure normally decrease with altitude, decreasing air density and causing the ASI to read less than the true airspeed.</p><p>Position error: results from the position of the pitot pressure source; eddies and the angle of the pitot source to the airflow cause it.</p><p>Lag error: a mechanical error from friction between working parts, causing a slight delay before a change in airspeed shows.</p><p>Icing error: a complete or partial blockage of the pitot by ice. Prevent or correct it with pitot heat (if equipped) or by descending to a lower altitude where the outside air temperature is higher.</p><p>Water error: water in the system can cause higher or lower readings or block it completely. Covering the pitot source when parked keeps out water, dirt and insects.</p></aside></section>
+<section class="slide" data-id="asidef" data-steps="4"><div class="col"><p class="k">Airspeed indicator</p><h2>Four airspeeds</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>IAS</strong>Read off the dial</li>
+<li class="big" data-s="2"><strong>CAS</strong>Corrected for lag and position</li>
+<li class="big" data-s="3"><strong>EAS</strong>Corrected for compressibility</li>
+<li class="big" data-s="4"><strong>TAS</strong>Corrected for density</li></ul></div><aside class="say" hidden><p>Indicated airspeed (IAS): the uncorrected airspeed read from the instrument dial.</p><p>Calibrated airspeed (CAS): the IAS corrected for instrument (lag) error and installation (position) error.</p><p>Equivalent airspeed (EAS): the CAS corrected for the compressibility factor; very significant above 10 000 feet and 250 knots.</p><p>True airspeed (TAS): the CAS (or EAS) corrected for density (pressure and temperature).</p><p>The numbers on the screen are only an example.</p></aside></section>
+<section class="slide" data-id="alt"><div class="col"><p class="k">Altimeter</p><h2>The altimeter</h2><p class="big">Static only</p><p class="big">Measures <b>outside air pressure</b></p></div><aside class="say" hidden><p>The altimeter is connected only to the static pressure port(s) and measures the pressure of the outside air.</p><p>A sealed aneroid capsule inside the case expands or contracts with changes in static pressure. This is mechanically linked to the needles, which rotate around the dial to show the altitude. Show Figure A-3.</p></aside></section>
+<section class="slide" data-id="alterr" data-steps="1"><div class="col"><p class="k">Altimeter</p><h2>High to low, look out below</h2><ul class="ls" data-steps="1">
+<li class="big" data-s="1">Pressure error</li></ul></div><aside class="say" hidden><p>Pressure error: barometric pressure varies from place to place. Correct it with an altimeter setting from the nearest aviation facility (flight service station, control tower, etc). All aircraft flying in the same area should use the same altimeter setting.</p><p>"From high to low, look out below": flying into lower pressure without correcting the setting, the altimeter reads higher than the actual altitude. It may show 4 000 feet while the aircraft is at 3 000 feet, which could cause a conflict with other aircraft or contact with the ground.</p><p>Abnormally high pressure: cold, dry air masses can exceed 31.00 inches of mercury (the limit of most altimeter setting scales); the actual altitude is then higher than indicated.</p><p>Abnormally cold temperature: extremely low temperatures may cause as much as 20 percent error, the altimeter reading higher than the actual altitude.</p><p>Mountain effect error: increased wind speed through mountain passes or in mountain waves may cause a localized low pressure; temperatures may also be affected.</p></aside></section>
+<section class="slide" data-id="altdef" data-steps="4"><div class="col"><p class="k">Altimeter</p><h2>Four altitudes</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Indicated</strong>Set to current pressure</li>
+<li class="big" data-s="2"><strong>Pressure</strong>Set to 29.92</li>
+<li class="big" data-s="3"><strong>Density</strong>Pressure altitude + temperature</li>
+<li class="big" data-s="4"><strong>Absolute</strong>Height above the surface</li></ul></div><aside class="say" hidden><p>Indicated altitude: displayed when the altimeter is set to the current barometric pressure.</p><p>Pressure altitude: displayed when set to the standard barometric pressure (29.92 inches of mercury).</p><p>Density altitude: the pressure altitude corrected for temperature.</p><p>Absolute altitude: the actual height above the Earth's surface (the altimeter set to field level pressure).</p></aside></section>
+<section class="slide" data-id="vsi"><div class="col"><p class="k">Vertical speed indicator</p><h2>Climbing or descending</h2><p class="big">Static only</p><p class="big"><b>Lag</b>: a few seconds</p></div><aside class="say" hidden><p>The VSI is connected only to the static pressure port(s). The rate of change of the static pressure moves the needle to show if altitude is increasing or decreasing. Show Figure A-4.</p><p>Even though the VSI quickly shows a climb or descent, it may take several seconds before the correct rate is displayed. This delay is known as lag.</p><p>An instantaneous VSI uses pistons and cylinders instead of the simpler aneroid capsule, and does not experience lag.</p></aside></section>
+<section class="slide" data-id="act" data-steps="3"><div class="col"><p class="k">Activity · 10 min</p><h2>Read it in 5 seconds</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Two groups</li>
+<li class="big" data-s="2">5 seconds to read</li>
+<li class="big" data-s="3">Wrong? The other group <b>steals</b></li></ul></div><aside class="say" hidden><p>Divide the cadets into two groups.</p><p>Set one working model at a time (ASI, altimeter or VSI, in no particular order) and give each group five seconds to read the instrument. Use the readings in Attachment B.</p><p>One group reads the instrument to the class: one point for a correct answer. If they can't, the other group can steal the point.</p><p>Repeat for the remaining time. The group with the most points wins. Participation confirms this teaching point.</p></aside></section>
+<section class="slide" data-id="gyro" data-steps="2"><div class="col"><p class="k">Gyroscopes</p><h2>The gyroscope</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Rigidity in space</strong>Keeps its plane of rotation</li>
+<li class="big" data-s="2"><strong>Precession</strong>Pushed: moves 90° on</li></ul></div><aside class="say" hidden><p>The gyroscope is a spinning wheel (rotor) in a universal mounting (gimbal) that allows its axle to be pointed in any direction. Show Figure A-5.</p><p>Gyroscopic inertia (rigidity in space): the tendency of a rotating object to remain in its plane of rotation. The rotor stays in place however the gimbal is moved around it.</p><p>Precession: when a force is applied perpendicular to its plane of rotation, a rotating body turns in the direction of its rotation 90 degrees to its axis and takes up a new plane of rotation parallel to the force applied.</p><p>Demonstrate gyroscopic inertia and precession with a gyroscope.</p></aside></section>
+<section class="slide" data-id="power" data-steps="3"><div class="col"><p class="k">Gyroscopes</p><h2>What spins the rotor</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Engine vacuum</strong>Needs the engine running</li>
+<li class="big" data-s="2"><strong>Venturi</strong>Needs airspeed, adds drag</li>
+<li class="big" data-s="3"><strong>Electric</strong>Works up high</li></ul></div><aside class="say" hidden><p>The rotor must be kept spinning at a constant speed.</p><p>Engine driven vacuum system: a pump powered by the engine; it does not work if the engine is not running. A variation uses positive air pressure to spin the rotor.</p><p>Venturi driven vacuum system: a venturi tube outside the aircraft creates a vacuum. Simple, no moving parts to fail, but depends on airspeed and causes extra drag.</p><p>Electrically driven gyroscopes: spun by an electric motor; they work at high altitudes where vacuum systems are ineffective.</p><p>Care: filter the air that spins the rotor, handle instruments gently, cage some gyroscopes before aerobatics; venturi systems can be blocked by ice.</p></aside></section>
+<section class="slide" data-id="hi"><div class="col"><p class="k">Gyroscopic instruments</p><h2>Heading indicator</h2><p class="big">Steady, no compass errors</p><p class="big">Reset every <b>15 min</b></p></div><aside class="say" hidden><p>The HI (directional gyro) is steady and accurate: it is not afflicted with the magnetic compass errors (northerly turning error, acceleration and deceleration errors) and reads accurately even in rough air. Show Figure A-6. (The magnetic compass is in EO M437.02.)</p><p>Vacuum driven HIs may take up to five minutes to reach operating speed; venturi driven HIs can't be used while taxiing or during takeoff. Once spinning, set the HI to the current heading (magnetic compass or runway heading).</p><p>Friction causes precession: the reading drifts about three degrees in 15 minutes. Apparent precession comes from the Earth's rotation: zero at the equator, 15 degrees per hour at the poles.</p><p>Correct both by resetting the HI from the magnetic compass in straight and level flight every 15 minutes.</p></aside></section>
+<section class="slide" data-id="ai"><div class="col"><p class="k">Gyroscopic instruments</p><h2>Attitude indicator</h2><p class="big">An <b>artificial horizon</b></p><p class="big">Shows <b>pitch</b> and <b>bank</b></p></div><aside class="say" hidden><p>The AI (artificial horizon or gyro horizon) gives the pilot an artificial horizon during poor visibility (fog, clouds, rain, snow). It provides attitude information: pitch and bank. Show Figure A-7.</p><p>During acceleration or deceleration, precession causes a slight indication of a climb or descent, respectively.</p></aside></section>
+<section class="slide" data-id="turn" data-steps="3"><div class="col"><p class="k">Gyroscopic instruments</p><h2>Turn instruments</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Needle</strong>Rate and direction of turn</li>
+<li class="big" data-s="2"><strong>Ball</strong>Slip or skid</li>
+<li class="big" data-s="3"><strong>Turn co-ordinator</strong>Also rate of roll</li></ul></div><aside class="say" hidden><p>The turn and slip indicator (needle and ball) combines two instruments. The needle, controlled by a gyroscope, shows the direction and rate of turn. The ball is controlled by gravity. Show Figure A-8.</p><p>In a properly executed turn the ball stays in the centre. In a slipping turn there is not enough centrifugal force and gravity pulls the ball toward the turn. In a skidding turn there is not enough centripetal force and the ball moves away from the turn.</p><p>It does not show the amount of bank: only the rate of turn and whether the aircraft is slipping or skidding. A standard rate (rate one) turn is three degrees per second: 360 degrees in two minutes.</p><p>If the needle is centred but the ball is not, the wing on the side the ball has moved to is low.</p><p>The turn co-ordinator is an updated version that also displays the rate of roll. Show Figure A-9.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Gyroscopic inertia?</span><div class="ans" data-s="1"><span>Stays in its <b>plane of rotation</b></span></div></li>
+<li><span class="q">HI errors?</span><div class="ans" data-s="2"><span><b>Precession</b>, apparent precession</span></div></li>
+<li><span class="q">Turn and roll rate?</span><div class="ans" data-s="3"><span><b>Turn co-ordinator</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is gyroscopic inertia? The tendency of a rotating object to remain in its plane of rotation.</p><p>Q2. What errors affect the HI? Precession and apparent precession.</p><p>Q3. Which gyroscopic instrument can display the rate of roll as well as the rate of turn? The turn co-ordinator.</p></aside></section>
+<section class="slide" data-id="aoa"><div class="col"><p class="k">Angle of attack indicator</p><h2>AOA indicator</h2><p class="big"><b>Chord line</b> vs <b>relative airflow</b></p><p class="big">Warns before a <b>stall</b></p></div><aside class="say" hidden><p>An aircraft will stall at different airspeeds depending on weight, load factor and configuration. A stall occurs if the critical angle of attack is exceeded. Show Figure A-10.</p><p>The AOA indicator displays the relationship between the chord line of the wing and the relative airflow. Many have colour-coded ranges to alert the pilot that the critical AOA is being approached.</p><p>Check: What does the AOA indicator display? The relationship between the chord line of the wing and the relative airflow.</p></aside></section>
+<section class="slide" data-id="mach"><div class="col"><p class="k">Mach indicator</p><h2>Mach indicator</h2><p class="big">Airspeed <b>÷</b> speed of sound</p><p class="big">Mach 1 = <b>speed of sound</b></p></div><aside class="say" hidden><p>The Mach indicator displays the ratio of airspeed to the local speed of sound. The Mach number is calculated by dividing the airspeed by the speed of sound. Mach one means the aircraft is travelling at the speed of sound. Show Figure A-11.</p><p>The Mach indicator measures and correlates static and dynamic pressures.</p><p>Hand out Attachment A (flight instruments) to each cadet.</p><p>Check: How is the Mach number calculated? By dividing the airspeed by the speed of sound.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Density altitude?</span><div class="ans" data-s="1"><span>Pressure altitude <b>+ temperature</b></span></div></li>
+<li><span class="q">Rate one, 360°?</span><div class="ans" data-s="2"><span><b>Two minutes</b></span></div></li>
+<li><span class="q">Mach indicator works by?</span><div class="ans" data-s="3"><span>Static and <b>dynamic</b> pressures</span></div></li></ol></div><aside class="say" hidden><p>Q1. What is density altitude? The pressure altitude corrected for temperature.</p><p>Q2. How long does it take to complete a standard rate 360-degree turn? Two minutes.</p><p>Q3. How does the Mach indicator work? By measuring and correlating static and dynamic pressures.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#05070f,#ffb020,#5ad8ff" data-qs="banner"><ul class="fin-sum"><li><b>Pitot static</b>: ASI, altimeter, VSI.</li><li><b>Gyroscopic</b>: heading, attitude, turn.</li><li>AOA and <b>Mach</b> indicators.</li></ul><p class="fin-close">Future aviation training and instructional duties need these instruments.</p><p class="fin-note">Attachment A is your handout of every instrument.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const PANEL='#23262c',PANEL2='#2c3038',FACE='#0c0d10',WHT='#f2f2ee',RED='#e2342a',YEL='#ffc61a',GRN='#2fbf5a',AMB='#ffb020',SKY='#3a6ab8',EARTH='#8a5a2a',CYAN='#5ad8ff';
+/* ---------- one long cockpit panel at night: each slide looks at a different part of it ---------- */
+const PT=-4;/* top edge of the panel */
+function panel(){box(PANEL,-130,PT,260,120);box('#1a1c21',-130,PT,260,1.4);for(let x=-126;x<130;x+=9.6)dot('#3a3e46',x,PT+3,.35);
+ /* the windscreen frame above: the night outside shows through */box('#15171b',-130,-80,260,3);for(let x=-120;x<130;x+=60)poly('#15171b',[[x-1.5,-80],[x+1.5,-80],[x+3.4,PT],[x-.4,PT]])}
+function bezel(x,y,r){dot('#111',x,y,r+1.4);dot('#3a3e46',x,y,r+.9);dot(FACE,x,y,r);for(let i=0;i<4;i++){const a=PI/4+i*PI/2;dot('#55595f',x+cos(a)*(r+.45),y+sin(a)*(r+.45),.35)}}
+function glare(x,y,r){al(.08);ell('#fff',x-r*.3,y-r*.45,r*.55,r*.25,-.5);al(1)}
+function needle(x,y,r,a,c=WHT,wd=.5){const G=g();G.save();G.translate(x,y);G.rotate(a);poly(c,[[-wd,0],[0,-r],[wd,0],[0,r*.18]]);G.restore();dot('#444',x,y,r*.08)}
+function ticks(x,y,r,a0,a1,n,len=.12,c=WHT,lw=.2){for(let i=0;i<=n;i++){const a=mix(a0,a1,i/n)-PI/2;line(c,lw,x+cos(a)*r,y+sin(a)*r,x+cos(a)*r*(1-len),y+sin(a)*r*(1-len))}}
+function arc(x,y,r,a0,a1,c,lw){const G=g();G.strokeStyle=c;G.lineWidth=lw;G.beginPath();G.arc(x,y,r,a0-PI/2,a1-PI/2);G.stroke()}
+/* the instruments; each one is live */
+const AS=v=>mix(-2.4,2.4,clamp((v-20)/200));
+function ASI(x,y,r,v,hl=0){bezel(x,y,r);const k=hl;arc(x,y,r*.88,AS(40),AS(85),'#fff',r*.06);arc(x,y,r*.95,AS(48),AS(128),GRN,r*.1);arc(x,y,r*.95,AS(128),AS(163),YEL,r*.1);line(RED,r*.08,...((a)=>[x+cos(a-PI/2)*r*.78,y+sin(a-PI/2)*r*.78,x+cos(a-PI/2)*r,y+sin(a-PI/2)*r])(AS(163)));
+ if(k){const a=[AS(163),AS(145),AS(90),AS(60)][k-1],R=r*1.08;al(.5+.4*sin(W.T*5));dot(YEL,x+cos(a-PI/2)*R,y+sin(a-PI/2)*R,r*.08);al(1)}
+ ticks(x,y,r,-2.4,2.4,20,.1);txt('KNOTS',x,y+r*.38,1.4,'#bbb');needle(x,y,r*.85,AS(v));glare(x,y,r)}
+function ALT(x,y,r,ft){bezel(x,y,r);ticks(x,y,r,0,TAU*.9,9,.14);for(let i=0;i<10;i++){const a=i/10*TAU-PI/2;txt(String(i),x+cos(a)*r*.7,y+sin(a)*r*.7,1.5,WHT)}needle(x,y,r*.55,(ft/10000)*TAU,WHT,.8);needle(x,y,r*.85,(ft%1000)/1000*TAU,WHT,.45);txt('ALT',x,y+r*.35,1.2,'#bbb');glare(x,y,r)}
+function VSI(x,y,r,fpm){bezel(x,y,r);ticks(x,y,r,-PI*.9-PI/2,PI*.9-PI/2,12,.12);txt('UP',x-r*.4,y-r*.35,1.3,'#bbb');txt('DN',x-r*.4,y+r*.35,1.3,'#bbb');txt('0',x-r*.72,y,1.5,WHT);needle(x,y,r*.85,-PI/2+clamp(fpm/2000,-1,1)*PI*.9);glare(x,y,r)}
+function AI(x,y,r,pitch,bank){bezel(x,y,r);const G=g();G.save();G.beginPath();G.arc(x,y,r*.96,0,TAU);G.clip();G.translate(x,y);G.rotate(bank);box(SKY,-r*1.5,-r*1.5+pitch*r,r*3,r*1.5);box(EARTH,-r*1.5,pitch*r,r*3,r*1.5);line(WHT,.3,-r*1.5,pitch*r,r*1.5,pitch*r);for(let i=-2;i<=2;i++)if(i)line(WHT,.2,-r*.2,pitch*r+i*r*.18,r*.2,pitch*r+i*r*.18);G.restore();
+ line(YEL,.6,x-r*.6,y,x-r*.2,y,x-r*.1,y+r*.12);line(YEL,.6,x+r*.6,y,x+r*.2,y,x+r*.1,y+r*.12);dot(YEL,x,y,r*.05);glare(x,y,r)}
+function HI(x,y,r,hdg){bezel(x,y,r);const G=g();G.save();G.translate(x,y);G.rotate(-hdg*PI/180);for(let i=0;i<36;i++){const a=i/36*TAU;G.save();G.rotate(a);line(WHT,.18,0,-r*.92,0,-r*(i%3?.84:.78));if(i%9===0){G.translate(0,-r*.62);txt(['N','E','S','W'][i/9],0,0,1.7,WHT)}G.restore()}G.restore();poly(YEL,[[x,y-r*.5],[x-r*.12,y+r*.1],[x+r*.12,y+r*.1]]);box(YEL,x-r*.35,y-r*.05,r*.7,r*.1);line(AMB,.3,x,y-r,x,y-r*.86);glare(x,y,r)}
+function TC(x,y,r,turn,ball){bezel(x,y,r);txt('L',x-r*.72,y+r*.25,1.4,WHT);txt('R',x+r*.72,y+r*.25,1.4,WHT);const G=g();G.save();G.translate(x,y);G.rotate(turn);box(WHT,-r*.7,-r*.04,r*1.4,r*.08);dot(WHT,0,0,r*.12);box(WHT,-r*.03,-r*.22,r*.06,r*.2);G.restore();
+ /* the inclinometer: a glass tube with the ball */box('#30343a',x-r*.45,y+r*.42,r*.9,r*.22);line('#888',.15,x-r*.08,y+r*.42,x-r*.08,y+r*.64);line('#888',.15,x+r*.08,y+r*.42,x+r*.08,y+r*.64);dot('#111',x+ball*r*.35,y+r*.53,r*.09);glare(x,y,r)}
+function AOA(x,y,r,v){bezel(x,y,r);arc(x,y,r*.9,-2,0,GRN,r*.12);arc(x,y,r*.9,0,1.2,YEL,r*.12);arc(x,y,r*.9,1.2,2,RED,r*.12);txt('AOA',x,y+r*.4,1.3,'#bbb');needle(x,y,r*.85,mix(-2,2,v));glare(x,y,r)}
+function MACH(x,y,r,m){bezel(x,y,r);ticks(x,y,r,-2.3,2.3,10,.12);txt('MACH',x,y+r*.4,1.3,'#bbb');const s=m.toFixed(2);box('#000',x-r*.32,y-r*.6,r*.64,r*.28);txt(s,x,y-r*.46,1.5,AMB);needle(x,y,r*.85,mix(-2.3,2.3,m/2));glare(x,y,r)}
+function label(s,x,y,c=WHT){box('#15171b',x-s.length*.55-1,y-1.4,s.length*1.1+2,2.8);txt(s,x,y,1.5,c)}
+/* schematic of the pitot static system, etched into a panel placard */
+function schematic(x,y,st){box('#1a2230',x-24,y-14,52,30);frame('#3a4a60',.3,x-24,y-14,52,30);
+ /* nose with pitot tube and static port */poly('#3a4658',[[x-22,y-10],[x-6,y-10],[x-2,y-6],[x-6,y-2],[x-22,y-2]]);line(WHT,.5,x-2,y-6,x+3,y-6);dot(WHT,x-12,y-2,.6);
+ const flow=(W.T*.6)%1,P=st>=1,Sd=st>=2;txt('PITOT',x+3,y-8.6,1.3,P?AMB:'#667');txt('STATIC',x-12,y+1,1.3,Sd?CYAN:'#667');
+ const ins=[['ASI',x-14,y+11],['ALT',x+2,y+11],['VSI',x+18,y+11]];ins.forEach(([n,ix,iy])=>{dot('#0c0d10',ix,iy,3);txt(n,ix,iy,1.3,WHT)});
+ /* pitot line to the ASI only; static line to all three */if(P){line(AMB,.45,x+3,y-6,x+6,y-6,x+6,y+4,x-14,y+4,x-14,y+8);for(let i=0;i<3;i++){const k=(flow+i/3)%1;dot(AMB,mix(x+6,x-14,k),y+4,.4)}}
+ if(Sd){line(CYAN,.45,x-12,y-1.4,x-12,y+6,x+18,y+6,x+18,y+8);line(CYAN,.45,x+2,y+6,x+2,y+8);line(CYAN,.45,x-14,y+6,x-14,y+8)}}
+function gyro(x,y,r){/* a rotor in its gimbal: the gimbal tumbles, the rotor holds its plane */const t=W.T;const G=g();G.strokeStyle='#8a94a6';G.lineWidth=.6;G.beginPath();G.ellipse(x,y,r,r*abs(cos(t*.7))+.3,0,0,TAU);G.stroke();G.beginPath();G.ellipse(x,y,r*abs(cos(t*.5))+.3,r,0,0,TAU);G.stroke();
+ G.strokeStyle=AMB;G.lineWidth=1;G.beginPath();G.ellipse(x,y,r*.7,r*.22,0,0,TAU);G.stroke();for(let i=0;i<6;i++){const a=t*12+i;dot(AMB,x+cos(a)*r*.7,y+sin(a)*r*.22,.35)}line(WHT,.4,x,y-r*.9,x,y+r*.9)}
+const F=14,FX=16,FY=13;/* the focus instrument */
+const S={
+ title:{m:'night',z:1.15,d(){panel();ASI(-10,14,7,110+sin(W.T*.6)*8);AI(10,14,7,sin(W.T*.4)*.08,sin(W.T*.3)*.2);ALT(30,14,7,4500+W.E*40);TC(-10,32,7,sin(W.T*.3)*.3,sin(W.T*.5)*.3);HI(10,32,7,(W.E*4)%360);VSI(30,32,7,sin(W.T*.4)*600)}},
+ why:{m:'night',z:1.3,d(){panel();ASI(-4,13,8,100);AI(14,13,8,0,0);ALT(32,13,8,3000);label('SIX BASIC INSTRUMENTS',14,-1)}},
+ ps:{m:'night',z:1.25,d(){panel();schematic(14,16,W.ST)}},
+ conn:{m:'night',z:1.25,d(){panel();schematic(14,16,2);if(W.ST>=1)label('ASI: PITOT + STATIC',4,32,AMB);if(W.ST>=2)label('ALT · VSI: STATIC ONLY',28,32,CYAN)}},
+ block:{m:'night',z:1.3,d(){panel();/* the pitot tube on the wing, with ice creeping on and the heater melting it */const x=14,y=14;box('#3a4658',x-20,y-2,30,4);line(WHT,.8,x+10,y,x+20,y);const ice=W.ST>=0?(sin(W.T*.5)*.5+.5):0;al(ice);box('#bfe8ff',x+16,y-1.4,5,2.8);al(1);label('PITOT HEAT',x,y+10,AMB);al(1-ice);label('CLEAR',x+18,y-6,GRN);al(1)}},
+ asi:{m:'night',z:1.35,d(){panel();ASI(FX,FY,F,mix(60,170,(sin(W.T*.4)+1)/2),W.ST)}},
+ asierr:{m:'night',z:1.35,d(){panel();ASI(FX,FY,F,95+sin(W.T*7)*W.ST*1.5);const L=['DENSITY','POSITION','LAG','ICING','WATER'];L.forEach((t,i)=>{if(W.ST>i)label(t,35,-1+i*6.4,AMB)})}},
+ asidef:{m:'night',z:1.3,d(){panel();ASI(4,FY,11,104);const L=[['IAS','100'],['CAS','102'],['EAS','101'],['TAS','118']];L.forEach(([a,b],i)=>{if(W.ST>i){box('#000',22,1+i*6.2,20,4.6);txt(a,25,3.3+i*6.2,1.6,AMB,{a:'left'});txt(b+' KT',40,3.3+i*6.2,1.6,WHT,{a:'right'})}});txt('example',32,27,1.2,'#778')}},
+ alt:{m:'night',z:1.35,d(){panel();ALT(FX-4,FY,F,2000+W.E*90);/* the aneroid capsule breathes with pressure */const k=sin(W.T*1.2);ell('#8a94a6',33,FY,4+k*.8,2.2);ell('#6a7486',33,FY,3+k*.6,1.4);label('ANEROID CAPSULE',31,FY+6,WHT)}},
+ alterr:{m:'night',z:1.3,d(){panel();ALT(6,FY,10,4000);label('READS 4 000',6,FY+13,WHT);/* the true height is lower: the aircraft over the ground */const tr=W.ST>=1?1:0;al(.4+.6*tr);label('REALLY 3 000',30,FY+13,RED);al(1);ALT(30,FY,10,mix(4000,3000,clamp(W.SE*.5)*(W.ST>=1?1:0)))}},
+ altdef:{m:'night',z:1.3,d(){panel();ALT(4,FY,11,5000);const L=['INDICATED','PRESSURE','DENSITY','ABSOLUTE'];L.forEach((t,i)=>{if(W.ST>i)label(t,32,2+i*6.2,AMB)})}},
+ vsi:{m:'night',z:1.35,d(){panel();const tgt=sin(W.T*.35)*1200,lag=sin(W.T*.35-.8)*1200;VSI(FX,FY,F,lag);label('LAG: A FEW SECONDS',FX,FY+19,AMB)}},
+ act:{m:'night',z:1.25,d(){panel();const k=floor(W.E/5)%3,v=[[125,0,0],[0,8900,0],[0,0,-900]][k];ASI(-6,FY,8,k===0?125:60);ALT(12,FY,8,k===1?8900:1000);VSI(30,FY,8,k===2?-900:0);const sel=[-6,12,30][k];al(.5+.5*sin(W.T*6));frame(AMB,.6,sel-10,FY-10,20,20);al(1);const c=5-(W.E%5);label(String(Math.ceil(c))+' S',sel,FY+15,AMB)}},
+ gyro:{m:'night',z:1.35,d(){panel();gyro(FX,FY,12);if(W.ST>=1)label('RIGIDITY IN SPACE',FX,FY+17,AMB);if(W.ST>=2)label('PRECESSION: 90°',FX,FY-17+1,CYAN)}},
+ power:{m:'night',z:1.3,d(){panel();const L=[['ENGINE VACUUM',AMB],['VENTURI',CYAN],['ELECTRIC',GRN]];L.forEach(([t,c],i)=>{const x=-2+i*20,on=W.ST>i;dot('#0c0d10',x,FY,7);al(on?1:.25);const G=g();G.save();G.translate(x,FY);G.rotate(W.T*(on?8:0));for(let j=0;j<6;j++){G.rotate(PI/3);box(c,-.4,-5.6,.8,4)}G.restore();al(1);if(on)label(t,x,FY+10,c)})}},
+ hi:{m:'night',z:1.35,d(){panel();HI(FX,FY,F,(W.E*6)%360);label('RESET EVERY 15 MIN',FX,FY+19,AMB)}},
+ ai:{m:'night',z:1.35,d(){panel();AI(FX,FY,F,sin(W.T*.5)*.15,sin(W.T*.35)*.35);label('PITCH AND BANK',FX,FY+19,AMB)}},
+ turn:{m:'night',z:1.35,d(){panel();const sk=W.ST>=2?sin(W.T*.8)*.8:0;TC(FX,FY,F,W.ST>=1?.35:0,sk);if(W.ST>=1)label('RATE ONE: 3° A SECOND',FX,FY-18,AMB);if(W.ST>=2)label(sk>.3?'SKID':sk<-.3?'SLIP':'BALANCED',FX,FY+19,sk>.3||sk<-.3?RED:GRN);if(W.ST>=3)label('+ RATE OF ROLL',FX,FY+25,CYAN)}},
+ aoa:{m:'night',z:1.35,d(){panel();const v=(sin(W.T*.5)+1)/2;AOA(FX-10,FY,11,v);/* the wing's chord line meets the relative airflow */const x=28,y=FY,a=mix(-.05,.32,v),G=g();G.save();G.translate(x,y);G.rotate(-a);poly('#dfe4ea',[[-6,0],[-4,-1.2],[2,-1],[6,0],[2,.5],[-4,.6]]);line(AMB,.25,-8,0,8,0);G.restore();for(let i=0;i<3;i++){const k=(W.T*.8+i/3)%1;line(CYAN,.2,x-12+k*4,y+i-1,x-8+k*4,y+i-1)}if(v>.85)label('STALL WARNING',x,y+9,RED)}},
+ mach:{m:'night',z:1.35,d(){panel();const m=(sin(W.T*.35)+1)*.6;MACH(FX,FY,F,m);label('AIRSPEED ÷ SPEED OF SOUND',FX,FY+19,AMB)}},
+ chk1:{m:'night',z:1.3,d(){panel();gyro(6,FY,8);HI(30,FY,9,(W.E*6)%360)}},
+ chk2:{m:'night',z:1.3,d(){panel();ALT(-6,FY,7,3500);TC(12,FY,7,.35,0);MACH(30,FY,7,.8)}},
+ end:{m:'dawn',z:1.15,d(){panel();AI(0,16,8,0,0);ASI(20,16,8,105);ALT(40,16,8,6500)}}
+};
+W.init({
+ moods:{night:{sky:['#05070f','#0b1430','#1a2a50'],hill:['#0c1222','#101830'],ground:['#0a0e18','#060810'],deco:'#0c1222',stars:1,dk:1},
+  dawn:{sky:['#0a1030','#5a3a6a','#f08a4a'],hill:['#2a2040','#3a2a4a'],ground:['#1a1428','#120e1e'],deco:'#2a2040',stars:1,dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

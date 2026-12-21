@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M431.02 Review Game: Describe Flight Instruments</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M431.02, describe flight instruments. Each team flies its own night climb: right answers add 1 000 feet on a live altimeter, wrong ones flash the master caution, and a read-it-in-five-seconds instrument challenge comes from the guide.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flight instructor on a night climb: short calls, clear corrections.
+   IDEA: the lesson's cockpit panel. Each team flies its own climb to 8 000 feet; every question is 1 000 feet.
+   PICTURE: a windscreen where the stars fade and the ground falls away as the flight climbs, over a panel with a live altimeter, VSI and attitude indicator, and eight altitude lamps. A right answer climbs; a wrong one flashes MASTER CAUTION, drops the VSI and rocks the wings. A read-it-in-five-seconds challenge shows a real dial.
+   COLOUR and TYPE: panel graphite, dial black and white, amber and cyan team lights. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the cockpits on the right; on a phone the cockpits sit between them. */
+:root{--bg:#0b1022;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M431.02 · Review game</p>
+ <h1>Describe Flight Instruments</h1>
+ <p>Your team flies its own night climb. Each question is 1 000 feet: a right answer <b>climbs the aircraft</b>; a wrong one flashes the master caution. Reach 8 000 feet to cruise. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Take off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#23262c',ORA='#ffb020',TEAL='#5ad8ff',RED='#e2342a',YEL='#ffb020',INK='#111';
+const sections=[
+ {name:'Pitot static',k:4,questions:[
+  ['Which instrument uses both pitot and static pressure?',['Airspeed indicator','Altimeter','Vertical speed indicator'],'The ASI is connected to both the pitot source and the static port(s).',0,'a1'],
+  ['The altimeter is connected to…',['The static port only','The pitot tube only','The vacuum pump'],'The altimeter and VSI are connected only to the static pressure port.',0,'a2'],
+  ['Pitot pressure is…',['The pressure increase from moving forward','The still outside air pressure','Engine oil pressure'],'The increase in air pressure caused by the forward motion of the aircraft through the air.',0,'a3'],
+  ['What stops ice blocking the pitot tube in IFR aircraft?',['A pitot heater','A static port','A venturi'],'Aircraft designed for IFR flight have a pitot heater.',0,'a4'],
+  ['The red line on the ASI shows…',['The never exceed speed','The stall speed','The flap range'],'A red line indicates the never exceed speed (VNE).',0,'a5'],
+  ['The ASI\u2019s green arc is…',['The normal operating range','The caution range','The flap range'],'Green: the normal operating range, from VSL to VNO.',0,'a6'],
+  ['The ASI\u2019s white arc shows…',['When full flaps may be used','The caution range','Never exceed'],'White: the range in which fully extended flaps may be used.',0,'a7'],
+  ['Higher up, thinner air makes the ASI read…',['Less than the true airspeed','More than the true airspeed','Exactly right'],'Density error: the ASI reads less than true airspeed as density falls.',0,'a8'],
+  ['A slight delay in the ASI from friction is…',['Lag error','Position error','Water error'],'Lag error comes from friction between the working parts.',0,'a9'],
+  ['The IAS corrected for lag and position error is…',['Calibrated airspeed','True airspeed','Equivalent airspeed'],'CAS: the IAS corrected for instrument (lag) and installation (position) error.',0,'a10'],
+  ['Flying from high to low pressure without resetting, the altimeter reads…',['Higher than you really are','Lower than you really are','Correctly'],'From high to low, look out below: it reads higher than the actual altitude.',0,'a11'],
+  ['Density altitude is…',['Pressure altitude corrected for temperature','Height above the ground','The altimeter set to 29.92'],'Density altitude: the pressure altitude corrected for temperature.',0,'a12'],
+  ['The few seconds\u2019 delay in the VSI is called…',['Lag','Precession','Drift'],'The VSI shows a climb quickly, but the correct rate takes several seconds: lag.',0,'a13']]},
+ {name:'Gyroscopes',k:4,questions:[
+  ['Gyroscopic inertia is…',['A spinning rotor staying in its plane of rotation','The rotor slowing down','Engine vacuum'],'Rigidity in space: the tendency of a rotating object to remain in its plane of rotation.',0,'g1'],
+  ['Push on a spinning gyroscope and it moves 90° on. This is…',['Precession','Rigidity in space','Lag'],'Precession: the force acts 90 degrees on, in the direction of rotation.',0,'g2'],
+  ['Which rotor drive works at high altitude where vacuum systems fail?',['Electric','Venturi','Engine vacuum'],'Electrically driven gyroscopes work at high altitudes.',0,'g3'],
+  ['A venturi-driven gyroscope depends on…',['Airspeed','The battery','The engine running'],'It needs airspeed and causes extra drag; it can\u2019t be used while taxiing or during takeoff.',0,'g4'],
+  ['How often should you reset the heading indicator?',['Every 15 minutes','Every hour','Once per flight'],'Reset the HI from the magnetic compass every 15 minutes.',0,'g5'],
+  ['Which errors affect the heading indicator?',['Precession and apparent precession','Density and position','Northerly turning error'],'Friction precession and apparent precession from the Earth\u2019s rotation.',0,'g6'],
+  ['The attitude indicator shows…',['Pitch and bank','Rate of climb','Airspeed'],'The AI gives an artificial horizon with pitch and bank.',0,'g7'],
+  ['A rate one turn is…',['3 degrees a second','1 degree a second','10 degrees a second'],'360 degrees in two minutes.',0,'g8'],
+  ['In the turn and slip indicator, the ball is controlled by…',['Gravity','A gyroscope','Static pressure'],'The needle is gyroscopic; the ball is controlled by gravity.',0,'g9'],
+  ['Which instrument shows the rate of roll as well as turn?',['Turn co-ordinator','Attitude indicator','Heading indicator'],'The turn co-ordinator is an updated version that shows the rate of roll.',0,'g10']]},
+ {name:'AOA and Mach',k:3,questions:[
+  ['The AOA indicator shows the relationship between…',['The wing\u2019s chord line and the relative airflow','Airspeed and altitude','Pitch and bank'],'It displays the chord line against the relative airflow.',0,'m1'],
+  ['A stall happens when…',['The critical angle of attack is exceeded','The ASI reads zero','The VSI lags'],'A stall will occur if the critical angle of attack is exceeded.',0,'m2'],
+  ['The Mach number is…',['Airspeed divided by the speed of sound','Speed of sound minus airspeed','Altitude times airspeed'],'Divide the airspeed by the speed of sound.',0,'m3'],
+  ['Mach 1 means…',['Travelling at the speed of sound','Half the speed of sound','One kilometre a second'],'A Mach number of one means the aircraft travels at the speed of sound.',0,'m4'],
+  ['The Mach indicator works by…',['Measuring and correlating static and dynamic pressures','A spinning rotor','Gravity on a ball'],'It measures and correlates static and dynamic pressures.',0,'m5']]}
+];
+sections[0].task=()=>({q:'Order the airspeeds: dial reading first, fully corrected last.',order:['Indicated (IAS)','Calibrated (CAS)','Equivalent (EAS)','True (TAS)'],why:'IAS, then CAS, EAS and TAS as each correction is added.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each ASI marking to its meaning.',pairs:[['Red line','Never exceed'],['Yellow arc','Caution'],['Green arc','Normal'],['White arc','Flaps']],why:'The ASI colour codes.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Gyroscopic instrument? True or false. Go fast.',items:[['Heading indicator',true],['Altimeter',false],['Attitude indicator',true],['Vertical speed indicator',false],['Turn co-ordinator',true],['Airspeed indicator',false]],secs:25,why:'HI, AI and turn instruments are gyroscopic; ASI, altimeter and VSI are pitot static.'})}];
+/* real-time challenge from Attachment B: read the instrument in five seconds */
+const READS={ASI:[125,65,40,75,180,210,98,110,55],ALT:[8900,1300,2600,11000,1250,600,400,300,1000],VSI:[200,300,150,500,800,-1000,-250,-900,-1200]};
+function dial(c,kind,v){const x=c.getContext('2d'),s=c.width,r=s*.44,cx=s/2,cy=s/2;x.fillStyle='#0c0d10';x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill();x.strokeStyle='#3a3e46';x.lineWidth=s*.03;x.stroke();x.strokeStyle='#f2f2ee';x.fillStyle='#f2f2ee';x.lineWidth=2;x.font=`700 ${s*.08}px Barlow Condensed,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+ const nd=(a,l,wd)=>{x.save();x.translate(cx,cy);x.rotate(a);x.beginPath();x.moveTo(-wd,0);x.lineTo(0,-l);x.lineTo(wd,0);x.fill();x.restore()};
+ if(kind==='ASI'){const A=k=>-2.4+4.8*(k-20)/200;for(let k=20;k<=220;k+=20){const a=A(k)-PI/2;x.beginPath();x.moveTo(cx+cos(a)*r*.82,cy+sin(a)*r*.82);x.lineTo(cx+cos(a)*r*.95,cy+sin(a)*r*.95);x.stroke();if(k%40===0)x.fillText(k,cx+cos(a)*r*.66,cy+sin(a)*r*.66)}x.fillText('KNOTS',cx,cy+r*.45);nd(A(v),r*.85,4)}
+ if(kind==='ALT'){for(let i=0;i<10;i++){const a=i/10*TAU-PI/2;x.fillText(i,cx+cos(a)*r*.75,cy+sin(a)*r*.75)}x.fillText('ALT ×100',cx,cy+r*.4);nd(v/10000*TAU,r*.5,6);nd((v%1000)/1000*TAU,r*.86,3)}
+ if(kind==='VSI'){for(const k of[0,5,10,15,20]){for(const sg of[1,-1]){if(!k&&sg<0)continue;const a=-PI/2+sg*k/20*PI*.9-PI/2;x.beginPath();x.moveTo(cx+cos(a)*r*.82,cy+sin(a)*r*.82);x.lineTo(cx+cos(a)*r*.95,cy+sin(a)*r*.95);x.stroke();if(k%5===0)x.fillText(k,cx+cos(a)*r*.66,cy+sin(a)*r*.66)}}x.fillText('UP',cx-r*.1,cy-r*.4);x.fillText('DN',cx-r*.1,cy+r*.4);x.font=`700 ${s*.055}px Barlow Condensed,sans-serif`;x.fillText('×100 FT/MIN',cx+r*.42,cy+r*.18);nd(-PI/2+v/2000*PI*.9,r*.85,4)}}
+sections[0].rounds.push({type:'custom',make:()=>{const kinds=['ASI','ALT','VSI'],k=kinds[floor(random()*3)],L=READS[k],v=L[floor(random()*L.length)];const u=k==='ASI'?' kt':k==='ALT'?' ft':' fpm';const opts=[v];while(opts.length<3){const o=L[floor(random()*L.length)];if(!opts.includes(o))opts.push(o)}opts.sort(()=>random()-.5);let tm;
+ return{q:'Read it in five seconds: what does this '+(k==='ASI'?'airspeed indicator':k==='ALT'?'altimeter':'vertical speed indicator')+' show?',why:'Reading instruments from Attachment B.',answer:(v>0&&k==='VSI'?'+':'')+v.toLocaleString('en-CA')+u,stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const c=document.createElement('canvas');c.width=c.height=240;c.style.cssText='width:150px;height:150px;max-width:100%;justify-self:center;background:#23262c;border-radius:50%';dial(c,k,v);const t=document.createElement('p');t.style.cssText='margin:0;text-align:center;font:800 22px Barlow Condensed,sans-serif';let left=5;t.textContent='5';
+  const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px';const end=(ok)=>{clearInterval(tm);row.querySelectorAll('button').forEach(b=>b.disabled=true);done(ok,ok?1:0,ok?'Read in time':'Missed it')};
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=(o>0&&k==='VSI'?'+':'')+o.toLocaleString('en-CA')+u;b.onclick=()=>end(o===v);row.appendChild(b)});
+  tm=setInterval(()=>{left--;t.textContent=left>0?String(left):'Time!';if(left<=0)end(false)},1000);box.replaceChildren(c,t,row)}}}});
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))*1000+' ft',scoreName:'Altitude',teamNames:['Amber flight','Cyan flight'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const STARS=Array.from({length:90},()=>[random(),random(),random()]);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#0b1022';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.6));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#5ad8ff':'#ffb020',full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.8;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* windscreen: the sky brightens and the ground falls away as the flight climbs */const k=P/N,sk=g.createLinearGradient(0,y0,0,y0+H*.45);sk.addColorStop(0,`rgb(${10+k*30},${16+k*60},${40+k*120})`);sk.addColorStop(1,`rgb(${40+k*80},${50+k*90},${90+k*100})`);g.fillStyle=sk;g.fillRect(x0,y0,W,H*.45);
+   for(const s of STARS){g.globalAlpha=(1-k)*.8*s[2];g.fillStyle='#fff';g.fillRect(x0+s[0]*W,y0+s[1]*H*.4,1.5,1.5)}g.globalAlpha=1;
+   const hz=y0+H*(.3+k*.12)+(bad?sin(age*20)*4:0);g.fillStyle='#1a2230';g.fillRect(x0,hz,W,H*.45-hz+y0);for(let j=0;j<6;j++){g.fillStyle='rgba(255,220,140,.7)';g.fillRect(x0+((j*97+T*20*(1-k))%W),hz+3+j%3*4,2,2)}
+   /* the panel with three live instruments */g.fillStyle='#23262c';g.fillRect(x0,y0+H*.45,W,H*.55);const r=min(W*.12,H*.17),cy=y0+H*.75;
+   const dial=(cx,draw)=>{g.fillStyle='#111';g.beginPath();g.arc(cx,cy,r+4,0,TAU);g.fill();g.fillStyle='#0c0d10';g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();g.strokeStyle='#f2f2ee';g.lineWidth=1.5;for(let q=0;q<10;q++){const a=q/10*TAU;g.beginPath();g.moveTo(cx+cos(a)*r*.82,cy+sin(a)*r*.82);g.lineTo(cx+cos(a)*r*.95,cy+sin(a)*r*.95);g.stroke()}draw(cx)};
+   const nd=(cx,a,l,wd,c='#f2f2ee')=>{g.save();g.translate(cx,cy);g.rotate(a);g.fillStyle=c;g.beginPath();g.moveTo(-wd,0);g.lineTo(0,-l);g.lineTo(wd,0);g.fill();g.restore()};
+   const alt=P*1000;dial(x0+W*.2,cx=>{nd(cx,alt/10000*TAU,r*.5,4);nd(cx,(alt%1000)/1000*TAU,r*.86,2.5)});
+   const vs=bad?-1500:(tgt-P)*1600;dial(x0+W*.5,cx=>nd(cx,-PI/2+max(-1,min(1,vs/2000))*PI*.9,r*.86,2.5,bad?'#ff5a4a':'#f2f2ee'));
+   dial(x0+W*.8,cx=>{g.save();g.beginPath();g.arc(cx,cy,r*.94,0,TAU);g.clip();const bank=bad?sin(age*8)*.4:sin(T*.6)*.06,pitch=(tgt>P+.05?-.2:0)*r;g.translate(cx,cy);g.rotate(bank);g.fillStyle='#3a6ab8';g.fillRect(-r*1.5,-r*1.5+pitch,r*3,r*1.5);g.fillStyle='#8a5a2a';g.fillRect(-r*1.5,pitch,r*3,r*1.5);g.restore();g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(cx-r*.55,cy);g.lineTo(cx-r*.18,cy);g.moveTo(cx+r*.18,cy);g.lineTo(cx+r*.55,cy);g.stroke()});
+   /* eight altitude lamps, one per 1 000 feet */const lr=max(3,min(W/70,H*.025));for(let q=0;q<N;q++){g.fillStyle=q<floor(P+.02)?col:'#3a3e46';g.beginPath();g.arc(x0+W*.08+q*(W*.84/(N-1)),y0+H*.5,lr,0,TAU);g.fill()}
+   if(bad){g.globalAlpha=min(1,(1.8-age)*2);const fz=max(13,H*.08);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('MASTER CAUTION').width;g.fillStyle=(T*4%1)<.5?'#ffb020':'#7a5010';g.fillRect(x0+W/2-tw/2-10,y0+H*.24-fz*.7,tw+20,fz*1.4);g.fillStyle='#111';g.fillText('MASTER CAUTION',x0+W/2,y0+H*.24);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.09);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const s='CRUISE · 8 000 FT',tw=g.measureText(s).width;g.fillStyle='#111';g.fillRect(x0+W/2-tw/2-10,y0+H*.24-fz*.7,tw+20,fz*1.4);g.fillStyle=col;g.fillText(s,x0+W/2,y0+H*.24)}
+   g.restore();g.strokeStyle=act?col:'rgba(255,255,255,.15)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your flight').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))*1000+' FT';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#23262c';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle=act?'#111':'#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#23262c';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle=col;g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
