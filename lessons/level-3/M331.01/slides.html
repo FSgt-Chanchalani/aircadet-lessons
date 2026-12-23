@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M331.01 Describe Aircraft Stability</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M331.01, describe aircraft stability. A risograph print in fluorescent pink, blue and yellow ink on cream paper: an aircraft is bumped by gusts and comes back, a ball sits in a bowl, on a table and on an upside-down bowl, an attitude trace dies out, a printed aircraft turns about its three axes, a paper airplane, a lever and counterweight, a sliding centre of gravity, dihedral, anhedral, sweepback, a pendulum keel and a weathervane fin.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly print-shop flight instructor: short, exact, a little playful about wobbly things.
+   IDEA: stability as a print run. The whole deck is one long risograph sheet in two inks and a highlighter yellow; every picture shows an aircraft (or a ball, or a paper airplane) being pushed and coming back, staying, or running away, and the camera slides along the sheet from print to print.
+   PICTURE: cream paper, flat ink shapes that overprint to purple, halftone dot shading, crop marks and slightly off registration; a printed colour bar is the navigation.
+   COLOUR and TYPE: cream paper, riso blue ink for words, fluorescent pink for key words and pushes, yellow for highlights. Barlow Condensed headings with a pink misregistered shadow, Barlow for lines.
+   LAYOUT: words on the left with a pink edge rule; the print on the right; on a phone the print is on top and the words below. */
+:root{--paper:#f3ecdc;--ink:#1c2d6b;--pink:#d1166e;--pk:#ff4fa3;--blue:#2456c8;--yel:#ffd21f}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column;padding-left:1.1vw;border-left:6px solid var(--pk)}
+.col>*{opacity:0;transform:translateX(-10px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .55s .45s,transform .55s .45s}
+.slide.on .col>*:nth-child(2){transition-delay:.55s}.slide.on .col>*:nth-child(3){transition-delay:.68s}.slide.on .col>*:nth-child(4){transition-delay:.8s}
+.k{margin:0 0 .8em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.k::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.5em;vertical-align:-.05em;background:var(--yel);box-shadow:2px 1px 0 var(--pk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:.98;margin:0 0 .35em;text-wrap:balance;text-shadow:3px 2px 0 rgba(255,79,163,.45)}
+h2{font-size:clamp(32px,min(3.7vw,6.6vh),60px);text-transform:uppercase;letter-spacing:.01em}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.8}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.6vh,18px);font-size:clamp(16px,min(1.8vw,3.1vh),27px)}
+.ls li{position:relative;padding-left:1.5em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.3em;width:.75em;height:.75em;border:2px solid var(--blue)}
+.ls li.in::before{background:var(--yel);border-color:var(--pink)}
+.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.08em/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:16px;counter-reset:q}
+.qc li{counter-increment:q;position:relative;padding-left:2.4em}
+.qc li::before{content:counter(q);position:absolute;left:0;top:0;width:1.6em;height:1.6em;display:grid;place-items:center;font:800 clamp(16px,min(1.6vw,2.8vh),24px)/1 "Barlow Condensed",sans-serif;color:var(--paper);background:var(--blue);box-shadow:2px 2px 0 var(--pk)}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(16px,min(1.6vw,2.8vh),24px)}
+.qc .ans>span{overflow:hidden;padding-top:3px}.qc .ans>span>span{background:linear-gradient(transparent 52%,rgba(255,210,31,.85) 52%);padding:0 .15em}
+.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--pink);font-size:1.08em}
+#nav{position:fixed;left:4.5vw;bottom:3.6vh;display:flex;gap:0;z-index:5;border:1.5px solid var(--ink)}
+#nav button{appearance:none;flex:0 0 auto;width:20px;height:14px;border:0;border-right:1.5px solid var(--ink);padding:0;cursor:pointer;background:var(--paper)}
+#nav button:last-child{border-right:0}
+#nav button.done{background:rgba(36,86,200,.35)}#nav button.sec{background:rgba(255,210,31,.75)}#nav button.cur{background:var(--pk)}
+#nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden;padding-left:12px}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.4vh}#nav button{width:12px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.ls li small{display:block;font-size:.78em;opacity:.8}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M331.01 · 60 min</p><h1 class="lt">Describe Aircraft Stability</h1><p class="big">Pushed off course, it <b>comes back</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe Aircraft Stability.</p><p>By the end of this lesson you will have described aircraft stability.</p></aside></section>
+
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Why planes look the way they do</h2><p class="big">Bumpy <b>weather</b></p><p class="big">Hard <b>manoeuvres</b></p></div><aside class="say" hidden><p>It is important to describe aircraft stability so that you understand why aircraft are designed with certain features.</p><p>You will also understand how an aircraft will react when flying through turbulent weather or when it is put through aggressive manoeuvres.</p></aside></section>
+
+<section class="slide" data-id="stab" data-steps="1"><div class="col"><p class="k">Stability · 15 min</p><h2>Stability</h2><p class="big">Stays straight, level, <b>upright</b></p><p class="big" data-s="1">Pushed? It <b>returns</b> with no pilot help</p></div><aside class="say" hidden><p>Stability: the tendency of an aircraft in flight to remain in straight, level, upright flight and to return to this attitude, if displaced, without corrective action by the pilot.</p></aside></section>
+
+<section class="slide" data-id="statdyn" data-steps="2"><div class="col"><p class="k">Stability</p><h2>Static and dynamic</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Static</strong>The <b>first</b> move back</li>
+<li class="big" data-s="2"><strong>Dynamic</strong>The <b>overall</b> return</li></ul></div><aside class="say" hidden><p>Static stability: the initial tendency of an aircraft to return to its original attitude, if displaced.</p><p>Dynamic stability: the overall tendency of an aircraft to return to its original attitude.</p></aside></section>
+
+<section class="slide" data-id="pnn" data-steps="3"><div class="col"><p class="k">Stability</p><h2>Positive, neutral, negative</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Positive</strong><b>Returns</b> by itself</li>
+<li class="big" data-s="2"><strong>Neutral</strong><b>Stays</b> where it was pushed</li>
+<li class="big" data-s="3"><strong>Negative</strong>Keeps moving <b>away</b></li></ul></div><aside class="say" hidden><p>Positive stability: the aircraft is able to return to its original attitude without any corrective measure.</p><p>Neutral stability: the aircraft will remain in the new attitude of flight after being displaced, neither returning to its original attitude, nor continuing to move away.</p><p>Negative stability: the aircraft will continue moving away from its original attitude after being displaced.</p></aside></section>
+
+<section class="slide" data-id="act"><div class="col"><p class="k">Activity · 10 min</p><h2>Four stations</h2><p class="big">Visit <b>every</b> station</p><p class="big">Then: what did you <b>see</b>?</p></div><aside class="say" hidden><p>Activity, 10 minutes: a hands-on way to show the different types of aircraft stability. Resources: a tennis ball, three marbles, a table, tape and two bowls, set up in four stations as described in Annex A of the guide.</p><p>Divide the cadets into four groups of equal size. Assign each group to a station. Have each group perform the activity at each station.</p><p>After the cadets have been to all stations, ask the cadets what they observed.</p></aside></section>
+
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Static stability?</span><div class="ans" data-s="1"><span><span>The <b>initial</b> tendency to return</span></span></div></li>
+<li><span class="q">Dynamic stability?</span><div class="ans" data-s="2"><span><span>The <b>overall</b> tendency to return</span></span></div></li>
+<li><span class="q">Stays in the new attitude?</span><div class="ans" data-s="3"><span><span><b>Neutral</b> stability</span></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is static stability? The initial tendency of an aircraft to return to its original attitude, if displaced.</p><p>Q2. What is dynamic stability? The overall tendency of an aircraft to return to its original attitude.</p><p>Q3. Which stability means the aircraft remains in the new attitude, neither returning nor moving away? Neutral stability.</p><p>The cadets' part in the stability activity is the confirmation of this teaching point.</p></aside></section>
+
+<section class="slide" data-id="axes" data-steps="1"><div class="col"><p class="k">Axes · 10 min</p><h2>Three axes</h2><p class="big">Imaginary <b>straight lines</b></p><p class="big" data-s="1">All meet at the <b>centre of gravity</b></p></div><aside class="say" hidden><p>Present the slide of the axes (Annex B) and demonstrate each axis with the model aircraft.</p><p>Each axis is an imaginary straight line which runs through the aircraft in a particular direction. All three axes intersect at the centre of gravity.</p><p>Ask: what are the three axes of an aircraft?</p></aside></section>
+
+<section class="slide" data-id="roll" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Longitudinal axis</h2><p class="big">Nose to <b>tail</b></p><p class="big" data-s="1">Movement: <b>roll</b></p></div><aside class="say" hidden><p>Longitudinal axis and roll: this axis runs the length of the aircraft from the tip of the nose to the end of the empennage. Movement around this axis is roll.</p><p>Ask: which control surface controls roll? (The ailerons.)</p></aside></section>
+
+<section class="slide" data-id="pitch" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Lateral axis</h2><p class="big">Wing tip to <b>wing tip</b></p><p class="big" data-s="1">Movement: <b>pitch</b></p></div><aside class="say" hidden><p>Lateral axis and pitch: this axis runs through the aircraft's wings, from wing tip to wing tip. Movement around this axis is pitch.</p><p>Ask: which control surface controls pitch? (The elevator.)</p></aside></section>
+
+<section class="slide" data-id="yaw" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Normal (vertical) axis</h2><p class="big">Top to <b>bottom</b></p><p class="big" data-s="1">Movement: <b>yaw</b></p></div><aside class="say" hidden><p>Normal (vertical) axis and yaw: this axis runs through the aircraft vertically, top to bottom. Movement about this axis is yaw.</p><p>Ask: which control surface controls yaw? (The rudder.)</p></aside></section>
+
+<section class="slide" data-id="paper"><div class="col"><p class="k">Activity</p><h2>Paper airplane</h2><p class="big">Mark the <b>three axes</b></p><p class="big">Show the move called</p></div><aside class="say" hidden><p>Have the cadets make a paper airplane, marking each of the axes.</p><p>Have them hold their airplanes in the air while you call out a movement (for example, roll), which they demonstrate individually using their airplanes.</p><p>The cadets' part in the paper airplane activity is the confirmation of this teaching point.</p></aside></section>
+
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Where do the axes meet?</span><div class="ans" data-s="1"><span><span>The <b>centre of gravity</b></span></span></div></li>
+<li><span class="q">Nose to tail axis?</span><div class="ans" data-s="2"><span><span><b>Longitudinal</b>: roll</span></span></div></li>
+<li><span class="q">Wing tip to wing tip?</span><div class="ans" data-s="3"><span><span><b>Lateral</b>: pitch</span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Where do the three axes intersect? At the centre of gravity.</p><p>Q2. Which axis runs from the tip of the nose to the end of the empennage, and what movement is around it? The longitudinal axis: roll.</p><p>Q3. Which axis runs from wing tip to wing tip, and what movement is around it? The lateral axis: pitch.</p></aside></section>
+
+<section class="slide" data-id="long" data-steps="2"><div class="col"><p class="k">Longitudinal stability · 10 min</p><h2>Pitch stability</h2><p class="big">Around the <b>lateral</b> axis</p><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Horizontal <b>stabilizer</b></li>
+<li class="big" data-s="2">Centre of <b>gravity</b></li></ul></div><aside class="say" hidden><p>Longitudinal stability is stability around the lateral axis and is known as pitch stability. To achieve longitudinal stability, aircraft are designed to be nose heavy if loaded correctly.</p><p>Two principle factors influence longitudinal stability: the horizontal stabilizer,</p><p>and the centre of gravity.</p></aside></section>
+
+<section class="slide" data-id="stabz" data-steps="2"><div class="col"><p class="k">Longitudinal stability</p><h2>The horizontal stabilizer</h2><p class="big" data-s="1">A <b>counterweight</b> on a lever</p><p class="big" data-s="2">Nose up, tail down: <b>more lift</b></p></div><aside class="say" hidden><p>The horizontal stabilizer is located at the tail end of the aircraft. Its function is similar to a counterweight at the end of a lever.</p><p>When the nose of the aircraft is pushed up, this will force the tail down. Since the stabilizer now meets the airflow at a higher angle of attack, it will now produce more lift. This extra lift will counter the initial disturbance. Use the model airplane to demonstrate.</p></aside></section>
+
+<section class="slide" data-id="cg" data-steps="2"><div class="col"><p class="k">Longitudinal stability</p><h2>The centre of gravity</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Too far forward</strong>Nose down: <b>speeds up</b>, loses height</li>
+<li class="big" data-s="2"><strong>Too far aft</strong>Nose up: <b>slows</b>, then stalls</li></ul></div><aside class="say" hidden><p>Every aircraft has a naturally occurring centre of gravity, inherent in its design. As the aircraft is loaded, the centre of gravity can change. A drastic change can have an adverse effect on stability.</p><p>Use the model airplane to demonstrate a forward centre of gravity. Too far forward: a nose-down tendency. The pilot must use excessive back pressure on the controls to maintain normal flight. If left uncorrected, the aircraft will speed up and lose altitude.</p><p>Use the model airplane to demonstrate an aft centre of gravity. Too far aft: a nose-up tendency. The pilot must use excessive forward pressure on the controls. Uncorrected, the aircraft will slow down and eventually stall.</p></aside></section>
+
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Longitudinal stability?</span><div class="ans" data-s="1"><span><span>Around the <b>lateral</b> axis</span></span></div></li>
+<li><span class="q">The stabilizer acts like?</span><div class="ans" data-s="2"><span><span>A <b>counterweight</b> on a lever</span></span></div></li>
+<li><span class="q">Danger of an aft CG?</span><div class="ans" data-s="3"><span><span><b>Stall</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is longitudinal stability? Stability around the lateral axis.</p><p>Q2. What does the horizontal stabilizer act like? A counterweight at the end of a lever.</p><p>Q3. What is the danger of an aft centre of gravity? Stall.</p></aside></section>
+
+<section class="slide" data-id="lat" data-steps="3"><div class="col"><p class="k">Lateral stability · 10 min</p><h2>Roll stability</h2><p class="big">Around the <b>longitudinal</b> axis</p><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Dihedral</b></li>
+<li class="big" data-s="2"><b>Sweepback</b></li>
+<li class="big" data-s="3"><b>Keel</b> effect</li></ul></div><aside class="say" hidden><p>Lateral stability is stability around the longitudinal axis and is called roll stability. To achieve lateral stability, certain design features are built into the aircraft. Three of these design features are:</p><p>dihedral,</p><p>sweepback,</p><p>and keel effect.</p></aside></section>
+
+<section class="slide" data-id="dihedral" data-steps="2"><div class="col"><p class="k">Lateral stability</p><h2>Dihedral</h2><p class="big">Wing tips <b>higher</b> than the roots</p><p class="big" data-s="1">Low wing gets <b>more lift</b></p><p class="big" data-s="2"><b>Anhedral</b>: less stable</p></div><aside class="say" hidden><p>Dihedral is the angle that the wings make with the horizontal plane. Looking at the aircraft from the front, the wings slowly angle away from the ground so that the wing tip is higher than the wing root. This assists lateral stability by changing the angle that the leading edge makes with the airflow.</p><p>When an aircraft with dihedral wings is forced into a side-slipping motion, the down-going wing will meet the airflow at a right angle. This will increase the lift produced on that wing, forcing it back into place. Use the model airplane to demonstrate dihedral.</p><p>Some aircraft are designed with a negative dihedral, also known as anhedral. Anhedral acts opposite to dihedral, creating less stability. It is usually found in aircraft with both sweepback and keel effect.</p></aside></section>
+
+<section class="slide" data-id="sweep" data-steps="1"><div class="col"><p class="k">Lateral stability</p><h2>Sweepback</h2><p class="big">Wings sweep <b>back</b></p><p class="big" data-s="1">Low wing meets the air square: <b>more lift</b></p></div><aside class="say" hidden><p>Similar to dihedral, sweepback is a design feature where the wings sweep back instead of protruding straight out from the fuselage. This assists lateral stability by changing the angle that the leading edge makes with the airflow.</p><p>When an aircraft with sweepback is forced into a slipping motion, the down-going wing will meet the airflow at a right angle. This will increase the lift produced by that wing, forcing it back into place. Use the model airplane to demonstrate sweepback.</p></aside></section>
+
+<section class="slide" data-id="keel" data-steps="1"><div class="col"><p class="k">Lateral stability</p><h2>Keel effect</h2><p class="big">High wing: the body hangs <b>below</b></p><p class="big" data-s="1">It swings back like a <b>pendulum</b></p></div><aside class="say" hidden><p>While dihedral and sweepback are usually found on low-wing aircraft, high-wing aircraft have stability built in. Since the bulk of the aircraft is below the plane of the wings, it acts as a keel.</p><p>When a wing is forced up by a disturbance, the fuselage acts like a pendulum, swinging the aircraft back into position. Use the model airplane to demonstrate keel effect.</p></aside></section>
+
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Lateral stability?</span><div class="ans" data-s="1"><span><span>Around the <b>longitudinal</b> axis</span></span></div></li>
+<li><span class="q">Three design features?</span><div class="ans" data-s="2"><span><span>Dihedral, sweepback, <b>keel effect</b></span></span></div></li>
+<li><span class="q">How does keel effect work?</span><div class="ans" data-s="3"><span><span>The fuselage swings back like a <b>pendulum</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is lateral stability? Stability around the longitudinal axis.</p><p>Q2. What are three design features which provide lateral stability? Dihedral, sweepback and keel effect.</p><p>Q3. How does keel effect work? When a wing is forced up by a disturbance, the fuselage acts like a pendulum swinging the aircraft back into position.</p></aside></section>
+
+<section class="slide" data-id="dir" data-steps="2"><div class="col"><p class="k">Directional stability · 5 min</p><h2>Yaw stability: the fin</h2><p class="big">Air hits the <b>fin</b>, nose turns back</p><p class="big" data-s="1">This is <b>weather vaning</b></p><p class="big" data-s="2">More side area <b>behind</b> the CG</p></div><aside class="say" hidden><p>Directional stability is stability around the vertical or normal axis. The principle factor influencing directional stability is the vertical tail surface, or fin.</p><p>Airplanes tend to always fly head-on into the relative airflow. This tendency, called weather vaning, is a direct result of the vertical tail fin. If the aircraft yaws away from its course, the airflow strikes the fin from the side, forcing it back into position. Use the model airplane to demonstrate.</p><p>This only works if the side area of the aircraft is greater aft of the centre of gravity than forward of the centre of gravity.</p></aside></section>
+
+<section class="slide" data-id="chk5" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Directional stability?</span><div class="ans" data-s="1"><span><span>Around the <b>normal</b> (vertical) axis</span></span></div></li>
+<li><span class="q">Main factor?</span><div class="ans" data-s="2"><span><span>The vertical tail surface, or <b>fin</b></span></span></div></li>
+<li><span class="q">Effect of the fin?</span><div class="ans" data-s="3"><span><span>Air hits it from the side and <b>forces it back</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is directional stability? Stability around the vertical or normal axis.</p><p>Q2. What is the principle factor influencing directional stability? The vertical tail surface, or fin.</p><p>Q3. What is the effect of the fin? If the airplane yaws away from its course, the airflow strikes the fin from the side, forcing it back into position.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#1c2d6b,#2456c8,#ff4fa3" data-fx="planes" data-qs="note"><ul class="fin-sum"><li><b>Stability</b>: pushed off, it returns with no pilot help.</li><li><b>Pitch</b>: stabilizer and CG. <b>Roll</b>: dihedral, sweepback, keel effect.</li><li><b>Yaw</b>: the fin turns the nose back into the airflow.</li></ul><p class="fin-close">All airplanes have stability designed into them.</p><p class="fin-note">Ask: what is dynamic stability? The danger of an aft CG? Three features for lateral stability?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,pill,txt,al,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,exp,sqrt,hypot}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const PAPER='#f3ecdc',BLUE='#2456c8',PINK='#ff4fa3',YEL='#ffd21f',INK='#1c2d6b',PD='#d1166e',LB='#8fb0f0',TEAL='#13a39a';
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---------- riso kit: halftone patterns, overprint, misregistration ---------- */
+const pats={};function pat(c,r=3){const k=c+r;if(!pats[k]){const o=document.createElement('canvas');o.width=o.height=10;const x=o.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(5,5,r,0,TAU);x.fill();const p=W.g.createPattern(o,'repeat');p.setTransform(new DOMMatrix().scale(.09));pats[k]=p}return pats[k]}
+function mul(f){const G=g();G.save();G.globalCompositeOperation='multiply';f();G.restore()}
+const P=(c,pts,ht)=>mul(()=>poly(ht?pat(c,ht):c,pts));
+function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));mul(()=>txt(s,x+.25,y+.18,z,PINK));txt(s,x,y,z,c);al(1)}
+function tag(s,x,y,bg=BLUE,z=2.4,fg='#fff'){mul(()=>pill(s,x+.35,y+.3,{bg:PINK,fg:PINK,z}));return pill(s,x,y,{bg,fg,z})}
+function crop(x0,y0,x1,y1){const c='rgba(28,45,107,.45)',L=3;[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{line(c,.18,x-a*1,y,x+a*L,y);line(c,.18,x,y-b*1,x,y+b*L)});
+ const G=g();G.strokeStyle=c;G.lineWidth=.18;G.beginPath();G.arc((x0+x1)/2,y0-1.6,1,0,TAU);G.moveTo((x0+x1)/2-1.8,y0-1.6);G.lineTo((x0+x1)/2+1.8,y0-1.6);G.moveTo((x0+x1)/2,y0-3.4);G.lineTo((x0+x1)/2,y0+.2);G.stroke()}
+function arrow(c,w,x0,y0,x1,y1,hd=1.6){const a=Math.atan2(y1-y0,x1-x0);mul(()=>{line(c,w,x0,y0,x1-cos(a)*hd*.6,y1-sin(a)*hd*.6);poly(c,[[x1,y1],[x1-cos(a-.45)*hd,y1-sin(a-.45)*hd],[x1-cos(a+.45)*hd,y1-sin(a+.45)*hd]])})}
+function gust(x,y,len,ph,c=PINK){/* a wavy gust line drifting along */const G=g();mul(()=>{G.strokeStyle=c;G.lineWidth=.55;G.lineCap='round';G.beginPath();for(let i=0;i<=20;i++){const u=i/20,xx=x+u*len,yy=y+sin(u*9+ph)*.9;i?G.lineTo(xx,yy):G.moveTo(xx,yy)}G.stroke();G.lineCap='butt'})}
+function cgSym(x,y,r){const G=g();dot(INK,x,y,r*1.08);dot('#fff',x,y,r);G.fillStyle=INK;G.beginPath();G.moveTo(x,y);G.arc(x,y,r,-PI/2,0);G.closePath();G.fill();G.beginPath();G.moveTo(x,y);G.arc(x,y,r,PI/2,PI);G.closePath();G.fill()}
+/* side view of a light trainer, nose to the right; ang = nose-up angle (radians) */
+function side(x,y,L,ang,o={}){const G=g();G.save();G.translate(x,y);G.rotate(-ang);G.scale(L,L);const lw=v=>v/L;
+ const hl=o.hl||'';
+ /* halftone shadow of the fuselage */
+ P(LB,[[.5,-.01],[.46,-.07],[.18,-.08],[.08,-.14],[-.04,-.14],[-.12,-.08],[-.46,-.05],[-.5,-.03],[-.48,.01],[-.1,.04],[.38,.05],[.48,.03]].map(([a,b])=>[a+.012,b+.01]),3.4);
+ P(o.fc||LB,[[.5,-.01],[.46,-.07],[.18,-.08],[.08,-.14],[-.04,-.14],[-.12,-.08],[-.46,-.05],[-.5,-.03],[-.48,.01],[-.1,.04],[.38,.05],[.48,.03]]);
+ P(PAPER,[[.16,-.08],[.08,-.128],[-.02,-.128],[-.05,-.08]]);line(BLUE,lw(.25),.16,-.08,.08,-.128,-.02,-.128,-.05,-.08);
+ P(hl==='fin'?PINK:BLUE,[[-.36,-.055],[-.45,-.24],[-.52,-.24],[-.5,-.045]]);
+ P(hl==='stab'?PINK:YEL,[[-.34,-.04],[-.5,-.058],[-.53,-.036],[-.34,-.022]]);
+ if(!o.hw){P(hl==='wing'?PINK:YEL,[[.24,.035],[.2,.02],[-.04,.025],[-.1,.04],[-.04,.055],[.2,.055]])}else{P(hl==='wing'?PINK:YEL,[[.22,-.145],[.18,-.16],[-.06,-.155],[-.12,-.14],[-.06,-.128],[.18,-.128]]);line(INK,lw(.25),.04,-.13,.12,.0)}
+ line(INK,lw(.2),.06,.05,.1,.12);dot(INK,.1,.13,.022);line(INK,lw(.2),-.44,-.02,-.44,.02);
+ const pa=(W.T*25)%TAU;mul(()=>{ell('rgba(36,86,200,.35)',.515,0,.012,.13)});line(INK,lw(.35),.515,-.13*cos(pa),.515,.13*cos(pa));dot(PINK,.505,-.005,.018);
+ if(o.cg!==undefined)cgSym(o.cg,-.03,.032);
+ G.restore()}
+/* front view: span S, roll angle (radians, + = right wing down on screen left? we just rotate), di = dihedral angle, hw = high wing */
+function front(x,y,S,roll,o={}){const G=g();G.save();G.translate(x,y);G.rotate(roll);G.scale(S,S);const lw=v=>v/S,di=o.di||0,hw=o.hw,ry=hw?-.08:.04;
+ const tipY=ry-.43*Math.tan(di);
+ [[-1],[1]].forEach(([s])=>{const c=o.hlw===s?PINK:YEL;P(c,[[s*.06,ry-.018],[s*.5,tipY-.014],[s*.5,tipY+.012],[s*.06,ry+.018]]);line(INK,lw(.18),s*.06,ry,s*.5,tipY)});
+ P(BLUE,[[-.012,-.07],[-.008,-.3],[.008,-.3],[.012,-.07]]);P(YEL,[[-.17,-.035],[.17,-.035],[.17,-.02],[-.17,-.02]]);
+ dot(LB,0,0,.085);mul(()=>dot(pat(BLUE,3.6),0,.012,.085));P(PAPER,[[-.05,-.05],[.05,-.05],[.035,-.075],[-.035,-.075]]);
+ if(!hw){line(INK,lw(.25),-.06,.08,-.1,.17);line(INK,lw(.25),.06,.08,.1,.17);dot(INK,-.1,.18,.02);dot(INK,.1,.18,.02)}else{line(INK,lw(.25),-.04,.07,-.12,.17);line(INK,lw(.25),.04,.07,.12,.17);dot(INK,-.12,.18,.02);dot(INK,.12,.18,.02)}
+ mul(()=>dot('rgba(36,86,200,.18)',0,0,.15));dot(PINK,0,0,.02);
+ if(o.cg)cgSym(0,0,.03);
+ G.restore();return tipY}
+/* top view: nose to the right, sw = sweep (0..1), yaw (radians) */
+function top(x,y,S,yaw,o={}){const G=g();G.save();G.translate(x,y);G.rotate(yaw);G.scale(S,S);const lw=v=>v/S,sw=o.sw||0;
+ [-1,1].forEach(s=>{const c=o.hlw===s?PINK:YEL;P(c,[[.15,s*.05],[.13-sw*.4,s*.5],[.05-sw*.4,s*.5],[-.03,s*.05]]);line(INK,lw(.18),.15,s*.05,.13-sw*.4,s*.5)});
+ [-1,1].forEach(s=>P(YEL,[[-.36,s*.03],[-.42,s*.17],[-.48,s*.17],[-.48,s*.03]]));
+ P(LB,[[.5,0],[.44,-.05],[.1,-.065],[-.3,-.04],[-.5,-.015],[-.5,.015],[-.3,.04],[.1,.065],[.44,.05]]);mul(()=>poly(pat(BLUE,3.2),[[.5,0],[.44,.05],[.1,.065],[-.3,.04],[-.5,.015],[-.5,0]]));
+ P(o.hl==='fin'?PINK:BLUE,[[-.34,-.012],[-.53,-.012],[-.53,.012],[-.34,.012]]);P(PAPER,[[.16,-.035],[.02,-.04],[.02,.04],[.16,.035]]);
+ line(INK,lw(.35),.51,-.13,.51,.13);if(o.cg)cgSym(.06,0,.03);
+ G.restore()}
+/* ---------- a small 3D printer for the axes slides ---------- */
+const Q=(a,b,c,d,col,tag)=>({p:[a,b,c,d].filter(Boolean),col,tag});
+function fusSec(x,w,h){return[[x,-w,h],[x,w,h],[x,w,-h],[x,-w,-h]]}
+const SECS=[fusSec(.5,.02,.02),fusSec(.32,.065,.07),fusSec(-.08,.065,.075),fusSec(-.52,.015,.03)];
+const PLANE=[];for(let i=0;i<3;i++){const a=SECS[i],b=SECS[i+1];PLANE.push(Q(a[0],a[1],b[1],b[0],'#6f93e6'),Q(a[1],a[2],b[2],b[1],LB),Q(a[2],a[3],b[3],b[2],'#5a7fd6'),Q(a[3],a[0],b[0],b[3],LB))}
+PLANE.push(Q([.14,-.52,-.03],[.14,.52,-.03],[-.02,.52,-.03],[-.02,-.52,-.03],YEL),Q([-.02,-.24,-.03],[-.02,.24,-.03],[-.07,.24,-.03],[-.07,-.24,-.03],YEL),
+ Q([-.02,.24,-.03],[-.02,.52,-.03],[-.07,.52,-.03],[-.07,.24,-.03],'#f4a73a','ail'),Q([-.02,-.24,-.03],[-.02,-.52,-.03],[-.07,-.52,-.03],[-.07,-.24,-.03],'#f4a73a','ail'),
+ Q([-.37,-.18,.02],[-.37,.18,.02],[-.45,.18,.02],[-.45,-.18,.02],YEL),Q([-.45,-.18,.02],[-.45,.18,.02],[-.51,.18,.02],[-.51,-.18,.02],'#f4a73a','elv'),
+ Q([-.36,0,.04],[-.45,0,.24],[-.47,0,.24],[-.47,0,.04],BLUE),Q([-.47,0,.04],[-.47,0,.24],[-.52,0,.23],[-.53,0,.04],'#3c6be0','rud'),Q([.08,-.05,.07],[.08,.05,.07],[-.06,.045,.1],[-.06,-.045,.1],PAPER));
+const DART=[Q([.5,0,0],[-.5,-.36,.03],[-.5,0,0],null,'#fffaf0'),Q([.5,0,0],[-.5,.36,.03],[-.5,0,0],null,'#fff3df'),Q([.5,0,0],[-.5,0,0],[-.5,0,-.13],null,'#efe3c8')];
+function rot(p,r,pt,y){let [x,yy,z]=p;/* roll about x */let c=cos(r),s=sin(r);[yy,z]=[yy*c-z*s,yy*s+z*c];/* pitch about y (nose up +) */c=cos(pt);s=sin(pt);[x,z]=[x*c-z*s,x*s+z*c];/* yaw about z (nose right +) */c=cos(y);s=sin(y);[x,yy]=[x*c-yy*s,x*s+yy*c];return[x,yy,z]}
+function view(p,va,ve){const [x,y,z]=p,x1=x*cos(va)-y*sin(va),y1=x*sin(va)+y*cos(va);return[x1,-(z*cos(ve)-y1*sin(ve)),y1*cos(ve)-z*sin(ve)]}
+function model3(M,cx,cy,S,att,va,ve,hl){const G=g();const F=M.map(f=>{const q=f.p.map(p=>view(rot(p,att[0],att[1],att[2]),va,ve));return{q,d:q.reduce((a,b)=>a+b[2],0)/q.length,f}}).sort((a,b)=>b.d-a.d);
+ /* halftone shadow on the paper */mul(()=>{G.fillStyle=pat(BLUE,2.6);G.beginPath();G.ellipse(cx,cy+S*.42,S*.42,S*.07,0,0,TAU);G.fill()});
+ F.forEach(({q,f})=>{G.beginPath();q.forEach((p,i)=>i?G.lineTo(cx+p[0]*S,cy+p[1]*S):G.moveTo(cx+p[0]*S,cy+p[1]*S));G.closePath();G.fillStyle=(hl&&f.tag===hl)?PINK:f.col;G.fill();G.strokeStyle=INK;G.lineWidth=.16;G.stroke()})}
+function axis3(cx,cy,S,dir,len,att,va,ve,col,lab,o={}){const a=view(rot(dir.map(v=>-v*len),att[0],att[1],att[2]),va,ve),b=view(rot(dir.map(v=>v*len),att[0],att[1],att[2]),va,ve);
+ const G=g();G.save();G.setLineDash([1.2,.8]);line(col,o.w||.5,cx+a[0]*S,cy+a[1]*S,cx+b[0]*S,cy+b[1]*S);G.restore();dot(col,cx+b[0]*S,cy+b[1]*S,.7);
+ if(o.ring){/* a turning arrow ring around the axis near its tip */const u=dir,perp=abs(u[2])>.9?[1,0,0]:[0,0,1],v=[u[1]*perp[2]-u[2]*perp[1],u[2]*perp[0]-u[0]*perp[2],u[0]*perp[1]-u[1]*perp[0]],wv=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const pts=[];const ph=W.T*2.2;for(let i=0;i<=28;i++){const t=i/28*TAU*.8+ph,r=.09;const p3=[u[0]*len*.82+(v[0]*cos(t)+wv[0]*sin(t))*r,u[1]*len*.82+(v[1]*cos(t)+wv[1]*sin(t))*r,u[2]*len*.82+(v[2]*cos(t)+wv[2]*sin(t))*r];const s2=view(rot(p3,att[0],att[1],att[2]),va,ve);pts.push(cx+s2[0]*S,cy+s2[1]*S)}
+  line(col,.55,...pts);const n=pts.length;dot(col,pts[n-2],pts[n-1],.8)}
+ if(lab)tag(lab,cx+b[0]*S+(o.dx||0),cy+b[1]*S+(o.dy||-3),o.bg||col,2.3,o.fg||'#fff');return[cx+b[0]*S,cy+b[1]*S]}
+/* damped return after a push, repeating every per seconds */
+const damp=(t,per=4.5,A=1,k=1.1,w=3.2)=>{const u=t%per;return u<.35?A*sm(u/.35):A*exp(-k*(u-.35))*cos(w*(u-.35))};
+/* ---------- scenes ---------- */
+const S={
+ title:{d(){mul(()=>dot(pat(YEL,4.2),30,-14,24));mul(()=>dot('rgba(255,210,31,.55)',30,-14,17));
+  for(let i=0;i<6;i++){const q=W.R[i+20];gust(-26+((W.T*9+q[0]*80)%80),-28+i*12,16,W.T*3+i,i%2?PINK:BLUE)}
+  const a=damp(W.T,5,.22);side(12,2,64,a,{cg:.06});word('PUSHED · RETURNS',12,34,2.6,BLUE,pr(.6,1))}},
+ why:{d(){/* turbulent weather and a hard manoeuvre: both push the aircraft, stability brings it back */
+  mul(()=>{for(let i=0;i<5;i++)dot(pat(BLUE,3.8),-4+i*9,-24+sin(i*2)*3,8+i%2*3)});mul(()=>{for(let i=0;i<4;i++)dot('rgba(36,86,200,.25)',0+i*10,-22,7)});
+  for(let i=0;i<4;i++){const u=(W.T*.8+i*.25)%1;mul(()=>line(BLUE,.35,-4+i*12,-12+u*12,-6+i*12,-8+u*12))}
+  const b=damp(W.T,3.2,.3,1.4,4.5);side(2,6,38,b,{});gust(-24,10,20,W.T*4,PINK);gust(-24,16,18,W.T*4+2,PINK);tag('BUMPY WEATHER',2,24,BLUE,2.3);
+  const t=W.T*.9;const lx=36+cos(t)*8,ly=-2+sin(t)*12;side(lx,ly,22,t+PI/2,{});mul(()=>{const G=g();G.strokeStyle=PINK;G.lineWidth=.5;G.setLineDash([1,1]);G.beginPath();G.ellipse(36,-2,8,12,0,0,TAU);G.stroke()});tag('MANOEUVRES',36,24,PD,2.3)}},
+ stab:{d(){/* a gust pushes the nose up; with no pilot input it returns to straight and level */const st=W.ST,t=W.E,a=damp(t,4.6,.32,st>=1?1.2:1.2,3.4),u=t%4.6;
+  if(u<.6){for(let i=0;i<4;i++)gust(-26+u*30,14+i*2.4,12,W.T*5+i,PINK);}
+  side(12,-2,54,a,{});mul(()=>{const G=g();G.setLineDash([1.5,1]);line('rgba(28,45,107,.5)',.3,-22,-2,46,-2);G.setLineDash([])});txt('STRAIGHT AND LEVEL',-22,-22,2.1,BLUE,{a:'left'});
+  /* a little attitude trace printed under it */const x0=-20,y0=28,wd=62;box('rgba(255,210,31,.35)',x0,y0-8,wd,16);line(INK,.2,x0,y0,x0+wd,y0);const pts=[];for(let i=0;i<=80;i++){const tt=i/80*4.6;pts.push(x0+i/80*wd,y0-damp(tt,4.6,.32,1.2,3.4)*18)}mul(()=>line(PINK,.6,...pts));dot(BLUE,x0+(u/4.6)*wd,y0-a*18,.9);
+  txt('PUSH',x0+2,y0-9.6,1.7,PD,{a:'left'});
+  if(st>=1){tag('NO PILOT INPUT',30,-24,PD,2.6)}}},
+ statdyn:{d(){/* the attitude after a push: the first swing back (static) and the whole return (dynamic) */const st=W.ST,x0=-22,y0=14,wd=68,hh=20,per=6,u=W.E%per;
+  box('rgba(255,210,31,.3)',x0,y0-hh,wd,hh*2);for(let i=1;i<8;i++)line('rgba(28,45,107,.12)',.15,x0+i*wd/8,y0-hh,x0+i*wd/8,y0+hh);line(INK,.25,x0,y0,x0+wd,y0);txt('TIME',x0+wd,y0+hh+2.4,1.8,BLUE,{a:'right'});txt('NOSE UP',x0+1,y0-hh-2.4,1.8,BLUE,{a:'left'});
+  const f=tt=>tt<.3?sm(tt/.3):exp(-.55*(tt-.3))*cos(2.2*(tt-.3));const T=8,pts=[],pS=[];for(let i=0;i<=160;i++){const tt=i/160*T,v=f(tt);const px=x0+i/160*wd,py=y0-v*hh*.9;pts.push(px,py);if(tt>=.3&&tt<=.3+PI/2.2)pS.push(px,py)}
+  const rv=clamp(u/(per*.8));const n=max(4,floor(rv*161)*2);mul(()=>line(st>=2?BLUE:'rgba(36,86,200,.45)',st>=2?.8:.45,...pts.slice(0,n)));
+  if(st>=1){mul(()=>line(PINK,1.3,...pS));tag('STATIC: FIRST MOVE BACK',x0+wd*.34,y0-hh-6,PD,2.2)}
+  if(st>=2){tag('DYNAMIC: THE WHOLE RETURN',x0+wd*.62,y0+hh+6.5,BLUE,2.2)}
+  const tt=rv*T,v=f(tt);dot(PINK,x0+rv*wd,y0-v*hh*.9,1);side(x0+rv*wd,-26,16,v*.35,{})}},
+ pnn:{d(){/* a ball in a bowl, on a table, on an upside-down bowl: nudge it and watch */const st=W.ST;const cols=[[-14,'POSITIVE',TEAL],[12,'NEUTRAL',BLUE],[38,'NEGATIVE',PD]];
+  cols.forEach(([cx,lab,c],i)=>{const on=st>i,k=on?stp(i):0,u=on?(W.SE*(st===i+1?1:1)+i*.7)%4:0;al(on?1:.35);
+   box('rgba(255,210,31,.28)',cx-11.5,-30,23,62);
+   let bx=0,by=0;const y0=10;
+   if(i===0){/* bowl, open side up */mul(()=>{const G=g();G.fillStyle=pat(BLUE,3.4);G.beginPath();G.moveTo(cx-10,y0-8);G.quadraticCurveTo(cx,y0+12,cx+10,y0-8);G.lineTo(cx+10,y0-6);G.quadraticCurveTo(cx,y0+15,cx-10,y0-6);G.fill()});line(INK,.3,cx-10,y0-8,cx+10,y0-8);
+    const xx=on?6*exp(-.9*u)*cos(3*u):0;bx=cx+xx;by=y0+2-0.06*xx*xx*1.4-1.7+((xx*xx)/100)*8}
+   else if(i===1){box(BLUE,cx-11,y0+2,22,1.2);mul(()=>box(pat(BLUE,3),cx-9,y0+3.2,2,10));mul(()=>box(pat(BLUE,3),cx+7,y0+3.2,2,10));const xx=on?min(1,u/1.4)*(2-min(1,u/1.4))*5:0;bx=cx-4+xx;by=y0}
+   else{mul(()=>{const G=g();G.fillStyle=pat(PINK,3.4);G.beginPath();G.moveTo(cx-10,y0+4);G.quadraticCurveTo(cx,y0-14,cx+10,y0+4);G.closePath();G.fill()});line(INK,.3,cx-10,y0+4,cx+10,y0+4);
+    const xx=on?(u<.3?u*2:.6+(u-.3)*(u-.3)*6):0,cl=min(xx,11);bx=cx+cl;by=y0-5+cl*cl*.08-(cl>9?0:0)+(xx>11?(xx-11)*3:0);if(xx>13)al(0)}
+   dot('#c7d93b',bx,by-1.6,1.8);mul(()=>dot(pat(TEAL,2.8),bx+.4,by-1.2,1.6));al(on?1:.35);
+   side(cx,-16,15,i===0?damp(u,4,.3,1.1,3.2):i===1?(on?.22*min(1,u/1.4)*(2-min(1,u/1.4)):0):(on?min(1.2,u*u*.12+u*.05):0),{});
+   tag(lab,cx,24,c,2.2);al(1)})}},
+ act:{d(){/* top-down room: four stations, four groups rotating */const tb=[[-12,-16],[32,-16],[32,20],[-12,20]],per=3.2,u=W.E/per;
+  mul(()=>box(pat(BLUE,2.2),-26,-32,72,68));box(PAPER,-24,-30,68,64);
+  tb.forEach(([x,y],i)=>{mul(()=>box(YEL,x-8,y-6,16,12));box('rgba(28,45,107,.0)',x,y,0,0);line(INK,.25,x-8,y-6,x+8,y-6,x+8,y+6,x-8,y+6,x-8,y-6);
+   tag('STATION '+(i+1),x,y-9,BLUE,1.9);/* bowls, a ball, marbles, tape */mul(()=>{dot(pat(BLUE,3.4),x-3.5,y,2.6);if(i%2)dot(pat(PINK,3.4),x+3.2,y+1,2.6)});dot('#c7d93b',x-3.5,y-.6,1);[0,1,2].forEach(k=>dot(TEAL,x+2+k*1.3,y-3,.5));box(PINK,x+4,y+3.3,3,.7)});
+  const cols=[PINK,BLUE,TEAL,PD];for(let gI=0;gI<4;gI++){const p=u+gI,a=floor(p)%4,b=(a+1)%4,f=sm(clamp((p%1-.7)/.3));const [x1,y1]=tb[a],[x2,y2]=tb[b];const gx=mix(x1,x2,f),gy=mix(y1,y2,f)+(f>0&&f<1?0:8.4);
+   for(let k=0;k<3;k++){const ox=(k-1)*2.6;dot(cols[gI],gx+ox,gy+(f>0&&f<1?0:0),1.1);dot(INK,gx+ox,gy-.2,.35)}}
+  tag('10 MIN',10,2,PD,2.6)}},
+ chk1:{d(){const st=W.ST;const a=damp(W.E,4,.28);side(10,-6,42,a,{});const pts=[];for(let i=0;i<=60;i++){const tt=i/60*4;pts.push(-18+i/60*56,24-damp(tt,4,.28)*16)}mul(()=>line(PINK,.6,...pts));
+  ['STATIC?','DYNAMIC?','NEUTRAL?'].forEach((s,i)=>{if(st>i)tag(s,[-10,22,40][i],[-26,-26,36][i],[PD,BLUE,TEAL][i],2.4)})}},
+ axes:{d(){/* the three axes meet at the centre of gravity */const st=W.ST,va=-.55+sin(W.T*.25)*.25,ve=.42,att=[0,0,0],cx=12,cy=2,Sz=58;model3(PLANE,cx,cy,Sz,att,va,ve);
+  const k=pr(.8,.3);if(k>0){al(k);axis3(cx,cy,Sz,[1,0,0],.72,att,va,ve,PD,'LONGITUDINAL');axis3(cx,cy,Sz,[0,1,0],.7,att,va,ve,BLUE,'LATERAL',{dy:-3});axis3(cx,cy,Sz,[0,0,1],.48,att,va,ve,TEAL,'NORMAL',{dy:-3});al(1)}
+  if(st>=1){const r=1.4+sin(W.T*4)*.3;cgSym(cx,cy,r);tag('CENTRE OF GRAVITY',cx+2,cy+14,INK,2.3)}}},
+ roll:{d(){const st=W.ST,va=-.75,ve=.32,ph=W.T*1.3,att=[sin(ph)*.6,0,0],cx=12,cy=2,Sz=58;model3(PLANE,cx,cy,Sz,att,va,ve,st>=1?'ail':'');axis3(cx,cy,Sz,[1,0,0],.74,[0,0,0],va,ve,PD,'NOSE TO TAIL',{ring:1,dy:-4});
+  if(st>=1){tag('ROLL',cx-14,cy-22,PD,3);tag('AILERONS',cx+16,cy+20,PINK,2.3,INK)}}},
+ pitch:{d(){const st=W.ST,va=-.35,ve=.25,ph=W.T*1.3,att=[0,sin(ph)*.42,0],cx=12,cy=2,Sz=58;model3(PLANE,cx,cy,Sz,att,va,ve,st>=1?'elv':'');axis3(cx,cy,Sz,[0,1,0],.66,[0,0,0],va,ve,BLUE,'TIP TO TIP',{ring:1,dy:-4});
+  if(st>=1){tag('PITCH',cx-18,cy-20,BLUE,3);tag('ELEVATOR',cx-16,cy+20,PINK,2.3,INK)}}},
+ yaw:{d(){const st=W.ST,va=-.5,ve=.75,ph=W.T*1.3,att=[0,0,sin(ph)*.45],cx=12,cy=6,Sz=56;model3(PLANE,cx,cy,Sz,att,va,ve,st>=1?'rud':'');axis3(cx,cy,Sz,[0,0,1],.5,[0,0,0],va,ve,TEAL,'TOP TO BOTTOM',{ring:1,dy:-4});
+  if(st>=1){tag('YAW',cx+20,cy-22,TEAL,3);tag('RUDDER',cx-18,cy+22,PINK,2.3,INK)}}},
+ paper:{d(){/* a paper airplane with its axes drawn on; the instructor calls a movement and it moves */const calls=['ROLL','PITCH','YAW'],per=2.6,i=floor(W.E/per)%3,u=(W.E%per)/per,amt=sin(u*TAU)*.5,att=[i===0?amt:0,i===1?amt*.8:0,i===2?amt:0],va=-.6,ve=.5,cx=12,cy=4,Sz=56;
+  /* the sheet it was folded from */mul(()=>{box(pat(BLUE,2),-24,-34,18,24)});box('#fffaf0',-25,-35,18,24);line(INK,.15,-25,-23,-7,-23);line(INK,.15,-16,-35,-16,-11);txt('FOLD',-16,-8,1.6,BLUE);
+  model3(DART,cx,cy,Sz,att,va,ve);
+  axis3(cx,cy,Sz,[1,0,0],.6,att,va,ve,PD,'',{w:.45});axis3(cx,cy,Sz,[0,1,0],.42,att,va,ve,BLUE,'',{w:.45});axis3(cx,cy,Sz,[0,0,1],.32,att,va,ve,TEAL,'',{w:.45});
+  tag('"'+calls[i]+'!"',cx+18,-26,[PD,BLUE,TEAL][i],3)}},
+ chk2:{d(){const st=W.ST,va=-.55,ve=.4,ph=W.T*1.1,att=[sin(ph)*.25,sin(ph*1.3)*.15,sin(ph*.7)*.2],cx=12,cy=4,Sz=54;model3(PLANE,cx,cy,Sz,att,va,ve);
+  if(st>=1)cgSym(cx,cy,1.4);if(st>=2)axis3(cx,cy,Sz,[1,0,0],.7,att,va,ve,PD,'ROLL');if(st>=3)axis3(cx,cy,Sz,[0,1,0],.66,att,va,ve,BLUE,'PITCH')}},
+ long:{d(){/* nose heavy when loaded right; the lateral axis seen end-on at the CG */const st=W.ST,a=damp(W.E,4.2,.22,1.3,3.6);side(12,0,64,a,{hl:st>=1?'stab':'',cg:.06});
+  const G=g();G.save();G.translate(12,0);G.rotate(-a);/* weight at the nose */mul(()=>{box(pat(PINK,3.8),26,4,6,5)});tag('NOSE HEAVY',29,13,PD,2);if(st>=2){const r=2.4+sin(W.T*4)*.3;G.setLineDash([1,1]);line(INK,.3,3.8,-14,3.8,14);G.setLineDash([]);tag('CG',3.8,-17,INK,2.4)}G.restore();
+  tag('LATERAL AXIS (END-ON)',12,30,BLUE,2);mul(()=>{const G=g();G.strokeStyle=BLUE;G.lineWidth=.5;G.beginPath();G.arc(15.8,-2,6,PI*.9,PI*1.6);G.stroke()});
+  if(st>=1)tag('STABILIZER',-8,-20,YEL,2.3,INK)}},
+ stabz:{d(){/* a counterweight on a lever; nose up, tail down, more lift on the stabilizer */const st=W.ST;
+  const k1=st>=1?stp(0):0;if(k1>0){al(k1);const t=W.E,bang=damp(t,4,.18,1.3,3.4);const px=12,py=-20;poly(BLUE,[[px,py],[px-3,py+6],[px+3,py+6]]);const G=g();G.save();G.translate(px,py);G.rotate(-bang);box(INK,-26,-1,52,1.2);mul(()=>box(pat(PINK,3.8),-28,-6,6,5));box(PINK,-28,-1.5,6,.6);mul(()=>box(YEL,20,-3.5,5,2.5));G.restore();
+   arrow(PD,.5,px+22,py-10,px+22,py-4);txt('PUSH',px+22,py-11.8,1.7,PD);tag('COUNTERWEIGHT',px-25,py+7.5,PD,1.9);al(1)}
+  const u=W.E%5,push=u<.5?sm(u/.5)*.3:u<1.5?.3:.3*exp(-1.6*(u-1.5))*cos(2.2*(u-1.5));side(12,st>=1?16:4,st>=1?48:60,push,{hl:'stab'});
+  if(st>=2){/* airflow hits the tail at a higher angle: more lift */const ax=12-cos(push)*.43*48,ay=16+sin(push)*.43*48;for(let i=0;i<4;i++){const q=(W.T*1.2+i*.25)%1;mul(()=>line(BLUE,.35,ax+18-q*24,ay-2+i*1.4,ax+16-q*24,ay-2+i*1.4))}
+   const L=u>.3&&u<2.2?sm((u-.3)/.4)*(1-sm((u-1.6)/.6)):0;if(L>.02)arrow(PINK,.8,ax,ay,ax,ay-12*L,2);if(u>.4&&u<2.2)tag('MORE LIFT',ax+12,ay-14,PD,2);if(u<.8)tag('NOSE UP',36,st>=1?2:-14,BLUE,2)}}},
+ cg:{d(){/* forward CG: nose down, faster, lower. Aft CG: nose up, slower, stall */const st=W.ST;
+  if(st===0){side(12,0,60,0,{cg:.06});tag('CG',15.6,8,INK,2.2);txt('Loaded right: just ahead',12,26,2.2,INK)}
+  if(st===1){const t=W.SE%5,a=-.32*sm(t/1),dy=t*3,x=12+t*2;for(let i=0;i<5;i++){const q=(W.T*2+i*.2)%1;mul(()=>line(BLUE,.35,x-30+q*10,dy-14+i*4,x-24+q*10,dy-14+i*4))}side(x-6,-12+dy,48,a,{cg:.32});tag('NOSE DOWN',-6,-28,PD,2.4);tag('FASTER · LOWER',30,32,BLUE,2.2);arrow(PD,.6,-14,8,-14,-4);txt('PULL BACK',-14,11,1.8,PD)}
+  if(st>=2){const t=W.SE%5,a=.38*sm(t/1),x=12-t*.5;for(let i=0;i<3;i++){const q=(W.T*.6+i*.33)%1;mul(()=>line(BLUE,.35,x-24+q*6,-10+i*5,x-21+q*6,-10+i*5))}side(x,-2+(t>3.2?(t-3.2)*(t-3.2)*3:0),48,a+(t>3.2?-(t-3.2)*.5:0),{cg:-.18});tag('NOSE UP',38,-24,BLUE,2.4);if(t>2.6&&sin(W.T*9)>-.3)tag('STALL',12,30,PD,3.2);arrow(PD,.6,-22,-14,-22,-2);txt('PUSH FORWARD',-22,-16.5,1.8,PD)}}},
+ chk3:{d(){const st=W.ST,a=damp(W.E,4,.2);side(12,0,56,a,{hl:st>=2?'stab':'',cg:st>=3?-.18:.06});
+  ['LATERAL AXIS?','LEVER?','AFT CG?'].forEach((s,i)=>{if(st>i)tag(s,[-8,-12,32][i],[-24,22,22][i],[BLUE,YEL,PD][i],2.4,i===1?INK:'#fff')})}},
+ lat:{d(){/* front view: rolled by a gust, it comes back level */const st=W.ST,r=damp(W.E,4.4,.35,1.1,3);const tY=front(12,0,66,r,{di:.1,cg:1});mul(()=>{const G=g();G.strokeStyle=PINK;G.lineWidth=.6;G.beginPath();G.arc(12,0,20,-PI*.7,-PI*.3);G.stroke()});
+  const L=[['DIHEDRAL',-12,-26,YEL],['SWEEPBACK',12,-30,PINK],['KEEL EFFECT',36,-26,LB]];L.forEach(([s,x,y,c],i)=>{if(st>i){al(stp(i));tag(s,x,y,c,2.3,INK);al(1)}});tag('LONGITUDINAL AXIS (END-ON)',12,26,BLUE,2)}},
+ dihedral:{d(){/* tips higher than roots; in a side-slip the low wing gains lift */const st=W.ST;
+  if(st<2){const u=st>=1?W.SE%5:0;const r=st>=1?(u<1?.32*sm(u):u<2.6?.32:.32*(1-sm((u-2.6)/1.4))):0;const sx=st>=1?(u<1?0:u<2.6?-(u-1)*3:-4.8*(1-sm((u-2.6)/1.4))):0;
+   front(12+sx,2,68,-r,{di:.13,hlw:st>=1&&u>1.2&&u<3.4?-1:0});
+   if(st<1){const G=g();line(INK,.25,12,2+4.5,48,6.5);mul(()=>{G.strokeStyle=PINK;G.lineWidth=.6;G.beginPath();G.arc(18,6.5,26,-.14,0);G.stroke()});tag('DIHEDRAL ANGLE',36,16,PD,2.2);tag('TIP HIGHER',40,-12,BLUE,2)}
+   else{if(u>1&&u<3){arrow(BLUE,.7,4,-26,-12,-26);txt('SIDE-SLIP',-4,-30,2,BLUE);for(let i=0;i<4;i++){const q=(W.T*1.5+i*.25)%1;mul(()=>line(BLUE,.35,-26+q*8,6+i*3,-20+q*8,6+i*3))}const ll=sm((u-1.2)/.6);arrow(PINK,.9,-8+sx*.3,4,-8+sx*.3,4-12*ll,2);tag('MORE LIFT',-8,-14,PD,2.2)}}}
+  else{const k=stp(1),r=damp(W.E,5,.25,.4,2.4);front(12,2,68,r,{di:-.12*sm(k)});tag('ANHEDRAL',12,-24,PD,2.6);tag('LESS STABLE',12,24,BLUE,2.2)}}},
+ sweep:{d(){/* top view; in a slip the airflow comes from the side and the low wing's leading edge meets it square */const st=W.ST,u=st>=1?W.SE%5:0,ang=st>=1?.5*sm(u/1)*(1-sm((u-3.4)/1.2)):0;
+  top(14,2,56,0,{sw:.75,hlw:st>=1&&ang>.25?1:0});
+  for(let i=0;i<7;i++){const q=(W.T*1.1+i/7)%1,y=-26+i*8,x=48-q*70;const dx=-cos(ang)*6,dy=-sin(ang)*6;al(sin(q*PI));arrow(BLUE,.4,x-dy*0,y-q*sin(ang)*-40*0,x+dx,y+dy-0,1.2);al(1)}
+  if(st<1){tag('SWEPT BACK',14,-26,PD,2.4)}
+  else{tag('AIR FROM THE SLIP SIDE',30,-30,BLUE,2);if(ang>.25){tag('LOW WING: MORE LIFT',20,34,PD,2.2)}}}},
+ keel:{d(){/* high wing: the body hangs below and swings back like a pendulum */const st=W.ST,r=damp(W.E,4.6,.42,.9,2.6),px=12,py=-10;
+  if(st>=1){const G=g();G.save();G.translate(px+30,py-8);G.rotate(r);G.setLineDash([1,.8]);line(PD,.35,0,0,0,22);G.setLineDash([]);mul(()=>dot(pat(PINK,3.8),0,22,3.4));dot(PINK,0,22,2);G.restore();dot(INK,px+30,py-8,.7);tag('PENDULUM',px+30,py+24,PD,2.2)}
+  const G=g();G.save();G.translate(px,py);G.rotate(r);front(0,17,62,0,{hw:1});mul(()=>{box(pat(BLUE,3.8),-4,12,8,10)});G.restore();dot(PINK,px,py,1);tag('BULK BELOW THE WING',px-4,32,BLUE,2.1)}},
+ chk4:{d(){const st=W.ST,r=damp(W.E,4,.3);front(12,0,62,r,{di:.1,hw:st>=3});['AXIS?','THREE FEATURES?','KEEL?'].forEach((s,i)=>{if(st>i)tag(s,[-10,12,36][i],[-24,26,-24][i],[BLUE,PD,TEAL][i],2.4)})}},
+ dir:{d(){/* yawed off course, the air hits the fin from the side and turns the nose back: weather vaning */const st=W.ST;
+  if(st<2){const y=damp(W.E,4.4,.4,1,3);top(16,0,58,-y,{hl:abs(y)>.08?'fin':''});for(let i=0;i<6;i++){const q=(W.T*1.2+i/6)%1;al(sin(q*PI));arrow(BLUE,.35,54-q*80,-26+i*10,50-q*80,-26+i*10,1.1);al(1)}
+   const fx=16-cos(y)*.47*58,fy=sin(y)*.47*58;if(abs(y)>.12){arrow(PINK,.8,fx+(y>0?-0:0),fy-8*Math.sign(y)*-1,fx,fy,1.8)}tag('AIRFLOW',44,-30,BLUE,2);
+   if(st>=1){/* a weathervane on a post */const G=g();G.save();G.translate(-14,22);line(INK,.5,0,0,0,10);G.rotate(-y*1.2);P(PD,[[-6,-.7],[4,-.7],[4,-2],[7,0],[4,2],[4,.7],[-6,.7]]);P(YEL,[[-6,0],[-9,-3],[-9,3]]);G.restore();tag('WEATHER VANING',-14,36,PD,2)}}
+  else{side(12,0,64,0,{cg:.06});const G=g();G.save();G.translate(12,0);G.scale(64,64);mul(()=>{G.fillStyle=pat(PINK,3.8);G.fillRect(-.55,-.26,.61,.34);G.fillStyle=pat(BLUE,3);G.fillRect(.06,-.16,.48,.24)});G.restore();
+   const G2=g();G2.setLineDash([1,1]);line(INK,.3,15.8,-20,15.8,12);G2.setLineDash([]);tag('MORE AREA',-6,-24,PD,2.4);tag('LESS',32,-18,BLUE,2.2);tag('CG',15.8,18,INK,2.2)}}},
+ chk5:{d(){const st=W.ST,y=damp(W.E,4,.35);top(14,0,56,-y,{hl:st>=2?'fin':''});['NORMAL AXIS?','MAIN FACTOR?','THE FIN?'].forEach((s,i)=>{if(st>i)tag(s,[-8,14,36][i],[-28,32,-28][i],[TEAL,PD,BLUE][i],2.4)})}},
+ end:{d(){mul(()=>dot(pat(PINK,4.2),-2,-14,20));mul(()=>dot('rgba(255,79,163,.4)',-2,-14,14));for(let i=0;i<5;i++){const q=W.R[i+40];gust(-26+((W.T*7+q[0]*70)%70),-30+i*8,14,W.T*3+i,i%2?BLUE:PINK)}
+  const a=damp(W.T,5.5,.18);side(-2,-14,44,a,{cg:.06})}}
+};
+const FIT={};
+Object.keys(S).forEach(k=>{const d0=S[k].d;S[k].z=1;S[k].d=function(){crop(-28,-38,54,44);const G=g();G.save();if(!W.wide)G.translate(-13,0);d0.call(this);G.restore()}});
+W.init({
+ moods:{paper:{sky:[PAPER,PAPER,PAPER],hill:[PAPER,PAPER],ground:[PAPER,PAPER],deco:PAPER}},
+ scenes:S,
+ deco(){},
+ traveller(x,y,s,dir,p){/* a little printed plane slides across the sheet between prints */const G=W.g;G.save();G.translate(x,y);G.scale(dir,1);G.globalCompositeOperation='multiply';G.fillStyle=PINK;G.fillRect(-s*.4,-s*.03,s*.8,s*.06);G.fillStyle=BLUE;G.fillRect(-s*.1,-s*.02,s*.16,s*.3);G.beginPath();G.moveTo(-s*.4,-s*.03);G.lineTo(-s*.48,-s*.2);G.lineTo(-s*.36,-s*.03);G.fill();G.restore()}
+});
+const sl=[...document.querySelectorAll('section.slide')],nb=document.getElementById('nav');sl.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));if(/^chk/.test(s.dataset.id))b.dataset.chk=1;b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i&&!b.dataset.chk);b.classList.toggle('sec',k<i&&!!b.dataset.chk)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
