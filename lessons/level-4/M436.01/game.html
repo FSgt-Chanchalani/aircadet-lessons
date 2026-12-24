@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M436.01 Review Game: Explain Winds</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M436.01, explain winds. Each team flies a red kite up its own tall woodblock print, from the valley past the slopes, the ridge, the mountain wave and its lens clouds to the jet stream: a right answer lets out string and the kite climbs one layer, a wrong one is a gust that knocks it down. With a gliding-field gust call, an up-or-down slope challenge, match-up and rapid-fire rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an old mountain glider pilot showing a young pilot a folder of woodblock prints of the wind: calm, plain, a little proud of the mountains.
+   IDEA: the lesson's prints, stood on end. Each team flies a red kite up its own tall woodblock print, layer by layer: valley, slopes, ridge, wave, lens clouds, 15 000 ft, 30 000 ft, jet stream. Every answer is a call the kite flyer makes.
+   PICTURE: flat colour bands with ink keylines and wind lines that always flow; a right answer lets out string and the kite climbs one layer with a burst of wind curls; a wrong one is a gust: the kite tumbles and drops. Eight layers puts the kite in the jet stream. Challenges: call fly or stop on the gliding field from the gust differential, and send the air up or down a slope.
+   COLOUR and TYPE: cream paper, Prussian blue, indigo, vermilion seal, ochre, sage. Georgia for questions, Barlow Condensed for labels, Barlow for answers.
+   LAYOUT: question and answers on the left, the two prints on the right; on a phone the prints sit between the question and the answers. */
+:root{--bg:#efe3c3;--card:#fbf5e6;--txt:#1d1a17;--mute:#5d5548;--red:#b8321c;--gold:#dfa645;--edge:#1d1a17;--blue:#24507e}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1.5px solid var(--edge);border-top:7px solid var(--blue)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px;display:flex;align-items:center;gap:.6em}
+.lab::before{content:"";width:.9em;height:.9em;background:var(--red)}
+.go{background:var(--red);color:#fff6e6;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8f2614}.go:disabled{background:#d8d0bc;color:var(--mute)}
+.alt{border:1.5px solid var(--edge);padding:13px 22px;min-height:50px;background:var(--card)}.alt:hover{background:#f3e6c4}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(30px,4.4vw,50px)}#menu p{margin:.7em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1.5px solid var(--edge);font:600 16px Barlow,sans-serif;background:var(--card)}
+.seg span::before{content:"";width:11px;height:11px;border:1.5px solid var(--edge)}
+.seg input:checked+span{background:#f3dcae}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(43vw,650px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.4vw,4.3vh),38px)}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:6px;background:#e4dcc6;margin-top:12px}#tm b{display:block;height:100%;background:var(--red);transform-origin:left}
+#pass{margin-top:12px;border:1.5px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px;background:var(--card)}#pass:hover{background:#f3e6c4}
+#opts,#task{position:absolute;left:3vw;width:min(43vw,650px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:7px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.65vw,3vh),24px);border:1.5px solid var(--edge)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;background:var(--blue);color:#fbf5e6;font:700 19px Georgia,serif}
+.opt:hover:not(:disabled){background-color:#f3e6c4}
+.opt.ok{background-color:#dfe9cf;color:#2a4a1e}.opt.ok::before{background:#4f6e48}
+.opt.no{background-color:#f5d6cc}.opt.no::before{background:var(--red)}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 58px;background:var(--card);border:1.5px solid var(--edge)}
+#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:42px;display:grid;place-items:center;background:#e4dcc6;color:var(--mute);font:700 16px Georgia,serif}
+#task .piece.in{background:#f3dcae}#task .piece.in::before{background:var(--red);color:#fbf5e6}
+#task .piece.up{background:#f3dcae}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff6e6;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8d0bc;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(43vw,650px);padding:16px 22px;border-top-color:#4f6e48}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(38px,6vw,64px)}#end h2{font:600 15px "Barlow Condensed",sans-serif;margin:24px 0 10px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e4dcc6}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:12px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M436.01 · Review game</p>
+ <h1>Explain Winds</h1>
+ <p>Your team flies a red kite up its own tall print, from the valley to the jet stream. Every question is a call you make about the wind: a right call <b>lets out string and the kite climbs a layer</b>; a wrong one is a gust that knocks it down. Eight layers puts your kite in the jet stream. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Launch the kites</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1d1a17',VER='#c9412a',OCH='#dfa645',CRM='#f6ecd4',PRU='#2f5d8a',IND='#24365e',SAGE='#7f9c6b',MOSS='#4f6e48',SNOW='#fbf7ee';
+const sections=[
+ {name:'Wind near the ground',k:4,questions:[
+  ['You line up for takeoff. What must you know about the wind?',['Its direction and speed','Only its temperature','Only how gusty it was yesterday'],'Pilots must always know the wind\u2019s direction and speed, most of all at takeoff and landing.',0,'w1'],
+  ['Near the ground, what does friction do to the wind?',['Slows it down','Speeds it up','Nothing at all'],'Friction between the air and the ground slows the wind down.',0,'f1'],
+  ['Around a low, friction makes the surface wind blow\u2026',['Across the isobars, toward the centre','Parallel to the isobars','Away from the centre'],'Toward the centre of a low, away from the centre of a high.',0,'f2'],
+  ['You climb to 3 000 ft above the ground. The wind now blows\u2026',['Parallel to the isobars','Straight into the low','Down toward the ground'],'Friction rarely reaches past a couple of thousand feet. At 3 000 ft the wind follows the isobars.',0,'f3'],
+  ['The windsock jumps, droops and jumps again. That is a\u2026',['Gust: a rapid, irregular change in speed','Squall: a long, strong blow','Jet stream'],'A gust is a rapid and irregular change of wind speed.',0,'g1'],
+  ['What causes gusts?',['Friction with the ground and unequal heating','The jet stream core','Snow on the slopes'],'Mechanical turbulence from friction, and unequal heating of the surface.',0,'g2'],
+  ['At the gliding site the gust differential goes past 10 knots. What happens?',['Gliding stops at once','Only heavy gliders fly','Launches go faster'],'The Air Cadet Gliding Program limit is 10 knots (12 mph). Beyond it, gliding is shut down at once.',0,'g3'],
+  ['A cold front races in and the wind stays strong for minutes. That is a\u2026',['Squall','Gust','Katabatic wind'],'A squall is a sudden increase in wind that lasts longer than a gust.',0,'s1']]},
+ {name:'Hills and mountains',k:4,questions:[
+  ['Night in the valley. The bare slopes cool. Which way does the air flow?',['Down the slope into the valley','Up the slope','It stops'],'Katabatic wind: cooler, denser air flows down the slope.',0,'k1'],
+  ['A sunny day, no snow on the slopes. The air beside the slopes\u2026',['Warms and flows up the slope','Cools and flows down','Stays still'],'Anabatic wind: warmer, less dense air flows up the slope.',0,'a1'],
+  ['Slopes covered in snow and ice on a sunny day can still send\u2026',['Cold, dense air down into the valley','Warm air up to the top','No wind at all'],'With ice and snow, a katabatic wind can blow during the day too.',0,'k2'],
+  ['Wind crosses a mountain range. What happens on the far side?',['It pours down, with eddies and waves far downwind','It stops','It turns into a jet stream'],'That is a mountain wave.',0,'m1'],
+  ['The worst mountain waves come from\u2026',['Strong wind at right angles to the range, in unstable air','Light wind along the range','Calm, stable air'],'Strong airflow at right angles to the range, in very unstable air.',0,'m2'],
+  ['Lens-shaped clouds high in the wave crests are\u2026',['Lenticular clouds','Rotor clouds','Cap clouds'],'Lenticular clouds can lie in bands well above 40 000 feet.',0,'c1'],
+  ['A cloud sits along the top of the ridge. It is a\u2026',['Cap cloud','Rotor cloud','Lenticular cloud'],'Orographic lift forms the cap cloud along the ridge.',0,'c2'],
+  ['Downwind of a range, how strong are common downdrafts?',['2 000 feet per minute','200 feet per minute','20 000 feet per minute'],'Common downdrafts of 2 000 ft per minute along the downward slope.',0,'d1'],
+  ['In a mountain wave, your altimeter can read\u2026',['More than 3 000 ft too high','Exactly right','3 000 ft too low'],'Wind speed goes up and pressure goes down, so it reads high.',0,'d2'],
+  ['Where is the turbulence extremely severe in a mountain wave?',['Between the ground and the rotor cloud tops','Above 40 000 feet','Upwind of the range'],'In the layer between the ground and the tops of the rotor clouds.',0,'d3']]},
+ {name:'Jet streams',k:4,questions:[
+  ['Jet streams are\u2026',['Narrow bands of very fast wind, high up','Cold air sliding down a slope','Wide, calm areas'],'Narrow bands of exceedingly high-speed winds in the upper atmosphere.',0,'j1'],
+  ['At what altitudes are jet streams found?',['20 000 to 40 000 feet or more','1 000 to 3 000 feet','At ground level'],'20 000 to 40 000 feet or more.',0,'j2'],
+  ['Which way do jet streams flow?',['West to east','East to west','North to south'],'Jet streams flow from west to east.',0,'j3'],
+  ['How fast is the wind in the core?',['100 to 150 knots, up to 250','10 to 15 knots','About 1 000 knots'],'Usually 100 to 150 knots, and it can reach 250.',0,'j4'],
+  ['Your airliner flies Vancouver to Halifax, eastbound. The jet stream\u2026',['Gives a tailwind: use it','Must be avoided','Has no effect'],'Eastbound flights use the excellent tailwind.',0,'r1'],
+  ['Flying west at high altitude, you should\u2026',['Avoid the jet stream','Fly in its core','Climb above it at 60 000 ft'],'Westbound flights avoid the jet stream\u2019s winds.',0,'r2'],
+  ['In winter the mid-latitude jet swings south into the U.S. On its north side\u2026',['Very cold, often harsh weather','Mild weather','Tropical storms'],'Very cold, often harsh weather at the surface on its northern side.',0,'p1'],
+  ['The northern hemisphere has the mid-latitude (polar) jet and the\u2026',['Subtropical jet','Katabatic jet','Arctic squall'],'Two jets: the mid-latitude (polar) jet and the subtropical jet.',0,'p2'],
+  ['Bumps in a perfectly clear sky at 30 000 ft are\u2026',['Clear air turbulence','A squall','A rotor cloud'],'CAT: bumpy air in a cloudless sky, usually above 15 000 ft.',0,'t1'],
+  ['Where is clear air turbulence most likely?',['Just above the core of a jet stream','Under a cap cloud','At ground level'],'Just above the central core of a jet stream.',0,'t2'],
+  ['Why do pilots need to know where CAT is likely?',['It is almost impossible to forecast','It is always easy to see','It only happens at night'],'CAT is almost impossible to forecast and can be severe.',0,'t3']]}
+];
+sections[1].task=()=>({q:'Put the mountain wave in order, from upwind to far downwind.',order:['Air rises smoothly up the slope','It pours down the other side','Eddies and turbulence in the lee','Waves far downwind of the range'],why:'Up the slope, down the other side with eddies, then waves far downwind.'});
+sections[2].task=()=>({q:'Put these in order from the ground up.',order:['Friction: up to a couple of thousand feet','3 000 ft: wind parallel to the isobars','Above 15 000 ft: clear air turbulence','20 000 to 40 000 ft: jet streams'],why:'Friction near the ground, isobar winds by 3 000 ft, CAT above 15 000 ft, jet streams at 20 000 to 40 000 ft.'});
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each wind or cloud to where or how it happens.',pairs:[['Katabatic','Cool air flows down the slope'],['Anabatic','Warm air flows up the slope'],['Cap cloud','Along the top of the ridge'],['Lenticular','Lens-shaped, in the wave crests'],['Rotor cloud','In the rolling eddies downstream']],why:'Katabatic down, anabatic up; cap on the ridge, lenticular in the crests, rotor in the eddies.'})},
+ {type:'custom',make:()=>{let tm;return{q:'Which way does the air flow along the slope? Six calls in 20 seconds.',why:'Night or snow and ice: cold air flows down (katabatic). Warmed slopes with no snow: air flows up (anabatic).',answer:'Night: down. Snow and ice by day: down. Sunny bare slopes: up.',stop(){clearInterval(tm)},
+  mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:700 19px Barlow Condensed,sans-serif';const c=document.createElement('canvas');c.width=520;c.height=200;c.style.cssText='position:static;inset:auto;width:min(100%,300px);height:auto;aspect-ratio:2.6;grid-column:1/-1;justify-self:center;border:1.5px solid #1d1a17';
+   const SC=[['Night, bare slopes',0,0,1],['Sunny day, grassy slopes',1,0,0],['Sunny day, slopes under snow and ice',1,1,1],['Night, snowy slopes',0,1,1],['Warm afternoon, bare rock slopes',1,0,0]];const X=c.getContext('2d');let left=20,n=0,fin=0,cur=0;
+   const draw=()=>{const [s,day,snow]=SC[cur];X.fillStyle=day?'#cfe2ea':'#1c2f55';X.fillRect(0,0,520,200);X.fillStyle=day?'#c9412a':'#f3e7c6';X.beginPath();X.arc(day?450:440,45,22,0,TAU);X.fill();X.fillStyle=day?'#6f8f5e':'#2e4570';X.beginPath();X.moveTo(60,200);X.lineTo(260,40);X.lineTo(460,200);X.fill();
+    if(snow){X.fillStyle='#fbf7ee';X.beginPath();X.moveTo(260,40);X.lineTo(160,120);X.lineTo(190,112);X.lineTo(220,125);X.lineTo(260,110);X.lineTo(300,125);X.lineTo(330,112);X.lineTo(360,120);X.fill()}
+    X.strokeStyle='#1d1a17';X.lineWidth=3;X.beginPath();X.moveTo(60,200);X.lineTo(260,40);X.lineTo(460,200);X.stroke();X.fillStyle=day?'#1d1a17':'#f6ecd4';X.font='700 22px Barlow Condensed';X.textAlign='center';X.fillText(s.toUpperCase(),260,190)};
+   const next=()=>{let k;do{k=floor(random()*SC.length)}while(k===cur&&SC.length>1);cur=k;draw()};const head=()=>{t.textContent=n+' / 6  \u00b7  '+left+'s'};head();cur=-1;next();
+   const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/6,msg)};
+   const bs=[['Air flows UP',0],['Air flows DOWN',1]].map(([s,v])=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='50px';b.onclick=()=>{if(fin)return;if(SC[cur][3]===v){n++;head();if(n>=6)end(true,'six right calls');else next()}else end(false,SC[cur][0].toLowerCase()+': the air flows '+(SC[cur][3]?'down':'up'))};return b});
+   box.replaceChildren(t,c,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'Jet streams and CAT: true or false? Go fast.',items:[['Jet streams flow from west to east',true],['Jet streams are found near the ground',false],['Core winds can reach 250 knots',true],['Clear air turbulence happens in thick cloud',false],['CAT is easy to forecast',false],['Eastbound flights can use the jet stream tailwind',true],['A jet stream is usually about 300 nautical miles wide',true]],secs:25,why:'West to east, 20 000 to 40 000 ft, up to 250 kt; CAT is in clear sky and almost impossible to forecast.'})}];
+/* real-time challenge on the gliding field: is the gust differential within the 10-knot limit? */
+sections[0].rounds=[{type:'custom',make:()=>{let tm;return{q:'Gliding field: wind and gusts. Keep flying or stop? Six calls in 20 seconds.',why:'Gust differential = gust minus steady wind. The limit is 10 knots: beyond it, gliding stops at once.',answer:'Up to 10 knots of difference: keep flying. More than 10: stop gliding.',stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:700 19px Barlow Condensed,sans-serif';const r=document.createElement('div');r.className='piece';r.style.cssText='grid-column:1/-1;text-align:center;padding:14px 14px 14px 56px;font:700 clamp(22px,3vw,34px) Georgia,serif;background:#24365e;color:#f6ecd4';
+  let left=20,n=0,fin=0,base=0,gst=0;const D=[3,4,6,7,8,9,12,13,15,17];
+  const next=()=>{base=4+floor(random()*9);gst=base+D[floor(random()*D.length)];r.textContent='Wind '+base+' kt, gusting '+gst+' kt'};const head=()=>{t.textContent=n+' / 6  \u00b7  '+left+'s'};head();next();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/6,msg)};
+  const bs=[['Keep flying',0],['Stop gliding',1]].map(([s,v])=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='50px';b.onclick=()=>{if(fin)return;const stop=gst-base>10?1:0;if(stop===v){n++;head();if(n>=6)end(true,'six safe calls');else next()}else end(false,'the difference was '+(gst-base)+' kt')};return b});
+  box.replaceChildren(t,r,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=130;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-50,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' layers',scoreName:'Layers',teamNames:['Red kite','Blue kite'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const LAY=['VALLEY','SLOPES','RIDGE','WAVE','LENS CLOUDS','15 000 FT','30 000 FT','JET STREAM'];
+function tri(c,pts){g.fillStyle=c;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}
+function kite(x,y,s,rot,c){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=c;g.strokeStyle=INK;g.lineWidth=1.5;g.beginPath();g.moveTo(0,-s);g.lineTo(s*.7,0);g.lineTo(0,s*1.3);g.lineTo(-s*.7,0);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(0,-s);g.lineTo(0,s*1.3);g.moveTo(-s*.7,0);g.lineTo(s*.7,0);g.stroke();
+ g.beginPath();g.moveTo(0,s*1.3);for(let i=1;i<=9;i++)g.lineTo(-i*s*.22+sin(T*4+i)*s*.15,s*1.3+i*s*.25);g.stroke();g.fillStyle=OCH;for(let i=3;i<=9;i+=3){g.beginPath();g.arc(-i*s*.22+sin(T*4+i)*s*.15,s*1.3+i*s*.25,s*.13,0,TAU);g.fill()}g.restore()}
+function streak(x0,x1,y,amp,c,lw,sp){g.save();g.strokeStyle=c;g.lineWidth=lw;g.setLineDash([lw*4,lw*3]);g.lineDashOffset=-T*sp;g.beginPath();for(let x=x0;x<=x1;x+=6)g.lineTo(x,y+sin(x*.03+y)*amp);g.stroke();g.restore()}
+function print(x0,y0,W,H,i,t,P,act,bad,age,full){const col=i?'#2f6fb0':VER;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+ const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#0f2a5a');sk.addColorStop(.35,'#2c5f96');sk.addColorStop(.7,'#cfe2ea');sk.addColorStop(1,'#efe3c3');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+ const ly=k=>y0+H*(.93-k*.108);/* top of layer k */
+ for(let k=0;k<6;k++){const q=(k*37)%100/100;g.fillStyle='rgba(255,255,255,.8)';g.fillRect(x0+W*q,y0+H*(.04+k*.05),1.5,1.5)}
+ /* jet stream band */const jy=ly(7.4);g.fillStyle='rgba(159,211,255,.3)';g.fillRect(x0,jy-H*.035,W,H*.07);for(let j=-1;j<=1;j++)streak(x0,x0+W,jy+j*H*.018,3,j?SNOW:'#ffe08a',j?1.2:1.8,full?60:30);
+ /* lens clouds */for(const [u,v] of [[.28,4.3],[.6,4.6]]){const cx=x0+W*u,cy=ly(v);for(let k=0;k<3;k++){g.fillStyle='#fbe9e0';g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.ellipse(cx,cy-k*H*.012,W*(.13-k*.025),H*.01,0,0,TAU);g.fill();g.stroke()}}
+ /* mountain */g.fillStyle='#4c6385';g.beginPath();g.moveTo(x0-W*.1,y0+H);g.lineTo(x0+W*.38,ly(2.6));g.lineTo(x0+W*.95,y0+H);g.fill();g.fillStyle=SNOW;g.beginPath();g.moveTo(x0+W*.38,ly(2.6));g.lineTo(x0+W*.3,ly(2.1));g.lineTo(x0+W*.36,ly(2.2));g.lineTo(x0+W*.42,ly(2.05));g.lineTo(x0+W*.46,ly(2.15));g.fill();
+ g.strokeStyle=INK;g.lineWidth=1.5;g.beginPath();g.moveTo(x0-W*.1,y0+H);g.lineTo(x0+W*.38,ly(2.6));g.lineTo(x0+W*.95,y0+H);g.stroke();
+ g.fillStyle=SNOW;g.beginPath();g.ellipse(x0+W*.38,ly(2.65),W*.09,H*.018,0,0,TAU);g.fill();g.stroke();
+ /* wave line */streak(x0,x0+W,ly(3.3),H*.02,CRM,1.4,20);
+ /* valley ground */g.fillStyle=MOSS;g.fillRect(x0,ly(.25),W,H);g.strokeStyle=INK;g.beginPath();g.moveTo(x0,ly(.25));g.lineTo(x0+W,ly(.25));g.stroke();
+ /* layer tags */const ls=max(10,min(14,H*.032));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='right';
+ for(let k=0;k<N;k++){const y=ly(k+.5),on=k<floor(t+.001);const tw=g.measureText(LAY[k]).width;g.fillStyle=on?col:'rgba(29,26,23,.55)';g.fillRect(x0+W-tw-14,y-ls*.7,tw+10,ls*1.4);g.fillStyle=on?'#fff6e6':'#e8dfc8';g.fillText(LAY[k],x0+W-9,y)}
+ /* the flyer and the kite */const fxp=x0+W*.18,fyp=ly(.25);g.fillStyle=IND;g.fillRect(fxp-4,fyp-18,8,12);g.fillStyle='#e7b893';g.beginPath();g.arc(fxp,fyp-22,4,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(fxp-2,fyp-6);g.lineTo(fxp-3,fyp);g.moveTo(fxp+2,fyp-6);g.lineTo(fxp+3,fyp);g.stroke();
+ const tum=bad?(1.6-age):0,ky=ly(P+.5)+tum*H*.03,kx=x0+W*(.42+.08*sin(T*.7+i))+tum*sin(age*20)*6,ks=max(9,min(18,W*.07));
+ g.strokeStyle='rgba(29,26,23,.65)';g.lineWidth=1;g.beginPath();g.moveTo(fxp+4,fyp-14);g.quadraticCurveTo(kx-W*.05,(ky+fyp)/2+H*.06,kx,ky+ks);g.stroke();kite(kx,ky,ks,bad?age*9:sin(T*1.3)*.12,col);
+ const okf=fx.filter(e=>e.team===i&&e.ok).pop();if(okf&&T-okf.t<1.4){const a=T-okf.t;for(let k=0;k<6;k++){const an=k/6*TAU+a*3;g.globalAlpha=1-a/1.4;g.strokeStyle=SNOW;g.lineWidth=2;g.beginPath();g.arc(kx+cos(an)*a*40,ky+sin(an)*a*30,5,0,4.5);g.stroke()}g.globalAlpha=1}
+ const bz=max(15,H*.05);if(bad){g.globalAlpha=min(1,(1.6-age)*2);g.font=`800 ${bz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const s2='GUST',tw2=g.measureText(s2).width;g.fillStyle=VER;g.fillRect(x0+W*.4-tw2/2-10,y0+H*.5-bz*.7,tw2+20,bz*1.4);g.fillStyle='#fff6e6';g.fillText(s2,x0+W*.4,y0+H*.5);g.globalAlpha=1}
+ if(full){g.font=`800 ${bz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const s2='IN THE JET STREAM',tw2=g.measureText(s2).width;g.fillStyle=OCH;g.fillRect(x0+W*.45-tw2/2-10,ly(6)-bz*.7,tw2+20,bz*1.4);g.fillStyle=INK;g.fillText(s2,x0+W*.45,ly(6))}
+ g.restore();g.strokeStyle=act?col:INK;g.lineWidth=act?4:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#efe3c3';g.fillRect(0,0,w,h);g.strokeStyle='rgba(29,26,23,.06)';g.lineWidth=1;for(let y=8;y<h;y+=14){g.beginPath();for(let x=0;x<=w;x+=20)g.lineTo(x,y+sin(x*.02+y)*2);g.stroke()}
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.05;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const tgt=min(N,max(0,(t.score||0)/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*3));const act=n===2&&G.cur===i&&G.phase==='q';
+   const x0=ax+cw*i+4,y0=ay+4,W=cw-8,H=ah-8;print(x0,y0,W,H,i,tgt,min(N-.5,pos[i]),act,bad,age,floor(tgt+.001)>=N);
+   const ls=max(11,min(16,H*.04));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';g.textAlign='left';const lab=(n===2?t.name:'Your kite').toUpperCase()+(act?' · YOUR TURN':''),r2=floor(tgt+.001)+' / '+N;
+   const lw=g.measureText(lab).width;g.fillStyle=act?(i?'#2f6fb0':VER):INK;g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff6e6';g.fillText(lab,x0+12,y0+6+ls*.2);
+   const rw=g.measureText(r2).width;g.fillStyle=INK;g.fillRect(x0+6,y0+10+ls*1.4,rw+12,ls*1.4);g.fillStyle=OCH;g.fillText(r2,x0+12,y0+10+ls*1.6)})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
