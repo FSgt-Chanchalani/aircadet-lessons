@@ -96,6 +96,7 @@ body.fin-on .col{display:none}
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -264,7 +265,7 @@ function mat(vx,vy,rad){g.fillStyle=MAT;g.fillRect(vx-rad,vy-rad,rad*2,rad*2);
 function frame(ms){requestAnimationFrame(frame);T=ms/1000;const D=window.Deck;if(!D||D.i===undefined||D.i<0||!STOP[D.i])return;
  if(D.i!==cur){if(cur<0||RM)from=null;else{from={...cam,i:cur};t0=T}cur=D.i;step=D.step;stT=enT[cur]=T}if(D.step!==step){step=D.step;stT=T}
  const s=STOP[cur];if(from){const p=clamp((T-t0)/1.5),e=sm(p),d=hypot(s.x-from.x,s.y-from.y),dip=min(.62,d/500);cam={x:mix(from.x,s.x,e),y:mix(from.y,s.y,e),r:mix(from.r,s.r,e),z:1-dip*sin(PI*e)};if(p>=1)from=null}else cam={x:s.x+(RM?0:sin(T*.35)*.5),y:s.y+(RM?0:cos(T*.27)*.4),r:s.r,z:1};
- const k=U*cam.z;ZS=k;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.save();g.translate(ox,oy);g.scale(k,k);g.rotate(-cam.r);g.translate(-cam.x,-cam.y);const rad=hypot(w,h)/k;mat(cam.x,cam.y,rad);
+ const k=U*cam.z;ZS=k;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.save();g.translate(ox,oy);g.scale(k,k);g.rotate(-cam.r);g.translate(-cam.x,-cam.y);const rad=hypot(w,h)/k;mat(cam.x,cam.y,rad);Amb.draw(g,w,h,T,'hobby',{dpr});
  for(const q of EX){/* loose bits of paper between the jobs, never under one */const near=STOP.some(p=>abs(p.x-q[0])<78&&abs(p.y-q[1])<60);if(near)continue;at(q[0],q[1],q[2],1,()=>poly(q[4],q[3]%2?pt([-4,-3,4,-3,3,3,-4,2]):pt([-4,3,4,2,0,-5]),0))}
  STOP.forEach((p,i)=>{const on=i===cur,pv=from&&i===from.i;if(!on&&!pv)return;SA=on?1:clamp(1-(T-t0)/1.1);if(SA<=0)return;E=on?T-(enT[i]||0):99;ST=on?step:D.steps(i);SE=on?(RM?99:T-stT):99;if(RM)E=99;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=SA;S[p.id]();g.restore();g.globalAlpha=1;g.setLineDash([])});SA=1;g.restore()}
 requestAnimationFrame(frame);
