@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M336.02 Explain the Formation of Clouds</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M336.02, explain the formation of clouds. A watercolour sky painted on an easel in a busy artist studio: cumulus and stratus, the four height families on an altitude scale, a gallery of nine common clouds, a rising air parcel that sinks back or keeps rising, stable and unstable flying weather, the five lifting agents (convection, orographic, frontal, mechanical turbulence, convergence), two ways to saturate air, and stability deciding the cloud.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm watercolour painter who reads the sky while painting it: patient, observant, a little poetic, always precise.
+   IDEA: a sky painted on an easel, slide by slide: cumulus and stratus, the four height families on an altitude scale, a gallery of nine common clouds, a rising air parcel that sinks back or keeps rising, stable and unstable flying weather, the five lifting agents in painted panels, two ways to saturate air, and stability deciding the cloud.
+   PICTURE: a studio that never stops: washes of colour blooming and fading, rinse jars swirling, sketches swaying on a line, brushes dipping, drips and dust in the window light.
+   COLOUR and TYPE: warm paper, sky blue, cloud white and greys, warm coral for rising air, cool blue for sinking air. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a pale wash, the easel canvas right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#f6efe0;--ink:#2b2a3a;--inkdk:#ffffff;--acc:#d0604a;--accdk:#f4b3a4;--lab:#3f74c4;--labdk:#a9c6f0}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M336.02 · 30 min</p><h1 class="lt">Explain the Formation of Clouds</h1><p class="big">Painting the <b>sky</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Explain the Formation of Clouds.</p><p>By the end of this lesson you will have explained the formation of clouds.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Read the sky</h2><p class="big">Clouds help <b>predict</b> weather</p></div><aside class="say" hidden><p>Knowing how clouds form will add to your knowledge of meteorology and your ability to predict weather.</p></aside></section>
+<section class="slide" data-id="forms" data-steps="2"><div class="col"><p class="k">Classification · 5 min</p><h2>Two types of formation</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Cumulus</b>: puffy, unstable air</li>
+<li class="big" data-s="2"><b>Stratus</b>: flat, stable air</li></ul></div><aside class="say" hidden><p>Clouds are classified by type of formation and by height. Show Annex B. Cumulus clouds are formed by unstable air. They are cottony or puffy, seen mostly in warmer seasons, and may develop into storm clouds.</p><p>Show Annex C. Stratus clouds are formed in stable air. They are flat and can be seen year round, but are associated with colder temperatures.</p></aside></section>
+<section class="slide" data-id="heights" data-steps="4"><div class="col"><p class="k">Classification</p><h2>Four height families</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Low</b>: surface to 6 500 ft</li>
+<li class="big" data-s="2"><b>Middle</b> (alto): 6 500 to 23 000 ft</li>
+<li class="big" data-s="3"><b>High</b> (cirro): 16 500 to 45 000 ft</li>
+<li class="big" data-s="4"><b>Vertical</b> development</li></ul></div><aside class="say" hidden><p>Clouds are also classified by the height of their bases above ground level (AGL). Low clouds: bases from the surface to 6 500 feet AGL, made of water droplets and sometimes ice crystals. They use stratus as a prefix or suffix, such as stratocumulus or nimbostratus.</p><p>Middle clouds: bases from 6 500 to 23 000 feet AGL, made of ice crystals or water droplets. They use the prefix alto, such as altocumulus.</p><p>High clouds: bases from 16 500 to 45 000 feet, averaging 25 000 feet in temperate regions, made of ice crystals. They use the prefix cirrus or cirro, such as cirrocumulus.</p><p>Clouds of vertical development: bases as low as 1 500 feet AGL, rising as high as the lower stratosphere. They can be isolated or embedded in layers, and are linked to thunderstorms and summer weather.</p></aside></section>
+<section class="slide" data-id="gallery" data-steps="3"><div class="col"><p class="k">Classification</p><h2>Common clouds</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>High</b>: cirrus, cirrocumulus</li>
+<li class="big" data-s="2"><b>Middle</b>: altocumulus, altostratus</li>
+<li class="big" data-s="3"><b>Low</b> and vertical</li></ul></div><aside class="say" hidden><p>Show Annex D. High: cirrus are thin, wispy streamers that usually move west to east and generally mean pleasant weather. Cirrocumulus are small round white puffs, like fish scales: a "mackerel sky".</p><p>Middle: altocumulus are grey puffy masses, sometimes in waves or bands; on a warm, humid summer morning they often mean thunderstorms by late afternoon. Altostratus is a grey or blue-grey layer covering the sky; the sun may show dimly as a round disk.</p><p>Low: stratus is a uniform grey layer, like fog that does not reach the ground, sometimes with drizzle. Nimbostratus is dark grey with continuous light to moderate rain or snow. Stratocumulus is a layer of rounded masses, often with breaks. Vertical development: cumulus are puffy with flat bases and round tops; cumulonimbus are thunderstorm clouds with violent vertical currents, hail, lightning and thunder.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">How classified?</span><div class="ans" data-s="1"><span>By <b>formation</b> and <b>height</b></span></div></li>
+<li><span class="q">Two formations?</span><div class="ans" data-s="2"><span><b>Cumulus</b> and <b>stratus</b></span></div></li>
+<li><span class="q">Four heights?</span><div class="ans" data-s="3"><span>Low, middle, high, <b>vertical</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. How are clouds classified? By type of formation and height.</p><p>Q2. What are the two types of cloud formations? Cumulus and stratus.</p><p>Q3. What are the four categories of cloud height? Low clouds, middle clouds, high clouds and clouds of vertical development.</p></aside></section>
+<section class="slide" data-id="stab" data-steps="2"><div class="col"><p class="k">Air stability · 5 min</p><h2>Stable or unstable?</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Cooler than around it: <b>sinks back</b></li>
+<li class="big" data-s="2">Still warmer: <b>keeps rising</b></li></ul></div><aside class="say" hidden><p>At the surface, air normally flows horizontally. Disturbances, normally a change in temperature, can create vertical currents. Air that resists the change is stable; air that does not is unstable. When air rises, it expands and cools. Stable air: if a mass of rising air is cooler than the air it comes in contact with, it sinks back to its original position.</p><p>Unstable air: if a mass of rising air is still warmer than the new air around it, it continues to rise.</p></aside></section>
+<section class="slide" data-id="effects" data-steps="2"><div class="col"><p class="k">Air stability</p><h2>Effects on flight</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Stable</b>: smooth, poor visibility</li>
+<li class="big" data-s="2"><b>Unstable</b>: turbulent, good visibility</li></ul></div><aside class="say" hidden><p>Stable air may bring poor low-level visibility (fog may occur), stratus type cloud, steady precipitation, steady winds that can change greatly with height, and smooth flying conditions.</p><p>Unstable air may bring good visibility (except in precipitation), cumulus type cloud, showery precipitation, gusty winds, and moderate to severe turbulence.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">What makes vertical currents?</span><div class="ans" data-s="1"><span>A change in <b>temperature</b></span></div></li>
+<li><span class="q">Stable air?</span><div class="ans" data-s="2"><span>Cooler rising air <b>sinks back</b></span></div></li>
+<li><span class="q">Unstable air?</span><div class="ans" data-s="3"><span>Warmer rising air <b>keeps rising</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What may create vertical currents? A change in temperature.</p><p>Q2. What is stable air? When a mass of rising air is cooler than the air it comes in contact with, it sinks back to its original position.</p><p>Q3. What is unstable air? When a mass of rising air is warmer than the new air around it, it continues to rise.</p></aside></section>
+<section class="slide" data-id="lift1" data-steps="3"><div class="col"><p class="k">Lifting agents · 10 min</p><h2>Lifting agents</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Convection</b>: heated from below</li>
+<li class="big" data-s="2"><b>Orographic</b>: slopes push it up</li>
+<li class="big" data-s="3"><b>Frontal</b>: cold air lifts warm</li></ul></div><aside class="say" hidden><p>Five conditions provide the lift that starts rising currents of air. Show Annexes E to I as applicable. Convection: as the sun heats the earth's surface, the air in contact with it warms, rises and expands. Convection may also occur when air moves over a warmer surface and is heated by advection.</p><p>Orographic lift: sloping terrain forces the air upward. This can be exaggerated if the air mass is already unstable.</p><p>Frontal lift: when different air masses meet, the warmer air is forced upwards by the denser cold air. This may be exaggerated if the warm air mass becomes unstable.</p></aside></section>
+<section class="slide" data-id="lift2" data-steps="2"><div class="col"><p class="k">Lifting agents</p><h2>More lifting agents</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Mechanical turbulence</b>: friction eddies</li>
+<li class="big" data-s="2"><b>Convergence</b>: air piles up in a low</li></ul></div><aside class="say" hidden><p>Mechanical turbulence: air moving over terrain that is not as pronounced as mountains, such as forests, buildings, large ditches and quarries, is affected by friction. This causes eddies, usually in the first few thousand feet of the troposphere, and can be exaggerated if the air is unstable.</p><p>Convergence: in a low pressure system, the wind blows toward the centre. The excess air that collects there is forced upward to higher altitudes.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Convection?</span><div class="ans" data-s="1"><span>Air <b>heated</b> by the surface rises</span></div></li>
+<li><span class="q">Orographic lift?</span><div class="ans" data-s="2"><span><b>Sloping terrain</b> forces air up</span></div></li>
+<li><span class="q">Frontal lift?</span><div class="ans" data-s="3"><span>Cold air forces <b>warm air</b> up</span></div></li></ol></div><aside class="say" hidden><p>Q1. Explain how convection occurs as a source of lift. It is caused by heating of the air in contact with the surface of the earth.</p><p>Q2. Explain orographic lift. Sloping terrain forces the air upward.</p><p>Q3. Explain frontal lift. When different air masses meet, the warmer air is forced upward by the denser cold air. This may be exaggerated if the warm air mass becomes unstable.</p></aside></section>
+<section class="slide" data-id="formation" data-steps="2"><div class="col"><p class="k">Cloud formation · 5 min</p><h2>Two ways a cloud forms</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Temperature drops to <b>saturation</b></li>
+<li class="big" data-s="2"><b>More water</b>, same temperature</li></ul></div><aside class="say" hidden><p>Clouds are formed by the lifting agents and air stability. They form in two ways: either the temperature drops to the saturation point of the air,</p><p>or the temperature stays the same but the amount of water in the air increases.</p></aside></section>
+<section class="slide" data-id="relate" data-steps="2"><div class="col"><p class="k">Cloud formation</p><h2>Stability shapes the cloud</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Unstable</b> air: cumulus</li>
+<li class="big" data-s="2"><b>Stable</b> air: stratus</li></ul></div><aside class="say" hidden><p>Each lifting agent affects, or is affected by, air stability. Convection is normally linked to unstable air, since heat causes the convection and is also a source of instability. Clouds formed in unstable air form as cumulus-type clouds.</p><p>Orographic lift is usually linked to stable air: after the terrain forces the air up, it cools and becomes dense, an effect similar to positive stability in an airplane. Clouds created in stable air form as stratus-type clouds.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Two ways to form?</span><div class="ans" data-s="1"><span><b>Cool</b> to saturation, or add <b>water</b></span></div></li>
+<li><span class="q">Orographic and stability?</span><div class="ans" data-s="2"><span>Lifted air cools: <b>stable</b></span></div></li>
+<li><span class="q">Stable air cloud?</span><div class="ans" data-s="3"><span><b>Stratus</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What are the two ways a cloud forms? Either the temperature drops to the saturation point of the air, or the temperature is constant but the amount of water in the air increases.</p><p>Q2. How does orographic lift relate to air stability? After the air is forced up by the terrain, it cools and becomes dense, similar to positive stability in an airplane.</p><p>Q3. What cloud type will form in stable air? Stratus-type clouds.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#22263a,#f2c14e,#e9826c" data-qs="banner"><ul class="fin-sum"><li><b>Cumulus</b>: unstable. <b>Stratus</b>: stable.</li><li>Low, middle, high and <b>vertical</b>.</li><li>Five <b>lifting agents</b> start the rise.</li></ul><p class="fin-close">Knowing how a cloud forms helps predict the weather. Knowing the weather helps you tell what clouds will form later in the day, and what the day's weather may be.</p><p class="fin-note">End of lesson: what cloud type forms in unstable air?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt:txt0,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const INK='#2b2a3a',SKYB='#7fb3e6',GREY='#8e96a3',DGREY='#5b6270',WARM='#e9826c',COOL='#5a8fd6',GRN='#5fae7c',YEL='#f2c14e',PAPER='#fbf6ea';
+const al2=(a,f)=>{const G=W.g,o=G.globalAlpha;G.globalAlpha=o*a;f();G.globalAlpha=o};
+const txt=(s,x,y,z,c,o)=>{z*=1.2;if(c!=='#fff'){const w2=String(s).length*z*.5+z*.8;al2(.95,()=>{const G=W.g;G.fillStyle=PAPER;G.beginPath();G.roundRect(x-w2/2,y-z*1.05,w2,z*1.45,z*.35);G.fill()})}txt0(s,x,y,z,c,o)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+function tag(s,x,y,c=INK,p=1){al(clamp(p*1.5));pill(s,x,y,{bg:c,z:2.3});al(1)}
+/* ---------- a watercolour sky painted on an easel in a busy studio ---------- */
+/* a soft wash: overlapping translucent discs */
+function wash(c,x,y,r,a=.35,n=5){al2(a,()=>{for(let k=0;k<n;k++)dot(c,x+sin(k*2.3)*r*.3,y+cos(k*1.9)*r*.2,r*(.6+k*.09))})}
+function cumulus(x,y,s,c='#fff',grow=1){const b=W.T;al2(.95,()=>{dot(c,x,y-2*s*grow,2.4*s*grow);dot(c,x-2.4*s,y-.8*s*grow,1.8*s*grow);dot(c,x+2.6*s,y-1*s*grow,2*s*grow);dot(c,x+1*s,y-3.4*s*grow,1.8*s*grow*(1+.05*sin(b)));box(c,x-4*s,y-1*s,8.4*s,1.6*s)});box('rgba(140,150,170,.35)',x-4*s,y+.4*s,8.4*s,.4*s)}
+function stratus(x,y,w,c='#e9edf2',th=2){al2(.9,()=>{box(c,x-w/2,y-th/2,w,th);for(let k=0;k<6;k++)ell(c,x-w/2+k*w/5,y,w*.12,th*.6)})}
+function cirrus(x,y,s,c='#fff'){for(let k=0;k<4;k++){const yy=y+k*s*.8;line(c,.3*s,x-4*s+k*s*.5,yy,x+3*s,yy-1.4*s+sin(W.T+k)*.3*s)}}
+function cb(x,y,s){al2(.95,()=>{box('#dfe3ea',x-3*s,y-12*s,6*s,12*s);dot('#e9ecf1',x,y-10*s,3.4*s);dot('#e9ecf1',x-2*s,y-5*s,3*s);dot('#e9ecf1',x+2*s,y-6*s,3*s);box('#e4e7ee',x-8*s,y-14*s,16*s,2.2*s)});box('#7c8494',x-3.4*s,y-.6*s,6.8*s,1.2*s);if(sin(W.T*4)>.8){const G=g();fp(YEL,[x,y,x+1.2*s,y+2.4*s,x+.2*s,y+2.4*s,x+1*s,y+4.4*s,x-1*s,y+1.8*s,x,y+1.8*s])}}
+function canvasBg(x0,y0,w,h,top='#a9cdf0',bot='#eef5fb'){box('#7a5a3a',x0-1,y0-1,w+2,h+2);box(lg(0,y0,0,y0+h,top,bot),x0,y0,w,h);const G=g();G.save();G.beginPath();G.rect(x0,y0,w,h);G.clip();for(let k=0;k<4;k++){const q=W.R[k+20],x=x0+((q[0]*w+W.T*(.6+q[1]))%(w+16))-8,y=y0+h*(.1+q[2]*.35);wash('#ffffff',x,y,3+q[1]*3,.25,4)}fp('rgba(143,191,134,.55)',[x0,y0+h,x0,y0+h*.9,x0+w*.25,y0+h*.84,x0+w*.5,y0+h*.9,x0+w*.75,y0+h*.83,x0+w,y0+h*.88,x0+w,y0+h]);for(let k=0;k<5;k++){const tx=x0+w*(.08+k*.21),sw=sin(W.T*1.3+k)*.3;line('#6b5a40',.5,tx,y0+h*.92,tx+sw,y0+h*.86);dot('rgba(95,150,100,.8)',tx+sw,y0+h*.85,1.4)}G.restore()}
+function arrowUp(c,x,y,len,w=.5,p=1){line(c,w,x,y,x,y-len*p);if(p>.9)fp(c,[x-w*2,y-len+w*2,x+w*2,y-len+w*2,x,y-len-w*1.5])}
+function parcel(x,y,c,lab){wash(c,x,y,2.6,.7,4);txt0(lab,x,y+1,1.6,'#fff')}
+function hill(x,y,w,hh,c='#8fbf86'){fp(c,[x-w/2,y,x-w*.1,y-hh,x+w*.1,y-hh*.95,x+w/2,y])}
+const S={
+ title:{m:'st',z:1.2,d(){const k=sm(pr(2,.2));canvasBg(-12,-18,52,44);cumulus(6,4,1.6,'#fff',.4+.6*k);cumulus(26,-4,1.2,'#fff',k);stratus(14,16,40,'#e5e9ef',2.4);wash(SKYB,30,-12,4,.25)}},
+ why:{m:'st',z:1.2,d(){canvasBg(-10,-16,48,40);cumulus(4,2,1.3);const k=(W.T*.3)%1;cb(28,12,mix(.6,1.1,sm(k)));txt('CLOUDS NOW',4,18,2.2,INK);txt('STORMS LATER?',28,18,2.2,WARM)}},
+ forms:{m:'st',z:1.2,d(){/* cumulus (unstable) and stratus (stable) */const st=W.ST;canvasBg(-12,-18,52,46);if(st>=1){al(stp(0));cumulus(2,4,1.8,'#fff',1+.05*sin(W.T*2));arrowUp(WARM,2,14,8,.5);tag('CUMULUS',2,-12,WARM);txt('PUFFY: UNSTABLE AIR',2,20,2,INK);al(1)}
+  if(st>=2){al(stp(1));stratus(28,2,22,'#e3e7ed',3);tag('STRATUS',28,-12,COOL);txt('FLAT: STABLE AIR',28,20,2,INK);al(1)}}},
+ heights:{m:'st',z:1.2,d(){/* four height families */const st=W.ST,y0=30,ft=v=>y0-v/1000*1.05;canvasBg(-12,-20,52,52);for(let v=0;v<=45000;v+=5000){line('rgba(43,42,58,.3)',.15,-8,ft(v),38,ft(v));if(v%10000===0)txt0(v/1000+'k ft',-10,ft(v)+.6,1.4,INK)}
+  const fam=[['LOW: SURFACE TO 6 500',0,6500,GREY,()=>stratus(14,ft(3000),18,'#d8dde4',2)],['MIDDLE: 6 500 TO 23 000',6500,23000,COOL,()=>cumulus(14,ft(15000),1,'#eef1f6')],['HIGH: 16 500 TO 45 000',16500,45000,SKYB,()=>cirrus(14,ft(30000),1.3)],['VERTICAL: FROM 1 500 UP',1500,45000,WARM,()=>cb(32,ft(1500),1.2)]];
+  fam.forEach(([s,a,b,c,draw],i)=>{if(st<=i)return;al(stp(i));const x=i===3?30:-2+i*.0;box(c,x+(i===3?6:0)-1+(i<3?-4:0),ft(b),1.2,ft(a)-ft(b));draw();txt(s,i===3?31:(i===2?8:14),i===3?ft(42000):ft(b)+3.6,1.7,c===SKYB?COOL:c);al(1)})}},
+ gallery:{m:'st',z:1.2,d(){/* the common clouds */const st=W.ST;canvasBg(-12,-20,52,52);
+  const H=[['CIRRUS',()=>cirrus(2,-14,1.1)],['CIRROCUMULUS',()=>{for(let k=0;k<12;k++)dot('#fff',22+(k%6)*2,-15+floor(k/6)*1.6,.7)}]],M=[['ALTOCUMULUS',()=>{for(let k=0;k<5;k++)dot('#e5e8ee',-4+k*3,0+(k%2),1.4)}],['ALTOSTRATUS',()=>stratus(28,0,18,'#cdd5df',2)]],L=[['STRATUS',()=>stratus(-1,16,14,'#d5dae2',1.6)],['NIMBOSTRATUS',()=>{stratus(16,14,12,'#9aa2ae',2.4);for(let k=0;k<6;k++)line(COOL,.2,12+k*1.6,16,11.4+k*1.6,19+((W.T*8+k)%3))}],['CUMULONIMBUS',()=>cb(33,22,.9)]];
+  [H,M,L].forEach((row,ri)=>{if(st<=ri)return;al(stp(ri));row.forEach(([s,d],k)=>{d();const xs=[[2,25],[1,28],[-1,16,33]][ri][k],ys=[-9,5,25][ri];txt(s,xs,ys,1.7,INK)});al(1)})}},
+ chk1:{m:'st',z:1.2,d(){canvasBg(-8,-14,44,40);cumulus(6,4,1.3);stratus(20,16,28);['HOW CLASSIFIED?','TWO FORMATIONS?','FOUR HEIGHTS?'].forEach((s,i)=>{if(W.ST>i)tag(s,26,-10+i*8,[WARM,COOL,GRN][i])})}},
+ stab:{m:'st',z:1.2,d(){/* a rising parcel: cooler than its new surroundings sinks back; still warmer keeps rising */const st=W.ST;canvasBg(-12,-18,52,48);box('#9ccc8e',-12,24,52,6);
+  if(st>=1){al(stp(0));const k=sin(W.T*1.4)*.5+.5,y=mix(18,4,k);wash('#d7e4f5',2,4,6,.45);parcel(2,y,COOL,'COOL');txt('SINKS BACK: STABLE',2,-12,2,COOL);al(1)}
+  if(st>=2){al(stp(1));const k=(W.T*.25)%1,y=mix(20,-12,k);parcel(26,y,WARM,'WARM');arrowUp(WARM,32,18,16,.4);txt('KEEPS RISING: UNSTABLE',26,-15,2,WARM);al(1)}
+  if(st<1){const k=(W.T*.3)%1;parcel(14,mix(20,0,k),GREY,'AIR');txt('RISING AIR EXPANDS AND COOLS',14,-12,2,INK)}}},
+ effects:{m:'st',z:1.2,d(){/* what each does to flying */const st=W.ST;canvasBg(-12,-18,52,48);
+  if(st>=1){al(stp(0));wash('#c9d0da',2,6,10,.5,6);stratus(2,-4,22,'#d7dce3',2.4);['POOR VISIBILITY, FOG','STRATUS','STEADY PRECIPITATION','STEADY WINDS','SMOOTH FLYING'].forEach((s,i)=>txt(s,2,4+i*5,1.8,DGREY));tag('STABLE',2,-12,COOL);al(1)}
+  if(st>=2){al(stp(1));cumulus(26,-2,1.3);const j=sin(W.T*9)*.6;['GOOD VISIBILITY','CUMULUS','SHOWERS','GUSTY WINDS','TURBULENCE'].forEach((s,i)=>txt(s,26+(i===4?j:0),4+i*5,1.8,WARM));tag('UNSTABLE',26,-12,WARM);al(1)}}},
+ chk2:{m:'st',z:1.2,d(){canvasBg(-8,-14,44,40);const k=(W.T*.3)%1;parcel(6,mix(18,-4,k),WARM,'WARM');['VERTICAL CURRENTS?','STABLE AIR?','UNSTABLE AIR?'].forEach((s,i)=>{if(W.ST>i)tag(s,26,-10+i*8,[WARM,COOL,GRN][i])})}},
+ lift1:{m:'st',z:1.2,d(){/* convection, orographic, frontal */const st=W.ST,G=g();canvasBg(-14,-20,56,52);
+  const pan=(i,f)=>{if(st<=i)return;al(stp(i));const x=-12+i*18;box('rgba(255,255,255,.35)',x,-8,16,30);f(x+8);al(1)};
+  pan(0,cx=>{box('#c8a46a',cx-8,18,16,4);for(let k=0;k<3;k++){const q=(W.T*.4+k/3)%1;wash(WARM,cx-4+k*4,mix(16,-2,q),1.4,.5*(1-q),3)}dot(YEL,cx+5,-5,1.6);cumulus(cx,-2,.7);txt('CONVECTION',cx,26,1.7,WARM)});
+  pan(1,cx=>{hill(cx,22,16,14,'#8fbf86');const q=(W.T*.4)%1,px=mix(cx-8,cx+1,q),py=22-max(0,(px-(cx-8))/7)*12;wash(COOL,px,py-2,1.4,.6,3);stratus(cx,4,10,'#e9edf2',1.6);txt('OROGRAPHIC',cx,26,1.7,GRN)});
+  pan(2,cx=>{fp('rgba(90,143,214,.45)',[cx-8,22,cx+3,22,cx-8,8]);wash('rgba(233,130,108,.6)',cx+3,10,3,.5,3);const q=(W.T*.4)%1;arrowUp(WARM,cx+1,18,10,.35,1);cumulus(cx+2,0,.6);txt('FRONTAL',cx,26,1.7,COOL)})}},
+ lift2:{m:'st',z:1.2,d(){/* mechanical turbulence, convergence */const st=W.ST,G=g();canvasBg(-12,-18,52,48);
+  if(st>=1){al(stp(0));box('#8a8f99',-8,12,4,10);box('#8a8f99',-2,8,4,14);for(let k=0;k<5;k++){dot('#6fa36a',6+k*2.4,19,1.6)}box('#9ccc8e',-12,22,24,6);for(let k=0;k<4;k++){const a=W.T*2+k*1.5;G.strokeStyle=COOL;G.lineWidth=.3;G.beginPath();G.arc(-1+k*3.5,8+sin(k)*2,2,a,a+4.2);G.stroke()}txt('MECHANICAL TURBULENCE',0,-10,1.9,COOL);txt('FRICTION: EDDIES',0,-6,1.7,INK);al(1)}
+  if(st>=2){al(stp(1));const cx=27,cy=10;for(let k=0;k<8;k++){const b=k/8*TAU,q=(W.T*.4+k/8)%1;line(COOL,.3,cx+cos(b)*mix(10,2,q),cy+sin(b)*mix(6,1.4,q)+3,cx+cos(b)*mix(9,1.6,q),cy+sin(b)*mix(5.4,1.2,q)+3)}txt0('L',cx,cy+4,3,WARM);arrowUp(WARM,cx,cy,12,.45);cumulus(cx,-6,.8);txt('CONVERGENCE',cx,-14,1.9,WARM);txt('AIR PILES UP AND RISES',cx,22,1.7,INK);al(1)}}},
+ chk3:{m:'st',z:1.2,d(){canvasBg(-8,-14,44,40);hill(12,24,30,16);const q=(W.T*.3)%1;wash(COOL,mix(-2,12,q),24-max(0,mix(-2,12,q)+3)*1.05,1.6,.6,3);['CONVECTION?','OROGRAPHIC?','FRONTAL?'].forEach((s,i)=>{if(W.ST>i)tag(s,28,-10+i*8,[WARM,GRN,COOL][i])})}},
+ formation:{m:'st',z:1.2,d(){/* two ways to saturate */const st=W.ST;canvasBg(-12,-18,52,48);
+  if(st>=1){al(stp(0));const k=(W.T*.3)%1;box('#e9edf2',-6,-8,4,26);box(COOL,-5,-7+25*k*.0+0,2,24);const th=mix(18,4,sm(k));box(WARM,-5,th,2,18-th+0);txt('TEMPERATURE',2,-12,1.8,COOL);txt('DROPS',2,-8,1.8,COOL);if(k>.7){al(stp(0)*min(1,(k-.7)*4));cumulus(6,4,1.2);al(stp(0))}al(1)}
+  if(st>=2){al(stp(1));const k=(W.T*.3)%1;for(let i=0;i<14;i++){const q=(W.T*.5+i/14)%1;dot(COOL,22+(i%5)*2.4,20-q*14,.5)}if(k>.5){cumulus(26,2,1.1*min(1,(k-.5)*3))}txt('MORE WATER',27,-12,1.8,GRN);txt('SAME TEMPERATURE',27,-8,1.8,GRN);al(1)}}},
+ relate:{m:'st',z:1.2,d(){/* stability decides the cloud */const st=W.ST;canvasBg(-12,-18,52,48);
+  if(st>=1){al(stp(0));box('#c8a46a',-10,22,22,4);const q=(W.T*.4)%1;wash(WARM,1,mix(20,4,q),1.6,.6,3);cumulus(1,-2,1.3,'#fff',1+.06*sin(W.T*2));txt('UNSTABLE: CUMULUS',1,-12,1.9,WARM);al(1)}
+  if(st>=2){al(stp(1));hill(26,24,24,14);stratus(26,4,22,'#e3e7ed',2.6);txt('STABLE: STRATUS',26,-12,1.9,COOL);al(1)}}},
+ chk4:{m:'st',z:1.2,d(){canvasBg(-8,-14,44,40);stratus(8,4,20);cumulus(26,6,1);['TWO WAYS TO FORM?','OROGRAPHIC AND STABILITY?','STABLE AIR CLOUD?'].forEach((s,i)=>{if(W.ST>i)tag(s,12,14+i*6,[COOL,GRN,WARM][i])})}},
+ end:{m:'stdk',z:1.2,d(){cumulus(12,6,1.6,'#e9edf5',1+.05*sin(W.T))}}
+};
+const FIT={title:[1.15,14,4],why:[1.2,14,4],forms:[1.15,14,5],heights:[1.05,14,6],gallery:[1.05,14,6],chk1:[1.2,14,6],stab:[1.15,14,6],effects:[1.15,14,6],chk2:[1.2,14,6],lift1:[1.05,14,6],lift2:[1.15,14,5],chk3:[1.2,14,6],formation:[1.15,14,5],relate:[1.15,14,5],chk4:[1.2,14,6],end:[1.1,12,4]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){if(k==='end')box('#22263a',-140,-90,280,200);else{box('#f6efe0',-140,-90,280,200);Amb.draw(W.g,innerWidth,innerHeight,W.T,'studio',{dpr:W.g.canvas.width/innerWidth,boost:2})}const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{st:{sky:['#f6efe0','#f6efe0','#f6efe0'],hill:['#f6efe0','#f6efe0'],ground:['#f6efe0','#f6efe0'],deco:'#f6efe0'},stdk:{sky:['#22263a','#22263a','#22263a'],hill:['#22263a','#22263a'],ground:['#22263a','#22263a'],deco:'#22263a',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
