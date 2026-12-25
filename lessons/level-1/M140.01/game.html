@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M140.01 Review Game: Launch a Water Rocket</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M140.01, launch a water rocket. Each team has its own bottle rocket on a launch pad in a busy park: right answers pump the pressure gauge to 60 psi and then lift the rocket up an altitude ruler to a 60 m apogee; a wrong answer is a LEAK; with a pour-one-third-water challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an upbeat launch-day officer with a countdown in their pocket: short calls, big grins, safety first.
+   IDEA: the lesson's launch day. Each team has its own bottle rocket on a pad; every right answer is a pump of air.
+   PICTURE: a busy park behind (kites, swaying trees, cheering bleachers, a dog chasing a ball). Each lane has an altitude ruler to 60 m, a pressure gauge that climbs to 60 psi, then the rocket lifts off spraying water. A wrong answer is a LEAK; eight pumps reach APOGEE. A challenge has the team pour the bottle one third full.
+   COLOUR and TYPE: sky blue, grass green, rocket red and blue, kite yellow. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the two launch lanes on the right; on a phone they sit between them. */
+:root{--bg:#e9f5fb;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M140.01 · Review game</p>
+ <h1>Launch a Water Rocket</h1>
+ <p>Your team has its own bottle rocket on the pad. Each question is a pump: a right answer <b>builds pressure, then lifts your rocket</b>; a wrong one is a leak. Eight pumps and your rocket reaches apogee. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the countdown</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Reload the rocket</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#17304a',ORA='#d63a2c',TEAL='#2f7bd6',RED='#d63a2c',YEL='#f5b82e',INK='#17304a';
+const sections=[
+ {name:'Newton\'s laws',k:4,questions:[
+  ['A force is…',['A push or a pull on an object','The weight of an object','The speed of an object'],'A force can be defined as a push or a pull on an object.',0,'n1'],
+  ['A rocket sits still on the launch tower. Which law is it following?',['The first law','The second law','The third law'],'At rest until a force acts: the first law.',0,'n2'],
+  ['Resisting any change in motion is called…',['Inertia','Thrust','Friction'],'Inertia is the resistance to a change in motion or rest.',0,'n3'],
+  ['Push an object three times harder and its acceleration is…',['Three times greater','The same','One third'],'Acceleration is directly proportional to the force.',0,'n4'],
+  ['Push two objects equally. One has five times the mass. It accelerates at…',['One fifth the rate','Five times the rate','The same rate'],'Acceleration is inversely proportional to mass.',0,'n5'],
+  ['Which formula goes with the second law?',['F = ma','E = mc²','P = IV'],'Force equals mass times acceleration.',0,'n6'],
+  ['As a rocket burns propellant and gets lighter, with the same thrust it…',['Accelerates','Slows down','Stops'],'Less mass with the same thrust means more acceleration.',0,'n7'],
+  ['Water shoots down; the rocket goes up. That is the…',['Third law','First law','Second law'],'Every action has an equal and opposite reaction.',0,'n8'],
+  ['Why does a moving object on Earth slow down?',['Air and gravity cause resistance or friction','Inertia runs out','Objects get tired'],'Constant velocity can only happen in a vacuum like space.',0,'n9']]},
+ {name:'Launch site and safety',k:4,questions:[
+  ['How big should the launch area be?',['At least 10 m by 20 m','2 m by 2 m','A classroom desk'],'At least 10 m by 20 m.',0,'s1'],
+  ['How far back should spectators be?',['At least 20 m','2 m','Right beside the tower'],'At least 20 m from the launch tower.',0,'s2'],
+  ['A rocket is falling out of control. Launch staff point at it and call…',['"Heads up"','"Look out below"','"Fire"'],'They repeat "heads up" until it has landed.',0,'s3'],
+  ['Between each flight, launch systems are put in…',['Safe mode','Launch mode','The car'],'All launch systems go in "safe" mode between flights.',0,'s4'],
+  ['In an emergency, everyone moves to the…',['Rendezvous point','Launch tower','Parking lot'],'Staff move all cadets and staff to the safe rendezvous point.',0,'s5'],
+  ['Account for the wind by placing the tower closer to the…',['Windward side','Downwind side','Bleachers'],'Place the tower closer to the windward side of the field.',0,'s6'],
+  ['Which bottle can be used?',['A carbonated soda bottle in good condition','A water bottle','A glass bottle'],'Water bottles are not strong enough for a pressurized system.',0,'s7'],
+  ['What does everyone wear at the launch?',['Safety glasses','Gloves','Helmets'],'Safety glasses, one per cadet and instructor.',0,'s8']]},
+ {name:'The launches',k:4,questions:[
+  ['What pressure for both launches?',['50 to 60 psi','5 psi','200 psi'],'Use the same air pressure, 50 to 60 psi.',0,'l1'],
+  ['The first launch uses a bottle that is…',['Empty','One third water','Full of water'],'The first launch uses air alone as the propellant.',0,'l2'],
+  ['The second launch fills the bottle…',['One third with water','Half with water','To the top'],'Fill it one third full with water.',0,'l3'],
+  ['Before each launch the cadets…',['Count down from five','Shake the bottle','Stand at the tower'],'A countdown from five.',0,'l4'],
+  ['Which launch goes much higher?',['The one with water','The empty one','They are the same'],'The mass of water forced out pushes the bottle much higher.',0,'l5'],
+  ['Why does the water rocket speed up as it climbs?',['It gets lighter as water leaves','Gravity gets weaker','The wind pushes it'],'Less mass, same thrust: more acceleration.',0,'l6'],
+  ['The rocket fails to launch. Everyone…',['Stays a safe distance away until it is depressurized','Walks up to check it','Shakes the tower'],'Stay back until launch staff depressurize it.',0,'l7']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each law to what you see at the launch.',pairs:[['First law','The rocket waits on the tower'],['Second law','Lighter rocket, faster climb'],['Third law','Water down, rocket up'],['A force','A push or a pull']],why:'Newton\'s laws at the launch.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Safe at the launch site? True or false. Go fast.',items:[['Safety glasses on',true],['Horseplay at the tower',false],['Spectators 20 m back',true],['Walk to a rocket that did not launch',false],['Call "heads up" and point',true],['Use a water bottle',false],['Safe mode between flights',true]],secs:25,why:'The safety briefing and the Water Rocket Safety Orders.'})}];
+sections[2].rounds=[{type:'custom',make:()=>{let raf;return{q:'Fill the bottle one third with water. Hold the button to pour, let go to stop.',why:'One third full: a load fraction of 0.33.',answer:'One third full',stop(){cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const big=innerWidth>1100,cw=big?288:192,ch=big?180:120;const c=document.createElement('canvas');c.width=cw*2;c.height=ch*2;c.style.cssText=`width:${cw}px;height:${ch}px;justify-self:center;background:#e9f5fb`;const x=c.getContext('2d');x.scale(2,2);
+  let lv=0,pour=false,fin=0;const b=document.createElement('button');b.type='button';b.className='piece';b.textContent='Hold to pour';b.style.minHeight='46px';
+  const end=()=>{if(fin)return;fin=1;const ok=lv>=.28&&lv<=.39;done(ok,ok?1:max(0,1-abs(lv-.33)*4),ok?'one third':(lv<.33?'too little':'too much'))};
+  const on=e=>{e.preventDefault();if(!fin)pour=true},off=()=>{if(pour){pour=false;end()}};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);
+  const draw=()=>{if(pour)lv=min(1,lv+.006);x.clearRect(0,0,cw,ch);const bw=ch*.35,bx=cw/2-bw/2,by=ch*.12,bh=ch*.76;x.fillStyle='#d8eef8';x.fillRect(bx,by,bw,bh);x.fillStyle='#5fb6f0';x.fillRect(bx,by+bh*(1-lv),bw,bh*lv);x.strokeStyle='#17304a';x.lineWidth=2;x.strokeRect(bx,by,bw,bh);x.setLineDash([4,3]);x.strokeStyle='#d63a2c';for(const f of[1/3,2/3]){x.beginPath();x.moveTo(bx-10,by+bh*(1-f));x.lineTo(bx+bw+10,by+bh*(1-f));x.stroke()}x.setLineDash([]);if(pour){x.fillStyle='#5fb6f0';x.fillRect(cw/2-2,0,4,by+bh*(1-lv))}x.fillStyle='#17304a';x.font='700 13px Barlow Condensed,sans-serif';x.fillText(Math.round(lv*100)+'%',bx+bw+14,by+bh*(1-lv)+4);raf=requestAnimationFrame(draw)};draw();
+  box.replaceChildren(c,b)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' pumps',scoreName:'Pumps',teamNames:['Red rocket','Blue rocket'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#e9f5fb';g.fillRect(0,0,w,h);if(window.Amb)Amb.draw(g,w,h,T,'park',{dpr,boost:2,soft:wide?.5:0});g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.3):tgt)-pos[i])*(1-exp(-dt*2.5));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i===0?'#d63a2c':'#2f7bd6',full=floor(tgt+.001)>=N;
+   const x0=ax+cw*i+4,y0=ay+4,W=cw-8,H=ah-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* sky lane with an altitude ruler, the pad and pump at the bottom */g.fillStyle='rgba(223,242,251,.82)';g.fillRect(x0,y0,W,H);const gy=y0+H*.88,top=y0+H*.14;g.fillStyle='#7fbf5a';g.fillRect(x0,gy,W,H-(gy-y0));
+   g.font=`700 ${max(10,min(14,H*.03))}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='middle';for(let m=0;m<=60;m+=10){const y=gy-(gy-top)*m/60;g.fillStyle='rgba(23,48,74,.35)';g.fillRect(x0+4,y,10,1.5);g.fillStyle='#17304a';g.fillText(m+' m',x0+18,y)}
+   const px=x0+W*.55;g.fillStyle='#eef2f5';g.fillRect(px-2,gy-H*.06,4,H*.06);g.fillRect(px-W*.12,gy-3,W*.24,5);
+   /* pump gauge: pressure builds with the first half, then altitude */const psi=min(60,P/N*120),alt=max(0,(P-N/2)/(N/2));const gx=x0+W*.82,gyy=gy-H*.12,gr=min(W*.1,H*.07);g.fillStyle='#fff';g.beginPath();g.arc(gx,gyy,gr,0,TAU);g.fill();g.strokeStyle='#17304a';g.lineWidth=2;g.stroke();const a=PI*.75+psi/60*PI*1.5;g.strokeStyle=col;g.beginPath();g.moveTo(gx,gyy);g.lineTo(gx+cos(a)*gr*.8,gyy+sin(a)*gr*.8);g.stroke();g.fillStyle='#17304a';g.textAlign='center';g.fillText(floor(psi)+' psi',gx,gyy+gr+10);
+   /* the bottle rocket: one third water, rising with altitude, spraying when it climbs */const s=min(W*.08,H*.05),bh=s*3.6,ry=gy-H*.06-alt*(gy-H*.06-(top+bh+s*1.5));
+   if(alt>0&&alt<.999){for(let k=0;k<12;k++){const q=(T*2+k/12)%1;g.fillStyle=`rgba(95,182,240,${1-q})`;g.beginPath();g.arc(px+(k%3-1)*q*s,ry+q*s*3,s*.25,0,TAU);g.fill()}}
+   g.fillStyle='rgba(216,238,248,.95)';g.fillRect(px-s*.6,ry-bh,s*1.2,bh);g.fillStyle='#5fb6f0';g.fillRect(px-s*.6,ry-bh*max(0,.33-alt*.33),s*1.2,bh*max(0,.33-alt*.33));g.fillStyle=col;g.beginPath();g.moveTo(px-s*.6,ry-bh);g.lineTo(px+s*.6,ry-bh);g.lineTo(px,ry-bh-s*1.2);g.fill();g.beginPath();g.moveTo(px-s*.6,ry-s);g.lineTo(px-s*1.3,ry+s*.2);g.lineTo(px-s*.6,ry);g.fill();g.beginPath();g.moveTo(px+s*.6,ry-s);g.lineTo(px+s*1.3,ry+s*.2);g.lineTo(px+s*.6,ry);g.fill();g.strokeStyle='rgba(23,48,74,.6)';g.lineWidth=1.2;g.strokeRect(px-s*.6,ry-bh,s*1.2,bh);
+   /* cadets counting down by the pad */for(let k=0;k<3;k++){const hx=x0+W*(.1+k*.09),hy=gy+H*.07,j=act&&sin(T*6+k)>.6?3:0;g.fillStyle=['#f5b82e',col,'#2fa86b'][k];g.beginPath();g.arc(hx,hy-H*.05-j,4,0,TAU);g.fill();g.fillRect(hx-2,hy-H*.045-j,4,H*.04)}
+   const ls=max(12,min(17,H*.035));
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.05);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('LEAK!').width;g.fillStyle='#8a4fd0';g.fillRect(x0+W/2-tw/2-10,y0+H*.5-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('LEAK!',x0+W/2,y0+H*.5);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.045),s2='APOGEE: 60 m';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#17304a';g.fillRect(x0+W/2-tw/2-10,y0+H*.4-fz*.7,tw+20,fz*1.4);g.fillStyle='#f5b82e';g.fillText(s2,x0+W/2,y0+H*.4)}
+   g.restore();g.strokeStyle=act?col:'rgba(23,48,74,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your rocket').toUpperCase()+(act?' · GO':''),r2=min(N,floor(tgt+.001))+' / '+N;
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#17304a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#17304a';g.fillRect(x0+W-rw-18,y0+6+ls*1.6,rw+12,ls*1.4);g.fillStyle='#f5b82e';g.fillText(r2,x0+W-12,y0+6+ls*1.8)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
