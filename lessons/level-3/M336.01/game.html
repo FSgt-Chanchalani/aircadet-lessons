@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M336.01 Review Game: Describe Properties of the Atmosphere</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M336.01, describe properties of the atmosphere. Each team launches its own weather balloon: every right answer climbs it higher as the sky darkens and the balloon swells, a wrong one hits a downdraft, and eight climbs pop it at 100 000 ft, with a which-layer challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a weather-station technician on launch day: curious, steady, a little awed by how high the balloon goes.
+   IDEA: the lesson's weather balloon. Each team launches its own; every question is a climb.
+   PICTURE: side-by-side sky columns. A right answer lifts the balloon about 12 500 feet; the sky darkens toward navy, stars appear, the balloon swells as the air thins, and the label changes from troposphere to stratosphere. A wrong one drops it in a DOWNDRAFT. Eight climbs pop it: POP! DATA SENT. A challenge has the team name the layer for each fact against the clock.
+   COLOUR and TYPE: sky blues to night navy, white balloons, orange or green radiosondes. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the skies on the right; on a phone they sit between them. */
+:root{--bg:#cfeaf9;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M336.01 · Review game</p>
+ <h1>Describe Properties of the Atmosphere</h1>
+ <p>Your team launches its own weather balloon. Each question is a climb: a right answer <b>lifts it higher into the darkening sky</b>; a wrong one is a downdraft. Eight climbs reach 100 000 feet. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Launch the balloon</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Launch again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#10233a',ORA='#ff8a3d',TEAL='#1f5fae',RED='#e5483a',YEL='#ffd23f',INK='#10233a';
+const sections=[
+ {name:'Composition',k:4,questions:[
+  ['Which gas makes up most of the atmosphere?',['Nitrogen','Oxygen','Carbon dioxide'],'Nitrogen, at 78 percent.',0,'c1'],
+  ['How much of the atmosphere is oxygen?',['21 percent','78 percent','1 percent'],'Oxygen is second, at 21 percent.',0,'c2'],
+  ['All the other gases together make up about…',['1 percent','10 percent','50 percent'],'The rest make up about 1 percent.',0,'c3'],
+  ['From the standpoint of weather, the most important gas is…',['Water vapour','Nitrogen','Argon'],'Water vapour forms clouds.',0,'c4'],
+  ['Water vapour is found…',['Only in the lower layers','Only in the thermosphere','Evenly at every height'],'Only in the lower layers, and the amount always changes.',0,'c5']]},
+ {name:'Layers',k:4,questions:[
+  ['What is the lowest layer of the atmosphere?',['Troposphere','Stratosphere','Mesosphere'],'The troposphere starts at ground level.',0,'l1'],
+  ['In which layer does most weather occur?',['Troposphere','Stratosphere','Thermosphere'],'Water vapour and vertical currents keep weather in the troposphere.',0,'l2'],
+  ['Where is the ozone layer?',['Stratosphere','Troposphere','Mesosphere'],'The bulk of the ozone layer is in the stratosphere.',0,'l3'],
+  ['In which layer do meteors usually burn up?',['Mesosphere','Troposphere','Stratosphere'],'Meteorites usually burn up in the mesosphere.',0,'l4'],
+  ['The boundary at the top of the troposphere is the…',['Tropopause','Stratopause','Mesopause'],'The tropopause separates troposphere and stratosphere.',0,'l5'],
+  ['Why does the stratosphere get warmer with height?',['Ozone absorbs harmful solar radiation','It is closer to the ground','Clouds trap heat'],'The ozone layer absorbs solar radiation.',0,'l6'],
+  ['The exosphere is…',['The first vestiges of outer space','The lowest layer','Where the jet stream is'],'It is not actually a layer of the atmosphere.',0,'l7']]},
+ {name:'Standard and properties',k:4,questions:[
+  ['Standard sea level pressure in North America is…',['29.92 inches of mercury','15 inches of mercury','32.00 inches of mercury'],'ICAO assumes 29.92 inches of mercury.',0,'s1'],
+  ['Standard sea level temperature is…',['15°C','0°C','21°C'],'ICAO assumes 15 degrees Celsius.',0,'s2'],
+  ['Standard temperature drops by ___ per 1 000 ft.',['1.98°C','5°C','0.5°C'],'1.98 degrees Celsius per 1 000 feet.',0,'s3'],
+  ['North America\u2019s standard is based on averages at…',['40 degrees north','The North Pole','The equator'],'Summer and winter averages at 40 degrees north.',0,'s4'],
+  ['The most important property of the atmosphere is…',['Capacity for expansion','Mobility','Capacity for compression'],'Rising air expands, cools and can make cloud.',0,'s5'],
+  ['Sinking air…',['Shrinks and warms','Expands and cools','Stops moving'],'Compression: volume down, temperature up.',0,'s6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each layer to what happens there.',pairs:[['Troposphere','Most weather'],['Stratosphere','The ozone layer'],['Mesosphere','Meteors burn up'],['Thermosphere','First hit by the sun']],why:'The four layers.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'An ICAO standard atmosphere assumption? True or false. Go fast.',items:[['The air is perfectly dry',true],['Sea level pressure 29.92 in Hg',true],['Sea level temperature 30°C',false],['Temperature falls 1.98°C per 1 000 ft',true],['The air is always humid',false],['Sea level temperature 15°C',true]],secs:25,why:'Dry air, 29.92, 15°C and 1.98°C per 1 000 feet.'})}];
+const FACT=[['Most weather','Troposphere'],['Ozone layer','Stratosphere'],['Meteors burn up','Mesosphere'],['First hit by the sun','Thermosphere'],['Jet stream','Troposphere'],['Down to -100°C','Mesosphere'],['Warms to 0°C','Stratosphere'],['Down to -56°C at the top','Troposphere']];
+sections[2].rounds=[{type:'custom',make:()=>{let tm;const list=FACT.slice().sort(()=>random()-.5).slice(0,5);return{q:'Which layer? Five in 15 seconds.',why:'Weather and the jet stream: troposphere. Ozone: stratosphere. Meteors: mesosphere. Sun first: thermosphere.',answer:list.map(f=>f[0]+': '+f[1]).join(' · '),stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 22px Barlow Condensed,sans-serif';let left=15,n=0,fin=0;const head=()=>{t.textContent=(list[n]?list[n][0].toUpperCase():'')+'  \u00b7  '+left+'s'};head();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/list.length,msg)};
+  const bs=['Troposphere','Stratosphere','Mesosphere','Thermosphere'].map(s=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='46px';b.onclick=()=>{if(fin)return;if(list[n][1]===s){n++;if(n===list.length)end(true,'all five');else head()}else{b.classList.add('no');end(false,list[n][0]+': '+list[n][1].toLowerCase())}};return b});
+  box.replaceChildren(t,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' climbs',scoreName:'Climbs',teamNames:['Orange balloon','Green balloon'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const ST=Array.from({length:50},()=>[random(),random(),random()]);
+function mixc(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);t=clamp(t);return'#'+[16,8,0].map(s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t).toString(16).padStart(2,'0')).join('')}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#cfeaf9';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.5):tgt)-pos[i])*(1-exp(-dt*2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#2fa86b':'#ff8a3d',full=floor(tgt+.001)>=N;
+   const x0=ax+cw*i+4,y0=ay,W=cw-8,H=ah;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the sky darkens as this balloon climbs */const a=P/N;const gr=g.createLinearGradient(0,y0,0,y0+H);gr.addColorStop(0,mixc('#5fb2ea','#05071a',a));gr.addColorStop(1,mixc('#cfeaf9','#1c2470',a));g.fillStyle=gr;g.fillRect(x0,y0,W,H);
+   for(const s of ST){g.globalAlpha=clamp((a-.4)*2)*(.3+.6*s[2]);g.fillStyle='#fff';g.fillRect(x0+s[0]*W,y0+s[1]*H,1.5,1.5)}g.globalAlpha=1;
+   /* altitude scale and the layer it is in */const ls=max(12,min(17,W*.06));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='middle';
+   const lay=a<.42?'TROPOSPHERE':'STRATOSPHERE',ft=Math.round(P/N*100)+' 000 FT';g.fillStyle=a>.4?'#fff':'#10233a';g.fillText(lay,x0+8,y0+H*.16);g.fillText(ft,x0+8,y0+H*.16+ls*1.3);
+   if(a<.2){g.fillStyle='#6fa860';g.fillRect(x0,y0+H*.92+a*H*.6,W,H)}
+   const bx=x0+W*.58+sin(T*.8+i)*W*.04,r=min(W*.12,H*.05)*(1+a*.9),by=mix(y0+H*.72,y0+H*.3,a)+(bad?sin(age*25)*3:0);
+   if(!full){g.strokeStyle=a>.4?'#cfd6e6':'#55606e';g.lineWidth=1;g.beginPath();g.moveTo(bx,by+r);g.lineTo(bx,by+r+H*.08);g.stroke();const bg=g.createRadialGradient(bx-r*.35,by-r*.35,r*.1,bx,by,r);bg.addColorStop(0,'#fff');bg.addColorStop(1,'#d9dde6');g.fillStyle=bg;g.beginPath();g.ellipse(bx,by,r*.92,r,0,0,TAU);g.fill();g.fillStyle=col;g.fillRect(bx-5,by+r+H*.08,10,8)}
+   else{for(let k=0;k<10;k++){const q=k/10*TAU;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(bx+cos(q)*r*.4,by+sin(q)*r*.4);g.lineTo(bx+cos(q)*r,by+sin(q)*r);g.stroke()}g.fillStyle=col;g.fillRect(bx-5,by+r+H*.08+(age<9?0:0),10,8)}
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,W*.08);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const tw=g.measureText('DOWNDRAFT').width;g.fillStyle='#e5483a';g.fillRect(x0+W/2-tw/2-10,y0+H*.5-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('DOWNDRAFT',x0+W/2,y0+H*.5);g.globalAlpha=1}
+   if(full){const fz=max(15,W*.07),s2='POP! DATA SENT';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+W/2-tw/2-10,y0+H*.55-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+W/2,y0+H*.55)}
+   g.restore();g.strokeStyle=act?col:'rgba(16,35,58,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your balloon').toUpperCase()+(act?' · GO':''),r2=min(N,floor(tgt+.001))+'/'+N;
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#10233a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#10233a';g.fillRect(x0+W-rw-18,y0+6+ls*1.7,rw+12,ls*1.4);g.fillStyle='#ffd23f';g.fillText(r2,x0+W-12,y0+6+ls*1.9)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
