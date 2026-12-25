@@ -102,6 +102,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script src="../../../assets/world.js"></script>
 <script>
 {
@@ -193,7 +194,7 @@ const S={
  end:{m:'kitdk',z:1.2,d(){sideplane(12+sin(W.T*.4)*2,4,1.4,0)}}
 };
 const FIT={title:[1.05,16,4],why:[1.1,12,6],craft:[1.1,14,4],plane:[1,12,8],fus:[1,12,6],five:[.95,12,6],wings:[.95,10,8],ail:[1.05,12,6],flaps:[1.05,12,8],puz2:[.95,10,6],emp:[1.05,6,8],move:[1.1,15,6],puz3:[1,10,6],gear:[1.1,12,10],prop:[1.05,12,6],puz4:[.95,12,6],end:[1.05,12,6]};
-Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.05,12,8];S[k].d=function(){k==='end'?box('#1f2430',-140,-90,280,200):sheet();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.05,12,8];S[k].d=function(){k==='end'?box('#1f2430',-140,-90,280,200):sheet();if(k!=='end')Amb.draw(W.g,innerWidth,innerHeight,W.T,'hobby',{dpr:W.g.canvas.width/innerWidth});const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{kit:{sky:[PAPER,PAPER,PAPER],hill:[PAPER,PAPER],ground:[PAPER,PAPER],deco:PAPER},kitdk:{sky:['#1f2430','#1f2430','#1f2430'],hill:['#1f2430','#1f2430'],ground:['#1f2430','#1f2430'],deco:'#1f2430',dk:1}},
  scenes:S,

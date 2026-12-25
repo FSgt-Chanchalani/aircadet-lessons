@@ -101,6 +101,7 @@ b{font-weight:600}.no{color:var(--red)}.yes{color:var(--orange)}
 <nav aria-label="Slides" id="tabs"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -156,7 +157,7 @@ function panels(list,step,stepped){const n=list.length,cols=n<=2?2:n===3?3:n===4
   g.globalAlpha=alpha;g.fillStyle='#fff';g.fillRect(x,y,pw,ph);g.strokeStyle=now?OR:LINE;g.lineWidth=now?4:1.5;g.strokeRect(x,y,pw,ph);
   g.fillStyle=now?OR:NAVY;g.fillRect(x,y,30,26);g.font='700 15px "Barlow Condensed",sans-serif';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,x+15,y+13);
   g.save();g.beginPath();g.rect(x,y,pw,ph);g.clip();scene(t,x,y+ph*.04,pw,ph*.96);g.restore();g.globalAlpha=1})}
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CARD;g.fillRect(0,0,w,h);
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CARD;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'cabin',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  const sec=secs[Deck.i],list=(sec.dataset.p||'').split(',').filter(Boolean),stepped=!!sec.dataset.steps;
  if(list.length)panels(list,Deck.step,stepped);
  document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step));

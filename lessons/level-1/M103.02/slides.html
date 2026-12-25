@@ -81,6 +81,7 @@ h2{font-size:clamp(40px,min(5vw,9vh),78px)}
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -152,7 +153,7 @@ const SK={
 /* ---------- frame ---------- */
 Deck.init({onChange(){}});size();addEventListener('resize',size);
 function frame(ms){T=ms/1000;E=T-Deck.t0;pinU+=(Deck.i/(N-1)-pinU)*(RM?1:.06);
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f6f0e1';g.fillRect(0,0,w,h);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f6f0e1';g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'trail',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  /* contour lines on the paper */
  g.strokeStyle='rgba(150,130,90,.16)';g.lineWidth=1.2;for(let k=0;k<14;k++){g.beginPath();for(let x=-20;x<=w+20;x+=20){const y=h*.2+k*h*.065+sin(x*.004+k*.7)*h*.04+sin(x*.011+k)*h*.012;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
  if(wide){g.strokeStyle='rgba(120,100,60,.18)';g.lineWidth=2;g.beginPath();g.moveTo(w*.5,h*.18);g.lineTo(w*.5,h*.96);g.stroke()}

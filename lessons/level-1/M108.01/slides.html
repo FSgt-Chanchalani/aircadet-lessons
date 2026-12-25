@@ -92,6 +92,7 @@ b{font-weight:600}.r{color:var(--red)}
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -150,7 +151,7 @@ function command(text,k,ax,ay,aw,ah){if(!text||text==='CYCLE')return;g.save();g.
  g.fillStyle='rgba(21,21,21,.85)';g.textAlign='left';g.textBaseline='middle';g.fillText(text,ax,ay+ah/2);
  /* stencil bridges: thin concrete gaps across the letters */g.fillStyle=CONC;for(let i=0;i<text.length*2;i++){g.fillRect(ax+(i+.5)*(fs*.27),ay+ah/2-fs*.04,2,fs*.08)}g.restore()}
 const cycleCmds=['ATTEN—TION','STAND AT EASE','STAND—EASY','SQUAD','ATTEN—TION'];
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CONC;g.fillRect(0,0,w,h);
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=CONC;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'parade',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  /* concrete speckle and expansion joints */g.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<260;i++)g.fillRect((i*977)%w,(i*613)%h,2,2);g.strokeStyle='rgba(0,0,0,.08)';g.lineWidth=2;for(let x=w*.33;x<w;x+=w*.33){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
  const id=ids[Deck.i],sec=secs[Deck.i],s=Deck.step,tg=target(id,s);for(const k in P)P[k]+=((tg[k]??0)-P[k])*(RM?1:.18);
  let ax,ay,aw,ah;if(wide){ax=w*.47;aw=w*.49;ay=h*.05;ah=h*.82}else{ax=w*.04;aw=w*.92;ay=h*.02;ah=h*.42}

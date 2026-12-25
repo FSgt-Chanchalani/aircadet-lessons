@@ -102,6 +102,7 @@ b{font-weight:600}
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -130,7 +131,7 @@ function station(key,i,alpha,big,named,lit){const s=LINES[key].st[i],c=COL[key],
  if(named){g.save();g.translate(X(s[1])+r*.6,Y(s[2])-r*.9);g.rotate(key==='violet'?-1:-.7);g.font=`700 ${max(10,S*(key==='violet'?1.25:1.5))}px "Barlow Condensed",sans-serif`;g.textAlign='left';g.textBaseline='bottom';g.fillStyle='#111';g.fillText(s[3].toUpperCase(),0,0);g.restore()}
  g.globalAlpha=1}
 const vis={red:0,blue:0,green:0,violet:0};
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'transit',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  let ax,ay,aw,ah;if(wide){ax=w*.4;aw=w*.585;ay=h*.08;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.03;ah=h*.36}
  S=min(aw/106,ah/62);OX=ax+(aw-106*S)/2+2*S;OY=ay+(ah-62*S)/2+6*S;
  const id=ids[Deck.i],sec=secs[Deck.i],line=sec.dataset.line,s=Deck.step;

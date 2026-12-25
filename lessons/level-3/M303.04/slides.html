@@ -111,6 +111,7 @@ b{font-weight:700}
 <nav id="planes" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -137,7 +138,7 @@ function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
  if(Deck.i!==last){last=Deck.i;lastStep=-1;drawT=T}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
  const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,station=+d.st,E=T-Deck.t0,SE=RM?9:T-stepT,DK=RM?1:clamp((T-drawT)/1.2);
  cam+=(SX(station)-cam)*(RM?1:1-exp(-dt*2.8));
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'notebook',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  /* ruled lines scroll with the camera a little */const u=wide?min(w*.55,h*1.05)/100:min(w,h*.8)/100,FX=wide?w*.7:w*.5,FY=wide?h*.52:h*.24;const X=x=>FX+(x-cam)*u*1.2,Y=y=>FY+y*u;
  g.strokeStyle=RULE;g.lineWidth=1;const lsp=max(24,h/24);for(let y=lsp*2;y<h;y+=lsp){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
  if(wide){g.strokeStyle='#e46a5f';g.lineWidth=1.5;g.beginPath();g.moveTo(w*.44,0);g.lineTo(w*.44,h);g.stroke()}

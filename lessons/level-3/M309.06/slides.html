@@ -121,6 +121,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script src="../../../assets/world.js"></script>
 <script>
 {
@@ -207,7 +208,7 @@ const S={
  end:{m:'plandk',z:1.2,d(){room(-14,-22,52,56,1);front(IX,IY);seats('u','u',0)}}
 };
 const FIT={title:[.95,20,7],why:[1.1,12,8],terms:[1.05,13,9],ccsam:[1.05,14,6],spec:[1.1,12,6],lspec:[1,13,9],ig:[1,15,8],chk1:[1.15,8,7],loc:[.85,25,6],clean:[1.05,12,8],seat:[1.1,12,8],chk2:[.9,12,12],format:[1,13,8],intro:[1.15,12,8],tp:[1.05,12,9],concl:[1.1,12,9],chk3:[1,12,10],act:[1.15,9,5],end:[1,10,8]};
-Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.05,12,8];S[k].d=function(){k==='end'?box('#1d2a4a',-140,-90,280,200):paper();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.05,12,8];S[k].d=function(){k==='end'?box('#1d2a4a',-140,-90,280,200):paper();if(k!=='end')Amb.draw(W.g,innerWidth,innerHeight,W.T,'drafting',{dpr:W.g.canvas.width/innerWidth});const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{plan:{sky:[PAPER,PAPER,PAPER],hill:[PAPER,PAPER],ground:[PAPER,PAPER],deco:PAPER},plandk:{sky:['#1d2a4a','#1d2a4a','#1d2a4a'],hill:['#1d2a4a','#1d2a4a'],ground:['#1d2a4a','#1d2a4a'],deco:'#1d2a4a',dk:1}},
  scenes:S,

@@ -83,6 +83,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script src="../../../assets/world.js"></script>
 <script>
 {
@@ -129,7 +130,7 @@ const S={
  end:{m:'gymdk',L:9,z:1.2,d(){route(12,30,-20,HOLD[3]);climber(13,-14,1.3,'#2f7bff',.2);rope(13,-14,13,-30)}}
 };
 const FIT={title:[1.05,14,8],why:[1.1,12,6],plan:[1.15,12,14],order:[1.05,12,6],prep:[1.05,12,8],teach:[1.1,14,6],timer:[1.25,12,4],assess:[1.15,12,8],feed:[1.05,15,8],brief:[1.15,12,10],groups:[1.05,12,6],end:[1.1,12,6]};
-Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8],LV=S[k].L||0;S[k].d=function(){LEVEL=LV;k==='end'?box('#1c2232',-140,-90,280,200):wall();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8],LV=S[k].L||0;S[k].d=function(){LEVEL=LV;k==='end'?box('#1c2232',-140,-90,280,200):wall();if(k!=='end')Amb.draw(W.g,innerWidth,innerHeight,W.T,'gym',{dpr:W.g.canvas.width/innerWidth});const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{gym:{sky:[WALL,WALL,WALL],hill:[WALL,WALL],ground:[WALL,WALL],deco:WALL},gymdk:{sky:['#1c2232','#1c2232','#1c2232'],hill:['#1c2232','#1c2232'],ground:['#1c2232','#1c2232'],deco:'#1c2232',dk:1}},
  scenes:S,

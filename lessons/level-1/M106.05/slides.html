@@ -109,6 +109,7 @@ b{font-weight:600}
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -135,7 +136,7 @@ function target(x,y,R,shots){/* rings 1-10, aiming mark covers 4-10 like an air 
   g.beginPath();g.arc(hx,hy,hr*(1+(1-age)*1.5),0,TAU);g.fillStyle=age<1?RED:'#3a3a38';g.fill();g.strokeStyle=CARD;g.lineWidth=1.5;g.stroke()})}
 let born=[];
 function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=GR;g.fillRect(0,0,w,h);
- const c=card();
+ const c=card();Amb.draw(g,w,h,T,'range',{dpr,fade:.95});g.setTransform(dpr,0,0,dpr,0,0);
  let tx,ty,R;if(wide){tx=c.cx+c.cw*.74;ty=c.cy+c.ch*.5;R=min(c.cw*.2,c.ch*.33)}else{tx=c.cx+c.cw/2;ty=c.cy+c.ch*.27;R=min(c.cw*.34,c.ch*.17)}
  const n=Deck.i+1;while(born.length<n)born.push(T);born.length=n;
  const shots=SHOTS.slice(0,n).map((s,i)=>({...s,t:born[i]}));

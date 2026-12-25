@@ -89,6 +89,7 @@ b{font-weight:600}.t{color:var(--terra)}
 <nav id="seeds" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -102,7 +103,7 @@ function plate(px,py,pw,ph){g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(px,py
  g.font='600 12px "Barlow Condensed",sans-serif';g.fillStyle=MUTE;g.textAlign='left';g.textBaseline='top';g.fillText('PLATE '+(Deck.i+1),px+14,py+14);g.textAlign='right';g.fillText('M403.01',px+pw-14,py+14)}
 function leaf(x,y,len,ang,col,k){if(k<=0)return;g.save();g.translate(x,y);g.rotate(ang);g.scale(k,k);g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(len*.5,-len*.32,len,0);g.quadraticCurveTo(len*.5,len*.32,0,0);g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(len*.9,0);g.strokeStyle='rgba(34,53,42,.5)';g.stroke();g.restore()}
 function cap(x,y,t,on){g.font=`600 ${max(11,min(w,h)*.016)}px "Barlow Condensed",sans-serif`;g.fillStyle=on?TERRA:MUTE;g.textAlign='left';g.textBaseline='middle';g.fillText(t.toUpperCase(),x,y)}
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'garden',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  /* paper grain */g.fillStyle='rgba(34,53,42,.035)';for(let i=0;i<300;i++)g.fillRect((i*733)%w,(i*421)%h,2,1);
  const sec=secs[Deck.i];const tg=sec.dataset.g!==undefined?+sec.dataset.g:(+sec.dataset.gb+Deck.step);G+=(tg-G)*(RM?1:.06);ST+=((+sec.dataset.stakes||0)-ST)*(RM?1:.06);
  let px,py,pw,ph;if(wide){px=w*.5;py=h*.07;pw=w*.44;ph=h*.8}else{px=w*.05;py=h*.03;pw=w*.9;ph=h*.4}

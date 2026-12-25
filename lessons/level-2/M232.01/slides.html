@@ -113,6 +113,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script src="../../../assets/world.js"></script>
 <script>
 {
@@ -184,7 +185,7 @@ const S={
  end:{m:'shelfdk',z:1.2,d(){rocketToy(-4,14,1);propPlane(22,24,.9,1);jetToy(22,4,.85)}}
 };
 const FIT={title:[1.1,12,10],why:[1.1,10,8],need:[.95,13,8],mass:[1.05,10,14],three:[1,16,10],rocket:[1.05,12,4],piston:[1.1,12,8],turbine:[1.1,13,4],family:[1.15,10,4],chk1:[1.05,10,10],burn:[1.2,12,10],closed:[1.05,12,4],chk2:[1.1,12,8],oxy:[1.1,16,8],chk3:[1.05,10,10],ident:[1,12,2],end:[1.1,10,8]};
-Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){k==='end'?box('#2a1c14',-140,-90,280,200):room();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){k==='end'?box('#2a1c14',-140,-90,280,200):room();if(k!=='end')Amb.draw(W.g,innerWidth,innerHeight,W.T,'toys',{dpr:W.g.canvas.width/innerWidth});const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
 W.init({
  moods:{shelf:{sky:[WALLC,WALLC,WALLC],hill:[WALLC,WALLC],ground:[WOOD,WOOD],deco:WALLC},shelfdk:{sky:['#2a1c14','#2a1c14','#2a1c14'],hill:['#2a1c14','#2a1c14'],ground:['#2a1c14','#2a1c14'],deco:'#2a1c14',dk:1}},
  scenes:S,

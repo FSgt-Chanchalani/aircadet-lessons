@@ -154,6 +154,7 @@ ol.ls li.now::before{border:1.5px solid var(--red);background:var(--red);color:#
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -263,7 +264,7 @@ const D={
   /* figure facing viewer: its left hand is on the viewer's right */g.fillStyle='#6b4b2b';g.fillRect(X(fx+8),Y(58),S*14,S*12);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(X(fx+8),Y(58),S*14,S*12);
   callout(fx+15,64,80,76,'Left hand',true);note(50,99,"Figure faces you: its left is your right",MUTE,'center');label('Fitting · Carrying',['Left hand'])}
 };
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'sewing',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
  /* centimetre grid */const gs=max(14,min(w,h)/44);g.strokeStyle='rgba(35,31,27,.06)';g.lineWidth=1;g.beginPath();for(let x=0;x<w;x+=gs){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
  g.strokeStyle='rgba(35,31,27,.12)';g.beginPath();for(let x=0;x<w;x+=gs*5){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs*5){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
  const d=secs[Deck.i].dataset.d;let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.44;ay=h*.15;ah=h*.72}else{ax=w*.06;aw=w*.88;ay=h*.09;ah=h*.33}

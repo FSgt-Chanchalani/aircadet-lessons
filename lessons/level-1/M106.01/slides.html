@@ -96,6 +96,7 @@ b{color:#fff;font-weight:600}.hi{color:var(--hi)}
 
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
@@ -211,7 +212,7 @@ function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);
  CAM.c={x:mix(f.x,tg.x,k),y:mix(f.y,tg.y,k),z};if(k>=1)CAM.from=tg;
  S=S0*CAM.c.z;OX=w/2-CAM.c.x*S;OY=h/2-CAM.c.y*S;
  /* the grid moves with the camera */
- g.fillStyle='#174a86';g.fillRect(0,0,w,h);{let sp=10*S0*CAM.c.z;while(sp<14)sp*=2;while(sp>40)sp/=2;const ox=((OX%(sp*5))+sp*5)%(sp*5),oy=((OY%(sp*5))+sp*5)%(sp*5);
+ g.fillStyle='#174a86';g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'blueprint',{dpr});g.setTransform(dpr,0,0,dpr,0,0);{let sp=10*S0*CAM.c.z;while(sp<14)sp*=2;while(sp>40)sp/=2;const ox=((OX%(sp*5))+sp*5)%(sp*5),oy=((OY%(sp*5))+sp*5)%(sp*5);
  for(let n=-5,x=ox-sp*5;x<w;x+=sp,n++){g.fillStyle=(n%5+5)%5?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(x,0,1,h)}for(let n=-5,y=oy-sp*5;y<h;y+=sp,n++){g.fillStyle=(n%5+5)%5?'rgba(234,243,255,.05)':'rgba(234,243,255,.11)';g.fillRect(0,y,w,1)}}
  g.strokeStyle='rgba(234,243,255,.6)';g.lineWidth=1.5;g.strokeRect(12,12,w-24,h-24);
  SH[id]&&SH[id]();requestAnimationFrame(frame)}

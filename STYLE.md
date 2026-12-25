@@ -174,3 +174,14 @@ The instructor says most of it. A slide shows the heading and only the key words
 ## Fill the picture: almost no blank space
 
 The picture beside the words must fill its space. Draw the main objects big: together they should cover most of the area to the right of the words, from near the top edge to near the bottom, with only a small margin. Big empty patches of background (an empty sky, a bare board, half a screen of floor) are a fault, just like overlaps. If a scene looks small on the contact sheet, scale it up (draw the scene inside a `translate`/`scale` around its centre) or add objects that belong in the world, then check that nothing is cut off at the edges. In games, each team's place should also fill its own frame.
+
+## A busy, living background: never a flat colour
+
+The background is part of the world, not a plain colour behind it. A flat wall, a blank sheet of paper or a single gradient is a fault, even if the main picture is big. Every deck and game needs a background with a lot going on, all of it moving:
+
+- **Depth:** at least three layers (far, middle, near) that drift or parallax at different speeds, such as distant hills, clouds, a skyline, shelves, crowds or machinery.
+- **Life:** many small things that move on their own all the time: birds, drifting particles, steam, flickering lights, passing vehicles, people at work, leaves, sparks, waves.
+- **Texture:** the surface has detail (wood grain, brick, paper fibres, panels, rivets, tiles), not a solid fill.
+- **The words stay readable:** keep the busy layers a little softer (lower contrast) behind the words column, and the strongest detail around the picture.
+
+Check it: on the contact sheet no slide should be mostly one flat colour, and two screenshots a second apart should differ across much of the frame.
