@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M232.01 Identify Types of Aircraft Engines</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M232.01, identify types of aircraft engines. A shelf of vintage tin wind-up toys: a tin rocket, a tin propeller plane and a tin jet, keys turning, a fire arrow, a see-through piston, a ramjet that gets a compressor, turbine and starter, the gas turbine family, rust, fire and explosion, and five RCAF aircraft with their engines.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a toy collector showing off a shelf of treasures: playful, proud, surprisingly precise.
+   IDEA: aircraft engines as a shelf of vintage tin wind-up toys. A tin rocket, a tin propeller plane and a tin jet roll and fire on a wooden shelf while their keys turn: thrust and drag arrows, a propeller moving lots of slow air and a jet a little fast air, a fire arrow and a rocket rising into stars, a see-through tin cylinder pumping, a ramjet that needs speed and then gets a compressor, a turbine and a starter key, the turbojet, turboprop, turboshaft and turbofan, rust, fire and an explosion, where each engine gets its oxygen, and five RCAF aircraft cards.
+   PICTURE: a cream striped wall, a wooden shelf, lithographed tin in red, cream, blue, yellow and silver with shine and rivets.
+   COLOUR and TYPE: cream, walnut, toy red, blue, yellow, silver and flame orange. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a pale wash, the shelf right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#f2e3c6;--ink:#2a1c14;--inkdk:#ffffff;--acc:#c8331c;--accdk:#f2b81c;--lab:#245aa8;--labdk:#9fc0ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M232.01 · 30 min</p><h1 class="lt">Identify Types of Aircraft Engines</h1><p class="big">Rockets, jets and <b>pistons</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Identify Types of Aircraft Engines.</p><p>By the end of this lesson you will be expected to identify types of aircraft engines.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>A key system</h2><p class="big">Engines power the <b>aircraft</b></p></div><aside class="say" hidden><p>Engines are one of the key systems in a powered aircraft. Learning the types of aircraft engines helps you understand later, related parts of aviation.</p></aside></section>
+<section class="slide" data-id="need"><div class="col"><p class="k">Propulsion · 10 min</p><h2>Why an engine?</h2><p class="big">Thrust beats <b>drag</b></p></div><aside class="say" hidden><p>A powered aircraft needs a means of propulsion to overcome drag and let the wings generate enough lift to overcome weight.</p></aside></section>
+<section class="slide" data-id="mass" data-steps="2"><div class="col"><p class="k">Propulsion</p><h2>Accelerating air</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Propeller</strong>Lots of air, a little faster</li>
+<li class="big" data-s="2"><strong>Jet</strong>Less air, much faster</li></ul></div><aside class="say" hidden><p>The propeller and the jet engine provide thrust by the same means: accelerating a mass of air.</p><p>The propeller acts on a large mass of air, giving it a relatively small acceleration.</p><p>The jet engine gives a larger acceleration to a smaller mass of air.</p></aside></section>
+<section class="slide" data-id="three" data-steps="3"><div class="col"><p class="k">Propulsion</p><h2>Three engine types</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Rocket</b></li>
+<li class="big" data-s="2"><b>Gas turbine</b> jet</li>
+<li class="big" data-s="3"><b>Piston</b>-powered</li></ul></div><aside class="say" hidden><p>The most common engine types used for aviation propulsion use internal combustion. They include:</p><p>rocket engines,</p><p>gas turbine jet engines,</p><p>and reciprocating piston-powered engines.</p></aside></section>
+<section class="slide" data-id="rocket" data-steps="2"><div class="col"><p class="k">Propulsion</p><h2>Rockets</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">The <b>first</b> engines</li>
+<li class="big" data-s="2">They work in <b>space</b></li>
+<li class="big" data-s="3">Equal and <b>opposite</b></li></ul></div><aside class="say" hidden><p>Show Figures A-1 and A-2. The earliest vehicle engines were rocket engines, used to power ancient Chinese fire arrows. Rockets are still used today for many things, including space exploration.</p><p>Self-contained with their own oxidizer, rockets can work in a vacuum such as outer space.</p><p>All propulsion systems are reactive: they use the equal and opposite reaction predicted by Newton's third law of motion.</p></aside></section>
+<section class="slide" data-id="piston"><div class="col"><p class="k">Propulsion</p><h2>Piston engines</h2><p class="big">The most <b>common</b> engine</p></div><aside class="say" hidden><p>Show Figures A-3 and A-4. Piston-powered internal combustion engines were developed in the late nineteenth century; the Wright brothers designed their 1903 Flyer with a four-cylinder piston engine.</p><p>Piston engines are the most common vehicle engine of all, and the one Level Two cadets explore in most detail. They are found in aircraft, cars, boats and lawnmowers.</p></aside></section>
+<section class="slide" data-id="turbine" data-steps="3"><div class="col"><p class="k">Propulsion</p><h2>From ramjet to jet</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Ramjet</b>: needs speed first</li>
+<li class="big" data-s="2">Add a <b>compressor</b> and turbine</li>
+<li class="big" data-s="3">Still needs a <b>starter</b></li></ul></div><aside class="say" hidden><p>Show Figures A-5 and A-6, pointing out the airflow path and where combustion happens. Gas turbine jet engines improve on simple ramjets. A ramjet is a rocket-like engine that burns fuel with oxygen from the air.</p><p>A ramjet needs high speed to work, so it must be launched from a speeding vehicle; air-launched missiles are one of the few uses.</p><p>A turbine turns the energy of moving gas into rotary motion, like a windmill. Adding a turbine lets a compressor make high-pressure air, so the engine can start from rest.</p><p>Until the turbine and compressor are running and delivering high-pressure air, the engine cannot start, so gas turbine jet engines need a starting motor.</p></aside></section>
+<section class="slide" data-id="family" data-steps="4"><div class="col"><p class="k">Propulsion</p><h2>The jet family</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Turbojet</strong>Thrust, no shaft output</li>
+<li class="big" data-s="2"><strong>Turboprop</strong>Thrust and a propeller</li>
+<li class="big" data-s="3"><strong>Turboshaft</strong>Drives a rotor</li>
+<li class="big" data-s="4"><strong>Turbofan</strong>A fan with bypass air</li></ul></div><aside class="say" hidden><p>Show Figures A-7 and A-8, the Tutor. A gas turbine jet that gives thrust with no rotating shaft output is a turbojet.</p><p>Show Figures A-9 and A-10, the Hercules. One that gives thrust and also drives a propeller is a turboprop.</p><p>Show Figures A-11 and A-12, the Griffon. One that drives a helicopter rotor is usually a turboshaft; its output shaft is separate from the compressor turbine shaft, so engine speed is not tied to rotor speed.</p><p>Show Figures A-5 and A-6, the Polaris, pointing out the fan. The turbofan, a hybrid of turbojet and turboprop, is the most common: its fan gives thrust with bypass air, so the aircraft goes faster than propellers allow, more quietly and with efficient use of fuel, which suits commercial aviation.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">The first engine?</span><div class="ans" data-s="1"><span>The <b>rocket</b></span></div></li>
+<li><span class="q">Why internal combustion?</span><div class="ans" data-s="2"><span>Hot gases in a <b>closed container</b></span></div></li>
+<li><span class="q">Why a starter?</span><div class="ans" data-s="3"><span>No high-pressure <b>air</b> yet</span></div></li></ol></div><aside class="say" hidden><p>Q1. Which engine type was first used for propulsion? The rocket.</p><p>Q2. Why are rocket, gas turbine and piston engines all internal combustion engines? They all use internal combustion to capture the energy of hot expanding gases in a closed container.</p><p>Q3. Why does a gas turbine jet engine need a starting motor? Until the turbine and compressor are running, there is no high-pressure air to operate the engine.</p></aside></section>
+<section class="slide" data-id="burn" data-steps="3"><div class="col"><p class="k">Combustion · 5 min</p><h2>How fast it burns</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Rust</strong>Slow</li>
+<li class="big" data-s="2"><strong>Burning</strong>Faster</li>
+<li class="big" data-s="3"><strong>Explosion</strong>Very rapid</li></ul></div><aside class="say" hidden><p>Show Figure B-1. When fuel is oxidized it gives off heat, and the heat makes the gases expand. Very slow oxidization is usually called oxidization, or rusting.</p><p>Faster oxidization is called burning.</p><p>Very rapid oxidization is an explosion. All of these are fuel combining chemically with oxygen; the difference is the speed.</p></aside></section>
+<section class="slide" data-id="closed" data-steps="2"><div class="col"><p class="k">Combustion</p><h2>Put it to work</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Hot gases in a <b>closed</b> container</li>
+<li class="big" data-s="2">A <b>shaft</b> turns</li>
+<li class="big" data-s="3">A rocket is the most <b>direct</b></li></ul></div><aside class="say" hidden><p>Show Figures B-2 and B-3. Capturing the expanding hot gases in a tightly closed container, such as a piston engine's combustion chamber or a gas turbine's combustor, puts their energy to useful work. That is why all these engines are internal combustion engines.</p><p>The most common way to transmit the power is turning a shaft, such as a turbine shaft or crankshaft, which can turn a propeller, a compressor impeller or a car's wheels.</p><p>A rocket uses the expanding gases most directly, by ejecting them for the equal and opposite reaction. Gas turbine and piston engines use them indirectly, through moving machinery.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Why do gases expand?</span><div class="ans" data-s="1"><span>The <b>heat</b> of combustion</span></div></li>
+<li><span class="q">Burning or exploding?</span><div class="ans" data-s="2"><span>The <b>speed</b> of oxidization</span></div></li>
+<li><span class="q">Most direct?</span><div class="ans" data-s="3"><span>The <b>rocket</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What causes burning gases to expand? The heat of combustion.</p><p>Q2. What is the difference between burning and exploding? The speed of oxidization.</p><p>Q3. Which engine type uses the energy of expanding gases most directly? The rocket.</p></aside></section>
+<section class="slide" data-id="oxy" data-steps="3"><div class="col"><p class="k">Oxygen · 5 min</p><h2>Where the oxygen comes from</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Rocket</strong>Carries its own</li>
+<li class="big" data-s="2"><strong>Jet</strong>From the air, compressed</li>
+<li class="big" data-s="3"><strong>Piston</strong>Fuel and air in cylinders</li></ul></div><aside class="say" hidden><p>The rocket carries its own fuel and oxygen and combines them in a closed container, so it must start with enough oxygen for the whole mission. The gases blast out through a nozzle, pushing the rocket the other way.</p><p>A jet engine uses air, which is mostly nitrogen and only about 20 percent oxygen, so air must be compressed before combustion. A compressor fan sucks air in, fuel is mixed with the pressurized air and burned in the combustor, and the gases blast out through a nozzle. A turbine uses part of the hot gases to spin a shaft that drives the compressor.</p><p>In a four-stroke piston engine, air is mixed with atomized fuel and sucked or injected into cylinders, where it drives pistons in a cycle of intake, compression, power and exhaust (EO M232.03).</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">A rocket's oxygen in space?</span><div class="ans" data-s="1"><span>It <b>carries</b> its own</span></div></li>
+<li><span class="q">What spins the turbine?</span><div class="ans" data-s="2"><span>Hot gases from the <b>combustor</b></span></div></li>
+<li><span class="q">A jet's oxygen?</span><div class="ans" data-s="3"><span>The <b>air</b> coming in</span></div></li></ol></div><aside class="say" hidden><p>Q1. Where does a rocket get oxygen to burn fuel in outer space? It carries its own oxygen as well as its fuel.</p><p>Q2. What spins the turbine in a gas turbine engine? A portion of the hot expanding gases from the combustor.</p><p>Q3. Where does a jet engine get oxygen? From the air entering the front of the engine.</p></aside></section>
+<section class="slide" data-id="ident" data-steps="5"><div class="col"><p class="k">Aircraft · 5 min</p><h2>Name the aircraft</h2><p class="big">Which <b>engine</b>, and why?</p></div><aside class="say" hidden><p>Show Annex A. For each picture, ask cadets to name the aircraft, then give its engine and discuss: CC-130 Hercules, four turboprops. Turboprop aircraft are slower and shorter-ranged, so "tactical", and can use rough, short airfields; jets are "strategic".</p><p>CC-150 Polaris, two turbofans: strategic long-range transport of up to 194 passengers or 32 000 kg of cargo.</p><p>Harvard T-6J, one nine-cylinder radial piston engine: a 1950s RCAF trainer at the flying instructors school; its instructors formed the Goldilocks display team.</p><p>CT-114 Tutor, one turbojet: the Snowbirds' aircraft, a Canadian-built jet trainer from the mid-1960s.</p><p>CH-146 Griffon, one turboshaft: Canada's utility tactical transport helicopter, used for airlift, liaison, surveillance, casualty evacuation, search and rescue and domestic relief. Participation confirms the teaching point.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#2a1c14,#f2b81c,#d7312a" data-qs="banner"><ul class="fin-sum"><li>Engines give the <b>thrust</b> to beat drag.</li><li><b>Rocket</b>, <b>gas turbine</b> and <b>piston</b>: all internal combustion.</li><li>Turbojet, turboprop, turboshaft, <b>turbofan</b>.</li></ul><p class="fin-close">Aircraft engines are a broad and ever-changing topic, as new solutions push the performance envelope.</p><p class="fin-note">End of lesson: why are they all internal combustion engines?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+const WOOD='#7a4b2a',WALLC='#f2e3c6',INK='#2a1c14',RED='#d7312a',CRM='#f6ecd2',BLU='#245aa8',YEL='#f2b81c',GRN='#2f8f5b',SIL='#b8bfc6',FIRE='#ff8a1c';
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---------- a shelf of vintage tin wind-up toys ---------- */
+function room(){box(WALLC,-140,-90,280,200);const G=g();G.strokeStyle='rgba(122,75,42,.08)';G.lineWidth=.4;for(let x=-140;x<140;x+=6){G.beginPath();G.moveTo(x,-90);G.lineTo(x,110);G.stroke()}
+ box(lg(0,43,0,53,'#9a6236','#6a3f22'),-140,43,280,6);box('#4a2c18',-140,49,280,1.2);box('rgba(0,0,0,.08)',-140,50,280,4)}
+/* a pressed-tin shape: gradient fill, a shine stripe and an outline */
+function tin(c,a,shine=1){const G=g();let y0=1e9,y1=-1e9;for(let i=1;i<a.length;i+=2){y0=min(y0,a[i]);y1=max(y1,a[i])}const gr=G.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#fff');gr.addColorStop(.18,c);gr.addColorStop(1,shade(c,-.35));
+ G.fillStyle=gr;G.beginPath();G.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)G.lineTo(a[i],a[i+1]);G.closePath();G.fill();G.strokeStyle=INK;G.lineWidth=.3;G.stroke()}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return'#'+[f(r),f(gg),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+const T_=(a,x,y,s)=>a.map((v,i)=>i%2?y+v*s:x+v*s);
+function key(x,y,s=1,sp=1){const a=W.T*3*sp,G=g();G.save();G.translate(x,y);G.scale(s,s);box('#8a8f96',-.4,0,.8,3);G.rotate(a);tin(YEL,[-3,-1,-1,-1,-1,1,-3,1]);tin(YEL,[1,-1,3,-1,3,1,1,1]);dot('#8a6a10',0,0,.8);G.restore()}
+function rivets(x0,x1,y,n=5){for(let i=0;i<n;i++)dot('#5a4030',mix(x0,x1,i/(n-1)),y,.25)}
+/* tin toys, side view, facing right; each on wheels */
+function wheels(x,y,s,sp=0){[-6,6].forEach(d=>{const G=g();G.save();G.translate(x+d*s,y+4*s);G.rotate(W.T*sp*4);dot(INK,0,0,1.6*s);dot('#d9d2c2',0,0,.9*s);box(INK,-.15*s,-.9*s,.3*s,1.8*s);G.restore()})}
+function propPlane(x,y,s,sp=1,c=RED){wheels(x,y,s,0);tin(c,T_([-12,-1,-10,-3,8,-3,12,-1.4,12,1.6,8,3,-10,2.4],x,y,s));tin(CRM,T_([-4,-1,6,-1,6,.6,-4,.6],x,y,s));tin(BLU,T_([-12,-1,-15,-7,-12,-7,-8,-1],x,y,s));rivets(x-8*s,x+6*s,y+2*s);
+ tin(SIL,T_([12,-1.6,14,-1,14,1,12,1.6],x,y,s));const a=W.T*24*sp;box(INK,x+14.2*s,y-.3*s-5*sin(a)*s,.6*s,10*sin(a)*s||.1);dot('#6a6f76',x+13*s,y-5*s,0)}
+function jetToy(x,y,s,c=SIL,flame=1){wheels(x,y,s);tin(c,T_([-12,-2,8,-2.6,13,0,8,2.4,-12,2],x,y,s));tin(BLU,T_([-12,-2,-16,-8,-13,-8,-8,-2],x,y,s));tin(RED,T_([-2,1,6,1,-6,6,-9,6],x,y,s));tin('#26303c',T_([4,-2.6,9,-1.4,4,-1.2],x,y,s));
+ if(flame){for(let i=0;i<4;i++){const k=(W.T*6+i/4)%1;al(1-k);fp(i%2?YEL:FIRE,[x-12*s,y-1.2*s,x-(14+k*8)*s,y+(sin(i)*.4)*s,x-12*s,y+1.2*s]);al(1)}}}
+function rocketToy(x,y,s,flame=1){tin(CRM,T_([-2.4,10,-2.4,-6,0,-11,2.4,-6,2.4,10],x,y,s));tin(RED,T_([-2.4,4,-5,10,-2.4,10],x,y,s));tin(RED,T_([2.4,4,5,10,2.4,10],x,y,s));tin(RED,T_([-1,-8,0,-11,1,-8],x,y,s));dot(BLU,x,y-2*s,1.2*s);dot('#bfe3ff',x,y-2*s,.7*s);rivets(x-2*s,x+2*s,y+6*s,3);
+ if(flame){for(let i=0;i<5;i++){const k=(W.T*5+i/5)%1;al(1-k);fp(i%2?YEL:FIRE,[x-1.6*s,y+10*s,x+(sin(i*2)*.6)*s,y+(12+k*9)*s,x+1.6*s,y+10*s]);al(1)}}}
+function cylinder(x,y,s,ph){/* a see-through tin cylinder: piston going up and down */const p=sin(ph),G=g();box(SIL,x-4*s,y-10*s,8*s,18*s);box('rgba(255,255,255,.55)',x-3*s,y-9*s,6*s,16*s);const py=y+(-2+p*4)*s;box(RED,x-3*s,py,6*s,4*s);line(INK,.6*s,x,py+4*s,x+cos(ph)*3*s,y+12*s+sin(ph)*3*s);dot(INK,x,y+12*s,3.4*s);dot('#d9d2c2',x,y+12*s,2.4*s);
+ if(((ph%TAU)+TAU)%TAU<.8){al(.8);fp(FIRE,[x-3*s,y-9*s,x+3*s,y-9*s,x,py]);al(1)}}
+function arrow(c,w,x1,y1,x2,y2,p=1){const x=mix(x1,x2,p),y=mix(y1,y2,p);line(c,w,x1,y1,x,y);if(p>.9){const a=atan2(y2-y1,x2-x1),h=w*3;fp(c,[x,y,x-cos(a-.45)*h,y-sin(a-.45)*h,x-cos(a+.45)*h,y-sin(a+.45)*h])}}
+function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+function tag(s,x,y,c=RED,p=1){al(clamp(p*1.5));pill(s,x,y,{bg:c,z:2.4});al(1)}
+const S={
+ title:{m:'shelf',z:1.25,d(){rocketToy(-6,18,1.1);propPlane(18,26,1,1);jetToy(18,4,.95);key(-6,-2,.8);key(18,18,.7,1.2)}},
+ why:{m:'shelf',z:1.25,d(){propPlane(12,14,1.6,1);key(4,4,1.1);word('KEY SYSTEM',12,-12,3,RED,pr(.6,.4))}},
+ need:{m:'shelf',z:1.25,d(){/* propulsion overcomes drag so the wings make enough lift to beat weight */propPlane(12,10,1.5,1);const P=[[BLU,36,10,48,10,'THRUST',44,4],[RED,-12,10,-24,10,'DRAG',-18,4],[GRN,12,2,12,-14,'LIFT',18,-12],[INK,12,18,12,30,'WEIGHT',20,28]];P.forEach(([c,a,b,cc,d,s,tx,ty],i)=>{const p=pr(.6,.3+i*.35);if(p<=0)return;arrow(c,.8,a,b,cc,d,p);word(s,tx,ty,2.4,c,p)})}},
+ mass:{m:'shelf',z:1.25,d(){/* a propeller moves a lot of air a little; a jet moves a little air a lot */const st=W.ST;
+  if(st>=1){const k=stp(0);al(k);propPlane(2,-6,.9,1);for(let i=0;i<12;i++){const q=(W.T*.35+floor(i/6)*.5)%1;dot(BLU,-10-q*26,-12+(i%6)*2.4,.7)}word('BIG MASS, SMALL PUSH',-2,8,2.4,BLU);al(1)}
+  if(st>=2){const k=stp(1);al(k);jetToy(14,22,.9,SIL,1);for(let i=0;i<4;i++){const q=(W.T*1.4+i/4)%1;dot(RED,0-q*40,21+(i%2)*1.6,.7)}word('SMALL MASS, BIG PUSH',10,36,2.4,RED);al(1)}}},
+ three:{m:'shelf',z:1.25,d(){const st=W.ST;if(st>=1){al(stp(0));rocketToy(-8,14,1);tag('ROCKET',-8,-6,RED);al(1)}if(st>=2){al(stp(1));jetToy(14,18,.8);tag('GAS TURBINE JET',14,6,BLU);al(1)}if(st>=3){al(stp(2));propPlane(36,22,.75,1);tag('PISTON',36,10,GRN);al(1)}if(st<1)word('INTERNAL COMBUSTION',12,10,3,INK,pr(.6,.3))}},
+ rocket:{m:'shelf',z:1.25,d(){/* the first engine: ancient fire arrows; rockets work even in space */const st=W.ST,k=st>=1?sm(stp(0,.5)):0;
+  /* a fire arrow */line(WOOD,.6,-20,28,-2,22);fp(SIL,[-2,22,1,21,-1.4,23.6]);box(RED,-14,24,5,2);for(let i=0;i<3;i++){const q=(W.T*4+i/3)%1;al(1-q);dot(FIRE,-14-q*4,25,.8);al(1)}word('FIRE ARROW',-10,32,2.2,INK,pr(.5,.3));
+  rocketToy(26,mix(18,-6,k),1.1);if(st>=1){for(let i=0;i<30;i++){const q=W.R[i];al(k*.8);dot('#fff',10+q[0]*36,-24+q[1]*18,.3);al(1)}word('WORKS IN SPACE',26,32,2.6,BLU,k)}if(st>=2)word('EQUAL AND OPPOSITE',26,-28,2.4,RED,stp(1))}},
+ piston:{m:'shelf',z:1.25,d(){/* piston engines: 1903 Wright Flyer, cars, boats, lawnmowers */cylinder(0,6,1.3,W.T*5);const L=['WRIGHT FLYER 1903','CARS','BOATS','LAWNMOWERS'];L.forEach((s,i)=>tag(s,28,-14+i*9,[GRN,BLU,RED,YEL][i],pr(.5,.3+i*.35)));word('THE MOST COMMON',0,32,2.6,GRN,pr(.5,1.8))}},
+ turbine:{m:'shelf',z:1.25,d(){/* a ramjet needs speed; add a compressor and turbine to start from rest, with a starter motor */const st=W.ST,G=g();
+  const tube=(x,y,s)=>{tin(SIL,T_([-14,-3,-6,-4.6,10,-4.6,14,-3,14,3,10,4.6,-6,4.6,-14,3],x,y,s))};
+  if(st<2){tube(12,0,1.4);for(let i=0;i<6;i++){const q=(W.T*(st>=1?.2:1.2)+i/6)%1;dot(BLU,mix(36,-14,q),-3+(i%3)*3,.6)}word(st>=1?'RAMJET: NEEDS SPEED':'RAMJET',12,16,2.8,INK);if(st>=1)tag('LAUNCH IT FAST',12,-12,RED,stp(0))}
+  else{tube(12,0,1.4);const a=W.T*8;for(let k=0;k<2;k++){const x=k?24:0;for(let i=0;i<5;i++){const b=a+i*TAU/5;line(INK,.5,x,0,x+cos(b)*.6,sin(b)*5.4)}}line(INK,.6,0,0,24,0);word('COMPRESSOR',0,-10,2.2,BLU);word('TURBINE',24,-10,2.2,RED);for(let i=0;i<4;i++){const q=(W.T*.8+i/4)%1;al(1-q);fp(FIRE,[8,-2,12+q*6,0,8,2]);al(1)}
+   if(st>=3){key(-16,-2,1.3,2);tag('STARTER MOTOR',-14,14,YEL,stp(2))}}}},
+ family:{m:'shelf',z:1.25,d(){/* the gas turbine family */const st=W.ST,L=[['TURBOJET','Thrust only',RED],['TURBOPROP','Thrust + propeller',BLU],['TURBOSHAFT','Turns a rotor',GRN],['TURBOFAN','Fan bypass air',YEL]];
+  L.forEach(([a,b,c],i)=>{if(st<=i)return;const k=stp(i),x=-6+(i%2)*32,y=-12+floor(i/2)*24;al(k);const G=g();G.save();G.translate(x,y);
+   tin(SIL,[-10,-2.4,6,-2.8,10,0,6,2.8,-10,2.4]);if(i===1){const s2=sin(W.T*24);box(INK,10.2,-.3-5*s2,.6,10*s2||.1)}if(i===2){const s2=cos(W.T*12);box(INK,-8*s2,-6.5,16*s2||.1,.6);box(INK,-.3,-6.5,.6,4)}if(i===3){dot('#26303c',8,0,3.4);for(let j=0;j<6;j++){const b=W.T*10+j;line(SIL,.3,8,0,8+cos(b)*.6,sin(b)*3)}}if(i===0){fp(FIRE,[-10,-1.4,-14-sin(W.T*20),0,-10,1.4])}
+   G.restore();txt(a,x,y+8,2.6,c);txt(b,x,y+12,1.9,INK);al(1)})}},
+ chk1:{m:'shelf',z:1.25,d(){rocketToy(-6,14,1);jetToy(24,18,.8);['FIRST ENGINE?','WHY INTERNAL?','WHY A STARTER?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,24,10][i],[-14,-2,34][i],[RED,BLU,YEL][i])})}},
+ burn:{m:'shelf',z:1.25,d(){/* the only difference: how fast fuel combines with oxygen */const st=W.ST,L=[['RUST','Slow',WOOD],['BURNING','Faster',FIRE],['EXPLOSION','Very rapid',RED]];
+  L.forEach(([a,b,c],i)=>{if(st<=i)return;const k=stp(i),x=-8+i*20;al(k);if(i===0){box('#8a6a5a',x-5,4,10,10);for(let j=0;j<8;j++){const q=W.R[j+20];dot('#b0582a',x-4+q[0]*8,5+q[1]*8,.7+q[2]*.6)}}
+   if(i===1){box(WOOD,x-4,12,8,2);for(let j=0;j<5;j++){const q=(W.T*2+j/5)%1;al(k*(1-q));fp(j%2?YEL:FIRE,[x-3+j*1.5,12,x-1.5+j*1.5,12-4-q*6,x+j*1.5,12]);al(k)}}
+   if(i===2){const r=4+((W.T*1.5)%1)*6;for(let j=0;j<10;j++){const b=j/10*TAU;line(j%2?YEL:RED,.6,x+cos(b)*2,9+sin(b)*2,x+cos(b)*r,9+sin(b)*r)}}
+   txt(a,x,22,2.6,c);txt(b,x,26,2,INK);al(1)});if(st>=1)word('SPEED OF OXIDIZATION',12,-10,2.8,INK,stp(0))}},
+ closed:{m:'shelf',z:1.25,d(){/* hot gases in a closed container do work; a shaft turns. A rocket uses them directly */const st=W.ST;cylinder(-4,4,1.2,W.T*5);arrow(RED,.6,-4,-14,-4,-22,pr(.6,.3));word('CLOSED CONTAINER',-4,32,2.4,INK,pr(.5,.3));
+  if(st>=1){al(stp(0));const a=W.T*6;dot(SIL,26,0,4);for(let i=0;i<3;i++){const b=a+i*TAU/3;line(INK,.7,26,0,26+cos(b)*8,sin(b)*8)}txt('A SHAFT TURNS',26,14,2.4,BLU);al(1)}
+  if(st>=2){al(stp(1));rocketToy(26,-18,.6);txt('ROCKET: DIRECT',26,-28,2.2,RED);al(1)}}},
+ chk2:{m:'shelf',z:1.25,d(){cylinder(12,4,1.3,W.T*5);['WHY EXPAND?','BURN OR EXPLODE?','MOST DIRECT?'].forEach((s,i)=>{if(W.ST>i)tag(s,12,[-20,30,36][i],[FIRE,RED,BLU][i])})}},
+ oxy:{m:'shelf',z:1.25,d(){/* where the oxygen comes from */const st=W.ST;
+  if(st>=1){al(stp(0));rocketToy(-10,8,.9);box(BLU,-22,0,5,12);txt('O2',-19.5,7,2,'#fff');txt('CARRIES ITS OWN',-12,26,2.2,RED);al(1)}
+  if(st>=2){al(stp(1));jetToy(16,4,.7);for(let i=0;i<5;i++){const q=(W.T*.8+i/5)%1;dot(i===0?RED:'#9fb6d6',mix(32,24,q),2+i*.6-q*2,.6)}txt('AIR: ~20% OXYGEN',16,16,2.2,BLU);txt('COMPRESS IT',16,20,2,INK);al(1)}
+  if(st>=3){al(stp(2));cylinder(38,4,.8,W.T*5);txt('INTAKE, COMPRESS,',38,22,1.9,GRN);txt('POWER, EXHAUST',38,25.4,1.9,GRN);al(1)}}},
+ chk3:{m:'shelf',z:1.25,d(){rocketToy(-4,12,1);jetToy(26,16,.8);['ROCKET\'S OXYGEN?','SPINS THE TURBINE?','JET\'S OXYGEN?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-4,26,12][i],[-14,0,34][i],[RED,FIRE,BLU][i])})}},
+ ident:{m:'shelf',z:1.25,d(){/* aircraft and their engines */const st=W.ST,L=[['CC-130 HERCULES','4 turboprops',BLU],['CC-150 POLARIS','2 turbofans',YEL],['HARVARD T-6J','1 radial piston',GRN],['CT-114 TUTOR','1 turbojet',RED],['CH-146 GRIFFON','1 turboshaft',WOOD]];
+  L.forEach(([a,b,c],i)=>{if(st<=i)return;const k=stp(i),x=-8+(i%2)*32,y=-18+floor(i/2)*16;al(k);box('#fff8e8',x-14,y-5,28,12);box(c,x-14,y-5,2,12);txt(a,x+1,y+.4,2.2,INK);txt(b,x+1,y+4.4,1.9,c);al(1)})}},
+ end:{m:'shelfdk',z:1.2,d(){rocketToy(-4,14,1);propPlane(22,24,.9,1);jetToy(22,4,.85)}}
+};
+const FIT={title:[1.1,12,10],why:[1.1,10,8],need:[.95,13,8],mass:[1.05,10,14],three:[1,16,10],rocket:[1.05,12,4],piston:[1.1,12,8],turbine:[1.1,13,4],family:[1.15,10,4],chk1:[1.05,10,10],burn:[1.2,12,10],closed:[1.05,12,4],chk2:[1.1,12,8],oxy:[1.1,16,8],chk3:[1.05,10,10],ident:[1,12,2],end:[1.1,10,8]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){k==='end'?box('#2a1c14',-140,-90,280,200):room();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{shelf:{sky:[WALLC,WALLC,WALLC],hill:[WALLC,WALLC],ground:[WOOD,WOOD],deco:WALLC},shelfdk:{sky:['#2a1c14','#2a1c14','#2a1c14'],hill:['#2a1c14','#2a1c14'],ground:['#2a1c14','#2a1c14'],deco:'#2a1c14',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
