@@ -13,12 +13,16 @@ button:hover,a.b:hover{background:var(--ink);color:var(--bg)}
 button:focus-visible,a.b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 button.main{background:var(--ink);color:var(--bg)}
 .app{display:grid;grid-template-rows:auto 1fr;height:100%}
-header{display:flex;align-items:baseline;gap:24px;padding:14px 24px;border-bottom:1px solid var(--rule)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 24px;border-bottom:1px solid var(--rule)}
 header h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header h1 small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);letter-spacing:.04em}
 .clock{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .timer{display:flex;align-items:baseline;gap:10px}
 .timer b{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.timer b.ok,.paceh b.ok{color:var(--ok)}.timer b.late,.paceh b.late{color:var(--hot)}
+.paceh{display:flex;flex-direction:column;gap:3px;min-width:190px;margin-right:6px}
+.paceh b{font-size:20px!important;letter-spacing:-.01em!important}
+.paceh small{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .timer button{padding:6px 12px;font-size:13px}
 main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-height:0}
 .now{padding:20px 24px;display:flex;flex-direction:column;gap:14px;min-height:0;border-right:1px solid var(--rule)}
@@ -42,7 +46,7 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 .notes .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 6px;margin-left:8px;vertical-align:middle}
 .plan{color:var(--ink-2);font-size:13px;margin:0 0 12px}
 .pace{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 0 6px}
-.pace b{font-size:16px}.pace b.late{color:var(--hot)}.pace b.early{color:var(--ok)}
+.pace b{font-size:16px}.pace b.late{color:var(--hot)}.pace b.ok{color:var(--ok)}
 .track{position:relative;height:8px;background:#1d1d1d;margin:0 0 18px}
 .track span{position:absolute;top:0;bottom:0;background:#3a3a3a}
 .track span.cur{background:#777}
@@ -52,6 +56,12 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 .notes li.say{list-style:none;margin-left:-18px;padding-left:14px;border-left:3px solid var(--ink);font-style:italic}
 .notes .note{margin:10px 0 0;padding:10px 12px;border:1px solid var(--ink);font-size:14px}
 .empty{color:var(--ink-2)}
+.donow{margin:0 0 16px;padding:14px 16px;border:2px solid var(--ink)}
+.donow h3{margin:0 0 8px!important;color:var(--ink)!important}
+.donow ul{padding-left:20px}.donow li{font-size:16px;line-height:1.4}
+.donow .after{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.donow .after p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.donow .after a.b{margin-top:6px;padding:7px 14px;font-size:14px}
 .onslide{margin:0 0 22px;padding:14px 16px;border:1px solid var(--ink)}
 .onslide h3{margin:0 0 8px!important}
 .onslide .t{margin:0 0 6px;font-size:18px;font-weight:700;line-height:1.25}
@@ -65,7 +75,7 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 <header>
  <h1 id="t"><small>Presenter view</small>Loading</h1>
  <span class="clock" id="clock"></span><span class="clock">Powered by FSgt Chanchalani</span>
- <div class="timer"><b id="el">0:00</b><button type="button" id="go">Start</button><button type="button" id="reset">Reset</button></div>
+ <div class="timer"><b id="el">0:00</b><div class="paceh" aria-live="polite"><b id="ps">Not started</b><small id="pn">Press Start when you begin</small></div><button type="button" id="go">Start</button><button type="button" id="reset">Reset</button></div>
 </header>
 <main>
  <section class="now">
@@ -106,17 +116,59 @@ const q='?pv=1'+(miss.length?'&miss='+encodeURIComponent(miss.join(',')):'');
 const fNow=$('#fNow'),fNext=$('#fNext');fNow.src=L.path+'/slides.html'+q;fNext.src=L.path+'/slides.html'+q;
 const fit=()=>document.querySelectorAll('.screen').forEach(s=>{const f=s.querySelector('iframe');f.style.transform=`scale(${s.clientWidth/1280})`});addEventListener('resize',fit);fit();
 const ready=f=>new Promise(ok=>{const c=()=>{try{const D=f.contentWindow.Deck;if(D&&D.n)return ok(D)}catch(e){}setTimeout(c,100)};c()});
-let t0=null,acc=0;const elapsed=()=>acc+(t0?(Date.now()-t0)/1000:0);
+let t0=null,acc=0,DN=null,DX=null,W=null;const mats=P.materials||[];const elapsed=()=>acc+(t0?(Date.now()-t0)/1000:0);
 function start(){if(t0){acc+=(Date.now()-t0)/1000;t0=null;$('#go').textContent='Resume'}else{t0=Date.now();$('#go').textContent='Pause'}tick()}
 $('#go').onclick=start;$('#reset').onclick=()=>{t0=null;acc=0;$('#go').textContent='Start';tick()};
 let cur={i:0,s:0},liveT=0;
+/* When each slide should be on screen: a part's minutes are shared by its slides (a slide with more clicks gets more),
+   and a part with no slides (a review game, an activity) adds its minutes to the slide shown just before it. */
+function timeline(){const n=DN.n;W=[];let host=-1;const lead=[];
+ parts.forEach(x=>{const sl=[...new Set(x.sl)].filter(k=>k>=1&&k<=n).sort((p,q)=>p-q);
+  if(!sl.length){x.host=host;if(host<0){lead.push(x);return}const w=W[host];w.b=Math.max(w.b,x.b);(w.extra=w.extra||[]).push(x);return}
+  const wt=sl.map(k=>1+DN.steps(k-1)),tw=wt.reduce((s,v)=>s+v,0);let c=x.a;
+  sl.forEach((k,j)=>{const d=x.minutes*wt[j]/tw,o=W[k-1];if(o){o.a=Math.min(o.a,c);o.b=Math.max(o.b,c+d)}else W[k-1]={a:c,b:c+d};c+=d});host=sl[sl.length-1]-1});
+ for(let i=0;i<n;i++)if(!W[i])W[i]=i?{a:W[i-1].b,b:W[i-1].b}:{a:0,b:0};
+ lead.forEach(x=>{x.host=0;W[0].a=0;(W[0].before=W[0].before||[]).push(x)});tick()}
+/* On time, ahead or behind, from where this slide should be in the plan. Green is fine, red is behind. */
+function paceNow(e){const m=e/60;if(!t0&&!acc)return{s:'Not started',n:'Press Start when you begin',c:''};
+ let w=W&&W[cur.i];if(!w){const x=partFor(cur.i+1);w=x?{a:x.a,b:x.b}:{a:0,b:total}}
+ const last=DN&&cur.i>=DN.n-1;let s='On time',c='ok';
+ if(last&&m>total+1){s=`Over time by ${Math.round(m-total)} min`;c='late'}
+ else if(m>w.b+1){s=`Behind by ${Math.round(m-w.b)} min`;c='late'}else if(m<w.a-1)s=`Ahead by ${Math.round(w.a-m)} min`;
+ const left=w.b*60-e,what=w.extra?'this slide and the '+w.extra.map(x=>x.name.toLowerCase()).join(' and '):'this slide';
+ let nt=left>=0?`${stopwatch(left)} left for ${what}`:`${stopwatch(-left)} over on ${what}`;if(last&&m<=total)nt=`${stopwatch(total*60-e)} left in the lesson`;
+ return{s,n:nt+(t0?'':' · paused'),c}}
+/* What to do on this slide: the plan's own cues first, then the part's Do list on its first slide, then a prompt from what is on the slide. */
+const slideOf=d=>{const m=String(d).match(/\bslides?\s+(\d+)/i);return m?+m[1]:null};
+const askQ=d=>/\bask\b.*\bquestions?\b|\b(check|quick.check|confirmation) questions?\b/i.test(d);
+function doNow(){if(!DN)return '';const n=cur.i+1,x=partFor(n),out=[],add=d=>{d=String(d).trim();if(d&&!out.includes(d))out.push(d)};
+ let S=[];try{S=[...fNow.contentDocument.querySelectorAll('section.slide')]}catch(e){}
+ const sec=S[cur.i],hasQ=k=>!!(S[k-1]&&S[k-1].querySelector('.q')),partQ=x&&x.sl.some(hasQ);
+ const ex=x&&x.cues&&x.cues[n];[].concat(ex||[]).forEach(add);
+ parts.forEach(p=>[].concat(p.do||[]).forEach(d=>{if(slideOf(d)===n)add(d)}));
+ if(x&&x.sl.length&&Math.min(...x.sl)===n){const dos=[].concat(x.do||[]);
+  if(!dos.some(d=>/hand out|give out|pass out|distribut/i.test(d)))(x.needs||[]).map(id=>mats.find(m=>m.id===id)).filter(m=>m&&m.file).forEach(m=>add(`Hand out the ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}.`));
+  dos.forEach(d=>{if(slideOf(d)===null&&!(partQ&&askQ(d)))add(d)})}
+ else if(x)[].concat(x.do||[]).forEach(d=>{if(slideOf(d)===null&&/\b(per|each|every) slide\b/i.test(d))add(d)});
+ if(x&&hasQ(n))[].concat(x.do||[]).forEach(d=>{if(slideOf(d)===null&&askQ(d))add(d)});
+ if(!ex){const st=DN.steps(cur.i),qs=sec?sec.querySelectorAll('.q').length:0,hp=sec&&sec.querySelector('aside.say p'),hd=hp&&hp.textContent.trim().length<=60&&!/[.!]$/.test(hp.textContent.trim())?hp.textContent.trim():'';
+  if(sec&&sec.dataset.id==='end')add('Go over the three summary points. Cadets can scan the code on the screen to play the review game on their phones.');
+  else if(qs&&out.some(d=>/\b(ask|question)/i.test(d))&&st)add(`Click to show each answer after cadets reply.`);
+  else if(qs&&st)add(qs>1?`Ask the ${qs} questions one at a time. Let cadets answer, then click to show each answer.`:'Ask the question. Let cadets answer, then click to show the answer.');
+  else if(qs)add(qs>1?'Ask the questions and let cadets answer.':'Ask the question and let cadets answer.');
+  else if(st)add((hd?`Teach “${hd}”: click`:'Click')+` to bring in each point (${st} click${st>1?'s':''}) as you explain it.`);
+  else if(!out.length){add(hd?`Teach “${hd}” in your own words, using the lines under Say, then click Next.`:'Teach this slide in your own words, using the lines under Say, then click Next.')}}
+ const w=W&&W[cur.i],bits=[];
+ (w&&w.before||[]).forEach(p=>bits.push(p));(w&&w.extra||[]).forEach(p=>bits.push(p));
+ const after=bits.map(p=>`<div class="after"><p>${w.before&&w.before.includes(p)?'Before this slide':'When this slide is done'}: <b>${esc(p.name)}</b>, ${p.minutes} min</p>${[].concat(p.do||[]).length?'<ul>'+[].concat(p.do).map(d=>`<li>${esc(d)}</li>`).join('')+'</ul>':''}${/game/i.test(p.name)?`<a class="b" href="${esc(L.path)}/game.html" target="acl-game-${esc(L.id)}">Open the review game</a>`:''}</div>`).join('');
+ return `<div class="donow"><h3>Do now</h3><ul>${out.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${after}</div>`}
 function tick(){const e=elapsed(),m=e/60;$('#el').textContent=stopwatch(e);$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  const x=partFor(cur.i+1),pace=$('#pace'),mk=$('#mk');if(mk&&total)mk.style.left=Math.min(100,m/total*100)+'%';
- if(pace&&x){let s='On time',c='';if(!t0&&!acc){s='Press Start when you begin'}else if(m>x.b+.5){s=`Behind by ${Math.ceil(m-x.b)} min`;c='late'}else if(m<x.a-1){s=`Ahead by ${Math.floor(x.a-m)} min`;c='early'}
-  pace.innerHTML=`<span>Lesson ${stopwatch(e)} of ${stopwatch(total*60)}</span><b class="${c}">${s}</b>`}
+ const P_=paceNow(e);$('#el').className=P_.c;$('#ps').className=P_.c;$('#ps').textContent=P_.s;$('#pn').textContent=P_.n;
+ if(pace&&x)pace.innerHTML=`<span>Lesson ${stopwatch(e)} of ${stopwatch(total*60)}</span><b class="${P_.c}">${esc(P_.s)}</b>`;
  const on=Date.now()-liveT<4000;$('#live').classList.toggle('on',on);$('#live span').textContent=on?'Slides window in step':'Slides window not open'}
 setInterval(tick,500);tick();
-const DN=await ready(fNow),DX=await ready(fNext);
+DN=await ready(fNow);DX=await ready(fNext);timeline();
 const ch=new BroadcastChannel('acl-present-'+ID);cur={i:DN.i,s:DN.step};
 function show(){DN.go(cur.i,cur.s);const last=cur.i>=DN.n-1;$('#sNext').classList.toggle('end',last);if(!last)DX.go(cur.i+1,0);
  const st=DN.steps(cur.i);$('#pos').textContent=`Slide ${cur.i+1} of ${DN.n}`+(st?` · step ${cur.s} of ${st}`:'');$('#npos').textContent=last?'':`Slide ${cur.i+2}`;notes()}
@@ -124,11 +176,11 @@ function send(){ch.postMessage({t:'go',i:cur.i,s:cur.s})}
 function move(d){if(!t0&&!acc)start();d>0?DN.next():DN.prev();cur={i:DN.i,s:DN.step};show();send()}
 /* what to say on the current slide: the full text kept in the slide's <aside class="say"> */
 function slideSay(){try{const sec=fNow.contentDocument.querySelectorAll('section.slide')[cur.i],a=sec&&sec.querySelector('aside.say');if(!a)return '';const ps=[...a.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);
- return ps.length?`<div class="onslide"><h3>On this slide</h3><p class="t">${esc(ps[0])}</p>${ps.length>1?'<ul>'+ps.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}</div>`:''}catch(e){return ''}}
-function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML=slideSay()||'<p class="empty">No plan notes for this slide.</p>';return}
+ return ps.length?`<div class="onslide"><h3>Say on this slide</h3><p class="t">${esc(ps[0])}</p>${ps.length>1?'<ul>'+ps.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}</div>`:''}catch(e){return ''}}
+function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML=doNow()+slideSay()||'<p class="empty">No plan notes for this slide.</p>';return}
  const k=parts.indexOf(x)+1,list=(a,c='')=>a&&a.length?'<ul>'+(typeof a==='string'?[a]:a).map(v=>`<li class="${c}">${esc(v)}</li>`).join('')+'</ul>':'';
- $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div>${slideSay()}<h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
-  (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?'<h3>Do</h3>'+list(x.do):'')+(x.points&&x.points.length?'<h3>Teach</h3>'+list(x.points):'')+(x.say&&x.say.length?'<h3>Say</h3>'+list(x.say,'say'):'');
+ $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div>${doNow()}${slideSay()}<h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
+  (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?'<h3>Do in this part</h3>'+list(x.do):'')+(x.points&&x.points.length?'<h3>Teach</h3>'+list(x.points):'')+(x.say&&x.say.length?'<h3>Say</h3>'+list(x.say,'say'):'');
  $('#track').innerHTML=parts.map(p=>`<span class="${p===x?'cur':''}" style="left:${p.a/total*100}%;width:calc(${p.minutes/total*100}% - 2px)"></span>`).join('')+'<em id="mk"></em>';tick()}
 $('#next').onclick=()=>move(1);$('#back').onclick=()=>move(-1);$('#sNow .cover').onclick=()=>move(1);
 $('#open').onclick=()=>{const w=window.open(L.path+'/slides.html'+(miss.length?'?miss='+encodeURIComponent(miss.join(',')):'')+'#s'+(cur.i+1)+(cur.s?'-'+cur.s:''),'acl-show-'+ID,'popup,width=1280,height=720');if(w)w.focus()};
