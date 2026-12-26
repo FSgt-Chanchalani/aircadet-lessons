@@ -3,7 +3,8 @@
    It adds to every presentation and game:
    - the corner credit, drawn inside a closed shadow root, put back if it is removed or hidden;
    - a fullscreen button and a download button (top right, fade when the pointer is idle);
-   - window._acl(): true when the credit is in place. Deck and TeamGame refuse to run without it. */
+   - window._acl(): true when the credit is in place. Deck and TeamGame refuse to run without it;
+   - Cloudflare Web Analytics (visit counts, no cookies), only on the live site and not inside presenter view's frames. */
 (function () {
   if (window._acl) return;
   var K = 23, C = [71, 120, 96, 114, 101, 114, 115, 55, 117, 110, 55, 81, 68, 112, 99, 55, 84, 127, 118, 121, 116, 127, 118, 123, 118, 121, 126];
@@ -66,7 +67,18 @@
   function wake() { idle = Date.now(); if (bar) bar.style.opacity = '1' }
   ['mousemove', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, wake, { passive: true }) });
   setInterval(function () { if (bar && Date.now() - idle > 2500) bar.style.opacity = '.3' }, 500);
-  function start() { credit(); toolbar(); wake(); new MutationObserver(function () { if (!host || !host.isConnected) credit(); if (!bar || !bar.isConnected) toolbar() }).observe(document.documentElement, { childList: true, subtree: true }); setInterval(heal, 1500) }
+  /* ---------- visit counts ---------- */
+  function stats() {
+    try {
+      if (location.protocol !== 'https:' || window.top !== window.self) return;
+      if (document.querySelector('script[data-cf-beacon]')) return;
+      var s = document.createElement('script'); s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', '{"token": "9b95332df2514a24bf3e6bb19b8157aa"}');
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+  function start() { credit(); toolbar(); wake(); stats(); new MutationObserver(function () { if (!host || !host.isConnected) credit(); if (!bar || !bar.isConnected) toolbar() }).observe(document.documentElement, { childList: true, subtree: true }); setInterval(heal, 1500) }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
   window._acl = function () { if (!document.body) return true; return heal() };
 })();
