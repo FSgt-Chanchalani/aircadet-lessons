@@ -107,8 +107,14 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:4px;border:solid
 .sheet p{margin:0 0 .7em;max-width:66ch}
 .sheet ul{margin:0;padding:0;list-style:none}
 .sheet li{padding:8px 0;border-bottom:1px solid var(--rule);max-width:70ch}
-.sheet ul.ticks li{padding-left:20px;position:relative}
-.sheet ul.ticks li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border:1px solid #000}
+.sheet ul.ticks li{padding-left:34px;position:relative;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sheet ul.ticks li::before{content:"";position:absolute;left:0;top:calc(8px + .75em - 11px);width:20px;height:20px;border:1.5px solid #000;border-radius:50%;box-sizing:border-box;background:#fff;transition:background .15s}
+.sheet ul.ticks li::after{content:"";position:absolute;left:7px;top:calc(8px + .75em - 7px);width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:opacity .15s}
+.sheet ul.ticks li.done::before{background:#000}
+.sheet ul.ticks li.done::after{opacity:1}
+.sheet ul.ticks li.done{color:var(--ink-3)}
+.sheet ul.ticks li:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media print{.sheet ul.ticks li.done{color:#000}.sheet ul.ticks li.done::before{background:#fff}.sheet ul.ticks li.done::after{opacity:0}}
 .sheet .safety{background:var(--wash);border-top:3px solid #000;padding:14px 18px 30px;margin-bottom:30px}
 .sheet .safety li{border-color:#d6d6d6}
 

@@ -82,6 +82,11 @@ function render(focusId){const l=L,p=P,ready=l.status==='ready'&&p;
   if(p.notes)h+=sec('Notes',`<p>${esc(p.notes)}</p>`);
  }
  $('#sheet').innerHTML=h;
+ /* Get ready: tap a circle to check it off; remembered on this device */
+ {const key='ready:'+l.id;let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  document.querySelectorAll('#sheet ul.ticks li').forEach((li,i)=>{li.setAttribute('role','checkbox');li.tabIndex=0;const set=v=>{li.classList.toggle('done',v);li.setAttribute('aria-checked',v?'true':'false')};set(done.includes(i));
+   const flip=()=>{const v=!li.classList.contains('done');set(v);done=v?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}};
+   li.addEventListener('click',flip);li.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}})})}
  $('#toc').innerHTML=[...document.querySelectorAll('#sheet section')].map(s=>`<a href="#${s.id}">${s.querySelector('h2').textContent}</a>`).join('');
  if(focusId){const f=document.querySelector(`#sheet input[data-id="${CSS.escape(focusId)}"]`);if(f)f.focus()}
  const b=document.getElementById('dl');if(b)b.onclick=()=>{b.disabled=true;b.textContent='Preparing download…';ACLDownload(l,'',{miss,parts}).then(()=>b.textContent='Downloaded').catch(()=>b.textContent='Download failed. Try again').finally(()=>{b.disabled=false;setTimeout(()=>b.textContent='Download',3000)})};
