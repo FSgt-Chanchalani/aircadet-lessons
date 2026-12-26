@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-ups – Air Cadet Lessons</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="page sl">
+<header class="top"><a class="brand" href="./">Air Cadet Lessons</a><nav><a href="signup.html">Lesson updates</a></nav></header>
+<section class="lhero">
+ <h1>Sign-ups</h1>
+ <p class="lead">Everyone who asked for lesson update emails. Only the site owner's Google account can see this list.</p>
+ <p class="small"><b id="count">Sign in to see the list</b></p>
+</section>
+<div class="su-row">
+ <button type="button" class="gbtn" id="in">Sign in with Google</button>
+ <button type="button" class="su-b" id="copy" hidden>Copy all emails</button>
+ <button type="button" class="ln" id="csv" hidden>Download CSV</button>
+ <button type="button" class="ln" id="out" hidden>Sign out</button>
+</div>
+<p class="hint" id="tip" hidden>Paste the emails into the Bcc line of one email, so nobody sees anyone else's address.</p>
+<main id="list"></main>
+<footer class="foot"><p>Powered by FSgt Chanchalani</p></footer>
+</div>
+<script type="module">
+import { firebaseConfig } from './assets/signup-config.js';
+const V='13.5.1',CDN=`https://www.gstatic.com/firebasejs/${V}/`,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey==='PASTE'){$('#count').textContent='Sign-up is not set up yet.';$('#in').hidden=true}
+else{
+ const [{initializeApp},A,F]=await Promise.all([import(CDN+'firebase-app.js'),import(CDN+'firebase-auth.js'),import(CDN+'firebase-firestore.js')]);
+ const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(app);
+ let rows=[];
+ $('#in').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>{});
+ $('#out').onclick=()=>A.signOut(auth);
+ $('#copy').onclick=async()=>{await navigator.clipboard.writeText(rows.map(r=>r.email).join(', '));$('#copy').textContent='Copied'};
+ $('#csv').onclick=()=>{const t='email,signed up\n'+rows.map(r=>`${r.email},${r.when}`).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='lesson-update-signups.csv';a.click()};
+ A.onAuthStateChanged(auth,async u=>{
+  $('#in').hidden=!!u;$('#out').hidden=!u;$('#copy').hidden=$('#csv').hidden=$('#tip').hidden=true;$('#list').innerHTML='';
+  if(!u){$('#count').textContent='Sign in to see the list';return}
+  try{
+   const q=await F.getDocs(F.query(F.collection(db,'signups'),F.orderBy('createdAt','desc')));
+   rows=q.docs.map(d=>{const x=d.data(),t=x.createdAt&&x.createdAt.toDate();return{email:x.email,when:t?t.toISOString().slice(0,10):''}});
+   $('#count').textContent=`${rows.length} ${rows.length===1?'person':'people'} signed up`;
+   $('#copy').hidden=$('#csv').hidden=$('#tip').hidden=!rows.length;
+   $('#list').innerHTML=rows.length?`<table><thead><tr><th>Email</th><th>Signed up</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.email)}</td><td>${esc(r.when)}</td></tr>`).join('')}</tbody></table>`:'';
+  }catch(e){$('#count').textContent=`${u.email} can't see this list. Only the site owner's account can.`}
+ });
+}
+</script>
+</body>
+</html>

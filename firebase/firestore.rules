@@ -1,0 +1,31 @@
+rules_version = '2';
+// Paste this into Firebase: Firestore Database > Rules > Publish.
+// Each person can only add, read or delete their own sign-up. Only the owner can see the whole list.
+// OWNER: the Google account that can open signups.html. Change it here if you use another account.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'lakshchan4217@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function validSignup(uid) {
+      let d = request.resource.data;
+      return request.auth != null && request.auth.uid == uid
+        && d.keys().hasOnly(['email', 'createdAt', 'adult', 'updates'])
+        && d.keys().hasAll(['email', 'createdAt', 'adult', 'updates'])
+        && d.email == request.auth.token.email
+        && d.adult == true && d.updates == true
+        && d.createdAt == request.time;
+    }
+    match /signups/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isOwner());
+      allow list: if isOwner();
+      allow create, update: if validSignup(uid);
+      allow delete: if request.auth != null && (request.auth.uid == uid || isOwner());
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
