@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M437.01 Review Game: Define Air Navigation Terms</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M437.01, define air navigation terms. In the globe maker's workshop each team flies its own aircraft along a great circle route painted across its own globe, one waypoint per right answer; a wrong answer sends the aircraft off course; with a match-the-lines round, a rapid time-and-longitude round, ordering tasks and a set-the-heading compass challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a patient navigation instructor at a globe maker's bench: calm, exact, a little proud of the craft.
+   IDEA: the lesson's workshop. Each team has its own globe on a brass stand with a great circle route from A to B and eight waypoint pins; every question is a leg of the flight.
+   PICTURE: the busy workshop behind (wall map drifting, small globes spinning on the shelf, gores swaying, a pendulum clock, an orrery). A right answer flies the team's aircraft to the next pin and paints the route; a wrong answer sends it OFF COURSE; eight legs and it lands at B: ARRIVED. A challenge has the team turn an aircraft to an ordered heading on a compass rose.
+   COLOUR and TYPE: parchment, walnut, sea-glass ocean, ochre land, brass, vermilion and teal. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the globes on the right; on a phone they sit between them. */
+:root{--bg:#efe4cc;--card:#fffaf0;--txt:#2a1d12;--mute:#6a5a48;--red:#b4361b;--gold:#c99a3a;--edge:#2a1d12;--teal:#1d6b6e}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #d8c8a8}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8f2a14}.go:disabled{background:#e0d6c4;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#f6ecd8}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#efe4cc;border:1px solid var(--edge)}
+.seg input:checked+span{background:#f6e2b0}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#efe4cc;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#f6ecd8}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--teal)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px solid var(--gold);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#f6e2b0}
+.opt.ok{background-color:#e0efd6;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border-color:#2e7d3a;color:#fff}
+.opt.no{background-color:#f6d6cc}.opt.no::before{background:var(--red);border-color:var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #d8c8a8}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#f6e2b0}#task .piece.in::before{background:var(--gold);border-color:var(--gold);color:var(--txt)}
+#task .piece.no{background:#f6d6cc}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#e0d6c4;color:var(--mute)}
+#task canvas{grid-column:1/-1;width:100%;height:clamp(150px,30vh,260px);background:var(--card);border:1px solid #d8c8a8}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#efe4cc}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}#task canvas{height:clamp(120px,22vh,200px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M437.01 · Review game</p>
+ <h1>Define Air Navigation Terms</h1>
+ <p>Your team flies its own aircraft along a great circle route painted on its own globe, from A to B. Each question is one leg: a right answer <b>flies you to the next pin</b>; a wrong one sends you off course. Eight legs and you land at B. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Spin the globe</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,tan,PI,min,max,floor,abs,random,exp,atan2,acos,hypot,round}=Math,TAU=PI*2,D=PI/180,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#2a1d12',RED='#b4361b',TEAL='#1d6b6e',BRASS='#c99a3a',LAND='#c98a3e',GOLD='#e8b830',WOODd='#5a3a1e';
+const sections=[
+ {name:'Longitude and latitude',k:4,questions:[
+  ['You trace a meridian of longitude on the globe. What shape is it?',['A semicircle joining the true poles','A circle parallel to the equator','A full circle around the equator'],'Meridians of longitude are semicircles joining the true (geographic) poles.',0,'mer'],
+  ['Your finger is on the prime meridian. Which town does it pass through?',['Greenwich, England','Trenton, Ontario','Halifax, Nova Scotia'],'The prime meridian passes through Greenwich, England, and is numbered 0°.',0,'prime'],
+  ['You spin the globe to the 180th meridian. What is it called?',['The international date line','The equator','The prime meridian'],'The 180° meridian is the international date line: the time changes a day.',0,'idl'],
+  ['On the brass scale, how many minutes are in one degree?',['60','100','24'],'There are 60 minutes in a degree and 60 seconds in a minute.',0,'dms'],
+  ['On a chart, a "minute" of latitude is…',['A part of a degree, not time','A minute of time','A minute of flying'],'Minutes and seconds here are divisions of a degree, not measurements of time.',0,'notime'],
+  ['How far does latitude go?',['0 to 90 degrees north and south of the equator','0 to 180 degrees east and west','0 to 360 degrees'],'Latitude is measured from 0–90° north and south of the equator.',0,'latm'],
+  ['A cadet asks for the memory trick. You say…',['Lat is flat; longitude is long','Lat is long; longitude is flat','Longitude is a ladder'],'Lat is flat (or fat); longitude is long. Latitude is a ladder (N/S), longitude a swing (E/W).',0,'trick'],
+  ['Geographical co-ordinates mark a place where…',['Lines of latitude and longitude cross','Two roads meet','Two time zones meet'],'Geographical co-ordinates are the intersection of lines of latitude and longitude.',0,'coord'],
+  ['You write Trenton\'s co-ordinates. Which comes first?',['Latitude: 44°07′ N','Longitude: 77°32′ W','Either one'],'Co-ordinates give latitude first, then longitude: 44°07′ N, 77°32′ W.',0,'order'],
+  ['On a VNC, the black latitude and longitude lines are drawn every…',['30 minutes','10 degrees','1 minute'],'Black lines every 30 minutes; small marks for 1, 5 and 10 minutes.',0,'chart']],
+  task:()=>({q:'Put these divisions in order, from smallest to largest.',order:['1 second','1 minute','10 minutes','30 minutes','1 degree'],why:'60 seconds make a minute; 60 minutes make a degree. Charts mark 1, 5 and 10 minutes and draw lines every 30 minutes.'})},
+ {name:'Time and longitude',k:4,questions:[
+  ['The Sun seems to cross 360° of longitude in one mean solar day. How many hours is that?',['24','12','36'],'24 hours = 360 degrees of longitude.',0,'day'],
+  ['How many degrees of longitude are equal to one hour?',['15','4','60'],'1 hour = 15 degrees of longitude.',0,'hour'],
+  ['One degree of longitude is equal to how much time?',['4 minutes','15 minutes','1 hour'],'1 degree of longitude = 4 minutes of time.',0,'deg'],
+  ['The pilot says the time is "1600 Zulu". What is Zulu time?',['UTC','Local mean time','Newfoundland time'],'Co-ordinated universal time (UTC) is also called Zulu (Z) time.',0,'zulu'],
+  ['UTC is the local mean time for which meridian?',['The prime meridian','The date line','Your own meridian'],'UTC is the LMT for the prime meridian.',0,'utc0'],
+  ['It is 1200 hours LMT in Cairo, east of the prime meridian. What is the UTC?',['1000Z','1400Z','1200Z'],'East of the prime meridian, LMT is ahead of UTC: 1200 LMT in Cairo is 1000Z.',0,'cairo'],
+  ['It is 1200 hours LMT in Halifax. What is the UTC?',['1600Z','0800Z','1200Z'],'West of the prime meridian, LMT is behind UTC: 1200 LMT in Halifax is 1600Z.',0,'hfx'],
+  ['You are in Canada. To change LMT to UTC you…',['Add the right number of hours','Subtract the hours','Change nothing'],'In Canada, the appropriate number of hours must be added.',0,'canada'],
+  ['You fly west into a new time zone. What do you do to your watch?',['Turn it back one hour','Turn it ahead one hour','Leave it'],'Travelling west, time is turned back one hour; east, ahead one hour.',0,'west'],
+  ['Which Canadian time is half an hour ahead of Atlantic Standard Time?',['Newfoundland Standard Time','Eastern Standard Time','Pacific Standard Time'],'Newfoundland Standard Time is ½ hour ahead of Atlantic Standard Time.',0,'nl'],
+  ['Which Canadian railway engineer planned worldwide standard time?',['Sir Sandford Fleming','Alexander Graham Bell','Sir John A. Macdonald'],'Sir Sandford Fleming outlined the plan in the late 1870s; 27 nations agreed in 1884.',0,'fleming']],
+  task:()=>({q:'Put these in order, from the most longitude to the least.',order:['24 hours (360°)','1 hour (15°)','1 minute of time (15′)','1 second of time (15″)'],why:'24 h = 360°; 1 h = 15°; 1 min = 15′; 1 s = 15″ of longitude.'})},
+ {name:'Great circles and rhumb lines',k:4,questions:[
+  ['You cut the globe with a glass plane through its centre. The line on the surface is a…',['Great circle','Rhumb line','Parallel of latitude'],'A great circle passes through the centre of the sphere, cutting it into two equal parts.',0,'gcdef'],
+  ['Which of these is a great circle?',['The equator','The 30° N parallel','The 60° S parallel'],'The equator is a great circle.',0,'eq'],
+  ['Meridians of longitude are…',['Semi-great circles','Full great circles','Not part of any great circle'],'They run pole to pole and do not go all the way around, so they are semi-great circles.',0,'semi'],
+  ['What is the shortest distance between two places on the Earth?',['The shorter arc of the great circle joining them','The rhumb line joining them','The line along their parallel'],'The shortest distance is the shorter arc of the great circle.',0,'short'],
+  ['Why does a pilot on a great circle route keep changing heading?',['It crosses each meridian at a different angle','The wind always changes','The compass is wrong'],'A great circle does not cross the meridians at the same angle.',0,'gchdg'],
+  ['A line that cuts every meridian at the same angle is a…',['Rhumb line','Great circle','Date line'],'A rhumb line cuts all the meridians it meets at the same angle.',0,'rhdef'],
+  ['The navigator picks a rhumb line route. What is the advantage?',['A constant heading','The shortest distance','No need for a compass'],'The direction is constant, so a navigator can follow a constant heading.',0,'rhadv'],
+  ['All parallels of latitude are…',['Rhumb lines','Great circles','Semi-great circles'],'All parallels of latitude are rhumb lines.',0,'par']],
+  task:()=>({q:'Build the definition of a great circle in order.',order:['A circle on the surface of a sphere','that passes through the centre of the sphere,','cutting it into','two equal parts.'],why:'Great circle: a circle on the surface of a sphere that passes through the centre of the sphere, cutting it into two equal parts.'})},
+ {name:'Headings and bearings',k:4,questions:[
+  ['How is direction measured?',['In degrees clockwise from north','In degrees anticlockwise from east','In minutes from south'],'Direction is measured in degrees clockwise from north.',0,'dir'],
+  ['The aircraft flies due east. What is its direction in degrees?',['090°','180°','270°'],'East is 90 degrees.',0,'east'],
+  ['The aircraft turns to fly due west. What is its direction now?',['270°','090°','180°'],'West is 270 degrees.',0,'westd'],
+  ['North can be written as 0° or…',['360°','180°','90°'],'North is zero degrees, or 360 degrees.',0,'north'],
+  ['True heading is measured from the meridian below the aircraft to…',['Where its nose is pointing','The tower','The Sun'],'True heading: from the meridian over which the airplane is flying to the direction its nose points, clockwise.',0,'th'],
+  ['You measure from your own meridian to the tower, clockwise. You have found its…',['Bearing','Heading','Latitude'],'Bearing: from the meridian through the observer to the great circle joining you to the object, clockwise.',0,'brg'],
+  ['What instrument finds headings and bearings?',['A compass','A clock','A thermometer'],'Headings and bearings are found using a compass.',0,'comp'],
+  ['In the worksheet activity, what stands for magnetic north?',['An object chosen in the room','The window with the most light','The top of the page always'],'The instructor designates an object in the room as magnetic north (then another as true north).',0,'act']],
+  task:()=>({q:'Turn clockwise from north. Put the directions in order.',order:['North 0°','East 90°','South 180°','West 270°'],why:'Direction is measured clockwise from north: 0°, 90°, 180°, 270°.'})}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each line on the globe to what it is.',pairs:[['Meridian','Semicircle from pole to pole'],['Parallel','Circle parallel to the equator'],['Equator','0° latitude'],['Prime meridian','0° longitude, Greenwich'],['Date line','180° longitude']],why:'Meridians run pole to pole; parallels lie parallel to the equator; 0° longitude is Greenwich; 180° is the date line.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Time and longitude: true or false? Go fast.',items:[['1 hour = 15° of longitude',true],['1° of longitude = 4 minutes',true],['24 hours = 180° of longitude',false],['There are 24 time zones',true],['Going east, turn the clock back',false],['UTC is also called Zulu time',true],['East of Greenwich, LMT is behind UTC',false]],secs:25,why:'1 h = 15°, 1° = 4 min, 24 h = 360°, 24 zones; east is ahead, west is behind; UTC = Zulu.'})}];
+/* the challenge: turn the aircraft to the ordered heading on a compass rose */
+sections[3].rounds=[{type:'custom',make:()=>{const H=[[90,'due east'],[180,'due south'],[270,'due west'],[0,'due north']][floor(random()*4)];const start=(H[0]+120+floor(random()*4)*30)%360;let tm,raf;
+ return{q:'Tower: "Turn to fly '+H[1]+'." Turn the aircraft to the right heading, then press Set. 20 seconds.',why:'North 0° (360°), east 90°, south 180°, west 270°, measured clockwise from north.',answer:String(H[0]).padStart(3,'0')+'°',stop(){clearInterval(tm);cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr 1fr';let hd=start,left=20,fin=0;const c=document.createElement('canvas'),x=c.getContext('2d');const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 20px Barlow Condensed,sans-serif';
+  const mk=(s,d)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.paddingLeft='14px';b.style.textAlign='center';b.onclick=()=>{if(!fin){hd=(hd+d+360)%360}};return b};
+  const set=document.createElement('button');set.type='button';set.className='check';set.textContent='Set';set.style.gridColumn='1/-1';
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:0,msg)};set.onclick=()=>end(hd===H[0],hd===H[0]?'on heading':'heading '+String(hd).padStart(3,'0')+'°');
+  const draw=()=>{const r=c.getBoundingClientRect(),dp=min(devicePixelRatio||1,2);if(c.width!==round(r.width*dp)){c.width=round(r.width*dp);c.height=round(r.height*dp)}x.setTransform(dp,0,0,dp,0,0);const W2=r.width,H2=r.height,cx=W2/2,cy=H2/2,R=min(W2,H2)*.42;x.clearRect(0,0,W2,H2);
+   x.fillStyle=BRASS;x.beginPath();x.arc(cx,cy,R,0,TAU);x.fill();x.fillStyle='#f8f0dc';x.beginPath();x.arc(cx,cy,R*.9,0,TAU);x.fill();x.strokeStyle=INK;for(let d=0;d<360;d+=10){const a=d*D,L=d%30?R*.06:R*.12;x.lineWidth=d%30?1:2;x.beginPath();x.moveTo(cx+sin(a)*R*.9,cy-cos(a)*R*.9);x.lineTo(cx+sin(a)*(R*.9-L),cy-cos(a)*(R*.9-L));x.stroke()}
+   x.font=`700 ${R*.18}px "Barlow Condensed",sans-serif`;x.textAlign='center';x.textBaseline='middle';['N','E','S','W'].forEach((s,i)=>{const a=i*PI/2;x.fillStyle=i?INK:RED;x.fillText(s,cx+sin(a)*R*.62,cy-cos(a)*R*.62)});
+   x.save();x.translate(cx,cy);x.rotate(hd*D);const s=R*.38;x.fillStyle=TEAL;x.beginPath();x.moveTo(0,-s);x.lineTo(s*.16,-s*.5);x.lineTo(s,0);x.lineTo(s,s*.15);x.lineTo(s*.14,s*.05);x.lineTo(s*.1,s*.6);x.lineTo(s*.4,s*.78);x.lineTo(-s*.4,s*.78);x.lineTo(-s*.1,s*.6);x.lineTo(-s*.14,s*.05);x.lineTo(-s,s*.15);x.lineTo(-s,0);x.lineTo(-s*.16,-s*.5);x.closePath();x.fill();x.restore();
+   x.fillStyle=INK;x.font=`800 ${max(16,R*.2)}px "Barlow Condensed",sans-serif`;x.textAlign='left';x.fillText('HDG '+String(hd).padStart(3,'0')+'°',8,18);raf=requestAnimationFrame(draw)};
+  t.textContent='20';box.replaceChildren(t,c,mk('◄ 30°',-30),mk('◄ 10°',-10),mk('10° ►',10),mk('30° ►',30),set);raf=requestAnimationFrame(draw);tm=setInterval(()=>{left--;t.textContent=left;if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>n>0&&n<STEP?'part of a leg':min(N,max(0,floor(n/STEP)))+' of '+N+' legs',scoreName:'Legs',teamNames:['Red flight','Teal flight'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* ---------- the globe ---------- */
+const CONT=[[-168,66,-140,70,-95,72,-80,62,-62,58,-55,48,-70,42,-81,30,-82,25,-97,26,-97,18,-87,15,-80,8,-92,15,-105,20,-117,32,-124,40,-124,48,-135,58,-150,60,-165,60],[-50,60,-20,70,-25,82,-60,82,-70,76],[-80,10,-60,10,-35,-6,-40,-22,-58,-38,-68,-55,-75,-45,-71,-18,-81,-4],
+ [-10,36,-10,44,-5,48,5,52,10,58,5,62,20,70,40,68,60,70,80,74,110,76,140,72,170,68,180,66,160,58,140,52,130,42,122,30,110,20,105,10,100,14,90,22,78,8,72,20,58,24,50,30,35,30,28,36,20,40,12,44,2,40],[-17,15,-10,30,-5,36,10,37,30,31,33,28,43,12,51,11,40,-15,35,-25,20,-35,12,-18,9,4,-8,5,-17,10],[114,-22,130,-12,142,-11,153,-27,146,-39,135,-34,115,-34]];
+function pip(x,y,p){let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+const LANDF=[],LANDC=[];for(let la=-57;la<=82;la+=3)for(let lo=-180;lo<180;lo+=3){if(CONT.some(p=>pip(lo,la,p))){LANDF.push([la,lo]);if(la%6===0&&lo%6===0)LANDC.push([la,lo])}}
+function proj(cx,cy,R,rot,tilt){const ct=cos(tilt),st=sin(tilt);return(la,lo)=>{const a=la*D,l=(lo-rot)*D,x=cos(a)*sin(l),y=sin(a),z=cos(a)*cos(l);return{x:cx+R*x,y:cy-R*(y*ct-z*st),z:y*st+z*ct}}}
+const v3=(la,lo)=>[cos(la*D)*cos(lo*D),cos(la*D)*sin(lo*D),sin(la*D)],ll=v=>[atan2(v[2],hypot(v[0],v[1]))/D,atan2(v[1],v[0])/D];
+function gcPts(a,b,n){const A=v3(...a),B=v3(...b),om=acos(A[0]*B[0]+A[1]*B[1]+A[2]*B[2]);return Array.from({length:n+1},(_,i)=>{const t=i/n,s1=sin((1-t)*om)/sin(om),s2=sin(t*om)/sin(om);return ll([A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2])})}
+const ROUTE=gcPts([-12,-62],[46,42],N*10);
+function globe(cx,cy,R,rot,tilt){const P=proj(cx,cy,R,rot,tilt);g.fillStyle='rgba(58,38,20,.2)';g.beginPath();g.ellipse(cx,cy+R*1.12,R*.8,R*.1,0,0,TAU);g.fill();
+ const q=g.createRadialGradient(cx-R*.35,cy-R*.4,0,cx-R*.35,cy-R*.4,R*1.5);q.addColorStop(0,'#cfe8e0');q.addColorStop(.5,'#7fb3ad');q.addColorStop(1,'#3f7276');g.fillStyle=q;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+ g.fillStyle=LAND;const s=R*.058;for(const p0 of LANDF){const p=P(p0[0],p0[1]);if(p.z>.03){g.globalAlpha=.5+.5*p.z;g.fillRect(p.x-s/2,p.y-s/2,s,s)}}g.globalAlpha=1;
+ g.strokeStyle='rgba(42,29,18,.3)';g.lineWidth=1;for(let lo=-180;lo<180;lo+=30)path(P,Array.from({length:61},(_,i)=>[-90+i*3,lo]));for(let la=-60;la<=60;la+=30)path(P,Array.from({length:121},(_,i)=>[la,-180+i*3]));
+ const s2=g.createRadialGradient(cx-R*.35,cy-R*.4,0,cx-R*.35,cy-R*.4,R*1.35);s2.addColorStop(0,'rgba(255,252,235,.28)');s2.addColorStop(.5,'rgba(255,255,255,0)');s2.addColorStop(1,'rgba(30,15,0,.32)');g.fillStyle=s2;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();
+ g.strokeStyle=BRASS;g.lineWidth=max(2,R*.05);g.beginPath();g.arc(cx,cy,R*1.09,PI*.62,PI*2.38);g.stroke();g.fillStyle=WOODd;g.fillRect(cx-R*.03,cy+R*1.08,R*.06,R*.25);return P}
+function path(P,pts){g.beginPath();let pen=false;for(const q of pts){const p=P(q[0],q[1]);if(p.z>=0){pen?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);pen=true}else pen=false}g.stroke()}
+function plane(x,y,s,a,c){g.save();g.translate(x,y);g.rotate(a);g.fillStyle=c;g.beginPath();[[0,-1],[.16,-.6],[.16,-.1],[1,.15],[1,.32],[.16,.18],[.12,.7],[.42,.86],[.42,1],[-.42,1],[-.42,.86],[-.12,.7],[-.16,.18],[-1,.32],[-1,.15],[-.16,-.1],[-.16,-.6]].forEach(([u,v],i)=>i?g.lineTo(u*s,v*s):g.moveTo(u*s,v*s));g.closePath();g.fill();g.restore()}
+/* ---------- the workshop behind ---------- */
+const RR=Array.from({length:300},()=>[random(),random(),random(),random()]);
+function mini(cx,cy,r,rot){const P=proj(cx,cy,r,rot,.35);g.fillStyle='#86b8b1';g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();g.fillStyle=LAND;const s=r*.11;for(const q of LANDC){const p=P(q[0],q[1]);if(p.z>.05)g.fillRect(p.x-s/2,p.y-s/2,s,s)}g.strokeStyle=BRASS;g.lineWidth=max(1,r*.08);g.beginPath();g.arc(cx,cy,r*1.12,PI*.65,PI*2.35);g.stroke();g.fillStyle=WOODd;g.fillRect(cx-r*.08,cy+r*1.1,r*.16,r*.35)}
+function bg(t){let q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#f2e7cf');q.addColorStop(1,'#e4d2ac');g.fillStyle=q;g.fillRect(0,0,w,h);
+ g.fillStyle='#c9b48a';g.globalAlpha=.18;for(let i=0;i<160;i++){const r=RR[i];g.fillRect(r[0]*w,r[1]*h,2+r[2]*2,2+r[2]*2)}
+ const mx=w*.03+sin(t*.05)*w*.02,my=h*.2,mw=w*.94,mh=h*.5;g.globalAlpha=.5;g.fillStyle='#efe0bd';g.fillRect(mx,my,mw,mh);g.globalAlpha=.35;g.strokeStyle='#8a6a3a';g.lineWidth=1;g.strokeRect(mx,my,mw,mh);for(let k=1;k<12;k++){g.beginPath();g.moveTo(mx+mw*k/12,my);g.lineTo(mx+mw*k/12,my+mh);g.stroke()}for(let k=1;k<6;k++){g.beginPath();g.moveTo(mx,my+mh*k/6);g.lineTo(mx+mw,my+mh*k/6);g.stroke()}
+ g.globalAlpha=.3;g.fillStyle='#b07a3a';for(const p of LANDC)g.fillRect(mx+(p[1]+180)/360*mw-2,my+(90-p[0])/180*mh-2,4,4);g.globalAlpha=1;
+ const sy=h*.06;g.fillStyle='#7a4e2a';g.fillRect(0,sy,w,h*.014);for(let i=0;i<9;i++){const x=w*(.07+i*.11),r=RR[i+200];if(i%2===0){const rr=h*.019*(.8+r[0]*.4);mini(x,sy-rr*1.6,rr,t*(10+r[1]*25)*(r[2]>.5?1:-1))}else{for(let b=0;b<4;b++){g.fillStyle=['#9a3a28','#2f5f6a','#b08a3a','#5a3a6a'][(b+i)%4];const bh=h*(.035+RR[i*4+b+220][0]*.015);g.fillRect(x-w*.02+b*w*.011,sy-bh,w*.009,bh)}}}
+ for(let i=0;i<9;i++){const x=w*(.5+i*.05),sw=sin(t*1.1+i*.9)*.12,gw=w*.012,gh=h*.06;g.save();g.translate(x,sy+h*.014);g.rotate(sw);g.fillStyle=i%2?'#86b8b1':'#d9b277';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(gw,gh*.5,0,gh);g.quadraticCurveTo(-gw,gh*.5,0,0);g.fill();g.restore()}
+ const by=h*.92;g.fillStyle='#9a6a3e';g.fillRect(0,by,w,h-by);g.strokeStyle='rgba(70,40,15,.3)';for(let k=0;k<4;k++){g.beginPath();for(let x=0;x<=w;x+=20){const y=by+h*.015+k*h*.014+sin(x*.01+k*2)*3;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ const ox=w*.06,oy=by-h*.02,orr=h*.04;[[.5,.6,'#2f5f9a'],[.8,.35,RED],[1.15,.2,'#5a8a4a']].forEach(([rr,sp,c],k)=>{const a=t*sp+k*2;g.strokeStyle='rgba(201,154,58,.5)';g.lineWidth=1;g.beginPath();g.ellipse(ox,oy,orr*rr,orr*rr*.3,0,0,TAU);g.stroke();g.fillStyle=c;g.beginPath();g.arc(ox+cos(a)*orr*rr,oy+sin(a)*orr*rr*.3,orr*.09,0,TAU);g.fill()});g.fillStyle=GOLD;g.beginPath();g.arc(ox,oy,orr*.16,0,TAU);g.fill();
+ for(let i=0;i<60;i++){const r=RR[i+100],x=((r[0]+t*.004*(r[2]+.3))%1)*w,y=((r[1]+t*.006*(r[3]+.2))%1)*h;g.globalAlpha=.25+.35*abs(sin(t*.7+i));g.fillStyle='#fff8e0';g.beginPath();g.arc(x,y,1+r[2]*1.6,0,TAU);g.fill()}g.globalAlpha=1;
+ if(wide){q=g.createLinearGradient(0,0,w*.5,0);q.addColorStop(0,'rgba(239,228,204,.75)');q.addColorStop(1,'rgba(239,228,204,0)');g.fillStyle=q;g.fillRect(0,0,w*.5,h)}}
+function label(s,x,y,fz,bgc,fg,al='left'){g.font=`700 ${fz}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';const tw=g.measureText(s).width;const x0=al==='left'?x:al==='right'?x-tw-12:x-tw/2-6;g.fillStyle=bgc;g.fillRect(x0,y-fz*.7,tw+12,fz*1.4);g.fillStyle=fg;g.textAlign='left';g.fillText(s,x0+6,y+fz*.04)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);bg(T);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.1;ah=h*.8}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P0=pos[i],col=i?TEAL:RED,full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   g.fillStyle='rgba(248,240,220,.85)';g.fillRect(x0,y0,W,H);g.strokeStyle='rgba(42,29,18,.08)';g.lineWidth=1;for(let x=x0;x<x0+W;x+=18){g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+H);g.stroke()}for(let y=y0;y<y0+H;y+=18){g.beginPath();g.moveTo(x0,y);g.lineTo(x0+W,y);g.stroke()}
+   const R=min(H*.4,W*.4),cx=x0+W*.5,cy=y0+H*.5,rot=-8+sin(T*.2+i)*4,P=globe(cx,cy,R,rot,.3);
+   /* the route, painted up to the aircraft; eight pins */const k=floor(P0*10);g.save();g.setLineDash([4,4]);g.strokeStyle='rgba(42,29,18,.5)';g.lineWidth=1.5;path(P,ROUTE);g.restore();g.strokeStyle=col;g.lineWidth=max(3,R*.05);g.lineCap='round';path(P,ROUTE.slice(0,k+1));g.lineCap='butt';
+   for(let j=0;j<=N;j++){const p=P(...ROUTE[j*10]);const done=j<=floor(tgt+.001);g.fillStyle=INK;g.beginPath();g.arc(p.x,p.y,max(3,R*.05),0,TAU);g.fill();g.fillStyle=done?GOLD:'#f8f0dc';g.beginPath();g.arc(p.x,p.y,max(2,R*.032),0,TAU);g.fill()}
+   const ia=min(N*10-1,floor(P0*10)),fr=P0*10-ia,pA=P(...ROUTE[ia]),pB=P(...ROUTE[ia+1]);let px=mix(pA.x,pB.x,fr),py=mix(pA.y,pB.y,fr),ang=atan2(pB.x-pA.x,-(pB.y-pA.y));
+   if(bad){const o=sin(age*PI/1.6);px+=o*R*.25;py+=o*R*.15;ang+=o*1.2}
+   plane(px+3,py+4,max(12,R*.16),ang,'rgba(42,29,18,.25)');plane(px,py,max(12,R*.16),ang,full?GOLD:col);
+   const pa=P(...ROUTE[0]),pb=P(...ROUTE[N*10]),ls=max(12,min(17,H*.07));label('A',pa.x-ls*.5,pa.y+ls*1.3,ls,INK,'#fff');label('B',pb.x-ls*.5,pb.y+ls*1.3,ls,INK,'#fff');
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);label('OFF COURSE',x0+W/2,y0+H*.86,max(15,H*.08),RED,'#fff','center');g.globalAlpha=1}
+   if(full)label('ARRIVED AT B',x0+W/2,y0+H*.86,max(15,H*.08),INK,GOLD,'center');
+   g.restore();g.strokeStyle=act?col:'rgba(42,29,18,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const lab=(n===2?t.name:'Your flight').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' LEGS';
+   label(lab,x0+6,y0+6+ls*.7,ls,act?col:INK,'#fff');label(r2,x0+W-6,y0+6+ls*.7,ls,INK,GOLD,'right')});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

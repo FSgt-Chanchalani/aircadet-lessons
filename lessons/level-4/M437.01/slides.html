@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M437.01 Define Air Navigation Terms</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M437.01, define air navigation terms. A globe maker's workshop: a hand-painted globe turns on its brass stand as meridians of longitude and parallels of latitude draw themselves, a degree is cut into minutes and seconds on a brass scale, a cadet climbs a ladder and swings for the memory trick, a pin finds Trenton at 44°07' N 77°32' W, the Earth turns under the Sun for time and longitude, clocks show UTC and local mean time, time zone bands, a great circle cuts the globe in half, aircraft race a great circle and a rhumb line, a brass compass rose, true heading and bearing, and a Douglas protractor on the worksheet.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a patient navigation instructor at a globe maker's bench: calm, exact, a little proud of the craft, always pointing at the globe.
+   IDEA: air navigation terms made with the tools of a globe maker's workshop. A hand-painted globe turns on its brass stand while meridians and parallels draw themselves; a brass scale cuts one degree into minutes and seconds; a cadet climbs a ladder and rides a swing for the memory trick; a chart grid and a pin find Trenton; the Earth turns under the Sun for time and longitude; clocks for UTC and local mean time; time zone bands; a globe split by a glass plane for the great circle; aircraft fly a great circle and a rhumb line; a brass compass rose, true heading, bearing and a Douglas protractor on the worksheet.
+   PICTURE: behind it a workshop that never stops: a faded wall map drifting, little globes spinning on a shelf, painted gores swaying on a drying line, a pendulum clock, an orrery turning on the bench, dust in the window light.
+   COLOUR and TYPE: warm parchment and walnut, sea-glass ocean, ochre land, brass, vermilion for key words and the prime meridian, teal labels. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a parchment wash, the globe and charts right; on a phone the picture sits on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#efe4cc;--ink:#2a1d12;--inkdk:#fbf3e0;--acc:#b4361b;--accdk:#ffb08a;--lab:#1d6b6e;--labdk:#8fd3cf}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M437.01 · 60 min</p><h1 class="lt">Define Air Navigation Terms</h1><p class="big">Lines, time and <b>direction</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Define Air Navigation Terms.</p><p>By the end of this lesson you will be expected to define air navigation terms.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>A firm foundation</h2><p class="big">Every <b>flight plan</b> starts here</p></div><aside class="say" hidden><p>Defining air navigation terms gives you a firm foundation in navigation before you learn more advanced material.</p><p>Knowing these terms is essential for future aviation training and for instructional duties at the squadron.</p></aside></section>
+<section class="slide" data-id="mer" data-steps="3"><div class="col"><p class="k">Longitude and latitude · 25 min</p><h2>Meridians of longitude</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Half circles, <b>pole to pole</b></li>
+<li class="big" data-s="2"><b>0°</b>: Greenwich</li>
+<li class="big" data-s="3"><b>180°</b>: date line</li></ul></div><aside class="say" hidden><p>Use a large globe. Meridians of longitude: semicircles joining the true, or geographic, poles of the Earth.</p><p>Longitude is measured from 0 to 180 degrees east and west of the prime meridian. The prime meridian passes through Greenwich, England, and is numbered zero degrees.</p><p>The meridian on the opposite side of the Earth is the 180th, called the international date line: the time changes a day.</p></aside></section>
+<section class="slide" data-id="dms" data-steps="2"><div class="col"><p class="k">Longitude and latitude</p><h2>Degrees, minutes, seconds</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">1° = <b>60 minutes</b> (′)</li>
+<li class="big" data-s="2">1′ = <b>60 seconds</b> (″)</li></ul><p class="s">Not time: parts of a degree</p></div><aside class="say" hidden><p>Longitude is measured in degrees, minutes and seconds. There are 60 minutes in a degree</p><p>and 60 seconds in a minute. Here, minutes and seconds are not measurements of time. They are divisions of a degree, the way a metre is divided into 100 cm and each centimetre into 10 mm.</p></aside></section>
+<section class="slide" data-id="lat" data-steps="3"><div class="col"><p class="k">Longitude and latitude</p><h2>Parallels of latitude</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Equator</b>: 0°</li>
+<li class="big" data-s="2">Circles <b>parallel</b> to it</li>
+<li class="big" data-s="3">Up to <b>90°</b> N and S</li></ul></div><aside class="say" hidden><p>The equator: an imaginary line on the surface of the Earth equidistant from the poles. It is numbered zero degrees.</p><p>Parallels of latitude: circles on the Earth's surface that lie parallel to the equator.</p><p>Latitude is measured from 0 to 90 degrees north and south of the equator. Like longitude, it is measured in degrees, minutes and seconds.</p></aside></section>
+<section class="slide" data-id="mnem" data-steps="2"><div class="col"><p class="k">Longitude and latitude</p><h2>Remember it</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Lat is <b>flat</b>: a ladder, N and S</li>
+<li class="big" data-s="2">Longitude is <b>long</b>: a swing, E and W</li></ul></div><aside class="say" hidden><p>Remember the difference with a memory trick. Lat is flat (or fat). Latitude is like climbing up a ladder, because it is north and south.</p><p>Longitude is long. Longitude is like swinging across, because it is east and west.</p></aside></section>
+<section class="slide" data-id="coord" data-steps="2"><div class="col"><p class="k">Longitude and latitude</p><h2>Geographical co-ordinates</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Where the lines <b>cross</b></li>
+<li class="big" data-s="2">Lines every <b>30′</b>; marks 1′, 5′, 10′</li></ul></div><aside class="say" hidden><p>Geographical co-ordinates: the intersection of lines of latitude and longitude. They mark the position of places, such as cities, towns and airports, on a chart.</p><p>On a chart, black lines show latitude and longitude every 30 minutes. Small marks show 1 minute, with slightly larger marks for 5 and 10 minutes. Hand out Attachment A. Cadets find the 1, 5 and 10 minute marks on a local VFR Navigation Chart (VNC).</p></aside></section>
+<section class="slide" data-id="trenton" data-steps="2"><div class="col"><p class="k">Longitude and latitude</p><h2>Trenton, Ontario</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Latitude</b> first: 44°07′ N</li>
+<li class="big" data-s="2"><b>Longitude</b> second: 77°32′ W</li></ul></div><aside class="say" hidden><p>Co-ordinates give latitude first, in degrees north or south of the equator. The military airport at Trenton, Ontario is at 44 degrees 07 minutes north,</p><p>and longitude second, in degrees east or west of the prime meridian: 77 degrees 32 minutes west. The grid around this airport is on Attachment A. Then pick a major airport near you and have cadets find its co-ordinates on a local VNC.</p></aside></section>
+<section class="slide" data-id="time" data-steps="3"><div class="col"><p class="k">Time and longitude</p><h2>The Earth turns</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">24 h = <b>360°</b></li>
+<li class="big" data-s="2">1 h = <b>15°</b></li>
+<li class="big" data-s="3">1° = <b>4 minutes</b></li></ul></div><aside class="say" hidden><p>The Earth turns, so the Sun seems to travel around it. A mean solar day is divided into 24 hours, and in that day the Sun is taken to pass through all 360 degrees of longitude. So time can be given as longitude, and longitude as time.</p><p>1 hour equals 15 degrees of longitude; 1 minute of time equals 15 minutes of longitude; 1 second equals 15 seconds of longitude.</p><p>1 degree of longitude equals 4 minutes of time; 1 minute of longitude equals 4 seconds; 1 second of longitude equals one fifteenth of a second.</p></aside></section>
+<section class="slide" data-id="utc" data-steps="3"><div class="col"><p class="k">Time and longitude</p><h2>LMT and UTC</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>UTC</b> (Zulu): LMT at 0°</li>
+<li class="big" data-s="2">East is <b>ahead</b> of UTC</li>
+<li class="big" data-s="3">West is <b>behind</b> UTC</li></ul></div><aside class="say" hidden><p>Local mean time (LMT): the mean time on any particular meridian. Co-ordinated universal time (UTC): an atomically measured global standard time, calculated from midnight on the zero meridian. It is also called Zulu (Z) time. UTC replaced Greenwich mean time (GMT) in December 1985. UTC is the LMT for the prime meridian.</p><p>The LMT of any place east of the prime meridian is ahead of UTC. 1200 hours LMT in Cairo is 1000Z.</p><p>The LMT of any place west of the prime meridian is behind UTC. 1200 hours LMT in Halifax is 1600Z. In Canada, add hours to LMT to find UTC. Tell cadets how many hours to add where you live.</p></aside></section>
+<section class="slide" data-id="zones" data-steps="3"><div class="col"><p class="k">Time and longitude</p><h2>Time zones</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>24 zones</b>, 15° wide</li>
+<li class="big" data-s="2">West: <b>back</b> 1 h. East: <b>ahead</b> 1 h</li>
+<li class="big" data-s="3">Newfoundland: <b>½ hour</b></li></ul></div><aside class="say" hidden><p>Use the globe to show the time zones. The world is divided into 24 time zones, each 15 degrees of longitude, one hour, wide.</p><p>Travelling west into a new zone, turn the time back one hour. Travelling east, turn it ahead one hour.</p><p>One exception: Newfoundland Standard Time is half an hour ahead of Atlantic Standard Time. Part of our heritage: Sir Sandford Fleming, a Canadian railway planner and engineer, outlined a plan for worldwide standard time in the late 1870s. In 1884, delegates from 27 nations met in Washington, D.C. for the Meridian Conference and agreed on a system much like the one we use now.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Meridians of longitude?</span><div class="ans" data-s="1"><span>Semicircles joining the <b>poles</b></span></div></li>
+<li><span class="q">Latitude is measured?</span><div class="ans" data-s="2"><span><b>0–90°</b> N and S of the equator</span></div></li>
+<li><span class="q">LMT in Canada to UTC?</span><div class="ans" data-s="3"><span><b>Add</b> the right number of hours</span></div></li></ol></div><aside class="say" hidden><p>Q1. What are meridians of longitude? Semicircles joining the true, or geographic, poles of the Earth.</p><p>Q2. How are parallels of latitude measured? From 0 to 90 degrees north and south of the equator.</p><p>Q3. What must be done to LMT in Canada to convert it to UTC? The appropriate number of hours must be added.</p></aside></section>
+<section class="slide" data-id="gc" data-steps="2"><div class="col"><p class="k">Great circles and rhumb lines · 10 min</p><h2>Great circle</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Through the <b>centre</b>: two equal halves</li>
+<li class="big" data-s="2"><b>Equator</b> is one</li></ul></div><aside class="say" hidden><p>Show Figures B-1 and B-2. Great circle: a circle on the surface of a sphere that passes through the centre of the sphere, cutting it into two equal parts.</p><p>The equator is a great circle. The meridians of longitude are semi-great circles: they run from pole to pole and do not go all the way around the Earth.</p></aside></section>
+<section class="slide" data-id="short" data-steps="2"><div class="col"><p class="k">Great circles and rhumb lines</p><h2>The shortest way</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">The <b>shorter arc</b> of a great circle</li>
+<li class="big" data-s="2">The heading must <b>change</b></li></ul></div><aside class="say" hidden><p>Only one great circle can be drawn through two places that are not exactly opposite each other. The shortest distance between them is the shorter arc of that great circle. So most long-distance flights fly great circle routes.</p><p>A great circle does not cross each meridian at the same angle, so the heading must be changed often to stay on a great circle route.</p></aside></section>
+<section class="slide" data-id="rhumb" data-steps="2"><div class="col"><p class="k">Great circles and rhumb lines</p><h2>Rhumb line</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Crosses every meridian at the <b>same angle</b></li>
+<li class="big" data-s="2">All <b>parallels</b> are rhumb lines</li></ul></div><aside class="say" hidden><p>Show Figures B-3 and B-4. Rhumb line: a curved line on the surface of the Earth, cutting all the meridians it meets at the same angle.</p><p>All parallels of latitude are rhumb lines. The meridians and the equator are rhumb lines as well as great circles.</p></aside></section>
+<section class="slide" data-id="compare" data-steps="2"><div class="col"><p class="k">Great circles and rhumb lines</p><h2>Which route?</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Great circle: <b>shorter</b></li>
+<li class="big" data-s="2">Rhumb line: <b>constant heading</b></li></ul></div><aside class="say" hidden><p>Show Figures B-5 and B-6. When two places are not on the equator or on the same meridian, the rhumb line between them is not the shortest distance.</p><p>The advantage of the rhumb line route is that the direction is constant, so a navigator can follow a constant heading.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">A great circle?</span><div class="ans" data-s="1"><span>Through the <b>centre</b>, two equal parts</span></div></li>
+<li><span class="q">A rhumb line?</span><div class="ans" data-s="2"><span>Cuts every meridian at the <b>same angle</b></span></div></li>
+<li><span class="q">Why fly a rhumb line?</span><div class="ans" data-s="3"><span>A <b>constant heading</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is a great circle? A circle on the surface of a sphere that passes through the centre of the sphere, cutting it into two equal parts.</p><p>Q2. What is a rhumb line? A curved line on the surface of the Earth, cutting all the meridians it meets at the same angle.</p><p>Q3. What is the advantage of following a rhumb line route? The direction is constant, allowing a navigator to follow a constant heading.</p></aside></section>
+<section class="slide" data-id="dir" data-steps="4"><div class="col"><p class="k">Headings and bearings · 5 min</p><h2>Direction</h2><p class="big">Degrees <b>clockwise</b> from north</p><p class="s">North 0° or 360° · East 90° · South 180° · West 270°</p></div><aside class="say" hidden><p>Direction is measured in degrees clockwise from north. North is zero degrees, or 360 degrees.</p><p>East is 90 degrees.</p><p>South is 180 degrees.</p><p>West is 270 degrees.</p></aside></section>
+<section class="slide" data-id="hdg" data-steps="2"><div class="col"><p class="k">Headings and bearings</p><h2>True heading</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">From the <b>meridian</b> below</li>
+<li class="big" data-s="2">To where the <b>nose</b> points</li></ul></div><aside class="say" hidden><p>Show Figure B-7. True heading: the angle between the meridian of longitude over which an airplane is flying</p><p>and the line showing the direction the airplane's nose is pointing, measured clockwise from the meridian.</p></aside></section>
+<section class="slide" data-id="brg" data-steps="2"><div class="col"><p class="k">Headings and bearings</p><h2>Bearing</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">From your <b>meridian</b> to the object</li>
+<li class="big" data-s="2">Found with a <b>compass</b></li></ul></div><aside class="say" hidden><p>Show Figure B-8. The direction of any point from an observer is found by measuring the bearing. Bearing: the angle between the meridian of longitude passing through the observer and the great circle that joins the observer to the object, measured clockwise from the meridian.</p><p>Headings and bearings are found using a compass.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">How is direction measured?</span><div class="ans" data-s="1"><span>Degrees <b>clockwise</b> from north</span></div></li>
+<li><span class="q">True heading?</span><div class="ans" data-s="2"><span>Meridian to the <b>nose</b>, clockwise</span></div></li>
+<li><span class="q">Bearing?</span><div class="ans" data-s="3"><span>Observer's meridian to the <b>object</b>, clockwise</span></div></li></ol></div><aside class="say" hidden><p>Q1. How is direction measured? In degrees clockwise from north.</p><p>Q2. Define true heading. The angle between the meridian of longitude over which an airplane is flying and the line showing the direction the airplane's nose is pointing, measured clockwise from the meridian.</p><p>Q3. Define bearing. The angle between the meridian of longitude passing through the observer and the great circle that joins the observer to the object, measured clockwise from the meridian.</p></aside></section>
+<section class="slide" data-id="act" data-steps="4"><div class="col"><p class="k">Activity · 10 min</p><h2>Take headings and bearings</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">An object is <b>magnetic north</b></li>
+<li class="big" data-s="2">Section 1: <b>headings</b></li>
+<li class="big" data-s="3">A new object is <b>true north</b></li>
+<li class="big" data-s="4">Section 2: <b>bearing</b> of the tower</li></ul></div><aside class="say" hidden><p>Give each cadet a Douglas protractor, a pen or pencil and a Headings and Bearings Worksheet (Attachment C). Choose an object in the room to stand for magnetic north.</p><p>Cadets take the magnetic heading of each aircraft in Section 1 of the worksheet. Review and correct the answers.</p><p>Choose a different object in the room to stand for true north.</p><p>Cadets take the bearing of the tower from each aircraft in Section 2. Review and correct the answers. Taking part in the activity confirms this teaching point.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#1c1830,#ffb08a,#8fd3cf" data-qs="note"><ul class="fin-sum"><li><b>Longitude</b> runs pole to pole; <b>latitude</b> runs parallel to the equator.</li><li>1 hour = <b>15°</b>; the shortest way is a <b>great circle</b>.</li><li>Headings and bearings: degrees <b>clockwise</b> from north.</li></ul><p class="fin-close">Future aviation training and instructional duties need these air navigation terms.</p><p class="fin-note">End of lesson: 15 degrees in an hour, the shorter great circle arc, and the compass.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,tan,abs,min,max,floor,atan2,atan,hypot,exp,log,sqrt,acos,round}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const D=PI/180;
+const INK='#2a1d12',ACC='#b4361b',TEAL='#1d6b6e',BRASS='#c99a3a',BRASSd='#7a5618',GOLD='#e8b830',LAND='#c98a3e',PAPER='#f8f0dc',CREAM='#efe2c4',WOOD='#8a5a32',WOODd='#5a3a1e',BLUE='#2f5f9a',SEA='#a9d3cf',WHITE='#ffffff';
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+const tag=(s,x,y,c=INK,p=1,z=2.3)=>{if(p<=0)return;al(clamp(p*1.6));pill(s,x,y,{bg:c,z});al(1)};
+const word=(s,x,y,z,c=INK,p=1)=>{al(clamp(p*1.6));txt(s,x,y,z,c);al(1)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+/* ---------- the globe maker's land: rough continents as lon,lat outlines, filled with painted dots ---------- */
+const CONT=[[-168,66,-140,70,-95,72,-80,62,-62,58,-55,48,-70,42,-81,30,-82,25,-97,26,-97,18,-87,15,-80,8,-92,15,-105,20,-117,32,-124,40,-124,48,-135,58,-150,60,-165,60],
+ [-50,60,-20,70,-25,82,-60,82,-70,76],[-80,10,-60,10,-35,-6,-40,-22,-58,-38,-68,-55,-75,-45,-71,-18,-81,-4],
+ [-10,36,-10,44,-5,48,5,52,10,58,5,62,20,70,40,68,60,70,80,74,110,76,140,72,170,68,180,66,160,58,140,52,130,42,122,30,110,20,105,10,100,14,90,22,78,8,72,20,58,24,50,30,35,30,28,36,20,40,12,44,2,40],
+ [-17,15,-10,30,-5,36,10,37,30,31,33,28,43,12,51,11,40,-15,35,-25,20,-35,12,-18,9,4,-8,5,-17,10],[114,-22,130,-12,142,-11,153,-27,146,-39,135,-34,115,-34],[45,-12,50,-16,48,-25,44,-22]];
+function pip(x,y,p){let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],yi=p[i+1],xj=p[j],yj=p[j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+const LANDF=[],LANDC=[];for(let la=-57;la<=82;la+=3)for(let lo=-180;lo<180;lo+=3){if(CONT.some(p=>pip(lo,la,p))){LANDF.push([la,lo]);if(la%6===0&&lo%6===0)LANDC.push([la,lo])}}
+/* orthographic projection: rot = longitude at the centre, tilt = north pole tipped toward us */
+function proj(cx,cy,R,rot,tilt){const ct=cos(tilt),st=sin(tilt);return(la,lo)=>{const a=la*D,l=(lo-rot)*D,x=cos(a)*sin(l),y=sin(a),z=cos(a)*cos(l);return{x:cx+R*x,y:cy-R*(y*ct-z*st),z:y*st+z*ct}}}
+const mpts=(lo,a=-90,b=90)=>{const r=[];for(let la=a;la<=b+.01;la+=3)r.push([la,lo]);return r};
+const ppts=(la,a=-180,b=180)=>{const r=[];for(let lo=a;lo<=b+.01;lo+=3)r.push([la,lo]);return r};
+function gl(P,pts,col,lw,back,prog=1){const G=g();const n=max(2,floor(pts.length*clamp(prog)));G.strokeStyle=col;G.lineWidth=lw;G.lineCap='round';G.lineJoin='round';
+ const run=front=>{G.beginPath();let pen=false;for(let i=0;i<n;i++){const p=P(pts[i][0],pts[i][1]);if((p.z>=0)===front){pen?G.lineTo(p.x,p.y):G.moveTo(p.x,p.y);pen=true}else pen=false}G.stroke()};
+ if(back){G.save();G.setLineDash([lw*1.5,lw*1.5]);G.globalAlpha*=.3;run(false);G.restore()}run(true);G.lineCap='butt'}
+function globe(cx,cy,R,rot,tilt,o={}){const P=proj(cx,cy,R,rot,tilt),G=g(),A=G.globalAlpha;
+ if(o.shadow!==0){G.globalAlpha=A*.22;ell('#3a2614',cx,cy+R*1.12,R*.85,R*.11);G.globalAlpha=A}
+ G.fillStyle=rg(cx-R*.35,cy-R*.4,R*1.5,o.o1||'#cfe8e0',o.o2||'#7fb3ad',o.o3||'#3f7276');G.beginPath();G.arc(cx,cy,R,0,TAU);G.fill();
+ if(o.land!==0){G.fillStyle=o.lc||LAND;const L=o.coarse?LANDC:LANDF,s=R*(o.coarse?.1:.058);for(const q of L){const p=P(q[0],q[1]);if(p.z>.03){G.globalAlpha=A*(.5+.5*p.z);G.fillRect(p.x-s/2,p.y-s/2,s,s)}}G.globalAlpha=A}
+ if(o.grid!==0){const c='rgba(42,29,18,.32)',lw=max(.15,R*.011);for(let lo=-180;lo<180;lo+=o.mer||30)gl(P,mpts(lo),c,lw);for(let la=-60;la<=60;la+=o.par||30)gl(P,ppts(la),c,lw)}
+ G.fillStyle=rg(cx-R*.35,cy-R*.4,R*1.35,'rgba(255,252,235,.28)','rgba(255,255,255,0)','rgba(30,15,0,.32)');G.beginPath();G.arc(cx,cy,R,0,TAU);G.fill();
+ G.strokeStyle=INK;G.lineWidth=max(.2,R*.018);G.beginPath();G.arc(cx,cy,R,0,TAU);G.stroke();return P}
+function stand(cx,cy,R,front){const G=g();G.lineCap='round';if(!front){line(WOODd,R*.06,cx,cy+R*1.08,cx,cy+R*1.38);ell(WOOD,cx,cy+R*1.45,R*.55,R*.1);ell(WOODd,cx,cy+R*1.49,R*.55,R*.07)}
+ else{G.strokeStyle=BRASS;G.lineWidth=R*.055;G.beginPath();G.arc(cx,cy,R*1.09,PI*.62,PI*2.38);G.stroke();G.strokeStyle=BRASSd;G.lineWidth=R*.012;for(let i=0;i<36;i++){const a=PI*.62+i*(PI*1.76)/35;G.beginPath();G.moveTo(cx+cos(a)*R*1.065,cy+sin(a)*R*1.065);G.lineTo(cx+cos(a)*R*1.115,cy+sin(a)*R*1.115);G.stroke()}dot(BRASSd,cx,cy-R*1.09,R*.04)}G.lineCap='butt'}
+const v3=(la,lo)=>[cos(la*D)*cos(lo*D),cos(la*D)*sin(lo*D),sin(la*D)],ll=v=>[atan2(v[2],hypot(v[0],v[1]))/D,atan2(v[1],v[0])/D];
+function gcPts(a,b,n=60){const A=v3(...a),B=v3(...b),om=acos(clamp(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1));return Array.from({length:n+1},(_,i)=>{const t=i/n,s1=sin((1-t)*om)/sin(om),s2=sin(t*om)/sin(om);return ll([A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2])})}
+const merc=la=>log(tan(PI/4+la*D/2)),imerc=y=>(2*atan(exp(y))-PI/2)/D;
+function rhPts(a,b,n=60){const y0=merc(a[0]),y1=merc(b[0]);return Array.from({length:n+1},(_,i)=>{const t=i/n;return[imerc(mix(y0,y1,t)),mix(a[1],b[1],t)]})}
+const brg=(p,q)=>{const f1=p[0]*D,f2=q[0]*D,dl=(q[1]-p[1])*D;return(atan2(sin(dl)*cos(f2),cos(f1)*sin(f2)-sin(f1)*cos(f2)*cos(dl))/D+360)%360};
+const d3=n=>String(round(n)%360).padStart(3,'0')+'°';
+/* a little aircraft seen from above, nose along angle a (radians, 0 = up the page) */
+function plane(x,y,s,a,c=INK,c2=WHITE){const G=g();G.save();G.translate(x,y);G.rotate(a);fp(c,[0,-s,s*.16,-s*.6,s*.16,-s*.1,s,s*.15,s,s*.32,s*.16,s*.18,s*.12,s*.7,s*.42,s*.86,s*.42,s,-s*.42,s,-s*.42,s*.86,-s*.12,s*.7,-s*.16,s*.18,-s,s*.32,-s,s*.15,-s*.16,-s*.1,-s*.16,-s*.6]);dot(c2,0,-s*.55,s*.09);G.restore()}
+function arc(cx,cy,r,a0,a1,c,lw){const G=g();G.strokeStyle=c;G.lineWidth=lw;G.beginPath();G.arc(cx,cy,r,a0,a1);G.stroke()}
+function arrowL(x1,y1,x2,y2,c,lw=.5){line(c,lw,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1),k=lw*3.2;fp(c,[x2,y2,x2-cos(a-.45)*k,y2-sin(a-.45)*k,x2-cos(a+.45)*k,y2-sin(a+.45)*k])}
+function chart(x,y,w,h,seed=0){/* a VFR chart patch: cream paper, green lowland tint, lakes, roads */box('#f3ecd2',x,y,w,h);al(.55);box('#d9e6c0',x,y+h*.35,w,h*.65);al(1);const G=g();G.save();G.beginPath();G.rect(x,y,w,h);G.clip();
+ for(let i=0;i<6;i++){const R=W.R[i+seed*7];al(.35);ell('#c4d7a8',x+R[0]*w,y+h*.4+R[1]*h*.5,4+R[2]*7,2+R[3]*4);al(1)}
+ for(let i=0;i<3;i++){const R=W.R[i+40+seed*5];{const G2=g();G2.strokeStyle='rgba(190,110,90,.45)';G2.lineWidth=.3;G2.beginPath();G2.moveTo(x,y+h*(.2+R[0]*.7));G2.bezierCurveTo(x+w*.3,y+R[1]*h,x+w*.6,y+R[2]*h,x+w,y+h*(.2+R[3]*.7));G2.stroke()}}G.restore();frame('rgba(42,29,18,.5)',.4,x,y,w,h)}
+function clock(x,y,r,hh,mm,c=INK,face=PAPER){dot(c,x,y,r*1.08);dot(face,x,y,r);for(let i=0;i<12;i++){const a=i*PI/6;line(c,r*(i%3?.04:.09),x+sin(a)*r*.8,y-cos(a)*r*.8,x+sin(a)*r*.92,y-cos(a)*r*.92)}
+ const ah=((hh%12)+mm/60)*PI/6,am=mm*PI/30;const G=g();G.lineCap='round';line(c,r*.11,x,y,x+sin(ah)*r*.5,y-cos(ah)*r*.5);line(c,r*.07,x,y,x+sin(am)*r*.76,y-cos(am)*r*.76);const as=W.T*TAU/6;line(ACC,r*.03,x,y,x+sin(as)*r*.8,y-cos(as)*r*.8);G.lineCap='butt';dot(c,x,y,r*.08)}
+function douglas(x,y,s,a,p=1){/* a square Douglas protractor: clear plastic, grid lines, degree marks round the edge */const G=g();G.save();G.translate(x,y);G.rotate(a);al(.32*p);box('#e8f4ff',-s,-s,s*2,s*2);al(.8*p);frame('#2d4a6a',.3,-s,-s,s*2,s*2);
+ for(let i=-4;i<=4;i++){line('rgba(45,74,106,.45)',.12,-s,i*s/4.5,s,i*s/4.5);line('rgba(45,74,106,.45)',.12,i*s/4.5,-s,i*s/4.5,s)}
+ for(let d=0;d<360;d+=5){const r=d*D,ux=sin(r),uy=-cos(r),m=max(abs(ux),abs(uy)),ex=ux/m*s,ey=uy/m*s,k=d%10?.05:.1;line('#2d4a6a',.15,ex,ey,ex*(1-k),ey*(1-k))}
+ dot('#2d4a6a',0,0,.5);line(ACC,.25,0,-s,0,-s*.75);al(1);G.restore()}
+/* ---------- the busy workshop behind every slide (drawn once per frame, in screen pixels) ---------- */
+let bgT=-1,night=0;const NS=document.querySelectorAll('section.slide').length;
+const MOTE=Array.from({length:70},(_,i)=>W.R[i+100]);
+function mini(G,cx,cy,r,rot){const P=proj(cx,cy,r,rot,.35);G.fillStyle=rg(cx-r*.3,cy-r*.3,r*1.4,'#d6ece5','#86b8b1','#47797c');G.beginPath();G.arc(cx,cy,r,0,TAU);G.fill();G.fillStyle=LAND;const s=r*.11;for(const q of LANDC){const p=P(q[0],q[1]);if(p.z>.05)G.fillRect(p.x-s/2,p.y-s/2,s,s)}G.strokeStyle=BRASS;G.lineWidth=max(1,r*.08);G.beginPath();G.arc(cx,cy,r*1.12,PI*.65,PI*2.35);G.stroke();G.fillStyle=WOODd;G.fillRect(cx-r*.08,cy+r*1.1,r*.16,r*.35);G.fillRect(cx-r*.5,cy+r*1.42,r,r*.15)}
+function drawBG(){if(bgT===W.T)return;bgT=W.T;const G=g(),dp=G.canvas.width/innerWidth,w=innerWidth,h=innerHeight,t=W.T;G.save();G.setTransform(dp,0,0,dp,0,0);G.globalAlpha=1;G.setLineDash([]);
+ const nt=(window.Deck&&Deck.i===NS-1)?1:0;night+=(nt-night)*.04;const N=night,C=(a,b)=>W.css(W.mixc(W.rgb(a),W.rgb(b),N));const u=max(.7,min(w,h*1.7)/1100);
+ G.fillStyle=W.lg(0,0,0,h,C('#f2e7cf','#26213a'),C('#e4d2ac','#17142a'));G.fillRect(0,0,w,h);
+ G.fillStyle=C('#c9b48a','#3a3456');for(let i=0;i<160;i++){const q=W.R[i+200];G.globalAlpha=.18;G.fillRect(q[0]*w,q[1]*h*.8,1.5+q[2]*2,1.5+q[2]*2)}G.globalAlpha=1;
+ /* far: a faded wall map that drifts slowly */
+ const mx=w*.03+sin(t*.05)*w*.02,my=h*.2,mw=w*.96,mh=h*.5;G.globalAlpha=.5;G.fillStyle=C('#efe0bd','#2d2846');G.fillRect(mx,my,mw,mh);G.globalAlpha=.35;G.strokeStyle=C('#8a6a3a','#6a6090');G.lineWidth=1;G.strokeRect(mx,my,mw,mh);
+ for(let k=1;k<12;k++){G.beginPath();G.moveTo(mx+mw*k/12,my);G.lineTo(mx+mw*k/12,my+mh);G.stroke()}for(let k=1;k<6;k++){G.beginPath();G.moveTo(mx,my+mh*k/6);G.lineTo(mx+mw,my+mh*k/6);G.stroke()}
+ G.globalAlpha=.3;G.fillStyle=C('#b07a3a','#7a70a8');for(const q of LANDC){G.fillRect(mx+(q[1]+180)/360*mw-2,my+(90-q[0])/180*mh-2,4,4)}
+ G.globalAlpha=.45;G.strokeStyle=C('#b4361b','#ffb08a');G.setLineDash([6,6]);G.lineDashOffset=-t*20;G.beginPath();for(let k=0;k<=40;k++){const x=mx+mw*(.2+k/40*.55),y=my+mh*(.38-sin(k/40*PI)*.16);k?G.lineTo(x,y):G.moveTo(x,y)}G.stroke();G.setLineDash([]);G.globalAlpha=1;
+ /* a window of light with dust drifting through it */
+ G.globalAlpha=.18*(1-N);G.fillStyle='#fff6d8';G.beginPath();G.moveTo(w*.05,0);G.lineTo(w*.25,0);G.lineTo(w*.6,h);G.lineTo(w*.32,h);G.fill();G.globalAlpha=1;
+ /* the drying line of painted gores */
+ const ly=h*.075;
+ for(let i=0;i<9;i++){const x=w*(.5+i*.05),yy=ly,sw=sin(t*1.1+i*.9)*.12,gw=w*.012,gh=h*.06;G.save();G.translate(x,yy);G.rotate(sw);G.fillStyle=i%2?C('#86b8b1','#4a6a7a'):C('#d9b277','#6a5a7a');G.beginPath();G.moveTo(0,0);G.quadraticCurveTo(gw,gh*.5,0,gh);G.quadraticCurveTo(-gw,gh*.5,0,0);G.fill();G.strokeStyle='rgba(42,29,18,.3)';G.beginPath();G.moveTo(0,0);G.lineTo(0,gh);G.stroke();G.fillStyle=C('#c99a3a','#c9a85a');G.fillRect(-1.5,-2,3,4);G.restore()}
+ /* the shelf of small globes and books */
+ const sy=h*.06;G.fillStyle=C('#7a4e2a','#2e2840');G.fillRect(0,sy,w,h*.014);G.fillStyle='rgba(0,0,0,.12)';G.fillRect(0,sy+h*.014,w,h*.008);
+ for(let i=0;i<9;i++){const x=w*(.07+i*.11),q=W.R[i+300];if(i%2===0){const r=h*.019*(.8+q[0]*.4);mini(G,x,sy-r*1.6,r,t*(10+q[1]*25)*(q[2]>.5?1:-1))}else{for(let b=0;b<4;b++){G.fillStyle=C(['#9a3a28','#2f5f6a','#b08a3a','#5a3a6a'][(b+i)%4],['#5a3a50','#3a4a6a','#6a5a40','#4a3a60'][(b+i)%4]);const bh=h*(.035+W.R[i*4+b+320][0]*.015);G.fillRect(x-w*.02+b*w*.011,sy-bh,w*.009,bh)}}}
+ /* a pendulum clock on the wall */
+ const cx=w*.47,cy=h*.27,cr=h*.032;if(W.wide){G.fillStyle=C('#6a4224','#2e2840');G.fillRect(cx-cr*1.3,cy-cr*1.3,cr*2.6,cr*5.4);G.fillStyle=C('#f8f0dc','#c8c0e0');G.beginPath();G.arc(cx,cy,cr,0,TAU);G.fill();const sa=t*TAU/60,ma=t*TAU/600;G.strokeStyle=INK;G.lineWidth=1.5;G.beginPath();G.moveTo(cx,cy);G.lineTo(cx+sin(ma)*cr*.6,cy-cos(ma)*cr*.6);G.stroke();G.strokeStyle='#b4361b';G.lineWidth=1;G.beginPath();G.moveTo(cx,cy);G.lineTo(cx+sin(sa)*cr*.85,cy-cos(sa)*cr*.85);G.stroke();
+ const pa=sin(t*PI)*.35;G.strokeStyle=C('#c99a3a','#c9a85a');G.lineWidth=1.5;G.beginPath();G.moveTo(cx,cy+cr*1.1);G.lineTo(cx+sin(pa)*cr*2.6,cy+cr*1.1+cos(pa)*cr*2.6);G.stroke();G.fillStyle=C('#c99a3a','#c9a85a');G.beginPath();G.arc(cx+sin(pa)*cr*2.6,cy+cr*1.1+cos(pa)*cr*2.6,cr*.35,0,TAU);G.fill();}
+ /* near: the workbench with wood grain, an orrery and paint pots */
+ const by=h*.9;G.fillStyle=C('#9a6a3e','#2a2236');G.fillRect(0,by,w,h-by);G.fillStyle=C('#b88454','#3a3050');G.fillRect(0,by,w,h*.01);G.strokeStyle=C('rgba(70,40,15,.3)','rgba(0,0,0,.3)');G.lineWidth=1;for(let k=0;k<6;k++){G.beginPath();for(let x=0;x<=w;x+=20){const y=by+h*.02+k*h*.014+sin(x*.01+k*2)*3;x?G.lineTo(x,y):G.moveTo(x,y)}G.stroke()}
+ const ox=w*.62,oy=by-h*.02,orr=h*.045;G.fillStyle=C('#c99a3a','#c9a85a');G.fillRect(ox-1.5,oy-orr*.2,3,orr*.4);G.beginPath();G.arc(ox,oy-orr*.3,orr*.16,0,TAU);G.fillStyle=C('#e8b830','#ffd27a');G.fill();
+ [[.5,.6,'#2f5f9a'],[.8,.35,'#b4361b'],[1.15,.2,'#5a8a4a']].forEach(([rr,sp,c],k)=>{const a=t*sp+k*2;G.strokeStyle='rgba(201,154,58,.5)';G.lineWidth=1;G.beginPath();G.ellipse(ox,oy-orr*.3,orr*rr,orr*rr*.3,0,0,TAU);G.stroke();G.fillStyle=c;G.beginPath();G.arc(ox+cos(a)*orr*rr,oy-orr*.3+sin(a)*orr*rr*.3,orr*.08,0,TAU);G.fill()});
+ for(let k=0;k<3;k++){const px=w*(.36+k*.045);G.fillStyle=C('#d8cdb4','#4a4260');G.fillRect(px,by-h*.03,w*.025,h*.03);G.fillStyle=['#2f5f9a','#c98a3e','#b4361b'][k];G.fillRect(px+2,by-h*.03,w*.025-4,h*.006)}
+ G.strokeStyle=C('#5a3a1e','#8a80b0');G.lineWidth=2;const bx=w*.45+sin(t*.8)*w*.01;G.beginPath();G.moveTo(bx,by-h*.05);G.lineTo(bx+w*.01,by-h*.005);G.stroke();
+ /* dust motes (stars through the window at night) */
+ for(let i=0;i<MOTE.length;i++){const q=MOTE[i],x=((q[0]+t*.004*(q[2]+.3))%1)*w*.8,y=((q[1]+t*.006*(q[3]+.2))%1)*h;G.globalAlpha=(.25+.35*abs(sin(t*.7+i)))*(N>.5?.8:.9);G.fillStyle=N>.5?'#fff':'#fff8e0';G.beginPath();G.arc(x,y,1+q[2]*1.6,0,TAU);G.fill()}
+ G.globalAlpha=1;G.restore()}
+/* ---------- the scenes ---------- */
+const A=[44,-80],B=[42,28];/* two places for the route slides */
+const S={
+ title:{d(){const T=W.T,cx=12,cy=0,R=24,rot=-70+T*7;stand(cx,cy,R,0);
+  const o=a=>({x:cx+cos(a)*R*1.4,y:cy-4+sin(a)*R*.42});for(let k=0;k<60;k++){const a=k/60*TAU,p=o(a);if(sin(a)<0){al(.35);dot(ACC,p.x,p.y,.25)}}al(1);const pa=T*.45,pp=o(pa);if(sin(pa)<0)plane(pp.x,pp.y,2.4,atan2(cos(pa)*.42,-sin(pa)*1.4)+PI,INK);
+  globe(cx,cy,R,rot,.38);stand(cx,cy,R,1);for(let k=0;k<60;k++){const a=k/60*TAU,p=o(a);if(sin(a)>=0){al(.7);dot(ACC,p.x,p.y,.3)}}al(1);if(sin(pa)>=0)plane(pp.x,pp.y,3,atan2(cos(pa)*.42,-sin(pa)*1.4)+PI,INK)}},
+ why:{d(){/* the navigator's chart table: a route is pencilled between two airports */const T=W.T;chart(-16,-20,58,44,1);const G=g();
+  const a={x:-6,y:14},b={x:32,y:-10},k=sm(pr(2.5,.4));line('rgba(42,29,18,.35)',.2,-16,2,42,2);line('rgba(42,29,18,.35)',.2,13,-20,13,24);
+  [a,b].forEach(p=>{const c2='#a8318a';G.strokeStyle=c2;G.lineWidth=.5;G.beginPath();G.arc(p.x,p.y,2.6,0,TAU);G.stroke();line(c2,.6,p.x-1.6,p.y,p.x+1.6,p.y);line(c2,.6,p.x,p.y-1.6,p.x,p.y+1.6)});
+  line(INK,.6,a.x,a.y,mix(a.x,b.x,k),mix(a.y,b.y,k));const px=mix(a.x,b.x,k),py=mix(a.y,b.y,k);G.save();G.translate(px,py);G.rotate(-.6);box('#e8b830',-.6,-12,1.2,11);fp('#f3d9a8',[-.6,-1,.6,-1,0,0]);box('#d88080',-.6,-13.5,1.2,1.5);G.restore();
+  douglas(18+sin(T*.4)*1.5,4,9,-.15+sin(T*.3)*.06,pr(1,1.2));for(let i=0;i<4;i++){const q=(T*.12+i/4)%1;plane(mix(a.x,b.x,q),mix(a.y,b.y,q)-3,1.2,atan2(b.x-a.x,-(b.y-a.y)),'rgba(42,29,18,.25)')}}},
+ mer:{d(){const st=W.ST,T=W.T,cx=12,cy=0,R=25;let rot=-25+sin(T*.25)*8;if(st>=3)rot=mix(rot,155,sm(stp(2,.45)));stand(cx,cy,R,0);const P=globe(cx,cy,R,rot,.3,{grid:0});
+  const k1=st>=1?stp(0,.5):0;for(let lo=-180;lo<180;lo+=15)if(lo!==0&&lo!==-180)gl(P,mpts(lo),'rgba(42,29,18,.75)',.3,0,k1);
+  if(st>=2){gl(P,mpts(0),ACC,1,1,stp(1,.7));const p=P(51.5,0);if(p.z>.05){dot(ACC,p.x,p.y,.9);tag('0° GREENWICH',p.x,p.y-4.5,ACC,stp(1)*p.z)}}
+  if(st>=3){gl(P,mpts(180),TEAL,1,1,1);const p=P(20,180);if(p.z>.2)tag('180° DATE LINE',p.x,p.y,TEAL,stp(2,.8))}
+  stand(cx,cy,R,1);if(st>=1){const N=P(90,0);dot(ACC,N.x,N.y,.9);tag('NORTH POLE',cx,cy-R-6.5,INK,stp(0))}
+  if(st>=3){const k=sm(stp(2,.4));const fl=sin(clamp(k*PI));box(PAPER,32,18,10,8);box(ACC,32,18,10,2.2);word(k<.5?'MON':'TUE',37,23.4,2.4,INK,1);al(.3*fl);box(INK,32,18,10,8*fl);al(1)}}},
+ dms:{d(){/* one degree cut into 60 minutes, one minute into 60 seconds */const st=W.ST,T=W.T,x0=-16,x1=40,y1=-12,y2=12,G=g();
+  const bar=(y,lab0,lab1,n,k,c)=>{box(BRASS,x0-1,y-2.4,x1-x0+2,4.8);box('#e6c06a',x0-1,y-2.4,x1-x0+2,1.2);for(let i=0;i<=n;i++){if(i/n>k)break;const x=mix(x0,x1,i/n),L=i%10===0?2.2:i%5===0?1.5:.9;line(INK,.18,x,y+2.4,x,y+2.4-L)}word(lab0,x0,y-5,2.4,INK);word(lab1,x1,y-5,2.4,INK)};
+  bar(y1,'0°','1°',60,st>=1?stp(0,.5):0);if(st>=1){[10,20,30,40,50].forEach(m=>word(m+'′',mix(x0,x1,m/60),y1+5.4,1.9,TEAL,stp(0,.5)*2-m/60));tag('1° = 60′',12,y1-9,ACC,stp(0))}
+  const m0=mix(x0,x1,30/60),m1=mix(x0,x1,31/60);
+  if(st>=2){const k=sm(stp(1,.8));al(.28*k);fp(TEAL,[m0,y1+2.4,m1,y1+2.4,mix(m1,x1,k),y2-2.4,mix(m0,x0,k),y2-2.4]);al(1);bar(y2,'0″','60″',60,k);[15,30,45].forEach(s=>word(s+'″',mix(x0,x1,s/60),y2+5.4,1.9,TEAL,k));tag('1′ = 60″',12,y2+10,ACC,k)}
+  const q=(T*.08)%1;const px=mix(x0,x1,q);fp(ACC,[px,y1-2.8,px-1.2,y1-5,px+1.2,y1-5]);
+  /* like a metre stick: 100 cm, each 10 mm */const ms=sm(pr(1,.6));al(ms);box('#f1d27a',x0,24,x1-x0,3);for(let i=0;i<=100;i++){const x=mix(x0,x1,i/100);line(INK,.1,x,24,x,24+(i%10?.8:1.8))}word('LIKE A METRE: 100 cm',12,30,1.9,INK,ms);al(1)}},
+ lat:{d(){const st=W.ST,T=W.T,cx=12,cy=1,R=25,rot=-60+T*5;stand(cx,cy,R,0);const P=globe(cx,cy,R,rot,.22,{par:200});
+  if(st>=1){const k=stp(0,.6);gl(P,ppts(0),GOLD,1.2,1,k);const p=P(0,rot);tag('EQUATOR 0°',p.x,p.y+3.5,'#8a6420',k);const n=P(90,0);al(k*.8);arrowL(p.x+7,p.y-1,p.x+7,n.y+4,INK,.35);arrowL(p.x+7,p.y+1,p.x+7,cy+R-3,INK,.35);al(1)}
+  if(st>=2){[30,60,-30,-60].forEach((la,i)=>{const k=clamp(stp(1,.7)*2-i*.4);if(k<=0)return;gl(P,ppts(la),TEAL,.6,0,k);const p=P(la,rot-28);if(p.z>.2&&abs(la)<60)tag(abs(la)+'° '+(la>0?'N':'S'),p.x,p.y,TEAL,k,2)})}
+  if(st>=3){const k=stp(2);const n=P(90,0);dot(ACC,n.x,n.y,1);tag('90° N',cx,cy-R-6,ACC,k);tag('90° S',cx,cy+R+6.5,ACC,k)}stand(cx,cy,R,1)}},
+ mnem:{d(){/* climbing a ladder for latitude; swinging across for longitude */const st=W.ST,T=W.T,G=g();
+  const a1=st>=1?1:.3,a2=st>=2?1:.3;
+  al(a1);line(WOOD,.9,-14,-24,-14,26);line(WOOD,.9,-2,-24,-2,26);for(let i=0;i<9;i++){const y=-20+i*5.6;line(i===4?GOLD:WOODd,i===4?1:.7,-14,y,-2,y)}
+  word('N',-8,-28,2.6,ACC,a1);word('S',-8,30,2.6,ACC,a1);const cy=6-sin(T*.9)*13;person(-8,cy+4,9,{c:BLUE,arm:.9+sin(T*4)*.1,walk:T*4});if(st>=1)tag('LAT IS FLAT',-8,-33.5,ACC,stp(0));
+  al(a2);line(WOODd,1,18,26,26,-22);line(WOODd,1,38,26,30,-22);line(WOODd,1,24,-22,32,-22);const sw=sin(T*1.5)*.75,px=28+sin(sw)*24,py=-22+cos(sw)*24;line(INK,.3,28,-22,px,py);box(WOOD,px-3,py-.6,6,1.2);person(px,py-.4,7,{c:ACC,arm:1});
+  G.save();G.setLineDash([.8,.8]);G.strokeStyle='rgba(42,29,18,.4)';G.lineWidth=.3;G.beginPath();G.arc(28,-22,24,PI/2-.75,PI/2+.75);G.stroke();G.restore();word('W',8,14,2.6,ACC,a2);word('E',48,14,2.6,ACC,a2);al(1);if(st>=2)tag('LONGITUDE IS LONG',28,31,ACC,stp(1))}},
+ coord:{d(){/* a chart grid: co-ordinates are where the lines cross; minute marks along a line */const st=W.ST,T=W.T,G=g();chart(-18,-24,60,52,2);
+  const lx=[-4,28],ly=[-12,20];lx.forEach(x=>line(INK,.5,x,-24,x,28));ly.forEach(y=>line(INK,.5,-18,y,42,y));
+  for(let i=0;i<=30;i++){const x=mix(lx[0],lx[1],i/30),L=i%10===0?2.4:i%5===0?1.6:.9;line(INK,.2,x,ly[1],x,ly[1]-L)}
+  word('30′',12,ly[1]+3.5,2,INK,1);
+  if(st>=1){const k=sm(stp(0,.7)),X=lx[1],Y=ly[0];al(k);const r=2+((T*.8)%1)*5;G.strokeStyle=ACC;G.lineWidth=.4;G.globalAlpha*=1-((T*.8)%1);G.beginPath();G.arc(X,Y,r,0,TAU);G.stroke();al(k);const py=Y-12*(1-k);line(INK,.4,X,py,X,py-6);dot(ACC,X,py-6,1.8);dot('#fff',X-.5,py-6.5,.5);al(1);tag('LATITUDE',-11,ly[0]-3,TEAL,k,2);tag('LONGITUDE',X-1,10,TEAL,k,2)}
+  if(st>=2){const k=stp(1,.8);[[1,'1′'],[5,'5′'],[10,'10′']].forEach(([m,s],i)=>{const x=mix(lx[0],lx[1],m/30);al(k);line(ACC,.3,x,ly[1]+1,x+(i-1)*3,ly[1]+6);al(1);tag(s,x+(i-1)*6,ly[1]+8,ACC,k,2)});const q=(T*.15)%1,px=mix(lx[0],lx[1],q);G.save();G.translate(px,ly[1]-3);G.rotate(.5);box('#e8b830',-.5,-9,1,8);fp('#f3d9a8',[-.5,-1,.5,-1,0,0]);G.restore()}}},
+ trenton:{d(){/* Trenton, Ont.: latitude first, longitude second */const st=W.ST,T=W.T,G=g(),u=32/30;chart(-18,-26,60,52,3);
+  fp('#9fc8e0',[-18,-26,30,-26,26,-20,14,-17,4,-12,-6,-10,-18,-8]);fp('#9fc8e0',[4,-12,12,-6,20,-2,24,2,20,4,12,-3,2,-8]);for(let i=0;i<5;i++){const x=-14+i*9+sin(T+i)*1.5;line('rgba(255,255,255,.7)',.25,x,-21+i%2*3,x+3,-21+i%2*3)}
+  const yA=12,yB=-20,xA=20,xB=-12;line(INK,.4,-18,yA,42,yA);line(INK,.4,-18,yB,42,yB);line(INK,.4,xA,-26,xA,26);line(INK,.4,xB,-26,xB,26);
+  for(let i=1;i<30;i++){const y=yA-i*u,L=i%10===0?2:i%5===0?1.4:.8;line(INK,.15,xA,y,xA+L,y);const x=xA-i*u;line(INK,.15,x,yA,x,yA-L)}
+  word('44°00′',-12,yA+3,1.9,INK);word('44°30′',-12,yB-3,1.9,INK);word('78°00′',xB-6,22,1.9,INK);word('77°30′',xA+6,22,1.9,INK);
+  const X=xA-2*u,Y=yA-7*u;const G2=G;G2.strokeStyle='#a8318a';G2.lineWidth=.5;G2.beginPath();G2.arc(X,Y,2.4,0,TAU);G2.stroke();line('#a8318a',.6,X-1.5,Y,X+1.5,Y);line('#a8318a',.6,X,Y-1.5,X,Y+1.5);
+  const ca=T*.6;plane(X+cos(ca)*7,Y+sin(ca)*4.5,1.4,ca+PI,INK);
+  if(st>=1){const k=sm(stp(0,.6)),y=mix(yA,Y,k);line(ACC,.6,-18,y,X,y);tag('44°07′ N',-5,y-3.4,ACC,k)}
+  if(st>=2){const k=sm(stp(1,.6)),x=mix(xA,X,k);line(BLUE,.6,x,26,x,Y);tag('77°32′ W',x+1,17,BLUE,k);if(k>.95){dot(ACC,X,Y,1);tag('TRENTON',X+9,Y-5,INK,stp(1,.8)-1)}}}},
+ time:{d(){/* the Earth turns under the Sun: 24 hours for 360 degrees */const st=W.ST,T=W.T,G=g(),cx=6,cy=2,R=23,spin=-T*.18;
+  const sx=40,sy=2;for(let i=0;i<12;i++){const a=i*TAU/12+T*.2;line(GOLD,.5,sx+cos(a)*4.5,sy+sin(a)*4.5,sx+cos(a)*6.5,sy+sin(a)*6.5)}dot(GOLD,sx,sy,4);dot('#fff3b0',sx-1,sy-1,2);
+  for(let i=0;i<6;i++){const q=(T*.4+i/6)%1;al(.4*(1-q));line(GOLD,.3,sx-6-q*8,sy-12+i*5,sx-9-q*8,sy-12+i*5);al(1)}
+  dot('#4f8a88',cx,cy,R);G.fillStyle=LAND;for(const q of LANDF){if(q[0]<-5)continue;const r=R*(90-q[0])/95,a=q[1]*D+spin;G.fillRect(cx+cos(a)*r-.45,cy+sin(a)*r-.45,.9,.9)}
+  G.fillStyle='rgba(20,15,40,.42)';G.beginPath();G.arc(cx,cy,R,PI/2,PI*1.5);G.fill();
+  for(let i=0;i<24;i++){const a=i*TAU/24+spin;line('rgba(42,29,18,.35)',.15,cx,cy,cx+cos(a)*R,cy+sin(a)*R)}G.strokeStyle=INK;G.lineWidth=.4;G.beginPath();G.arc(cx,cy,R,0,TAU);G.stroke();dot(ACC,cx,cy,.8);
+  if(st>=1){const k=stp(0,.6);G.strokeStyle=BRASS;G.lineWidth=1.4;G.beginPath();G.arc(cx,cy,R+2,-PI/2,-PI/2+TAU*k);G.stroke();for(let i=0;i<24;i++){const a=-PI/2+i*TAU/24;if(i/24>k)break;line(BRASSd,.2,cx+cos(a)*(R+1.2),cy+sin(a)*(R+1.2),cx+cos(a)*(R+2.8),cy+sin(a)*(R+2.8))}tag('24 h = 360°',cx,cy-R-6.5,ACC,k)}
+  if(st>=2){const k=stp(1,.8),a0=spin-PI/2;al(.75*k);G.fillStyle=ACC;G.beginPath();G.moveTo(cx,cy);G.arc(cx,cy,R,a0,a0+TAU/24);G.fill();al(1);tag('1 h = 15°',cx-14,cy+R+4,ACC,k)}
+  if(st>=3){const k=stp(2,.8),a0=spin-PI/2+TAU/24+.3;al(k);G.fillStyle=GOLD;G.beginPath();G.moveTo(cx,cy);G.arc(cx,cy,R,a0,a0+D*1.5);G.fill();al(1);tag('1° = 4 MIN',cx+14,cy+R+4,'#8a6420',k)}}},
+ utc:{d(){/* clocks along a strip map: UTC at the prime meridian, east ahead, west behind */const st=W.ST,T=W.T,G=g(),x0=-18,x1=42,lx=lo=>mix(x0,x1,(lo+90)/150);
+  box('#8fbdc0',x0,-2,x1-x0,16);G.fillStyle=LAND;for(const q of LANDF){if(q[1]<-90||q[1]>60||q[0]<0||q[0]>68)continue;G.fillRect(lx(q[1])-.55,14-(q[0]/68)*16-.55,1.1,1.1)}frame(INK,.3,x0,-2,x1-x0,16);
+  const sp=((T*.06)%1),sxp=mix(x1+4,x0-4,sp);al(.25);box('#fff6c0',sxp-6,-2,12,16);al(1);dot(GOLD,sxp,-5,1.6);
+  const C=[['HALIFAX',-63.6,12,16,3,BLUE],['GREENWICH',0,12,12,1,ACC],['CAIRO',31.2,12,10,2,TEAL]];
+  C.forEach(([n,lo,lh,z,s,c])=>{const x=lo===0?lx(0)-1:lo>0?lx(lo)+4:lx(lo);line(lo===0?ACC:'rgba(42,29,18,.5)',lo===0?.7:.3,lx(lo),-2,lx(lo),14);dot(INK,lx(lo),14-(lo===0?51.5:lo>0?30:44.6)/68*16,.7);
+   const on=st>=s,k=on?stp(s-1,.7):0,cy=-14;al(on?1:.3);clock(x,cy,5.4,lo===0?z:lh,0,on?c:INK);word(n,x,cy-7.5,1.8,INK,1);al(1);
+   if(on){tag(lo===0?'UTC = LMT':lh+'00 LMT',x,20,lo===0?ACC:INK,k,1.9);tag(z+'00Z',x,25.5,c,k,1.9)}});
+  if(st>=1)tag('ZULU',lx(0)-1,31,ACC,stp(0),2);if(st>=2)tag('EAST: AHEAD',36,31,TEAL,stp(1),2);if(st>=3)tag('WEST: BEHIND',lx(-63.6),31,BLUE,stp(2),2)}},
+ zones:{d(){/* the world map in 24 bands, each 15 degrees */const st=W.ST,T=W.T,G=g(),x0=-20,x1=44,y0=-20,y1=12,lx=lo=>mix(x0,x1,(lo+180)/360),la2y=la=>mix(y1,y0,(la+60)/140);
+  box('#9fcacb',x0,y0,x1-x0,y1-y0);const k1=st>=1?stp(0,.5):0;for(let i=0;i<24;i++){if(i/24>k1*1.05)break;al(.35);box(i%2?'#f1e2b8':'#d8c08a',lx(-180+i*15),y0,(x1-x0)/24,y1-y0);al(1);if(i%3===0)word(((i-12)>0?'+':'')+(i-12),lx(-172.5+i*15),y0-2.4,1.7,INK,k1)}
+  G.fillStyle=LAND;for(const q of LANDF){if(q[0]<-60||q[0]>80)continue;G.fillRect(lx(q[1])-.4,la2y(q[0])-.4,.8,.8)}frame(INK,.3,x0,y0,x1-x0,y1-y0);
+  if(st>=1)tag('24 × 15°',12,y0-7,ACC,k1);
+  if(st>=2){const k=stp(1,.7),q=(T*.07)%1;const xa=mix(lx(-20),lx(-150),q),xb=mix(lx(20),lx(150),q);plane(xa,la2y(45),1.8,-PI/2,BLUE);plane(xb,la2y(-10),1.8,PI/2,ACC);tag('WEST −1 h',lx(-100),y1+4,BLUE,k,2);tag('EAST +1 h',lx(90),y1+4,ACC,k,2)}
+  if(st>=3){const k=stp(2,.7),x=lx(-55),y=la2y(48);G.strokeStyle=GOLD;G.lineWidth=.6;G.beginPath();G.arc(x,y,2+sin(T*3)*.4,0,TAU);G.stroke();tag('NEWFOUNDLAND +½ h',lx(-55),y-5.5,'#8a6420',k,2);
+   /* Sandford Fleming's railway: a train runs below the map */const tq=(T*.05)%1,tx=mix(x0,x1-10,tq);line(INK,.3,x0,26,x1,26);for(let i=0;i<30;i++)line(WOODd,.3,x0+i*2.2,25.4,x0+i*2.2,26.6);box(INK,tx+6,22,6,3.4);box(ACC,tx+11,20,1.2,2.5);box(BLUE,tx,22.6,5.5,2.8);dot(INK,tx+2,25.6,.8);dot(INK,tx+8,25.6,.8);dot(INK,tx+10.5,25.6,.8);for(let i=0;i<3;i++){const q=(T*.9+i/3)%1;al(.5*(1-q));dot('#fff',tx+11.6-q*4,19-q*5,.8+q*1.5);al(1)}tag('SANDFORD FLEMING',12,31,INK,k,1.9)}}},
+ chk1:{d(){/* a globe's paper gores laid flat on the bench, being painted */const st=W.ST,T=W.T,G=g(),N=12,gw=4.6,H=22,cx=12,cy=2;
+  for(let i=0;i<N;i++){const x=cx+(i-N/2+.5)*gw,clon=-165+i*30;G.fillStyle='#a8d0c8';G.beginPath();for(let k=0;k<=20;k++){const la=90-k*9;G.lineTo(x+gw/2*cos(la*D),cy-la/90*H)}for(let k=20;k>=0;k--){const la=90-k*9;G.lineTo(x-gw/2*cos(la*D),cy-la/90*H)}G.fill();G.strokeStyle='rgba(42,29,18,.5)';G.lineWidth=.15;G.stroke()}
+  G.fillStyle=LAND;const pz=((T*.07)%1)*N;for(const q of LANDC){const i=floor((q[1]+180)/30);if(i>pz)continue;const x=cx+(i-N/2+.5)*gw+(q[1]-(-165+i*30))/15*gw/2*cos(q[0]*D);G.fillRect(x-.5,cy-q[0]/90*H-.5,1,1)}
+  line('rgba(42,29,18,.5)',.2,cx-N*gw/2,cy,cx+N*gw/2,cy);const bx=cx+(pz-N/2)*gw,by=cy-10+sin(T*3)*6;G.save();G.translate(bx,by);G.rotate(.5);box(WOODd,-.5,-12,1,10);box(BRASS,-.6,-2,1.2,1.6);fp(INK,[-.7,-.4,.7,-.4,0,2]);G.restore();
+  ['MERIDIANS?','LATITUDE?','LMT TO UTC?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-28,-28,30][i],[ACC,TEAL,BLUE][i],stp(i))})}},
+ gc:{d(){/* a glass plane through the centre cuts the globe into two equal halves */const st=W.ST,T=W.T,G=g(),cx=12,cy=2,R=21,tilt=.42,rot=-30+T*4,ry=R*sin(tilt);
+  const gap=st>=2?(1-sm(stp(1,.7)))*6:st>=1?sm(stp(0,.6))*(6+sin(T*1.2)*.8):0;
+  const half=(top,dy)=>{G.save();G.translate(0,dy);G.beginPath();if(top){G.moveTo(cx-R,cy);G.ellipse(cx,cy,R,ry,0,PI,0,true);G.lineTo(cx+R,cy-R-2);G.lineTo(cx-R,cy-R-2)}else{G.moveTo(cx-R,cy);G.ellipse(cx,cy,R,ry,0,PI,0,true);G.lineTo(cx+R,cy+R+2);G.lineTo(cx-R,cy+R+2)}G.closePath();G.clip();const P=globe(cx,cy,R,rot,tilt,{shadow:0});G.restore();return P};
+  al(.2);ell('#3a2614',cx,cy+R*1.1+gap,R*.85,R*.11);al(1);
+  const P=half(false,gap);if(gap>.2){G.save();G.translate(0,gap);ell('#f4e6c4',cx,cy,R,ry);G.strokeStyle=INK;G.lineWidth=.3;G.beginPath();G.ellipse(cx,cy,R,ry,0,0,TAU);G.stroke();dot(ACC,cx,cy,1);G.restore()}
+  half(true,-gap);if(gap<=.2&&st<1){al(.3+.1*sin(T*2));ell('#dff3ff',cx,cy,R*1.5,ry*1.5);al(.6);G.strokeStyle=BLUE;G.lineWidth=.3;G.beginPath();G.ellipse(cx,cy,R*1.5,ry*1.5,0,0,TAU);G.stroke();al(1)}
+  if(st>=1&&gap>.2){tag('CENTRE',cx+8,cy+gap+2.4,ACC,stp(0));tag('TWO EQUAL HALVES',cx,cy+R+10,INK,stp(0))}
+  if(st>=2){const P2=proj(cx,cy,R,rot,tilt),k=stp(1,.6);gl(P2,ppts(0),GOLD,1.2,1,k);gl(P2,mpts(rot+20),TEAL,.8,0,k);const p=P2(0,rot);tag('EQUATOR',p.x,p.y+3.5,'#8a6420',k);const m=P2(45,rot+20);tag('MERIDIAN: SEMI-GREAT CIRCLE',cx,cy-R-6,TEAL,k,1.9)}}},
+ short:{d(){/* the shortest way between two places is the shorter arc of the great circle */const st=W.ST,T=W.T,cx=12,cy=2,R=25,rot=-26,tilt=.5;stand(cx,cy,R,0);const P=globe(cx,cy,R,rot,tilt);stand(cx,cy,R,1);
+  const pts=gcPts(A,B,80),pa=P(...A),pb=P(...B);
+  if(st>=1){const k=stp(0,.5);gl(P,pts,ACC,1,0,k);const q=(T*.1)%1,i=min(79,floor(q*80)),p=P(...pts[i]),p2=P(...pts[i+1]);if(k>=1){plane(p.x,p.y,2.4,atan2(p2.x-p.x,-(p2.y-p.y)),INK);
+   if(st>=2){const h=brg(pts[i],pts[i+1]);tag('HDG '+d3(h),p.x,p.y-5,INK,stp(1,.8),2)}}tag('SHORTER ARC',cx+2,cy-R-6,ACC,k)}
+  [[pa,'A'],[pb,'B']].forEach(([p,s])=>{dot(INK,p.x,p.y,1.4);dot(GOLD,p.x,p.y,.8);tag(s,p.x,p.y+4,INK,1,2)});
+  if(st>=2){const k=stp(1,.6);[0,20,40,60,79].forEach((i,j)=>{const p=P(...pts[i]),n=P(pts[i][0]+6,pts[i][1]);al(k*.8);line(TEAL,.35,p.x,p.y,n.x,n.y);al(1)});tag('HEADING CHANGES',cx,cy+R+8,TEAL,k)}}},
+ rhumb:{d(){/* close to the globe: a rhumb line crosses every meridian at the same angle */const st=W.ST,T=W.T,G=g(),cx=12,cy=36,R=46,rot=12+sin(T*.15)*6,tilt=.62;const P=globe(cx,cy,R,rot,tilt,{shadow:0,mer:20,par:200});
+  const a0=[-5,-75],path=[];for(let lo=-75;lo<=95;lo+=2){path.push([imerc(merc(a0[0])+(lo-a0[1])*D/tan(62*D)),lo])}
+  const k=st>=1?stp(0,.5):1;gl(P,path,ACC,1,0,k);
+  if(st>=1){for(let lo=-60;lo<=80;lo+=20){const i=path.findIndex(q=>q[1]>=lo);if(i<0||i/path.length>k)continue;const q=path[i],p=P(...q);if(p.z<.15)continue;const n=P(q[0]+5,q[1]),f=P(...path[min(path.length-1,i+2)]);const a1=atan2(n.y-p.y,n.x-p.x),a2=atan2(f.y-p.y,f.x-p.x);arc(p.x,p.y,4,min(a1,a2),max(a1,a2),GOLD,.8);dot(INK,p.x,p.y,.4)}tag('SAME ANGLE',cx-4,-26,ACC,stp(0))}
+  if(st>=2){const k2=stp(1,.6);[20,40,60].forEach(la=>gl(P,ppts(la),TEAL,.8,0,k2));const p=P(40,rot-30);if(p.z>.1)tag('PARALLEL',p.x,p.y,TEAL,k2,2)}
+  const i=floor(((T*.06)%1)*(path.length-2)),p=P(...path[i]),p2=P(...path[i+1]);if(p.z>.1)plane(p.x,p.y,2.6,atan2(p2.x-p.x,-(p2.y-p.y)),INK)}},
+ compare:{d(){/* on a Mercator chart the rhumb line is straight and the great circle bows toward the pole */const st=W.ST,T=W.T,G=g(),x0=-20,x1=44,y0=-24,y1=22,L0=-100,L1=50,lx=lo=>mix(x0,x1,(lo-L0)/(L1-L0)),Y0=merc(5),Y1=merc(72),ly=la=>mix(y1,y0,(merc(la)-Y0)/(Y1-Y0));
+  box('#bfdcd6',x0,y0,x1-x0,y1-y0);G.fillStyle=LAND;for(const q of LANDF){if(q[1]<L0||q[1]>L1||q[0]<5||q[0]>72)continue;G.fillRect(lx(q[1])-.6,ly(q[0])-.6,1.2,1.2)}
+  for(let lo=-90;lo<=40;lo+=15)line('rgba(42,29,18,.3)',.15,lx(lo),y0,lx(lo),y1);for(let la=10;la<=70;la+=10)line('rgba(42,29,18,.3)',.15,x0,ly(la),x1,ly(la));frame(INK,.4,x0,y0,x1-x0,y1-y0);
+  const gc=gcPts(A,B,80).map(q=>[lx(q[1]),ly(q[0])]),rh=[[lx(A[1]),ly(A[0])],[lx(B[1]),ly(B[0])]];
+  const len=a=>{let s=0;for(let i=1;i<a.length;i++)s+=hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);return s};
+  G.lineWidth=.9;G.strokeStyle=ACC;G.beginPath();gc.forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p));G.stroke();G.save();G.setLineDash([1.4,1]);G.strokeStyle=BLUE;G.beginPath();G.moveTo(...rh[0]);G.lineTo(...rh[1]);G.stroke();G.restore();
+  const q=(T*.09)%1.15,f=min(1,q);/* both leave together; the great circle aircraft arrives first */const ig=min(79,floor(f*1.12*80)),pg=gc[min(80,ig)],pg2=gc[min(80,ig+1)];plane(pg[0],pg[1],2,ig>=79?PI/2:atan2(pg2[0]-pg[0],-(pg2[1]-pg[1])),ACC);
+  const pr2=[mix(rh[0][0],rh[1][0],f),mix(rh[0][1],rh[1][1],f)],ra=atan2(rh[1][0]-rh[0][0],-(rh[1][1]-rh[0][1]));plane(pr2[0],pr2[1],2,ra,BLUE);
+  [[rh[0],'A'],[rh[1],'B']].forEach(([p,s])=>{dot(INK,p[0],p[1],1.3);tag(s,p[0],p[1]+4,INK,1,2)});
+  if(st>=1)tag('GREAT CIRCLE: SHORTER',lx(-25),y0-4,ACC,stp(0),2);if(st>=2)tag('RHUMB LINE: HDG '+d3(ra/D)+' ALL THE WAY',12,y1+5,BLUE,stp(1),2)}},
+ chk2:{d(){/* three small globes on the shelf, each with a route */const T=W.T;[[-6,'gc'],[30,'rh'],[12,'gc2']].forEach(([x,k],i)=>{const y=i===2?20:0,R=10;const P=globe(x,y-6,R,-30+T*(6+i*3),.4,{coarse:1,mer:45,par:45});if(k==='gc')gl(P,ppts(0),GOLD,.7,0,1);if(k==='rh')gl(P,ppts(30),TEAL,.7,0,1);if(k==='gc2'){gl(P,gcPts(A,B,40),ACC,.7,0,1)}});
+  ['GREAT CIRCLE?','RHUMB LINE?','WHY A RHUMB LINE?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-21,-21,34][i],[GOLD==='x'?INK:'#8a6420',TEAL,BLUE][i],stp(i))})}},
+ dir:{d(){/* a brass compass rose: degrees measured clockwise from north */const st=W.ST,T=W.T,G=g(),cx=12,cy=2,R=24;
+  dot(BRASSd,cx,cy,R+2);dot(BRASS,cx,cy,R+1);dot(PAPER,cx,cy,R-2);for(let d=0;d<360;d+=5){const a=d*D,L=d%30===0?3:d%10===0?2:1;line(INK,d%30?.15:.3,cx+sin(a)*(R-2),cy-cos(a)*(R-2),cx+sin(a)*(R-2-L),cy-cos(a)*(R-2-L))}
+  for(let i=0;i<8;i++){const a=i*PI/4,L=i%2?R*.45:R*.78,c=i%2?TEAL:INK;fp(c,[cx+sin(a)*L,cy-cos(a)*L,cx+sin(a+.25)*R*.16,cy-cos(a+.25)*R*.16,cx,cy]);fp(i%2?'#4a9a9a':'#5a4632',[cx+sin(a)*L,cy-cos(a)*L,cx+sin(a-.25)*R*.16,cy-cos(a-.25)*R*.16,cx,cy])}
+  ['N','E','S','W'].forEach((s,i)=>{const a=i*PI/2;word(s,cx+sin(a)*(R-8.5),cy-cos(a)*(R-8.5),2.6,i===0?ACC:INK)});
+  const tgt=st===0?0:[0,90,180,270][st-1],k=st?sm(stp(st-1,.6)):1,prev=st>1?[0,90,180,270][st-2]:0,ang=st?mix(st===1?0:prev,tgt,k):0;
+  if(st>=2){G.strokeStyle=ACC;G.lineWidth=1.1;G.beginPath();G.arc(cx,cy,R+4,-PI/2,-PI/2+ang*D);G.stroke();const e=-PI/2+ang*D;fp(ACC,[cx+cos(e)*(R+4),cy+sin(e)*(R+4),cx+cos(e-.08)*(R+2.2),cy+sin(e-.08)*(R+2.2),cx+cos(e-.08)*(R+5.8),cy+sin(e-.08)*(R+5.8)])}
+  const na=(st?ang:0)*D+sin(T*2.2)*.03;G.save();G.translate(cx,cy);G.rotate(na);fp(ACC,[0,-R*.85,1.4,0,-1.4,0]);fp(INK,[0,R*.5,1.4,0,-1.4,0]);G.restore();dot(BRASSd,cx,cy,1.4);
+  const L=[['0° / 360°',0],['090°',90],['180°',180],['270°',270]];L.forEach(([s,d],i)=>{if(st<=i)return;const a=d*D,x=cx+sin(a)*(R+10),y=cy-cos(a)*(R+8.5);tag(s,x,y,i===st-1?ACC:INK,stp(i),2.1)})}},
+ hdg:{d(){/* true heading: from the meridian below the aircraft to where its nose points, clockwise */const st=W.ST,T=W.T,G=g(),cx=12,cy=4,h=58+sin(T*.35)*14,a=h*D;G.save();G.beginPath();G.rect(-18,-26,60,54);G.clip();
+  const off=(T*3)%24;G.save();G.translate(cx,cy);G.rotate(0);const dx=-sin(a)*off,dy=cos(a)*off;chart(-30-24+dx%24,-40-24+dy%24,110,110,4);G.restore();G.restore();frame(INK,.4,-18,-26,60,54);
+  const mk=st>=1?1:.5;line(st>=1?TEAL:'rgba(42,29,18,.5)',st>=1?.8:.4,cx,28,cx,-26);if(st>=1){fp(TEAL,[cx,-26,cx-1.4,-22.5,cx+1.4,-22.5]);tag('MERIDIAN · TRUE N',cx,-21,TEAL,stp(0),2)}
+  if(st>=2){const k=stp(1,.6);al(k);line(ACC,.7,cx,cy,cx+sin(a)*24,cy-cos(a)*24);al(1);G.fillStyle='rgba(180,54,27,.18)';G.beginPath();G.moveTo(cx,cy);G.arc(cx,cy,12,-PI/2,-PI/2+a*k);G.fill();arc(cx,cy,12,-PI/2,-PI/2+a*k,ACC,.6);tag('TRUE HEADING '+d3(h),cx+sin(a/2)*20,cy-cos(a/2)*20-2,ACC,k,2.1)}
+  plane(cx,cy,5,a,'#f4f1ea',INK);G.strokeStyle=INK;G.lineWidth=.25;G.save();G.translate(cx,cy);G.rotate(a);G.restore();
+  al(.35);plane(cx+1.2,cy+2,5,a,'#3a2614',INK);al(1);plane(cx,cy,5,a,'#f4f1ea',BLUE)}},
+ brg:{d(){/* bearing: from the observer's meridian to the object, clockwise */const st=W.ST,T=W.T,G=g();chart(-18,-26,60,54,5);frame(INK,.4,-18,-26,60,54);
+  const ox=0+sin(T*.25)*3,oy=12+cos(T*.25)*2,tx=30,ty=-14,b=(atan2(tx-ox,-(ty-oy))/D+360)%360;
+  box('#6a6a6a',tx-2.2,ty-2.2,4.4,4.4);box('#9adbe8',tx-1.6,ty-1.6,3.2,3.2);dot('#4a4a4a',tx,ty,1);if(sin(T*4)>0){al(.6);dot('#ffd84a',tx,ty,2.6);al(1)}word('TOWER',tx,ty+5.5,1.9,INK);
+  line(TEAL,.7,ox,oy+12,ox,-26);fp(TEAL,[ox,-26,ox-1.4,-22.5,ox+1.4,-22.5]);
+  if(st>=1){const k=stp(0,.6),G2=G;G2.save();G2.setLineDash([1.2,.9]);line(ACC,.6,ox,oy,mix(ox,tx,k),mix(oy,ty,k));G2.restore();G.fillStyle='rgba(180,54,27,.18)';G.beginPath();G.moveTo(ox,oy);G.arc(ox,oy,10,-PI/2,-PI/2+b*D*k);G.fill();arc(ox,oy,10,-PI/2,-PI/2+b*D*k,ACC,.6);tag('BEARING '+d3(b),ox+14,oy+2,ACC,k,2.1)}
+  plane(ox,oy,4,(70+sin(T*.25)*10)*D,'#f4f1ea',BLUE);
+  if(st>=2){const k=stp(1,.6),cx=-8,cy=-14,r=6;al(k);dot(INK,cx,cy,r+1);dot('#f8f0dc',cx,cy,r);for(let d=0;d<360;d+=30){const a=d*D;line(INK,.2,cx+sin(a)*r*.8,cy-cos(a)*r*.8,cx+sin(a)*r,cy-cos(a)*r)}const na=sin(W.SE*3)*exp(-W.SE*.8)*1.2;G.save();G.translate(cx,cy);G.rotate(na);fp(ACC,[0,-r*.85,.9,0,-.9,0]);fp(INK,[0,r*.85,.9,0,-.9,0]);G.restore();al(1);tag('COMPASS',cx,cy+r+4,INK,k,2)}}},
+ chk3:{d(){/* a cockpit magnetic compass: the card turns behind the lubber line */const T=W.T,G=g(),cx=12,cy=0;box('#2a2a2e',cx-20,cy-14,40,28);box('#3a3a40',cx-18,cy-12,36,24);ell('#111',cx,cy,15,9);G.save();G.beginPath();G.ellipse(cx,cy,14,8.4,0,0,TAU);G.clip();box('#1a1a1a',cx-16,cy-10,32,20);
+  const hd=(T*9)%360;for(let d=0;d<360;d+=5){const x=cx+((d-hd+540)%360-180)*.35;if(abs(x-cx)>15)continue;line('#f4f1ea',d%10?.2:.35,x,cy-3,x,cy-3+(d%10?1.4:2.4));if(d%30===0)word(d%90===0?'NESW'[d/90]:String(d/10),x,cy+2.6,2.4,'#f4f1ea')}G.restore();line(ACC,.6,cx,cy-8,cx,cy+7);
+  ['DIRECTION?','TRUE HEADING?','BEARING?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-22,-22,22][i],[ACC,TEAL,BLUE][i],stp(i))})}},
+ act:{d(){/* the worksheet: a Douglas protractor finds headings, then bearings of the tower */const st=W.ST,T=W.T,G=g();
+  G.save();G.translate(12,4);G.rotate(-.05);box('#fbf7ec',-26,-28,52,54);frame('rgba(42,29,18,.4)',.3,-26,-28,52,54);for(let i=0;i<8;i++)line('rgba(42,29,18,.15)',.15,-22,-24+i*1.4,-6,-24+i*1.4);
+  const P=[[-12,-8,40],[10,-12,300],[-8,14,150]];const tw=[14,10];box('#555',tw[0]-1.6,tw[1]-1.6,3.2,3.2);box('#9adbe8',tw[0]-1,tw[1]-1,2,2);word('TOWER',tw[0],tw[1]+4.4,1.6,INK);
+  P.forEach(([x,y,h],i)=>plane(x,y,3,h*D,INK));
+  const nAng=st>=3?mix(0,-25,sm(stp(2,.6))):0;G.save();G.translate(-22,22);G.rotate(nAng*D);fp(st>=3?TEAL:ACC,[0,-8,1.4,-4.5,-1.4,-4.5]);line(st>=3?TEAL:ACC,.5,0,-5,0,2);G.restore();
+  G.restore();
+  if(st>=1){const k=stp(0,.6);tag(st>=3?'TRUE NORTH: A NEW OBJECT':'MAGNETIC NORTH: THE DOOR',12,-30,st>=3?TEAL:ACC,k,2)}
+  const tgt=st>=4?[-8+12,14+4]:st>=2?[-12+12,-8+4]:[34,22],k2=st>=2?sm(stp(st>=4?3:1,.5)):0;const px=mix(36,tgt[0],k2),py=mix(24,tgt[1],k2);
+  const rotP=st>=3?-.05-25*D:-.05;douglas(px,py,8,rotP,1);
+  if(st>=2&&st<4){const k=stp(1,.7);if(k>.6){line(ACC,.4,px,py,px+sin((40-3)*D)*9,py-cos((40-3)*D)*9);tag('HEADING 040°',px+10,py+10,ACC,(k-.6)*3,2)}}
+  if(st>=4){const k=stp(3,.7);if(k>.6){const dx=14-(-8),dy=10-14;line(ACC,.4,px,py,px+dx*.95,py+dy*.95);const b=(atan2(dx,-dy)/D+25+360)%360;tag('BEARING '+d3(b),px+4,py+10,ACC,(k-.6)*3,2)}}}},
+ end:{m:'night',d(){const T=W.T,cx=4,cy=-6,R=19;const o=a=>({x:cx+cos(a)*R*1.45,y:cy-2+sin(a)*R*.4});const pa=T*.45,pp=o(pa);for(let k=0;k<60;k++){const a=k/60*TAU,p=o(a);if(sin(a)<0){al(.4);dot(GOLD,p.x,p.y,.25)}}al(1);if(sin(pa)<0)plane(pp.x,pp.y,2,atan2(cos(pa)*.4,-sin(pa)*1.45)+PI,'#f4f1ea');
+  stand(cx,cy,R,0);globe(cx,cy,R,-70+T*7,.38,{o1:'#9fc8d0',o2:'#4f7a8a',o3:'#203a4a'});stand(cx,cy,R,1);for(let k=0;k<60;k++){const a=k/60*TAU,p=o(a);if(sin(a)>=0){al(.8);dot(GOLD,p.x,p.y,.3)}}al(1);if(sin(pa)>=0)plane(pp.x,pp.y,2.6,atan2(cos(pa)*.4,-sin(pa)*1.45)+PI,'#f4f1ea')}}
+};
+const FIT={title:[1.1,12,4],why:[1.05,12,2],mer:[1.05,12,2],dms:[1.05,12,4],lat:[1.05,12,2],mnem:[1,12,0],coord:[1,12,2],trenton:[1,12,0],time:[1.05,10,2],utc:[1.15,12,6],zones:[1,12,4],chk1:[1.05,12,2],gc:[1.05,12,4],short:[1.05,12,4],rhumb:[1.05,12,4],compare:[1,12,0],chk2:[1.05,12,4],dir:[1,12,2],hdg:[1,12,0],brg:[1,12,0],chk3:[1.1,12,0],act:[1,12,0],end:[1.05,8,0]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.05,12,4];S[k].m=S[k].m||'shop';S[k].d=function(){drawBG();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{shop:{sky:['#efe4cc','#efe4cc','#efe4cc'],hill:['#efe4cc','#efe4cc'],ground:['#efe4cc','#efe4cc'],deco:'#efe4cc'},night:{sky:['#1c1830','#1c1830','#1c1830'],hill:['#1c1830','#1c1830'],ground:['#1c1830','#1c1830'],deco:'#1c1830',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){const G=W.g;G.save();G.translate(x,y);G.scale(dir,1);G.rotate(.08*Math.sin(p*9));G.fillStyle='#fbf6ea';G.strokeStyle='#2a1d12';G.lineWidth=1.5;G.beginPath();G.moveTo(s*.32,0);G.lineTo(-s*.28,-s*.14);G.lineTo(-s*.16,0);G.lineTo(-s*.28,s*.1);G.closePath();G.fill();G.stroke();G.beginPath();G.moveTo(s*.32,0);G.lineTo(-s*.16,0);G.stroke();G.restore()}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
