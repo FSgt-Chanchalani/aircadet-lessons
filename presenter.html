@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presenter view</title>
 <style>
-:root{--bg:#000;--ink:#fff;--ink-2:#9a9a9a;--rule:#2a2a2a;--hot:#ff4d3d;--ok:#5fd38a;--font:"Helvetica Neue",Helvetica,Arial,"Roboto",system-ui,sans-serif}
+:root{--bg:#000;--ink:#fff;--ink-2:#9a9a9a;--rule:#2a2a2a;--hot:#ff4d3d;--ok:#5fd38a;--fast:#4da3ff;--font:"Helvetica Neue",Helvetica,Arial,"Roboto",system-ui,sans-serif}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font)}
 button,a.b{font:inherit;color:inherit;background:none;border:1px solid var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -19,7 +19,7 @@ header h1 small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);
 .clock{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .timer{display:flex;align-items:baseline;gap:10px}
 .timer b{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
-.timer b.ok,.paceh b.ok{color:var(--ok)}.timer b.late,.paceh b.late{color:var(--hot)}
+.timer b.ok,.paceh b.ok{color:var(--ok)}.timer b.late,.paceh b.late{color:var(--hot)}.timer b.fast,.paceh b.fast{color:var(--fast)}
 .paceh{display:flex;flex-direction:column;gap:3px;min-width:190px;margin-right:6px}
 .paceh b{font-size:20px!important;letter-spacing:-.01em!important}
 .paceh small{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -46,7 +46,7 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 .notes .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 6px;margin-left:8px;vertical-align:middle}
 .plan{color:var(--ink-2);font-size:13px;margin:0 0 12px}
 .pace{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 0 6px}
-.pace b{font-size:16px}.pace b.late{color:var(--hot)}.pace b.ok{color:var(--ok)}
+.pace b{font-size:16px}.pace b.late{color:var(--hot)}.pace b.ok{color:var(--ok)}.pace b.fast{color:var(--fast)}
 .track{position:relative;height:8px;background:#1d1d1d;margin:0 0 18px}
 .track span{position:absolute;top:0;bottom:0;background:#3a3a3a}
 .track span.cur{background:#777}
@@ -129,12 +129,12 @@ function timeline(){const n=DN.n;W=[];let host=-1;const lead=[];
   sl.forEach((k,j)=>{const d=x.minutes*wt[j]/tw,o=W[k-1];if(o){o.a=Math.min(o.a,c);o.b=Math.max(o.b,c+d)}else W[k-1]={a:c,b:c+d};c+=d});host=sl[sl.length-1]-1});
  for(let i=0;i<n;i++)if(!W[i])W[i]=i?{a:W[i-1].b,b:W[i-1].b}:{a:0,b:0};
  lead.forEach(x=>{x.host=0;W[0].a=0;(W[0].before=W[0].before||[]).push(x)});tick()}
-/* On time, ahead or behind, from where this slide should be in the plan. Green is fine, red is behind. */
+/* On time, ahead or behind, from where this slide should be in the plan. Green is on time, blue is too fast, red is behind. */
 function paceNow(e){const m=e/60;if(!t0&&!acc)return{s:'Not started',n:'Press Start when you begin',c:''};
  let w=W&&W[cur.i];if(!w){const x=partFor(cur.i+1);w=x?{a:x.a,b:x.b}:{a:0,b:total}}
  const last=DN&&cur.i>=DN.n-1;let s='On time',c='ok';
  if(last&&m>total+1){s=`Over time by ${Math.round(m-total)} min`;c='late'}
- else if(m>w.b+1){s=`Behind by ${Math.round(m-w.b)} min`;c='late'}else if(m<w.a-1)s=`Ahead by ${Math.round(w.a-m)} min`;
+ else if(m>w.b+1){s=`Behind by ${Math.round(m-w.b)} min`;c='late'}else if(m<w.a-1){s=`Too fast: ahead by ${Math.round(w.a-m)} min`;c='fast'}
  const left=w.b*60-e,what=w.extra?'this slide and the '+w.extra.map(x=>x.name.toLowerCase()).join(' and '):'this slide';
  let nt=left>=0?`${stopwatch(left)} left for ${what}`:`${stopwatch(-left)} over on ${what}`;if(last&&m<=total)nt=`${stopwatch(total*60-e)} left in the lesson`;
  return{s,n:nt+(t0?'':' · paused'),c}}
