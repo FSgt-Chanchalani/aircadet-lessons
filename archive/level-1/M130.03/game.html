@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.03 Review Game: Construct a Model Airplane</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M130.03, construct a model airplane. Each team drives a pair of scissors around the dashed outline of its own paper airplane on a green cutting mat: every right answer cuts the next stretch until the airplane lifts off the sheet, with a rub-the-glue challenge, matching, rapid fire and ordering rounds.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a relaxed craft-table helper: one job at a time, shows it, then lets you do it.
+   IDEA: the lesson's cutting mat. Each team has one big sheet of paper with an airplane drawn in dashes, and its own scissors.
+   PICTURE: a right answer snips the next stretch of the outline; a wrong one snags the paper and the last cut is taped back. Eight cuts and the airplane lifts off the sheet, coloured in. In the glue challenge players rub glue over a whole paper piece before time runs out.
+   COLOUR and TYPE: mat green, paper white, ink, hot pink, marker yellow and blue. Barlow 800 headings, monospace part codes.
+   LAYOUT: question and answers on paper strips on the left, the sheets on the right; on a phone they sit between them. */
+:root{--mat:#17695b;--pap:#fffdf6;--ink:#1d2b33;--mute:#4c5c63;--acc:#c9135e;--yel:#ffcf33;--line:#c6d0d0;--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mat);color:var(--ink);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{font-family:Barlow,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.box{background:var(--pap);outline:2px dashed #9fb0b4;outline-offset:-8px}
+.lab{font:700 13px/1 var(--mono);color:var(--mat);margin:0 0 10px}
+.go{background:var(--acc);color:#fff;padding:14px 28px;min-height:50px;font-weight:700}
+.go:hover{background:#a50e4c}
+.alt{border:2px solid var(--ink);padding:12px 22px;min-height:50px}.alt:hover{background:#eef3f0}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(640px,100%);padding:clamp(26px,3.6vw,42px)}
+#menu h1{font-size:clamp(28px,4.2vw,50px)}#menu p{margin:.6em 0 1.2em;color:var(--mute)}#menu .lab{color:var(--mat);margin:0 0 10px}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:2px solid var(--ink);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:12px;height:12px;border:2px solid var(--ink)}
+.seg input:checked+span{background:var(--yel)}.seg input:checked+span::before{background:var(--ink)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:2.6vw;top:4vh;width:min(42vw,660px);padding:22px 26px}
+#qb h2{font-size:clamp(22px,min(2.4vw,4.4vh),38px)}
+#qb .who{margin:10px 0 0;font:700 13px var(--mono);color:var(--acc)}
+#tm{height:7px;background:#dfe6e2;margin-top:12px}#tm b{display:block;height:100%;background:var(--acc);transform-origin:left}
+#pass{margin-top:12px;border:2px solid var(--ink);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef3f0}
+#opts,#task{position:absolute;left:2.6vw;width:min(42vw,660px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:8px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 66px;background:var(--pap);font-size:clamp(17px,min(1.6vw,2.9vh),24px)}
+.opt::before,#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;border-right:2px dashed #9fb0b4;font:700 17px var(--mono);background:var(--yel)}
+.opt:hover:not(:disabled){background:#fff3c4}
+.opt.ok{background:#d3f0d6}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background:#ffd3df}.opt.no::before{background:var(--acc);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:8px 12px 8px 54px;background:var(--pap);font-size:clamp(15px,min(1.35vw,2.5vh),20px)}
+#task .piece::before{width:42px;background:#dfe6e2}
+#task .piece.in{background:#fff3c4}#task .piece.in::before{background:var(--yel)}
+#task .check{margin-top:4px;justify-self:start;background:var(--acc);color:#fff;padding:12px 26px;min-height:48px;font-weight:700}#task .check:disabled{background:#dfe6e2;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:2.6vw;bottom:4vh;width:min(42vw,660px);padding:20px 26px;border-left:12px solid #2e7d3a}
+#fb.bad{border-left-color:var(--acc)}#fb h2{font-size:28px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(26px,3.6vw,42px)}#end h1{font-size:clamp(36px,5.4vw,62px)}#end h2{font-size:20px;margin:24px 0 10px}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,13em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;background:#dfe6e2}.res i b{display:block;height:100%;background:var(--acc)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--ink)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.glue{background:var(--pap);padding:12px;display:grid;gap:8px;justify-items:center}.glue p{margin:0;font:700 16px var(--mono)}.glue canvas{display:block;width:100%;max-width:460px;touch-action:none;cursor:crosshair}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.6vh;padding:16px 20px}#qb h2{padding-right:52px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2.4vh;gap:5px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2.4vh}.opt{min-height:52px}.glue canvas{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M130.03 · Review game</p>
+ <h1>Construct a Model Airplane</h1>
+ <p>An airplane is drawn in dashes on your sheet. A right answer <b>cuts the next stretch</b>. A wrong one tears the paper, and you have to tape it. Cut all the way around to free the airplane. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Pick up the scissors</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New sheet</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const MAT='#17695b',INK='#1d2b33',PAP='#fffdf6',PINK='#e0246f',YEL='#ffcf33',BLU='#2f9be6',ORA='#ff7a2f';
+const pick=(a,n)=>a.slice().sort(()=>random()-.5).slice(0,n);
+const sections=[
+ {name:'Get ready and cut',k:3,questions:[
+  ['Your friend wants to throw the finished model across the room. What do you say?',['It is too heavy to fly','It needs a bigger propeller','Throw it backwards'],'With the propeller and landing gear attached, this model is too heavy to fly.',0,'c1'],
+  ['Why do we build this model?',['To show the main parts of an airplane','To win a flying contest','To test an engine'],'The model shows the major components you learned in EO M130.02.',0,'c2'],
+  ['Cadets beside you are cutting too. What must you be careful about?',['Not mixing your pieces with theirs','Cutting faster than they do','Cutting two sheets at once'],'Be careful not to mix your pieces with others.',0,'c3'],
+  ['How many cadets share one glue stick?',['Two','Five','Ten'],'One glue stick for every two cadets. The markers are shared by everyone.',0,'c4'],
+  ['Which tools need care?',['Thumbtacks, scissors and glue','Only the scissors','None of them'],'Care should be taken when handling the thumbtacks, scissors, and glue.',0,'c5']]},
+ {name:'Fuselage and wings',k:4,questions:[
+  ['You start the fuselage. Which piece is the middle layer?',['1F','7R','8W'],'1F is the middle. The L and R pieces go on each side of it.',0,'f1'],
+  ['Where does the glue go when you add a smaller piece?',['All over the smaller piece','One dot in the middle','Only along one edge'],'The whole contacting surface of the smaller piece must be covered with glue.',0,'f2'],
+  ['Piece 8W is ready. What do you glue to the bottom of it?',['9M','11S','12P'],'9M goes under 8W. Then 10B goes under 9M.',0,'f3'],
+  ['How do you line up the wing layers?',['Along the centreline','By the wing tips only','Any way that fits'],'Make sure the wing parts are aligned along the centreline.',0,'f4'],
+  ['The wings are going on. Which edge faces the nose?',['The leading edge','The trailing edge','The wing tip'],'The leading edge is the front edge of the wing.',0,'f5'],
+  ['What do you do with the wing tabs before you add the wings?',['Fold them down and glue them','Cut them off','Colour them'],'Fold down the wing tabs, apply glue, then fasten the wings.',0,'f6']]},
+ {name:'Tail, propeller and gear',k:4,questions:[
+  ['You are holding piece 11S. What is it?',['The horizontal stabilizer','The propeller','The landing gear'],'11S is the horizontal stabilizer. It is glued to the tail tabs.',0,'t1'],
+  ['What holds the propeller on the nose?',['A thumbtack','A binder clip','Tape'],'Pierce the centre of 12P with the thumbtack, then push it into the fuselage.',0,'t2'],
+  ['Where do you clip the landing gear?',['Under the fuselage, below the wings','On the tail','On the wing tip'],'The binder clip goes on the bottom of the fuselage, underneath the wings.',0,'t3'],
+  ['What does landing gear do on a real airplane?',['Supports it and absorbs landing shock','Makes it turn left','Produces lift'],'It supports the aircraft on the ground and absorbs the shock of landing.',0,'t4'],
+  ['Point to the ailerons. Where is your finger?',['Trailing edge, near the wing tip','On the nose','On the tail'],'Ailerons are hinged to the trailing edge of each wing, close to the wing tip.',0,'t5'],
+  ['You move the rudder. What does the airplane do?',['Yaw: side to side','Roll','Stop'],'The rudder controls yaw, the side-to-side movement.',0,'t6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each thing to its job.',pairs:pick([['Thumbtack','Holds the propeller'],['Binder clip','Is the landing gear'],['Scissors','Cut out the pieces'],['Glue stick','Joins the layers'],['Markers','Colour the model']],4),why:'Each tool has one job in this build.'})}];
+sections[1].task=()=>({q:'Put the wing steps in order.',order:['Glue 9M under 8W','Glue 10B under 9M','Fold down the wing tabs','Glue the tabs, press the wings on'],why:'Build the layers first, then attach them.'});
+sections[2].task=()=>({q:'What do you attach first? Put them in order.',order:['Fuselage layers','Wings','Tail','Propeller','Landing gear'],why:'Fuselage, wings, tail, propeller, landing gear. Then colour.'});
+sections[2].rounds=[{type:'rapid',make:()=>({q:'Is it right? Go fast.',items:[['12P is the propeller',true],['The binder clip goes on the tail',false],['The rudder controls yaw',true],['The model is built to fly',false],['11S is part of the tail',true],['The trailing edge faces the nose',false],['Throw out the scraps at the end',true]],secs:25,why:''})}];
+/* real-time challenge: rub glue over the whole of piece 7R */
+const P7=[[70,24],[190,60],[330,92],[405,132],[380,190],[230,232],[24,236]],inP=(x,y)=>{let c=false;for(let i=0,j=P7.length-1;i<P7.length;j=i++){const[a,b]=P7[i],[d,e]=P7[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+sections[1].rounds=[{type:'custom',make:()=>{let tm;return{q:'Glue piece 7R! Rub to cover all of it. 15 seconds.',why:'The entire surface of the smaller piece must be covered with glue.',answer:'Rub until no white paper is left',stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const d=document.createElement('div');d.className='glue';const t=document.createElement('p'),c=document.createElement('canvas');c.width=430;c.height=260;c.setAttribute('aria-label','Paper piece 7R. Drag to cover it with glue.');d.append(t,c);box.replaceChildren(d);
+  const x=c.getContext('2d'),cells=[];for(let i=0;i<43;i++)for(let j=0;j<26;j++)if(inP(i*10+5,j*10+5))cells.push([i*10+5,j*10+5,0]);let left=15,fin=0,last=null,cov=0;const path=()=>{x.beginPath();P7.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+  x.fillStyle='#17695b';x.fillRect(0,0,430,260);path();x.fillStyle='#fff';x.fill();x.lineWidth=3;x.strokeStyle=INK;x.stroke();x.fillStyle=INK;x.font='700 26px monospace';x.fillText('7R',190,150);
+  const head=()=>{t.textContent=left+' s   '+floor(cov*100)+'% glued'};head();
+  const end=()=>{if(fin)return;fin=1;clearInterval(tm);done(cov>=.92,cov>=.92?1:cov*.8,floor(cov*100)+'% covered')};
+  const rub=e=>{if(fin)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*430/r.width,py=(e.clientY-r.top)*260/r.height,a=last||[px,py],B=24;x.save();path();x.clip();x.strokeStyle='#b48aea';x.lineWidth=B*2;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(px+.1,py);x.stroke();x.restore();path();x.stroke();x.fillStyle=INK;x.fillText('7R',190,150);
+   const L=hypot(px-a[0],py-a[1])||1;for(const q of cells){if(q[2])continue;const k=clamp(((q[0]-a[0])*(px-a[0])+(q[1]-a[1])*(py-a[1]))/(L*L));if(hypot(q[0]-mix(a[0],px,k),q[1]-mix(a[1],py,k))<B+3)q[2]=1}last=[px,py];cov=cells.filter(q=>q[2]).length/cells.length;head();if(cov>=.985)end()};
+  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}last=null;rub(e)};c.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')rub(e)};c.onpointerup=c.onpointercancel=()=>{last=null};
+  tm=setInterval(()=>{left--;head();if(left<=0)end()},1000)}}}}];
+window.ACL_SECTIONS=sections;
+let N=14;const STEP=100;let T=0,lt=0;const fx=[],pos=[0,0],free=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-50,taskPts:150,unit:n=>{const v=+min(N,max(0,n/STEP)).toFixed(1);return v+(v===1?' cut':' cuts')},scoreName:'Cuts',teamNames:['Pink scissors','Blue scissors'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=free[0]=free[1]=0}}});
+function fit(){document.documentElement.style.setProperty('--qh',document.getElementById('qb').offsetHeight+'px')}addEventListener('resize',fit);
+/* the airplane seen from above, nose up, from the template's own shapes: [across, along] */
+const HALF=[[0,293],[4,270],[8,232],[30,232],[138,219],[138,185],[12,170],[24,56],[333,16],[333,-53],[26,-53],[22,-100],[12,-148],[0,-159]];
+const OUT=[...HALF.map(p=>[-p[0],p[1]]),...HALF.slice(1,-1).reverse(),[0,293]];
+const SEG=[];let LEN=0;for(let i=1;i<OUT.length;i++){const l=hypot(OUT[i][0]-OUT[i-1][0],OUT[i][1]-OUT[i-1][1]);SEG.push(l);LEN+=l}
+function upto(p){let r=clamp(p)*LEN;const o=[OUT[0]];for(let i=0;i<SEG.length;i++){const a=atan2(OUT[i+1][1]-OUT[i][1],OUT[i+1][0]-OUT[i][0]);if(r<=SEG[i]+.001){const k=r/SEG[i],q=[mix(OUT[i][0],OUT[i+1][0],k),mix(OUT[i][1],OUT[i+1][1],k)];o.push(q);return{o,q,a}}r-=SEG[i];o.push(OUT[i+1])}return{o,q:OUT[OUT.length-1],a:0}}
+const trace=a=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]))};
+const pg=(c,a,lw=3)=>{trace(a);g.closePath();if(c){g.fillStyle=c;g.fill()}g.strokeStyle=INK;g.lineWidth=lw;g.stroke()};
+function scissors(o,c){for(const s of[-1,1]){g.save();g.rotate(s*o);g.fillStyle='#d9e0e3';g.strokeStyle=INK;g.lineWidth=.35;g.beginPath();g.moveTo(0,-.9);g.lineTo(18,-.3*s);g.lineTo(0,1.1);g.closePath();g.fill();g.stroke();g.lineWidth=2;g.strokeStyle=c;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(-6,-s*1.2);g.stroke();g.beginPath();g.ellipse(-11,-s*2.4,5.4,3.4,s*.1,0,TAU);g.stroke();g.restore()}g.fillStyle=INK;g.beginPath();g.arc(0,0,.8,0,TAU);g.fill()}
+function plane(c1,c2,k){/* coloured in as it comes free */pg(PAP,OUT);if(k<=0)return;g.globalAlpha=k;pg(c1,OUT);pg(c2,[[-333,16],[-333,-53],[333,-53],[333,16],[0,56]]);pg(c2,[[-138,219],[-138,185],[0,170],[138,185],[138,219],[0,236]]);for(const s of[-1,1]){pg(ORA,[[s*192,33],[s*192,11],[s*311,11],[s*311,19]],2);pg(PAP,[[s*250,-53],[s*285,-53],[s*285,11],[s*250,11]],0)}pg(c1,[[-24,-20],[-12,-148],[0,-159],[12,-148],[24,-20],[0,0]]);const a=cos(T*26)*80;g.fillStyle=INK;g.fillRect(-abs(a),-168,abs(a)*2,7);g.globalAlpha=1}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle=MAT;g.fillRect(0,0,w,h);const gs=max(22,h/22);g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=1;g.beginPath();for(let x=0;x<w;x+=gs){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();g.strokeStyle='rgba(255,255,255,.25)';g.beginPath();for(let x=0;x<w;x+=gs*5){g.moveTo(x,0);g.lineTo(x,h)}for(let y=0;y<h;y+=gs*5){g.moveTo(0,y);g.lineTo(w,y)}g.stroke();
+ const G=TeamGame;N=G.teams.length===2?8:14;const menu=!G.phase||G.phase==='menu'||!G.teams.length;
+ if(menu||G.phase==='end'){const s=min(w,h)/900;[[.13,.24,-.5,PINK],[.88,.76,.6,BLU]].forEach(([x,y,r,c],i)=>{g.save();g.translate(w*x,h*y+sin(T+i)*8);g.rotate(r+sin(T*.5+i)*.08);g.scale(s,s);plane(i?YEL:BLU,i?PINK:YEL,1);g.restore()});g.save();g.translate(w*.9,h*.2);g.rotate(2.4);g.scale(s*11,s*11);scissors(.2+.15*sin(T*2),PINK);g.restore()}
+ else{const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;let ax,ay,aw,ah;if(wide){ax=w*.475;aw=w*.5;ay=h*.075;ah=h*.875}else{ax=w*.03;aw=w*.94;ay=h*.016+qh+8;const ob=max(document.getElementById('opts').offsetHeight,document.getElementById('task').offsetHeight)||200;ah=max(110,h-h*.024-ob-8-ay)}
+  const n=G.teams.length,gap=8,side=false,rw=side?(aw-gap)/2:aw,rh=side?ah:(ah-gap*(n-1))/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,sc/STEP),f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.4));const act=n===2&&G.cur===i&&G.phase==='q',done=tgt>=N&&pos[i]>N-.06;free[i]=clamp(free[i]+(done?dt*.7:-dt*2));const p=pos[i]/N,c=i?BLU:PINK;
+   const x0=ax+(side?i*(rw+gap):0),y0=ay+(side?0:i*(rh+gap)),W=rw,H=rh,lh=max(20,min(30,H*.11));
+   g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle=PAP;g.fillRect(x0,y0,W,H);
+   const s=min(W/720,(H-lh)/510)*.94,cx=x0+W/2,cy=y0+lh+(H-lh)/2-75*s+(bad?sin(T*50)*4*(1.6-age):0);
+   g.save();g.translate(cx,cy);g.scale(s,s);
+   if(free[i]>0){pg(MAT,OUT,2)}
+   g.save();const k=sm(free[i]);if(k>0){g.translate(sin(T*1.2)*14*k,(-10+sin(T*2)*8)*k);g.rotate(sin(T*1.1)*.05*k);g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=22*k*dpr;g.shadowOffsetY=20*k*dpr}
+   if(k<=0){g.setLineDash([14,11]);trace(OUT);g.strokeStyle='#7d8e94';g.lineWidth=3.5;g.stroke();g.setLineDash([]);for(let q=1;q<N;q++){const m=upto(q/N);g.fillStyle=q<=pos[i]+.05?c:'#c6d0d0';g.beginPath();g.arc(m.q[0],m.q[1],8,0,TAU);g.fill()}}else plane(i?YEL:BLU,i?BLU:YEL,k);g.restore();
+   if(k<=0){const u=upto(p);trace(u.o);g.strokeStyle=c;g.lineWidth=8;g.lineJoin=g.lineCap='round';g.stroke();const mv=abs(tgt-pos[i])>.04;
+    if(bad){const m=upto(p+.02).q;g.save();g.translate(m[0],m[1]);g.rotate(.5);g.fillStyle='rgba(255,207,51,.85)';g.fillRect(-46,-15,92,30);g.restore()}
+    g.save();g.translate(u.q[0],u.q[1]);g.rotate(u.a);g.scale(6.4,6.4);g.translate(-9,0);scissors(mv?.1+.25*abs(sin(T*9)):.2+.05*sin(T*2),c);g.restore()}
+   g.restore();
+   const fs=lh*.62;g.textBaseline='middle';g.fillStyle=act||n===1?c:INK;g.fillRect(x0,y0,W,lh);g.fillStyle='#fff';g.font=`800 ${fs}px Barlow,sans-serif`;g.textAlign='left';const nm=(n===2?t.name:'Your sheet')+(act&&!side?', your turn':'');g.fillText(nm,x0+10,y0+lh*.54);g.textAlign='right';g.fillText(+tgt.toFixed(1)+' / '+N,x0+W-10,y0+lh*.54);
+   if(f&&(age<1.5)){const s2=f.ok?'SNIP':'TORN, TAPE IT';const z=max(13,min(W*.06,H*.075));g.font=`800 ${z}px Barlow,sans-serif`;g.textAlign='center';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.5-age)*3);g.fillStyle=f.ok?'#2e7d3a':PINK;g.fillRect(x0+W/2-tw/2-12,y0+H-z*1.9,tw+24,z*1.5);g.fillStyle='#fff';g.fillText(s2,x0+W/2,y0+H-z*1.12);g.globalAlpha=1}
+   else if(done){const s2='AIRPLANE FREE',z=max(15,H*.075);g.font=`800 ${z}px Barlow,sans-serif`;g.textAlign='center';const tw=g.measureText(s2).width;g.fillStyle=YEL;g.fillRect(x0+W/2-tw/2-12,y0+H-z*1.9,tw+24,z*1.5);g.fillStyle=INK;g.fillText(s2,x0+W/2,y0+H-z*1.12)}
+   g.restore();if(act){g.strokeStyle=c;g.lineWidth=4;g.strokeRect(x0+2,y0+2,W-4,H-4)}})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
