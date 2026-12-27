@@ -24,14 +24,14 @@ const st=d.createElement('style');st.textContent=`
 #fin .eo{margin:0;font:600 clamp(13px,1.2vw,17px)/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0}
 #fin.on .eo{animation:finFade .6s .3s forwards}
 #fin .sum{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,14px)}
-#fin .sum li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.12);border-left:6px solid ${C2};padding:clamp(10px,1.6vh,16px) 18px;font-size:clamp(16px,min(1.7vw,2.9vh),26px);line-height:1.25;opacity:0;transform:translateX(-60px)}
+#fin .sum li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.12);border-left:6px solid ${C2};padding:clamp(10px,1.6vh,16px) 18px;font-size:clamp(20px,min(2.2vw,3.8vh),34px);line-height:1.25;opacity:0;transform:translateX(-60px)}
 #fin .sum li i{font:800 1.25em/1 "Barlow Condensed",sans-serif;font-style:normal;color:${C0};background:${C2};width:1.6em;height:1.6em;display:grid;place-items:center}
 #fin .sum li b{color:${C2}}
 #fin.on .sum li{animation:finIn .7s cubic-bezier(.2,.9,.3,1) forwards}
-#fin .close{margin:0;font-size:clamp(15px,min(1.4vw,2.5vh),22px);opacity:0;max-width:40ch}
+#fin .close{margin:0;font-size:clamp(18px,min(1.8vw,3.2vh),28px);opacity:0;max-width:40ch}
 #fin .close b{color:${C2}}
 #fin.on .close{animation:finFade .8s 2.4s forwards}
-#fin .note{margin:0;font-size:clamp(12px,1vw,15px);opacity:0}
+#fin .note{margin:0;font-size:clamp(14px,1.25vw,19px);opacity:0}
 #fin.on .note{animation:finFade .8s 2.8s forwards}
 #fin .q{position:absolute;right:5vw;top:10vh;width:min(30vw,460px);aspect-ratio:1.3;display:grid;place-items:center;text-align:center;opacity:0;transform:scale(.2) rotate(-10deg)}
 #fin.on .q{animation:finPop .9s 1.6s cubic-bezier(.2,1.5,.4,1) forwards}
@@ -58,7 +58,7 @@ const st=d.createElement('style');st.textContent=`
 #fin .q.note b{transform:rotate(-3deg)}
 #fin .qr{position:absolute;right:5vw;bottom:13vh;width:min(15vw,24vh);background:#fff;color:#111;padding:clamp(8px,1vw,14px);opacity:0;transform:translateY(30px) scale(.8);box-shadow:0 .5vw 0 rgba(0,0,0,.25)}
 #fin .qr canvas{position:static;display:block;width:100%;height:auto;image-rendering:pixelated}
-#fin .qr p{margin:.6em 0 0;max-width:0;min-width:100%;font:600 clamp(12px,min(1.05vw,1.9vh),18px)/1.15 Barlow,system-ui,sans-serif;text-align:center}
+#fin .qr p{margin:.6em 0 0;max-width:0;min-width:100%;font:600 clamp(15px,min(1.4vw,2.5vh),23px)/1.15 Barlow,system-ui,sans-serif;text-align:center}
 #fin .qr p b{display:block;font:800 1.35em/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:${C0}}
 #fin.on .qr{animation:finPop .8s 3s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes finDrop{to{transform:none}}
