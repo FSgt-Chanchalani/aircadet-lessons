@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M103.01 Review Game: Identify the Responsibilities of a Follower in a Team</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M103.01, the responsibilities of a follower in a team. Two canoe crews race down a northern river; right answers paddle forward, wrong answers drift back. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: plain instructor wording.
+   IDEA: a canoe race down the lesson's river, seen from above; each team is a canoe crew.
+   PICTURE: right answers make the crew dig in and surge downstream; wrong answers spin the canoe and the current pushes it back; the finish is a flag on the lake.
+   COLOUR and TYPE: spruce, river teal, birchbark panels, answers carved on paddle blades; Barlow Condensed and Barlow.
+   LAYOUT: river fills the screen; question on a birchbark strip at the top; three paddles to choose from at the bottom. */
+:root{--bark:#f3ead8;--ink:#2b2118}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#123a2c;color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:700 18px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:4px solid #ffc04d;outline-offset:3px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.bark{background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(60,40,20,.07) 23px 25px),radial-gradient(ellipse 18px 3px at 20% 30%,rgba(40,25,10,.3),transparent),radial-gradient(ellipse 22px 3px at 78% 70%,rgba(40,25,10,.25),transparent),var(--bark);border-radius:6px 14px 8px 16px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.wood{background:repeating-linear-gradient(90deg,#8a5a2e 0 3px,#93623a 3px 9px,#7f512a 9px 11px);color:#fff4dc}
+.go{background:#ffc04d;border-radius:12px;padding:14px 30px;min-height:52px;font-size:20px;box-shadow:0 4px 0 #b9821b}.go:active{transform:translateY(2px);box-shadow:0 2px 0 #b9821b}
+.go:disabled{background:#d8ccb6;box-shadow:none;color:#6e604c;cursor:default}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .card{width:min(600px,100%);padding:clamp(22px,3.4vw,40px);border-radius:14px;transform:rotate(-.6deg)}
+#menu h1{font-size:clamp(52px,9vw,84px);text-shadow:0 3px 0 rgba(0,0,0,.3)}#menu p{margin:.4em 0 1.2em;color:#ffe9c4}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;margin-bottom:8px;color:#ffd99a}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;border-radius:10px;background:rgba(255,244,220,.16);font-weight:700;color:#fff4dc}.seg input:checked+span{background:#f3ead8;color:var(--ink)}
+#menu small{display:block;margin-top:14px;color:#ffe9c4;font-size:15px}
+#play{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,2vh) max(12px,2.4vw) max(14px,2.4vh);pointer-events:none}
+#play>*{pointer-events:auto}
+#qb{align-self:center;width:min(940px,100%);padding:clamp(12px,2vh,22px) clamp(18px,2.4vw,32px);transform:rotate(-.5deg)}
+#qb h2{font-size:clamp(24px,min(3.4vw,5.4vh),46px)}
+#qb .who{margin:.3em 0 0;font-size:15px;font-weight:700;color:#7a5b37;letter-spacing:.04em}
+#tm{height:7px;border-radius:4px;background:#e3d6bb;margin-top:12px;overflow:hidden}#tm b{display:block;height:100%;background:#0d6b78;transform-origin:left}
+#pass{margin-top:12px;background:#2b2118;color:#f3ead8;border-radius:10px;padding:9px 18px;min-height:44px;font-size:16px}
+#scores{position:fixed;left:max(12px,2.4vw);top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:3}
+.team{padding:8px 14px;border-radius:10px;background:rgba(10,30,24,.6);color:#fff;font-weight:700;border:3px solid transparent;min-width:130px}
+.team b{display:block;font:700 26px "Barlow Condensed",sans-serif}.team.on{border-color:#ffc04d}.team:nth-child(2).on{border-color:#7fd0ff}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px);width:min(1100px,100%);align-self:center}
+.opt{position:relative;min-height:clamp(76px,13vh,120px);padding:14px 16px 14px 18px;border-radius:44% 44% 16px 16px / 30% 30% 16px 16px;background:linear-gradient(180deg,#b5824c,#8f5f2e);color:#fff7e6;font-size:clamp(16px,min(1.8vw,3vh),24px);text-align:center;box-shadow:0 8px 0 #5d3a17,0 14px 26px rgba(0,0,0,.35);text-wrap:balance}
+.opt::before{content:attr(data-n);position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#f3ead8;color:var(--ink);font-size:15px;display:grid;place-items:center}
+.opt:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-3px)}.opt.ok{background:linear-gradient(180deg,#3fbf7f,#2a8d5a)}.opt.no{background:linear-gradient(180deg,#d9573a,#a83a22)}.opt:disabled{cursor:default}
+#task{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(900px,100%);align-self:center}
+#task .piece{position:relative;min-height:62px;padding:10px 14px 10px 52px;text-align:left;border-radius:8px;background:repeating-linear-gradient(0deg,#9a6a3c 0 2px,#a8773f 2px 7px,#94643a 7px 9px);color:#fff7e6;box-shadow:0 6px 0 #5d3a17}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:#f3ead8;color:var(--ink);display:grid;place-items:center}
+#task .piece.in{background:repeating-linear-gradient(0deg,#0d6b78 0 2px,#11798a 2px 7px,#0d6b78 7px 9px)}
+#task .check{grid-column:1/-1;justify-self:center;background:#ffc04d;border-radius:12px;padding:12px 34px;min-height:50px;box-shadow:0 4px 0 #b9821b}#task .check:disabled{background:#d8ccb6;box-shadow:none}
+#fb{position:fixed;z-index:4;left:50%;bottom:max(14px,3vh);transform:translateX(-50%) rotate(-.6deg);width:min(820px,calc(100vw - 24px));display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 24px;border-left:10px solid #3fbf7f}
+#fb.bad{border-left-color:#d9573a}#fb h2{font-size:30px}#fb p{margin:4px 0 0}
+#end .card{width:min(860px,100%);padding:clamp(22px,3.4vw,40px)}#end h1{font-size:clamp(40px,6vw,64px)}#end h2{font-size:26px;margin:22px 0 8px}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:14px;border-radius:7px;background:#e3d6bb;overflow:hidden}.res i b{display:block;height:100%;background:#0d6b78}.res span:last-child{text-align:right;font-weight:700}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px}#miss b{display:block}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.alt{background:#e3d6bb;border-radius:12px;padding:14px 24px;min-height:52px}
+@media (max-aspect-ratio:105/100){#opts{grid-template-columns:1fr;gap:10px}.opt{min-height:58px;border-radius:30px 30px 12px 12px}#scores{top:auto;bottom:auto;transform:none;position:static;display:flex;justify-content:center;order:-1;margin-bottom:8px}#task{grid-template-columns:1fr}#fb{flex-direction:column;align-items:stretch}.team{min-width:0;padding:4px 10px}.team b{font-size:20px}}
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="card wood">
+ <p style="margin:0 0 .4em;font:600 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8">EO M103.01 · Review game</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Identify the Responsibilities of a Follower in a Team</h1>
+ <p>Race your canoe down the river. Right answers paddle you forward. Wrong answers let the current push you back. Stuck? Pass the question to the other crew.</p>
+ <fieldset><legend>Crews</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend>Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Launch</button>
+ <small>Tap a paddle to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="bark"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="bark" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="card bark"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Race again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,PI,abs,min,max}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+let sd=5;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const R=Array.from({length:600},()=>[rnd(),rnd(),rnd(),rnd()]);
+const dot=(c,x,y,r)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+/* ---------- questions: first option is correct ---------- */
+const RQ='Which responsibility is this?';
+const sections=[
+ {name:'Four responsibilities',k:6,questions:[
+  ['What is constructive criticism?',['Ideas on how to do a task better','Telling someone they failed','Complaining about the leader'],'Constructive criticism is observations or thoughts about ways to improve how a task was done.',0,'cc'],
+  ['Who often gives constructive criticism to team members?',['Leaders','Nobody','Only parents'],'Leaders often give it to help members grow as team members, and one day as leaders.',0,'cc'],
+  ['What should you do with constructive criticism?',['Use it to improve','Ignore it','Argue about it'],'Members must learn to take it and use it in a helpful way.',0,'cc'],
+  ['You made a mistake on a team task. What should you do?',['Admit it and learn from it','Hide it','Blame someone else'],'Admitting mistakes and learning from them makes the team stronger.',0,'am'],
+  ['Admitting mistakes makes the team…',['Stronger','Weaker','Slower'],'When members own their mistakes and learn, the team gets stronger.',0,'am'],
+  ['Why cooperate with others?',['Together you get much more done','So you can do less work','So the leader is happy'],'Through cooperation, a team gets a great deal more done than working alone.',0,'co'],
+  ['As a follower, whose views should you respect?',['The leader’s and your teammates’','Only the leader’s','Only your own'],'Respect what the leader asks and the views of the other team members.',0,'re'],
+  ['The leader calls “switch sides” and everyone does it right away. '+RQ,['Respect the leader and team','Be prepared','Accept others'],'Listening to the leader and acting together shows respect.',0,'re'],
+  ['One crew paddles in sync and goes far; the other spins in circles. '+RQ,['Cooperate with others','Be honest','Assume responsibility'],'Cooperation gets far more done.',0,'co']]},
+ {name:'Five more responsibilities',k:6,questions:[
+  ['The leader gives you a job. What should you do?',['Be ready and willing to take it','Say it is not your job','Wait for someone else'],'Leaders hand out duties and rely on members to be ready to take them on.',0,'ar'],
+  ['Why is honesty important in a team?',['Teams need trust to finish the job','So you never get in trouble','It is not important'],'Most people want to work with someone they trust.',0,'ho'],
+  ['Accepting team members for who they are helps the team…',['Talk and work together','Win every time','Avoid each other'],'Accepting differences lets the group communicate and cooperate.',0,'ac'],
+  ['A good follower knows the team’s…',['Goals','Secrets','Birthdays'],'A good follower knows the group’s goals and is organized and prepared.',0,'pr'],
+  ['Communication works in how many directions?',['Two: listening and speaking','One: speaking','None'],'Communication goes both ways.',0,'cm'],
+  ['Why is listening so important?',['You get the right information','It is polite, nothing more','So you can talk next'],'Listening is how you get correct information to carry out the plan.',0,'cm'],
+  ['You notice the canoe is leaking and tell the crew right away. '+RQ,['Be honest','Admit mistakes','Communicate clearly'],'Telling the truth builds trust.',0,'ho'],
+  ['Before the trip you check your life jacket, paddle, map and water. '+RQ,['Know the job and be prepared','Assume responsibility','Be honest'],'Being organized and ready is being prepared.',0,'pr'],
+  ['The leader asks who can navigate, and you take the map. '+RQ,['Assume responsibility','Be prepared','Cooperate'],'Being ready and willing to take on a job is assuming responsibility.',0,'ar']]}
+];
+const PHR=[[['Respect the','leader and','other team','members'],['Admit','mistakes and','learn from','experience']],[['Accept other','team members','for who','they are'],['Know','the job','and be','prepared'],['Communicate','clearly','with','others']]];
+sections.forEach((s,l)=>s.task=()=>{const p=PHR[l][Math.floor(Math.random()*PHR[l].length)];return{q:'Unscramble this responsibility. Tap the pieces in order.',order:p,why:'It is one of the nine responsibilities of a follower in a team.'}});
+const COURSE=1400; /* metres to the finish */
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each responsibility to what it means.",pairs:[["Respect", "Respect the leader and what teammates think"], ["Cooperate", "Together you get more done"], ["Admit mistakes", "Learn from experience"], ["Accept criticism", "Use ideas to do better"], ["Assume responsibility", "Take on the jobs the leader gives you"]],why:"These are five of a follower's responsibilities."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Being honest builds trust in a team", true], ["A good follower ignores the team's goal", false], ["Communication means speaking and listening", true], ["You should hide your mistakes from the team", false], ["Accept team members for who they are", true], ["Constructive criticism should be ignored", false], ["Knowing the job means being organized and prepared", true], ["Only the leader needs to know the goal", false]],secs:25,why:"A good follower is honest, communicates both ways, owns mistakes and knows the goal."})}]);
+/*ROUNDS*/
+TeamGame.init({sections,right:100,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Yellow crew','Blue crew'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:performance.now()/1000,ok,team})},show(){},end(){}}});
+
+/* ---------- the race, drawn from above: river runs up the screen, finish at the top ---------- */
+const fx=[];let T=0,shown=[0,0];
+const cxAt=y=>sin(y*.0035)*.12+sin(y*.0011+1)*.08; /* river centre as a fraction of width, by metre */
+function canoe(x,y,L,ang,hull,o={}){g.save();g.translate(x,y);g.rotate(ang);
+ if(o.wake){g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=L*.014;for(let k=0;k<4;k++){const f=((T*1.4*o.wake)+k/4)%1;g.globalAlpha=.7*(1-f);g.beginPath();g.moveTo(-L*.1,-L*.4+f*L*1.3);g.lineTo(-L*.2-f*L*.35,-L*.25+f*L*1.3);g.moveTo(L*.1,-L*.4+f*L*1.3);g.lineTo(L*.2+f*L*.35,-L*.25+f*L*1.3);g.stroke()}g.globalAlpha=1}
+ g.fillStyle=hull;g.beginPath();g.moveTo(0,-L*.5);g.bezierCurveTo(L*.17,-L*.3,L*.17,L*.3,0,L*.5);g.bezierCurveTo(-L*.17,L*.3,-L*.17,-L*.3,0,-L*.5);g.fill();
+ g.fillStyle='#f0d7a8';g.beginPath();g.moveTo(0,-L*.44);g.bezierCurveTo(L*.13,-L*.27,L*.13,L*.27,0,L*.44);g.bezierCurveTo(-L*.13,L*.27,-L*.13,-L*.27,0,-L*.44);g.fill();
+ const J=['#ff8a2b','#3fbf7f','#56a8ff','#b07cff','#e2402b'],rate=o.rate||2.6;for(let i=0;i<5;i++){const py=mix(-L*.3,L*.32,i/4),s=L*.075,side=i%2?-1:1,a=sin(T*rate+i*(o.sync===false?1.9:0));
+  g.strokeStyle='#6b4a2a';g.lineWidth=L*.016;g.beginPath();g.moveTo(side*L*.02,py);g.lineTo(side*L*.24,py+a*L*.15);g.stroke();g.fillStyle='#8b5e34';g.beginPath();g.ellipse(side*L*.27,py+a*L*.15,L*.022,L*.055,0,0,TAU);g.fill();
+  dot(J[i],0,py,s*1.15);dot('#e0ab83',0,py-s*.15,s*.62)}g.restore()}
+function frame(ms){T=ms/1000;const dt=1/60;g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame,teams=G.teams.length?G.teams:[{score:0}],n=teams.length;teams.forEach((t,i)=>shown[i]+=((t.score||0)-shown[i])*min(1,dt*2.2));
+ const top=wide?h*.3:h*.34,bot=wide?h*.68:h*.6,yOf=m=>mix(bot,top,clamp(m/COURSE)),mOf=y=>(bot-y)/(bot-top)*COURSE;
+ g.fillStyle='#2f6b45';g.fillRect(0,0,w,h);
+ const hw=wide?w*.2:w*.36,band=(pad,fill)=>{g.fillStyle=fill;g.beginPath();for(let y=-10;y<=h+10;y+=8)g.lineTo(w*(.5+cxAt(mOf(y)))-hw-pad,y);for(let y=h+10;y>=-10;y-=8)g.lineTo(w*(.5+cxAt(mOf(y)))+hw+pad,y);g.fill()};
+ band(w*.02,'#c9b27c');band(w*.008,'#8fb7a8');band(0,'#177a8d');
+ g.strokeStyle='rgba(220,250,255,.25)';g.lineWidth=2;for(let k=0;k<70;k++){const q=R[k],y=((q[0]*h+T*30)%h),x=w*(.5+cxAt(mOf(y)))+(q[1]*2-1)*hw*.85;g.beginPath();g.moveTo(x,y);g.lineTo(x+1,y+12+q[2]*18);g.stroke()}
+ for(let k=0;k<160;k++){const q=R[k+100],y=q[0]*h,side=q[1]<.5?-1:1,x=w*(.5+cxAt(mOf(y)))+side*(hw+w*.03+q[2]*q[2]*w*.3),s=8+q[3]*14;g.fillStyle=q[3]<.4?'#1d4d33':'#245c3b';g.beginPath();for(let j=0;j<14;j++){const a=j/14*TAU,r=j%2?s*.55:s;g.lineTo(x+cos(a)*r,y+sin(a)*r)}g.fill()}
+ /* start and finish lines, distance marks */
+ const cx=y=>w*(.5+cxAt(mOf(y)));g.lineWidth=6;g.setLineDash([14,10]);g.strokeStyle='#fff';g.beginPath();g.moveTo(cx(top)-hw,top);g.lineTo(cx(top)+hw,top);g.stroke();g.setLineDash([]);
+ for(let i=0;i<8;i++){g.fillStyle=i%2?'#fff':'#111';g.fillRect(cx(top)-hw+i*hw/4,top-10,hw/4,6)}
+ g.font='700 14px Barlow,sans-serif';g.fillStyle='rgba(255,255,255,.75)';g.textAlign='left';for(let m=200;m<COURSE;m+=200){const y=yOf(m);g.fillRect(cx(y)+hw-14,y,10,2);g.fillText(m+' m',cx(y)+hw+6,y+5)}
+ /* canoes */
+ const L=min(h*.12,wide?w*.06:w*.13);teams.forEach((t,i)=>{const m=shown[i],y=yOf(m),lane=n>1?(i?.45:-.45):0,x=cx(y)+lane*hw;const f=fx.filter(e=>e.team===i&&T-e.t<2.2).pop();
+  let ang=0,wake=.5,rate=1.6;if(f){const k=T-f.t;if(f.ok){wake=2.2;rate=4}else{ang=sin(k*6)*.5*(1-k/2.2);rate=1}}canoe(x,y,L,ang,i?'#2b78c9':'#e0a11b',{wake,rate});
+  if(f&&!f.ok){g.globalAlpha=1-(T-f.t)/2.2;for(let k=0;k<3;k++){g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.beginPath();g.arc(x,y,L*(.4+k*.15+(T-f.t)*.2),0,TAU);g.stroke()}g.globalAlpha=1}});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

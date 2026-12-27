@@ -8,16 +8,20 @@ def clean(h):
   h=re.sub(r'<i>\s*</i>','',h);h=re.sub(r'\s(data-n|style)="[^"]*"','',h);return h.strip()
 def inner_text(h):return re.sub(r'<(?!/?b\b|/?strong\b)[^>]+>','',h).strip()
 out=[]
-for m in re.finditer(r'<section class="slide"([^>]*)>(.*?)</section>',s,re.S):
+for m in re.finditer(r'<section class="slide[^"]*"([^>]*)>(.*?)</section>',s,re.S):
   attrs,body=m.groups();sid=re.search(r'data-id="([^"]+)"',attrs).group(1);st=re.search(r'data-steps="(\d+)"',attrs)
   if sid=='end' or 'class="fin"' in body:out.append(m.group(0));continue
   aside=re.search(r'<aside class="say".*?</aside>',body,re.S);aside=aside.group(0) if aside else '<aside class="say" hidden></aside>'
   vis=body.replace(aside,'')
   k=re.search(r'<p class="(?:fr|eb|k|lab)[^"]*">(.*?)</p>',vis,re.S);k=inner_text(k.group(1)) if k else ''
   if k:vis=vis.replace(re.search(r'<p class="(?:fr|eb|k|lab)[^"]*">(.*?)</p>',vis,re.S).group(0),'',1)
-  h2=re.search(r'<h2>(.*?)</h2>',vis,re.S) or (re.search(r'<h1>(.*?)</h1>',vis,re.S) if sid!='title' else None)
+  h2=re.search(r'<h2[^>]*>(.*?)</h2>',vis,re.S) or (re.search(r'<h1>(.*?)</h1>',vis,re.S) if sid!='title' else None)
   if h2:vis=vis.replace(h2.group(0),'',1);h2=inner_text(h2.group(1))
   parts=[]
+  if 'class="qc"' not in vis and re.search(r'class="q"',vis):
+    qs=re.findall(r'class="q"[^>]*>(.*?)</(?:span|p|div|b)>.*?class="(?:a|ans)"[^>]*data-s="(\d+)"[^>]*>(.*?)</div>',vis,re.S)
+    if qs:
+      parts.append('<ol class="qc">'+''.join(f'\n<li><span class="q">{inner_text(q)}</span><div class="ans" data-s="{n}"><span>{inner_text(a)}</span></div></li>' for q,n,a in qs)+'</ol>');vis=''
   for el in re.finditer(r'<ol class="qc">.*?</ol>|<(ul|ol)[^>]*>(.*?)</\1>|<p class="big"[^>]*>(.*?)</p>|<div class="acts">(.*?)</div></div>',vis,re.S):
     t=el.group(0)
     if t.startswith('<ol class="qc"'):parts.append(clean(t));continue
@@ -34,6 +38,6 @@ for m in re.finditer(r'<section class="slide"([^>]*)>(.*?)</section>',s,re.S):
     inner=f'<p class="k">EO {ID} · {les["minutes"]} min</p><h1 class="lt">{les["title"]}</h1>{sub}<p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p>'
   else:inner=(f'<p class="k">{k}</p>' if k else '')+(f'<h2>{h2}</h2>' if h2 else '')+''.join(parts)
   out.append(f'<section class="slide" data-id="{sid}"'+(f' data-steps="{st.group(1)}"' if st else '')+f'><div class="col">{inner}</div>{aside}</section>')
-a=s.index('<section class="slide"');b=s.rindex('</section>')+len('</section>')
+a=s.index('<section class="slide');b=s.rindex('</section>')+len('</section>')
 s=s[:a]+'\n'.join(out)+s[b:]
 open(p,'w').write(s);print('sections',len(out))

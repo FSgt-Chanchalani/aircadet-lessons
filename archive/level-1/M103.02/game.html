@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M103.02 Review Game: Map a Personal Goal for the Training Year</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M103.02, SMART goal setting. Climbers race up a hand-drawn mountain's switchbacks; answers are trail-sign arrows. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: plain instructor wording.
+   IDEA: a race up the switchbacks of the lesson's journal mountain; each team is a climber.
+   PICTURE: right answers carry the climber up to the next bend; wrong answers make them slip back down in a puff of dust; the flag waits at the summit.
+   COLOUR and TYPE: journal paper and ink; the three answers are arrows on a trail signpost; Barlow Condensed and Georgia.
+   LAYOUT: question pinned at the top, signpost on the left, mountain on the right; on a phone the signpost sits under the mountain. */
+:root{--paper:#f6f0e1;--ink:#24352b;--pen:#3c5a7a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.4 Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:700 18px/1.2 Barlow,sans-serif;color:var(--ink);cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:4px solid #d9822b;outline-offset:3px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+.note{position:relative;background:#fffdf6;border:1px solid #e4d9bd;border-radius:3px;box-shadow:0 8px 20px rgba(60,50,20,.14)}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:80px;height:20px;margin-left:-40px;background:rgba(220,200,140,.6);transform:rotate(-3deg)}
+.go{background:#d9822b;color:#fff;border-radius:6px;padding:14px 30px;min-height:52px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}.go:disabled{background:#cfc4aa;box-shadow:none;color:#6e604c}
+.alt{background:#e7dcc2;border-radius:6px;padding:14px 24px;min-height:52px}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .note{width:min(600px,100%);padding:clamp(24px,3.4vw,40px);transform:rotate(-.8deg)}
+#menu h1{font-size:clamp(56px,9vw,90px)}#menu p{margin:.4em 0 1.1em;font-style:italic}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font:700 15px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7a5a;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;border:2px solid var(--ink);border-radius:6px;font:700 17px Barlow,sans-serif}.seg input:checked+span{background:var(--ink);color:var(--paper)}
+#menu small{display:block;margin-top:14px;font-size:15px;font-style:italic}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:4vw;top:4vh;width:min(46vw,720px);padding:16px 22px 18px;transform:rotate(-.6deg)}
+#qb h2{font-size:clamp(24px,min(3vw,5vh),44px)}#qb .who{margin:.35em 0 0;font:700 15px Barlow,sans-serif;letter-spacing:.06em;color:#8a7a5a}
+#tm{height:6px;border-radius:3px;background:#e7dcc2;margin-top:12px;overflow:hidden}#tm b{display:block;height:100%;background:var(--pen);transform-origin:left}
+#pass{margin-top:12px;background:transparent;border:2px solid var(--ink);border-radius:6px;padding:8px 16px;min-height:44px;font-size:16px}
+#scores{position:absolute;right:3vw;top:4vh;display:flex;gap:10px}
+.team{padding:6px 14px;border:2px solid var(--ink);border-radius:6px;background:#fffdf6;font:700 15px Barlow,sans-serif;opacity:.6}.team b{display:block;font:700 26px "Barlow Condensed",sans-serif}.team.on{opacity:1;box-shadow:3px 3px 0 var(--ink)}
+.team:nth-child(1) .nm{color:#c8452c}.team:nth-child(2) .nm{color:#2c6fb3}
+/* the signpost: answers are arrow signs */
+#opts{position:absolute;left:4vw;top:calc(4vh + var(--qh,230px) + 3vh);width:min(44vw,660px);display:grid;gap:14px;padding-left:22px}
+#opts::before{content:"";position:absolute;left:4px;top:-20px;bottom:-60px;width:16px;border-radius:4px;background:repeating-linear-gradient(0deg,#7b5230 0 6px,#86593a 6px 14px)}
+.opt{position:relative;text-align:left;min-height:64px;padding:12px 64px 12px 54px;font:700 clamp(17px,min(1.9vw,3.2vh),26px)/1.15 Barlow,sans-serif;color:#fff6e6;background:repeating-linear-gradient(0deg,#9a6a3c 0 3px,#a8773f 3px 9px);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%);filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.opt:nth-child(2){margin-left:18px}.opt:nth-child(3){margin-left:6px}
+.opt::before{content:attr(data-n);position:absolute;left:14px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:15px}
+.opt:hover:not(:disabled){transform:translateX(6px)}.opt.ok{background:#3c8a4e}.opt.no{background:#c8452c}.opt:disabled{cursor:default}
+#task{position:absolute;left:4vw;top:calc(4vh + var(--qh,230px) + 3vh);width:min(46vw,700px);display:grid;gap:10px}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 52px;border:2px solid var(--ink);border-radius:6px;background:#fffdf6;font-size:18px}
+#task .piece::before{content:attr(data-n);position:absolute;left:10px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;border:2px dashed #8a7a5a;display:grid;place-items:center}
+#task .piece.in{background:#fdf0d5}#task .piece.in::before{background:#d9822b;border:0;color:#fff}
+#task .check{justify-self:start;background:#d9822b;color:#fff;border-radius:6px;padding:12px 30px;min-height:50px;box-shadow:3px 3px 0 var(--ink)}#task .check:disabled{background:#cfc4aa;box-shadow:none}
+#fb{position:fixed;z-index:4;left:50%;bottom:max(14px,3vh);transform:translateX(-50%) rotate(-.4deg);width:min(820px,calc(100vw - 24px));display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 24px 18px 30px;border-left:8px solid #3c8a4e}
+@media (min-aspect-ratio:105/100){#fb{left:4vw;transform:rotate(-.4deg);width:min(46vw,720px);flex-direction:column;align-items:stretch}}
+#fb.bad{border-left-color:#c8452c}#fb h2{font-size:30px}#fb p{margin:4px 0 0;font-style:italic}
+#end .note{width:min(860px,100%);padding:clamp(24px,3.4vw,40px)}#end h1{font-size:clamp(40px,6vw,64px)}#end h2{font-size:26px;margin:22px 0 8px}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}.res i b{display:block;height:100%;background:#d9822b}.res span:last-child{text-align:right;font-weight:700}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px}#miss b{display:block;font-family:Barlow,sans-serif}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:4vw;right:4vw;width:auto;top:3vh}#scores{right:4vw;top:auto;bottom:calc(100% - 3vh - var(--qh,200px) - 64px)}
+ #opts,#task{left:4vw;right:4vw;width:auto;top:auto;bottom:3vh}#opts::before{display:none}#opts{padding-left:0;gap:10px}.opt{min-height:54px;margin-left:0!important}
+ #fb{flex-direction:column;align-items:stretch}#scores{display:none}
+}
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+@media (min-aspect-ratio:105/100){#fb{left:4vw!important;transform:none!important}}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="note">
+ <p style="margin:0 0 .4em;font:600 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8">EO M103.02 · Review game</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Map a Personal Goal for the Training Year</h1>
+ <p>Race up the mountain. Each right answer takes your climber up to the next bend. A wrong answer, and you slip back down. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend>Climbers</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend>Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start climbing</button>
+ <small>Tap a sign to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="note"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="note" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="note"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Climb again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,abs,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const L=['S','M','A','R','T'];
+const sections=[
+ {name:'Goal setting',k:5,questions:[
+  ['What is a goal?',['An aim you work toward','A rule you must follow','A prize you win'],'A goal is an aim a person or group works toward.',0,'gl'],
+  ['Short-term goals are…',['Met in a short time','Never finished','Only for leaders'],'Short-term goals can be met quickly, often on the way to a long-term goal.',0,'st'],
+  ['Why set short-term goals?',['To see your progress toward a long-term goal','To replace long-term goals','To make goals harder'],'Short-term goals let you measure progress.',0,'st'],
+  ['Long-term goal: run 5 km by the end of the year. Which is a short-term goal?',['Run 2 km within two months','Run 5 km tomorrow','Stop running'],'2 km in two months is a step toward 5 km.',0,'ex'],
+  ['Why set goals?',['They help you grow and keep you motivated','So you never make mistakes','Because it is a rule'],'Goals encourage personal growth and motivate you to finish tasks.',0,'wy'],
+  ['Good goals should be…',['Measurable and achievable','Secret and vague','As big as possible'],'Goals should be measurable, achievable and motivating.',0,'hw'],
+  ['What does SMART stand for?',['Specific, measurable, attainable, realistic, timely','Simple, medium, active, ready, tough','Small, many, any, really, today'],'SMART: specific, measurable, attainable, realistic, timely.',0,'sm']],
+  task:()=>({q:'Put the goal mapping activity in order.',order:['List possible goals as a group','Pick one goal','Fill in the SMART handout','Get it checked, then keep it'],why:'Brainstorm, pick one, fill in the handout, get it checked and keep it.'})},
+ {name:'SMART',k:7,questions:[
+  ['“How often will I work on it?” checks if a goal is…',['Measurable','Specific','Timely'],'Measurable: how often, how long, and how you track it.',0,'M'],
+  ['“Is my goal too big?” checks if a goal is…',['Realistic','Specific','Attainable'],'Realistic: can you really do it?',0,'R'],
+  ['“When will I finish?” checks if a goal is…',['Timely','Measurable','Realistic'],'Timely: a start and finish date.',0,'T'],
+  ['“Who can help me?” checks if a goal is…',['Attainable','Timely','Specific'],'Attainable: the people and resources that can help.',0,'A'],
+  ['“What exactly will I do?” checks if a goal is…',['Specific','Realistic','Measurable'],'Specific: say exactly what you want.',0,'S'],
+  ['Which goal is the most specific?',['Have all my badges sewn on correctly','Be a better cadet','Do stuff at cadets'],'Specific goals say exactly what you will do.',0,'S2'],
+  ['A marathon feels too big. What makes the goal realistic?',['Join a running club or run shorter distances','Give up on running','Run a marathon anyway'],'A smaller goal can be more realistic and help you succeed.',0,'R2'],
+  ['After the activity, what do you do with your SMART Goal handout?',['Keep it','Throw it out','Give it to another cadet'],'Cadets keep their completed form.',0,'ho']],
+  task:()=>({q:'Put the letters of SMART in order.',order:['Specific','Measurable','Attainable','Realistic','Timely'],why:'SMART: specific, measurable, attainable, realistic, timely.'})}
+];
+const TOP=1500;
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each SMART letter to its meaning.",pairs:[["Specific", "Say exactly what you want"], ["Measurable", "How often, how long, how you'll track it"], ["Attainable", "People and things that can help"], ["Realistic", "Can you really do it?"], ["Timely", "A start date and a finish date"]],why:"SMART: Specific, Measurable, Attainable, Realistic, Timely."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["A goal is an aim you work toward", true], ["Short-term goals can lead to long-term goals", true], ["A SMART goal has no finish date", false], ["Measurable means you can track progress", true], ["If a goal is too big, make it smaller", true], ["Realistic means as hard as possible", false], ["Running 2 km in two months can be a step toward 5 km", true]],secs:25,why:"Goals are aims you work toward; SMART goals are specific, measurable, attainable, realistic and timely."})}]);
+/*ROUNDS*/
+TeamGame.init({sections,right:100,wrong:-50,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Height',teamNames:['Red team','Blue team'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* ---------- the mountain, in ink ---------- */
+const fx=[];let T=0,shown=[0,0];
+const INK='#24352b',wob=(x,y,k)=>[x+sin(y*.07+x*.03)*k,y+cos(x*.06+y*.02)*k];
+function ink(p,lw=2.4,c=INK,close){g.strokeStyle=c;g.lineWidth=lw;g.lineJoin=g.lineCap='round';g.beginPath();p.forEach((q,i)=>{const[a,b]=wob(q[0],q[1],lw*.35);i?g.lineTo(a,b):g.moveTo(a,b)});if(close)g.closePath();g.stroke()}
+function wash(p,c,a=.35){g.fillStyle=c;g.globalAlpha=a;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill();g.globalAlpha=1}
+function hiker(x,y,s,c,walk){const k=walk?sin(T*8):0;ink([[x,y-s*.45],[x+s*.2*k,y]],s*.09);ink([[x,y-s*.45],[x-s*.2*k,y]],s*.09);ink([[x,y-s*.45],[x,y-s*.95]],s*.1);
+ g.fillStyle='#e0ab83';g.beginPath();g.arc(x,y-s*1.08,s*.14,0,TAU);g.fill();ink([[x-s*.14,y-s*1.08],[x+s*.14,y-s*1.08]],s*.04);wash([[x-s*.3,y-s*.92],[x-s*.05,y-s*.92],[x-s*.05,y-s*.5],[x-s*.3,y-s*.55]],c,.95);
+ g.fillStyle=c;g.beginPath();g.arc(x,y-s*1.13,s*.15,PI,TAU);g.fill()}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f6f0e1';g.fillRect(0,0,w,h);
+ g.strokeStyle='rgba(150,130,90,.15)';g.lineWidth=1.2;for(let k=0;k<12;k++){g.beginPath();for(let x=-20;x<=w+20;x+=20){const y=h*.1+k*h*.08+sin(x*.004+k*.7)*h*.04;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
+ const G=TeamGame,teams=G.teams.length?G.teams:[{score:0}];teams.forEach((t,i)=>shown[i]+=((t.score||0)-shown[i])*.04);
+ /* mountain box */
+ let bx,by,bw,bh;if(wide){bx=w*.52;bw=w*.44;by=h*.16;bh=h*.8}else{bx=w*.06;bw=w*.88;by=h*.3;bh=h*.36}
+ const base=by+bh,peak=[bx+bw*.55,by+bh*.04];const M=[[bx,base],[bx+bw*.25,by+bh*.45],[bx+bw*.4,by+bh*.22],[peak[0],peak[1]],[bx+bw*.75,by+bh*.36],[bx+bw,base]];
+ wash(M,'#6f8db0',.3);ink(M,2.8);ink([[bx+bw*.45,by+bh*.14],[peak[0],by+bh*.11],[bx+bw*.63,by+bh*.17]],1.6);
+ /* switchbacks: a zig-zag path; distance along it is height */
+ const zig=[];const n=7;for(let i=0;i<=n;i++){const f=i/n,y=mix(base-bh*.02,peak[1]+bh*.04,f),half=(1-f)*bw*.33+bw*.03,c=peak[0]-bw*.02*(1-f);zig.push([c+(i%2?half:-half),y])}zig[n]=[peak[0],peak[1]+bh*.03];
+ g.setLineDash([7,7]);ink(zig,2,'#8a5a2e');g.setLineDash([]);
+ const seg=[0];for(let i=1;i<zig.length;i++)seg.push(seg[i-1]+Math.hypot(zig[i][0]-zig[i-1][0],zig[i][1]-zig[i-1][1]));const tot=seg[seg.length-1];
+ const at=u=>{const d=clamp(u)*tot;let i=1;while(i<seg.length-1&&seg[i]<d)i++;const f=(d-seg[i-1])/(seg[i]-seg[i-1]);return[mix(zig[i-1][0],zig[i][0],f),mix(zig[i-1][1],zig[i][1],f)]};
+ g.font='italic 14px Georgia,serif';g.fillStyle='#5a6a5e';g.textAlign='left';for(let m=500;m<TOP;m+=500){const[a,b]=at(m/TOP);g.fillText(m+' m',a+10,b-6)}
+ /* flag */
+ const fx0=peak[0],fy0=peak[1];ink([[fx0,fy0],[fx0,fy0-bh*.12]],2);const fl=[];for(let i=0;i<=6;i++)fl.push([fx0+i*bw*.012,fy0-bh*.12+sin(i-T*4)*2]);for(let i=6;i>=0;i--)fl.push([fx0+i*bw*.012,fy0-bh*.075+sin(i-T*4)*2]);wash(fl,'#c8452c',.95);
+ /* climbers */
+ const C=['#c8452c','#2c6fb3'],s=wide?h*.07:h*.045;teams.forEach((t,i)=>{const u=shown[i]/TOP,[x,y]=at(u),f=fx.filter(e=>e.team===i&&T-e.t<2).pop(),moving=abs((t.score||0)-shown[i])>3;
+  if(f&&!f.ok){g.globalAlpha=1-(T-f.t)/2;for(let k=0;k<7;k++){const a=k/7*TAU,r=s*(.3+(T-f.t)*.6);g.fillStyle='#b5a07a';g.beginPath();g.arc(x+cos(a)*r,y-s*.1+sin(a)*r*.4,s*.08,0,TAU);g.fill()}g.globalAlpha=1}
+  hiker(x+(teams.length>1?(i?s*.35:-s*.35):0),y,s,C[i],moving)});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M103.03 Review Game: Participate in Teambuilding Activities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M103.03, teambuilding. Two relay teams race around a floodlit track; right answers pass the baton forward, wrong answers drop it. Solo or two teams, with pass and steal.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a stadium announcer: short and bright.
+   IDEA: a relay race on team day night; each team is a relay squad running laps of the track.
+   PICTURE: a right answer sends the runner sprinting to the next teammate and the baton changes hands; a wrong answer drops the baton and the runner stops to pick it up.
+   COLOUR and TYPE: the lesson's night stadium: LED amber and cyan on dark panels; answers are lit scoreboard tiles. Barlow Condensed in capitals, Barlow small print.
+   LAYOUT: jumbotron question at the top, the oval track in the middle, three answer tiles along the bottom. */
+:root{--led:#ffb627;--cy:#5ee7ff;--night:#070d1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:#fff;font:500 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:700 18px/1.2 Barlow,sans-serif;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.02em;text-wrap:balance}
+.led{background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(#050913,#0a1226);border-radius:8px;box-shadow:0 0 0 5px #2b3142,0 18px 50px rgba(0,0,0,.6)}
+.glow{color:var(--led);text-shadow:0 0 6px rgba(255,182,39,.9),0 0 20px rgba(255,182,39,.4)}
+.go{background:var(--led);color:#1a1000;border-radius:6px;padding:14px 30px;min-height:52px;font-size:20px;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 0 18px rgba(255,182,39,.5)}
+.go:disabled{background:#3a3f52;color:#8d93a8;box-shadow:none}
+.alt{background:#1b2440;color:#fff;border-radius:6px;padding:14px 24px;min-height:52px}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .led{width:min(620px,100%);padding:clamp(24px,3.4vw,40px)}
+#menu h1{font-size:clamp(56px,9vw,96px)}#menu p{margin:.4em 0 1.2em;color:#cfd7ee}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--cy);margin-bottom:8px;text-transform:uppercase}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;border-radius:6px;background:#121a30;font-weight:700;color:#8d9bc4;text-transform:uppercase;letter-spacing:.08em}.seg input:checked+span{background:var(--cy);color:#001a20;box-shadow:0 0 14px rgba(94,231,255,.5)}
+#menu small{display:block;margin-top:14px;color:#8d9bc4;font-size:15px}
+#play{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,2vh) max(12px,2.4vw);pointer-events:none}#play>*{pointer-events:auto}
+#qb{align-self:center;width:min(860px,calc(100% - 300px));padding:clamp(14px,2vh,22px) clamp(18px,2.4vw,32px);text-align:center}
+#qb h2{font-size:clamp(24px,min(3.2vw,5vh),46px);color:var(--led);text-shadow:0 0 6px rgba(255,182,39,.8)}
+#qb .who{margin:.35em 0 0;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cy)}
+#tm{height:6px;border-radius:3px;background:#1b2440;margin:12px auto 0;max-width:600px;overflow:hidden}#tm b{display:block;height:100%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;transform-origin:left}
+#pass{margin-top:12px;background:transparent;color:var(--cy);border:2px solid var(--cy);border-radius:6px;padding:8px 18px;min-height:44px;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+#scores{position:fixed;right:max(12px,2.4vw);top:max(12px,2vh);display:flex;gap:10px}
+.team{padding:6px 14px;border-radius:6px;background:#000;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#8d9bc4;border:2px solid transparent;text-align:center}
+.team b{display:block;font:700 26px "Barlow Condensed",sans-serif;color:#ff4d4d;text-shadow:0 0 8px rgba(255,77,77,.8)}.team.on{border-color:var(--led);color:#fff}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);width:min(1100px,100%);align-self:center}
+.opt{position:relative;min-height:clamp(72px,12vh,110px);padding:12px 16px 12px 52px;border-radius:8px;text-align:left;color:#fff;font-size:clamp(16px,min(1.8vw,3vh),24px);background:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.6px) 0 0/5px 5px,#0d1630;box-shadow:inset 0 0 0 2px #2d3a63}
+.opt::before{content:attr(data-n);position:absolute;left:14px;top:50%;margin-top:-15px;width:28px;height:28px;border-radius:4px;background:var(--led);color:#1a1000;display:grid;place-items:center;font-size:15px}
+.opt:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--cy),0 0 16px rgba(94,231,255,.4)}.opt.ok{box-shadow:inset 0 0 0 3px #4dff88,0 0 20px rgba(77,255,136,.5)}.opt.no{box-shadow:inset 0 0 0 3px #ff4d4d,0 0 20px rgba(255,77,77,.5)}.opt:disabled{cursor:default}
+#task{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(960px,100%);align-self:center}
+#task .piece{position:relative;min-height:58px;padding:10px 14px 10px 52px;text-align:left;border-radius:8px;color:#fff;background:#0d1630;box-shadow:inset 0 0 0 2px #2d3a63}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:4px;border:2px dashed #5d6a95;display:grid;place-items:center;color:#1a1000}
+#task .piece.in{box-shadow:inset 0 0 0 2px var(--cy)}#task .piece.in::before{background:var(--cy);border:0}
+#task .check{grid-column:1/-1;justify-self:center;background:var(--led);color:#1a1000;border-radius:6px;padding:12px 34px;min-height:50px;text-transform:uppercase;letter-spacing:.08em}#task .check:disabled{background:#3a3f52;color:#8d93a8}
+#fb{position:fixed;z-index:4;left:50%;bottom:max(14px,3vh);transform:translateX(-50%);width:min(860px,calc(100vw - 24px));display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 24px;border-top:4px solid #4dff88}
+#fb.bad{border-top-color:#ff4d4d}#fb h2{font-size:30px;color:#4dff88;text-shadow:0 0 8px rgba(77,255,136,.6)}#fb.bad h2{color:#ff4d4d;text-shadow:0 0 8px rgba(255,77,77,.6)}#fb p{margin:4px 0 0;color:#dfe6fa}
+#end .led{width:min(880px,100%);padding:clamp(24px,3.4vw,40px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:24px;margin:22px 0 8px;color:var(--cy)}#sum{color:#dfe6fa}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:12px;border-radius:2px;background:#1b2440;overflow:hidden}.res i b{display:block;height:100%;background:var(--led);box-shadow:0 0 8px var(--led)}.res span:last-child{text-align:right;font-weight:700}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#dfe6fa}#miss b{display:block;color:#fff}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media (max-aspect-ratio:105/100){#qb{width:100%}#opts{grid-template-columns:1fr;gap:8px}.opt{min-height:54px}#task{grid-template-columns:1fr}#fb{flex-direction:column;align-items:stretch}#scores{right:auto;left:50%;transform:translateX(-50%);top:calc(max(12px,2vh) + var(--qh,170px) + 8px)}}
+
+/* square, sharp, minimal: no rounding, no tilt, flat colour */
+*,*::before,*::after{border-radius:0!important}
+.opt,.piece,#task .piece,.go,.alt,#pass,.check,#task .check,.seg span,.team,#qb,#fb,.card,.note,.led,.bark,.plate,.plank,button{box-shadow:none!important;filter:none!important;clip-path:none!important}
+#qb,#fb,#menu .card,#menu .note,.note,#end .note,.bark{transform:none!important}
+#fb{left:50%;transform:translateX(-50%)!important}
+.note::before{display:none!important}
+.opt:hover:not(:disabled){transform:none!important;outline:3px solid currentColor;outline-offset:-3px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="led">
+ <p style="margin:0 0 .4em;font:600 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8">EO M103.03 · Review game</p>
+ <h1 class="glow" style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Participate in Teambuilding Activities</h1>
+ <p>Run the relay. A right answer sends your runner to the next teammate. A wrong answer drops the baton. Stuck? Pass the question to the other team.</p>
+ <fieldset><legend>Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend>Shot clock</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">On your marks</button>
+ <small>Tap a tile to answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="led"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="led" role="status" hidden><div><h2></h2><p></p></div><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="led"><h1 class="glow"></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Run it again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,abs,min,max,floor}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+let sd=9;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const R=Array.from({length:600},()=>[rnd(),rnd(),rnd(),rnd()]);
+const AQ='Which activity is this?';
+const sections=[
+ {name:'The activities',k:6,questions:[
+  ['Hands joined across a circle, then untangled without letting go. '+AQ,['Human Knot','Memory','Silent Birthdays'],'That is the Human Knot.',0,'hk0'],
+  ['Lining up by birthday without talking. '+AQ,['Silent Birthdays','Human Knot','Memory'],'That is Silent Birthdays.',0,'sb0'],
+  ['In the Human Knot, what must you never do?',['Let go of hands','Talk','Move your feet'],'Never let go while the team untangles the knot.',0,'hk'],
+  ['In the Human Knot, whose hand do you take?',['Anyone not beside you','Only the person beside you','Nobody'],'Take the hand of anyone except the people on either side of you.',0,'hk2'],
+  ['Why use a flat, open area for the Human Knot?',['So nobody falls or bumps into things','So it is quiet','So it is harder'],'Flat and open avoids falls and collisions.',0,'hs'],
+  ['In Memory, how long do you look at the picture?',['15 seconds','2 minutes','5 seconds'],'Cadets look at the collage for 15 seconds.',0,'me'],
+  ['In Memory, who usually remembers more?',['The team','One person alone','Nobody'],'A group list beats individual lists.',0,'me2'],
+  ['In Silent Birthdays, what can you use if you get stuck?',['Pens and paper','Your phone','Talking quietly'],'Pens and paper can be laid out to help.',0,'sb2'],
+  ['How do you check the Silent Birthdays line?',['Each cadet says their birthday','The instructor guesses','You can’t check it'],'Each cadet says their birthday, starting at the front.',0,'sb3']],
+  task:()=>({q:'Put the Memory activity in order.',order:['Look at the picture for 15 seconds','Write what you remember alone','Make a list as a group','Compare the lists'],why:'Look, write alone, make a group list, then compare.'})},
+ {name:'Successful teams',k:6,questions:[
+  ['Which is a characteristic of a successful team?',['Clear communication','Keeping ideas secret','Working alone'],'Members must feel comfortable sharing ideas and concerns.',0,'c1'],
+  ['Esprit de corps means…',['Pride in and belonging to the team','Being the fastest','Following orders'],'Pride and belonging make the team more cohesive.',0,'c2'],
+  ['Why does sharing a common goal help?',['The team is more motivated to work together','It makes the task shorter','It is a rule'],'Understanding the purpose motivates the team.',0,'c3'],
+  ['A teammate disagrees with your idea. What is true?',['They object to the idea, not to you','They don’t like you','You should stop sharing ideas'],'Cooperation and support: objections are to ideas, not people.',0,'c4'],
+  ['Why are tasks easier in a team?',['The work is shared and people help each other','Someone else does it all','Teams get more time'],'Shared load, and the team supports those who need it.',0,'a1'],
+  ['How does teamwork include everyone?',['Everyone’s ideas count, for a better outcome','Only the leader decides','Everyone does the same job'],'People feel their contributions matter, and many ideas make a sound outcome.',0,'a2'],
+  ['Teamwork builds communication because…',['You work with new people in new ways','You talk less','You use a radio'],'Teamwork means new relationships and new conversations.',0,'a3'],
+  ['Which is NOT part of a successful team?',['Gossip and backstabbing','Communication','A common goal'],'Teams need trust, not gossip or behaviour aimed at making someone look bad.',0,'c5']],
+  task:()=>({q:'Put the Human Knot in order.',order:['Stand in a circle','Right hand: take a hand across','Left hand: the same','Untangle without letting go'],why:'Circle, right hands, left hands, then untangle without letting go.'})}
+];
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Match each part of a successful team to what it looks like.",pairs:[["Communication", "Sharing information both ways"], ["Cooperation and support", "Helping each other get it done"], ["Common goal", "Everyone working toward the same aim"], ["Esprit de corps", "Pride and belonging"]],why:"A successful team has communication, cooperation and support, a common goal and esprit de corps."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"True or false? Go fast.",items:[["Teamwork includes everyone for a better outcome", true], ["Teamwork makes tasks harder", false], ["Esprit de corps means pride and belonging", true], ["A successful team needs a common goal", true], ["Teambuilding activities build communication", true], ["Good teams don't need to talk", false]],secs:25,why:"Teamwork includes everyone, makes tasks easier and builds communication."})}]);
+/*ROUNDS*/
+TeamGame.init({sections,right:100,wrong:0,taskPts:150,unit:n=>Math.round(n)+' m',scoreName:'Distance',teamNames:['Gold','Cyan'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()}}});
+function fit(){const r=document.documentElement.style;r.setProperty('--oh',(document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight)+'px');r.setProperty('--qh',document.getElementById('qb').offsetHeight+'px')}addEventListener('resize',fit);
+/* ---------- the track ---------- */
+const fx=[];let T=0,shown=[0,0];const LAP=400,LEGS=4;
+const JER=['#ffb627','#5ee7ff'];
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);
+ const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#03060f');sky.addColorStop(1,'#0a1430');g.fillStyle=sky;g.fillRect(0,0,w,h);
+ for(let i=0;i<360;i++){const q=R[i],x=q[0]*w,y=q[1]*h;if(abs(x-w/2)<w*.36&&abs(y-h/2)<h*.32)continue;g.globalAlpha=.25+.3*sin(T*2*q[2]+i);g.fillStyle=['#ff4d4d','#ffb627','#4dff88','#4db8ff','#fff'][i%5];g.fillRect(x,y,2,2)}g.globalAlpha=1;
+ /* track geometry: a stadium oval */
+ const cx=w/2,cy=wide?h*.5:h*.5,RX=wide?min(w*.28,h*.5):w*.4,RY=wide?min(h*.13,w*.08):h*.12,lanes=2,lw=RY*.28;
+ const at=(u,lane)=>{const a=u*TAU-PI/2,r=1+lane*.0;return[cx+cos(a)*(RX+lane*lw)*.98,cy+sin(a)*(RY+lane*lw)]};
+ g.fillStyle='#1f7a3d';g.beginPath();g.ellipse(cx,cy,RX-lw*.6,RY-lw*.6,0,0,TAU);g.fill();
+ g.strokeStyle='#b8442e';g.lineWidth=lw*2.4;g.beginPath();g.ellipse(cx,cy,RX+lw*.4,RY+lw*.4,0,0,TAU);g.stroke();
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;for(const k of[-.8,.4,1.6]){g.beginPath();g.ellipse(cx,cy,RX+lw*k,RY+lw*k,0,0,TAU);g.stroke()}
+ /* start line and handoff marks */
+ for(let k=0;k<LEGS;k++){const u=k/LEGS,[a,b]=at(u,-.8),[c,d]=at(u,1.6);g.strokeStyle=k?'rgba(255,255,255,.5)':'#fff';g.lineWidth=k?2:4;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+ g.font='700 13px Barlow,sans-serif';g.fillStyle='rgba(255,255,255,.75)';g.textAlign='center';g.textAlign='right';g.fillText('START',cx-lw*1.2,cy-RY-lw*1.6);g.textAlign='center';
+ const G=TeamGame,teams=G.teams.length?G.teams:[{score:0}];teams.forEach((t,i)=>shown[i]+=((t.score||0)-shown[i])*.035);
+ /* each team: four runners waiting at handoff marks, one running with the baton */
+ teams.forEach((t,i)=>{const lane=teams.length>1?(i?1:0):.5,d=shown[i],leg=floor(d/(LAP/LEGS)),u=(d%LAP)/LAP,f=fx.filter(e=>e.team===i&&T-e.t<2).pop(),run=abs((t.score||0)-d)>2;
+  for(let k=0;k<LEGS;k++){const wu=k/LEGS;if(floor((d%LAP)/(LAP/LEGS))===k&&run)continue;const[x,y]=at(wu,lane);g.globalAlpha=.55;dot(JER[i],x,y,lw*.32);g.globalAlpha=1}
+  const[x,y]=at(u,lane),bob=run?sin(T*18)*2:0;g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(x+3,y+4,lw*.45,lw*.3,0,0,TAU);g.fill();dot(JER[i],x,y+bob,lw*.42);dot('#d9a07a',x,y+bob,lw*.2);
+  if(f&&!f.ok&&T-f.t<1.6){const k=(T-f.t)/1.6;g.fillStyle='#c0c8d8';g.save();g.translate(x+lw*.8,y+lw*.2*k*4);g.rotate(T*8);g.fillRect(-lw*.3,-3,lw*.6,6);g.restore();g.font='700 15px Barlow,sans-serif';g.fillStyle='#ff4d4d';g.fillText('DROPPED!',x,y-lw*1.1)}
+  else{g.fillStyle='#e6ecf5';g.save();g.translate(x+lw*.35,y-lw*.1+bob);g.rotate(.6);g.fillRect(-lw*.3,-3,lw*.6,6);g.restore()}
+  if(f&&f.ok&&T-f.t<1.6){g.font='700 15px Barlow,sans-serif';g.fillStyle='#4dff88';g.fillText('HANDOFF!',x,y-lw*1.1)}});
+ requestAnimationFrame(frame)}
+const dot=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

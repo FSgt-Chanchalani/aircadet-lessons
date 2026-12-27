@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M103.01 Identify the Responsibilities of a Follower in a Team</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M103.01, the nine responsibilities of a follower in a team. Seen from above, one canoe crew paddles down a winding northern river; each stretch of river shows one responsibility.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a cadet instructor, one short line per stop.
+   IDEA: the whole lesson is one trip down a northern river, seen from above like a map; the camera follows one canoe crew downstream.
+   PICTURE: every stretch of river shows one responsibility happening in the canoe: paddles switching together, a missed stroke owned, a map passed forward, a leak reported.
+   COLOUR and TYPE: spruce greens, river teal, birchbark cream; text sits on birchbark cards; rust red marks the first four, deep teal the last five.
+   LAYOUT: map fills the screen; a birchbark card holds the words bottom-left; a river gauge on the right shows where we are. */
+:root{--bark:#f3ead8;--ink:#2b2118;--rust:#b4441c;--teal:#0d6b78;--line:#d8c9ad}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#123a2c;color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}
+.slide.on{visibility:visible}
+.bark{position:absolute;left:4vw;bottom:7vh;width:min(36vw,560px);padding:clamp(18px,2.4vw,34px) clamp(20px,2.6vw,38px);background:
+ repeating-linear-gradient(0deg,transparent 0 23px,rgba(60,40,20,.07) 23px 25px),
+ radial-gradient(ellipse 18px 3px at 20% 30%,rgba(40,25,10,.35),transparent),radial-gradient(ellipse 22px 3px at 70% 64%,rgba(40,25,10,.3),transparent),radial-gradient(ellipse 14px 2px at 45% 85%,rgba(40,25,10,.3),transparent),var(--bark);
+ border-radius:6px 14px 8px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px rgba(120,90,50,.18);transform:rotate(-1.2deg) translateY(30px);opacity:0;transition:opacity .35s,transform .5s}
+.slide.on .bark{opacity:1;transform:rotate(-1.2deg);transition:opacity .6s .9s,transform .8s .9s cubic-bezier(.2,.8,.2,1)}
+.eb{margin:0 0 .4em;font:700 13px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a5b37}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1;margin:0 0 .3em;text-wrap:balance}
+h2{font-size:clamp(34px,min(4.4vw,8vh),68px)}
+.bark p{margin:.2em 0;font-size:clamp(17px,min(1.9vw,3.4vh),28px);text-wrap:pretty}
+.bark p.s{font-size:clamp(15px,min(1.4vw,2.6vh),20px);color:#5e4a33;margin-top:.6em}
+.r{color:var(--rust)}.t{color:var(--teal)}b{font-weight:700}
+/* title and end: a carved trail sign */
+.sign{position:absolute;left:50%;top:13vh;transform:translateX(-50%) rotate(.8deg) translateY(-20px);opacity:0;text-align:center;padding:24px 46px 30px;border-radius:12px;
+ background:repeating-linear-gradient(90deg,#8a5a2e 0 3px,#93623a 3px 9px,#7f512a 9px 11px);color:#fff4dc;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.18);transition:opacity .4s,transform .5s;width:max-content;max-width:90vw}
+.slide.on .sign{opacity:1;transform:translateX(-50%) rotate(.8deg);transition:opacity .7s .6s,transform .9s .6s cubic-bezier(.2,.8,.2,1)}
+.sign .eb{color:#ffd99a}.sign h1{font-size:clamp(44px,min(8vw,13vh),120px);text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.sign p{margin:.3em 0 0;font-size:clamp(16px,min(1.9vw,3.2vh),26px);color:#ffe9c4;line-height:1.5}
+/* quick check: dock planks */
+.dock{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:min(86vw,1040px);display:grid;gap:min(1.8vh,16px)}
+.dock h3{margin:0 0 4px 6px;font:700 clamp(28px,min(4vw,7vh),56px)/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.plank{border-radius:6px;padding:min(2.2vh,20px) min(2.6vw,30px);color:#fff7e6;background:repeating-linear-gradient(0deg,#9a6a3c 0 2px,#a8773f 2px 7px,#94643a 7px 9px);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 -5px 0 rgba(0,0,0,.2);opacity:0;transform:translateX(-40px);transition:opacity .3s,transform .4s}
+.slide.on .plank{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.on .plank:nth-child(2){transition-delay:.7s}.slide.on .plank:nth-child(3){transition-delay:.85s}.slide.on .plank:nth-child(4){transition-delay:1s}
+.plank .q{display:block;font:700 clamp(21px,min(2.6vw,4.6vh),38px)/1.1 "Barlow Condensed",sans-serif}
+.plank .a{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s,opacity .5s;font-size:clamp(16px,min(1.8vw,3.2vh),25px)}
+.plank .a>span{overflow:hidden}.plank .a.in{grid-template-rows:1fr;opacity:1}.plank .a i{display:block;font-style:normal;padding-top:.3em;color:#ffe2ad}
+/* the river gauge */
+#gauge{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;padding:12px 8px;border-radius:20px;background:rgba(10,30,24,.45)}
+#gauge button{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;padding:0;cursor:pointer}
+#gauge button.done{background:rgba(255,255,255,.55)}#gauge button.cur{background:#ffc04d;border-color:#ffc04d;transform:scale(1.25)}
+#gauge button:focus-visible{outline:3px solid #ffc04d;outline-offset:2px}
+@media (max-aspect-ratio:105/100){
+ .bark{left:5vw;right:5vw;bottom:5vh;width:auto}
+ .dock{top:52%}
+ #gauge{right:auto;left:50%;top:14px;transform:translateX(-50%);flex-direction:row;gap:6px;padding:6px 10px}#gauge button{width:12px;height:12px}
+ .sign{top:9vh}
+}
+@media (prefers-reduced-motion:reduce){.bark,.sign,.plank,.slide.on .bark,.slide.on .sign,.slide.on .plank{transition:opacity .2s}}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+/*EMPH*/.slide .a b{color:#ffd27a!important}.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]){color:var(--rust);font-weight:700;font-size:1.08em}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="sign"><p class="eb">EO M103.01</p><h1 class="lt">Identify the Responsibilities of a Follower in a Team</h1><p class="big">Nine things a great team member does</p><p class="eb" style="margin-top:14px">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Identify the Responsibilities of a Follower in a Team</p><p>Nine things a great team member does</p></aside></section>
+<section class="slide" data-id="why"><div class="bark"><p class="eb">Introduction</p><h2>Why followers matter</h2><p class="big">Know what is expected of you</p></div><aside class="say" hidden=""><p>Why followers matter</p><p>Know what is expected of you, and the whole team does better.</p></aside></section>
+<section class="slide" data-id="respect"><div class="bark"><p class="eb">Responsibility 1 of 9</p><h2><span class="r">Respect</span> the leader and the team</h2><p class="big">Respect what the leader asks</p></div><aside class="say" hidden=""><p>Respect the leader and the team</p><p>Respect what the leader asks. Respect what your teammates think.</p></aside></section>
+<section class="slide" data-id="coop"><div class="bark"><p class="eb">Responsibility 2 of 9</p><h2><span class="r">Cooperate</span> with others</h2><p class="big"><b>A lot more done</b></p></div><aside class="say" hidden=""><p>Cooperate with others</p><p>Working together gets a lot more done than working alone.</p></aside></section>
+<section class="slide" data-id="mistake"><div class="bark"><p class="eb">Responsibility 3 of 9</p><h2><span class="r">Admit mistakes</span> and learn</h2><p class="big">Say when you are wrong</p></div><aside class="say" hidden=""><p>Admit mistakes and learn</p><p>Say when you are wrong. Learn from it. The team gets stronger.</p></aside></section>
+<section class="slide" data-id="critic"><div class="bark"><p class="eb">Responsibility 4 of 9</p><h2>Accept <span class="r">constructive criticism</span></h2></div><aside class="say" hidden=""><p>Accept constructive criticism</p><p>It is an idea on how to do a task better. Use it to improve.</p><p>Leaders give it to help you grow, and one day to lead.</p></aside></section>
+<section class="slide" data-id="q1"><div class="dock"><h3>Quick check at the dock</h3>
+<div class="plank"><span class="q">What is constructive criticism?</span><div class="a" data-s="1"><span><i>Ideas on how to do a task <b>better</b>.</i></span></div></div>
+<div class="plank"><span class="q">What does it mean to admit mistakes and learn?</span><div class="a" data-s="2"><span><i>Say when you are <b>wrong</b> and learn from it. The team gets <b>stronger</b>.</i></span></div></div>
+<div class="plank"><span class="q">Why respect the leader and team members?</span><div class="a" data-s="3"><span><i>Good teamwork means respecting what the <b>leader asks</b> and what <b>others think</b>.</i></span></div></div></div><aside class="say" hidden=""><p>Quick check at the dock</p><p>What is constructive criticism?</p><p>What does it mean to admit mistakes and learn?</p><p>Why respect the leader and team members?</p></aside></section>
+<section class="slide" data-id="resp"><div class="bark"><p class="eb">Responsibility 5 of 9</p><h2><span class="t">Assume responsibility</span></h2><p class="big">When the leader gives you a job</p></div><aside class="say" hidden=""><p>Assume responsibility</p><p>When the leader gives you a job, be ready and willing to take it.</p></aside></section>
+<section class="slide" data-id="honest"><div class="bark"><p class="eb">Responsibility 6 of 9</p><h2><span class="t">Be honest</span></h2></div><aside class="say" hidden=""><p>Be honest</p><p>People want to work with someone they trust. Teams need trust to finish the job.</p></aside></section>
+<section class="slide" data-id="accept"><div class="bark"><p class="eb">Responsibility 7 of 9</p><h2><span class="t">Accept others</span> for who they are</h2><p class="big">Everyone is different</p></div><aside class="say" hidden=""><p>Accept others for who they are</p><p>Everyone is different. Accepting that helps the team talk and work together.</p></aside></section>
+<section class="slide" data-id="prep"><div class="bark"><p class="eb">Responsibility 8 of 9</p><h2><span class="t">Know the job</span> and be prepared</h2><p class="big">Know the team's goal</p></div><aside class="say" hidden=""><p>Know the job and be prepared</p><p>Know the team's goal. Be organized and ready.</p></aside></section>
+<section class="slide" data-id="comm"><div class="bark"><p class="eb">Responsibility 9 of 9</p><h2><span class="t">Communicate</span> clearly</h2><p class="big">It works both ways</p></div><aside class="say" hidden=""><p>Communicate clearly</p><p>It works both ways: speak clearly, and listen.</p><p>Listening is how you get the right information.</p></aside></section>
+<section class="slide" data-id="q2"><div class="dock"><h3>Quick check at the dock</h3>
+<div class="plank"><span class="q">Why is it important to be honest in a team?</span><div class="a" data-s="1"><span><i>Teams need <b>trust</b> to finish the job.</i></span></div></div>
+<div class="plank"><span class="q">What does it mean to communicate clearly?</span><div class="a" data-s="2"><span><i>Both ways: <b>speak</b> clearly and <b>listen</b>.</i></span></div></div>
+<div class="plank"><span class="q">Why must a team member assume responsibility?</span><div class="a" data-s="3"><span><i>The leader <b>gives out jobs</b> and relies on members to take them.</i></span></div></div></div><aside class="say" hidden=""><p>Quick check at the dock</p><p>Why is it important to be honest in a team?</p><p>What does it mean to communicate clearly?</p><p>Why must a team member assume responsibility?</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="leaves" data-pal="#0f3b3a,#1d6b66,#f2c037" data-qs="sign"><ul class="fin-sum"><li>Nine responsibilities make a <b>great follower</b>.</li><li>Respect, cooperate, admit mistakes, accept criticism, take responsibility.</li><li>Be honest, accept others, be prepared, <b>communicate</b>.</li></ul><p class="fin-close">Every team needs good followers before it needs leaders.</p></div></section>
+
+<nav id="gauge" aria-label="Slides"></nav>
+
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,abs,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let sd=11;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=Array.from({length:900},()=>[rnd(),rnd(),rnd(),rnd()]);
+let w,h,dpr,wide,U;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;U=wide?min(h*.5,w*.3):min(w*.62,h*.3)}
+addEventListener('resize',size);size();
+
+/* ---------- the river, in world units (U = one canoe length) ---------- */
+const SEG=3.2; /* river length between slides */
+const cxAt=y=>sin(y*.45)*.9+sin(y*.17+1)*.6; /* river centre line, x as a function of distance y */
+const half=y=>1.05+.25*sin(y*.3+2);
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id);
+let camY=Deck.i*SEG,T=0,E=0;
+/* land: spruce crowns and rocks are seeded along the banks */
+const TREES=[];for(let i=0;i<900;i++){const q=R[i],y=-6+q[0]*(ids.length*SEG+12),side=q[1]<.5?-1:1,off=half(y)+.25+q[2]*q[2]*3.2;TREES.push([cxAt(y)+side*off,y,.12+q[3]*.16,q[3]])}
+const ROCKS=[];for(let i=0;i<60;i++){const q=R[i+300],y=q[0]*ids.length*SEG,side=q[1]<.5?-1:1;ROCKS.push([cxAt(y)+side*(half(y)*mix(.75,.95,q[2])),y,.03+q[3]*.04])}
+/* screen transform: the canoe's stretch sits right of the card on wide screens, above it on phones */
+let ox,oy;const sx=x=>ox+x*U,sy=y=>oy-(y-camY)*U;
+const dot=(c,x,y,r)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const line=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const rr=(x,y,a,b,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,a,b,r):g.rect(x,y,a,b)};
+function bubble(s,x,y,o={}){const f=max(15,U*.075);g.font=`700 ${f}px Barlow,sans-serif`;const pw=g.measureText(s).width+f*1.2,ph=f*1.8;x=clamp(x,pw/2+8,w-pw/2-8);g.fillStyle=o.bg||'#fff';
+ g.beginPath();g.moveTo(x-f*.4,y);g.lineTo(o.tx??x,o.ty??y+f*1.1);g.lineTo(x+f*.4,y);g.fill();rr(x-pw/2,y-ph,pw,ph,ph*.45);g.fill();g.fillStyle=o.c||'#2b2118';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-ph/2+1)}
+function tag(s,x,y,o={}){const f=max(14,U*.062);g.font=`700 ${f}px Barlow,sans-serif`;const pw=g.measureText(s).width+f*1.1,ph=f*1.7;x=clamp(x,pw/2+8,w-pw/2-8);g.fillStyle=o.bg||'#f3ead8';rr(x-pw/2,y-ph/2,pw,ph,ph/2);g.fill();g.fillStyle=o.c||'#2b2118';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y+1)}
+
+/* ---------- a canoe from above, bow pointing up; crew from bow to stern ---------- */
+const JACK=['#ff8a2b','#ffc91f','#3fbf7f','#56a8ff','#e2402b','#b07cff'];
+function canoe(x,y,L,ang,crew,o={}){g.save();g.translate(x,y);g.rotate(ang);
+ g.fillStyle='rgba(0,30,40,.22)';g.beginPath();g.ellipse(L*.03,L*.04,L*.15,L*.52,0,0,TAU);g.fill();
+ if(o.wake){g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=L*.012;for(let k=0;k<4;k++){const f=((T*1.2*(o.wake||1))+k/4)%1;g.globalAlpha=.6*(1-f);g.beginPath();g.moveTo(-L*.1,-L*.45+f*L*1.2);g.lineTo(-L*.18-f*L*.3,-L*.3+f*L*1.2);g.moveTo(L*.1,-L*.45+f*L*1.2);g.lineTo(L*.18+f*L*.3,-L*.3+f*L*1.2);g.stroke()}g.globalAlpha=1}
+ const hull=o.hull||'#c94a24';g.fillStyle=hull;g.beginPath();g.moveTo(0,-L*.5);g.bezierCurveTo(L*.17,-L*.3,L*.17,L*.3,0,L*.5);g.bezierCurveTo(-L*.17,L*.3,-L*.17,-L*.3,0,-L*.5);g.fill();
+ g.fillStyle='#f0d7a8';g.beginPath();g.moveTo(0,-L*.44);g.bezierCurveTo(L*.13,-L*.27,L*.13,L*.27,0,L*.44);g.bezierCurveTo(-L*.13,L*.27,-L*.13,-L*.27,0,-L*.44);g.fill();
+ for(let k=-3;k<=3;k++){g.strokeStyle='rgba(120,70,30,.45)';g.lineWidth=L*.01;g.beginPath();g.moveTo(-L*.12,k*L*.11);g.lineTo(L*.12,k*L*.11);g.stroke()}
+ if(o.leak){for(let k=0;k<6;k++){const f=(T*.9+k/6)%1;g.globalAlpha=1-f;dot('#4fb3e8',L*.02+sin(k*2)*L*.04,L*.28+f*L*.06,L*.012+f*L*.03)}g.globalAlpha=1}
+ const n=crew.length;crew.forEach((p,i)=>{if(!p)return;const py=mix(-L*.3,L*.32,n>1?i/(n-1):.5),s=L*.075*(p.s||1);
+  const rate=o.rate??2.6,ph=(o.sync===false?i*1.9:0)+(p.ph||0),side=p.side??(o.side??(i%2?-1:1)),sw=p.sw??.5,a=sin(T*rate+ph);
+  if(!p.noPaddle){const reach=L*(.22+sw*.12),bx=side*L*.12,by=py+a*reach*.5;g.strokeStyle='#6b4a2a';g.lineWidth=L*.016;g.beginPath();g.moveTo(side*L*.02,py);g.lineTo(bx+side*L*.12,by);g.stroke();
+   g.fillStyle='#8b5e34';g.beginPath();g.ellipse(bx+side*L*.15,by,L*.022,L*.055,0,0,TAU);g.fill();
+   if(a>.4&&!o.still){g.globalAlpha=.7;for(let k=0;k<3;k++)dot('#e8fbff',bx+side*L*(.17+k*.02),by+L*.03*k,L*.01);g.globalAlpha=1}}
+  dot(p.c||JACK[i%6],0,py,s*1.15);dot(p.skin||'#e0ab83',0,py-s*.15,s*.62);if(p.lead){g.fillStyle='#ffc91f';g.beginPath();g.arc(0,py-s*.15,s*.64,PI*.9,TAU+PI*.1);g.fill()}
+  if(p.hand){dot(p.c||JACK[i%6],-side*s*1.4,py-s*1.2,s*.35);dot(p.skin||'#e0ab83',-side*s*1.5,py-s*1.5,s*.28)}
+  if(p.map){g.fillStyle='#fff3cf';g.fillRect(-s*1.1,py-s*2.1,s*2.2,s*1.4);g.strokeStyle='#c88';g.lineWidth=1;g.strokeRect(-s*1.1,py-s*2.1,s*2.2,s*1.4)}});
+ g.restore()}
+const crew5=(o={})=>[{},{},{},{},{lead:1,c:'#ff8a2b'}].map((p,i)=>Object.assign(p,o[i]||{}));
+
+/* ---------- what happens on each stretch (local units: canoe length 1, river flows up) ---------- */
+const at=(i,dx,dy)=>[cxAt(i*SEG+dy)+dx,i*SEG+dy];
+const S={
+ title(){const[x,y]=at(0,0,-.55);canoe(sx(x),sy(y+(T*.06)%1*.4),U*.7,0,crew5(),{wake:1})},
+ why(i){const t=(E%10)/10,[x,y]=at(i,.35,-.9+sm(.05,.95,t)*2.2);canoe(sx(x),sy(y),U*.8,0,crew5(),{wake:1});
+  const[a,b]=at(i,-.55,.1+sin(E*.6)*.05);canoe(sx(a),sy(b),U*.45,sin(E*.7)*.25,[null,{c:'#56a8ff'},null],{rate:1.2});
+  tag('Alone: slow',sx(a),sy(b-.4));tag('As a team: far',sx(x),sy(y)-U*.5,{bg:'#ffc04d'})},
+ respect(i){const[x,y]=at(i,0,0),t=E%6,side=t>2.4?-1:1,X=sx(x),Y=sy(y);canoe(X,Y,U*.95,0,crew5(),{side,wake:1});
+  if(t>.4&&t<2.6){const sY=Y+U*.3;for(let k=0;k<3;k++){const f=((E*1.3)+k/3)%1;g.strokeStyle=`rgba(255,220,120,${1-f})`;g.lineWidth=3;g.beginPath();g.arc(X,sY,U*(.06+f*.5),0,TAU);g.stroke()}bubble('Switch sides!',X-U*.4,Y+U*.18,{bg:'#ffc04d',tx:X-U*.06,ty:Y+U*.28})}
+  if(t>2.6){g.globalAlpha=sm(2.6,3,t);for(let k=0;k<4;k++)bubble('OK',X+U*.28,Y-U*(.3-k*.15),{tx:X+U*.05,ty:Y-U*(.3-k*.15)+4});g.globalAlpha=1}
+  tag('Leader',X,Y+U*.62,{bg:'#ffc04d'})},
+ coop(i){const sp=wide?.55:.38,[x1,y1]=at(i,-sp,.1),X1=sx(x1),Y1=sy(y1);canoe(X1,Y1,U*.7,E*.9,crew5(),{sync:false,rate:3});tag('Out of sync: circles',X1,Y1+U*.5,{bg:'#ffd0c2'});
+  const u=(E*.12)%1,[x2,y2]=at(i,sp,-1.2+u*2.6);canoe(sx(x2),sy(y2),U*.7,0,crew5(),{wake:1.4,rate:2.8});tag('In sync: far and fast',sx(x2),sy(y2)+U*.45,{bg:'#cdeedb'})},
+ mistake(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),t=E%9,miss=t>1.2&&t<3,hand=t>3&&t<6.2;
+  const c=crew5({1:miss?{sw:-.2,ph:2.2}:hand?{noPaddle:1,hand:1,c:'#56a8ff'}:{c:'#56a8ff'}});c[1].c='#56a8ff';canoe(X,Y,U*.95,0,c,{wake:1});
+  const py=Y+mix(-U*.95*.3,U*.95*.32,1/4);if(miss){for(let k=0;k<12;k++){const a=k/12*TAU+E*3,r=U*(.05+.08*((E*2+k*.3)%1));dot('rgba(220,248,255,.9)',X-U*.2+cos(a)*r,py+sin(a)*r,4)}tag('Missed stroke',X-U*.55,py,{bg:'#ffd0c2'})}
+  if(hand)bubble('My mistake. I’ll fix it.',X+U*.45,py-U*.05,{tx:X+U*.08,ty:py-U*.02});if(t>6.2)tag('Lesson learned',X+U*.45,py,{bg:'#cdeedb'})},
+ critic(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),t=E%10,k=sm(4,6,t)*(1-sm(9.4,10,t));canoe(X,Y,U*.95,0,crew5({0:{sw:mix(.1,1,k)}}),{wake:mix(.8,1.8,k)});
+  if(t>1&&t<4.2)bubble('Try reaching further forward.',X-U*.15,Y+U*.18,{bg:'#ffc04d',tx:X,ty:Y+U*.27});if(t>4.4&&t<6.6)bubble('Thanks, I will.',X+U*.35,Y-U*.3,{tx:X+U*.03,ty:Y-U*.28});
+  const bx=X+U*.42,by=Y+U*.25;tag('Speed',bx,by-U*.12);g.fillStyle='rgba(255,255,255,.6)';rr(bx-U*.2,by,U*.4,U*.05,U*.025);g.fill();g.fillStyle='#3fbf7f';rr(bx-U*.2,by,U*.4*mix(.35,.95,k),U*.05,U*.025);g.fill()},
+ resp(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),L=U*.95,t=E%9,k=sm(1.6,3.8,t)*(1-sm(8.4,9,t));const c=crew5();c[2]=k>.97?{map:1,c:'#ffc91f'}:{c:'#ffc91f'};canoe(X,Y,L,0,c,{wake:1});
+  if(k>0&&k<.97){const my=mix(Y+L*.32,Y,k);g.fillStyle='#fff3cf';g.fillRect(X-L*.06,my-L*.04-sin(PI*k)*L*.08,L*.12,L*.08)}
+  if(t>.6&&t<3)bubble('Can you navigate?',X-U*.3,Y+U*.2,{bg:'#ffc04d',tx:X,ty:Y+U*.3});if(t>4)bubble('I’ve got the map.',X+U*.38,Y-U*.04,{tx:X+U*.05,ty:Y})},
+ honest(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),t=E%11,leak=t>1&&t<6.2,tr=t>6.2?sm(6.2,8.2,t):.4;canoe(X,Y,U*.95,0,crew5(),{leak,wake:1});
+  if(t>2&&t<6.2)bubble('We have a leak back here.',X+U*.4,Y+U*.12,{tx:X+U*.03,ty:Y+U*.25});if(t>6.4&&t<9)bubble('Thanks for telling us.',X-U*.38,Y+U*.42,{bg:'#ffc04d',tx:X,ty:Y+U*.32});
+  const bx=X+U*.5,by=Y-U*.45;tag('Trust',bx,by-U*.12);g.fillStyle='rgba(255,255,255,.6)';rr(bx-U*.2,by,U*.4,U*.05,U*.025);g.fill();g.fillStyle='#ffc04d';rr(bx-U*.2,by,U*.4*tr,U*.05,U*.025);g.fill()},
+ accept(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),L=U*.95;const C=[{c:'#56a8ff',s:.8,skin:'#8d5524'},{c:'#3fbf7f',s:1.25},{c:'#b07cff',s:.95,skin:'#c68642'},{c:'#ff8a2b',s:1.05,skin:'#f1c27d'},{lead:1,c:'#e2402b',skin:'#a86b3c'}];canoe(X,Y,L,0,C,{wake:1});
+  ['Quick','Strong','Steady','Calm','Steers'].forEach((s,k)=>{const py=Y+mix(-L*.3,L*.32,k/4);tag(s,X+(k%2?-1:1)*U*.38,py)})},
+ prep(i){const[x,y]=at(i,0,0),bx=x-.15,X=sx(bx-.15),Y=sy(y);g.fillStyle='#d9c38f';g.beginPath();g.ellipse(sx(bx+.25),Y,U*.75,U*.72,0,0,TAU);g.fill();g.fillStyle='#e6d3a3';g.beginPath();g.ellipse(sx(bx+.25),Y,U*.62,U*.6,0,0,TAU);g.fill();canoe(X,Y,U*.8,.12,[{noPaddle:1},null,null,{noPaddle:1,lead:1}],{rate:0,still:1});
+  const items=[['Life jacket on','#ff8a2b'],['Paddle','#8b5e34'],['Map and route','#fff3cf'],['Water and food','#56a8ff'],['Know the plan','#3fbf7f']],t=E%10;
+  items.forEach(([s,c],k)=>{const ix=sx(bx+.42),iy=Y-U*.48+k*U*.24;dot(c,ix-U*.24,iy,U*.05);tag(s,ix+U*.08,iy,{bg:t>1+k*1.3?'#cdeedb':'#f3ead8'})})},
+ comm(i){const[x,y]=at(i,0,0),X=sx(x),Y=sy(y),L=U*.95,t=E%8;canoe(X,Y,L,0,crew5(),{wake:1});const top=Y-L*.3,bot=Y+L*.32;
+  g.strokeStyle='#ffc04d';g.lineWidth=4;g.setLineDash([8,8]);g.lineDashOffset=t<4?E*30:-E*30;g.beginPath();g.moveTo(X+L*.24,bot);g.quadraticCurveTo(X+L*.42,Y,X+L*.24,top);g.stroke();g.setLineDash([]);
+  if(t<4){bubble('Rock ahead! Steer left.',X-U*.42,top,{tx:X-U*.04,ty:top+6});tag('Speak',X+L*.5,Y)}else{bubble('Got it. Steering left.',X-U*.42,bot,{bg:'#ffc04d',tx:X-U*.04,ty:bot+6});tag('Listen and answer',X+L*.55,Y,{bg:'#ffc04d'})}
+  const[rx,ry]=at(i,-.3,1.2);dot('#6f7c80',sx(rx),sy(ry),U*.07);dot('#8d9a9e',sx(rx)-3,sy(ry)-3,U*.05)},
+ q1(i){const[x,y]=at(i,.1,-.2);canoe(sx(x),sy(y),U*.6,.2,crew5(),{rate:0,still:1})},
+ q2(i){S.q1(i)},
+ end(i){const[x,y]=at(i,0,-.7);canoe(sx(x),sy(y),U*.7,0,crew5(),{wake:.6,rate:1.5});const[fx,fy]=at(i,.95,-.75);
+  g.strokeStyle='#eee';g.lineWidth=3;line('#eee',3,sx(fx),sy(fy),sx(fx),sy(fy)-U*.35);g.fillStyle='#e2402b';g.beginPath();g.moveTo(sx(fx),sy(fy)-U*.35);g.lineTo(sx(fx)+U*.2+sin(T*4)*4,sy(fy)-U*.29);g.lineTo(sx(fx),sy(fy)-U*.23);g.fill();
+  for(let k=0;k<9;k++){const on=sm(k*.25,k*.25+.4,E);g.globalAlpha=on;const bs=min(U*.2,w*.1);dot('#f3ead8',sx(x)+(k-4)*bs,sy(y)-U*.55,bs*.3);dot(k<4?'#b4441c':'#0d6b78',sx(x)+(k-4)*bs,sy(y)-U*.55,bs*.22);g.globalAlpha=1}}
+};
+
+/* ---------- frame ---------- */
+const gauge=document.getElementById('gauge');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};gauge.appendChild(b)});
+Deck.init({onChange(i){[...gauge.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+function frame(ms){T=ms/1000;E=T-Deck.t0;const target=Deck.i*SEG;camY+=(target-camY)*(RM?1:min(1,.035+0*abs(target-camY)));
+ const quiz=ids[Deck.i][0]==='q',card=!['title','end'].includes(ids[Deck.i])&&!quiz;
+ ox=w/2+(wide&&card?w*.17:0)-cxAt(camY)*U;oy=wide?h*.52:(card?h*.3:h*.55);
+ g.setTransform(dpr,0,0,dpr,0,0);
+ /* land */
+ g.fillStyle='#2f6b45';g.fillRect(0,0,w,h);
+ const y0=camY-(h-oy)/U-1,y1=camY+oy/U+1;
+ /* banks and water as smooth shapes */
+ const band=(pad,fill)=>{g.fillStyle=fill;g.beginPath();for(let yy=y0;yy<=y1;yy+=.05)g.lineTo(sx(cxAt(yy)-half(yy)-pad),sy(yy));for(let yy=y1;yy>=y0;yy-=.05)g.lineTo(sx(cxAt(yy)+half(yy)+pad),sy(yy));g.fill()};
+ band(.14,'#c9b27c');band(.06,'#8fb7a8');{const q=g.createLinearGradient(sx(cxAt(camY)-1.2),0,sx(cxAt(camY)+1.2),0);q.addColorStop(0,'#14697a');q.addColorStop(.5,'#1b8296');q.addColorStop(1,'#14697a');band(0,q)}
+ /* current lines drifting downstream */
+ g.strokeStyle='rgba(220,250,255,.22)';g.lineWidth=2;for(let k=0;k<80;k++){const q=R[k+500],yy=y0+((q[0]*(y1-y0)+T*.25)%(y1-y0)),c=cxAt(yy),hw=half(yy),x=c+(q[1]*2-1)*hw*.85;g.beginPath();g.moveTo(sx(x),sy(yy));g.lineTo(sx(x+.02),sy(yy+.25+q[2]*.3));g.stroke()}
+ for(const[x,y,r]of ROCKS){if(y<y0||y>y1)continue;dot('#5f6b6e',sx(x),sy(y),r*U);dot('#7d898c',sx(x)-r*U*.3,sy(y)-r*U*.3,r*U*.6)}
+ /* spruce from above: dark star shapes with a light centre */
+ for(const[x,y,r,q]of TREES){if(y<y0-.5||y>y1+.5)continue;const X=sx(x),Y=sy(y),s=r*U;if(X<-s||X>w+s)continue;g.fillStyle=q<.3?'#1d4d33':q<.7?'#225a3a':'#2a6a41';g.beginPath();for(let k=0;k<16;k++){const a=k/16*TAU,rr2=k%2?s*.55:s;g.lineTo(X+cos(a)*rr2,Y+sin(a)*rr2)}g.fill();dot('#3d8a57',X-s*.15,Y-s*.15,s*.3)}
+ /* scenes near the camera */
+ for(let i=0;i<ids.length;i++){if(abs(i*SEG-camY)>SEG*1.2)continue;E=T-(i===Deck.i?Deck.t0:0);g.save();g.globalAlpha=i===Deck.i?1:.6;S[ids[i]](i);g.restore()}
+ /* soft shade behind the card for reading */
+ if(card&&wide){const q=g.createLinearGradient(0,0,w*.45,0);q.addColorStop(0,'rgba(8,30,22,.45)');q.addColorStop(1,'rgba(8,30,22,0)');g.fillStyle=q;g.fillRect(0,0,w*.45,h)}
+ if(quiz||(!card&&true)){g.fillStyle=quiz?'rgba(6,24,18,.5)':'rgba(6,24,18,.18)';g.fillRect(0,0,w,h)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

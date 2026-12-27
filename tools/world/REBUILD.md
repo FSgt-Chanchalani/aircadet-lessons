@@ -2,9 +2,9 @@
 
 Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for every lesson", toolkit in `tools/ink/`), in its real setting. Keep the slide text, the official content and the end slide; rebuild the game in the same setting and reword old-theme questions. Run `python3 tools/check.py <ID>`, then tick it here in the same commit. Before changing a lesson, run `python3 tools/ink/archive.py <ID>` to keep its old version. Work top to bottom.
 
-- [ ] M103.01 Identify the Responsibilities of a Follower in a Team
-- [ ] M103.02 Map a Personal Goal for the Training Year
-- [ ] M103.03 Participate in Teambuilding Activities
+- [x] M103.01 Identify the Responsibilities of a Follower in a Team
+- [x] M103.02 Map a Personal Goal for the Training Year
+- [x] M103.03 Participate in Teambuilding Activities
 - [ ] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
 - [x] M106.02 Carry Out Safety Precautions on the Cadet Air Rifle
 - [x] M106.03 Apply Basic Marksmanship Techniques
