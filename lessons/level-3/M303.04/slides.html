@@ -4,195 +4,228 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M303.04 Communicate as a Team Leader</title>
-<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.04, communicate as a team leader. Pencil sketches on notebook paper: a paper-airplane message flies from sender to receiver, past verbal and non-verbal communication, hearing versus listening, receiving, interpreting and responding, then through three zones of barriers (intrapersonal, distraction and delivery) before it lands.">
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.04, communicate as a team leader. The squadron drill hall: verbal and non-verbal communication, hearing versus active listening, the communication process, barriers, and a back-to-back activity.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a senior cadet sketching ideas in a notebook while explaining: clear, friendly, a little playful.
-   IDEA: a message is a paper airplane. It leaves the sender, has to be caught by a listener, gets unfolded and read, and flies back. Barriers are weather and clutter on its route.
-   PICTURE: lined notebook paper with pencil sketches that draw themselves. The camera follows one paper plane from page to page: past talking and waving stick figures, a listener with headphones it bounces off, a storm of feelings, flashing signs and noise, scribbled foreign words, a plane that splits in two and a pile of paper, until it lands in a pair of hands.
-   COLOUR and TYPE: notebook cream, ruled blue lines, a red margin, graphite grey, highlighter yellow and red pen. Barlow Condensed for hand-lettered labels, Barlow for sentences.
-   LAYOUT: notes on the left of the red margin line; the sketches fill the rest; on a phone the sketches are on top. Navigation is a row of small paper planes. */
-:root{--paper:#fbfaf3;--rule:#bcd5ee;--margin:#e46a5f;--lead:#30343b;--hi:#ffe14d;--pen:#d0342c;--mute:#6f747d}
+/* VOICE: a friendly senior cadet: real cadet life, short and clear.
+   IDEA: the squadron drill hall: sender and receiver, active listening, barriers, and a back-to-back activity.
+   PICTURE: the inked drill hall with high windows, pennants and honour boards, inked cartoon cadets, the rolling whiteboard.
+   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--lead);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:4.5vw;top:9vh;bottom:13vh;width:min(36vw,580px);display:flex;flex-direction:column}
-.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .55s .15s}
-.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--pen)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
 h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
-h1{font-size:clamp(56px,min(8vw,13vh),130px)}h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
 .col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
-.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
 b{font-weight:700}
 .ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
 .ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
-.ls li::before{content:"";position:absolute;left:0;top:.35em;width:.75em;height:.55em;background:none;border:2px solid var(--lead);transform:skew(-12deg)}
-.ls li.in::before{background:var(--hi)}
-.ls[data-steps] li{opacity:.28}.ls[data-steps] li.in{opacity:1}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
 .ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
 .qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
-.qc li{border-top:1.5px solid var(--lead);padding-top:8px;counter-increment:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
 .qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
-.qc .q::before{content:counter(q) "  ";color:var(--pen)}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px);color:#1f5fa8}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
 .qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--pen);font-size:1.08em}
-#planes{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:7px;z-index:5;align-items:center}
-#planes button{appearance:none;width:16px;height:10px;border:0;padding:0;background:#c9cdd3;cursor:pointer;clip-path:polygon(0 0,100% 50%,0 100%,25% 50%)}
-#planes button.done{background:var(--lead)}#planes button.cur{background:var(--pen)}
-#planes button:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
 @media (max-aspect-ratio:105/100){
- .col{left:5vw;right:5vw;width:auto;top:auto;bottom:8vh;max-height:52vh;overflow:hidden}
- .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}#planes{bottom:2.6vh;gap:4px}
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
 }
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 
-<section class="slide" data-id="title" data-st="0"><div class="col"><p class="k">EO M303.04</p><h1 class="lt">Communicate as a Team Leader</h1><p class="big"><b>You</b><br/><b>Team</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Communicate as a Team Leader</p><p>How a message gets from you to your team, and what gets in the way.</p></aside></section>
-<section class="slide" data-id="why" data-st="0"><div class="col"><p class="k">Why it matters</p><h2>Ideas have to travel</h2><p class="big">It breaks down barriers between people</p></div><aside class="say" hidden=""><p>Ideas have to travel</p><p>Communication lets ideas flow from you to others, and back.</p><p>It breaks down barriers between people.</p></aside></section>
-<section class="slide" data-id="vn" data-st="1" data-steps="3"><div class="col"><p class="k">Part 1 · Verbal and non-verbal</p><h2>A sender and a receiver</h2><ul class="ls" data-steps="3">
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M303.04 · 60 min</p><h1 class="lt">Communicate as a Team Leader</h1><p class="big"><b>You</b>, <b>Team</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Communicate as a Team Leader</p><p>How a message gets from you to your team, and what gets in the way.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Ideas have to travel</h2><p class="big">It breaks down barriers between people</p></div><aside class="say" hidden=""><p>Ideas have to travel</p><p>Communication lets ideas flow from you to others, and back.</p><p>It breaks down barriers between people.</p></aside></section>
+<section class="slide" data-id="vn" data-steps="3"><div class="col"><p class="k">Part 1 · Verbal and non-verbal</p><h2>A sender and a receiver</h2><ul class="ls" data-steps="3">
 <li class="big" data-s="1"><strong>Verbal</strong></li>
 <li class="big" data-s="2"><strong>Non-verbal</strong></li>
 <li class="big" data-s="3"><strong>Written</strong></li></ul></div><aside class="say" hidden=""><p>A sender and a receiver</p><p>Verbal Speaking: conversations, meetings, speeches.</p><p>Non-verbal Body language and gestures: shortcuts both people know.</p><p>Written Memos and email: accessible and usually permanent.</p><p>Ask: examples of body language and gestures?</p></aside></section>
-<section class="slide" data-id="q1" data-st="1"><div class="col"><p class="k">Check</p><ol class="qc">
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
 <li><span class="q">Every form of communication must have?</span><div class="ans" data-s="1"><span>A <b>sender</b> and a <b>receiver</b>.</span></div></li>
 <li><span class="q">When is verbal communication used?</span><div class="ans" data-s="2"><span>Conversations, meetings, interviews, speeches.</span></div></li>
 <li><span class="q">Three types of non-verbal?</span><div class="ans" data-s="3"><span>Body language, gestures, <b>written</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>Every form of communication must have?</p><p>A sender and a receiver.</p><p>When is verbal communication used?</p><p>Conversations, meetings, interviews, speeches.</p><p>Three types of non-verbal?</p><p>Body language, gestures, written.</p></aside></section>
-<section class="slide" data-id="hl" data-st="2" data-steps="2"><div class="col"><p class="k">Part 2 · Hearing and listening</p><h2>Hearing isn't listening</h2><ul class="ls" data-steps="2">
+<section class="slide" data-id="hl" data-steps="2"><div class="col"><p class="k">Part 2 · Hearing and listening</p><h2>Hearing isn't listening</h2><ul class="ls" data-steps="2">
 <li class="big" data-s="1"><strong>Hearing</strong></li>
 <li class="big" data-s="2"><strong>Listening</strong></li></ul></div><aside class="say" hidden=""><p>Hearing isn't listening</p><p>Ask first: is there a difference?</p><p>Hearing Happens on its own, whether you want it or not.</p><p>Listening An effort: you pay attention to the speaker.</p></aside></section>
-<section class="slide" data-id="act" data-st="2" data-steps="4"><div class="col"><p class="k">Part 2 · Active listening</p><h2>Catch it properly</h2><ul class="ls" data-steps="4">
+<section class="slide" data-id="act" data-steps="4"><div class="col"><p class="k">Part 2 · Active listening</p><h2>Listen actively</h2><ul class="ls" data-steps="4">
 <li class="big" data-s="1">Repeat it back</li>
 <li class="big" data-s="2">Concentrate. Don't talk about yourself</li>
 <li class="big" data-s="3">Ask when you don't understand</li>
-<li class="big" data-s="4">Support their feelings. Allow silences</li></ul></div><aside class="say" hidden=""><p>Catch it properly</p><p>Repeat it back in your own words.</p><p>Concentrate. Don't talk about yourself.</p><p>Ask when you don't understand.</p><p>Support their feelings. Allow silences.</p><p>Hold back judgment: it shows respect.</p></aside></section>
-<section class="slide" data-id="poor" data-st="2" data-steps="4"><div class="col"><p class="k">Part 2 · Poor listening habits</p><h2>Ways to drop the message</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="4">Support their feelings. Allow silences</li></ul></div><aside class="say" hidden=""><p>Listen actively</p><p>Repeat it back in your own words.</p><p>Concentrate. Don't talk about yourself.</p><p>Ask when you don't understand.</p><p>Support their feelings. Allow silences.</p><p>Hold back judgment: it shows respect.</p></aside></section>
+<section class="slide" data-id="poor" data-steps="4"><div class="col"><p class="k">Part 2 · Poor listening habits</p><h2>Poor listening habits</h2><ul class="ls" data-steps="4">
 <li class="big" data-s="1">Planning your reply while they talk</li>
 <li class="big" data-s="2">Letting your mind wander</li>
 <li class="big" data-s="3">Interrupting, or finishing their sentences</li>
-<li class="big" data-s="4">Jumping to conclusions</li></ul></div><aside class="say" hidden=""><p>Ways to drop the message</p><p>Planning your reply while they talk.</p><p>Letting your mind wander.</p><p>Interrupting, or finishing their sentences.</p><p>Jumping to conclusions.</p></aside></section>
-<section class="slide" data-id="ting" data-st="2" data-steps="4"><div class="col"><p class="k">Part 2 · Listen with everything</p><h2>Heart, mind, ears, eyes</h2><p class="big"><b>Heart</b><br/><b>Mind</b><br/><b>Ears</b><br/><b>Eyes</b></p></div><aside class="say" hidden=""><p>Heart, mind, ears, eyes</p><p>The Chinese character for "listen" is made of four parts: the heart, the mind, the ears and the eyes.</p><p>Get involved physically, mentally and verbally. Take notes. Ask questions after.</p></aside></section>
-<section class="slide" data-id="q2" data-st="2"><div class="col"><p class="k">Check</p><ol class="qc">
+<li class="big" data-s="4">Jumping to conclusions</li></ul></div><aside class="say" hidden=""><p>Poor listening habits</p><p>Planning your reply while they talk.</p><p>Letting your mind wander.</p><p>Interrupting, or finishing their sentences.</p><p>Jumping to conclusions.</p></aside></section>
+<section class="slide" data-id="ting" data-steps="4"><div class="col"><p class="k">Part 2 · Listen with everything</p><h2>Heart, mind, ears, eyes</h2><p class="big"><b>Heart</b>, <b>Mind</b>, <b>Ears</b>, <b>Eyes</b></p></div><aside class="say" hidden=""><p>Heart, mind, ears, eyes</p><p>The Chinese character for "listen" is made of four parts: the heart, the mind, the ears and the eyes.</p><p>Get involved physically, mentally and verbally. Take notes. Ask questions after.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
 <li><span class="q">What does "listen" mean?</span><div class="ans" data-s="1"><span>Make an <b>effort</b> to hear; pay attention.</span></div></li>
 <li><span class="q">Some poor listening habits?</span><div class="ans" data-s="2"><span>Planning a reply, wandering mind, interrupting, jumping to conclusions…</span></div></li>
 <li><span class="q">How should listeners get involved?</span><div class="ans" data-s="3"><span><b>Physically</b>, <b>mentally</b> and <b>verbally</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>What does "listen" mean?</p><p>Make an effort to hear; pay attention.</p><p>Some poor listening habits?</p><p>Planning a reply, wandering mind, interrupting, jumping to conclusions…</p><p>How should listeners get involved?</p><p>Physically, mentally and verbally.</p></aside></section>
-<section class="slide" data-id="proc" data-st="3" data-steps="3"><div class="col"><p class="k">Part 3 · The process</p><h2>Catch, read, throw back</h2><ul class="ls" data-steps="3">
+<section class="slide" data-id="proc" data-steps="3"><div class="col"><p class="k">Part 3 · The process</p><h2>The communication process</h2><ul class="ls" data-steps="3">
 <li class="big" data-s="1"><strong>Receive</strong></li>
 <li class="big" data-s="2"><strong>Interpret</strong></li>
-<li class="big" data-s="3"><strong>Respond</strong></li></ul></div><aside class="say" hidden=""><p>Catch, read, throw back</p><p>Receive Listen. Write down big messages. Ask if unsure.</p><p>Interpret You read it through your own definitions.</p><p>Respond Show it arrived, to the sender or to others.</p></aside></section>
-<section class="slide" data-id="q3" data-st="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li class="big" data-s="3"><strong>Respond</strong></li></ul></div><aside class="say" hidden=""><p>The communication process</p><p>Receive Listen. Write down big messages. Ask if unsure.</p><p>Interpret You read it through your own definitions.</p><p>Respond Show it arrived, to the sender or to others.</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Check</p><ol class="qc">
 <li><span class="q">What comes after receiving?</span><div class="ans" data-s="1"><span><b>Interpreting.</b></span></div></li>
 <li><span class="q">Confused by a message. What do you do?</span><div class="ans" data-s="2"><span><b>Ask questions.</b></span></div></li>
 <li><span class="q">Who may get the response?</span><div class="ans" data-s="3"><span>The sender</span></div></li></ol></div><aside class="say" hidden=""><p>What comes after receiving?</p><p>Interpreting.</p><p>Confused by a message. What do you do?</p><p>Ask questions.</p><p>Who may get the response?</p><p>The sender, or another person or group who acts on it.</p></aside></section>
-<section class="slide" data-id="bar" data-st="4"><div class="col"><p class="k">Part 4 · Barriers</p><h2>Rough air ahead</h2><p class="big"><b>Real</b><br/><b>Receive</b></p></div><aside class="say" hidden=""><p>Rough air ahead</p><p>The real message is the one others receive, not the one you meant.</p><p>Barriers can cause confusion, resentment, withdrawal and less problem solving.</p></aside></section>
-<section class="slide" data-id="intra" data-st="5" data-steps="3"><div class="col"><p class="k">Barriers · 1 · Intrapersonal</p><h2>Weather inside people</h2><ul class="ls" data-steps="3">
+<section class="slide" data-id="bar"><div class="col"><p class="k">Part 4 · Barriers</p><h2>Barriers to communication</h2><p class="big"><b>Real</b>, <b>Receive</b></p></div><aside class="say" hidden=""><p>Barriers to communication</p><p>The real message is the one others receive, not the one you meant.</p><p>Barriers can cause confusion, resentment, withdrawal and less problem solving.</p></aside></section>
+<section class="slide" data-id="intra" data-steps="3"><div class="col"><p class="k">Barriers · 1 · Intrapersonal</p><h2>Inside the person</h2><ul class="ls" data-steps="3">
 <li class="big" data-s="1">Stress and strong emotion</li>
 <li class="big" data-s="2">Misinterpretation and poor listening</li>
-<li class="big" data-s="3">Closed-mindedness and prejudice</li></ul></div><aside class="say" hidden=""><p>Weather inside people</p><p>Stress and strong emotion.</p><p>Misinterpretation and poor listening.</p><p>Closed-mindedness and prejudice.</p></aside></section>
-<section class="slide" data-id="dist" data-st="6" data-steps="2"><div class="col"><p class="k">Barriers · 2 · Distraction</p><h2>Flashing and noise</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="3">Closed-mindedness and prejudice</li></ul></div><aside class="say" hidden=""><p>Inside the person</p><p>Stress and strong emotion.</p><p>Misinterpretation and poor listening.</p><p>Closed-mindedness and prejudice.</p></aside></section>
+<section class="slide" data-id="dist" data-steps="2"><div class="col"><p class="k">Barriers · 2 · Distraction</p><h2>Noise and distraction</h2><ul class="ls" data-steps="2">
 <li class="big" data-s="1"><strong>Visual</strong></li>
-<li class="big" data-s="2"><strong>Auditory</strong></li></ul></div><aside class="say" hidden=""><p>Flashing and noise</p><p>Visual Something in the corner of your eye.</p><p>Auditory Noise. Stop, wait, then start again.</p></aside></section>
-<section class="slide" data-id="deliv" data-st="7" data-steps="3"><div class="col"><p class="k">Barriers · 3 · Delivery</p><h2>How it's sent</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="2"><strong>Auditory</strong></li></ul></div><aside class="say" hidden=""><p>Noise and distraction</p><p>Visual Something in the corner of your eye.</p><p>Auditory Noise. Stop, wait, then start again.</p></aside></section>
+<section class="slide" data-id="deliv" data-steps="3"><div class="col"><p class="k">Barriers · 3 · Delivery</p><h2>How it's sent</h2><ul class="ls" data-steps="3">
 <li class="big" data-s="1"><strong>Language</strong></li>
 <li class="big" data-s="2"><strong>Mixed messages</strong></li>
 <li class="big" data-s="3"><strong>Overload</strong></li></ul></div><aside class="say" hidden=""><p>How it's sent</p><p>Language Keep the words simple.</p><p>Mixed messages Words, tone and body saying different things.</p><p>Overload Send only what they need to know.</p></aside></section>
-<section class="slide" data-id="puz" data-st="8" data-steps="3"><div class="col"><p class="k">Part 5 · Activity</p><h2>Back to back</h2><ul class="ls" data-steps="3">
+<section class="slide" data-id="puz" data-steps="3"><div class="col"><p class="k">Part 5 · Activity</p><h2>Back to back</h2><ul class="ls" data-steps="3">
 <li class="big" data-s="1">Round 1: only A talks</li>
 <li class="big" data-s="2">Round 2</li>
 <li class="big" data-s="3">Round 3: both talk freely</li></ul></div><aside class="say" hidden=""><p>Back to back</p><p>Pairs, back to back. A has the design. B has the pieces. 3 minutes a round.</p><p>Round 1: only A talks.</p><p>Round 2: B asks; A says only yes or no.</p><p>Round 3: both talk freely.</p></aside></section>
-<section class="slide" data-id="deb" data-st="8"><div class="col"><p class="k">Debrief</p><h2>What got in the way?</h2><ul class="ls"><li class="big">Why was it frustrating?</li><li class="big">Which barriers did you have to beat?</li><li class="big">When have you been missing pieces in real life?</li><li class="big">How can a team pass information better?</li></ul></div><aside class="say" hidden=""><p>What got in the way?</p><p>Why was it frustrating?</p><p>Which barriers did you have to beat?</p><p>When have you been missing pieces in real life?</p><p>How can a team pass information better?</p></aside></section>
+<section class="slide" data-id="deb"><div class="col"><p class="k">Debrief</p><h2>What got in the way?</h2><ul class="ls">
+<li class="big">Why was it frustrating?</li>
+<li class="big">Which barriers did you have to beat?</li>
+<li class="big">When have you been missing pieces in real life?</li>
+<li class="big">How can a team pass information better?</li></ul></div><aside class="say" hidden=""><p>What got in the way?</p><p>Why was it frustrating?</p><p>Which barriers did you have to beat?</p><p>When have you been missing pieces in real life?</p><p>How can a team pass information better?</p></aside></section>
 <section class="slide" data-id="end" data-st="9"><div class="fin" data-fx="planes" data-pal="#2a2a2a,#4a4a52,#ffd36b" data-qs="note"><ul class="fin-sum"><li>Communicate <b>clearly</b> as a team leader.</li><li>Brief, listen, confirm understanding.</li><li>Your skills grow with <b>experience</b>.</li></ul><p class="fin-close">Take every chance to communicate with others.</p></div></section>
 
-<nav id="planes" aria-label="Slides"></nav>
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
-<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
-const LEAD='#30343b',PEN='#d0342c',HI='#ffe14d',BLUE='#1f5fa8',RULE='#bcd5ee',PAPER='#fbfaf3';
-/* stations along the notebook, 100 units apart */
-const SX=i=>i*100;
-let T=0,lt=0,cam=0,last=-1,stepT=0,lastStep=-1,drawT=0;
-/* seeded wobble for a hand-drawn line */let sd=3;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;const WOB=[...Array(400)].map(()=>R()-.5);
-function sk(pts,col=LEAD,lw=2,k=1){/* pencil line through points, drawn up to fraction k */if(k<=0)return;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();const n=pts.length-1,upto=k*n;for(let i=0;i<=n;i++){if(i>upto+1)break;let [x,y]=pts[i];if(i>upto){const f=upto-(i-1),[px,py]=pts[i-1];x=mix(px,x,f);y=mix(py,y,f)}const wv=WOB[(i*7)%400]*1.4;i?g.lineTo(x+wv,y-wv):g.moveTo(x,y)}g.stroke()}
-function circ(x,y,r,col=LEAD,lw=2,k=1){const p=[];for(let i=0;i<=24;i++){const a=i/24*TAU-PI/2;p.push([x+cos(a)*r*(1+WOB[i]*.06),y+sin(a)*r*(1+WOB[i+30]*.06)])}sk(p,col,lw,k)}
-function person(x,y,s,o={}){/* stick figure: o.arm (0..1 wave), o.lean, o.phones, o.catch */const k=o.k??1,hy=y-s*7;circ(x,hy,s*1.4,LEAD,2.2,k);sk([[x,hy+s*1.4],[x+(o.lean||0)*s,y-s*2.2]],LEAD,2.4,k);sk([[x+(o.lean||0)*s,y-s*2.2],[x-s*1.2,y]],LEAD,2.4,k);sk([[x+(o.lean||0)*s,y-s*2.2],[x+s*1.2,y]],LEAD,2.4,k);
- const sh=[x+(o.lean||0)*s*.4,hy+s*2.6],a=o.arm||0;sk([sh,[sh[0]+s*1.6,sh[1]-a*s*2.4+(1-a)*s*1.4],[sh[0]+s*2.2+(o.catch?s:0),sh[1]-a*s*3.6+(1-a)*s*2.4]],LEAD,2.2,k);sk([sh,[sh[0]-s*1.4,sh[1]+s*1.4],[sh[0]-s*1.8,sh[1]+s*2.8]],LEAD,2.2,k);
- if(o.phones){g.fillStyle=LEAD;g.fillRect(x-s*1.9,hy-s*.5,s*.6,s*1.1);g.fillRect(x+s*1.3,hy-s*.5,s*.6,s*1.1);sk([[x-s*1.6,hy-s*.6],[x,hy-s*2.2],[x+s*1.6,hy-s*.6]],LEAD,2,k)}
- if(o.mouth){sk([[x+s*.3,hy+s*.5],[x+s*.9,hy+s*.5]],LEAD,2)}}
-function plane(x,y,s,ang,col='#fff'){g.save();g.translate(x,y);g.rotate(ang);g.fillStyle='rgba(48,52,59,.15)';g.beginPath();g.moveTo(s*1.4,s*1.6);g.lineTo(-s*1.2,s*1.1+s*.5);g.lineTo(-s*.6,s*1.6);g.fill();
- g.fillStyle=col;g.strokeStyle=LEAD;g.lineWidth=1.8;g.beginPath();g.moveTo(s*1.6,0);g.lineTo(-s*1.2,-s*.8);g.lineTo(-s*.5,0);g.closePath();g.fill();g.stroke();g.fillStyle='#e9eef5';g.beginPath();g.moveTo(s*1.6,0);g.lineTo(-s*1.2,s*.55);g.lineTo(-s*.5,0);g.closePath();g.fill();g.stroke();
- g.strokeStyle=RULE;g.lineWidth=1;g.beginPath();g.moveTo(-s*.9,-s*.4);g.lineTo(s*.8,-s*.1);g.stroke();g.restore()}
-function hand(t,x,y,sz,col=LEAD,al='center',k=1){if(k<=0)return;g.save();g.globalAlpha=k;g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y);g.restore()}
-function highlight(x,y,wd,hh,k){if(k<=0)return;g.fillStyle='rgba(255,225,77,.75)';g.beginPath();g.moveTo(x,y-hh/2);g.lineTo(x+wd*k,y-hh/2+2);g.lineTo(x+wd*k,y+hh/2);g.lineTo(x,y+hh/2-2);g.closePath();g.fill()}
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
- if(Deck.i!==last){last=Deck.i;lastStep=-1;drawT=T}if(Deck.step!==lastStep){lastStep=Deck.step;stepT=T}
- const d=secs[Deck.i].dataset,id=d.id,st=Deck.step,station=+d.st,E=T-Deck.t0,SE=RM?9:T-stepT,DK=RM?1:clamp((T-drawT)/1.2);
- cam+=(SX(station)-cam)*(RM?1:1-exp(-dt*2.8));
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'notebook',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
- /* ruled lines scroll with the camera a little */const u=wide?min(w*.55,h*1.05)/100:min(w,h*.8)/100,FX=wide?w*.7:w*.5,FY=wide?h*.52:h*.24;const X=x=>FX+(x-cam)*u*1.2,Y=y=>FY+y*u;
- g.strokeStyle=RULE;g.lineWidth=1;const lsp=max(24,h/24);for(let y=lsp*2;y<h;y+=lsp){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
- if(wide){g.strokeStyle='#e46a5f';g.lineWidth=1.5;g.beginPath();g.moveTo(w*.44,0);g.lineTo(w*.44,h);g.stroke()}
- /* clip the sketches to the right of the margin */g.save();if(wide){g.beginPath();g.rect(w*.44+2,0,w,h);g.clip()}
- const S=u*2.7;/* figure size */
- /* ---- station sketches, drawn in world space (each visible while near) ---- */
- const near=i=>{const dd=abs(SX(i)-cam);g.globalAlpha=clamp(1.6-dd/50);return dd<80};
- /* 0: sender at a desk */if(near(0)){const x=X(SX(0)-6),y=Y(22);sk([[x-S*4,y-S*3],[x+S*7,y-S*3]],LEAD,2.4);sk([[x-S*3,y-S*3],[x-S*3,y]],LEAD,2);sk([[x+S*6,y-S*3],[x+S*6,y]],LEAD,2);person(x-S*5,y,S,{arm:.6+.2*sin(T*2)});hand('SENDER',x-S*5,y+S*2,max(13,u*2.4))}
- /* 1: verbal, non-verbal, written */if(near(1)){const x0=X(SX(1)-26),x1=X(SX(1)+26),y=Y(22),talk=st>=1&&id==='vn'||id==='q1';person(x0,y,S,{arm:st>=2||id==='q1'?.7+.3*sin(T*4):.1,mouth:talk});person(x1,y,S,{arm:.1});hand('SENDER',x0,y+S*2,max(13,u*2.4));hand('RECEIVER',x1,y+S*2,max(13,u*2.4));
-  if(st>=1||id==='q1'){for(let k=0;k<3;k++){const r=S*(1.5+((T*1.2+k/3)%1)*3);g.strokeStyle=`rgba(48,52,59,${.6*(1-((T*1.2+k/3)%1))})`;g.lineWidth=2;g.beginPath();g.arc(x0+S*1.5,y-S*7,r,-.5,.5);g.stroke()}}
-  if(st>=3||id==='q1'){const k=id==='vn'?clamp(SE*.8):1;const lx=mix(x0+S*3,x1-S*3,k),ly=y-S*11-sin(k*PI)*S*3;g.fillStyle='#fff';g.strokeStyle=LEAD;g.lineWidth=1.6;g.fillRect(lx-S,ly-S*.7,S*2,S*1.4);g.strokeRect(lx-S,ly-S*.7,S*2,S*1.4);sk([[lx-S*.7,ly-S*.2],[lx+S*.7,ly-S*.2]],RULE,1);sk([[lx-S*.7,ly+S*.2],[lx+S*.4,ly+S*.2]],RULE,1);hand('MEMO',lx,ly-S*1.4,max(12,u*2),BLUE)}}
- /* 2: hearing vs listening; active listening; poor habits; heart mind ears eyes */if(near(2)){const xa=X(SX(2)-30),xb=X(SX(2)+30),y=Y(24);
-  const tg=id==='hl'?st:id==='ting'||id==='q2'||id==='act'||id==='poor'?2:0;person(xa,y,S,{phones:true});person(xb,y,S,{lean:tg>=2?.6:0,arm:tg>=2?.5:0,catch:tg>=2});
-  hand('HEARING',xa,y+S*2,max(13,u*2.4),tg===1?PEN:LEAD);hand('LISTENING',xb,y+S*2,max(13,u*2.4),tg>=2?PEN:LEAD);
-  if(tg>=1){const p=((T*.5)%1);for(let k=0;k<5;k++){const xx=mix(X(SX(2)-90),xa,((T*.6+k/5)%1)),yy=y-S*7+sin(k+T*4)*S;hand('♪',xx,yy,u*3,'rgba(48,52,59,.5)')}}
-  if(id==='poor'){const L=['REPLY…','WANDER…','INTERRUPT!','JUMP!'];for(let k=0;k<st;k++){const bx=xb+S*(k%2?3.5:-6),by=y-S*(12+k*2.4);g.fillStyle='#fff';g.strokeStyle=PEN;g.lineWidth=1.6;g.font=`700 ${max(12,u*2.2)}px "Barlow Condensed",sans-serif`;const tw=g.measureText(L[k]).width+12;g.fillRect(bx,by-u*1.6,tw,u*3.2);g.strokeRect(bx,by-u*1.6,tw,u*3.2);hand(L[k],bx+6,by,max(12,u*2.2),PEN,'left')}}
-  if(id==='act'){const L=['“SO YOU MEAN…”','(FOCUSED)','“CAN YOU EXPLAIN?”','…'];if(st>0){const bx=xb-S*3,by=y-S*13;g.font=`700 ${max(13,u*2.5)}px "Barlow Condensed",sans-serif`;const tw=g.measureText(L[st-1]).width+16;g.fillStyle='#fff';g.strokeStyle=LEAD;g.lineWidth=1.6;g.fillRect(bx-tw/2,by-u*2,tw,u*4);g.strokeRect(bx-tw/2,by-u*2,tw,u*4);hand(L[st-1],bx,by,max(13,u*2.5),BLUE)}}
-  if(id==='ting'){const L=['HEART','MIND','EARS','EYES'];L.forEach((t,k)=>{const on=k<st||st===0&&false,cx=X(SX(2)-30+k*20),cy=Y(-20);const kk=k<st?clamp((SE-(k===st-1?0:-9))*2):0;if(k>=st&&st<4&&!(k<st))g.globalAlpha=.25;circ(cx,cy,u*4.5,k<st?PEN:LEAD,2.2,k<st?1:.999);
-   if(k===0){g.fillStyle=k<st?PEN:'rgba(48,52,59,.3)';g.beginPath();g.moveTo(cx,cy+u*2.4);g.bezierCurveTo(cx-u*4,cy-u*.6,cx-u*1.6,cy-u*3.4,cx,cy-u*1.2);g.bezierCurveTo(cx+u*1.6,cy-u*3.4,cx+u*4,cy-u*.6,cx,cy+u*2.4);g.fill()}
-   if(k===1){sk([[cx-u*2,cy+u],[cx-u*2.4,cy-u*1.2],[cx-u*.6,cy-u*2.4],[cx+u*1.4,cy-u*2],[cx+u*2.2,cy-u*.2],[cx+u*1,cy+u*1.6],[cx-u*.4,cy+u*1]],k<st?PEN:LEAD,2.2)}
-   if(k===2){sk([[cx-u*.6,cy-u*2.4],[cx+u*1.6,cy-u*1.8],[cx+u*1.8,cy+u*.4],[cx+u*.4,cy+u*1.4],[cx,cy+u*2.6],[cx-u*1,cy+u*2]],k<st?PEN:LEAD,2.2)}
-   if(k===3){sk([[cx-u*2.6,cy],[cx,cy-u*1.8],[cx+u*2.6,cy],[cx,cy+u*1.8],[cx-u*2.6,cy]],k<st?PEN:LEAD,2.2);g.fillStyle=k<st?PEN:LEAD;g.beginPath();g.arc(cx,cy,u*.8,0,TAU);g.fill()}
-   g.globalAlpha=1;hand(t,cx,cy+u*6.5,max(12,u*2.3),k<st?PEN:LEAD)})}}
- /* 3: receive, interpret, respond */if(near(3)){const xa=X(SX(3)-30),xb=X(SX(3)+30),y=Y(24);person(xa,y,S,{arm:st===3?.8:.2,catch:st===3});person(xb,y,S,{arm:st>=1?.7:.2,catch:st===1});hand('SENDER',xa,y+S*2,max(13,u*2.4));hand('RECEIVER',xb,y+S*2,max(13,u*2.4));
-  const L=['','RECEIVE','INTERPRET','RESPOND'];if(st>0)hand(L[st],X(SX(3)),Y(-26),max(18,u*4.2),PEN);if(st===2){const bx=xb,by=y-S*13;circ(bx,by,S*2.4,LEAD,1.8);circ(bx-S*1.6,by+S*2.6,S*.5,LEAD,1.5);hand(SE%2<1?'?':'!',bx,by,u*5,BLUE)}}
- /* 4..7: barrier zones */
- if(near(4)){const x=X(SX(4)),y=Y(-6);hand('THE ROUTE AHEAD',x,Y(-30),max(16,u*3.4),LEAD);[['INTRAPERSONAL',-27],['DISTRACTION',0],['DELIVERY',27]].forEach(([t,o],k)=>{const xx=X(SX(4)+o);g.setLineDash([6,6]);g.strokeStyle=LEAD;g.lineWidth=1.5;g.strokeRect(xx-u*14,y-u*12,u*28,u*24);g.setLineDash([]);hand(t,xx,y+u*15,max(12,u*2.3),PEN)});
-  const pts=[];for(let i=0;i<=40;i++){const xx=X(SX(4)-42+i*2.1),yy=y+sin(i*.4)*u*4;pts.push([xx,yy])}g.setLineDash([4,6]);sk(pts,BLUE,1.6,clamp(E*.6));g.setLineDash([])}
- if(near(5)){const cx=X(SX(5)),cy=Y(-8);/* a storm cloud with words */for(let k=0;k<6;k++){circ(cx-u*12+k*u*5,cy+u*4+sin(k)*u*2,u*(5+((k*3)%3)),LEAD,2)}const words=[['STRESS','EMOTION'],['MISINTERPRETATION','POOR LISTENING'],['CLOSED MIND','PREJUDICE']];words.forEach((p,k)=>{if(k<st||id!=='intra')p.forEach((t,j)=>hand(t,cx+(j?u*12:-u*12),cy-u*24+k*u*5.5+sin(T*2+k+j)*u*.4,max(13,u*2.5),k===st-1?PEN:LEAD))});
-  if(st>=1||id!=='intra'){for(let k=0;k<6;k++){const xx=cx-u*12+k*u*5,yy=cy+u*6+((T*40+k*30)%(u*14));sk([[xx,yy],[xx-u*.8,yy+u*2]],BLUE,1.5)}}if(sin(T*1.7)>.97)sk([[cx,cy+u*4],[cx-u*2,cy+u*8],[cx+u,cy+u*8],[cx-u,cy+u*12]],HI,3)}
- if(near(6)){const cx=X(SX(6)),cy=Y(-4);if(st>=1||id!=='dist'){const on=sin(T*8)>0;g.strokeStyle=LEAD;g.lineWidth=2;g.strokeRect(cx-u*20,cy-u*14,u*14,u*9);g.fillStyle=on?HI:'#fff';g.fillRect(cx-u*19,cy-u*13,u*12,u*7);hand('SALE!',cx-u*13,cy-u*9.5,max(14,u*3),on?PEN:LEAD);sk([[cx-u*13,cy-u*5],[cx-u*13,cy+u*6]],LEAD,2)}
-  if(st>=2||id!=='dist'){for(let k=0;k<3;k++){const r=u*(3+((T*1.4+k/3)%1)*8);g.strokeStyle=`rgba(208,52,44,${1-((T*1.4+k/3)%1)})`;g.lineWidth=2;g.beginPath();g.arc(cx+u*14,cy,r,-.8,.8);g.stroke();g.beginPath();g.arc(cx+u*14,cy,r,PI-.8,PI+.8);g.stroke()}hand('BANG! CLANG!',cx+u*14,cy-u*12,max(13,u*2.6),PEN)}}
- if(near(7)){const cx=X(SX(7)),cy=Y(-4);if(st>=1||id!=='deliv'){hand('¿ʞ∂ɹ ʎɐs ʇɐɥʍ?',cx,cy-u*20,max(13,u*2.6),LEAD)}
-  if(st>=2||id!=='deliv'){const sp=(sin(T*2)+1)*u*2;plane(cx-u*6-sp,cy-u*1-sp,u*2.2,-.3);plane(cx-u*6+sp,cy-u*1+sp,u*2.2,.3);hand('YES… NO?',cx-u*6,cy-u*10,max(12,u*2.4),PEN)}
-  if(st>=3||id!=='deliv'){for(let k=0;k<9;k++){const px=cx+u*16+WOB[k]*u*4,py=cy+u*9-k*u*1.3;g.save();g.translate(px,py);g.rotate(WOB[k+9]*.4);g.fillStyle='#fff';g.strokeStyle=LEAD;g.lineWidth=1.3;g.fillRect(-u*4,-u*.6,u*8,u*1.2);g.strokeRect(-u*4,-u*.6,u*8,u*1.2);g.restore()}hand('OVERLOAD',cx+u*16,cy+u*13,max(12,u*2.4),PEN)}}
- if(near(8)){const x=X(SX(8)),y=Y(22);person(x-S*2.2,y,S,{arm:st>=1?.5+.3*sin(T*3):.1,mouth:st>=1});g.save();g.translate(x+S*2.2,0);g.scale(-1,1);person(0,y,S,{arm:st>=2?.6:.1});g.restore();hand('A',x-S*2.2,y+S*2,max(14,u*2.8),PEN);hand('B',x+S*2.2,y+S*2,max(14,u*2.8),PEN);
-  /* the puzzle pieces B is placing */const shp=[[0,0],[1,0],[0,1],[1,1],[2,0]];shp.forEach(([a,b],k)=>{const placed=k<(id==='puz'?st*2:5);g.fillStyle=placed?HI:'#fff';g.strokeStyle=LEAD;g.lineWidth=1.6;const px=x+S*4+a*u*3.4,py=y-u*4-b*u*3.4+(placed?0:sin(T*2+k)*u);g.fillRect(px,py,u*3,u*3);g.strokeRect(px,py,u*3,u*3)});
-  if(id==='puz'&&st>0){const tm=max(0,180-floor(SE));hand(floor(tm/60)+':'+String(tm%60).padStart(2,'0'),x,Y(-24),max(20,u*5),PEN)}}
- if(near(9)){const x=X(SX(9)),y=Y(22);person(x+S*3,y,S,{arm:.9,catch:true});hand('MESSAGE RECEIVED',x,Y(-22),max(18,u*3.8),PEN);highlight(x-u*16,Y(-22),u*32,u*5,clamp(E*.8))}
- g.globalAlpha=1;
- /* the paper plane: flies along with the camera, swooping between stations */
- const travel=SX(station)-cam,fy=travel*0;let px=X(cam+mix(-10,10,(sin(T*.8)+1)/2)),py=Y(-14+sin(T*1.6)*3),ang=sin(T*1.6)*.15;
- if(abs(travel)>2){ang=-.1;py=Y(-16)}
- if(id==='hl'&&st===1){/* bounces off the headphones */const k=(T-stepT)%2.4/2.4;px=mix(X(SX(2)-80),X(SX(2)-32),clamp(k*1.6));py=Y(4-clamp(k*1.6)*6);if(k>.62){px=X(SX(2)-32)-(k-.62)*u*60;py=Y(-2+(k-.62)*40);ang=2}}
- if((id==='hl'&&st===2)||id==='act'){px=X(SX(2)+34);py=Y(5);ang=.1}
- if(id==='proc'){if(st===1){px=X(SX(3)+33);py=Y(6)}if(st===2){px=X(SX(3)+30);py=Y(2);ang=-1.2}if(st===3){const k=clamp((T-stepT)*.6);px=mix(X(SX(3)+30),X(SX(3)-28),k);py=Y(6-sin(k*PI)*18);ang=PI+sin(k*PI)*.2}}
- if(id==='intra'){px=X(SX(5)+20);py=Y(4)+(st>0?sin(T*9)*u*1.6:0);ang+=st>0?sin(T*7)*.3:0}
- if(id==='end'){const k=clamp(E*.5);px=mix(X(SX(9)-30),X(SX(9)+S*5.2),k);py=mix(Y(-14),Y(22-S*10.6/u*u/u),k);py=mix(Y(-14),Y(22)-S*11,k);ang=mix(-.1,.2,k)}
- if(!(id==='deliv'&&st>=2))plane(px,py,u*2.8,ang);
- g.restore();
- requestAnimationFrame(frame)}
-const nb=document.getElementById('planes');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+/* ================= EO M303.04: the squadron drill hall ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+const DECK={"title": {"h": "", "l": ["YOU, TEAM"], "qc": false, "s": 0}, "why": {"h": "IDEAS HAVE TO TRAVEL", "l": ["IT BREAKS DOWN BARRIERS\u2026"], "qc": false, "s": 0}, "vn": {"h": "A SENDER AND A RECEIVER", "l": ["VERBAL", "NON-VERBAL", "WRITTEN"], "qc": false, "s": 3}, "q1": {"h": "", "l": ["EVERY FORM OF COMMUNICATION\u2026", "WHEN IS VERBAL COMMUNICATION\u2026", "THREE TYPES OF\u2026"], "qc": true, "s": 0}, "hl": {"h": "HEARING ISN'T LISTENING", "l": ["HEARING", "LISTENING"], "qc": false, "s": 2}, "act": {"h": "LISTEN ACTIVELY", "l": ["REPEAT IT BACK", "CONCENTRATE. DON'T TALK ABOUT\u2026", "ASK WHEN YOU DON'T UNDERSTAND", "SUPPORT THEIR FEELINGS. ALLOW\u2026"], "qc": false, "s": 4}, "poor": {"h": "POOR LISTENING HABITS", "l": ["PLANNING YOUR REPLY WHILE\u2026", "LETTING YOUR MIND WANDER", "INTERRUPTING, OR FINISHING\u2026", "JUMPING TO CONCLUSIONS"], "qc": false, "s": 4}, "ting": {"h": "HEART, MIND, EARS, EYES", "l": ["HEART, MIND, EARS, EYES"], "qc": false, "s": 4}, "q2": {"h": "", "l": ["WHAT DOES \"LISTEN\" MEAN?MAKE\u2026", "SOME POOR LISTENING\u2026", "HOW SHOULD LISTENERS GET\u2026"], "qc": true, "s": 0}, "proc": {"h": "THE COMMUNICATION\u2026", "l": ["RECEIVE", "INTERPRET", "RESPOND"], "qc": false, "s": 3}, "q3": {"h": "", "l": ["WHAT COMES AFTER\u2026", "CONFUSED BY A MESSAGE. WHAT\u2026", "WHO MAY GET THE RESPONSE?THE\u2026"], "qc": true, "s": 0}, "bar": {"h": "BARRIERS TO\u2026", "l": ["REAL, RECEIVE"], "qc": false, "s": 0}, "intra": {"h": "INSIDE THE PERSON", "l": ["STRESS AND STRONG EMOTION", "MISINTERPRETATION AND POOR\u2026", "CLOSED-MINDEDNESS AND\u2026"], "qc": false, "s": 3}, "dist": {"h": "NOISE AND DISTRACTION", "l": ["VISUAL", "AUDITORY"], "qc": false, "s": 2}, "deliv": {"h": "HOW IT'S SENT", "l": ["LANGUAGE", "MIXED MESSAGES", "OVERLOAD"], "qc": false, "s": 3}, "puz": {"h": "BACK TO BACK", "l": ["ROUND 1: ONLY A TALKS", "ROUND 2", "ROUND 3: BOTH TALK FREELY"], "qc": false, "s": 3}, "deb": {"h": "WHAT GOT IN THE WAY?", "l": ["WHY WAS IT FRUSTRATING?", "WHICH BARRIERS DID YOU HAVE\u2026", "WHEN HAVE YOU BEEN MISSING\u2026", "HOW CAN A TEAM PASS\u2026"], "qc": false, "s": 0}, "end": {"h": "", "l": ["COMMUNICATE CLEARLY AS A TEAM\u2026", "BRIEF, LISTEN, CONFIRM\u2026", "YOUR SKILLS GROW WITH\u2026"], "qc": false, "s": 0}};
+
+function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
+ if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
+ room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
+const LIFE={mood:'day'};
+const S={
+ title:{d(){hall('day');lead(10,.8,{R:[8,-22],mouth:'talk'});cad(30,40.4,.68,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});bubble('MESSAGE RECEIVED',30,4,2)}},
+ vn:{d(){hall('day');const k=floor(W.T/2.5)%2;cad(12,40.4,.72,{look:[1,0],mouth:k?'smile':'talk',R:k?[6,-30]:undefined,ph:1,skin:CSK[1],hair:CHR[2]});cad(32,40.4,.72,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('SENDER',12,-9,'#d42a20');pill('RECEIVER',32,-9,'#1f6fb5')}},
+ act:{d(){hall('day');cad(12,40.4,.72,{look:[1,0],mouth:'talk',ph:1,skin:CSK[1],hair:CHR[2]});cad(32,40.4,.72,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('NOD, LEAN IN, EYE CONTACT',30,-9,'#1f8a3a')}},
+ puz:{d(){hall('day');cad(18,40.4,.72,{look:[-1,0],mouth:'talk',ph:1,skin:CSK[1],hair:CHR[2]});cad(26,40.4,.72,{look:[1,0],mouth:'flat',ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('BACK TO BACK',22,-9,'#1f6fb5')}}
+};
+
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+
+const FIT={};const MOOD={end:'evening'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
 Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
-requestAnimationFrame(frame);
 }
 </script>
 <script src="../../../assets/present.js"></script>
