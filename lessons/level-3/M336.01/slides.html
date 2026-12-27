@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M336.01, describe properties of the atmosphere. The squadron classroom: what air is made of, the four layers of the atmosphere drawn on the whiteboard, the ICAO standard atmosphere and three properties of air.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron classroom: the layers of the atmosphere drawn on the whiteboard.
-   PICTURE: the inked classroom with a whiteboard, desks and a clock, inked cartoon cadets, marker drawings that move on the board.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet launching a weather balloon with the class.
+   IDEA: a weather balloon ride up through the atmosphere: the camera rises with the balloon from the launch field through cloud, the jet stream, the ozone glow, meteors and the aurora, then the balloon bursts and parachutes home.
+   PICTURE: one tall inked column of sky darkening to space, cumulus and cirrus, a swelling balloon and its box, a jar of air molecules, parcels of air, a thermometer and barometer.
+   COLOUR and TYPE: sky blue deepening to night, ozone orange, aurora green. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the column right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -114,7 +114,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M336.01: the squadron classroom ================= */
+/* ================= EO M336.01: a weather balloon ride ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -156,53 +156,109 @@ function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.
 function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
 function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
 function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
-const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
-function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
- BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
- /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
- if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
- /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
- if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
- /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
-function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
-/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
-function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
- if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
- P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
- if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
-function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
-function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
-function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+/* ---- the world: one long cross-section of sky over the land: airfield, fields, a mountain range, a lake, a town ---- */
+const exp=Math.exp,DARK='#2a2f36',GRASS='#8fbf6a',GRASS2='#6fa257',ROCK='#8a8f86',SNOW='#f4f6f8',WATER='#4a9ad0',CLOUD='#ffffff',CSHADE='#c9d3de',WARM='#ff8a3a',COOL='#3a8ad8',HAZE='rgba(230,225,210,.55)';
+const AY=a=>38-a*1.2;/* altitude in thousands of feet to scene y */
+function ground(x){/* terrain height (y of the surface) along the section */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(102,22,30)+m(88,10,10)+m(116,9,12);return y}
+function sky(mood,o={}){const dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,dusk?'#2a2a52':'#3f8fd6',dusk?'#f6a35e':'#cfeafa'),-120,-130,460,172,0);
+ /* the sun */if(!dusk){al(.25,()=>O('#fff6c8',o.sun||-8,-30,9,0));O('#fff3b0',o.sun||-8,-30,4,0)}
+ /* far hills and distant clouds on the horizon */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,33.5-2.2*sin(x*.07)-1.6*sin(x*.023+1));g.lineTo(340,40);g.closePath();g.fillStyle=dusk?'#6a5a7a':'#a9cfc0';g.fill();
+ for(let k=0;k<16;k++){const x=-60+k*26+R(k)*10+((W.T*.3)%26);al(dusk?.35:.6,()=>{O('#fff',x,31.4,1.6,0);O('#fff',x+1.8,30.8,2,0);O('#fff',x+3.6,31.6,1.4,0);BX('#fff',x-1,31.4,6,1.2,0)})}
+ for(let k=0;k<5;k++){const bx=((W.T*2.2+k*9+R(k)*30)%120)-20,by=-4+k*2.6+sin(W.T*2+k)*.5,f=sin(W.T*9+k)*.8;L(K,.3,bx-1.2,by-f,bx,by,bx+1.2,by-f)}
+ /* land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.5)g.lineTo(x,ground(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,10,0,44,dusk?'#5a6a48':'#7fae5e',dusk?'#3f4a34':GRASS2);g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ /* snow on the peak and rock */P(SNOW,[[96,ground(96)],[102,ground(102)],[108,ground(108)],[104,ground(104)+3],[100,ground(100)+3.4]],.3);
+ /* the airfield */BX('#8d939a',2,39.4,40,1.2,.3);for(let k=0;k<6;k++)BX('#fff',5+k*6,39.85,3,.3,0);
+ BX('#b8bec4',-8,33,10,6.6,.4);P('#8d97a3',[[-9,33],[3,33],[-3,30]],.4);BX('#3a4048',-5.4,35,4.8,4.6,.3);
+ /* weather station: hut, mast with anemometer and windsock */BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);L(DARK,.35,46,39.8,46,28);for(let k=0;k<3;k++){const a=W.T*6+k*TAU/3;L(DARK,.25,46,28,46+cos(a)*1.4,28+sin(a)*.4);O(DARK,46+cos(a)*1.4,28+sin(a)*.4,.3,0)}
+ L(DARK,.3,-14,39.8,-14,33);P('#ff7a1a',[[-14,33],[-10.4+sin(W.T*2)*.3,33.6],[-10.4+sin(W.T*2)*.3,34.4],[-14,34.8]],.2);
+ /* trees and fields */for(let k=0;k<14;k++){const x=48+k*2.6+R(k)*1.2;O(GRASS2,x,ground(x)-1.6,1.4,.3);L('#6b4a2a',.4,x,ground(x)-.4,x,ground(x))}
+ for(let k=0;k<5;k++)BX(k%2?'#c9b15a':'#a7c46a',50+k*5,39.3,4.6,.9,.2);
+ /* lake */P(lg(0,38,0,41,'#6ab4e6',WATER),[[126,40],[146,40],[144,41.4],[128,41.4]],.35);for(let k=0;k<4;k++){const x=129+((W.T*1.4+k*4)%14);L('rgba(255,255,255,.7)',.25,x,40.5,x+1.6,40.5)}
+ /* town */for(let k=0;k<9;k++){const x=192+k*3,hh=3+R(k+4)*6;BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],x,40-hh,2.6,hh,.3);for(let r=0;r<floor(hh/1.6);r++)BX('#7fb6dd',x+.6,40-hh+.8+r*1.6,1.4,.7,0)}
+ if(o.scale!==undefined)altScale(o.scale,o.hiBand)}
+function altScale(x,hi){/* an altitude ruler with the height family bands */const B=[[0,6.5,'LOW'],[6.5,23,'MIDDLE'],[16.5,45,'HIGH']];
+ L(DARK,.4,x,AY(0),x,AY(45));[0,6.5,16.5,23,45].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a===0?'0 ft':(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' ft',x-1.4,AY(a),1.25,DARK,'right',700)});
+ if(hi)B.forEach(([a0,a1,n],i)=>{if(hi.includes(n)){al(.22,()=>BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1,AY(a1),3+i*1.2,AY(a0)-AY(a1),0));BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1+i*1.2,AY(a1),1,AY(a0)-AY(a1),0)}})}
+/* ---- clouds ---- */
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function puff(x,y,r){blob([[x,y,r]])}
+function cu(x,base,w,h,ph=0){/* cumulus: flat base, a cauliflower heap of distinct bulges that boil slowly */const C=[],n=max(2,Math.round(h/(w*.36)));
+ for(let j=0;j<n;j++){const f=j/(n-1||1),y=base-(j+.5)*h/(n+.4),rw=w*(1-f*.55),m=max(1,Math.round(rw/(w*.36))+(j===0?1:0)),r=min(rw/(m+.2)*.62,h/n*.85)+w*.03;
+  for(let i=0;i<m;i++){const fx=m>1?x-rw/2+r+i*(rw-2*r)/(m-1):x,bt=sin(W.T*.8+i*1.7+j*2.3+ph)*.35,jx=(R(i*7+j*13+ph*3)-.5)*r*.5,jy=(R(i*11+j*5+ph)-.5)*r*.5;C.push([fx+jx+bt*.3,y+jy,r*(.92+R(i+j*3)*.2)+bt*.25])}}
+ C.push([x+sin(W.T*.5+ph)*.3+(R(ph+9)-.5)*w*.1,base-h+w*.13,w*.15]);blob(C,base)}
+function cb(x,base,top,w=16){/* cumulonimbus: a tower to an anvil, rain below */const C=[];for(let k=0;k<7;k++){const yy=base-w*.26-k*(base-top-6)/7,sw=sin(k*1.7+W.T*.4)*w*.06;C.push([x-w*.17+sw,yy,w*.27],[x+w*.17+sw,yy-1,w*.26])}
+ C.push([x-w*.9,top+2.4,2.4],[x-w*.3,top+2,3.2],[x+w*.4,top+2,3.4],[x+w*1.1,top+2.6,2.6]);blob(C,base,'#9aa6b4');P(CLOUD,[[x-w*1.15,top+1],[x+w*1.3,top+1],[x+w*1.2,top+3.4],[x-w*1.05,top+3.4]],.5);
+ for(let k=0;k<9;k++){const q=(W.T*1.5+k/9)%1;L('rgba(80,110,160,.6)',.3,x-w/2+1+k*w/9,base+.6+q*5,x-w/2+.5+k*w/9,base+1.8+q*5)}}
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+function ci(x,y,w){/* cirrus: thin wispy hooks */for(let k=0;k<5;k++){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.7;g.beginPath();const yy=y+k*1.3,dx=sin(W.T*.3+k)*.4;g.moveTo(x-w/2+dx,yy);g.quadraticCurveTo(x+dx,yy-1.4,x+w/2+dx,yy-2.2+k*.3);g.stroke()}}
+function cc(x,y,w){/* cirrocumulus: rows of tiny puffs */for(let r=0;r<3;r++)for(let k=0;k<w/2;k++)O('#fff',x-w/2+k*2+r*1+sin(W.T*.3)*.3,y+r*1.5,.7,.2)}
+function ac(x,y,w){/* altocumulus: rows of rounded puffs, each a small flat-based cloud */for(let r=0;r<2;r++)for(let k=0;k<w/4.4;k++){const px=x-w/2+k*4.4+r*2.2+sin(W.T*.4+k)*.2,py=y+r*3.4;blob([[px-.9,py-.5,1.2],[px+.7,py-.7,1.3],[px,py-1.5,1.1]],py+.3)}}
+function alst(x0,x1,y){stra(x0,x1,y,2,'#c4ccd6');al(.3,()=>BX('#fff',x0+2,y-.8,x1-x0-4,.4,0))}
+/* ---- air parcels, arrows, a little aircraft ---- */
 function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
-function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
-function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
-function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
-const DECK={"title": {"h": "", "l": ["UP THROUGH THE ATMOSPHERE"], "qc": false, "s": 0}, "why": {"h": "WHERE WEATHER COMES FROM", "l": ["KNOW THE AIR, UNDERSTAND THE\u2026"], "qc": false, "s": 0}, "mix": {"h": "WHAT AIR IS MADE OF", "l": ["NITROGEN", "OXYGEN", "OTHER GASES"], "qc": false, "s": 3}, "water": {"h": "WATER VAPOUR", "l": ["THE MOST IMPORTANT GAS FOR\u2026"], "qc": false, "s": 0}, "chk1": {"h": "", "l": ["NITROGEN?78 PERCENT", "OXYGEN?21 PERCENT", "MOST IMPORTANT FOR\u2026"], "qc": true, "s": 3}, "layers": {"h": "FOUR LAYERS", "l": ["TROPOSPHERE", "STRATOSPHERE", "MESOSPHERE", "THERMOSPHERE"], "qc": false, "s": 5}, "tropo": {"h": "TROPOSPHERE", "l": ["MOST WEATHER HAPPENS HERE", "COLDER AS YOU CLIMB, TO -56\u00b0C", "THE JET STREAM IS NEAR THE TOP"], "qc": false, "s": 3}, "strato": {"h": "STRATOSPHERE", "l": ["THE OZONE LAYER", "WARMER AS YOU CLIMB, TO 0\u00b0C"], "qc": false, "s": 2}, "meso": {"h": "MESOSPHERE", "l": ["METEORS BURN UP", "DOWN TO -100\u00b0C"], "qc": false, "s": 2}, "thermo": {"h": "THERMOSPHERE", "l": ["THE FIRST LAYER THE SUN HITS"], "qc": false, "s": 0}, "chk2": {"h": "", "l": ["FOUR LAYERS?TROPO, STRATO\u2026", "MOST WEATHER?THE TROPOSPHERE", "OZONE LAYER?THE STRATOSPHERE"], "qc": true, "s": 3}, "isa": {"h": "ICAO STANDARD ATMOSPHERE", "l": ["PERFECTLY DRY AIR", "29.92 IN HG AT SEA LEVEL", "15\u00b0C AT SEA LEVEL", "-1.98\u00b0C PER 1 000 FT"], "qc": false, "s": 4}, "chk3": {"h": "", "l": ["WHY A STANDARD?REAL AIR VARIES", "BASED ON?AVERAGES AT 40\u00b0 NORTH", "FOUR ASSUMPTIONS?DRY, 29.92\u2026"], "qc": true, "s": 3}, "props": {"h": "THREE PROPERTIES", "l": ["MOBILITY", "EXPANSION", "COMPRESSION"], "qc": false, "s": 3}, "factors": {"h": "WHAT DRIVES THEM", "l": ["TEMPERATURE, DENSITY, PRESSURE"], "qc": false, "s": 0}, "chk4": {"h": "", "l": ["THREE PROPERTIES?MOBILITY\u2026", "MOST IMPORTANT?CAPACITY FOR\u2026", "THREE FACTORS?TEMPERATURE\u2026"], "qc": true, "s": 3}, "end": {"h": "", "l": ["AIR: 78% NITROGEN, 21%\u2026", "TROPOSPHERE, STRATOSPHERE\u2026", "MOBILITY, COMPRESSION AND\u2026"], "qc": false, "s": 0}};
+function parcel(x,y,r,warm,lab){/* a bubble of air with a thermometer */al(.75,()=>O(warm?'rgba(255,150,90,.35)':'rgba(90,150,230,.35)',x,y,r,0));g.setLineDash([.8,.6]);O(null,x,y,r,.3);g.setLineDash([]);BX('#fff',x-.4,y-2,.8,3.4,.15);O(warm?WARM:COOL,x,y+1.6,.7,.15);BX(warm?WARM:COOL,x-.2,y-(warm?1.6:0),.4,warm?3.2:1.6,0);if(lab)txt(lab,x,y-r-1.2,1.3,DARK,'center',700)}
+function plane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#fff',[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P('#fff',[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function station(x){/* the weather station board for checks */BX('#f5f7f9',x-10,16,20,12,.45);txt('QUICK CHECK',x,22,3,K);L(DARK,.5,x-8,28,x-8,39.6);L(DARK,.5,x+8,28,x+8,39.6)}
+const DECK={"title": {"h": "Describe Properties of the Atmosphere", "k": "EO M336.01 \u00b7 30 min", "t": "Describe Properties of the Atmosphere EO M336.01 \u00b7 30 min UP THROUGH THE ATMOSPHERE", "l": ["UP THROUGH THE ATMOSPHERE"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Where weather comes from", "k": "Why it matters", "t": "Where weather comes from Why it matters KNOW THE AIR, UNDERSTAND\u2026", "l": ["KNOW THE AIR, UNDERSTAND\u2026"], "qc": false, "s": 0, "i": 1}, "mix": {"h": "What air is made of", "k": "Composition \u00b7 5 min", "t": "What air is made of Composition \u00b7 5 min NITROGEN OXYGEN OTHER GASES", "l": ["NITROGEN", "OXYGEN", "OTHER GASES"], "qc": false, "s": 3, "i": 2}, "water": {"h": "Water vapour", "k": "Composition", "t": "Water vapour Composition THE MOST IMPORTANT GAS\u2026", "l": ["THE MOST IMPORTANT GAS\u2026"], "qc": false, "s": 0, "i": 3}, "chk1": {"h": "", "k": "Check", "t": " Check 78 21 WATER VAPOUR", "l": ["78", "21", "WATER VAPOUR"], "qc": true, "s": 3, "i": 4}, "layers": {"h": "Four layers", "k": "Layers \u00b7 10 min", "t": "Four layers Layers \u00b7 10 min TROPOSPHERE STRATOSPHERE MESOSPHERE THERMOSPHERE", "l": ["TROPOSPHERE", "STRATOSPHERE", "MESOSPHERE", "THERMOSPHERE"], "qc": false, "s": 5, "i": 5}, "tropo": {"h": "Troposphere", "k": "Layers", "t": "Troposphere Layers WEATHER -56\u00b0C JET STREAM", "l": ["WEATHER", "-56\u00b0C", "JET STREAM"], "qc": false, "s": 3, "i": 6}, "strato": {"h": "Stratosphere", "k": "Layers", "t": "Stratosphere Layers OZONE 0\u00b0C", "l": ["OZONE", "0\u00b0C"], "qc": false, "s": 2, "i": 7}, "meso": {"h": "Mesosphere", "k": "Layers", "t": "Mesosphere Layers METEORS -100\u00b0C", "l": ["METEORS", "-100\u00b0C"], "qc": false, "s": 2, "i": 8}, "thermo": {"h": "Thermosphere", "k": "Layers", "t": "Thermosphere Layers THE FIRST LAYER THE SUN\u2026", "l": ["THE FIRST LAYER THE SUN\u2026"], "qc": false, "s": 0, "i": 9}, "chk2": {"h": "", "k": "Check", "t": " Check THERMO TROPOSPHERE STRATOSPHERE", "l": ["THERMO", "TROPOSPHERE", "STRATOSPHERE"], "qc": true, "s": 3, "i": 10}, "isa": {"h": "ICAO standard atmosphere", "k": "Standard atmosphere \u00b7 5 min", "t": "ICAO standard atmosphere Standard atmosphere \u00b7 5 min DRY 29.92 15\u00b0C -1.98\u00b0C", "l": ["DRY", "29.92", "15\u00b0C", "-1.98\u00b0C"], "qc": false, "s": 4, "i": 11}, "chk3": {"h": "", "k": "Check", "t": " Check VARIES 40\u00b0 NORTH 1.98\u00b0C", "l": ["VARIES", "40\u00b0 NORTH", "1.98\u00b0C"], "qc": true, "s": 3, "i": 12}, "props": {"h": "Three properties", "k": "Properties \u00b7 5 min", "t": "Three properties Properties \u00b7 5 min MOBILITY EXPANSION COMPRESSION", "l": ["MOBILITY", "EXPANSION", "COMPRESSION"], "qc": false, "s": 3, "i": 13}, "factors": {"h": "What drives them", "k": "Properties", "t": "What drives them Properties TEMPERATURE, DENSITY\u2026", "l": ["TEMPERATURE, DENSITY\u2026"], "qc": false, "s": 0, "i": 14}, "chk4": {"h": "", "k": "Check", "t": " Check COMPRESSION EXPANSION PRESSURE", "l": ["COMPRESSION", "EXPANSION", "PRESSURE"], "qc": true, "s": 3, "i": 15}, "end": {"h": "", "k": "", "t": "  78% THERMOSPHERE EXPANSION", "l": ["78%", "THERMOSPHERE", "EXPANSION"], "qc": false, "s": 0, "i": 16}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const FIT={};const MOOD={end:'evening'};
-function sc(t,f){room('day',{board(){btxt(t,24,-11,2.4,MK[1]);f()}});teacher(2,.76,{look:[1,0],R:[8,-22]});desks([[14],[24],[34],[44]])}
-function layers(hi){const L=[['THERMOSPHERE','#7a6ad0'],['MESOSPHERE','#4a7ad0'],['STRATOSPHERE','#5aa0e0'],['TROPOSPHERE','#9ad0f0']];L.forEach(([n,c],i)=>{const y=-8+i*4.6,on=!hi||hi===n;BX(on?c:'#eef2f5',9,y,30,4.6,.3);btxt(n,24,y+2.3,1.5,on?'#fff':MK[3])});for(let k=0;k<3;k++){const x=12+k*10;P('#7a8a6a',[[x,10.4],[x+4,6.8],[x+8,10.4]],.3)}}
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ---- the atmosphere column: ground at y 40, troposphere to -20, stratosphere to -80, mesosphere to -140, thermosphere above ---- */
+const LY={tropo:[40,-20],strato:[-20,-80],meso:[-80,-140],thermo:[-140,-230]};
+function rnd(i){const x=sin(i*127.1)*43758.5;return x-floor(x)}
+function column(o={}){BX(lg(0,40,0,-20,'#d6eefb','#5aa8e6'),-200,-20,500,62,0);BX(lg(0,-20,0,-80,'#5aa8e6','#2a5fae'),-200,-80.2,500,60.4,0);BX(lg(0,-80,0,-140,'#2a5fae','#141f55'),-200,-140.2,500,60.4,0);BX(lg(0,-140,0,-230,'#141f55','#03040c'),-200,-260,500,120.2,0);
+ for(let i=0;i<120;i++){const y=-90-rnd(i)*160,x=-60+rnd(i+300)*160;al(min(1,(-90-y)/60)*(.5+.5*sin(T*2+i)),()=>O('#fff',x,y,.25+rnd(i+7)*.25,0))}
+ /* ozone glow */al(.35+.1*sin(T),()=>BX(lg(0,-56,0,-40,'rgba(255,170,90,0)','rgba(255,170,90,.55)'),-200,-56,500,8,0));al(.35+.1*sin(T),()=>BX(lg(0,-48,0,-40,'rgba(255,170,90,.55)','rgba(255,170,90,0)'),-200,-48,500,8,0));
+ /* aurora: waving curtains of light */for(let x=-10;x<64;x+=.7){const w=sin(x*.21+T*.7)*3+sin(x*.07-T*.4)*4,h=10+6*(.5+.5*sin(x*.13+T*.9)),y0=-158+w;g.strokeStyle=lg(0,y0,0,y0-h,'rgba(120,255,170,.55)','rgba(120,255,170,0)');g.lineWidth=.8;g.beginPath();g.moveTo(x,y0);g.lineTo(x+1,y0-h);g.stroke()}
+ /* meteors */for(let k=0;k<3;k++){const q=(T*.25+k*.37)%1,x=60-q*70+k*9,y=-128+q*28+k*3;al(1-q,()=>{L('#ffe0a0',.6,x,y,x+5,y-2);O('#fff',x,y,.5,0)})}
+ /* satellite */const sx=30+((T*3)%40);BX('#c9ced4',sx-1,-206,2,2,.2);BX('#3a6fc0',sx-5,-205.6,3.6,1.2,.15);BX('#3a6fc0',sx+1.4,-205.6,3.6,1.2,.15);
+ /* jet stream */for(let k=0;k<5;k++){const q=(T*.6+k/5)%1;al(.8,()=>arrowR(-20+q*80,-16+sin(k)*1.2,-14+q*80,-16+sin(k)*1.2,'rgba(255,255,255,.9)',.5))}
+ /* weather in the troposphere */cu(15,12,8,5,1);cu(44,-4,8,6,2);ci(30,-8,10);ci(12,-12,8);
+ /* boundaries */[-20,-80,-140].forEach(y=>{g.setLineDash([2,1.4]);L('rgba(255,255,255,.55)',.3,-200,y,300,y);g.setLineDash([])});
+ /* the ground: hills and the launch field */P(GRASS,[[-200,40],[-200,34],[-40,33],[0,35],[20,34.6],[60,33],[300,34],[300,70],[-200,70]],0);BX(GRASS2,-200,40,500,30,0)}
+function sonde(y){/* a weather balloon: it swells as the air thins */const r=2+max(0,(40-y))/45,x=33+sin(T*.6)*.6;L('#2a2f36',.2,x,y+r,x,y+r+5);BX('#f2ede2',x-.8,y+r+5,1.6,1.4,.2);g.save();g.beginPath();g.ellipse(x,y,r,r*1.12,0,0,TAU);g.fillStyle='#f8f8f8';g.fill();g.strokeStyle='#2a2f36';g.lineWidth=.3;g.stroke();g.restore();O('#fff',x-r*.35,y-r*.4,r*.2,0)}
+function lp(t,x,y,c,z,tc='#fff'){pill(t,x,y,c,tc,z)}
+function jar(st){/* a sample of air: 78 nitrogen, 21 oxygen, 1 other */O('rgba(255,255,255,.75)',28,22,10.4,.4);for(let i=0;i<100;i++){const a=rnd(i)*TAU,r=sqrt(rnd(i+50))*9.4,x=28+r*cos(a+T*.05*(1+rnd(i+9))),y=22+r*sin(a+T*.05*(1+rnd(i+9)));const c=i<78?'#3a6fc0':i<99?'#d42a20':'#ffcf24';al(st===0||(st>=1&&i<78)||(st>=2&&i<99)||st>=3?1:.15,()=>O(c,x,y,.55,0))}}
+function thermo(x,y,v,lab){BX('#fff',x-.8,y-10,1.6,10,.3);O('#d42a20',x,y+.6,1.4,.3);BX('#d42a20',x-.4,y-1-v*.3,.8,1+v*.3,0);if(lab)lp(lab,x,y+4,'#d42a20',1.5)}
+function baro(x,y,lab){O('#fff',x,y,4.4,.4);for(let i=0;i<=10;i++){const a=PI*.8+i*PI*1.4/10;L('#2a2f36',.25,x+3.8*cos(a),y+3.8*sin(a),x+3.2*cos(a),y+3.2*sin(a))}L('#d42a20',.4,x,y,x+3*cos(-PI/2),y+3*sin(-PI/2));O('#2a2f36',x,y,.4,0);if(lab)lp(lab,x,y+6.4,'#1f6fb5',1.5)}
+function launch(){for(const [x,i] of[[14,0],[22,1]])cad(x,40.4,.5,{mouth:'grin',look:[.6,-.8],skin:CSK[i+2],hair:CHR[i+1],long:i===1,ph:i})}
+const VIEWS={x:()=>{column();return null}};const ROUTE=[];const ORDER=['x'];
+const FIT={title:[2.0,28,31],why:[2.0,28,24],mix:[2.0,28,24],water:[2.0,28,24],chk1:[2.0,28,24],layers:[.34,28,-84],tropo:[1.0,28,-2],strato:[1.2,28,-52],meso:[1.2,28,-112],thermo:[1.2,28,-176],chk2:[.34,28,-84],isa:[2.0,28,31],chk3:[2.0,28,31],props:[1.6,28,20],factors:[1.6,28,20],chk4:[1.6,28,20],end:[1.0,28,-60]};
 const S={
- title:{d(){sc('THE ATMOSPHERE',()=>layers())}},
- layers:{d(){sc('FOUR LAYERS',()=>layers())}},
- tropo:{d(){sc('TROPOSPHERE',()=>layers('TROPOSPHERE'))}},
- strato:{d(){sc('STRATOSPHERE',()=>layers('STRATOSPHERE'))}},
- meso:{d(){sc('MESOSPHERE',()=>layers('MESOSPHERE'))}},
- thermo:{d(){sc('THERMOSPHERE',()=>layers('THERMOSPHERE'))}},
- mix:{d(){sc('WHAT AIR IS MADE OF',()=>{const a=W.T*.3;g.fillStyle='#5aa0e0';g.beginPath();g.moveTo(24,1);g.arc(24,1,7,a,a+TAU*.78);g.fill();g.fillStyle='#9ad0f0';g.beginPath();g.moveTo(24,1);g.arc(24,1,7,a+TAU*.78,a+TAU*.99);g.fill();g.fillStyle=MK[1];g.beginPath();g.moveTo(24,1);g.arc(24,1,7,a+TAU*.99,a+TAU);g.fill();O(null,24,1,7,.4);btxt('78% NITROGEN',38,-2,1.4,MK[0]);btxt('21% OXYGEN',38,1,1.4,MK[2]);btxt('1% OTHER',38,4,1.4,MK[1])})}}
+ title:{d(){column();sonde(26);launch()}},
+ why:{d(){column();sonde(16)}},
+ mix:{d(){column();jar(W.ST);const st=W.ST;if(st>=1)lp('NITROGEN 78%',28,35.2,'#3a6fc0',1.6);if(st>=2)lp('OXYGEN 21%',41,30,'#d42a20',1.6);if(st>=3)lp('OTHER 1%',40,14,'#b8860b',1.6)}},
+ water:{d(){column();for(let k=0;k<14;k++){const q=(T*.2+k/14)%1;al(1-q*.5,()=>O('#7fc4f0',16+k*2+sin(k)*1,38-q*18,.5,0))}lp('WATER VAPOUR',28,36,'#1f6fb5',1.6)}},
+ chk1:{d(){column();jar(3)}},
+ layers:{d(){const st=W.ST;column();sonde(-60);const N=[['TROPOSPHERE',10],['STRATOSPHERE',-50],['MESOSPHERE',-110],['THERMOSPHERE',-180]];N.forEach(([n,y],i)=>{if(st>i)lp(n,40,y,'#14161c',8)})}},
+ tropo:{d(){const st=W.ST;column();sonde(2);if(st>=1)lp('MOST WEATHER',22,26,'#1f6fb5',3);if(st>=2)lp('TO −56°C',44,-14,'#14161c',3);if(st>=3)lp('JET STREAM',30,-22,'#d42a20',3)}},
+ strato:{d(){const st=W.ST;column();sonde(-36);lp('OZONE LAYER',22,-48,'#c46a1a',2.6);if(st>=2)lp('WARMER, TO 0°C',38,-66,'#14161c',2.6)}},
+ meso:{d(){const st=W.ST;column();lp('METEORS BURN UP',26,-122,'#b8860b',2.6);if(st>=2)lp('DOWN TO −100°C',36,-96,'#14161c',2.6)}},
+ thermo:{d(){column();lp('THE SUN HITS IT FIRST',26,-160,'#2f8a3a',2.6);O('#fff3b0',46,-196,3,0)}},
+ chk2:{d(){column();sonde(-60)}},
+ isa:{d(){const st=W.ST;column();if(st>=2)baro(36,24,'29.92 in Hg');if(st>=3)thermo(20,28,15,'15°C');if(st>=4){for(let i=0;i<4;i++)lp((15-i*2).toFixed(0)+'°C',44,36-i*6,'#14161c',1.3)}if(st>=1)lp('PERFECTLY DRY',28,12.4,'#b8860b',1.6)}},
+ chk3:{d(){column();baro(36,24);thermo(20,28,15)}},
+ props:{d(){const st=W.ST;column();if(st<=1){const q=(T*.15)%1;parcel(mix(14,42,q),24,3,1)}else if(st==2){const q=(T*.2)%1;parcel(26,36-q*24,2+q*2.6,q<.5);lp('RISES, EXPANDS, COOLS',28,40,'#1f6fb5',1.6)}else{const q=(T*.2)%1;parcel(26,12+q*24,4.6-q*2.6,q>.5);lp('SINKS, SHRINKS, WARMS',28,40,'#d42a20',1.6)}}},
+ factors:{d(){column();thermo(18,30,10,'TEMPERATURE');for(let i=0;i<24;i++)O('#3a6fc0',25+rnd(i)*6,22+rnd(i+40)*8,.4,0);lp('DENSITY',28,34,'#3a6fc0',1.5);baro(38,26,'PRESSURE')}},
+ chk4:{d(){column();const q=(T*.2)%1;parcel(26,36-q*24,2+q*2.6,q<.5)}},
+ end:{d(){column();const q=(W.E*.08)%1;if(q<.5)sonde(-20-q*80);else{for(let k=0;k<6;k++){const a=k*TAU/6;O('#f8f8f8',33+cos(a)*(q-.5)*20,-60+sin(a)*(q-.5)*20,.6,0)}const py=-60+(q-.5)*60;P('#d42a20',[[30,py-3],[36,py-3],[33,py-5]],.3);L('#2a2f36',.2,30,py-3,33,py);L('#2a2f36',.2,36,py-3,33,py);BX('#f2ede2',32.2,py,1.6,1.4,.2)}}}
 };
+const MOOD={end:'day'};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
