@@ -1,32 +1,92 @@
-# Slideshows to bring to life
+# Lessons to redraw in the house style
 
-These decks are still one fixed picture. Give each one movement (STYLE.md "Keep moving: a new view for every slide"): keep its own format if it is strong and add a camera that moves around it (like the blueprint in M106.01), or rebuild it on `assets/world.js` if it has no strong format. A journey means movement, not the outdoors. Keep the slide text, the official content and the shared final slide, add full slide swaps for missing materials (STYLE.md "Adapting to what the instructor has"), run `python3 tools/check.py <ID>`, then tick it here in the same commit. Work top to bottom.
+Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for every lesson", toolkit in `tools/ink/`), in its real setting. Keep the slide text, the official content and the end slide; rebuild the game in the same setting and reword old-theme questions. Run `python3 tools/check.py <ID>`, then tick it here in the same commit. Work top to bottom.
 
 - [ ] M103.01 Identify the Responsibilities of a Follower in a Team
 - [ ] M103.02 Map a Personal Goal for the Training Year
 - [ ] M103.03 Participate in Teambuilding Activities
-- [x] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
-- [ ] M106.02 Carry Out Safety Precautions on the Cadet Air Rifle
-- [ ] M106.03 Apply Basic Marksmanship Techniques
+- [ ] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
+- [x] M106.02 Carry Out Safety Precautions on the Cadet Air Rifle
+- [x] M106.03 Apply Basic Marksmanship Techniques
 - [ ] M106.04 Follow Rules and Commands on an Air Rifle Range
 - [ ] M106.05 Participate in Marksmanship Familiarization Using the Cadet Air Rifle
 - [ ] M107.01 Discuss Year One Training
 - [ ] M107.02 Identify Air Cadet and RCAF Officer Ranks
 - [ ] M107.03 Observe Rules and Procedures for the Paying of Compliments
-- [x] M107.04 State the Aim and Motto of the Air Cadet Program
+- [ ] M107.04 State the Aim and Motto of the Air Cadet Program
 - [ ] M107.05 Wear the Air Cadet Uniform
-- [x] M107.06 Discuss Summer Training Opportunities
+- [ ] M107.06 Discuss Summer Training Opportunities
 - [ ] M108.01 Adopt the Positions of Attention, Stand at Ease and Stand Easy
+- [ ] M121.01 Discuss Aviation Opportunities
+- [ ] M129.01 Recite the Phonetic Alphabet and Numbers
+- [ ] M130.01 Identify Aircraft as Military, Civilian and Cadet
+- [ ] M130.02 Describe the Main Components of an Airplane
+- [ ] M130.03 Construct a Model Airplane
+- [ ] M130.04 Watch an on Canadian Wings Segment
+- [ ] M140.01 Launch a Water Rocket
 - [ ] M203.01 Discuss Leadership Within a Peer Setting
-- [ ] M203.02 Discuss the Principles of Leadership
-- [ ] M203.03 Discuss Effective Communication in a Peer Setting
+- [x] M203.02 Discuss the Principles of Leadership
+- [x] M203.03 Discuss Effective Communication in a Peer Setting
 - [ ] M203.04 Demonstrate Positive Group Dynamics
-- [ ] M203.05 Discuss Influence Behaviours
+- [x] M203.05 Discuss Influence Behaviours
+- [ ] M203.06 Employ Problem Solving
+- [x] M203.07 Discuss Personal Integrity as a Quality of Leadership
+- [x] M203.08 Participate in Team-Building Activities
+- [ ] M206.01 Participate in a Recreational Marksmanship Activity Using the Cadet Air Rifle
+- [x] M207.01 Identify Proficiency Level Two Training Opportunities
+- [ ] M207.02 Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)
+- [x] M207.03 Recognize the Role and Responsibilities of the Local Sponsor
+- [x] M207.04 Identify Year Two CSTC Training Opportunities
+- [ ] M230.01 Discuss Aircraft Flown during WWI and WWII
+- [ ] M230.02 Discuss Significant Events in 20th Century Canadian Military History
+- [x] M231.01 Identify the Four Forces That Act Upon an Aircraft
+- [ ] M231.02 Describe the Production of Lift by an Aircraft Wing
+- [ ] M231.03 Describe the Types of Drag That Act Upon an Aircraft
+- [ ] M231.04 Describe the Axial Movements of an Aircraft
+- [ ] M231.05 Describe Aircraft Control Surfaces
+- [x] M232.01 Identify Types of Aircraft Engines
+- [x] M232.02 Identify the Components of Piston- Powered Internal Combustion Engines
 - [ ] M303.01 Define the Role of a Team Leader
-- [ ] M303.02 Participate in a Mentoring Relationship
+- [x] M303.02 Participate in a Mentoring Relationship
 - [ ] M303.03 Practice Self-Assessment
 - [ ] M303.04 Communicate as a Team Leader
-- [ ] M403.01 Describe Needs and Expectations of Team Members
-- [ ] M403.02 Select a Leadership Approach
+- [x] M303.05 Supervise Cadets
+- [x] M303.06 Solve Problems
+- [x] M303.07 Lead Cadets Through a Leadership Assignment
+- [ ] M306.01 Participate in a Recreational Marksmanship Activity
+- [x] M307.01 Identify Proficiency Level Three Training Opportunities
+- [x] M307.02 Identify Year Three CSTC Training Opportunities
+- [ ] M307.03 Recognize the Partnership Between the Air Cadet League of Canada (ACLC) and DND
+- [x] M309.01 Explain the Principles of Instruction
+- [ ] M309.02 Identify Methods of Instruction
+- [ ] M309.03 Describe Effective-Speaking Techniques
+- [ ] M309.04 Describe Questioning Techniques
+- [ ] M309.05 Select Appropriate Instructional Aids
+- [x] M309.06 Plan a Lesson
+- [x] M309.07 Instruct a 15-Minute Lesson
+- [x] M331.01 Describe Aircraft Stability
+- [ ] M336.01 Describe Properties of the Atmosphere
+- [x] M336.02 Explain the Formation of Clouds
+- [ ] M336.04 Explain the Effects of Humidity and Temperature on Weather
+- [x] M403.01 Describe Needs and Expectations of Team Members
+- [x] M403.02 Select a Leadership Approach
 - [ ] M403.03 Motivate Team Members
 - [ ] M403.04 Provide Feedback to Team Members
+- [x] M403.05 Participate in a Mentoring Relationship
+- [x] M403.06 Act as a Team Leader during a Leadership Appointment
+- [x] M406.01 Participate in a Recreational Marksmanship Activity
+- [x] M407.01 Discuss Proficiency Level Four Training Opportunities
+- [ ] M407.02 Discuss Year Four Cadet Summer Training Centre (CSTC) Training Opportunities
+- [x] M409.01 Identify Methods of Instruction
+- [x] M409.02 Identify Elements of a Positive Learning Environment
+- [x] M409.03 Describe Learner Needs
+- [x] M409.04 Explain Assessment
+- [x] M409.05 Instruct a 30-Minute Lesson
+- [ ] M431.01 Explain Features of Wing Design
+- [ ] M431.02 Describe Flight Instruments
+- [ ] M432.01 Describe Fuel Systems
+- [ ] M432.02 Describe Propeller Systems
+- [x] M432.03 Describe Engine Instruments
+- [x] M436.01 Explain Winds
+- [ ] M436.02 Describe Air Masses and Fronts
+- [ ] M437.01 Define Air Navigation Terms

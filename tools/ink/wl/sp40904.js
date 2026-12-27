@@ -1,0 +1,7 @@
+function cook(x,o={}){cad(x,31,.74,{mouth:o.mouth||'smile',look:[1,0],R:[7,-18],L:[-2,-14],ph:4,skin:CSK[2],hair:CHR[1],hold(){BX('#9aa3ad',4,-17,7,4,.3);L(DARK,.4,5,-17,6.6,-21);O('#fff',7.5,-19,1,0,.5)}})}
+const S={
+ title:{d(){room('day',{board(){btxt('HOW DO YOU KNOW',24,-9,3,MK[1]);btxt('THEY LEARNED?',24,-4,3,MK[1]);sheet(18,4,6,7);tickB(18,4);btxt('?',30,4,7,MK[0])}});teacher(4,.76,{R:[9,-24]});desks([[14,1,{hand:1}],[24],[34],[44]])}},
+ of:{d(){const st=W.ST;room('day',{board(){btxt('AT THE END',24,-11,2.6,MK[1]);sheet(18,0,10,12);for(let k=0;k<4;k++)tickB(15,-3+k*2.6);if(st>=2)btxt('TEST OR QUIZ',33,-3,2,MK[0]);if(st>=3){O(null,33,4,3,.4);btxt('A',33,4,3,MK[1])}if(st>=1)btxt('SUMMATIVE',33,-7,2.2,MK[2])}});teacher(4,.76,{R:[9,-24]});desks([[14],[24],[34],[44]]);[14,24,34,44].forEach(x=>sheet(x+2,36,4,3,.2))}},
+ for:{d(){const st=W.ST;room('day',{board(){btxt('DURING PRACTICE',24,-11,2.6,MK[1]);if(st>=1)btxt('FORMATIVE',24,-5,2.6,MK[2]);if(st>=2)btxt('FINDS WEAK AREAS',24,0,2.2,MK[0]);if(st>=3)btxt('GIVES FEEDBACK',24,5,2.2,MK[1])}});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14],[24,1,{hand:1}],[34],[44]])}},
+ soup:{d(){const st=W.ST;room('day',{board(){btxt('WHO TASTES THE SOUP?',24,-11,2.6,MK[1]);if(st>=1)btxt('THE COOK: FORMATIVE',24,-3,2.4,MK[2]);if(st>=2)btxt('THE GUESTS: SUMMATIVE',24,3,2.4,MK[0])}});cook(10,{mouth:st===1?'grin':'smile'});if(st>=2){[30,37,44].forEach((x,i)=>cad(x,31,.66,{mouth:'grin',look:[-1,0],R:[5,-16],ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+2)%5],long:i===1}))}desks([])}}
+};

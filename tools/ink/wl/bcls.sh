@@ -1,0 +1,2 @@
+# bcls.sh ID level "header"
+cd /home/claude/aircadet-lessons && python3 /tmp/wl/asm.py $1 "$3" /tmp/wl/hclass.js /tmp/wl/s$1.js day "{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}}" && python3 tools/world/build.py lessons/$2 /tmp/wl/m$1.js "--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5" /tmp/wl/v$1.txt | tail -1
