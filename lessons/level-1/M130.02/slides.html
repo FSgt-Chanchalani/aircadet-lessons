@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M130.02, identify the main parts of an airplane. The squadron classroom: an airplane drawn on the whiteboard with each part lighting up, with puzzles after each part.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron classroom: an airplane drawn on the whiteboard, each main part lighting up in turn.
-   PICTURE: the inked classroom with a whiteboard, desks and a clock, inked cartoon cadets, marker writing and drawings that appear step by step.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the classroom right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet in the hangar: short and clear.
+   IDEA: a maintenance hangar with a high-wing light aircraft on the floor; each main part lights up in turn: fuselage, wings, ailerons, flaps, empennage, landing gear and propeller.
+   PICTURE: the inked hangar with steel trusses, hanging lamps and open doors onto the airfield, a big inked light aircraft, glowing part highlights and pill tags.
+   COLOUR and TYPE: hangar grey and cream, aircraft white with a red stripe, highlight yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the aircraft right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -103,7 +103,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M130.02: the squadron classroom ================= */
+/* ================= EO M130.02: a maintenance hangar, a light aircraft part by part ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -145,66 +145,83 @@ function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.
 function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
 function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
 function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
-const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
-function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
- BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
- /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
- if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
- /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
- if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
- /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
-function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
-/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
-function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
- if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
- P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
- if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
-function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
-function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
-function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+/* ---- the world: a maintenance hangar ---- */
+const STEEL='#8d97a3',STEEL2='#5f6873',DARK='#2a2f36',ALU='#c9d0d8',ALU2='#a9b2bc',OIL='#c98a1a',FUEL='#e8b23a',AIRB='#6fb6e8',FIRE='#ff9a2e',CREAM='#f3eee2',PLANE='#f2f0ea',STRIPE='#d42a20';
+function hangar(mood){/* scene units, floor at y 40.6: steel trusses, hanging lamps, open doors onto the airfield, tool chests along the wall */
+ const dusk=mood==='dusk';
+ BX(lg(0,-50,0,40,dusk?'#3a3f52':'#e4e7ea',dusk?'#5a5560':'#cfd4d9'),-60,-60,180,101,0);
+ /* corrugated wall */for(let k=0;k<70;k++)L(dusk?'rgba(255,255,255,.04)':'rgba(40,50,60,.07)',.35,-60+k*2.6,-40,-60+k*2.6,39.6);
+ /* open hangar doors: the airfield outside */const dx=24,dw=40;BX(lg(0,-14,0,24,dusk?'#f0a46a':'#9fd4f2',dusk?'#ffd9a0':'#dff2fb'),dx-dw/2,-14,dw,38,0);
+ for(let i=0;i<3;i++){const cx=dx-dw/2+((T*1.2+i*15)%(dw+10))-5;al(.9,()=>{O('#fff',cx,-8+i*3,2.4,0,1.2);O('#fff',cx+2.2,-8.6+i*3,1.8,0,1)})}
+ BX(dusk?'#6f7b5a':'#8fbf6a',dx-dw/2,18,dw,6,0);BX('#9aa0a6',dx-dw/2,21,dw,3,0);for(let k=0;k<8;k++)BX('#fff',dx-dw/2+2+k*5,22.2,2.4,.4,0);
+ /* a plane taking off far away */{const q=(T*.06)%1,px=dx-dw/2+q*(dw+8)-4,py=19-max(0,q-.4)*14;g.save();g.translate(px,py);g.rotate(-max(0,q-.4)*.5);BX('#fff',-2,-.3,4,.6,0);BX('#fff',-.4,-.9,.8,1.8,0);g.restore()}
+ /* windsock */L(DARK,.3,dx+14,18,dx+14,10);P('#ff7a1a',[[dx+14,10],[dx+18+sin(T*2)*.4,10.6],[dx+18+sin(T*2)*.4,11.6],[dx+14,12]],.2);
+ /* door frames and rails */BX(STEEL2,dx-dw/2-3,-16,3,56,.4);BX(STEEL2,dx+dw/2,-16,3,56,.4);BX(STEEL2,-60,-17,180,2,.3);
+ for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx-dw/2-17+k*2.4,-14,2.3,54,0)}for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx+dw/2+3+k*2.4,-14,2.3,54,0)}
+ /* trusses and hanging lamps */for(let i=0;i<10;i++){const x=-40+i*12;L(STEEL2,.4,x,-30,x+6,-22,x+12,-30);L(STEEL2,.25,x+6,-22,x+6,-30)}L(STEEL2,.5,-60,-22,120,-22);L(STEEL2,.5,-60,-30,120,-30);
+ for(let i=0;i<4;i++){const x=-6+i*16,sw=sin(T*.9+i)*.4;L(DARK,.2,x,-22,x+sw,-18);P(DARK,[[x+sw-2,-18],[x+sw+2,-18],[x+sw+1,-17],[x+sw-1,-17]],.2);al(.18,()=>P(dusk?'#ffd28a':'#fffbe8',[[x+sw-1.6,-17],[x+sw+1.6,-17],[x+sw+8,40],[x+sw-8,40]],0))}
+ /* tool chest and drum by the wall, left */RR('#c43a2c',-14,26,9,14,.5,.4);for(let i=0;i<5;i++)L('#7a1f16',.3,-13.4,28.4+i*2.4,-5.6,28.4+i*2.4);RR('#2f6fb5',-3,30,6,10,.6,.4);L('#1b4a80',.3,-3,33,3,33);L('#1b4a80',.3,-3,37,3,37);
+ /* pegboard with tools */RR('#d9c7a3',-14,6,18,14,.4,.3);for(let r=0;r<5;r++)for(let c=0;c<8;c++)O('rgba(90,70,40,.35)',-12.6+c*2.2,7.4+r*2.6,.18,0);L(DARK,.5,-11,9,-11,15);O(DARK,-11,9,1,.2);L(DARK,.5,-7,9,-5,16);L(DARK,.5,-2,9,-2,14);O('#c43a2c',-2,15,1.2,.2);
+ /* floor: polished concrete with a painted safety line */BX(dusk?'#4b4c52':'#9ea4aa',-60,39.6,180,1,0);BX(lg(0,40,0,60,dusk?'#5a5b61':'#b9bec3',dusk?'#45464c':'#9aa0a6'),-60,40.6,180,30,0);L(YEL,.6,-60,45.5,120,45.5);
+ for(let k=0;k<14;k++)O('rgba(255,255,255,.12)',-10+k*5,48+(k%3),2.6,0,.5);O('rgba(60,40,10,.25)',30,44,2.4,0,.6);
+ /* dust in the lamp light */for(let i=0;i<40;i++){const x=-20+((R(i)*80+T*(1+R(i+7))*.7)%80),y=-16+((R(i+3)*56+T*.35*(1+R(i+5)))%56);O(dusk?'rgba(255,220,160,.35)':'rgba(255,255,255,.7)',x,y,.15+R(i+11)*.18,0)}}
+/* ---- engine parts, inked ---- */
+/* one air-cooled cylinder cutaway: crank centre at (x,y), size s; a = crank angle; hi = highlighted part */
+function cylinder(x,y,s,a,o={}){g.save();g.translate(x,y);g.scale(s,s);const r=3.2,Lr=9,hi=o.hi||'',H=k=>hi===k;
+ const pY=-(r*cos(a)+Math.sqrt(Lr*Lr-(r*sin(a))**2)),cx=r*sin(a),cy=-r*cos(a),burn=((a%TAU)+TAU)%TAU;
+ /* crankcase */P(H('crank')?'#ffd6d1':'#c3cad2',[[-8,-3],[8,-3],[9,3],[6,7],[-6,7],[-9,3]],.6);
+ /* barrel with cooling fins */for(let k=0;k<9;k++)RR(H('cyl')?'#ff8a7a':STEEL,-7.6,-24+k*2.2,15.2,1.2,.4,.3);BX(H('cyl')?'#ffd6d1':'#e9edf1',-5,-24,10,21,.5);
+ /* combustion gas */if(o.burn!==false&&burn<1.7)al(.75*(1-burn/1.7),()=>BX(FIRE,-4.6,-23.6,9.2,pY-2.2+23.6,0));
+ /* cylinder head */P(H('head')?'#ff8a7a':'#7d8792',[[-7,-24],[7,-24],[6,-28],[-6,-28]],.5);
+ if(o.valves){const open=k=>max(0,sin(a*.5+k)),vi=open(-.3)*1.4,ve=open(1.9)*1.4;
+  L(H('intake')?RED:GRN,.6,-2.6,-31,-2.6,-24+vi);BX(H('intake')?RED:GRN,-4.4,-24.4+vi,3.6,.8,.25);L(H('exhaust')?RED:'#b5452f',.6,2.6,-31,2.6,-24+ve);BX(H('exhaust')?RED:'#b5452f',.8,-24.4+ve,3.6,.8,.25);
+  O(DARK,-2.6,-31.6,.8,.2);O(DARK,2.6,-31.6,.8,.2)}
+ if(o.plugs){[-5.4,5.4].forEach((px,i)=>{BX(H('plug')?RED:'#f2f2f2',px-.5,-27.6,1,2.6,.25);BX(DARK,px-.6,-28.8,1.2,1.2,.2);if(burn>TAU-.25||burn<.12){for(let k=0;k<5;k++){const b=k*1.3;L(YEL,.25,px*.6,-24.6,px*.6+cos(b)*1.3,-24.6+sin(b)*1.2)}}})}
+ /* piston, rings, gudgeon pin */RR(H('piston')?'#ff8a7a':'#b8c0c9',-4.7,pY-3,9.4,5,.4,.45);L(DARK,.25,-4.7,pY-2,4.7,pY-2);L(DARK,.25,-4.7,pY-1.1,4.7,pY-1.1);
+ /* connecting rod */limb(H('rod')?'#ff8a7a':'#9aa3ad',1.6,0,pY,cx,cy);O(DARK,0,pY,.6,.2);
+ /* crankshaft throw and counterweight */g.save();g.rotate(a);P(H('crank')?RED:'#69737e',[[-3,1],[3,1],[2.2,4.4],[-2.2,4.4]],.4);g.restore();O(H('crank')?RED:'#4d5560',0,0,1.6,.4);O(DARK,cx,cy,.8,.25);
+ g.restore();return{pY:y+pY*s}}
+function plane(x,y,s,o={}){/* a high-wing light aircraft in profile, nose right; o.open shows the engine; o.spin turns the prop */g.save();g.translate(x,y);g.scale(s,s);
+ P(PLANE,[[-26,-4],[-6,-6],[12,-6],[18,-4],[19,0],[12,2],[-6,2],[-26,-1.6]],.6);P(PLANE,[[-26,-4],[-28,-13],[-24,-13],[-19,-4.6]],.5);P(STRIPE,[[-26,-2.8],[12,-3.4],[12,-2.2],[-26,-1.8]],0);
+ P('#bfe0f2',[[0,-5.6],[6,-5.6],[8,-2],[0,-2]],.4);P(PLANE,[[-6,-6.5],[10,-6.5],[10,-7.8],[-6,-7.8]],.5);L(DARK,.4,2,-6,4,2);
+ L(DARK,.6,4,2,3,7);O(DARK,3,7.4,1.6,.3);O('#666',3,7.4,.6,0);L(DARK,.5,-20,-1,-20,3.6);O(DARK,-20,3.9,.8,.25);
+ if(o.open){P('#3a4048',[[12,-5.4],[18.4,-4],[18.6,0],[12,1.6]],.4);for(let k=0;k<3;k++)RR('#9aa3ad',12.6+k*1.9,-4.8,1.5,5.6,.3,.2);P(PLANE,[[12,-6],[17,-9],[19,-8],[14.6,-5.4]],.4)}
+ const sp=o.spin||0;O(DARK,19.6,-2,1,.3);if(sp>.5){al(.35,()=>O('#7d8792',20,-2,.6,0,7))}else{g.save();g.translate(20,-2);g.rotate(T*sp*20);L(DARK,.8,0,-6.5,0,6.5);g.restore()}
+ g.restore()}
+function radialEng(x,y,R0,rot,crank,n=7,c=STEEL){/* front view: cylinders in a circle; rot turns the cylinders, crank turns the hub and prop */
+ for(let k=0;k<n;k++){g.save();g.translate(x,y);g.rotate(rot+k/n*TAU);for(let f=0;f<5;f++)RR(c,-R0*.18,-R0*(.42+f*.12),R0*.36,R0*.07,.2,.25);BX('#7d8792',-R0*.12,-R0*1.06,R0*.24,R0*.12,.25);g.restore()}
+ O('#4d5560',x,y,R0*.4,.5);O(DARK,x,y,R0*.16,.3);g.save();g.translate(x,y);g.rotate(crank);L(DARK,R0*.12,0,-R0*1.4,0,R0*1.4);g.restore()}
 function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
-function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
-function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
-function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
-const DECK={"title": {"h": "", "l": ["BUILD AN AIRPLANE, PART BY\u2026"], "qc": false, "s": 0}, "why": {"h": "KNOW YOUR AIRPLANE", "l": ["A BASE FOR ALL YOUR FLYING"], "qc": false, "s": 0}, "craft": {"h": "AIRCRAFT", "l": ["ANYTHING MADE TO FLY IN THE\u2026"], "qc": false, "s": 0}, "plane": {"h": "AIRPLANE", "l": ["POWER-DRIVEN", "HEAVIER THAN AIR", "LIFT FROM FIXED WINGS"], "qc": false, "s": 3}, "fus": {"h": "THE FUSELAGE", "l": ["THE BODY", "THE COCKPIT IS UP FRONT"], "qc": false, "s": 2}, "five": {"h": "FIVE MAIN PARTS", "l": ["PUT IT TOGETHER"], "qc": false, "s": 0}, "wings": {"h": "THE WINGS", "l": ["ROOT", "TIP", "LEADING EDGE", "TRAILING EDGE"], "qc": false, "s": 4}, "ail": {"h": "AILERONS", "l": ["OPPOSITE WAYS: ROLL"], "qc": false, "s": 0}, "flaps": {"h": "FLAPS", "l": ["SLOWER, MORE CONTROLLED"], "qc": false, "s": 0}, "puz2": {"h": "FUSELAGE AND WINGS", "l": ["BUILD THE WINGS"], "qc": false, "s": 0}, "emp": {"h": "THE TAIL SECTION", "l": ["HORIZONTAL STABILIZER", "ELEVATOR", "VERTICAL STABILIZER (FIN)", "RUDDER"], "qc": false, "s": 4}, "move": {"h": "PITCH AND YAW", "l": ["ELEVATOR", "RUDDER"], "qc": false, "s": 2}, "puz3": {"h": "THE EMPENNAGE", "l": ["ADD THE TAIL"], "qc": false, "s": 0}, "gear": {"h": "LANDING GEAR", "l": ["SUPPORTS IT ON THE GROUND", "FIXED OR RETRACTABLE", "NOSE WHEEL (TRICYCLE)", "TAIL WHEEL (TAIL DRAGGER)"], "qc": false, "s": 4}, "prop": {"h": "PROPULSION SYSTEM", "l": ["ENGINE AND PROPELLER", "OR A JET, OR A TURBOPROP", "COWLING: COVERS AND COOLS"], "qc": false, "s": 3}, "puz4": {"h": "GEAR AND PROPULSION", "l": ["FINISH THE AIRPLANE"], "qc": false, "s": 0}, "end": {"h": "", "l": ["FUSELAGE: THE BODY EVERYTHING\u2026", "WINGS LIFT; AILERONS ROLL\u2026", "TAIL: PITCH AND YAW. GEAR AND\u2026"], "qc": false, "s": 0}};
+function stand(x,y,w){/* a wheeled engine stand */BX('#c43a2c',x-w/2,y,w,1.6,.4);L(DARK,.6,x-w/2+1,y+1.6,x-w/2+1,40);L(DARK,.6,x+w/2-1,y+1.6,x+w/2-1,40);O(DARK,x-w/2+1,40.2,.9,.2);O(DARK,x+w/2-1,40.2,.9,.2);L('#c43a2c',.6,x-w/2+1,36,x+w/2-1,36)}
+function sign(s,x,y,w=22,z=3.6){RR('#fff',x-w/2,y-z*1.3,w,z*2.6,.8,.5);txt(s,x,y,z)}
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const FIT={};const MOOD={end:'evening'};
-function plane(hi,o={}){const H=k=>hi.includes(k)?MK[1]:MK[0],lw=k=>hi.includes(k)?.7:.4;const cx=24,cy=1;g.lineJoin='round';
- /* side view: fuselage */g.strokeStyle=H('fus');g.lineWidth=lw('fus');g.beginPath();g.moveTo(cx-12,cy);g.quadraticCurveTo(cx-12,cy-3,cx-6,cy-3);g.lineTo(cx+8,cy-2);g.lineTo(cx+13,cy-5);g.lineTo(cx+14,cy-5);g.lineTo(cx+13,cy+.6);g.lineTo(cx-6,cy+2);g.quadraticCurveTo(cx-12,cy+2,cx-12,cy);g.stroke();
- g.strokeStyle=H('fus');g.lineWidth=.3;g.strokeRect(cx-7,cy-2.6,3,1.4);
- /* wing */g.strokeStyle=H('wing');g.lineWidth=lw('wing');g.beginPath();g.moveTo(cx-5,cy-.6);g.lineTo(cx+2,cy-.6);g.lineTo(cx+1,cy+.6);g.lineTo(cx-5,cy+.6);g.closePath();g.stroke();
- if(hi.includes('ail')||hi.includes('flap')){g.fillStyle=MK[1];g.fillRect(cx+.4,cy-.6,1.4,1.2)}
- /* tail */g.strokeStyle=H('emp');g.lineWidth=lw('emp');g.beginPath();g.moveTo(cx+10,cy-.4);g.lineTo(cx+15,cy-.4);g.stroke();g.beginPath();g.moveTo(cx+11.4,cy-3.4);g.lineTo(cx+13.2,cy-7.4);g.lineTo(cx+14.6,cy-7.4);g.lineTo(cx+14,cy-2.2);g.stroke();
- const el=hi.includes('move')?sin(W.T*2)*1.2:0;g.strokeStyle=hi.includes('move')?MK[1]:H('emp');g.beginPath();g.moveTo(cx+14,cy-5.2);g.lineTo(cx+15.4+el*.3,cy-6+el);g.stroke();
- /* gear */g.strokeStyle=H('gear');g.lineWidth=lw('gear');g.beginPath();g.moveTo(cx-3,cy+1.8);g.lineTo(cx-4,cy+5);g.moveTo(cx-10,cy+1.6);g.lineTo(cx-10,cy+5);g.stroke();O(null,cx-4,cy+5.6,.9,lw('gear'));O(null,cx-10,cy+5.6,.8,lw('gear'));
- /* propeller */g.strokeStyle=H('prop');g.lineWidth=lw('prop');const pr=cos(W.T*12)*3.4;g.beginPath();g.moveTo(cx-12.6,cy-pr);g.lineTo(cx-12.6,cy+pr);g.stroke();O(H('prop'),cx-12.8,cy,.5,0)}
-function lab(t,x,y,c){btxt(t,x,y,1.6,c||MK[1])}
-function sc(t,hi,labs=[]){room('day',{board(){btxt(t,24,-11,2.4,MK[1]);plane(hi);labs.forEach(l=>lab(...l))}});teacher(2,.76,{look:[1,0],R:[8,-22]});desks([[14],[24],[34],[44]])}
-const S={
- title:{d(){sc('PARTS OF AN AIRPLANE',[])}},
- plane:{d(){sc('AN AIRPLANE',[])}},
- fus:{d(){sc('THE FUSELAGE',['fus'],[['FUSELAGE',22,6.8]])}},
- five:{d(){const k=['fus','wing','emp','gear','prop'][floor(W.T/1.5)%5];sc('FIVE MAIN PARTS',[k])}},
- wings:{d(){sc('THE WINGS',['wing'],[['WING',21,-3.6]])}},
- ail:{d(){sc('AILERONS: ROLL',['ail'],[['AILERON',26,-3.6]])}},
- flaps:{d(){sc('FLAPS: SLOWER',['flap'],[['FLAP',26,-3.6]])}},
- emp:{d(){sc('THE EMPENNAGE',['emp'],[['TAIL',37,-8]])}},
- move:{d(){sc('PITCH AND YAW',['emp','move'],[['ELEVATOR AND RUDDER',30,-9]])}},
- gear:{d(){sc('LANDING GEAR',['gear'],[['GEAR',17,9]])}},
- prop:{d(){sc('PROPULSION',['prop'],[['PROPELLER',12,-5]])}}
+const DECK={"title": {"h": "Describe the Main Components of an Airplane", "k": "EO M130.02 \u00b7 30 min", "t": "Describe the Main Components of an Airplane EO M130.02 \u00b7 30 min BUILD AN AIRPLANE, PART\u2026", "l": ["BUILD AN AIRPLANE, PART\u2026"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Know your airplane", "k": "Why it matters", "t": "Know your airplane Why it matters A BASE FOR ALL YOUR FLYING", "l": ["A BASE FOR ALL YOUR FLYING"], "qc": false, "s": 0, "i": 1}, "craft": {"h": "Aircraft", "k": "Fuselage \u00b7 5 min", "t": "Aircraft Fuselage \u00b7 5 min ANYTHING MADE TO FLY IN\u2026", "l": ["ANYTHING MADE TO FLY IN\u2026"], "qc": false, "s": 0, "i": 2}, "plane": {"h": "Airplane", "k": "Fuselage", "t": "Airplane Fuselage POWER HEAVIER FIXED", "l": ["POWER", "HEAVIER", "FIXED"], "qc": false, "s": 3, "i": 3}, "fus": {"h": "The fuselage", "k": "Fuselage", "t": "The fuselage Fuselage BODY COCKPIT", "l": ["BODY", "COCKPIT"], "qc": false, "s": 2, "i": 4}, "five": {"h": "Five main parts", "k": "Puzzle \u00b7 1 min", "t": "Five main parts Puzzle \u00b7 1 min PUT IT TOGETHER", "l": ["PUT IT TOGETHER"], "qc": false, "s": 0, "i": 5}, "wings": {"h": "The wings", "k": "Wings \u00b7 5 min", "t": "The wings Wings \u00b7 5 min ROOT TIP LEADING EDGE TRAILING EDGE", "l": ["ROOT", "TIP", "LEADING EDGE", "TRAILING EDGE"], "qc": false, "s": 4, "i": 6}, "ail": {"h": "Ailerons", "k": "Wings", "t": "Ailerons Wings OPPOSITE WAYS: ROLL", "l": ["OPPOSITE WAYS: ROLL"], "qc": false, "s": 0, "i": 7}, "flaps": {"h": "Flaps", "k": "Wings", "t": "Flaps Wings SLOWER, MORE CONTROLLED", "l": ["SLOWER, MORE CONTROLLED"], "qc": false, "s": 0, "i": 8}, "puz2": {"h": "Fuselage and wings", "k": "Puzzle \u00b7 1 min", "t": "Fuselage and wings Puzzle \u00b7 1 min BUILD THE WINGS", "l": ["BUILD THE WINGS"], "qc": false, "s": 0, "i": 9}, "emp": {"h": "The tail section", "k": "Empennage \u00b7 5 min", "t": "The tail section Empennage \u00b7 5 min STABILIZER ELEVATOR STABILIZER RUDDER", "l": ["STABILIZER", "ELEVATOR", "STABILIZER", "RUDDER"], "qc": false, "s": 4, "i": 10}, "move": {"h": "Pitch and yaw", "k": "Empennage", "t": "Pitch and yaw Empennage ELEVATOR RUDDER", "l": ["ELEVATOR", "RUDDER"], "qc": false, "s": 2, "i": 11}, "puz3": {"h": "The empennage", "k": "Puzzle \u00b7 1 min", "t": "The empennage Puzzle \u00b7 1 min ADD THE TAIL", "l": ["ADD THE TAIL"], "qc": false, "s": 0, "i": 12}, "gear": {"h": "Landing gear", "k": "Landing gear \u00b7 5 min", "t": "Landing gear Landing gear \u00b7 5 min GROUND FIXED NOSE TAIL", "l": ["GROUND", "FIXED", "NOSE", "TAIL"], "qc": false, "s": 4, "i": 13}, "prop": {"h": "Propulsion system", "k": "Propulsion \u00b7 5 min", "t": "Propulsion system Propulsion \u00b7 5 min ENGINE JET COWLING", "l": ["ENGINE", "JET", "COWLING"], "qc": false, "s": 3, "i": 14}, "puz4": {"h": "Gear and propulsion", "k": "Puzzle \u00b7 1 min", "t": "Gear and propulsion Puzzle \u00b7 1 min FINISH THE AIRPLANE", "l": ["FINISH THE AIRPLANE"], "qc": false, "s": 0, "i": 15}, "end": {"h": "", "k": "", "t": "  FUSELAGE WINGS TAIL", "l": ["FUSELAGE", "WINGS", "TAIL"], "qc": false, "s": 0, "i": 16}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const PX=21,PY=28,PS=1.3;
+function hl(poly,c){al(.55+.25*sin(T*4),()=>{g.save();g.translate(PX,PY);g.scale(PS,PS);P(c||'#ffcf24',poly,.4);g.restore()})}
+const PART={fus:[[-26,-4],[-6,-6],[12,-6],[18,-4],[19,0],[12,2],[-6,2],[-26,-1.6]],wing:[[-6,-6.5],[10,-6.5],[10,-7.8],[-6,-7.8]],ail:[[-6,-6.5],[-1,-6.5],[-1,-7.8],[-6,-7.8]],flap:[[3,-6.5],[10,-6.5],[10,-7.8],[3,-7.8]],emp:[[-26,-4],[-28,-13],[-24,-13],[-19,-4.6]],rud:[[-28,-13],[-26.4,-13],[-25,-4],[-26,-4]],gear:[[2,2],[4.6,2],[4.6,9],[1.4,9]],tgear:[[-21,-1],[-19,-1],[-19,4.8],[-21,4.8]],prop:[[19,-8.5],[21,-8.5],[21,4.5],[19,4.5]]};
+function view(k,lab,o={}){hangar('bay');plane(PX,PY,PS,{spin:o.spin||0,open:o.open});(Array.isArray(k)?k:[k]).forEach(p=>hl(PART[p]));return []}
+const DEFFIT=[1.5,24,22];const TAGCOL=[31,4,4.2];
+const VIEWS={
+ whole:(d,st)=>{hangar('bay');plane(PX,PY,PS,{spin:1});cad(6,40.4,.6,{look:[1,-.3],mouth:'grin',R:[7,-26],ph:1,skin:CSK[1],hair:CHR[2]});return []},
+ fus:()=>view('fus'),wing:()=>view('wing'),ail:()=>view('ail'),flap:()=>view('flap'),emp:()=>view(['emp']),move:()=>view(['rud']),gear:()=>view(['gear','tgear']),prop:()=>view('prop',0,{spin:1}),
+ five:(d,st)=>{const k=['fus','wing','emp','gear','prop'][floor(T/1.6)%5];return view(k)}
 };
+const ROUTE=[['puzzle|five main','five'],['aileron','ail'],['flap','flap'],['pitch and yaw|elevator|rudder','move'],['empennage|tail','emp'],['landing gear|gear','gear'],['propulsion|propeller|engine','prop'],['wing','wing'],['fuselage|cockpit|body','fus']];
+const ORDER=['whole','fus','wing','emp','gear','prop'];
+const S={
+ title:{d(){VIEWS.whole()}},
+ end:{d(){hangar('bay');const q=(W.E*.08)%1;plane(mix(10,40,q),30,1.2,{spin:1})}}
+};
+const FIT={};const MOOD={end:'day'};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ moods:{day:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'},bay:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
