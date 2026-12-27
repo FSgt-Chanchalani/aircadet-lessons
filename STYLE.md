@@ -74,10 +74,22 @@ Look at earlier lessons only to avoid repeating them. Before you design, read th
 
 One self-contained HTML file. Load `<link rel="stylesheet" href="../../../assets/fonts.css">` and `<script src="../../../assets/deck.js"></script>`. Nothing else external: no images, libraries or CDNs. Everything is drawn in code (canvas, SVG or CSS).
 
-**Design a world for this lesson.** Pick one strong idea that fits the topic and carries the whole deck. Ask: where does this subject live, and what would make a cadet lean in? Examples of the range we want (do not reuse these once used; check `theme` in `lessons.json`):
-- a top-down river trip, a hand-drawn trail journal, a night stadium with a jumbotron (already used by M103.01–03);
-- a parade square seen from a drone; a flight deck; an air traffic control radar screen; a cockpit instrument panel; a blueprint or engineering drawing; a museum exhibit with plaques; a comic book; a field notebook; a mission briefing board; a retro computer terminal; a space mission control; a weather station; a survival map with pins; a newspaper front page; a board game; a subway map; a pinball table; a puppet stage; an orienteering course; a workshop bench; a TV news broadcast; an arcade cabinet; a postage-stamp album; a seasonal forest; a hockey rink; a pilot's logbook.
-- Safety topics (air rifle, survival, first aid) get a calm, clear, serious world. Never show a person pointing a rifle at anyone.
+**The theme and the pictures: rules (from FSgt Chanchalani, December 2026).** Compare your slides side by side with `lessons/level-3/M336.04` (the condensation lesson) and `lessons/level-4/M403.06` (the drill hall): if yours look emptier, plainer or less intentional, they are not done.
+
+1. **The theme comes from the topic.** When the subject has a real place, use it: engines in a hangar or maintenance shop, instruments in a cockpit, weather in the sky or at a weather station, marksmanship on the range, instruction in a classroom or the squadron, drill on the parade square, leadership in real cadet life (the squadron, a field exercise, the airfield, summer training). A metaphor world (a restaurant, a puppet stage, a coral reef, a ballpark) is only allowed when the topic has no real setting at all, and it must still connect to cadets or aviation. Check `theme` in `lessons.json` so no two lessons share a world.
+2. **Every illustration follows that theme.** No props or scenes from another world, and no switching worlds part way through.
+3. **The picture teaches.** Each slide has one big main drawing that shows the idea itself (the molecules in M336.04, the five steps on the drill hall floor in M403.06). If the picture could sit on any other slide, it is wrong.
+4. **Everything is intentional.** Every object, label and motion means something. No empty boxes, no meaningless props, no filler shapes.
+5. **Rich, layered and full, never empty or dead.** Each scene has depth (a sky or ceiling, a back wall or background, a middle ground, a detailed foreground) and real detail and texture. No big flat areas of one colour and no tiny figures lost in a big space.
+6. **Big and close.** The main subject fills its half of the slide; people and objects are large enough to read from the back of a room. Keep it inside the frame and clear of the words.
+7. **People only when they make sense.** Not every lesson needs people. Add them when the topic is about people doing something (leading, instructing, drill, teamwork, safety on the range). An engine, a cloud or a wing does not need a cadet standing next to it. When there are people, draw them well: use the inked cartoon cadets of `lessons/level-3/M309.03` and `lessons/level-4/M403.06` (smooth limbs, expressive faces, no wedge caps indoors or when seated), never stick figures or blocky shapes.
+8. **One polished style per lesson:** one palette, soft shading and gradients, one light direction, shapes drawn with care rather than built from plain rectangles.
+9. **Labels belong in the scene:** clean pill tags next to the thing they name, never floating in empty space.
+10. **Always alive:** something moves on every slide, every click makes something happen in the picture, and the background is busy and moving (see "A busy, living background" below).
+11. **Check slides and the end slide get the same care:** the questions sit in the world, never on a blank stage.
+12. **The game is set in the same world** and follows the same rules.
+
+Safety topics (air rifle, survival, first aid) get a calm, clear, serious world. Never show a person pointing a rifle at anyone.
 
 **Make the world do the teaching.** Every slide's picture shows the idea working, animated: the crew switching sides together, the switchback climb, the knot untangling, the piston moving, the lift arrow growing. No decoration for its own sake.
 
