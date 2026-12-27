@@ -37,13 +37,13 @@ Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for
 - [x] M207.02 Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)
 - [x] M207.03 Recognize the Role and Responsibilities of the Local Sponsor
 - [x] M207.04 Identify Year Two CSTC Training Opportunities
-- [ ] M230.01 Discuss Aircraft Flown during WWI and WWII
-- [ ] M230.02 Discuss Significant Events in 20th Century Canadian Military History
+- [x] M230.01 Discuss Aircraft Flown during WWI and WWII
+- [x] M230.02 Discuss Significant Events in 20th Century Canadian Military History
 - [x] M231.01 Identify the Four Forces That Act Upon an Aircraft
-- [ ] M231.02 Describe the Production of Lift by an Aircraft Wing
-- [ ] M231.03 Describe the Types of Drag That Act Upon an Aircraft
-- [ ] M231.04 Describe the Axial Movements of an Aircraft
-- [ ] M231.05 Describe Aircraft Control Surfaces
+- [x] M231.02 Describe the Production of Lift by an Aircraft Wing
+- [x] M231.03 Describe the Types of Drag That Act Upon an Aircraft
+- [x] M231.04 Describe the Axial Movements of an Aircraft
+- [x] M231.05 Describe Aircraft Control Surfaces
 - [x] M232.01 Identify Types of Aircraft Engines
 - [x] M232.02 Identify the Components of Piston- Powered Internal Combustion Engines
 - [ ] M303.01 Define the Role of a Team Leader
