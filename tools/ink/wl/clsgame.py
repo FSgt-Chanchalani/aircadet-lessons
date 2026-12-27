@@ -102,6 +102,7 @@ for a_,b_ in opt.get('subs',[]):
   assert a_ in q,a_
   q=q.replace(a_,b_)
 for name in opt.get('drop',[]):q=re.sub(r",?\s*\{type:'custom',make:"+name+r"\}","",q)
+q=q.replace('const sections',opt.get('prelude','')+'const sections',1) if 'const sections' in q else opt.get('prelude','')+q
 init=open('/tmp/gk/d23202.js').read();kk=init.index('const N=8,STEP=100;')
 tail=init[kk:].replace("+' parts',scoreName:'Parts',teamNames:['Red crew','Blue crew'],",f"+' {opt.get('unit','steps')}',scoreName:'{opt.get('unit','steps').title()}',teamNames:{json.dumps(opt.get('names',['Red team','Blue team']))},")
 if opt.get('range'):tail=tail.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}");q="let CUR='';\n"+q

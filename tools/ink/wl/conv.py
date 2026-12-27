@@ -7,7 +7,7 @@ les=[l for l in L if l.get('id')==ID][0]
 def clean(h):
   h=re.sub(r'<i>\s*</i>','',h);h=re.sub(r'\s(data-n|style)="[^"]*"','',h);return h.strip()
 def inner_text(h):
-  h=re.sub(r'</b>\s*<br\s*/?>\s*<b>','</b>, <b>',h);h=re.sub(r'<br\s*/?>',' ',h);h=re.sub(r'</b><b>','</b>, <b>',h)
+  h=re.sub(r'</b>\s*<br\s*/?>\s*<b>','</b>, <b>',h);h=re.sub(r'<br\s*/?>',' ',h);h=re.sub(r'</b><b>','</b>, <b>',h);h=re.sub(r'</strong>\s*(?=[^\s:<,.])','</strong>: ',h)
   return re.sub(r'<(?!/?b\b|/?strong\b)[^>]+>','',h).strip()
 out=[]
 for m in re.finditer(r'<section class="slide[^"]*"([^>]*)>(.*?)</section>',s,re.S):
@@ -31,7 +31,7 @@ for m in re.finditer(r'<section class="slide[^"]*"([^>]*)>(.*?)</section>',s,re.
     t=el.group(0)
     if t.startswith('<ol class="qc"'):parts.append(clean(t));continue
     if el.group(4) is not None or t.startswith('<div class="acts"'):
-      items=re.findall(r'<b class="k">(.*?)</b><span>(.*?)</span>',t,re.S);parts.append('<ul class="ls">'+''.join(f'\n<li class="big"><strong>{a}</strong>{inner_text(b)}</li>' for a,b in items)+'</ul>');continue
+      items=re.findall(r'<b class="k">(.*?)</b><span>(.*?)</span>',t,re.S);parts.append('<ul class="ls">'+''.join(f'\n<li class="big"><strong>{a}</strong>: {inner_text(b)}</li>' for a,b in items)+'</ul>');continue
     if el.group(3) is not None:parts.append(f'<p class="big">{inner_text(el.group(3))}</p>');continue
     lis=re.findall(r'<li([^>]*)>(.*?)</li>',el.group(2),re.S);n=sum(1 for a,_ in lis if 'data-s' in a)
     r=f'<ul class="ls"'+(f' data-steps="{n}"' if n else '')+'>'

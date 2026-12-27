@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M121.01 Review Game: Discuss Aviation Opportunities</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M121.01, discuss aviation opportunities. Each team takes one aircraft from a blank page to take-off with the help of eight workers, with an airport dispatch challenge and a summer training challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the airport's own radio calls: short, friendly, you are part of the crew.
+   IDEA: one flight needs every career. Each team takes its aircraft from a blank page to the sky.
+   PICTURE: the lesson's toy airport as a taxiway with eight workplaces. A right answer gets a job done and the aircraft rolls on; a wrong one sends it back in a puff of smoke.
+   COLOUR and TYPE: peach, lilac, coral, teal and butter on deep plum. Barlow Condensed.
+   LAYOUT: questions on a plum panel at the left, the airport at the right; on a phone the airport sits between. */
+:root{--bg:#2b1b4d;--card:#fff6e8;--txt:#2b1b4d;--mute:#5e4f80;--pri:#c93a2a;--ont:#fff;--sel:#ffe7a3;--rule:#d9cbb8;--hot:#1aa89c;--head:"Barlow Condensed";--qx:2vw}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{background:#8a8575;opacity:1}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:rgba(0,0,0,.14)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#opts .opt,#task .piece,#task .live{border:0;border-left:8px solid #8d84d0}#opts .opt.ok{border-color:#2e7d3a}#opts .opt.no{border-color:#b8301f}.opt::before{background:var(--txt);color:var(--but,#ffd04f)}#opts{gap:8px}
+.box{border:0}#qb{border-left:8px solid #ffd04f}.lab{letter-spacing:.06em;font-size:15px;color:var(--pri)}#qb .who{letter-spacing:.04em;font-size:15px;text-transform:none}.go,#task .check{letter-spacing:.03em!important;text-transform:none!important;font-size:20px!important}
+#task .pic{padding:0!important;display:grid;gap:0;border-left:0!important;text-align:center;overflow:hidden}#task .pic::before{display:none}#task .pic canvas{background:#fde6cf;position:static;display:block;width:100%;height:auto}#task .pic span{padding:6px 4px;font:700 clamp(14px,min(1.4vw,2.6vh),21px)/1.1 "Barlow Condensed",sans-serif;display:grid;place-items:center}#task .yes{background:#bfe8b4}#task .nah{background:#f7c0b6}
+#menu{background:rgba(43,27,77,.42)}#end{background:rgba(43,27,77,.5)}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3.6vh;gap:4px}
+ #task .pic{padding:0!important;min-height:0!important}#task .pic canvas{height:64px;object-fit:contain}#task .pic span{font-size:14px;padding:4px 2px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M121.01 · Review game</p>
+ <h1>Discuss Aviation Opportunities</h1>
+ <p>Your flight is only a blank page. A right answer <b>gets a job done</b>; a wrong one rolls you back. Finish all eight jobs to fly. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the flight</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New flight</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+/* isometric kit: x runs down-right, y runs down-left, z is up. g, T (clock), ZS (pixels per unit) and still are set by the host page */
+const {sin,cos,PI,min,max,abs,floor,hypot,atan2,random}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)},ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const INK='#2b1b4d',SAND='#f6c9a6',PAD='#fde6cf',TAR='#9a93cf',TAD='#7a72b5',TEAL='#1aa89c',COR='#ff5d4b',BUT='#ffd04f',SKY='#6cc5ef',CRM='#fff6e8',LIL='#c9c3ee',GRN='#4fb87a',BRN='#b9774a',SKIN=['#f0c09a','#a86a42','#dca077','#75472b','#f3cfae'];
+const memo={},sh=(c,f)=>{const k=c+f.toFixed(2);if(memo[k])return memo[k];const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),d=[INK.slice(1,3),INK.slice(3,5),INK.slice(5,7)].map(x=>parseInt(x,16));return memo[k]=f>=1?`rgb(${v.map(a=>min(255,a*f)|0)})`:`rgb(${v.map((a,i)=>mix(d[i],a,f)|0)})`};
+const p3=(x,y,z=0)=>[(x-y)*.866,(x+y)*.5-z];
+let Q_=null;
+/* draw queue: things are painted from back to front */
+const put=(k,f)=>{if(!Q_)return f();const a=g.globalAlpha;Q_.push([k,()=>{g.globalAlpha=a;f()}])};
+const group=f=>{const o=Q_;Q_=[];f();const q=Q_;Q_=o;q.sort((a,b)=>a[0]-b[0]);q.forEach(e=>e[1]());g.globalAlpha=1};
+const path=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
+const face=(c,p)=>path(c,p.map(q=>p3(q[0],q[1],q[2])));
+const al=a=>{g.globalAlpha=clamp(a)};
+const line=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.beginPath();p.forEach((q,i)=>{const s=p3(...q);i?g.lineTo(...s):g.moveTo(...s)});g.stroke()};
+const flat=(c,x,y,w,d,z=0)=>face(c,[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]]);
+const disc=(c,x,y,r,z=0)=>{if(r<=0)return;const p=p3(x,y,z);g.fillStyle=c;g.beginPath();g.ellipse(p[0],p[1],r*1.2247,r*.7071,0,0,TAU);g.fill()};
+const ring=(c,lw,x,y,r,z=0)=>{const p=p3(x,y,z);g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.ellipse(p[0],p[1],max(0,r)*1.2247,max(0,r)*.7071,0,0,TAU);g.stroke()};
+const boxD=(x,y,z,w,d,h,c,o={})=>{face(sh(o.l||c,.84),[[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]]);face(sh(o.r||c,.66),[[x+w,y+d,z],[x+w,y,z],[x+w,y,z+h],[x+w,y+d,z+h]]);face(sh(o.t||c,1),[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]])};
+const box=(x,y,z,w,d,h,c,o={})=>{if(w<=0||d<=0||h<=0)return;put(o.k!==undefined?o.k:x+w/2+y+d/2+z*.5+(o.b||0),()=>{boxD(x,y,z,w,d,h,c,o);if(o.f)o.f()})};
+const cylD=(x,y,z,r,h,c,o={})=>{const a=p3(x,y,z),R=r*1.2247,q=r*.7071,r2=(o.r2===undefined?r:o.r2),R2=r2*1.2247,q2=r2*.7071;g.fillStyle=sh(c,.84);g.beginPath();g.moveTo(a[0]-R,a[1]);g.ellipse(a[0],a[1],R,q,0,PI,0,true);g.lineTo(a[0]+R2,a[1]-h);g.ellipse(a[0],a[1]-h,R2,q2,0,0,PI);g.closePath();g.fill();g.fillStyle=sh(c,.66);g.beginPath();g.moveTo(a[0]+R*.25,a[1]+q*.968);g.ellipse(a[0],a[1],R,q,0,1.318,0,true);g.lineTo(a[0]+R2,a[1]-h);g.ellipse(a[0],a[1]-h,R2,q2,0,0,1.318);g.closePath();g.fill();disc(sh(o.t||c,1),x,y,r2,z+h)};
+const cyl=(x,y,z,r,h,c,o={})=>{if(h<=0)return;put(o.k!==undefined?o.k:x+y+z*.5+(o.b||0),()=>{cylD(x,y,z,r,h,c,o);if(o.f)o.f()})};
+/* paint flat art on a face: 'y' faces down-left, 'x' faces down-right, 'z' is the floor. (x,y,z) is the lower left corner; u right, v down from it */
+const on=(f,x,y,z,fn)=>{const p=p3(x,y,z);g.save();g.transform(...(f==='y'?[.866,.5,0,1]:f==='x'?[.866,-.5,0,1]:[.866,.5,-.866,.5]),p[0],p[1]);fn();g.restore()};
+const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const O=(c,x,y,r,ry)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,ry===undefined?r:ry,0,0,TAU);g.fill()};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const C=(c,lw,x,y,r,a=0,b=TAU)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.arc(x,y,max(0,r),a,b);g.stroke()};
+const X=(s,x,y,z,c=INK,a='center',w=700)=>{g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y+z*.05)};
+/* a label that always faces the viewer, with a stem down to its thing */
+const tag=(s,x,y,z,o={})=>{if((ZS<3.1||!lbl())&&!o.far)return;put(9e3+(o.b||0),()=>{const p=p3(x,y,z),f=max((o.z||2.5),(o.px||13)/ZS);g.font=`700 ${f}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+f*.8,h=f*1.4;if(o.st)L(o.bg||INK,.35,p[0],p[1],p[0],p[1]+o.st);g.fillStyle=o.bg||INK;g.fillRect(p[0]-w/2,p[1]-h/2,w,h);X(s,p[0],p[1],f,o.fg||'#fff')})};
+/* little people, about 6 tall. a=[left arm, right arm] as angles from hanging down; hat: cap, hard, ear, none */
+const man=(x,y,z,o={})=>put(x+y+z*.5+1+(o.b||0),()=>{const p=p3(x,y,z),s=o.s||1,c=o.c||COR,sk=SKIN[o.i||0],w=o.walk===undefined?0:sin(o.walk)*.9,a=o.a||[.25,-.25],bb=still?0:abs(sin(T*2+x))*.12;g.save();g.translate(p[0],p[1]);g.scale(s*(o.flip?-1:1),s);const A=g.globalAlpha;g.globalAlpha=A*.2;O(INK,0,0,1.7,.8);g.globalAlpha=A;
+ const ht=o.sit?1.1:2.4;if(o.sit){L(INK,.95,-.5,-1,-1.3,-.5,-1.5,.5);L(INK,.95,.5,-1,1.1,-.4,1,.6)}else{L(o.leg||INK,.95,-.5,-2.4,-.55-w,-.2);L(o.leg||INK,.95,.5,-2.4,.55+w,-.2)}g.translate(0,-ht-bb);
+ const arm=(sd,t)=>{const ax=sd*1.15,ay=-2.5,ex=ax+sin(t)*-2.3,ey=ay+cos(t)*2.3;L(sh(c,.86),.8,ax,ay,ex,ey);O(sk,ex,ey,.48)};arm(-1,a[0]);path(c,[[-1.35,-3],[1.35,-3],[1.15,.2],[-1.15,.2]]);if(o.vest){R(BUT,-1.2,-2.9,.5,3);R(BUT,.7,-2.9,.5,3);R('#fff',-1.2,-1.3,2.4,.45)}if(o.sash){L(BUT,.35,-.8,-2.9,.9,0)}arm(1,a[1]);
+ O(sk,0,-4.15,1.25,1.3);const h=o.hat||'none',hc=o.hc||INK;if(h==='cap'){path(hc,[[-1.3,-4.5],[1.3,-4.7],[1,-5.8],[-.9,-5.5]]);R(BUT,-.5,-5.2,.4,.4)}else if(h==='hard'){g.fillStyle=hc;g.beginPath();g.arc(0,-4.4,1.4,PI,0);g.fill();R(hc,-1.7,-4.5,3.4,.4)}else{g.fillStyle=o.hr||['#4a2c1c','#1c1412','#8a5526','#15100e','#c48a45'][o.i||0];g.beginPath();g.arc(0,-4.35,1.35,PI*1.02,TAU*.99);g.fill()}if(h==='ear'){C(INK,.35,0,-4.3,1.5,PI,TAU);O(COR,-1.4,-4.1,.5,.65);O(COR,1.4,-4.1,.5,.65);L(INK,.22,1.4,-3.8,.6,-3.4)}
+ O(INK,-.42,-4,.17);O(INK,.42,-4,.17);if(o.hold)o.hold();g.restore()});
+const tree=(x,y,s=1)=>put(x+y,()=>{const p=p3(x,y);g.save();g.translate(...p);g.scale(s,s);const A=g.globalAlpha;g.globalAlpha=A*.16;O(INK,0,0,2.4,1.3);g.globalAlpha=A;R('#8a5a3c',-.35,-1.6,.7,1.7);const w=still?0:sin(T*1.1+x)*.12;path('#2c9479',[[-2.2,-1.4],[0,-.5],[w,-7.4]]);path('#1f7566',[[2.2,-1.4],[0,-.5],[w,-7.4]]);g.restore()});
+/* building: a block with windows, a roof edge and a coloured band; k grows it out of the ground */
+const bld=(x,y,w,d,h,c,k=1,o={})=>{if(k<=.02)return;const H=h*k;box(x,y,0,w,d,H,c,{b:o.b,f(){if(k>.6){al((k-.6)*2.5);const lit=o.lit||'#d6f0fb',n=floor(w/2.4),m=floor(d/2.4),fl=max(1,floor((h-2.6)/2.6));for(let j=0;j<fl;j++){for(let i=0;i<n;i++)on('y',x+(i+.5)*w/n-.7,y+d,1.4+j*2.6+(h>5?.6:0),()=>R(lit,0,-1.4,1.4,1.4));for(let i=0;i<m;i++)on('x',x+w,y+d-(i+.5)*d/m+.7,1.4+j*2.6+(h>5?.6:0),()=>R(sh(lit,.8),0,-1.4,1.4,1.4))}al(1)}boxD(x-.3,y-.3,H,w+.6,d+.6,.7,o.roof||INK)}})};
+/* 3D shapes made of faces, for aircraft that can turn any way */
+const mesh=(F,o)=>{const s=o.s||1,cy=cos(o.yaw||0),sy=sin(o.yaw||0),cp=cos(o.pitch||0),sp=sin(o.pitch||0),cr=cos(o.roll||0),sr=sin(o.roll||0),tr=([x,y,z])=>{let a=y*cr-z*sr,b=y*sr+z*cr;const u=x*cp-b*sp,v=x*sp+b*cp;return[o.x+s*(u*cy-a*sy),o.y+s*(u*sy+a*cy),(o.z||0)+s*v]};
+ const D=F.map(f=>{const q=f.p.map(tr);let nx=0,ny=0,nz=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];nx+=(a[1]-b[1])*(a[2]+b[2]);ny+=(a[2]-b[2])*(a[0]+b[0]);nz+=(a[0]-b[0])*(a[1]+b[1])}const l=hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;const t=f.flat?1:nz*nz*1+ny*ny*.84+nx*nx*.68;return{f,q,t,d:q.reduce((a,b)=>a+b[0]+b[1]+b[2],0)/q.length+(f.b||0)*s}}).sort((a,b)=>a.d-b.d);
+ D.forEach(({f,q,t})=>{const A=g.globalAlpha;if(f.a)g.globalAlpha=A*f.a;const P=q.map(v=>p3(...v));if(o.wire){g.strokeStyle=o.wire;g.lineWidth=.22;g.beginPath();P.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath();g.stroke()}else{path(sh(f.c,t),P);if(!f.a){g.strokeStyle=sh(f.c,t);g.lineWidth=.08;g.stroke()}}g.globalAlpha=A})};
+const tube=(st,cs,n=8,off=[0,0,0])=>{const F=[],rg=st.map(([x,z,r,rz])=>Array.from({length:n},(_,i)=>{const a=(i+.5)/n*TAU;return[x+off[0],cos(a)*r+off[1],z+sin(a)*(rz||r)+off[2]]}));for(let j=1;j<rg.length;j++)for(let i=0;i<n;i++){const k=(i+1)%n,up=sin((i+1)/n*TAU);F.push({p:[rg[j-1][i],rg[j][i],rg[j][k],rg[j-1][k]],c:cs(j,up)})}F.push({p:rg[0],c:cs(1,0)},{p:rg[rg.length-1],c:cs(rg.length-1,0)});return F};
+/* aircraft, nose toward +x, about 20 long. kind: prop, jet, glider, heli. has: which parts are on; ex: how far the parts float away */
+const craft=o=>{const c=o.c||CRM,a=o.a||COR,k=o.kind||'prop',h=o.has||'fwteg',e=o.ex||0,F=[],H=q=>h.includes(q),gl='#3c5f8a';
+ if(k==='heli'){F.push(...tube([[-4.5,1.4,.7],[-2.5,1,2],[1.5,.8,2.3],[4.4,.3,1.6],[5.8,0,.5]],(j,u)=>j>=3&&u>-.3?gl:c),...tube([[-11,2.2,.35],[-3.5,1.6,.8]],()=>c,6));F.push({p:[[-12,0,1.8],[-10.6,0,1.8],[-11.2,0,5],[-12.6,0,5]],c:a});const w=o.spin===0?.6:T*14;const C_=[];for(let i=0;i<18;i++){const t=i/18*TAU;C_.push([cos(t)*9,sin(t)*9,4.6])}F.push({p:C_,c:LIL,a:.35,flat:1,b:9});for(let i=0;i<2;i++){const t=w+i*PI,x=cos(t),y=sin(t);F.push({p:[[x*9-y*.4,y*9+x*.4,4.7],[x*9+y*.4,y*9-x*.4,4.7],[y*.4,-x*.4,4.7],[-y*.4,x*.4,4.7]],c:INK,b:10})}F.push({p:[[-.3,0,2.6],[.3,0,2.6],[.3,0,4.8],[-.3,0,4.8]],c:INK});[-1.8,1.8].forEach(y=>F.push({p:[[-3.4,y-.2,-2.6],[4,y-.2,-2.6],[4,y+.2,-2.6],[-3.4,y+.2,-2.6]],c:INK}));return mesh(F,o)}
+ const G=k==='glider',J=k==='jet';
+ if(H('f'))F.push(...tube(G?[[-9,.7,.25],[-3,.3,.6],[1,.2,1.2],[5,0,1.1],[7.4,-.3,.25]]:J?[[-11,1.1,.35],[-7,.3,1.4],[-3,0,1.8],[6,0,1.8],[8.6,-.1,1.4],[10.6,-.4,.4]]:[[-9.5,.7,.35],[-4,.2,1.2],[0,.1,1.7],[3,.2,1.75],[4.6,-.1,1.4],[7.4,-.2,1.15]],(j,u)=>(G?j===3&&u>.2:J?j===4&&u>.4:j===3&&u>.2)?gl:u<-.5?a:c));
+ if(H('f')&&J)for(let i=0;i<7;i++)[-1,1].forEach(s=>F.push({p:[[-4+i*1.5,s*1.78,.2],[-3.2+i*1.5,s*1.78,.2],[-3.2+i*1.5,s*1.72,.95],[-4+i*1.5,s*1.72,.95]],c:gl,b:.8}));
+ const W=(x0,x1,x2,x3,sp,z,dz)=>[-1,1].forEach(s=>{const y=s*(sp+e*4),b=s*(.6+e*4);F.push({p:[[x0,b,z+e*3],[x1,b,z+e*3],[x3,y,z+dz+e*3],[x2,y,z+dz+e*3]],c,b:G||!J?1.2:-.5},{p:[[mix(x0,x2,.82),mix(b,y,.82),z+dz*.82+.06+e*3],[mix(x1,x3,.82),mix(b,y,.82),z+dz*.82+.06+e*3],[x3,y,z+dz+.06+e*3],[x2,y,z+dz+.06+e*3]],c:a,b:G||!J?1.6:0})});
+ if(H('w'))G?W(0,2,.6,1.6,17,.7,1.2):J?W(-2,3.4,-5.2,-3.6,11,-.7,.8):W(.2,3.6,.6,3,11,1.75,.4);
+ if(H('t')){const q=-e*6;[-1,1].forEach(s=>F.push({p:[[-9.6+q,s*.2,1],[-7+q,s*.2,1],[-8.2+q,s*4,1.1],[-9.8+q,s*4,1.1]],c}));F.push({p:[[-9.8+q,0,1],[-6+q,0,1.1],[-9+q,0,5],[-10.8+q,0,5]],c:a,b:.6})}
+ if(H('e')&&J)[-1,1].forEach(s=>F.push(...tube([[-1.4,0,.75],[2.4,0,.85]],()=>a,8,[e*5,s*4.4,-1.6-e*3])));
+ if(H('e')&&k==='prop'){const q=e*6;F.push(...tube([[7.4,-.2,1.15],[8.6,-.2,.5]],()=>a,8,[q,0,0]));const C_=[];for(let i=0;i<14;i++){const t=i/14*TAU;C_.push([8.8+q,cos(t)*3.4,-.2+sin(t)*3.4])}if(o.spin)F.push({p:C_,c:LIL,a:.5,flat:1});const t=o.spin?T*23:.6;F.push({p:[[8.9+q,cos(t)*3.4-.2,sin(t)*3.4-.2],[8.9+q,cos(t)*3.4+.2,sin(t)*3.4-.1],[8.9+q,-cos(t)*3.4+.2,-sin(t)*3.4-.2],[8.9+q,-cos(t)*3.4-.2,-sin(t)*3.4-.3]],c:INK})}
+ if(H('g')&&!G){const z=-e*3;[[J?8:5.4,0],[-1,-2.2],[-1,2.2]].forEach(([x,y])=>{F.push({p:[[x-.2,y,-1+z],[x+.2,y,-1+z],[x+.2,y,-2.8+z],[x-.2,y,-2.8+z]],c:INK});const w=[];for(let i=0;i<8;i++){const t=i/8*TAU;w.push([x+cos(t)*.75,y,-2.8+z+sin(t)*.75])}F.push({p:w,c:INK})})}
+ mesh(F,o)};
+const fly=o=>{if(o.sh!==0&&o.z>0){const s=o.s||1,c=cos(o.yaw||0),n=sin(o.yaw||0),t=(x,y)=>[o.x+s*(x*c-y*n),o.y+s*(x*n+y*c),0];put(-8e3,()=>{const A=g.globalAlpha;g.globalAlpha=A*.16;if(o.kind==='heli')disc(INK,o.x,o.y,6*s);else{const w=o.kind==='glider'?17:11;face(INK,[t(0,w),t(3,w),t(3.4,-w),t(0,-w)]);face(INK,[t(-10,.8),t(8,.8),t(8,-.8),t(-10,-.8)])}g.globalAlpha=A})}put(o.k!==undefined?o.k:o.x+o.y+(o.z||0)*.9+(o.b||0),()=>craft(o))};
+/* small drawings, about 8 by 8, centred on (0,0) */
+const ICO={
+ lift(){path(CRM,[[-3.8,1],[-2.6,-.8],[-.4,-1.3],[3.8,1]]);path(COR,[[-.4,-4],[1,-2.2],[-1.8,-2.2]]);R(COR,-.8,-2.4,.8,1.4);L('#fff',.35,-3.8,2.4,3.6,2.4)},
+ radio(){R(CRM,-1.4,-1.4,2.8,5);R(INK,-.9,-.8,1.8,1.3);L(CRM,.5,-.9,-1.4,-.9,-3.8);for(let i=0;i<2;i++)C(BUT,.45,-.9,-3.6,1.6+i*1.3+(still?0:(T*1.4)%1*.6),-.9,.7);O(COR,0,2.2,.6)},
+ cloud(){O('#fff',-1.6,0,1.7);O('#fff',.4,-1,2.1);O('#fff',2,.2,1.5);R('#fff',-2,-.2,4.2,1.9);for(let i=0;i<3;i++)L(SKY,.45,-1.4+i*1.5,2.4,-1.8+i*1.5,3.6)},
+ nav(){C(CRM,.5,0,0,3.4);const a=still?.6:sin(T)*.5+.6;g.save();g.rotate(a);path(COR,[[0,-3],[.8,0],[-.8,0]]);path(CRM,[[0,3],[.8,0],[-.8,0]]);g.restore()},
+ field(){path(TAD,[[-1.2,-3.6],[1.2,-3.6],[2.6,3.6],[-2.6,3.6]]);for(let i=0;i<3;i++)R('#fff',-.2-i*.06,-2.8+i*2.3,.4+i*.12,1.3);O(BUT,-3.2,2,.45);O(BUT,3.2,2,.45);O(BUT,-2.2,-2.6,.35);O(BUT,2.2,-2.6,.35)},
+ wrench(){g.save();g.rotate(.75);R(CRM,-.7,-2,1.4,5.6);O(CRM,0,-2.6,1.8);R(INK,-.65,-4.6,1.3,2.2);g.restore()},
+ rocket(){path(CRM,[[0,-4],[1.4,-1.6],[1.4,2],[-1.4,2],[-1.4,-1.6]]);path(COR,[[-1.4,.4],[-2.8,2.8],[-1.4,2]]);path(COR,[[1.4,.4],[2.8,2.8],[1.4,2]]);O(SKY,0,-1,.7);path(BUT,[[-.8,2.1],[.8,2.1],[0,3.6+(still?0:sin(T*12)*.5)]])},
+ tower(){path(CRM,[[-.9,3.8],[.9,3.8],[.6,-1],[-.6,-1]]);path(SKY,[[-1.8,-1],[1.8,-1],[2.3,-3],[-2.3,-3]]);R(COR,-2.4,-3.7,4.8,.8);L(CRM,.3,0,-3.8,0,-5)},
+ lead(){O(CRM,0,-2.2,1.2);path(CRM,[[-1.6,2.6],[-1.1,-.8],[1.1,-.8],[1.6,2.6]]);[-3,3].forEach(x=>{O(BUT,x,-.4,.8);path(BUT,[[x-1,2.9],[x-.7,.6],[x+.7,.6],[x+1,2.9]])})},
+ prop(){g.save();g.rotate(still?.5:T*3);for(let i=0;i<3;i++){g.rotate(TAU/3);path(CRM,[[-.3,-.4],[-.9,-3],[0,-3.8],[.7,-3],[.3,-.4]])}g.restore();O(COR,0,0,.9)},
+ plane(){path(CRM,[[0,-4],[.7,-2.4],[.7,2.4],[.3,3.6],[-.3,3.6],[-.7,2.4],[-.7,-2.4]]);path(COR,[[-4,.6],[-4,-.2],[0,-1.6],[4,-.2],[4,.6],[0,.4]]);path(COR,[[-1.7,3.4],[0,2.4],[1.7,3.4],[0,3.2]])},
+ bag(){R(CRM,-2.8,-1.6,5.6,4.6);R(COR,-2.8,.2,5.6,.8);C(CRM,.55,0,-1.6,1.3,PI,0)},
+ clip(){R(CRM,-2.4,-3,4.8,6.4);R(BUT,-1.1,-3.8,2.2,1.4);for(let i=0;i<3;i++){L(TEAL,.45,-1.7,-.8+i*1.5,-1.3,-.4+i*1.5,-.7,-1.2+i*1.5);R(INK,0,-1+i*1.5,1.8,.4)}},
+ gear(){g.save();g.rotate(still?0:T*.7);g.fillStyle=CRM;g.beginPath();for(let i=0;i<32;i++){const a=i/32*TAU,r=i%4<2?3.4:2.5;g.lineTo(cos(a)*r,sin(a)*r)}g.fill();g.restore();O(INK,0,0,1)}
+};
+const card=(x,y,z,ic,c,o={})=>{const s=o.s||1,w=7*s,h=8*s;if(o.f==='x')box(x,y,z,.7,w,h,c,{b:o.b,f(){on('x',x+.7,y+w/2,z+h/2,()=>{g.scale(s*.86,s*.86);ICO[ic]()})}});else box(x,y,z,w,.7,h,c,{b:o.b,f(){on('y',x+w/2,y+.7,z+h/2,()=>{g.scale(s*.86,s*.86);ICO[ic]()})}})};
+const tent=(x,y,w,d,h,c,k=1)=>{if(k<=.02)return;const H=h*k,m=y+d/2;put(x+w/2+m,()=>{face(sh(c,1),[[x,m,H],[x+w,m,H],[x+w,y+d,0],[x,y+d,0]]);face(sh(c,.7),[[x+w,y+d,0],[x+w,y,0],[x+w,m,H]]);face(INK,[[x+w,m+d*.2,0],[x+w,m-d*.2,0],[x+w,m,H*.7]])})};
+
+let g,ZS=9,T=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.getElementById('c'),main=cv.getContext('2d');g=main;
+const lbl=()=>true,bob=(s=1,o=0)=>still?0:sin(T*s+o);
+let w,h,dpr,wide;const N=8,STEP=100,GP=34,pos=[0,0],fx=[],COL=[COR,TEAL],NAMES=['Coral Air','Teal Air'];
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const fit=()=>document.documentElement.style.setProperty('--qh',document.getElementById('qb').offsetHeight+'px');addEventListener('resize',fit);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,c,s)=>{const b=document.createElement(t);if(t==='button')b.type='button';b.className=c||'';if(s)b.textContent=s;return b};
+
+/* real-time challenge: calls come in, send each one to the right place. Every button is a small live picture */
+const sorter=o=>()=>{const cards=shuf(o.items).slice(0,6);let iv=0,raf=0;
+ return{q:o.q,why:o.why,answer:cards.map(c=>c[0]+' → '+c[1]).join(' '),stop(){clearInterval(iv);cancelAnimationFrame(raf)},mount(box,done){let k=0,ok=0,hit=-9,hi=-1;const t0=performance.now(),p=el('div','live');p.innerHTML='<b></b><div class="bar"><i></i></div>';p.style.gridColumn='1 / -1';box.style.gridTemplateColumns='repeat(3,1fr)';
+  const end=()=>{clearInterval(iv);done(ok>=4,ok/6,ok+' of 6 right')},nx=()=>{if(k>=6)return end();p.firstChild.textContent=(k+1)+' of 6. '+cards[k][0]};
+  const bs=o.opts.map(([s,draw],i)=>{const b=el('button','piece pic'),c=el('canvas');c.width=260;c.height=o.tall?220:170;b.append(c,el('span','',s));b.onclick=()=>{if(k>=6||b.disabled)return;const r=cards[k][1]===s;if(r)ok++;hit=performance.now();hi=r?i:-1;b.classList.add(r?'yes':'nah');setTimeout(()=>b.classList.remove('yes','nah'),300);k++;nx()};return{b,q:c.getContext('2d'),draw,H:c.height}});
+  iv=setInterval(()=>{const f=1-(performance.now()-t0)/1000/o.secs;p.querySelector('i').style.transform=`scaleX(${max(0,f)})`;if(f<=0)end()},100);
+  const loop=()=>{bs.forEach((x,i)=>{g=x.q;const z0=ZS;ZS=14;g.setTransform(1,0,0,1,0,0);g.fillStyle=o.bg;g.fillRect(0,0,260,x.H);const j=hi===i?max(0,1-(performance.now()-hit)/500):0;g.setTransform(14,0,0,14,130,x.H-34-abs(sin(j*PI*2))*22);group(x.draw);ZS=z0;g=main});raf=requestAnimationFrame(loop)};
+  box.replaceChildren(p,...bs.map(x=>x.b));nx();loop()}}};
+const big=(o,f)=>()=>{g.save();g.scale(1.05,1.05);group(()=>{man(0,0,0,o);f&&f()});g.restore()};
+const dispatch=sorter({q:'Airport calls! Send the right person.',why:'Every call is one of the jobs on the career cards.',secs:50,bg:PAD,items:[['Two aircraft share the airspace. Who directs them?','Controller'],['A service vehicle must move across the airport. Who controls it?','Controller'],['A pilot asks about the weather ahead.','Flight service'],['The hydraulic system needs repair.','Maintenance engineer'],['An instrument system must be tested.','Maintenance engineer'],['Bags are waiting beside the aircraft.','Ramp attendant'],['Cargo has to go on board.','Ramp attendant'],['The aerodrome’s budget is due.','Manager'],['An area must be surveyed from the air.','Pilot']],
+ opts:[['Pilot',big({c:'#2f62b8',hat:'cap',i:1,a:[.3,-2.2]})],['Controller',big({c:'#5b4ea0',hat:'ear',i:2,a:[.3,-2]},()=>put(9,()=>C(COR,.4,2.6,-7,1.2+(still?1:T%1*2),-.7,.7)))],['Flight service',big({c:TEAL,hat:'ear',i:0},()=>put(9,()=>{g.save();g.translate(4.6,-5);g.scale(.6,.6);ICO.cloud();g.restore()}))],['Maintenance engineer',big({c:'#2f62b8',vest:1,i:3,a:[.4,-2.4]},()=>put(9,()=>{g.save();g.translate(2.8,-5);g.scale(.45,.45);ICO.wrench();g.restore()}))],['Ramp attendant',big({c:COR,vest:1,hat:'ear',i:4,a:[-.9,.9]},()=>put(9,()=>{g.save();g.translate(0,-3.2);g.scale(.42,.42);ICO.bag();g.restore()}))],['Manager',big({c:'#5b4ea0',i:1,a:[.9,-.9],hold(){R(CRM,-1.1,-2.4,2.2,1.9);L(TEAL,.3,-.7,-1.5,.7,-1.5)}})]]});
+const camp=sorter({q:'Summer camp gate! Send each cadet to the right training.',why:'Flying jobs: aviation. Airport jobs: airport operations. Building and fixing jobs: aircraft maintenance.',secs:45,bg:'#8ed0a0',tall:1,items:[['“I want to fly airplanes.”','Aviation'],['“I want to teach flying.”','Aviation'],['“I want to fix aircraft.”','Aircraft maintenance'],['“I want to put aircraft together.”','Aircraft maintenance'],['“I want to direct air traffic.”','Airport operations'],['“I want to run an airport.”','Airport operations'],['“I want to load aircraft.”','Airport operations']],
+ opts:[['Aviation',()=>{tent(-5,-5,8,8,7,TEAL);put(30,()=>{g.save();g.translate(3.4,-9+bob(2)*.4);g.scale(.5,.5);ICO.plane();g.restore()})}],['Airport operations',()=>{tent(-5,-5,8,8,7,COR);put(30,()=>{g.save();g.translate(3.6,-9+bob(2,1)*.4);g.scale(.6,.6);ICO.tower();g.restore()})}],['Aircraft maintenance',()=>{tent(-5,-5,8,8,7,BUT);put(30,()=>{g.save();g.translate(3.6,-9+bob(2,2)*.4);g.scale(.6,.6);ICO.wrench();g.restore()})}]]});
+
+const sections=[
+ {name:'The jobs',k:4,questions:[
+  ['Clouds build on your route. You call for weather information. Who answers?',['A flight service specialist','A ramp attendant','An aircraft assembler'],'Flight service specialists give pilots flight information, such as weather conditions.',0,'fss'],
+  ['You are the pilot. Who directs your aircraft by radio?',['An air traffic controller','An aerodrome manager','An aerospace engineer'],'Controllers use radio communication to direct air traffic within assigned airspace.',0,'atc'],
+  ['The electrical system fails before the flight. Who do you send?',['An aircraft maintenance engineer','A flight service specialist','An aerodrome manager'],'AMEs work on mechanical, hydraulic, instrument, electrical and avionics systems.',0,'ame'],
+  ['A cart of bags rolls up to the aircraft. Who is driving it?',['A ramp attendant','A flying instructor','An air traffic controller'],'Ramp attendants operate ramp vehicles and handle cargo and baggage.',0,'ramp'],
+  ['The airport must plan its money, its people and its land. Whose desk is that?',['The aerodrome manager’s','The pilot’s','The aircraft assembler’s'],'Aerodrome managers may look after marketing, budgeting, human resources, buildings and land.',0,'man'],
+  ['You draw a new aircraft on a blank page. What is your job?',['Aerospace engineer','Ramp attendant','Air traffic controller'],'Aerospace engineers research, design and develop aerospace vehicles and systems.',0,'eng'],
+  ['A box of ready-made parts arrives. Who fits them together into an aircraft?',['An aircraft assembler','A flight service specialist','A flying instructor'],'Assemblers assemble, fit and install prefabricated parts.',0,'asm'],
+  ['A student sits beside you in the cockpit. What do you do at work?',['Teach flying','Handle baggage','Manage the budget'],'Flying instructors teach flying techniques and procedures to student and licensed pilots.',0,'fi']],
+  rounds:[{type:'custom',make:dispatch}]},
+ {name:'The employers',k:3,questions:[
+  ['You want to be an air traffic controller. Where do you apply?',['NAV CANADA','An aircraft manufacturer','A flying school'],'Controllers and flight service specialists work for NAV CANADA and the Canadian Armed Forces.',0,'nav'],
+  ['A company builds only landing gear. Who does it hire?',['Aircraft assemblers','Aerodrome managers','Air traffic controllers'],'Subassembly companies assemble sections of aircraft, like the landing gear.',0,'sub'],
+  ['A town runs its own airport. Who does it need in charge?',['An aerodrome manager','An aircraft assembler','An aerospace engineer'],'Aerodrome managers work for airport authorities, local governments or private airports.',0,'town'],
+  ['Which employer hires pilots, controllers and maintenance engineers?',['The Canadian Armed Forces','NAV CANADA','A flying school'],'The Canadian Armed Forces employ people in all three of these careers.',0,'caf'],
+  ['You repair aircraft. Which of these might hire you?',['An airline','NAV CANADA','A research institution'],'Airlines, repair companies, manufacturers and the Canadian Armed Forces employ AMEs.',0,'air'],
+  ['A research institution calls. Who is it looking for?',['An aerospace engineer','A ramp attendant','A flight service specialist'],'Manufacturers, air carriers and research institutions employ aerospace engineers.',0,'res']],
+  rounds:[{type:'match',make:()=>({q:'Match each employer to a person it hires.',pairs:[['NAV CANADA','Air traffic controller'],['Airport authority','Aerodrome manager'],['Flying school','Flying instructor'],['Research institution','Aerospace engineer'],['Subassembly company','Aircraft assembler']],why:'Many employers hire for more than one career.'})}]},
+ {name:'Your cadet training',k:3,questions:[
+  ['You want to be a pilot. Which topic helps you find your way?',['Navigation','Aircraft maintenance','Aerodrome operations'],'Navigation is one of the topics that helps prepare you for pilot training.',0,'navt'],
+  ['A future controller asks what to study. What do you say?',['Radio communication','Aircraft assembly','Budgeting'],'Radio communication, aerodrome operations and air traffic control help prepare you.',0,'rad'],
+  ['You want to manage an aerodrome. Which topic helps, besides aerodrome operations?',['Leadership','Meteorology','Theory of flight'],'Aerodrome operations and leadership help prepare you for aerodrome management.',0,'lead'],
+  ['You want to be an aircraft maintenance engineer. Which topic fits best?',['Aircraft maintenance','Navigation','Meteorology'],'Aircraft maintenance topics help prepare you for AME training.',0,'amt'],
+  ['You want to design aircraft. Which set of topics helps you?',['Theory of flight, maintenance, aerospace','Radio and leadership','Radio and navigation'],'These topics help prepare you for design and assembly training.',0,'des'],
+  ['Which scholarship helps a future pilot?',['Gliding or power flying','Baggage handling','Airport budgeting'],'The gliding and power flying scholarships are for flying.',0,'sch']],
+  task:()=>({q:'You are investigating a career. Put the envelopes in order, then finish.',order:['Job descriptions','Employers','POs (cadet topics)','Summer qualifications','Present to the class'],why:'First learn the job, then who hires, then how cadet training helps. Last, share it.'}),
+  rounds:[{type:'custom',make:camp},{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Every aviation career is in the cockpit',false],['Assemblers fit parts together',true],['Pilots can also fly helicopters',true],['Ramp attendants direct aircraft in the sky',false],['Flight service specialists share weather information',true],['Only airlines hire pilots',false],['AMEs test aircraft systems',true],['Radio helps future ramp attendants',true]],secs:25,why:'There are many careers in aviation, in the air and on the ground.'})}]}
+];
+
+/* one flight, from a blank page to the sky: eight jobs along a taxiway */
+const JOB=['design it','build the body','fit the wings','test it','load it','open the airport','clear it to go','fly it'];
+const C1=COL,WHO=[['#1aa89c','none',2],[COR,'hard',3],[COR,'hard',0],['#2f62b8','ear',1],[COR,'ear',4],['#5b4ea0','none',1],['#5b4ea0','ear',2],['#2f62b8','cap',1]];
+function lane(i,ax,ay,aw,ah,Q,bad){const q=clamp(Q,0,8),k=min(7,floor(q+1e-4)),done=j=>smooth(j+.02,j+.45,q),col=COL[i],X0=q*GP,fl=smooth(7.1,8,q),z=min(aw/82,ah/44);ZS=z;g.save();g.beginPath();g.rect(ax,ay,aw,ah);g.clip();g.translate(ax+aw/2,ay+ah*.64);g.scale(z,z);const c=p3(X0+2,-1,4+fl*9);g.translate(-c[0],-c[1]);
+ const vx=aw/z/2+6,vy=ah/z/2+8;g.fillStyle=SAND;g.fillRect(c[0]-vx,c[1]-vy*1.3,vx*2,vy*2.6);const a=X0-75,b=X0+80;flat('#eab48c',a,-32,b-a,5);flat(TAR,a,0,b-a,15);flat('#fff',a,.6,b-a,.45);flat('#fff',a,14,b-a,.45);for(let x=floor(a/7);x*7<b;x++)flat('#fff',x*7,7.1,3.2,.7);
+ const on5=done(5);for(let x=floor(a/9);x*9<b;x++){[-.8,15.8].forEach(y=>{disc(on5>.1?BUT:'#7a72b5',x*9,y,.6);if(on5>.1){al(on5*(.35+.25*bob(5,-x*.7)));disc(BUT,x*9,y,1.7);al(1)}})}
+ group(()=>{for(let j=max(0,k-2);j<=min(8,k+2);j++){const x=j*GP,d=done(j),now=j===k&&q<8,act=j===k&&d>0&&d<1;put(x-60,()=>{flat(sh(PAD,.82),x-13,-25,27,22.8);flat(now?'#fff3d6':PAD,x-13,-25,27,22)});
+  if(j===8){tree(x-8,-19,1);tree(x+9,-20,1);continue}const [c_,hat,sk]=WHO[j];
+  if(j===0){box(x-9,-17,0,11,8,2.6,BRN,{t:'#2f62b8',f(){on('z',x-9,-17,2.65,()=>{for(let n=1;n<7;n++)L('#6f97dc',.12,n*1.5,.4,n*1.5,7.6)})}})}
+  if(j===1){box(x-11,-22,0,18,9,9,TEAL,{f(){on('y',x-9,-13,7,()=>R(INK,0,0,14,7))}});box(x+9,-14,0,3,3,3,BRN)}
+  if(j===2){box(x-9,-20,0,1.4,1.4,15,COR);box(x-9,-20,15,14,1.4,1.4,COR,{b:9});put(x-8,()=>line(INK,.3,[x+3,-19.3,15],[x+3,-19.3,10+bob(1)]));box(x+1,-21,7+bob(1),4,3,3,CRM,{b:8})}
+  if(j===3){box(x-12,-24,0,24,1,11,TEAL,{f(){for(let n=0;n<4;n++)on('y',x-10+n*5.6,-23,9.6,()=>R('#d6f0fb',0,0,4,3))}});box(x-12.4,-24.6,11,25,2,1.1,INK,{b:.1});box(x-9,-14,0,5,2.6,3,COR)}
+  if(j===4){for(let n=0;n<5;n++)if(d<(n+1)/5.2)box(x-9+n%3*3.4,-16+floor(n/3)*3.4,0,2.8,2.4,2.2,[SKY,GRN,BUT,COR,'#8d84d0'][n]);box(x+4,-19,0,7,4,2,BUT);box(x+8,-18.6,2,2.6,3.2,1.8,SKY)}
+  if(j===5){bld(x-10,-23,15,9,9,CRM,1,{roof:COR});put(x-9,()=>on('y',x-7.5,-13.95,8.8,()=>{R(INK,0,0,10,2.1);X('AIRPORT',5,1.05,1.8,BUT)}))}
+  if(j===6){bld(x-9,-22,11,8,4.4,CRM,1,{roof:TEAL});cyl(x-3,-18,5,2,8,CRM,{k:x-12});cyl(x-3,-18,13,2.6,3,SKY,{r2:3.6,t:COR,k:x-11.9});if(act||now)put(x-11.8,()=>{const p=p3(x-3,-18,18);for(let n=0;n<2;n++){const r=still?.4:(T*.6+n/2)%1;al(1-r);C(act?GRN:COR,.45,p[0],p[1],1+r*6,-.75,.75);C(act?GRN:COR,.45,p[0],p[1],1+r*6,PI-.75,PI+.75)}al(1)})}
+  if(j===7){tree(x-9,-18,1.2);tree(x-4,-21,1);put(x-10,()=>{line(INK,.4,[x+8,-18,0],[x+8,-18,8]);const p=p3(x+8,-18,8);path(COR,[[p[0],p[1]],[p[0]+6,p[1]+1+bob(5)*.5],[p[0]+6,p[1]+2.4+bob(5)*.5],[p[0],p[1]+3]])})}
+  man(x+4,-7,0,{c:c_,hat,hc:hat==='hard'?BUT:INK,vest:j===3||j===4,i:sk,s:1.25,a:act?[.3,-2.2+bob(9)*.5]:bad>=0&&now?[1.9,-1.9]:d>=1?[2.5,-2.5]:[.3,-.5+bob(2)*.2]});
+}
+  /* the aircraft itself */
+  const pz=2.6+fl*17,o={x:X0,y:7,z:pz,s:.92,yaw:fl*-.12,pitch:fl*.16*(q>=8?.5:1),c:CRM,a:col,b:20},shake=bad>=0&&bad<.6&&!still?sin(bad*50)*.5:0;o.x+=shake;
+  const d0=done(0),d1=done(1),d2=done(2);if(d1<1&&d0>0)put(o.x+30,()=>{al(d0*(1-d1));craft({...o,z:3.6+bob(1.3)*.3,wire:d1>0?col:'#2f62b8',has:'fwt'});al(1)});
+  if(d0===0)put(X0+20,()=>{const p=p3(X0,7,4);al(.5+.3*bob(2));g.setLineDash([1.4,1.2]);C('#2f62b8',.45,p[0],p[1],5);g.setLineDash([]);X('?',p[0],p[1],6,'#2f62b8');al(1)});
+  if(d1>0){al(d1);fly({...o,has:d2>0?'fwteg':'f',ex:d2>0?(1-d2)*.8:0,z:d2>0?pz:pz-.6,spin:q>3.2});al(1)}
+  if(q>3.05&&q<3.6&&!still)put(999,()=>{const p=p3(X0+9,7,3);for(let n=0;n<6;n++){const r=(T*2+n/6)%1;al(1-r);O(BUT,p[0]+cos(n*2)*r*5,p[1]+sin(n*2)*r*4,.4)}al(1)});
+  if(q>4.02&&q<4.6)put(998,()=>{const p=p3(X0-3,7,4);for(let n=0;n<3;n++){const r=clamp(done(4)*2-n*.4);al(r<1?1:0);R([SKY,GRN,COR][n],p[0]+(1-r)*14-1,p[1]-(1-r)*12-sin(r*PI)*5-1,2.2,2)}al(1)});
+  if(bad>=0&&bad<1.6&&!still)put(999,()=>{const p=p3(X0-9,7,2);for(let n=0;n<6;n++){const r=clamp(bad*.8-n*.06);al((1-r)*.7);O('#7a72b5',p[0]-r*9+sin(n*2)*3,p[1]-r*7+cos(n*3)*2,1+r*2.6)}al(1)});
+  if(fl>.5)for(let n=0;n<4;n++)put(-500,()=>{const x=X0-30+((n*23-T*9)%80+80)%80-10,p=p3(x,-14+n*9,16);al(.8*(fl-.5)*2);O('#fff',p[0],p[1],4,1.7);O('#fff',p[0]+2.6,p[1]-1.2,2.8,1.7);al(1)})});
+ g.restore()}
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>n>0&&n%STEP===0?n/STEP+(n===STEP?' job done':' jobs done'):Math.round(n)+' points',scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok:ok||gain>0,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=still?1.3:now;g=main;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle=INK;g.fillRect(0,0,w,h);const G=TeamGame;
+ if(G.phase==='menu'||G.phase==='end'||!G.teams.length){lane(0,0,0,w,h,still?3.5:(now*.22)%8.6,-1)}
+ else{let ax,ay,aw,ah;if(wide){ax=w*.475;aw=w-ax;ay=0;ah=h}else{const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;ax=0;aw=w;ay=h*.015+qh+6;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.036-ob-8-ay)}
+  const n=G.teams.length,rh=(ah-(n-1)*6)/n,H=wide?34:22;G.teams.forEach((t,i)=>{const tg=min(N,(t.score||0)/STEP),df=tg-pos[i];pos[i]=abs(df)<.004?tg:pos[i]+df*(1-Math.exp(-dt*1.7));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f&&!still?now-f.t:9,y=ay+i*(rh+6);
+   lane(i,ax,y+H,aw,rh-H,pos[i],f&&!f.ok&&age<1.8?age:-1);g.fillStyle=act?BUT:'#3d2b66';g.fillRect(ax,y,aw,H);const fs=H*.58;X(n===2?t.name+(act?'  ·  your turn':''):'Your flight',ax+10,y+H/2,fs,act?INK:'#fff','left');const s=H*.46,x0=ax+aw-8*(s+4)-(wide&&i===0?76:8);for(let j=0;j<8;j++){g.fillStyle=j<floor(tg+.001)?COL[i]:act?'#d9ac2e':'#5d4b8a';g.fillRect(x0+j*(s+4),y+H/2-s/2,s,s)}
+   if(tg<N){const j=min(7,floor(pos[i]+1e-4)),fz=wide?20:13,s_='Next: '+JOB[j];g.font=`700 ${fz}px "Barlow Condensed"`;const tw=g.measureText(s_).width+fz;g.fillStyle=INK;g.fillRect(ax,y+rh-fz*1.6,tw,fz*1.6);X(s_,ax+tw/2,y+rh-fz*.8,fz,'#fff')}
+   if(tg>=N){const z=min(aw/22,wide?30:17);g.font=`700 ${z}px "Barlow Condensed"`;const tw=g.measureText('Your flight is away').width+z;g.fillStyle=BUT;g.fillRect(ax+aw/2-tw/2,y+rh-z*2,tw,z*1.5);X('Your flight is away',ax+aw/2,y+rh-z*1.25,z,INK)}})}
+ requestAnimationFrame(frame)}
+let lt=0;requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

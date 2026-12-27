@@ -17,24 +17,24 @@ Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for
 - [x] M107.05 Wear the Air Cadet Uniform
 - [x] M107.06 Discuss Summer Training Opportunities
 - [x] M108.01 Adopt the Positions of Attention, Stand at Ease and Stand Easy
-- [ ] M121.01 Discuss Aviation Opportunities
-- [ ] M129.01 Recite the Phonetic Alphabet and Numbers
-- [ ] M130.01 Identify Aircraft as Military, Civilian and Cadet
-- [ ] M130.02 Describe the Main Components of an Airplane
-- [ ] M130.03 Construct a Model Airplane
-- [ ] M130.04 Watch an on Canadian Wings Segment
-- [ ] M140.01 Launch a Water Rocket
-- [ ] M203.01 Discuss Leadership Within a Peer Setting
+- [x] M121.01 Discuss Aviation Opportunities
+- [x] M129.01 Recite the Phonetic Alphabet and Numbers
+- [x] M130.01 Identify Aircraft as Military, Civilian and Cadet
+- [x] M130.02 Describe the Main Components of an Airplane
+- [x] M130.03 Construct a Model Airplane
+- [x] M130.04 Watch an on Canadian Wings Segment
+- [x] M140.01 Launch a Water Rocket
+- [x] M203.01 Discuss Leadership Within a Peer Setting
 - [x] M203.02 Discuss the Principles of Leadership
 - [x] M203.03 Discuss Effective Communication in a Peer Setting
-- [ ] M203.04 Demonstrate Positive Group Dynamics
+- [x] M203.04 Demonstrate Positive Group Dynamics
 - [x] M203.05 Discuss Influence Behaviours
-- [ ] M203.06 Employ Problem Solving
+- [x] M203.06 Employ Problem Solving
 - [x] M203.07 Discuss Personal Integrity as a Quality of Leadership
 - [x] M203.08 Participate in Team-Building Activities
-- [ ] M206.01 Participate in a Recreational Marksmanship Activity Using the Cadet Air Rifle
+- [x] M206.01 Participate in a Recreational Marksmanship Activity Using the Cadet Air Rifle
 - [x] M207.01 Identify Proficiency Level Two Training Opportunities
-- [ ] M207.02 Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)
+- [x] M207.02 Recognize Historical Aspects of the Royal Canadian Air Cadets (RCAC)
 - [x] M207.03 Recognize the Role and Responsibilities of the Local Sponsor
 - [x] M207.04 Identify Year Two CSTC Training Opportunities
 - [ ] M230.01 Discuss Aircraft Flown during WWI and WWII
