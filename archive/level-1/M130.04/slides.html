@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.04 Watch an on Canadian Wings Segment</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M130.04, watch an On Canadian Wings segment. A prairie drive-in theatre from dusk to night: the marquee at the gate, the ticket booth, the big screen showing all nine episodes as old film, from shaky biplanes and zeppelins to Sabres, the Avro Arrow and CF-18s, the concession stand, the parked rows, the countdown leader, and the view through a car windshield for the questions.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly projectionist at a small-town drive-in: tonight we watch one real piece of our air force's history, all the way through, then talk about it.
+   IDEA: the whole lesson is one evening at a prairie drive-in theatre. The camera drives in past the marquee and the ticket booth, rises to the big screen where the nine episodes play as old film (sepia, then black and white, then colour), visits the concession stand, the parked rows and the projector beam, and ends inside a car looking through the windshield.
+   PICTURE: canvas drawing in one long world: dusk sky that turns to night with stars, grain elevators on the horizon, a big white screen on posts, rows of cars seen from behind, speaker posts, a projection booth beam, a striped concession stand, a car interior. Every episode has its own animated film on the screen.
+   COLOUR and TYPE: dusk violet and night indigo, marquee red, bulb amber, screen white; sepia, grey and sky blue inside the films. Barlow Condensed capitals for the marquee headings, Barlow for the words.
+   LAYOUT: the words on a lit marquee board ringed with chasing bulbs, left; the drive-in right. The navigation is a strip of film frames along the bottom. On a phone the board sits under the picture. */
+:root{--ink:#17122e;--board:#fff7e2;--red:#b5162f;--amber:#ffc247;--frame:#6d1022}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#140f30;color:var(--ink);font:400 18px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:2.4vw;top:5vh;width:35vw;max-height:80vh;overflow:hidden;padding:clamp(18px,4vh,42px) clamp(20px,2.4vw,44px);
+ border:clamp(10px,1.4vh,15px) solid transparent;
+ background:linear-gradient(var(--board),var(--board)) padding-box,radial-gradient(circle,#ffd970 0 30%,#ffd97000 38%) 0 0/16px 16px border-box,var(--frame);
+ animation:chase 1.1s steps(2) infinite;opacity:0;transform:translateY(3vh);transition:opacity .2s,transform .2s}
+@keyframes chase{to{background-position:0 0,8px 0}}
+.slide.on .col{opacity:1;transform:none;transition:opacity .6s .45s,transform .7s .45s cubic-bezier(.2,.9,.3,1)}
+.k{margin:0 0 .8em;font:700 clamp(12px,1.1vw,17px)/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:.98;margin:0 0 .45em;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:clamp(30px,min(3.7vw,6.6vh),64px)}
+/*LT*/h1.lt{font-size:clamp(30px,min(3.9vw,7vh),68px);line-height:1;text-transform:none}
+.col p{margin:.25em 0;text-wrap:pretty}.col p.s{font-size:clamp(13px,min(1.15vw,2.1vh),18px);margin-top:1.4em;color:#5d5470}
+b{font-weight:700}
+.col p b,.col li b,.qc .ans b{color:var(--red);font-size:1.08em}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.7vh,18px)}
+.ls li{position:relative;padding-left:1.4em;opacity:.25;transition:opacity .35s}.ls li.in{opacity:1}
+.ls li::before{content:"";position:absolute;left:0;top:.32em;width:.62em;height:.62em;background:#d8cfbd}
+.ls li.in::before{background:var(--amber);box-shadow:0 0 10px #ffc247}
+.ls small{display:block;font-size:.62em;color:#6b6280;font-weight:600;letter-spacing:.04em}
+.qc{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.8vh,18px)}
+.qc li+li{border-top:2px solid #e8dcc3;padding-top:clamp(8px,1.8vh,18px)}
+.qc .q{display:block;font-weight:700;line-height:1.15;font-size:clamp(17px,min(1.75vw,3.1vh),28px)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s}
+.qc .ans>span{overflow:hidden;display:block}
+.qc .ans>span>span{display:inline-block;margin-top:6px;padding:4px 12px;background:var(--ink);color:var(--amber);font:700 clamp(17px,min(1.8vw,3.2vh),30px)/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.qc .ans b{color:#fff}
+/* after-the-film picker */
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 clamp(8px,1.6vh,16px);pointer-events:auto}
+.pick button{appearance:none;border:0;margin:0;padding:5px 6px;min-height:clamp(30px,4.6vh,44px);background:#ece1c9;color:var(--ink);cursor:pointer;text-align:left;font:600 clamp(11px,min(.95vw,1.75vh),15px)/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.pick button.cur{background:var(--ink);color:var(--amber)}
+.pick button:focus-visible{outline:3px solid var(--red)}
+.qa{list-style:none;margin:0;padding:0;display:grid;gap:clamp(5px,1.1vh,11px)}
+.qa li{font-weight:700;line-height:1.15;font-size:clamp(14px,min(1.35vw,2.45vh),21px)}
+.qa li[hidden]{display:none}
+.qa .ans{display:block;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s;margin-top:3px}
+.qa .ans span{display:inline-block;padding:2px 9px;background:var(--ink);color:var(--amber);font:700 clamp(14px,min(1.35vw,2.45vh),21px)/1.25 "Barlow Condensed",sans-serif}
+.qa .ans.in{opacity:1;transform:none}
+/* film strip navigation */
+#nav{position:fixed;left:2.4vw;right:2.4vw;bottom:3.2vh;height:clamp(30px,5.4vh,50px);display:flex;gap:0;z-index:5;padding:clamp(6px,1vh,9px) 4px;
+ background:radial-gradient(#140f30 0 45%,#0000 50%) 0 1px/12px 8px repeat-x,radial-gradient(#140f30 0 45%,#0000 50%) 0 calc(100% - 1px)/12px 8px repeat-x,#2b2340}
+#nav button{appearance:none;flex:1;margin:0 2px;border:0;padding:0;cursor:pointer;background:#4a3f66;color:#cfc4e8;font:700 clamp(10px,1vw,15px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+#nav button.done{background:#7d6a3a;color:#fff3cf}#nav button.cur{background:#fff7e2;color:var(--red);box-shadow:0 0 14px #ffe6a3}
+#nav button:focus-visible{outline:3px solid var(--amber)}
+body.fin-on .col{display:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:3vw;right:3vw;width:auto;top:51vh;max-height:41vh;padding:16px 18px}
+ .slide[data-id=after] .col{top:33vh;max-height:60vh}
+ .slide .ls{gap:6px}#nav{height:20px;bottom:1.4vh;padding:4px 3px}#nav button{font-size:0}
+ .pick button{min-height:26px;font-size:11px;padding:3px 4px}
+}
+@media (prefers-reduced-motion:reduce){.col,.slide.on .col{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M130.04 / 30 min</p><h1 class="lt">Watch an on Canadian Wings Segment</h1><p class="big">One episode of <b>air force history</b></p><p class="s">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Watch an On Canadian Wings Segment.</p><p>By the end of this lesson you will have watched one episode of On Canadian Wings, a series about the history of Canada's air force.</p></aside></section>
+<section class="slide" data-id="why" data-steps="2"><div class="col"><p class="k">Why it matters</p><h2>History explains today</h2><ul class="ls"><li class="big" data-s="1">Aviation's <b>role</b> in Canada now</li><li class="big" data-s="2">An interest in the <b>RCAF</b></li></ul></div><aside class="say" hidden><p>Discovering Canadian aviation history will give you a better understanding of the current role of aviation in Canada.</p><p>What you learn today will help spark an interest in the RCAF.</p></aside></section>
+
+<section class="slide" data-id="early" data-steps="3"><div class="col"><p class="k">Nine episodes / 1 of 3</p><h2>The early years</h2><ul class="ls"><li class="big" data-s="1"><b>Canada's First Flight</b><small>13:26</small></li><li class="big" data-s="2"><b>Aerial Warfare</b><small>12:22</small></li><li class="big" data-s="3"><b>The Birth of a National Air Force</b><small>11:58</small></li></ul></div><aside class="say" hidden><p>Canada's First Flight: the shaky flights of flying machines sow the seeds for military aviation. Hundreds of Canadian flying cadets dash around in their biplanes. Canada's first aircrews are on their way to war. 13 minutes 26.</p><p>Aerial Warfare: Canadian aircrews serve in fighter squadrons at Dunkirk and go into action against German Zeppelins, seaplanes and U-boats. Canadian flying aces Major Billy Bishop, Major Raymond Collishaw and Major Billy Barker become household names. 12 minutes 22.</p><p>The Birth of a National Air Force: with little fanfare, the RCAF comes into being on April 1, 1924. As war clouds loom over Europe, the new air force is on active service. The RCAF grows to the fourth largest air force of the allied nations. 11 minutes 58.</p></aside></section>
+<section class="slide" data-id="war" data-steps="3"><div class="col"><p class="k">Nine episodes / 2 of 3</p><h2>The Second World War</h2><ul class="ls"><li class="big" data-s="1"><b>The Aerodrome of Democracy</b><small>12:48</small></li><li class="big" data-s="2"><b>Some of the Few</b><small>12:22</small></li><li class="big" data-s="3"><b>Bombs over Europe</b><small>12:55</small></li></ul></div><aside class="say" hidden><p>The Aerodrome of Democracy: Canadian squadrons see sustained combat in the Battle of Britain and help keep the sea lanes from Canada to England open. RCAF schools across Canada train more than 150,000 Commonwealth air and groundcrews. 12 minutes 48.</p><p>Some of the Few: flying aces F/L Buzz Beurling, Wing Commander Johnnie Johnson and Flight Lt. D.E. Hornell are immortalized with a string of spectacular wartime successes. 12 minutes 22.</p><p>Bombs over Europe: the famous No. 6 Bomber Group is formed as the bomber offensive heats up over Europe. Squadron Leader Ian Bazalgette and Pilot Officer Andrew Mynarski each earned a Victoria Cross. 12 minutes 55.</p></aside></section>
+<section class="slide" data-id="jets" data-steps="3"><div class="col"><p class="k">Nine episodes / 3 of 3</p><h2>Jets and today</h2><ul class="ls"><li class="big" data-s="1"><b>Fast Times for the Golden Jets</b><small>12:37</small></li><li class="big" data-s="2"><b>A Time of Transition</b><small>11:57</small></li><li class="big" data-s="3"><b>There Shall Be Wings</b><small>13:00</small></li></ul></div><aside class="say" hidden><p>Fast Times for the Golden Jets: Canadian aircrews are again in combat, over Korea. The Golden Hawks formation flying team of F-86 Sabres, the Spitfires of the jet age, dazzle audiences around the world. 12 minutes 37.</p><p>A Time of Transition: Canada develops the Avro Arrow, a supersonic jet fighter that could out-fly anything in the world. The government cancels the project and destroys all drawings and prototypes. 11 minutes 57.</p><p>There Shall Be Wings: Canada's air force supports NATO and United Nations operations in the Balkans, the Middle East, Africa, Central America and Haiti, and humanitarian relief worldwide. 13 minutes.</p><p>Say which one episode the class will watch today.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">When did the RCAF begin?</span><div class="ans" data-s="1"><span><span><b>April 1, 1924</b></span></span></div></li>
+<li><span class="q">How many aircrews did RCAF schools train in the war?</span><div class="ans" data-s="2"><span><span>More than <b>150,000</b></span></span></div></li>
+<li><span class="q">What did the Golden Hawks fly?</span><div class="ans" data-s="3"><span><span><b>F-86 Sabres</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. When did the RCAF come into being? On April 1, 1924.</p><p>Q2. How many Commonwealth air and groundcrews did RCAF schools across Canada train during the Second World War? More than 150,000.</p><p>Q3. Which aircraft did the Golden Hawks formation flying team fly? F-86 Sabres.</p></aside></section>
+
+<section class="slide" data-id="how" data-steps="3"><div class="col"><p class="k">The screening / 13 min</p><h2>Get ready to watch</h2><ul class="ls"><li class="big" data-s="1">Everyone can <b>see</b> and <b>hear</b></li><li class="big" data-s="2">Watch the <b>whole</b> episode</li><li class="big" data-s="3">Then <b>answer</b> questions</li></ul></div><aside class="say" hidden><p>Arrange the room so that every cadet can see and hear the video segment.</p><p>Introduce the episode you chose: read its summary from slides 3 to 5.</p><p>Show the complete episode. After it, cadets answer questions about it.</p></aside></section>
+<section class="slide" data-id="now"><div class="col"><p class="k">Now showing</p><h2>Watch the episode</h2><p class="big" data-needs="video">All of it: about <b>12 to 13 min</b></p><p class="big" data-alt="video">No video today: read the <b>episode summaries</b></p></div><aside class="say" hidden><p>Switch to the video and play the complete episode. The episodes run from 11 minutes 57 to 13 minutes 26.</p><p>Come back to the slides when it ends.</p></aside></section>
+<section class="slide" data-id="after" data-steps="4"><div class="col"><p class="k">After the film / 4 min</p><div class="pick" id="pick" data-noclick></div><ol class="qa" id="qa">
+<li><span class="q"></span><span class="ans" data-s="1"><span></span></span></li>
+<li><span class="q"></span><span class="ans" data-s="2"><span></span></span></li>
+<li><span class="q"></span><span class="ans" data-s="3"><span></span></span></li>
+<li><span class="q"></span><span class="ans" data-s="4"><span></span></span></li></ol></div><aside class="say" hidden><p>Tap the episode you watched. Its questions from the guide appear. Ask each one, let cadets answer, then click to show the answer.</p><p>The questions and answers for all nine episodes are also in the lesson plan.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-fx="stars" data-pal="#120d2c,#3a2a6b,#ffc247" data-qs="screen"><ul class="fin-sum"><li>Nine episodes, from the <b>first flights</b> to <b>NATO and UN</b> work today.</li><li>The RCAF came into being on <b>April 1, 1924</b>.</li><li>We watched <b>one whole episode</b> and talked about it.</li></ul><p class="fin-close">Discovering our aviation history helps you understand the role of aviation in Canada today.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const {sin,cos,abs,min,max,floor,hypot,PI}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+let sd=7;const R=Array.from({length:600},()=>{sd=(sd*16807)%2147483647;return sd/2147483647});
+let w,h,dpr,wide,U,ox,oy;
+function size(){dpr=min(devicePixelRatio||1,2);if(innerWidth*innerHeight*dpr*dpr>6e6)dpr=Math.sqrt(6e6/(innerWidth*innerHeight));w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;
+ if(wide){U=min(w*.59/100,h*.86/82);ox=w*.69;oy=h*.46}else{U=min(w*.98/100,h*.47/82);ox=w/2;oy=h*.25}}
+addEventListener('resize',size);size();
+
+/* ---------- episodes (from the guide) ---------- */
+const EP={
+ ff:{n:"Canada's First Flight",f:'sep',q:[['Who founded the Aerial Experimental Association?','Alexander Graham Bell, J.A.D. McCurdy, Casey Baldwin'],['What aircraft did they first use?','The Silver Dart'],['What year did the first aviation policy appear?','1907'],['How many were in the Canadian aviation corps?','Three people']]},
+ aw:{n:'Aerial Warfare',f:'sep',q:[['How long did the strategic bombing campaign last?','One year'],['How many zeppelins were destroyed in WW1? By Canadians?','12, and 6 of them by Canadians'],['Who was Billy Bishop?','An early Canadian ace: 72 victories, Victoria Cross']]},
+ na:{n:'The Birth of a National Air Force',f:'sep',q:[['What major event happened in 1920?','The CAF was dismantled'],['What was the goal of military aviation then?','Mapping, medical evacuations, ice patrols, surveillance, forest fires'],['Where was the largest pilot training camp?','Borden, Ontario'],['What mandate did the RCAF get in 1937?','To defend Canadian airspace']]},
+ ad:{n:'The Aerodrome of Democracy',f:'bw',q:[["What was Canada's role at the start of WW2?",'A huge centre of pilot training for the Commonwealth'],['Most pilots trained on which aircraft?','The Tiger Moth'],['How many squadrons were first based in Halifax?','Five'],['How many U-boats did the RCAF sink?','Twenty-seven']]},
+ sf:{n:'Some of the Few',f:'bw',q:[['Who was the ace of Canadian aces in WW2?','Buzz Beurling'],['Which squadron beat the most enemy aircraft in 1944?','418 Sqn, with 103 confirmed victories'],['Which new aircraft came near the end of the war?','Mustang, Typhoon and Mosquito']]},
+ be:{n:'Bombs over Europe',f:'bw',q:[['What was the first Canadian bomber squadron? When?','405 Sqn, formed April 1941'],['Which bombers did Canadians use?','Wellington, Halifax, Lancaster, Liberator, Mosquito'],['Who led the first all-Canadian squadron in Britain?','Johnny Fauquier']]},
+ gj:{n:'Fast Times for the Golden Jets',f:'col',q:[['What aircraft did Canada get in 1948? How many?','Eighty-five Vampires'],['How many search and rescue regions? Aircraft?','Five regions, 34 aircraft'],['First demonstration team: aircraft and base?','Blue Devils: Vampires at St-Hubert, QC'],["What was Canada's own all-Canadian aircraft?",'CF-100 Canuck']]},
+ tt:{n:'A Time of Transition',f:'col',q:[['What was supposed to replace the CF-100?','The Avro Arrow'],['After the Arrow, which aircraft did Canada buy?','F-101 Voodoo'],['What major event happened in 1968?','Unification of the three branches'],['Name 3 new aircraft of this period.','Caribou, Buffalo, Hercules, Tutor, Falcon, Sea King, CF-5']]},
+ sw:{n:'There Shall Be Wings',f:'col',q:[['What year was the air command group formed?','1975'],['When did the first CF-18 arrive in Canada?','1981'],['How many CF-18s served in the Gulf War?','Twenty-four']]}};
+const ORDER=['ff','aw','na','ad','sf','be','gj','tt','sw'];
+let chosen='ff';try{const s=localStorage.getItem('m13004-ep');if(EP[s])chosen=s}catch(e){}
+const pick=document.getElementById('pick'),qa=document.getElementById('qa');
+function fillQA(){[...pick.children].forEach(b=>b.classList.toggle('cur',b.dataset.e===chosen));const q=EP[chosen].q;
+ [...qa.children].forEach((li,i)=>{li.hidden=!q[i];li.querySelector('.q').textContent=q[i]?q[i][0]:'';li.querySelector('.ans span').textContent=q[i]?q[i][1]:''})}
+ORDER.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.e=k;b.textContent=EP[k].n;b.onclick=e=>{e.stopPropagation();chosen=k;try{localStorage.setItem('m13004-ep',k)}catch(er){}fillQA();epT=T};pick.appendChild(b)});
+fillQA();
+
+/* ---------- drawing kit (world units) ---------- */
+const poly=(c,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill()};
+const P=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i],a[i+1]]);return r};
+const rect=(c,x,y,ww,hh)=>{g.fillStyle=c;g.fillRect(x,y,ww,hh)};
+const ell=(c,x,y,rx,ry,a=0)=>{g.beginPath();g.ellipse(x,y,abs(rx),abs(ry),a,0,TAU);g.fillStyle=c;g.fill()};
+const line=(c,lw,pts)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=lw;g.stroke()};
+const at=(x,y,s,r,fn,sx=1)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s*sx,s);fn();g.restore()};
+const txt=(s,x,y,sz,c,wt=800,al='center')=>{g.font=`${wt} ${sz}px "Barlow Condensed",Barlow,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y)};
+
+/* aircraft, side view facing +x, length about 1 */
+function biplane(c,lt){rect(c,-.14,-.21,.38,.035);rect(c,-.12,.06,.36,.035);line(c,.02,[[-.08,-.18],[-.08,.07]]);line(c,.02,[[.17,-.18],[.17,.07]]);
+ poly(c,P([-.55,-.04,-.2,-.07,.3,-.08,.42,-.04,.42,.04,.3,.06,-.2,.04,-.55,0]));poly(c,P([-.55,-.02,-.6,-.2,-.49,-.2,-.4,-.04]));rect(c,-.62,-.02,.22,.025);
+ line(c,.02,[[.12,.06],[.08,.2]]);line(c,.02,[[.22,.06],[.08,.2]]);ell(c,.08,.21,.045,.045);ell(c,.0,-.1,.04,.04);ell(lt,.44,0,.015,.17*abs(sin(T*30))+.03)}
+function zep(c,lt){ell(c,0,0,.5,.13);g.globalAlpha*=.4;ell(lt,.05,-.05,.36,.03);g.globalAlpha/=.4;poly(c,P([-.38,-.06,-.58,-.18,-.52,0]));poly(c,P([-.38,.06,-.58,.18,-.52,0]));rect(c,-.06,.12,.14,.045)}
+function mono(c,lt,fl){poly(c,P([-.55,-.03,-.1,-.07,.03,-.12,.15,-.07,.42,-.05,.47,0,.42,.05,-.1,.06,-.55,.02]));g.globalAlpha*=.55;poly(lt,P([-.04,-.075,.04,-.115,.13,-.075]));g.globalAlpha/=.55;
+ if(fl){ell(c,0,-.12,.22,.025);line(c,.025,[[-.1,.05],[-.12,.2]]);line(c,.025,[[.15,.05],[.15,.2]]);poly(c,P([-.3,.19,.3,.19,.36,.23,.3,.26,-.3,.26]))}else ell(c,.05,.04,.17,.025);
+ poly(c,P([-.5,-.02,-.58,-.2,-.48,-.2,-.38,-.03]));ell(c,-.48,0,.09,.018);g.globalAlpha*=.35;ell(lt,.48,0,.018,.16);g.globalAlpha/=.35}
+function bomber(c,lt){poly(c,P([-.6,-.03,.3,-.08,.48,-.04,.5,.02,.4,.07,-.6,.03]));ell(c,.05,0,.21,.03);ell(c,.2,.03,.06,.03);ell(c,.06,.05,.06,.03);
+ poly(c,P([-.5,-.03,-.62,-.22,-.52,-.22,-.4,-.04]));ell(c,-.52,0,.1,.02);g.globalAlpha*=.5;ell(lt,.38,-.05,.05,.02);g.globalAlpha/=.5}
+function sabre(c,lt,dk){poly(c,P([-.5,-.04,-.1,-.07,.15,-.07,.45,-.04,.5,0,.45,.04,-.1,.05,-.5,.03]));ell(dk,.49,0,.025,.03);poly(lt,P([.12,-.07,.22,-.13,.32,-.06]));
+ poly(c,P([-.33,-.05,-.55,-.27,-.45,-.27,-.2,-.06]));poly(c,P([.1,.02,-.2,.05,-.26,.09,.13,.05]));poly(c,P([-.38,0,-.56,-.03,-.57,.02]))}
+function arrowTop(c,lt,dk){poly(c,P([.15,-.04,-.33,-.45,-.45,-.45,-.42,-.05,-.42,.05,-.45,.45,-.33,.45,.15,.04]));poly(c,P([.56,0,.4,-.05,-.5,-.065,-.56,0,-.5,.065,.4,.05]));ell(lt,.36,0,.07,.025);line(dk,.012,[[-.15,0],[-.5,0]])}
+function hornet(c,lt){poly(c,P([-.55,-.03,.1,-.07,.5,-.02,.57,0,.5,.03,-.55,.045]));poly(lt,P([.18,-.06,.27,-.13,.38,-.05]));g.globalAlpha*=.6;poly(c,P([-.27,-.05,-.43,-.23,-.36,-.23,-.16,-.06]));g.globalAlpha/=.6;
+ poly(c,P([-.33,-.05,-.51,-.28,-.43,-.28,-.21,-.06]));poly(c,P([.12,.02,-.3,.05,-.3,.09,.16,.05]));ell('rgba(255,170,60,.8)',-.58,0,.04,.025)}
+function herc(c,lt){poly(c,P([-.6,-.08,.4,-.1,.52,-.03,.5,.07,-.3,.08,-.6,0]));ell(c,.05,-.11,.24,.03);ell(c,.14,-.08,.06,.03);ell(c,-.02,-.08,.06,.03);poly(c,P([-.45,-.07,-.64,-.32,-.52,-.32,-.3,-.08]));g.globalAlpha*=.5;ell(lt,.44,-.06,.05,.02);g.globalAlpha/=.5}
+function chute(c,lt,x,y,s){at(x,y,s,sin(T*2+x)*.15,()=>{g.beginPath();g.arc(0,0,.5,PI,0);g.closePath();g.fillStyle=lt;g.fill();line(c,.03,[[-.5,0],[0,.8]]);line(c,.03,[[.5,0],[0,.8]]);rect(c,-.15,.78,.3,.25)})}
+
+/* ---------- the films on the screen: 100 x 60 units ---------- */
+const PAL={sep:{s1:'#c9ad7c',s2:'#efdcb2',gr:'#8b6b3f',g2:'#6c5130',pl:'#3a2816',lt:'#f7ebc9',dk:'#26190c',ac:'#9a7240'},
+ bw:{s1:'#9b9b9b',s2:'#d8d8d8',gr:'#5c5c5c',g2:'#424242',pl:'#191919',lt:'#f4f4f4',dk:'#0c0c0c',ac:'#7d7d7d'},
+ col:{s1:'#3f97da',s2:'#bfe4f8',gr:'#6e9a44',g2:'#4f7a33',pl:'#1f2a3a',lt:'#ffffff',dk:'#0f1520',ac:'#e0a526'}};
+function sky(p,dark){const gr=g.createLinearGradient(0,0,0,60);gr.addColorStop(0,dark?p.dk:p.s1);gr.addColorStop(1,dark?p.g2:p.s2);g.fillStyle=gr;g.fillRect(0,0,100,60)}
+function cloud(c,x,y,s){ell(c,x,y,6*s,2.2*s);ell(c,x+4*s,y-1.4*s,4*s,2.6*s);ell(c,x-4*s,y-.6*s,3.4*s,2*s)}
+const wrap=(v,a,b)=>a+(((v-a)%(b-a))+(b-a))%(b-a);
+const FILM={
+ ff(p,t){sky(p);for(let i=0;i<3;i++)cloud(p.lt,wrap(20+i*38-t*2,-15,115),10+i*5,1);rect(p.gr,0,46,100,14);poly(p.g2,P([8,46,16,34,24,46]));line(p.g2,.4,[[0,49],[100,49]]);for(let x=2;x<100;x+=7)line(p.g2,.5,[[x,46],[x,50]]);
+  for(let i=0;i<4;i++)at(wrap(t*5+i*27,-10,110),13+i%2*3,6,0,()=>biplane(p.ac,p.lt));
+  at(wrap(t*9,-20,120),24+sin(t*3)*2+sin(t*7.3)*.8,26,sin(t*2.7)*.14,()=>biplane(p.pl,p.lt));at(wrap(t*7+60,-20,120),36+sin(t*2.4+1)*1.6,17,sin(t*3.1)*.12,()=>biplane(p.pl,p.lt))},
+ aw(p,t){sky(p);for(let i=0;i<4;i++)cloud(p.lt,wrap(10+i*30-t*3,-15,115),8+i%2*12,1.2);rect(p.ac,0,48,100,12);for(let x=0;x<100;x+=6)line(p.lt,.3,[[x+wrap(t*3,0,6),51+x%12/4],[x+3+wrap(t*3,0,6),51+x%12/4]]);
+  at(wrap(90-t*3,-30,130),56,14,0,()=>{poly(p.pl,P([-.5,0,.5,0,.4,.1,-.45,.1]));rect(p.pl,-.05,-.12,.1,.12)});
+  at(wrap(80-t*3,-30,130),18,42,0,()=>zep(p.pl,p.lt));for(let i=0;i<2;i++)at(wrap(t*13+i*14,-20,120),32+i*6+sin(t*2+i)*2,15,-.05+sin(t*1.7+i)*.08,()=>biplane(p.pl,p.lt))},
+ na(p,t){sky(p);g.globalAlpha=.16;for(let x=0;x<=100;x+=10)line(p.pl,.3,[[x,0],[x,60]]);for(let y=0;y<=60;y+=10)line(p.pl,.3,[[0,y],[100,y]]);g.globalAlpha=1;
+  for(let i=0;i<9;i++){const k=(t*.5+i*.35)%3;ell(p.ac,70+k*3+sin(k*2)*2,40-k*11,2+k*2.2,1.6+k*1.6)}
+  rect(p.gr,0,44,100,16);ell(p.lt,30,50,16,2.6);for(let x=-2;x<104;x+=4.5){const hh=6+R[floor(x+10)]*5;poly(p.g2,P([x,46,x+2.6,46-hh,x+5.2,46]))}
+  const a=t*.55,dir=-sin(a)>=0?1:-1;at(50+cos(a)*30,22+sin(a)*5,24,0,()=>mono(p.pl,p.lt,1),dir)},
+ ad(p,t){sky(p);cloud(p.lt,wrap(30-t*2,-15,115),10,1.3);rect(p.gr,0,44,100,16);rect(p.g2,0,47,100,3);
+  for(let i=0;i<3;i++){const x=66+i*12;rect(p.ac,x,32,11,12);g.beginPath();g.ellipse(x+5.5,32,5.5,3.5,0,PI,0);g.fillStyle=p.ac;g.fill();rect(p.dk,x+2.5,37,6,7)}
+  for(let i=0;i<4;i++)at(8+i*12,42,11,0,()=>biplane(p.pl,p.lt));const c=(t%6)/6,x=mix(10,115,c),y=x<45?44:44-(x-45)*.45;at(x,y-2,15,x<45?0:-.2,()=>biplane(p.pl,p.lt))},
+ sf(p,t){sky(p);for(let i=0;i<5;i++)cloud(p.lt,wrap(15+i*26-t*14,-20,120),12+(i*13)%40,1.1+i%2*.5);const cx=50+sin(t*.5)*12,cy=30+cos(t*.4)*5;
+  [[0,0],[-10,6],[-10,-6]].forEach(([dx,dy])=>{g.globalAlpha=.6;line(p.lt,.7,[[cx+dx-4,cy+dy+1],[cx+dx-40,cy+dy+8]]);g.globalAlpha=1;at(cx+dx,cy+dy,16,-.2,()=>mono(p.pl,p.lt))})},
+ be(p,t){sky(p,1);ell(p.lt,82,10,4,4);for(let i=0;i<14;i++)ell(p.lt,(i*37)%100,(i*23)%30,.25,.25);
+  for(let k=0;k<2;k++){const a=-PI/2+sin(t*.6+k*2)*.5,x0=25+k*50;g.globalAlpha=.22;poly(p.lt,[[x0-1,60],[x0+1,60],[x0+cos(a+.05)*80,60+sin(a+.05)*80],[x0+cos(a-.05)*80,60+sin(a-.05)*80]]);g.globalAlpha=1}
+  rect(p.dk,0,52,100,8);[[0,0],[-9,4],[-9,-4],[-18,8],[-18,-8]].forEach(([dx,dy])=>at(wrap(t*6,-10,140)+dx,26+dy,13,0,()=>bomber(p.ac,p.lt)))},
+ gj(p,t){sky(p);cloud(p.lt,wrap(70-t*2,-15,115),48,1.4);const a=t*.7,cx=50,cy=28,r=15;
+  for(let k=26;k>0;k--){const b=a-k*.07;g.globalAlpha=(1-k/26)*.7;[[0,0],[-4,3],[-4,-3],[-8,0]].forEach(([dx,dy])=>{const ex=cx+cos(b)*r*1.5+dx*cos(b+PI/2)-dy*sin(b+PI/2)*.3,ey=cy+sin(b)*r+dy;ell(p.lt,ex,ey,1.1,1.1)})}g.globalAlpha=1;
+  [[0,0],[-4,3],[-4,-3],[-8,0]].forEach(([dx,dy])=>at(cx+cos(a)*r*1.5+dx*cos(a+PI/2)-dy*sin(a+PI/2)*.3,cy+sin(a)*r+dy,11,a+PI/2,()=>sabre(p.ac,p.lt,p.dk)))},
+ tt(p,t){sky(p);rect(p.gr,0,50,100,10);const c=(t%6)/6,x=mix(12,86,sm(c*1.4)),y=mix(48,12,sm(c*1.4)),gone=clamp((c-.62)/.2);
+  g.globalAlpha=1-gone;for(let k=1;k<5;k++)line(p.lt,.5,[[x-6*k,y+3*k+2],[x-6*k-8,y+3*k+6]]);at(x,y,34,-.5,()=>arrowTop('#f4f6f8','#7fb6e0',p.dk));
+  g.globalAlpha=gone*(1-clamp((c-.9)/.1));g.setLineDash([1.2,1]);at(x,y,34,-.5,()=>{g.beginPath();P([.56,0,.15,.04,-.33,.45,-.45,.45,-.42,0,-.45,-.45,-.33,-.45,.15,-.04]).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.strokeStyle=p.dk;g.lineWidth=.02;g.stroke()});g.setLineDash([]);g.globalAlpha=1},
+ sw(p,t){sky(p);rect(p.ac,0,46,100,14);for(let i=0;i<6;i++)poly(p.lt,P([8+i*15,50,13+i*15,44,18+i*15,50]));const hx=wrap(t*7,-25,125);at(hx,14,30,0,()=>herc(p.pl,p.lt));
+  for(let k=0;k<3;k++){const ph=(t*.35+k/3)%1;chute(p.pl,p.lt,wrap(hx-8-ph*10-k*9,-30,130),18+ph*26,6)}
+  [[0,0],[8,4]].forEach(([dx,dy])=>at(wrap(110-t*16,-20,130)+dx,32+dy,14,0,()=>hornet(p.pl,p.lt),-1))},
+ leader(p,t){g.fillStyle='#8d8d8d';g.fillRect(0,0,100,60);const s=t%1;g.fillStyle='#b8b8b8';g.beginPath();g.moveTo(50,30);g.arc(50,30,40,-PI/2,-PI/2+s*TAU);g.closePath();g.fill();
+  line('#f4f4f4',.6,[[0,30],[100,30]]);line('#f4f4f4',.6,[[50,0],[50,60]]);g.strokeStyle='#f4f4f4';g.lineWidth=.8;g.beginPath();g.arc(50,30,22,0,TAU);g.stroke();g.beginPath();g.arc(50,30,18,0,TAU);g.stroke();
+  txt(String(5-floor(t%5)),50,31,30,'#111',800)}};
+function film(x0,y0,W,H,ep,t,a=1){const f=ep==='leader'?'bw':EP[ep].f,p=PAL[f];g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.translate(x0,y0);g.scale(W/100,H/60);
+ g.globalAlpha=a;FILM[ep](p,RM?2.2:t);
+ /* old film: grain, a scratch, flicker, vignette */
+ if(f!=='col'||ep==='leader'){const fr=floor(T*24);for(let i=0;i<30;i++){const k=(fr*31+i*7)%590;g.fillStyle=i%2?'rgba(0,0,0,.35)':'rgba(255,255,255,.35)';g.fillRect(R[k]*100,R[k+1]*60,.5,.5)}
+  if((fr%9)<5){g.globalAlpha=a*.35;line(f==='sep'?'#f7ebc9':'#fff',.25,[[R[fr%590]*100,0],[R[fr%590]*100+1,60]])}}
+ g.globalAlpha=a*(.04+.03*sin(T*47));g.fillStyle='#fff';g.fillRect(0,0,100,60);g.globalAlpha=a;
+ const vg=g.createRadialGradient(50,30,20,50,30,62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,100,60);g.restore()}
+
+/* ---------- the world ---------- */
+const SX=-45,SY=-50,SW=90,SH=54;
+const STOP=[{x:-298,y:-11,z:1.15,r:0},{x:-202,y:8,z:1.45,r:0},{x:0,y:-20,z:1.02,r:0},{x:6,y:-15,z:.93,r:-.025},{x:-6,y:-12,z:.9,r:.025},{x:174,y:4,z:1.3,r:0},{x:-96,y:13,z:1.45,r:0},{x:0,y:-22,z:1.08,r:0},{x:422,y:-6,z:1.12,r:0},{x:-8,y:-14,z:.58,r:0}];
+const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id);
+const CARC=['#7a2f3b','#2f5d73','#a38a4a','#4f6b45','#6c4f7d','#9a5a2e','#3d4c6e','#8a8f96'];
+const ROWS=[];let RK=0;[[11,.55,12.5],[18,.72,15],[26,.92,18.5]].forEach(([y,s,st],r)=>{for(let x=-178+r*4;x<130;x+=st){const k=RK++;if(R[k*3]<.13)continue;const arr=x>-150&&x<-62&&R[k*3+1]<.45?1+floor(R[k*3+2]*3):0;ROWS.push({x,y,s,c:CARC[floor(R[k*3+2]*8)],arr,r})}});
+function carBack(c,lit,talk){poly(c,P([-5,-4,-4.6,-5.2,4.6,-5.2,5,-4,5,0,-5,0]));poly(c,P([-3.6,-5.2,-2.8,-8.2,2.8,-8.2,3.6,-5.2]));poly('#1a1530',P([-3.1,-5.4,-2.5,-7.8,2.5,-7.8,3.1,-5.4]));
+ ell('#0b0818',-1.3,-6.2,.8,.9);ell('#0b0818',1.4,-6.3,.8,.9);rect('#151025',-4.6,-.3,2,1.3);rect('#151025',2.6,-.3,2,1.3);rect(lit?'#ff4b4b':'#7a1f2a',-4.6,-3.6,1.3,.8);rect(lit?'#ff4b4b':'#7a1f2a',3.3,-3.6,1.3,.8);rect('rgba(255,255,255,.12)',-5,-4.1,10,.4);
+ if(talk){g.globalAlpha*=clamp(talk);rect('#fff7e2',-2.2,-14.4,4.4,4);poly('#fff7e2',P([-.6,-10.5,.6,-10.5,0,-9.4]));txt('?',0,-12.3,3.4,'#b5162f');g.globalAlpha/=clamp(talk)||1}}
+function post(x,y,s,glow,t){at(x,y,s,0,()=>{line('#8c86a3',.4,[[0,0],[0,-6]]);rect('#b9b3cc',-.9,-7,1.8,1.4);if(glow){g.globalAlpha*=glow;for(let k=0;k<3;k++){const q=(t*.8+k/3)%1;g.strokeStyle='#ffc247';g.lineWidth=.25;g.beginPath();g.arc(0,-6.3,1.5+q*4,-.9,.9);g.stroke();g.beginPath();g.arc(0,-6.3,1.5+q*4,PI-.9,PI+.9);g.stroke()}g.globalAlpha/=glow}})}
+function carSide(c,x,y,s,wheel,lights){at(x,y,s,0,()=>{poly(c,P([-9,-1,-9,-4,-6,-4.6,-3.4,-8,3,-8,5.6,-4.6,9,-4,9.4,-1]));poly('#cfe3f2',P([-2.9,-7.4,-.2,-7.4,-.2,-4.8,-5,-4.8]));poly('#cfe3f2',P([.4,-7.4,2.7,-7.4,4.8,-4.8,.4,-4.8]));
+ for(const wx of [-5.6,5.6]){ell('#111',wx,-.6,1.9,1.9);ell('#9a9a9a',wx,-.6,.8,.8);line('#111',.3,[[wx,-.6],[wx+cos(wheel)*.8,-.6+sin(wheel)*.8]])}
+ rect('#ffd970',8.7,-3.6,.7,.9);rect('#ff4b4b',-9.1,-3.6,.5,.9);if(lights){g.globalAlpha*=.18;poly('#ffe9a8',[[9.4,-3.2],[30,-8],[30,2]]);g.globalAlpha/=.18}})}
+function bulbs(x0,y0,ww,hh,t,stp=2.6){let i=0;const B=(x,y)=>{const on=(i++ + floor(t*6))%3===0;ell(on?'#ffe08a':'#7a5a2a',x,y,.55,.55)};for(let x=x0;x<=x0+ww;x+=stp){B(x,y0);B(x,y0+hh)}for(let y=y0+stp;y<y0+hh;y+=stp){B(x0,y);B(x0+ww,y)}}
+
+let T=0,cur=-1,step=0,stT=0,enT=[],from=null,t0=0,cam={x:-300,y:-6,z:1,r:0},night=0,epT=0;
+function world(cx,cy,rad){const D=window.Deck,E=T-(enT[cur]||0),SE=T-stT,ST=step;
+ /* far prairie */
+ g.fillStyle='#2b2248';g.fillRect(cx-rad,6,rad*2,rad);
+ for(const gx of [-380,-250,232,520]){poly('#1c1636',P([gx,6,gx,-12,gx+3,-15,gx+6,-12,gx+6,6]));rect('#1c1636',gx+6,-6,5,12)}
+ for(let x=-500;x<640;x+=9){const hh=2+R[floor(abs(x))%590]*3;ell('#221b3e',x,6,4.5,hh)}
+ /* lot */
+ const lg=g.createLinearGradient(0,6,0,48);lg.addColorStop(0,'#3b3157');lg.addColorStop(1,'#241c3c');g.fillStyle=lg;g.fillRect(cx-rad,6,rad*2,rad);
+ /* the screen */
+ rect('#3a3150',SX+6,SY+SH,3,8);rect('#3a3150',SX+SW-9,SY+SH,3,8);rect('#2a2340',SX-2.5,SY-2.5,SW+5,SH+5);
+ let ep='leader',ea=1;const ce=floor((T*.2)%4),cyc=['ff','ad','gj','sw'][ce];
+ if(cur===2||cur===3||cur===4){ep=ST?[['ff','aw','na'],['ad','sf','be'],['gj','tt','sw']][cur-2][ST-1]:'leader';ea=clamp(SE*2.5)}else if(cur===7)ep=(window.ACL_MISSING||[]).includes('video')?cyc:'leader';else if(cur===9)ep='sw';else ep=cyc;
+ rect('#f2efe6',SX,SY,SW,SH);film(SX,SY,SW,SH,ep,cur>=2&&cur<=4?SE:T,ea);
+ /* projection booth and its beam */
+ const bw=[88,1];g.globalAlpha=.09+.02*sin(T*3);poly('#fff6d8',[bw,[SX+SW,SY+SH],[SX,SY+SH],[SX,SY],[SX+SW,SY]]);g.globalAlpha=1;
+ for(let i=0;i<14;i++){const q=(T*.05+R[i*5])%1;ell('rgba(255,246,216,.5)',mix(bw[0],SX+R[i*5+1]*SW,q),mix(bw[1],SY+R[i*5+2]*SH,q),.25,.25)}
+ rect('#4a3f66',84,-4,22,14);rect('#5a4e78',83,-6,24,2.4);rect('#ffe7a0',86.5,-.4,4,3);txt('PROJECTION',95,5.5,2.4,'#cfc4e8',700);
+ /* rows of cars */
+ for(const c of ROWS){if(c.r===2&&cur===8)continue;let a=1,dx=0;if(c.arr){if(cur<6)a=0;else if(cur===6){a=ST>=c.arr?sm((ST>c.arr?9:SE)*1.5):0;dx=(1-a)*-20}}if(a<=0)continue;
+  g.globalAlpha=a;const talk=cur===6&&ST>=3&&c.r&&(c.x|0)%3===0?sm((SE-(c.x+170)*.004)*2):0;at(c.x+dx,c.y,c.s,0,()=>carBack(c.c,cur!==6||ST<1,talk));post(c.x+dx+6.5*c.s,c.y,c.s,cur===6&&ST>=1?1:0,T);g.globalAlpha=1}
+ /* the marquee at the gate */
+ {const x=-300;rect('#2a2340',x-2,-12,4,40);rect('#6d1022',x-30,-34,60,26);rect('#fff7e2',x-27,-31,54,20);bulbs(x-29,-33,58,24,T);
+  poly('#b5162f',P([x-22,-46,x+18,-46,x+26,-41,x+18,-36,x-22,-36]));txt('DRIVE-IN',x-2,-41,6.4,'#fff7e2');
+  txt('TONIGHT',x,-27.5,3.6,'#b5162f',800);txt('ON CANADIAN',x,-22.5,6,'#17122e',800);txt('WINGS',x,-15.6,6,'#17122e',800);
+  rect('#3a3150',x-52,4,3,24);rect('#3a3150',x+40,4,3,24);rect('#4a3f66',x-52,2,95,2.4);
+  for(let k=0;k<4;k++){const q=wrap(T*6+k*38,-60,90);carSide(CARC[k+2],x+q,19+k%2*3,1.25,T*5+k,1)}}
+ /* ticket booth */
+ {const x=-205,lift=cur===1?sm(ST>=1?(ST>1?9:SE):0):1;rect('#d7c8a6',x-10,2,20,24);rect('#6d1022',x-13,-1,26,4);rect('#ffe7a0',x-7,6,14,8);ell('#2a2340',x,10,2.2,2.4);rect('#2a2340',x-3,12,6,2);
+  txt('TICKETS',x,1,3,'#fff7e2');rect('#2a2340',x+12,12,2,14);at(x+13,13,1,-lift*1.35,()=>{for(let k=0;k<7;k++)rect(k%2?'#fff7e2':'#b5162f',k*4,-.8,4,1.6)});
+  const cx2=cur===1&&ST>=2?mix(-226,-150,sm(SE*.45)):-226;carSide('#2f5d73',cx2,30,1.6,cx2*.4,1)}
+ /* concession stand */
+ {const x=172;rect('#efe0c0',x-24,-8,48,34);for(let k=0;k<8;k++)rect(k%2?'#fff7e2':'#b5162f',x-26+k*6.5,-12,6.5,5);rect('#2a2340',x-24,-7,48,1);
+  rect('#1d1838',x-20,-4,40,14);const MI=['1924','150,000','F-86'];MI.forEach((s,i)=>{const on=cur===5&&ST>i;rect(on?'#ffc247':'#3a3157',x-18,-2+i*4,6,3);txt(s,x+4,-.4+i*4,3,on?'#fff7e2':'#6b6290',700,'left');});
+  txt('SNACKS',x,-14.6,3.4,'#fff7e2');rect('#5a3a20',x-20,13,40,13);rect('#ffe7a0',x-18,14,16,10);
+  for(let i=0;i<9;i++){const q=(T*.9+R[i*7])%1;ell('#fff7e2',x-10+R[i*7+1]*6+sin(q*9)*1.5,22-q*8,.9,.9)}rect('#b5162f',x+2,15,14,9);txt('POP',x+9,19.5,3,'#fff7e2')}
+ /* inside a car at the front, looking at the screen */
+ {const x=420,ew=EP[chosen];rect('#2a2140',x-70,-70,140,130);const wg=g.createLinearGradient(0,-36,0,4);wg.addColorStop(0,'#0e0b26');wg.addColorStop(1,'#2a2350');
+  g.save();g.beginPath();g.moveTo(x-38,-36);g.lineTo(x+38,-36);g.lineTo(x+45,4);g.lineTo(x-45,4);g.closePath();g.fillStyle=wg;g.fill();g.clip();
+  for(let i=0;i<24;i++)ell('rgba(255,255,255,'+(.4+.4*sin(T*2+i))+')',x-38+R[i*11]*76,-35+R[i*11+1]*18,.3,.3);
+  rect('#2a2340',x-24,-31,48,29);film(x-22,-29,44,26.4,chosen,T-epT);g.globalAlpha=.08;poly('#fff6d8',[[x+44,-6],[x+22,-29],[x+22,-2.6]]);g.globalAlpha=1;
+  for(let i=-3;i<=3;i++)at(x+i*14,6,1,0,()=>carBack(CARC[(i+9)%8],1,0));g.restore();
+  poly('#1a1430',P([x-60,4,x+60,4,x+60,40,x-60,40]));rect('#2a2140',x-60,2,120,3);
+  g.strokeStyle='#0d0a1c';g.lineWidth=2.4;g.beginPath();g.arc(x-24,20,11,PI*1.05,PI*1.95);g.stroke();
+  rect('#0d0a1c',x-6,-36,12,3.5);rect('#3a3157',x-5,-35.4,10,2.3);
+  for(const hx of [-14,15]){ell('#08061a',x+hx,5,6.4,7.2);poly('#08061a',P([x+hx-13,30,x+hx-10,13,x+hx+10,13,x+hx+13,30]))}
+  rect('#b5162f',x+27,-4,7,8);for(let k=0;k<4;k++)ell('#fff7e2',x+28.4+k*1.5,-4.4+sin(T*3+k)*.4,1,1);
+  const sp=x-47;rect('#b9b3cc',sp-3,-14,6,7);g.globalAlpha=.8;for(let k=0;k<3;k++){const q=(T*.8+k/3)%1;g.strokeStyle='#ffc247';g.lineWidth=.4;g.beginPath();g.arc(sp+3,-10.5,2+q*6,-.7,.7);g.stroke()}g.globalAlpha=1;
+  rect('#2a2140',x-70,-70,140,34);rect('#2a2140',x-70,-36,30,40);rect('#2a2140',x+44,-36,30,40);rect('#3a3157',x-70,-38,140,2)}
+}
+function frame(ms){requestAnimationFrame(frame);T=ms/1000;const D=window.Deck;if(!D||D.i===undefined||D.i<0)return;
+ if(D.i!==cur){if(cur<0||RM)from=null;else{from={...cam};t0=T}cur=D.i;step=D.step;stT=enT[cur]=T}if(D.step!==step){step=D.step;stT=T}
+ const s=STOP[cur]||STOP[0];if(from){const p=clamp((T-t0)/1.6),e=sm(p),d=hypot(s.x-from.x,s.y-from.y),dip=min(.45,d/600);cam={x:mix(from.x,s.x,e),y:mix(from.y,s.y,e),r:mix(from.r,s.r,e),z:mix(from.z,s.z,e)*(1-dip*sin(PI*e))};if(p>=1)from=null}
+ else cam={x:s.x+(RM?0:sin(T*.3)*.7),y:s.y+(RM?0:cos(T*.23)*.5),r:s.r,z:s.z};
+ night+=((cur/(ids.length-1))-night)*.02;
+ g.setTransform(dpr,0,0,dpr,0,0);const sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,`rgb(${mix(52,10,night)|0},${mix(38,8,night)|0},${mix(104,34,night)|0})`);sk.addColorStop(.62,`rgb(${mix(214,46,night)|0},${mix(110,36,night)|0},${mix(92,86,night)|0})`);sk.addColorStop(1,'#241c3c');g.fillStyle=sk;g.fillRect(0,0,w,h);
+ for(let i=0;i<120;i++){g.globalAlpha=clamp(night*1.4-.1)*(.4+.5*sin(T*1.5+i));g.fillStyle='#fff';g.fillRect(R[i*2]*w,R[i*2+1]*h*.55,1.6,1.6)}g.globalAlpha=1;
+ const pl=(T*.02)%1.4-.2;if(pl>0&&pl<1){g.fillStyle=floor(T*2)%2?'#ff5a5a':'#fff';g.fillRect(pl*w,h*.08+pl*h*.04,3,3)}
+ const k=U*cam.z;g.save();g.translate(ox,oy);g.scale(k,k);g.rotate(-cam.r);g.translate(-cam.x,-cam.y);world(cam.x,cam.y,hypot(w,h)/k);g.restore()}
+requestAnimationFrame(frame);
+const nb=document.getElementById('nav');ids.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

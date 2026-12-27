@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.04 Review Game: Watch an on Canadian Wings Segment</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M130.04, watch an On Canadian Wings segment. At the lesson's prairie drive-in, each team drives its own car from the ticket booth up the lot to the front row: a right answer rolls the car forward one row and brightens its screen, a wrong one stalls the engine and rolls it back. With a load-the-right-reel challenge in the projection booth, match-up and rapid-fire rounds, all on the nine episodes of On Canadian Wings.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: the projectionist again, calling cars up to the front: quick, friendly, proud of the films.
+   IDEA: the drive-in lot from the lesson. Each team drives its own car from the ticket booth to the front row, one row per right answer. The closer the car gets, the brighter its screen glows; at the front row its episode plays. Every answer is a ticket you hand in.
+   PICTURE: two lanes of the night lot side by side, each with its own screen at the top showing an old film, speaker posts on both sides, row signs. A right answer: headlights flash and the car rolls up a row. A wrong one: the engine stalls in a puff of smoke and the car rolls back. Challenge: in the projection booth, load the reel that matches the clue.
+   COLOUR and TYPE: night indigo, marquee red, bulb amber, ticket cream. Barlow Condensed capitals for labels, Barlow for answers.
+   LAYOUT: question and ticket answers on the left, the two lanes on the right; on a phone the lanes sit between the question and the answers. */
+:root{--bg:#140f30;--card:#fff7e2;--txt:#17122e;--mute:#5d5470;--red:#b5162f;--amber:#ffc247;--edge:#17122e;--ind:#2b2350}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:7px solid var(--red)}
+.lab{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff7e2;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#8e0f24}.go:disabled{background:#d8cfbd;color:var(--mute)}
+.alt{border:2px solid var(--edge);padding:12px 22px;min-height:50px;background:var(--card)}.alt:hover{background:#f1e4c4}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(30px,4.2vw,48px)}#menu p{margin:.7em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:2px solid var(--edge);font:600 16px Barlow,sans-serif;background:var(--card)}
+.seg span::before{content:"";width:11px;height:11px;border:2px solid var(--edge)}
+.seg input:checked+span{background:#ffe7a6}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.4vw,4.3vh),38px)}
+#qb .who{margin:10px 0 0;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:6px;background:#e8dcc3;margin-top:12px}#tm b{display:block;height:100%;background:var(--red);transform-origin:left}
+#pass{margin-top:12px;border:2px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px;background:var(--card)}#pass:hover{background:#f1e4c4}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:7px}
+/* answers are admission tickets: a stub with the key number, a perforated edge, the answer */
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 70px;background:var(--card);font-size:clamp(17px,min(1.6vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:52px;display:grid;place-items:center;background:var(--red);color:#fff7e2;font:800 22px "Barlow Condensed",sans-serif;border-right:3px dashed var(--card)}
+.opt:hover:not(:disabled){background-color:#ffe7a6}
+.opt.ok{background-color:#d9ecc9;color:#244019}.opt.ok::before{background:#3f6e33}
+.opt.no{background-color:#f6d2cf}.opt.no::before{background:#5d5470}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 60px;background:var(--card)}
+#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:44px;display:grid;place-items:center;background:#d8cfbd;color:var(--mute);font:800 18px "Barlow Condensed",sans-serif;border-right:3px dashed var(--card)}
+#task .piece.in,#task .piece.up{background:#ffe7a6}#task .piece.in::before{background:var(--red);color:#fff7e2}
+#task .piece.run{outline:3px solid var(--amber);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff7e2;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8cfbd;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#3f6e33}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(38px,6vw,64px)}#end h2{font:700 15px "Barlow Condensed",sans-serif;margin:24px 0 10px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e8dcc3}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:12px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M130.04 · Review game</p>
+ <h1>Watch an on Canadian Wings Segment</h1>
+ <p>Your team drives its own car up the drive-in lot, from the ticket booth to the front row. Every answer is a ticket you hand in: a right one <b>rolls your car up a row</b> and your screen glows brighter; a wrong one stalls the engine and you roll back. Reach the front row and your episode plays. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start your engines</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Drive in again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'The early years',k:4,questions:[
+  ['The lights dim on "Canada\u2019s First Flight". At the end, Canada\u2019s first aircrews are on their way to\u2026',['War','The Moon','An air show'],'The shaky flights of flying machines sow the seeds for military aviation, and Canada\u2019s first aircrews go to war.',0,'ff1'],
+  ['On screen, three founders of the Aerial Experimental Association. Who are they?',['Alexander Graham Bell, J.A.D. McCurdy, Casey Baldwin','Billy Bishop, Billy Barker, Raymond Collishaw','Buzz Beurling, Johnnie Johnson, D.E. Hornell'],'Bell, McCurdy and Casey Baldwin were founding members of the Aerial Experimental Association.',0,'ff2'],
+  ['Their first aircraft rolls across the screen. What is it called?',['The Silver Dart','The Avro Arrow','The Tiger Moth'],'The Aerial Experimental Association first used the Silver Dart.',0,'ff3'],
+  ['How many people were members of the Canadian aviation corps?',['Three','Three hundred','Thirty thousand'],'The Canadian aviation corps had three people.',0,'ff4'],
+  ['"Aerial Warfare": which three Canadian aces become household names?',['Billy Bishop, Raymond Collishaw, Billy Barker','Ian Bazalgette, Andrew Mynarski, Johnny Fauquier','Alexander Graham Bell, J.A.D. McCurdy, Casey Baldwin'],'Majors Billy Bishop, Raymond Collishaw and Billy Barker.',0,'aw1'],
+  ['In the First World War, Canadian aircrews go into action against\u2026',['Zeppelins, seaplanes and U-boats','Sabre jets','Avro Arrows'],'They served in fighter squadrons at Dunkirk and fought German Zeppelins, seaplanes and U-boats.',0,'aw2'],
+  ['How many zeppelins were destroyed in WW1, and how many by Canadians?',['12, and 6 of them by Canadians','100, and 1 by Canadians','3, all by Canadians'],'12 zeppelins were destroyed, 6 of them by Canadians.',0,'aw3'],
+  ['Billy Bishop was one of the first Canadian aces. How many confirmed victories did he have?',['72','7','720'],'72 confirmed victories, and he was decorated with the Victoria Cross.',0,'aw4'],
+  ['The RCAF comes into being with little fanfare. When?',['April 1, 1924','July 1, 1867','April 1, 1968'],'The RCAF came into being on April 1, 1924.',0,'na1'],
+  ['Where was the largest pilot training camp?',['Borden, Ontario','Halifax, Nova Scotia','St-Hubert, Quebec'],'The largest pilot training camp was at Borden, Ontario.',0,'na2'],
+  ['In 1937 the RCAF got a very precise mandate. What was it?',['To defend Canadian airspace','To build jet fighters','To fly air shows'],'Its mandate was to defend Canadian airspace.',0,'na3'],
+  ['Between the wars, what jobs did military aviation do?',['Mapping, ice patrols and fighting forest fires','Only air shows','Combat over Korea'],'Cartography (mapping), medical evacuations, ice patrols, surveillance and fighting forest fires.',0,'na4']]},
+ {name:'The Second World War',k:4,questions:[
+  ['RCAF schools across Canada trained more than how many Commonwealth air and groundcrews?',['150,000','1,500','15 million'],'More than 150,000 Commonwealth air and groundcrews.',0,'ad1'],
+  ['At the start of WW2, what was Canada\u2019s role?',['A huge centre of pilot training for the Commonwealth','Building the Avro Arrow','Flying over Korea'],'Canada was an immense centre of pilot training for the Commonwealth nations.',0,'ad2'],
+  ['A row of training biplanes on the screen. Most pilots trained on the\u2026',['Tiger Moth','CF-18 Hornet','Vampire'],'Most of the pilots were trained on the Tiger Moth.',0,'ad3'],
+  ['How many U-boats did the RCAF sink?',['27','2','270'],'The RCAF sank twenty-seven U-boats.',0,'ad4'],
+  ['How many squadrons were first based in Halifax?',['Five','Fifty','One'],'Five squadrons were initially based in Halifax.',0,'ad5'],
+  ['Canadian squadrons see sustained combat in which battle?',['The Battle of Britain','The Gulf War','The Korean War'],'"The Aerodrome of Democracy": Canadian squadrons fight in the Battle of Britain.',0,'ad6'],
+  ['Who was the ace of Canadian aces in WW2?',['Buzz Beurling','Billy Bishop','Johnny Fauquier'],'F/L Buzz Beurling.',0,'sf1'],
+  ['Which Canadian squadron beat the most enemy aircraft in 1944?',['418 Sqn, with 103 victories','405 Sqn, with 12 victories','No. 6 Sqn, with 1 000 victories'],'418 Squadron, with 103 confirmed victories.',0,'sf2'],
+  ['Which famous bomber group is formed in "Bombs over Europe"?',['No. 6 Bomber Group','The Golden Hawks','The Blue Devils'],'The famous No. 6 Bomber Group.',0,'be1'],
+  ['Which two airmen each earned a Victoria Cross in "Bombs over Europe"?',['Ian Bazalgette and Andrew Mynarski','Buzz Beurling and Johnnie Johnson','Casey Baldwin and J.A.D. McCurdy'],'Squadron Leader Ian Bazalgette and Pilot Officer Andrew Mynarski.',0,'be2'],
+  ['What was the first Canadian bomber squadron?',['405 Sqn, formed April 1941','418 Sqn, formed 1944','No. 1 Sqn, formed 1907'],'405 Squadron was formed in April 1941.',0,'be3'],
+  ['Which bombers did Canadians use?',['Wellington, Halifax and Lancaster','Sabre, Vampire and Voodoo','Tiger Moth and Silver Dart'],'Wellington, Halifax, Lancaster, Liberator and Mosquito.',0,'be4']]},
+ {name:'Jets and today',k:4,questions:[
+  ['Four golden jets fly a loop on the screen. The Golden Hawks flew the\u2026',['F-86 Sabre','Tiger Moth','CF-18 Hornet'],'The Golden Hawks flew F-86 Sabres, the Spitfires of the jet age.',0,'gj1'],
+  ['In "Fast Times for the Golden Jets", Canadian aircrews are in combat over\u2026',['Korea','Dunkirk','Haiti'],'Canadian aircrews are again in combat, over Korea.',0,'gj2'],
+  ['In 1948, Canada acquired numerous aircraft. Which, and how many?',['85 Vampires','85 Avro Arrows','5 Sabres'],'Eighty-five Vampires.',0,'gj3'],
+  ['The first military aviation demonstration team was\u2026',['The Blue Devils: Vampires at St-Hubert','The Golden Hawks: Tiger Moths at Borden','No. 6 Group: Lancasters at Halifax'],'The Blue Devils flew Vampires at St-Hubert, Quebec.',0,'gj4'],
+  ['Canada built its own all-Canadian aircraft. Its name?',['CF-100 Canuck','Tiger Moth','Mustang'],'The CF-100 Canuck.',0,'gj5'],
+  ['A white delta jet streaks across the screen, then vanishes. What is it?',['The Avro Arrow','The Silver Dart','The Tiger Moth'],'The Avro Arrow: a supersonic fighter. The project was cancelled and all drawings and prototypes destroyed.',0,'tt1'],
+  ['After the Arrow was cancelled, which aircraft did Canada buy?',['F-101 Voodoo','Wellington','Silver Dart'],'Canada bought the F-101 Voodoo.',0,'tt2'],
+  ['What major event happened in 1968?',['The three branches were unified','The RCAF came into being','The first CF-18 arrived'],'The unification of the three branches of the Canadian Forces.',0,'tt3'],
+  ['"There Shall Be Wings": Canada\u2019s air force supports\u2026',['NATO and UN operations, and humanitarian relief','Only air shows at home','Only training at Borden'],'NATO and UN operations in the Balkans, the Middle East, Africa, Central America and Haiti, and humanitarian relief worldwide.',0,'sw1'],
+  ['When did the first CF-18 arrive in Canada?',['1981','1924','1948'],'The first CF-18 (CF-188 Hornet) arrived in 1981.',0,'sw2'],
+  ['How many Canadian CF-18s served in the Gulf War?',['24','2','240'],'Twenty-four CF-18s.',0,'sw3'],
+  ['In which year was the air command group formed?',['1975','1909','1937'],'The air command group was formed in 1975.',0,'sw4']]}
+];
+sections[0].task=()=>({q:'Roll the reels in order, earliest first.',order:['Shaky first flights of flying machines','Aces fight in the First World War','The RCAF comes into being: April 1, 1924','RCAF mandate: defend Canadian airspace (1937)'],why:'First flights, First World War aces, the RCAF in 1924, then its 1937 mandate.'});
+sections[1].task=()=>({q:'Set up the screening: put the steps in order.',order:['Arrange the room so all can see and hear','Introduce the episode','Show the complete episode','Answer questions about it'],why:'Room first, then introduce, show the whole episode, then the questions.'});
+sections[2].task=()=>({q:'Put these years in order, earliest first.',order:['1948: Canada acquires 85 Vampires','1968: the three branches are unified','1975: the air command group is formed','1981: the first CF-18 arrives'],why:'1948, 1968, 1975, 1981.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each episode to what happens in it.',pairs:[["Canada\u2019s First Flight",'Flying cadets dash around in biplanes'],['Aerial Warfare','Zeppelins, seaplanes and U-boats'],['The Birth of a National Air Force','The RCAF begins, April 1, 1924'],['The Aerodrome of Democracy','150,000 air and groundcrews trained'],['Bombs over Europe','No. 6 Bomber Group']],why:'Biplanes, then zeppelins, then 1924, then the training plan, then the bomber offensive.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['RCAF schools trained more than 150,000 Commonwealth air and groundcrews',true],['Most WW2 pilots trained on the CF-18',false],['The RCAF sank 27 U-boats',true],['Buzz Beurling was the ace of Canadian aces in WW2',true],['No. 6 Bomber Group flew Sabre jets',false],['Andrew Mynarski earned the Victoria Cross',true],['Canadian squadrons fought in the Battle of Britain',true],['405 Sqn was a fighter team of the jet age',false]],secs:25,why:'150,000 trained, mostly on Tiger Moths; 27 U-boats; Beurling the top ace; No. 6 Bomber Group; 405 Sqn was the first bomber squadron.'})}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each aircraft to its story.',pairs:[['Tiger Moth','Most WW2 pilots trained on it'],['F-86 Sabre','Flown by the Golden Hawks'],['Avro Arrow','Supersonic fighter, cancelled'],['Vampire','Flown by the Blue Devils'],['CF-18 Hornet','First arrived in 1981']],why:'Tiger Moth trainer, Sabres for the Golden Hawks, the Arrow cancelled, Blue Devils on Vampires, CF-18 in 1981.'})},
+ {type:'custom',make:()=>{let tm;return{q:'Projection booth: load the reel that matches each clue. Four reels in 25 seconds.',why:'Each episode has its own story: read the clue and find its reel.',answer:'Biplanes and first aircrews: First Flight. Zeppelins: Aerial Warfare. 1924: National Air Force. 150,000 trained: Aerodrome of Democracy. Beurling: Some of the Few. Bomber Group: Bombs over Europe. Golden Hawks: Golden Jets. Avro Arrow: Time of Transition. NATO and UN: There Shall Be Wings.',stop(){clearInterval(tm)},
+  mount(box,done){const CL=[["Canada\u2019s First","Flying cadets dash around in their biplanes"],['Aerial Warfare','Action against German Zeppelins'],['National Air Force','The RCAF comes into being, April 1, 1924'],['Aerodrome','More than 150,000 aircrews trained'],['Some of the Few','Buzz Beurling\u2019s wartime successes'],['Bombs over Europe','No. 6 Bomber Group is formed'],['Golden Jets','The Golden Hawks dazzle crowds'],['Transition','The Avro Arrow is cancelled'],['Shall Be Wings','NATO and UN operations worldwide']];
+   box.style.gridTemplateColumns='1fr 1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:700 19px "Barlow Condensed",sans-serif;color:#fff7e2';
+   const clue=document.createElement('div');clue.className='piece';clue.style.cssText='grid-column:1/-1;text-align:center;padding:12px 14px;font:700 clamp(18px,2.2vw,26px) "Barlow Condensed",sans-serif;background:#17122e;color:#ffc247';
+   let left=25,n=0,fin=0,cur=-1;const used=[];
+   const next=()=>{let k;do{k=floor(random()*CL.length)}while(used.includes(k));used.push(k);cur=k;clue.textContent='CLUE: '+CL[k][1]};
+   const head=()=>{t.textContent=n+' / 4 reels  \u00b7  '+left+'s'};
+   const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/4,msg)};
+   const bs=CL.map(([s],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.style.cssText='min-height:44px;padding:8px 8px 8px 40px;font-size:15px';b.dataset.n=i+1;b.textContent=s;
+    b.onclick=()=>{if(fin)return;if(i===cur){n++;reel.push(T);head();b.disabled=true;b.classList.add('in');if(n>=4)end(true,'four reels loaded');else next()}else end(false,'that clue was "'+CL[cur][0]+'"')};return b});
+   head();next();box.replaceChildren(t,clue,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const ROWL=['TICKETS','ROW 7','ROW 6','ROW 5','ROW 4','ROW 3','ROW 2','FRONT ROW'];const N=8,STEP=130;let T=0,lt=0;const fx=[],pos=[0,0],reel=[];
+TeamGame.init({sections,right:STEP,wrong:-50,taskPts:150,unit:n=>Math.round(n)+' pts',scoreName:'Rows',teamNames:['Red car','Teal car'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const CARC=['#7a2f3b','#2f5d73','#a38a4a','#4f6b45','#6c4f7d','#9a5a2e','#8a8f96'];
+function rr(c,x,y,ww,hh){g.fillStyle=c;g.fillRect(x,y,ww,hh)}
+function poly(c,p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill()}
+function ell(c,x,y,a,b){g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fillStyle=c;g.fill()}
+/* a car from behind, s = half width in px */
+function car(x,y,s,c,lit,head){g.save();g.translate(x,y);g.scale(s/5,s/5);
+ if(head){g.globalAlpha=.25;poly('#ffe9a8',[[-4,-3],[4,-3],[14,-40],[-14,-40]]);g.globalAlpha=1}
+ poly(c,[[-5,-4],[-4.6,-5.2],[4.6,-5.2],[5,-4],[5,0],[-5,0]]);poly(c,[[-3.6,-5.2],[-2.8,-8.2],[2.8,-8.2],[3.6,-5.2]]);poly('#1a1530',[[-3.1,-5.4],[-2.5,-7.8],[2.5,-7.8],[3.1,-5.4]]);
+ ell('#0b0818',-1.3,-6.2,.8,.9);ell('#0b0818',1.4,-6.3,.8,.9);rr('#151025',-4.6,-.3,2,1.3);rr('#151025',2.6,-.3,2,1.3);rr(lit?'#ff4b4b':'#7a1f2a',-4.6,-3.6,1.3,.8);rr(lit?'#ff4b4b':'#7a1f2a',3.3,-3.6,1.3,.8);g.restore()}
+/* a small film on each screen: the closer the car, the more it shows */
+function film(x0,y0,W,H,p,i,full){g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();const b=.4+.6*p;
+ const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,`rgba(${i?'90,170,225':'214,190,140'},${b})`);sk.addColorStop(1,`rgba(${i?'200,232,248':'245,230,195'},${b})`);g.fillStyle='#1d1838';g.fillRect(x0,y0,W,H);g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+ g.fillStyle=`rgba(${i?'90,130,60':'130,100,60'},${b})`;g.fillRect(x0,y0+H*.78,W,H*.22);
+ const n=1+floor(p*3)+(full?1:0);for(let k=0;k<n;k++){const px=x0+((T*W*.12+k*W*.33)%(W*1.3))-W*.15,py=y0+H*(.3+.12*k)+sin(T*3+k)*H*.04,s=W*.09;g.globalAlpha=b;g.fillStyle=i?'#1f2a3a':'#3a2816';
+  g.beginPath();g.moveTo(px+s,py);g.lineTo(px-s,py-s*.2);g.lineTo(px-s,py+s*.2);g.fill();g.fillRect(px-s*.3,py-s*.45,s*.3,s*.9);g.fillRect(px-s*1.05,py-s*.5,s*.2,s*.5)}
+ g.globalAlpha=1;for(let k=0;k<12;k++){g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x0+((k*53+floor(T*24)*17)%97)/97*W,y0+((k*31+floor(T*24)*7)%89)/89*H,1.5,1.5)}g.restore()}
+function lane(x0,y0,W,H,i,t,P,act,bad,age,full){const col=i?'#2f8f95':'#b5162f';g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+ const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#0e0a26');sk.addColorStop(.3,'#2b2350');sk.addColorStop(1,'#3b3157');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+ for(let k=0;k<18;k++){g.fillStyle=`rgba(255,255,255,${.3+.3*sin(T*2+k)})`;g.fillRect(x0+((k*37+i*11)%100)/100*W,y0+((k*23)%30)/100*H,1.5,1.5)}
+ /* screen at the top */const sw=W*.78,sh=sw*.52,sx=x0+(W-sw)/2,sy=y0+H*.05;rr('#2a2340',sx-4,sy-4,sw+8,sh+8);rr('#2a2340',sx+sw*.12,sy+sh,4,H*.06);rr('#2a2340',sx+sw*.86,sy+sh,4,H*.06);film(sx,sy,sw,sh,t/N,i,full);
+ /* the lot in perspective */const hy=sy+sh+H*.05,top=W*.5,bot=W*1.15,cx=x0+W/2;poly('#2b2244',[[cx-top/2,hy],[cx+top/2,hy],[cx+bot/2,y0+H],[cx-bot/2,y0+H]]);
+ const rowY=k=>{const q=1-k/(N-1);return hy+(y0+H-hy)*(.1+.66*(q*.75+q*q*.25))};const rowS=k=>{const y=rowY(k);return (top+(bot-top)*((y-hy)/(y0+H-hy)))/2};
+ /* parked cars beside the lane and row signs */
+ const ls=max(9,min(14,H*.03));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';
+ for(let k=N-1;k>=0;k--){const y=rowY(k),hw=rowS(k),s=hw*.13;for(const sd of [-1,1]){const px=cx+sd*hw*.78;car(px,y,s,CARC[(k*2+(sd>0?1:0)+i)%7],0,0);g.fillStyle='#8c86a3';g.fillRect(px-sd*s*1.6-1,y-s*1.3,2,s*1.3)}
+  const on=k<=floor(t+.001)&&k>0,lab=ROWL[k],tw=g.measureText(lab).width;const lx=cx-hw*.42-tw/2;g.fillStyle=on?col:'rgba(23,18,46,.85)';g.fillRect(lx-5,y-ls*1.9,tw+10,ls*1.3);g.fillStyle=on?'#fff7e2':'#a79fc0';g.textAlign='left';g.fillText(lab,lx,y-ls*1.25)}
+ /* the team's car */const yy=rowY(clamp(P,0,N-1)),hs=rowS(clamp(P,0,N-1))*.17,shake=bad?sin(age*40)*hs*.12*(1.6-age):0;
+ const okf=fx.filter(e=>e.team===i&&e.ok).pop(),flash=okf&&T-okf.t<1;car(cx+shake,yy,hs,col,1,flash&&floor((T-okf.t)*8)%2===0);
+ if(bad){for(let k=0;k<5;k++){const a=age*1.2+k*.2;g.globalAlpha=clamp(1-a/1.6)*.7;ell('#cfc8dc',cx+hs*.6+sin(k*2)*hs*.3,yy-hs*.2-a*hs*1.2,hs*.25*(1+a),hs*.2*(1+a))}g.globalAlpha=1;
+  const bz=max(15,H*.045);g.globalAlpha=min(1,(1.6-age)*2);g.font=`800 ${bz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const s2='STALLED',tw2=g.measureText(s2).width;g.fillStyle='#b5162f';g.fillRect(cx-tw2/2-10,yy-hs*2.4-bz*.7,tw2+20,bz*1.4);g.fillStyle='#fff7e2';g.fillText(s2,cx,yy-hs*2.4);g.globalAlpha=1}
+ if(full){const bz=max(15,H*.045);g.font=`800 ${bz}px "Barlow Condensed",sans-serif`;g.textAlign='center';const s2='NOW SHOWING',tw2=g.measureText(s2).width;g.fillStyle='#ffc247';g.fillRect(cx-tw2/2-10,sy+sh+H*.02,tw2+20,bz*1.4);g.fillStyle='#17122e';g.fillText(s2,cx,sy+sh+H*.02+bz*.7)}
+ /* reels loaded in the booth challenge */const rl=reel.filter(r=>T-r<1.2);for(const r of rl){const a=T-r;g.globalAlpha=1-a/1.2;g.strokeStyle='#ffc247';g.lineWidth=3;g.beginPath();g.arc(cx,sy+sh/2,sh*.2+a*sh*.4,0,TAU);g.stroke();g.globalAlpha=1}
+ g.restore();g.strokeStyle=act?col:'#17122e';g.lineWidth=act?4:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0f0b28');bg.addColorStop(1,'#2a2148');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(let k=0;k<60;k++){g.fillStyle=`rgba(255,255,255,${.25+.25*sin(T*1.3+k)})`;g.fillRect(((k*137)%1000)/1000*w,((k*71)%600)/1000*h,1.5,1.5)}
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.49;aw=w*.48;ay=h*.05;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const tgt=min(N-1,max(0,floor((t.score||0)/STEP+1e-6)));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.5));const act=n===2&&G.cur===i&&G.phase==='q';
+   const x0=ax+cw*i+4,y0=ay+4,W=cw-8,H=ah-8;lane(x0,y0,W,H,i,tgt,pos[i],act,bad,age,floor(tgt+.001)>=N-1);
+   const ls=max(11,min(16,H*.04));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';g.textAlign='left';const lab=(n===2?t.name:'Your car').toUpperCase()+(act?' \u00b7 YOUR TURN':''),r2=ROWL[floor(tgt+.001)];
+   const lw=g.measureText(lab).width;g.fillStyle=act?(i?'#2f8f95':'#b5162f'):'#17122e';g.fillRect(x0+6,y0+H-ls*3.4,lw+12,ls*1.4);g.fillStyle='#fff7e2';g.fillText(lab,x0+12,y0+H-ls*3.2);
+   const rw=g.measureText(r2).width;g.fillStyle='#fff7e2';g.fillRect(x0+6,y0+H-ls*1.8,rw+12,ls*1.4);g.fillStyle='#17122e';g.fillText(r2,x0+12,y0+H-ls*1.6)})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
