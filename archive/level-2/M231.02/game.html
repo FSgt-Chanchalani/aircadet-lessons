@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.02 Review Game: Describe the Production of Lift by an Aircraft Wing</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.02, describe the production of lift by an aircraft wing. Each team's chalk wing climbs a ladder of eight rungs up the chalkboard: right answers add lift, wrong ones stall the wing, with a which-wing-makes-more-lift challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a lively physics teacher: quick, curious, always drawing.
+   IDEA: the lesson's chalkboard. Each team's chalk wing climbs its own ladder of eight rungs; every question is more lift.
+   PICTURE: a slate-green board with chalk smudges, a chalk ladder, the team's wing with blue streamlines above and pink below, and a green lift arrow that grows. A right answer climbs a rung; a wrong one tips the wing into a STALL and it sinks. A which-wing-makes-more-lift challenge compares angle and speed.
+   COLOUR and TYPE: slate green, chalk white, yellow and blue team chalk, pink and green. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the boards on the right; on a phone the boards sit between them. */
+:root{--bg:#16281f;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M231.02 · Review game</p>
+ <h1>Describe the Production of Lift by an Aircraft Wing</h1>
+ <p>Your team's chalk wing climbs its own ladder up the board. Each question is more lift: a right answer <b>climbs a rung</b>; a wrong one stalls the wing. Eight rungs to the top. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Pick up the chalk</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Wipe the board</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#16281f',ORA='#ffe27a',TEAL='#8ad0ff',RED='#ff9ab0',YEL='#ffe27a',INK='#16281f';
+const sections=[
+ {name:'Air and Newton',k:3,questions:[
+  ['Moving air tends to keep moving. Which law?',['Newton\u2019s first law','Newton\u2019s second law','Newton\u2019s third law'],'First law: air in motion tends to remain in motion.',0,'n1'],
+  ['A force is needed to change air\u2019s motion. Which law?',['Newton\u2019s second law','Newton\u2019s first law','Bernoulli\u2019s principle'],'Second law: a force must be applied to change the air\u2019s motion.',0,'n2'],
+  ['The wing changes the air\u2019s motion and gets lift back. Which law?',['Newton\u2019s third law','Newton\u2019s first law','The venturi principle'],'Third law: an opposite and equal reaction.',0,'n3'],
+  ['Why does air\u2019s mass matter in aviation?',['It is enough to let an aircraft fly and control its flight','It makes air heavier than solids','It stops engines'],'Air\u2019s mass is less than most solids, but enough to fly on.',0,'n4'],
+  ['Air behaves like a fluid because it has…',['Pressure and speed','Colour and smell','Only temperature'],'Air has pressure and speed, like a fluid.',0,'n5']]},
+ {name:'Bernoulli',k:4,questions:[
+  ['As air speeds up, its pressure…',['Drops','Rises','Stays the same'],'An inverse relationship: speed up, pressure down.',0,'b1'],
+  ['As air slows down, its pressure…',['Rises','Drops','Stays the same'],'If speed decreases, pressure increases.',0,'b2'],
+  ['This part of Bernoulli\u2019s principle is often called…',['The venturi principle','The stall principle','Newton\u2019s fourth law'],'The speed/pressure part is often called the venturi principle.',0,'b3'],
+  ['A wing\u2019s shape is calculated to…',['Lower pressure above and raise it below','Raise pressure above','Stop the airflow'],'Decrease pressure above while increasing pressure below.',0,'b4'],
+  ['You blow over a strip of paper curved over a pencil. It…',['Rises toward the moving air','Is pushed down','Does nothing'],'The pressure over it drops; the still air below pushes it up.',0,'b5'],
+  ['You blow between two hanging balloons. They…',['Move toward each other','Move apart','Stay still'],'The moving air has lower pressure; still air pushes them in.',0,'b6'],
+  ['Why curve the paper before blowing over it?',['The curve enhances the effect','To make it heavier','So it falls'],'The curvature enhances the effect of the lowered pressure.',0,'b7']]},
+ {name:'Angle of attack',k:4,questions:[
+  ['Which surface of a wing curves outward (convex)?',['The top','The bottom','Neither'],'The top surface is curved outward.',0,'a1'],
+  ['The underside of a wing is often curved…',['Slightly inward (concave)','Sharply outward','Into a point'],'A slight inward, concave curve.',0,'a2'],
+  ['The angle of the underside meeting the moving air is the…',['Angle of attack','Angle of bank','Dihedral'],'That angle is the wing\u2019s angle of attack.',0,'a3'],
+  ['Raising the aircraft\u2019s nose makes the angle of attack…',['Increase','Decrease','Disappear'],'Raising the nose increases the angle of attack.',0,'a4'],
+  ['More angle of attack gives…',['More lift, up to a limit','Less lift always','No change'],'A direct relationship, until the wing stalls.',0,'a5'],
+  ['More speed gives…',['More lift','Less lift','No lift'],'A direct relationship between speed and lift.',0,'a6'],
+  ['When the angle gets too big, the wing…',['Stalls and stops producing lift','Makes the most lift','Turns into a rocket'],'Long before vertical, the wing stalls, often abruptly.',0,'a7'],
+  ['At a given speed, what decides how much lift a wing makes?',['The angle of attack','The colour','The weight of the pilot'],'At a given speed, the angle of attack determines the lift.',0,'a8'],
+  ['As angle of attack increases, pressure under the wing…',['Increases','Decreases','Stays the same'],'The pressure underneath increases.',0,'a9']]}
+];
+sections[1].task=()=>({q:'Put the paper airfoil steps in order.',order:['Tear the sheet in half','Curve one end over a pencil','Blow gently over it','Watch it rise'],why:'Tear, curve, blow, observe.'});
+sections[2].task=()=>({q:'Order the index-card airfoil build.',order:['Fold and tape the card','Punch two sets of holes','Fit the straw pieces','Slide onto the skewers','Turn on the fan'],why:'The steps from teaching point 5.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each law to what air does.',pairs:[['First law','Moving air keeps moving'],['Second law','A force changes its motion'],['Third law','Equal and opposite reaction']],why:'Air follows Newton\u2019s laws.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Faster air has lower pressure',true],['Slower air has lower pressure',false],['Balloons move apart when you blow between them',false],['The paper rises into the moving air',true],['The top of a wing is curved outward',true],['A wing never stalls',false]],secs:25,why:'Bernoulli\u2019s principle and the wing.'})}];
+/* real-time challenge: which wing makes more lift? */
+const PAIRS=[['Same speed, nose a little up','Same speed, nose level',0],['Faster, same angle','Slower, same angle',0],['Small angle of attack','Bigger angle of attack, not stalled',1],['Slow, level','Fast, level',1],['Angle pushed past the stall','A normal climbing angle',1]];
+sections[2].rounds=[];sections[2].rounds.push({type:'custom',make:()=>{const set=PAIRS.slice().sort(()=>random()-.5).slice(0,4);let at=0,ok=0;return{q:'More lift? Tap the wing that makes more lift. Four in a row.',why:'More angle or more speed gives more lift, until the wing stalls.',answer:set.map(p=>p[p[2]]).join(' · '),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const show=()=>{const p=set[at];const h=document.createElement('p');h.style.cssText='grid-column:1/-1;margin:0;font:800 20px Barlow Condensed,sans-serif';h.textContent='Wing '+(at+1)+' of 4';const bs=[0,1].map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p[i];b.onclick=()=>{if(i===p[2])ok++;at++;if(at>=set.length)done(ok===set.length,ok/set.length,ok+' of '+set.length+' right');else show()};return b});box.replaceChildren(h,...bs)};show()}}}});
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' rungs',scoreName:'Lift',teamNames:['Yellow chalk','Blue chalk'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const SMUDGE=Array.from({length:24},()=>[random(),random(),random()]);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#16281f';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.6):tgt)-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#8ad0ff':'#ffe27a',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#1f3a2e';g.fillRect(x0,y0,W,H);
+   for(const s of SMUDGE){g.globalAlpha=.06+s[2]*.05;g.fillStyle='#cfe0d4';g.beginPath();g.ellipse(x0+s[0]*W,y0+s[1]*H,W*.08,H*.03,s[0]*3,0,TAU);g.fill()}g.globalAlpha=1;
+   /* a chalk ladder of eight rungs up the board */const lx=x0+W*.86,top=y0+H*.3,bot=y0+H*.86,ry=k=>mix(bot,top,k/N);g.strokeStyle='rgba(238,242,234,.7)';g.lineWidth=2;g.beginPath();g.moveTo(lx-W*.05,bot);g.lineTo(lx-W*.05,top);g.moveTo(lx+W*.05,bot);g.lineTo(lx+W*.05,top);g.stroke();
+   for(let k=1;k<=N;k++){g.strokeStyle=k<=floor(P+.02)?col:'rgba(238,242,234,.35)';g.lineWidth=k<=floor(P+.02)?3:1.5;g.beginPath();g.moveTo(lx-W*.05,ry(k));g.lineTo(lx+W*.05,ry(k));g.stroke()}
+   /* the team's chalk wing rides up with the score, streamlines flowing past */const wy=ry(P),wx=x0+W*.42,L=min(W*.5,H*.9),ang=bad?.45:.12;
+   g.save();g.translate(wx,wy);g.rotate(-ang);g.strokeStyle='#eef2ea';g.lineWidth=2.5;g.lineJoin='round';g.beginPath();for(let q=0;q<=24;q++){const s=q/24,xx=(s-.5)*L,th=.11*L*(1-s)*Math.sqrt(s)*2.2;q?g.lineTo(xx,-th):g.moveTo(xx,-th)}for(let q=24;q>=0;q--){const s=q/24;g.lineTo((s-.5)*L,.02*L*sin(PI*s))}g.stroke();g.restore();
+   for(let q=0;q<5;q++){const up=q<3,off=(q-2.5)*H*.07,k=((T*(up?.7:.4)+q*.21)%1),x=x0+W*.04+k*W*.72;g.strokeStyle=up?'rgba(138,208,255,.6)':'rgba(255,154,176,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(x0+W*.04,wy+off);g.lineTo(x0+W*.76,wy+off+(bad&&up?sin(T*20+q)*6:0));g.stroke();g.fillStyle=up?'#8ad0ff':'#ff9ab0';g.beginPath();g.arc(x,wy+off,2.5,0,TAU);g.fill()}
+   /* the lift arrow grows with the climb */const la=H*(.08+.2*P/N)*(bad?.3:1);g.strokeStyle='#a8f0a0';g.lineWidth=3;g.beginPath();g.moveTo(wx,wy-L*.08);g.lineTo(wx,wy-L*.08-la);g.stroke();g.beginPath();g.moveTo(wx-6,wy-L*.08-la+8);g.lineTo(wx,wy-L*.08-la);g.lineTo(wx+6,wy-L*.08-la+8);g.stroke();
+   const say=(s,c)=>{const fz=max(15,H*.12);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x0+W*.42,y0+H*.86)};
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);say('STALL!','#ff9ab0');g.globalAlpha=1}if(full)say('TOP OF THE BOARD','#ffe27a');
+   g.restore();g.strokeStyle=act?col:'rgba(0,0,0,.4)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your wing').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' RUNGS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#16281f';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle=act?'#16281f':'#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#16281f';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle=col;g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

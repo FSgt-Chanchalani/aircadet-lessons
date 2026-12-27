@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M231.02 Review Game: Describe the Production of Lift by an Aircraft Wing</title>
-<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.02, describe the production of lift by an aircraft wing. Each team's chalk wing climbs a ladder of eight rungs up the chalkboard: right answers add lift, wrong ones stall the wing, with a which-wing-makes-more-lift challenge.">
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.02, describe the production of lift by an aircraft wing. The squadron classroom: each team explains how a wing makes lift; every right answer adds the next idea to the board and ticks the next point on the whiteboard.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a lively physics teacher: quick, curious, always drawing.
-   IDEA: the lesson's chalkboard. Each team's chalk wing climbs its own ladder of eight rungs; every question is more lift.
-   PICTURE: a slate-green board with chalk smudges, a chalk ladder, the team's wing with blue streamlines above and pink below, and a green lift arrow that grows. A right answer climbs a rung; a wrong one tips the wing into a STALL and it sinks. A which-wing-makes-more-lift challenge compares angle and speed.
-   COLOUR and TYPE: slate green, chalk white, yellow and blue team chalk, pink and green. Barlow Condensed for labels, Barlow for questions.
-   LAYOUT: question and answers on the left, the boards on the right; on a phone the boards sit between them. */
-:root{--bg:#16281f;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+/* VOICE: an experienced instructor coaching senior cadets.
+   IDEA: the lesson's squadron classroom. Each team explains how a wing makes lift: every right answer adds the next idea to the board and ticks the next point on the whiteboard.
+   PICTURE: each team's classroom with the whiteboard, the cadet instructor pointing, cadets seen from behind at their desks raising hands, a card of ticks. A wrong answer is the wrong method: the class drifts off.
+   COLOUR and TYPE: classroom cream, whiteboard white, marker blue, red and green, uniform blue. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the classrooms on the right; on a phone they sit between them. */
+:root{--bg:#e8e2d4;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
 *{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%}
@@ -68,10 +68,10 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
 <form id="menu" class="full"><div class="box">
  <p class="lab">EO M231.02 · Review game</p>
  <h1>Describe the Production of Lift by an Aircraft Wing</h1>
- <p>Your team's chalk wing climbs its own ladder up the board. Each question is more lift: a right answer <b>climbs a rung</b>; a wrong one stalls the wing. Eight rungs to the top. Stuck? Pass to the other team.</p>
+ <p>Your team explains how a wing makes lift. A right answer <b>adds the next idea to the board</b>; a wrong one and the class drifts off. Tick all eight. Stuck? Pass to the other team.</p>
  <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
  <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
- <button class="go" id="start" type="submit">Pick up the chalk</button>
+ <button class="go" id="start" type="submit">Start the lesson</button>
  <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
  <small>Powered by FSgt Chanchalani</small>
 </div></form>
@@ -81,14 +81,16 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
  <div id="opts"></div><div id="task"></div>
 </main>
 <div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
-<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Wipe the board</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New class</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
 let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const NAVY='#16281f',ORA='#ffe27a',TEAL='#8ad0ff',RED='#ff9ab0',YEL='#ffe27a',INK='#16281f';
+const NAVY='#14161c',ORA='#d42a20',TEAL='#1f6fb5',INK='#14161c';
+const PAIRS=[['Same speed, nose a little up','Same speed, nose level',0],['Faster, same angle','Slower, same angle',0],['Small angle of attack','Bigger angle of attack, not stalled',1],['Slow, level','Fast, level',1],['Angle pushed past the stall','A normal climbing angle',1]];
+const show=()=>{const p=set[at];const h=document.createElement('p');h.style.cssText='grid-column:1/-1;margin:0;font:800 20px Barlow Condensed,sans-serif';h.textContent='Wing '+(at+1)+' of 4';const bs=[0,1].map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p[i];b.onclick=()=>{if(i===p[2])ok++;at++;if(at>=set.length)done(ok===set.length,ok/set.length,ok+' of '+set.length+' right');else show()};return b});box.replaceChildren(h,...bs)};
 const sections=[
  {name:'Air and Newton',k:3,questions:[
   ['Moving air tends to keep moving. Which law?',['Newton\u2019s first law','Newton\u2019s second law','Newton\u2019s third law'],'First law: air in motion tends to remain in motion.',0,'n1'],
@@ -119,37 +121,103 @@ sections[1].task=()=>({q:'Put the paper airfoil steps in order.',order:['Tear th
 sections[2].task=()=>({q:'Order the index-card airfoil build.',order:['Fold and tape the card','Punch two sets of holes','Fit the straw pieces','Slide onto the skewers','Turn on the fan'],why:'The steps from teaching point 5.'});
 sections[0].rounds=[{type:'match',make:()=>({q:'Match each law to what air does.',pairs:[['First law','Moving air keeps moving'],['Second law','A force changes its motion'],['Third law','Equal and opposite reaction']],why:'Air follows Newton\u2019s laws.'})}];
 sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Faster air has lower pressure',true],['Slower air has lower pressure',false],['Balloons move apart when you blow between them',false],['The paper rises into the moving air',true],['The top of a wing is curved outward',true],['A wing never stalls',false]],secs:25,why:'Bernoulli\u2019s principle and the wing.'})}];
-/* real-time challenge: which wing makes more lift? */
-const PAIRS=[['Same speed, nose a little up','Same speed, nose level',0],['Faster, same angle','Slower, same angle',0],['Small angle of attack','Bigger angle of attack, not stalled',1],['Slow, level','Fast, level',1],['Angle pushed past the stall','A normal climbing angle',1]];
 sections[2].rounds=[];sections[2].rounds.push({type:'custom',make:()=>{const set=PAIRS.slice().sort(()=>random()-.5).slice(0,4);let at=0,ok=0;return{q:'More lift? Tap the wing that makes more lift. Four in a row.',why:'More angle or more speed gives more lift, until the wing stalls.',answer:set.map(p=>p[p[2]]).join(' · '),stop(){},
  mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const show=()=>{const p=set[at];const h=document.createElement('p');h.style.cssText='grid-column:1/-1;margin:0;font:800 20px Barlow Condensed,sans-serif';h.textContent='Wing '+(at+1)+' of 4';const bs=[0,1].map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p[i];b.onclick=()=>{if(i===p[2])ok++;at++;if(at>=set.length)done(ok===set.length,ok/set.length,ok+' of '+set.length+' right');else show()};return b});box.replaceChildren(h,...bs)};show()}}}});
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' rungs',scoreName:'Lift',teamNames:['Yellow chalk','Blue chalk'],
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' methods',scoreName:'Methods',teamNames:["Red team", "Blue team"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
-const SMUDGE=Array.from({length:24},()=>[random(),random(),random()]);
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
- g.fillStyle='#16281f';g.fillRect(0,0,w,h);
- const G=TeamGame;
- if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
+const W={T:0,SE:99};const sm=v=>{v=clamp(v);return v*v*(3-2*v)};const GRN2='#2fbf4f';
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
+const DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
+function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
+ BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
+ /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
+ /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
+ if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
+ /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
+ if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
+ /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
+function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
+function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
+function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const CK=["FLUID", "NEWTON", "MASS", "BERNOULLI", "SHAPE", "ANGLE", "MORE LIFT", "STALL"];const BOARD="LIFT";
+function bay(PN,bad,done,age){/* the team's classroom: each right answer brings one more cadet into the lesson */const n=floor(PN+.001);
+ room('day',{bulletin:false,board(){btxt(BOARD,24,-10,3,MK[0]);for(let i=0;i<8;i++){const x=11+i*3.8,y=-2;BX(null,x-1.4,y-1.4,2.8,2.8,.25);if(i<n)tickB(x,y)}}});
+ teacher(4,.72,{mouth:bad?'o':done?'grin':'talk',R:[9,-24]});
+ const P8=[[16,0],[26,1],[36,0],[46,1],[11,0],[21,1],[31,0],[41,1]];P8.forEach(([x,r],i)=>{const on=i<n,y=r?44:44;back(x-(r?0:0),i<4?40:47,.82,{hair:CHR[i%5],skin:CSK[(i+2)%5],long:i%2===1,hand:on&&((floor(W.T*.7)+i)%3===0)?(i%2?1:-1):0})});BX('#b48a5a',-60,44.4,180,2.4,.4);
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('z',30+k*2,30-q*6,2+k*.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,24+sin(W.T*3+k),1.4)}
+function bgHall(){}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);room('day',{});g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
   let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
   const n=G.teams.length,rh=ah/n;
-  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.6):tgt)-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#8ad0ff':'#ffe27a',full=floor(tgt+.001)>=N;
-   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#1f3a2e';g.fillRect(x0,y0,W,H);
-   for(const s of SMUDGE){g.globalAlpha=.06+s[2]*.05;g.fillStyle='#cfe0d4';g.beginPath();g.ellipse(x0+s[0]*W,y0+s[1]*H,W*.08,H*.03,s[0]*3,0,TAU);g.fill()}g.globalAlpha=1;
-   /* a chalk ladder of eight rungs up the board */const lx=x0+W*.86,top=y0+H*.3,bot=y0+H*.86,ry=k=>mix(bot,top,k/N);g.strokeStyle='rgba(238,242,234,.7)';g.lineWidth=2;g.beginPath();g.moveTo(lx-W*.05,bot);g.lineTo(lx-W*.05,top);g.moveTo(lx+W*.05,bot);g.lineTo(lx+W*.05,top);g.stroke();
-   for(let k=1;k<=N;k++){g.strokeStyle=k<=floor(P+.02)?col:'rgba(238,242,234,.35)';g.lineWidth=k<=floor(P+.02)?3:1.5;g.beginPath();g.moveTo(lx-W*.05,ry(k));g.lineTo(lx+W*.05,ry(k));g.stroke()}
-   /* the team's chalk wing rides up with the score, streamlines flowing past */const wy=ry(P),wx=x0+W*.42,L=min(W*.5,H*.9),ang=bad?.45:.12;
-   g.save();g.translate(wx,wy);g.rotate(-ang);g.strokeStyle='#eef2ea';g.lineWidth=2.5;g.lineJoin='round';g.beginPath();for(let q=0;q<=24;q++){const s=q/24,xx=(s-.5)*L,th=.11*L*(1-s)*Math.sqrt(s)*2.2;q?g.lineTo(xx,-th):g.moveTo(xx,-th)}for(let q=24;q>=0;q--){const s=q/24;g.lineTo((s-.5)*L,.02*L*sin(PI*s))}g.stroke();g.restore();
-   for(let q=0;q<5;q++){const up=q<3,off=(q-2.5)*H*.07,k=((T*(up?.7:.4)+q*.21)%1),x=x0+W*.04+k*W*.72;g.strokeStyle=up?'rgba(138,208,255,.6)':'rgba(255,154,176,.6)';g.lineWidth=1.5;g.beginPath();g.moveTo(x0+W*.04,wy+off);g.lineTo(x0+W*.76,wy+off+(bad&&up?sin(T*20+q)*6:0));g.stroke();g.fillStyle=up?'#8ad0ff':'#ff9ab0';g.beginPath();g.arc(x,wy+off,2.5,0,TAU);g.fill()}
-   /* the lift arrow grows with the climb */const la=H*(.08+.2*P/N)*(bad?.3:1);g.strokeStyle='#a8f0a0';g.lineWidth=3;g.beginPath();g.moveTo(wx,wy-L*.08);g.lineTo(wx,wy-L*.08-la);g.stroke();g.beginPath();g.moveTo(wx-6,wy-L*.08-la+8);g.lineTo(wx,wy-L*.08-la);g.lineTo(wx+6,wy-L*.08-la+8);g.stroke();
-   const say=(s,c)=>{const fz=max(15,H*.12);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x0+W*.42,y0+H*.86)};
-   if(bad){g.globalAlpha=min(1,(1.6-age)*2);say('STALL!','#ff9ab0');g.globalAlpha=1}if(full)say('TOP OF THE BOARD','#ffe27a');
-   g.restore();g.strokeStyle=act?col:'rgba(0,0,0,.4)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
-   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your wing').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' RUNGS';
-   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#16281f';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle=act?'#16281f':'#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
-   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#16281f';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle=col;g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+  G.teams.forEach((t,i)=>{const sc2=t.score||0,tgt=min(N,max(0,sc2/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',Pp=pos[i],f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6,done=floor(tgt+.001)>=N,col=i===0?RED:BLU;
+   const x0=ax+6,y0=ay+rh*i+6,Wd=aw-12,Hd=rh-12;g.save();g.beginPath();g.roundRect(x0,y0,Wd,Hd,10);g.clip();
+   g.fillStyle='#1d2026';g.fillRect(x0,y0,Wd,Hd);
+   const cw=Wd*.64,u=min(cw/52,Hd/56);g.save();g.beginPath();g.rect(x0,y0,cw,Hd);g.clip();g.translate(x0+cw/2,y0+Hd/2);g.scale(u,u);g.translate(-24,-14);bay(Pp,bad,done,age);g.restore();
+   /* the checklist on the team's kneeboard */const kx=x0+cw+Wd*.02,kw=Wd*.32,ky=y0+Hd*.16,kh=Hd*.8;g.fillStyle='#f5f1e6';g.beginPath();g.roundRect(kx,ky,kw,kh,6);g.fill();g.fillStyle='#8d97a3';g.fillRect(kx+kw/2-14,ky-5,28,9);
+   const lh=kh/(N+.6),fs2=max(9,min(15,lh*.52));g.font=`700 ${fs2}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
+   for(let k=0;k<N;k++){const yy=ky+lh*(k+.8),on=k<floor(Pp+.001);g.strokeStyle=on?GRN2:'#8a8070';g.lineWidth=1.6;g.beginPath();g.arc(kx+12,yy,fs2*.45,0,TAU);g.stroke();if(on){g.beginPath();g.moveTo(kx+12-fs2*.25,yy);g.lineTo(kx+12-fs2*.05,yy+fs2*.22);g.lineTo(kx+12+fs2*.3,yy-fs2*.25);g.stroke()}g.fillStyle=on?'#1f6b2f':'#5a5448';g.fillText(CK[k],kx+12+fs2*.9,yy)}
+   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="WRONG METHOD";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
+   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="WINGS LIFT";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
+   g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' METHODS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
