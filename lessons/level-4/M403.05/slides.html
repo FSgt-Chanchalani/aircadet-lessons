@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.05, participate in a mentoring relationship. A pottery studio: on a spinning wheel, a mentor's hands and a cadet's hands shape one pot together, step by step through a formal mentoring session (getting acquainted, setting goals, meeting goals and expectations, concluding), with the feedback ground rules as tools on the shelf and a glazed pot at the end.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron classroom: an officer and a cadet sit across a table for a mentoring session; purpose, process and payoff, four steps, feedback ground rules, then role-play.
-   PICTURE: the inked classroom with a whiteboard and a table, inked cartoon cadets and an officer in conversation, speech bubbles.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the room right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: an experienced officer speaking to senior cadets.
+   IDEA: mentoring at the gliding field: an officer and a cadet walk and talk along the field for informal coaching, and sit across a picnic table for a formal session through the four steps.
+   PICTURE: an inked gliding field with a glider and windsock, a mentor in officer uniform and a cadet, a picnic table, four signposts for the steps, green dots for the six feedback tools.
+   COLOUR and TYPE: field green, sky blue, officer navy, cadet blue. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the field right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -112,7 +112,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M403.05: the squadron classroom ================= */
+/* ================= EO M403.05: mentoring at the gliding field ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -154,48 +154,117 @@ function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.
 function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
 function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
 function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
-const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
-function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
- BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
- /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
- if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
- /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
- if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
- /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
 function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
 function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
 /* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
 function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
-function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
-function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
-function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
-function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
-function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
-function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
-function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
-const DECK={"title": {"h": "", "l": ["SHAPING A CADET'S LEADERSHIP\u2026"], "qc": false, "s": 0}, "why": {"h": "BOTH OF YOU TAKE PART", "l": ["MENTORING GROWS LEADERSHIP\u2026", "CONSTRUCTIVE FEEDBACK"], "qc": false, "s": 0}, "rel": {"h": "THE RELATIONSHIP", "l": ["TWO PEOPLE, FOCUSED ON\u2026", "PURPOSE: SHARE EXPERIENCE SO\u2026", "INDEPENDENT, INSPIRED"], "qc": false, "s": 3}, "brings": {"h": "WHAT EACH ONE BRINGS", "l": ["BOTH CHOOSE THE MATCH", "OPEN TO NEW THINGS. TAKES\u2026", "FEEDBACK BOTH WAYS", "LEARN FROM THE MENTOR'S\u2026"], "qc": false, "s": 4}, "q1": {"h": "", "l": ["BASIC BENEFIT FOR THE CADET\u2026", "THE FOUNDATIONS OF\u2026", "SOME MENTORING\u2026"], "qc": true, "s": 0}, "fi": {"h": "FORMAL OR INFORMAL", "l": ["FORMAL", "INFORMAL"], "qc": false, "s": 2}, "ps": {"h": "THE THREE PS", "l": ["MENTORING IS ABOUT RESULTS", "PEOPLE, PERFORMANCE AND\u2026"], "qc": false, "s": 0}, "steps": {"h": "FROM START TO FINISH", "l": ["1. GET ACQUAINTED", "2. SET GOALS", "3. MEET GOALS AND\u2026", "4. CONCLUDE"], "qc": false, "s": 4}, "q2": {"h": "", "l": ["THE THREE PS OF\u2026", "A MENTOR'S MOST IMPORTANT\u2026", "THE FOUR STEPS?GET\u2026"], "qc": true, "s": 0}, "trust": {"h": "TRUST HOLDS IT TOGETHER", "l": ["KEEP IT PROFESSIONAL", "KEEP IT CONFIDENTIAL", "USE THE FEEDBACK GROUND RULES"], "qc": false, "s": 3}, "rules": {"h": "SIX TOOLS", "l": ["FOCUS ON WHAT YOU OBSERVED", "FOCUS ON BEHAVIOUR", "KEEP IT NEUTRAL", "USE IT TO INFORM", "MAKE IT SUPPORTIVE", "KEEP IT SIMPLE"], "qc": false, "s": 6}, "demo": {"h": "INSTRUCTOR AND ONE CADET", "l": ["SIT ACROSS. INTRODUCE\u2026", "SET GOALS, IF NOT SET YET", "REVIEW: \"HOW ARE THINGS\u2026", "PLAN: OLD GOALS OR NEW.\u2026"], "qc": false, "s": 4}, "q3": {"h": "", "l": ["HOW DOES A MENTOR BUILD\u2026", "DID THE SESSION GO WELL?\u2026", "HOW DID THE MENTOR LISTEN\u2026"], "qc": true, "s": 0}, "role": {"h": "YOUR TURN", "l": ["SCENARIO 1, SCENARIO 2", "MENTOR RUNS ALL FOUR STEPS", "AFTER ABOUT 10 MINUTES, SWAP\u2026"], "qc": false, "s": 3}, "end": {"h": "", "l": ["MENTORING GROWS LEADERSHIP\u2026", "A FORMAL SESSION: ACQUAINT\u2026", "TRUST COMES FROM BEING\u2026"], "qc": false, "s": 0}};
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- the leadership field at the training centre: a river crossing, planks and barrels, trails, tents and a campfire ---- */
+function river(x0=24,x1=36,y=40.4){P('#4a9ad0',[[x0,y-.2],[x1,y-.2],[x1+2,y+8],[x0-2,y+8]],.35);for(let k=0;k<5;k++){const xx=x0+((T*1.2+k*3)%(x1-x0));L('rgba(255,255,255,.6)',.25,xx,y+2+k,xx+1.6,y+2+k)}}
+function plank(x,y,len=10,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#c9a06a',-len/2,-.6,len,1.2,.35);for(let k=1;k<3;k++)L('rgba(90,60,30,.4)',.15,-len/2+k*len/3,-.6,-len/2+k*len/3,.6);g.restore()}
+function barrel(x,y=40.4){BX('#5f6873',x-1.6,y-4,3.2,4,.35);L('#3a4048',.3,x-1.6,y-2.6,x+1.6,y-2.6);L('#3a4048',.3,x-1.6,y-1.2,x+1.6,y-1.2)}
+function card(x,y,lines,c='#fff'){RR(c,x-6,y-4,12,8,.6,.4);lines.forEach((t,i)=>txt(t,x,y-2+i*2,1.15,'#14161c'))}
+function team(xs,o={}){xs.forEach((x,i)=>cad(x,40.4,o.s||.4,{mouth:o.mouth||'smile',look:o.look||[0,0],skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,ph:i,walk:o.walk?T*4:undefined,R:o.R&&i===0?o.R:undefined}))}
+function leader(x,o={}){cad(x,40.4,o.s||.44,{mouth:o.mouth||'talk',look:o.look||[1,0],skin:CSK[2],hair:CHR[1],ph:9,R:o.R});BX('#d42a20',x-1.8*((o.s||.44)/.44),40.4-(o.s||.44)*24,3.6*((o.s||.44)/.44),.9,0)}
+function step(x,y,n,on,lab){O(on?'#ffcf24':'#c9ced4',x,y,1.6,.35);txt(String(n),x,y+.1,1.4,'#14161c');if(lab&&on)pill(lab,x,y-3,'#14161c','#fff',1.2)}
+function bigTent(x,s=1,up=1){g.save();g.translate(x,40.4);g.scale(s,s*up);P('#3f7a4a',[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);g.restore();L(DARK,.3,x,40.4-7*s*up,x,40.4-8.4*s*up)}
+function sketch(x,y,f){RR('#fff',x-6,y-4.4,12,8.8,.6,.4);g.save();g.beginPath();g.rect(x-6,y-4.4,12,8.8);g.clip();f(x,y);g.restore()}
+function mountain(cx,base,w,h,c='#8a9aa8'){P(c,[[cx-w/2,base],[cx-w*.1,base-h],[cx+w*.05,base-h*.92],[cx+w/2,base]],.45);P('#f4f6f8',[[cx-w*.18,base-h*.72],[cx-w*.1,base-h],[cx+w*.05,base-h*.92],[cx+w*.12,base-h*.74],[cx,base-h*.8]],.3)}
+function trailPts(){return [[14,40],[34,37],[18,33.4],[36,29.6],[22,25.8],[30,21.6]]}
+function trail(lit){const P2=trailPts();g.strokeStyle='#d8c48a';g.lineWidth=1.4;g.beginPath();P2.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([.8,.6]);g.strokeStyle='#8a6a3a';g.lineWidth=.3;g.beginPath();P2.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([])}
+function flagAt(x,y,c,lab){L(DARK,.4,x,y,x,y-5);P(c,[[x,y-5],[x+3.4,y-4.2],[x,y-3.4]],.25);if(lab)txt(lab,x+1.4,y-4.2,1.1,'#fff')}
+function hiker(x,y,s=.3,o={}){cad(x,y,s,{mouth:o.mouth||'smile',look:o.look||[1,0],skin:CSK[o.sk??2],hair:CHR[o.h??1],long:o.long,ph:o.ph||0,walk:o.walk?T*4:undefined});BX('#c8302a',x-1.6*s/.3,y-s*26,3.2*s/.3,4*s/.3*.8,.2)}
+const DECK={"title": {"h": "Participate in a Mentoring Relationship", "k": "EO M403.05", "t": "Participate in a Mentoring Relationship EO M403.05 SHAPING A CADET'S\u2026", "l": ["SHAPING A CADET'S\u2026"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Both of you take part", "k": "Why it matters", "t": "Both of you take part Why it matters MENTORING GROWS\u2026 CONSTRUCTIVE FEEDBACK", "l": ["MENTORING GROWS\u2026", "CONSTRUCTIVE FEEDBACK"], "qc": false, "s": 0, "i": 1}, "rel": {"h": "The relationship", "k": "Part 1 \u00b7 Review", "t": "The relationship Part 1 \u00b7 Review TWO PEOPLE, FOCUSED ON\u2026 CONFIDENCE INDEPENDENT, INSPIRED", "l": ["TWO PEOPLE, FOCUSED ON\u2026", "CONFIDENCE", "INDEPENDENT, INSPIRED"], "qc": false, "s": 3, "i": 2}, "brings": {"h": "What each one brings", "k": "Part 1 \u00b7 What each one brings", "t": "What each one brings Part 1 \u00b7 What each one brings BOTH CHOOSE THE MATCH OPEN TO NEW THINGS. TAKES\u2026 FEEDBACK BOTH WAYS LEARN FROM THE MENTOR'S\u2026", "l": ["BOTH CHOOSE THE MATCH", "OPEN TO NEW THINGS. TAKES\u2026", "FEEDBACK BOTH WAYS", "LEARN FROM THE MENTOR'S\u2026"], "qc": false, "s": 4, "i": 3}, "q1": {"h": "", "k": "Check", "t": " Check INDEPENDENT EXPANDING BOUNDARIES SOME MENTORING\u2026", "l": ["INDEPENDENT", "EXPANDING BOUNDARIES", "SOME MENTORING\u2026"], "qc": true, "s": 0, "i": 4}, "fi": {"h": "Formal or informal", "k": "Part 2 \u00b7 Discussion", "t": "Formal or informal Part 2 \u00b7 Discussion FORMAL INFORMAL", "l": ["FORMAL", "INFORMAL"], "qc": false, "s": 2, "i": 5}, "ps": {"h": "The three Ps", "k": "Part 3 \u00b7 A formal session", "t": "The three Ps Part 3 \u00b7 A formal session MENTORING IS ABOUT RESULTS PEOPLE, PERFORMANCE AND\u2026", "l": ["MENTORING IS ABOUT RESULTS", "PEOPLE, PERFORMANCE AND\u2026"], "qc": false, "s": 0, "i": 6}, "steps": {"h": "From start to finish", "k": "Part 3 \u00b7 Four steps", "t": "From start to finish Part 3 \u00b7 Four steps 1. GET ACQUAINTED 2. SET GOALS 3. MEET GOALS AND\u2026 4. CONCLUDE", "l": ["1. GET ACQUAINTED", "2. SET GOALS", "3. MEET GOALS AND\u2026", "4. CONCLUDE"], "qc": false, "s": 4, "i": 7}, "q2": {"h": "", "k": "Check", "t": " Check PEOPLE ACTIVE LISTENING. THE FOUR STEPS?GET\u2026", "l": ["PEOPLE", "ACTIVE LISTENING.", "THE FOUR STEPS?GET\u2026"], "qc": true, "s": 0, "i": 8}, "trust": {"h": "Trust holds it together", "k": "Part 4 \u00b7 Demonstration", "t": "Trust holds it together Part 4 \u00b7 Demonstration KEEP IT PROFESSIONAL KEEP IT CONFIDENTIAL USE THE FEEDBACK GROUND\u2026", "l": ["KEEP IT PROFESSIONAL", "KEEP IT CONFIDENTIAL", "USE THE FEEDBACK GROUND\u2026"], "qc": false, "s": 3, "i": 9}, "rules": {"h": "Six tools", "k": "Part 4 \u00b7 Feedback ground rules", "t": "Six tools Part 4 \u00b7 Feedback ground rules FOCUS ON WHAT YOU OBSERVED FOCUS ON BEHAVIOUR KEEP IT NEUTRAL USE IT TO INFORM MAKE IT SUPPORTIVE KEEP IT SIMPLE", "l": ["FOCUS ON WHAT YOU OBSERVED", "FOCUS ON BEHAVIOUR", "KEEP IT NEUTRAL", "USE IT TO INFORM", "MAKE IT SUPPORTIVE"], "qc": false, "s": 6, "i": 10}, "demo": {"h": "Instructor and one cadet", "k": "Part 4 \u00b7 Watch a session", "t": "Instructor and one cadet Part 4 \u00b7 Watch a session SIT ACROSS. INTRODUCE\u2026 SET GOALS, IF NOT SET YET IMPROVE ENCOURAGE", "l": ["SIT ACROSS. INTRODUCE\u2026", "SET GOALS, IF NOT SET YET", "IMPROVE", "ENCOURAGE"], "qc": false, "s": 4, "i": 11}, "q3": {"h": "", "k": "Check", "t": " Check PROFESSIONAL DID THE SESSION GO WELL?\u2026 HOW DID THE MENTOR LISTEN\u2026", "l": ["PROFESSIONAL", "DID THE SESSION GO WELL?\u2026", "HOW DID THE MENTOR LISTEN\u2026"], "qc": true, "s": 0, "i": 12}, "role": {"h": "Your turn", "k": "Part 5 \u00b7 Role-play", "t": "Your turn Part 5 \u00b7 Role-play SCENARIO 1, SCENARIO 2 MENTOR RUNS ALL FOUR STEPS AFTER ABOUT 10 MINUTES\u2026", "l": ["SCENARIO 1, SCENARIO 2", "MENTOR RUNS ALL FOUR STEPS", "AFTER ABOUT 10 MINUTES\u2026"], "qc": false, "s": 3, "i": 13}, "end": {"h": "", "k": "", "t": "  LEADERSHIP A FORMAL SESSION\u2026 PROFESSIONAL", "l": ["LEADERSHIP", "A FORMAL SESSION\u2026", "PROFESSIONAL"], "qc": false, "s": 0, "i": 14}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const FIT={};const MOOD={end:'evening'};
-function session(talk,sub=1){room('day',{board(){btxt('MENTORING SESSION',24,-11,2.6,MK[1]);if(sub)btxt('PURPOSE \u00b7 PROCESS \u00b7 PAYOFF',24,-3,2.4,MK[0])}});BX('#8a6a3a',17,19,16,1.6,.3);L('#5a4020',.6,19,20.6,19,31);L('#5a4020',.6,31,20.6,31,31);sheet(22.5,17.4,5,1.6,0);officer(12,.72,{look:[1,0],mouth:talk?'talk':'smile',R:[6,-14]});stander(38,.64,{look:[-1,0],mouth:talk?'smile':'talk'})}
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+const lb=(t,x,y,c='#14161c')=>pill(t,x,y,c,'#fff',1.4);
+function gfield(m='day'){outdoors(m);windsock(44,40.4);{const gx=14+((T*1.6)%32);al(min(1,(gx-14)/4,(46-gx)/4),()=>gliderS(gx,18,.45,-.03))}L('#c9c4b4',.6,-60,40,140,40)}
+function pair(x,walk=0,o={}){cad(x,40.4,.4,{c:OFF,mouth:o.m1||'talk',look:[1,0],skin:CSK[3],hair:CHR[0],ph:0,walk:walk?T*3:undefined});cad(x+5,40.4,.38,{mouth:o.m2||'smile',look:[-1,0],skin:CSK[2],hair:CHR[1],ph:1,walk:walk?T*3+1:undefined})}
+function table(x){BX('#a07444',x-6,34.4,12,1.2,.35);L('#8a6238',.6,x-4,35.6,x-5,40.4);L('#8a6238',.6,x+4,35.6,x+5,40.4);BX('#a07444',x-7,37,3,.8,.3);BX('#a07444',x+4,37,3,.8,.3)}
+function session(){table(28);cad(21.6,40.4,.38,{c:OFF,mouth:'talk',look:[1,0],skin:CSK[3],hair:CHR[0],ph:0});cad(34.4,40.4,.36,{mouth:'smile',look:[-1,0],skin:CSK[2],hair:CHR[1],ph:1});RR('#fff',26,32.6,4,1.6,.2,.2)}
+const VIEWS={x:()=>{gfield();return null}};const ROUTE=[];const ORDER=['x'];
 const S={
- title:{d(){session(floor(W.T/2.5)%2)}},
- demo:{d(){session(floor(W.T/2.5)%2,0);bubble(floor(W.T/2.5)%2?'HOW DID IT GO?':'IT WENT WELL',floor(W.T/2.5)%2?12:38,0,2)}},
- role:{d(){room('day',{board(){btxt('YOUR TURN',24,-9,4,MK[1]);btxt('MENTOR AND MENTEE',24,-1,2.4,MK[0])}});[[12,1],[22,-1],[30,1],[40,-1]].forEach(([x,l],i)=>stander(x,.6,{look:[l,0],mouth:floor(W.T/2+i/2)%2===(i%2)?'talk':'smile'}))}}
+ title:{d(){gfield();const q=(T*.04)%1;pair(mix(10,24,q),1)}},
+ why:{d(){gfield();pair(16,0,{m2:'talk'});lb('BOTH OF YOU TAKE PART',28,16,'#1f6fb5')}},
+ rel:{d(){const st=W.ST;gfield();const q=(T*.04)%1;pair(mix(10,24,q),1);if(st>=1)lb(['','TWO PEOPLE','SHARE EXPERIENCE','INDEPENDENT, INSPIRED'][st],28,16,'#1f6fb5')}},
+ brings:{d(){const st=W.ST;gfield();pair(16,0,{m2:'talk'});if(st>=1)lb(['','BOTH CHOOSE THE MATCH','OPEN TO NEW THINGS','FEEDBACK BOTH WAYS','LEARN FROM THE EXAMPLE'][st],28,16,'#1f6fb5')}},
+ q1:{d(){gfield();pair(16)}},
+ fi:{d(){const st=W.ST;gfield();if(st<=1){session();lb('FORMAL: REGULAR MEETINGS',28,16,'#1d3f7a')}else{const q=(T*.05)%1;pair(mix(12,24,q),1,{m2:'talk'});lb('INFORMAL: ON THE SPOT',28,16,'#2f8a3a')}}},
+ ps:{d(){gfield();session();lb('PEOPLE',18,16,'#1d3f7a');lb('PERFORMANCE',29,16,'#1f6fb5');lb('POSITIVE OUTCOMES',40,20,'#2f8a3a')}},
+ steps:{d(){const st=W.ST;gfield();const N=['ACQUAINTED','SET GOALS','MEET GOALS','CONCLUDE'];for(let i=0;i<4;i++){const x=11+i*8.4;L('#8a6a3a',.5,x,40.4,x,24);al(st>i||st===0?1:.35,()=>{RR('#1d3f7a',x-4,20.4,8,3,.4,.3);txt(N[i],x,22,1,'#fff')})}const px=mix(6,34,min(st,4)/4);cad(px,40.4,.32,{c:OFF,mouth:'talk',look:[1,0],skin:CSK[3],hair:CHR[0],ph:0,walk:T*3});cad(px+4,40.4,.3,{mouth:'smile',look:[-1,0],skin:CSK[2],hair:CHR[1],ph:1,walk:T*3+1})}},
+ q2:{d(){gfield();session()}},
+ trust:{d(){const st=W.ST;gfield();session();if(st>=1)lb(['','FRIENDLY, NOT FRIENDS','CONFIDENTIAL','FEEDBACK GROUND RULES'][st],28,16,'#1d3f7a')}},
+ rules:{d(){const st=W.ST;gfield();session();const R6=['WHAT YOU OBSERVED','BEHAVIOUR','NEUTRAL','TO INFORM','SUPPORTIVE','SIMPLE'];if(st>=1)lb(R6[min(st,6)-1],28,16,'#2f8a3a');for(let i=0;i<6;i++)O(i<st?'#2fa24f':'#c9ced4',18+i*4,20.4,.9,.2)}},
+ demo:{d(){const st=W.ST;gfield();session();if(st>=1)lb(['','SIT ACROSS. INTRODUCE','SET GOALS','REVIEW: HOW IS IT GOING?','PLAN. BOOK THE NEXT ONE'][st],28,16,'#1f6fb5')}},
+ q3:{d(){gfield();session()}},
+ role:{d(){const st=W.ST;gfield();cad(14,40.4,.34,{mouth:'talk',look:[1,0],skin:CSK[1],hair:CHR[2],ph:0});cad(19,40.4,.34,{mouth:'smile',look:[-1,0],skin:CSK[4],hair:CHR[3],ph:1});cad(30,40.4,.34,{mouth:'smile',look:[1,0],skin:CSK[0],hair:CHR[4],long:1,ph:2});cad(35,40.4,.34,{mouth:'talk',look:[-1,0],skin:CSK[3],hair:CHR[0],ph:3});if(st>=1)lb(['','SCENARIO 1, SCENARIO 2','ALL FOUR STEPS','SWAP ROLES'][st],26,16,'#1d3f7a')}},
+ end:{d(){gfield('evening');const q=(W.E*.04)%1;pair(mix(10,24,q),1,{m2:'grin'})}}
 };
+const FIT={};const MOOD={end:'evening'};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
