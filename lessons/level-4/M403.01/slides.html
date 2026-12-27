@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.01, describe needs and expectations of team members. A botanical plate: the leader as gardener. Four needs of team members (acceptance of and by others, acceptance and understanding of leaders, approval of leaders, opportunities to try different tasks and roles) help a plant grow; three expectations of a team leader (good leadership, effective communication, effective supervision) are the stakes that hold it up.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron drill hall: what team members need from a leader, then the three-corners activity with posters for good leadership, effective communication and effective supervision.
-   PICTURE: the inked drill hall with high windows, pennants and honour boards, inked cartoon cadets gathered at posters, the rolling whiteboard.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the room right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a senior cadet coaching team leaders.
+   IDEA: the greenhouse: the team is a plant whose leaves are team members; it grows as its needs are met (acceptance is the soil, approval is the sunlight, new tasks are new shoots) and the gardener leader meets the team's expectations of good leadership, communication and supervision until it blooms.
+   PICTURE: an inked glass greenhouse with light rays, seedling trays, a red clay pot with a growing plant whose leaves carry small faces, an inked cartoon cadet gardener with a watering can, signs and blooms.
+   COLOUR and TYPE: glass mint, leaf green, clay red, sun gold. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the greenhouse right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -102,7 +102,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M403.01: the squadron drill hall ================= */
+/* ================= EO M403.01: the greenhouse ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -181,25 +181,93 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const DECK={"title": {"h": "", "l": ["WHAT TEAM MEMBERS NEED"], "qc": false, "s": 0}, "why": {"h": "LEADERS HELP PEOPLE GROW", "l": ["TO BE AN EFFECTIVE TEAM LEADER"], "qc": false, "s": 0}, "n1": {"h": "", "l": ["ACCEPTANCE OF AND BY\u2026", "ACCEPTANCE AND\u2026"], "qc": false, "s": 2}, "n2": {"h": "", "l": ["APPROVAL OF LEADERS", "OPPORTUNITIES TO TRY\u2026"], "qc": false, "s": 2}, "q1": {"h": "", "l": ["WHAT ARE THE NEEDS OF TEAM\u2026", "ONCE MEMBERS FEEL\u2026", "HOW DO TEAM LEADERS SHOW\u2026"], "qc": true, "s": 0}, "act": {"h": "THREE CORNERS, THREE\u2026", "l": ["THREE GROUPS, THREE CORNERS", "ONE HEADING EACH", "THREE MINUTES TO BRAINSTORM.\u2026"], "qc": false, "s": 0}, "e1": {"h": "", "l": ["LEAD BY EXAMPLE", "PUT THE TEAM'S NEEDS FIRST", "BE SENSITIVE TO CULTURAL\u2026"], "qc": false, "s": 3}, "e2": {"h": "", "l": ["SAY WHAT IS EXPECTED", "EXPLAIN CHANGES", "ASK FOR HELP, DON'T JUST\u2026", "USE CONCRETE EXAMPLES"], "qc": false, "s": 4}, "e3": {"h": "", "l": ["A SAFE ENVIRONMENT", "NO OVER-SUPERVISION", "RECOGNIZE GOOD PERFORMANCE"], "qc": false, "s": 3}, "talk": {"h": "IN A CIRCLE", "l": ["WHEN HAS A LEADER MET THEIR\u2026", "HOW COULD THEY?", "WHEN HAS A LEADER MISSED THEM?"], "qc": false, "s": 0}, "q2": {"h": "", "l": ["WHAT ARE THE NEEDS OF TEAM\u2026", "WHAT THREE THINGS DO TEAM\u2026", "HOW MIGHT A TEAM LEADER MEET\u2026"], "qc": true, "s": 0}, "end": {"h": "", "l": ["TEAM MEMBERS HAVE NEEDS.", "THEY HAVE EXPECTATIONS OF\u2026", "EFFECTIVE LEADERS SATISFY\u2026"], "qc": false, "s": 0}};
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Describe Needs and Expectations of Team Members", "k": "EO M403.01 \u00b7 30 min", "t": "Describe Needs and Expectations of Team Members EO M403.01 \u00b7 30 min WHAT TEAM MEMBERS NEED", "l": ["WHAT TEAM MEMBERS NEED"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Leaders help people grow", "k": "Why it matters", "t": "Leaders help people grow Why it matters TO BE AN EFFECTIVE TEAM\u2026", "l": ["TO BE AN EFFECTIVE TEAM\u2026"], "qc": false, "s": 0, "i": 1}, "n1": {"h": "", "k": "Part 1 \u00b7 The needs of team members", "t": " Part 1 \u00b7 The needs of team members ACCEPTANCE OF AND BY\u2026 ACCEPTANCE AND\u2026", "l": ["ACCEPTANCE OF AND BY\u2026", "ACCEPTANCE AND\u2026"], "qc": false, "s": 2, "i": 2}, "n2": {"h": "", "k": "Part 1 \u00b7 The needs of team members", "t": " Part 1 \u00b7 The needs of team members APPROVAL OF LEADERS OPPORTUNITIES TO TRY\u2026", "l": ["APPROVAL OF LEADERS", "OPPORTUNITIES TO TRY\u2026"], "qc": false, "s": 2, "i": 3}, "q1": {"h": "", "k": "", "t": "  WHAT ARE THE NEEDS OF\u2026 ONCE MEMBERS FEEL\u2026 HOW DO TEAM LEADERS SHOW\u2026", "l": ["WHAT ARE THE NEEDS OF\u2026", "ONCE MEMBERS FEEL\u2026", "HOW DO TEAM LEADERS SHOW\u2026"], "qc": true, "s": 0, "i": 4}, "act": {"h": "Three corners, three headings", "k": "Part 2 \u00b7 Activity", "t": "Three corners, three headings Part 2 \u00b7 Activity THREE GROUPS, THREE\u2026 ONE HEADING EACH THREE MINUTES TO\u2026", "l": ["THREE GROUPS, THREE\u2026", "ONE HEADING EACH", "THREE MINUTES TO\u2026"], "qc": false, "s": 0, "i": 5}, "e1": {"h": "", "k": "Expectations \u00b7 1 \u00b7 Good leadership", "t": " Expectations \u00b7 1 \u00b7 Good leadership LEAD BY EXAMPLE PUT THE TEAM'S NEEDS FIRST BE SENSITIVE TO CULTURAL\u2026", "l": ["LEAD BY EXAMPLE", "PUT THE TEAM'S NEEDS FIRST", "BE SENSITIVE TO CULTURAL\u2026"], "qc": false, "s": 3, "i": 6}, "e2": {"h": "", "k": "Expectations \u00b7 2 \u00b7 Effective communication", "t": " Expectations \u00b7 2 \u00b7 Effective communication SAY WHAT IS EXPECTED EXPLAIN CHANGES ASK FOR HELP, DON'T JUST\u2026 USE CONCRETE EXAMPLES", "l": ["SAY WHAT IS EXPECTED", "EXPLAIN CHANGES", "ASK FOR HELP, DON'T JUST\u2026", "USE CONCRETE EXAMPLES"], "qc": false, "s": 4, "i": 7}, "e3": {"h": "", "k": "Expectations \u00b7 3 \u00b7 Effective supervision", "t": " Expectations \u00b7 3 \u00b7 Effective supervision A SAFE ENVIRONMENT NO OVER-SUPERVISION RECOGNIZE GOOD PERFORMANCE", "l": ["A SAFE ENVIRONMENT", "NO OVER-SUPERVISION", "RECOGNIZE GOOD PERFORMANCE"], "qc": false, "s": 3, "i": 8}, "talk": {"h": "In a circle", "k": "Part 3 \u00b7 Group discussion", "t": "In a circle Part 3 \u00b7 Group discussion WHEN HAS A LEADER MET\u2026 HOW COULD THEY? WHEN HAS A LEADER MISSED\u2026", "l": ["WHEN HAS A LEADER MET\u2026", "HOW COULD THEY?", "WHEN HAS A LEADER MISSED\u2026"], "qc": false, "s": 0, "i": 9}, "q2": {"h": "", "k": "", "t": "  WHAT ARE THE NEEDS OF\u2026 WHAT THREE THINGS DO TEAM\u2026 HOW MIGHT A TEAM LEADER\u2026", "l": ["WHAT ARE THE NEEDS OF\u2026", "WHAT THREE THINGS DO TEAM\u2026", "HOW MIGHT A TEAM LEADER\u2026"], "qc": true, "s": 0, "i": 10}, "end": {"h": "", "k": "", "t": "  NEEDS EXPECTATIONS EFFECTIVE LEADERS SATISFY\u2026", "l": ["NEEDS", "EXPECTATIONS", "EFFECTIVE LEADERS SATISFY\u2026"], "qc": false, "s": 0, "i": 11}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const LIFE={mood:'day'};
-function poster(x,y,t,c){BX('#fff',x-7,y-4,14,8,.4);txt(t,x,y-1.4,1.9,c);for(let k=0;k<3;k++)L('#bbb',.3,x-5,y+.8+k*1.1,x+5,y+.8+k*1.1)}
-const S={
- title:{d(){hall('day');lead(8,.8,{R:[8,-24],mouth:'smile'});crew([22,29,36,43],.62,{look:[-1,0]})}},
- act:{d(){hall('day');const st=W.ST;poster(4,2,'LEADERSHIP','#d42a20');poster(21,2,'COMMUNICATION','#1f6fb5');poster(38,2,'SUPERVISION','#1f8a3a');[4,21,38].forEach((x,j)=>{cad(x,40.4,.66,{look:[0,-.5],mouth:floor(W.T/1.8+j)%2?'talk':'smile',skin:CSK[(j*2)%5],hair:CHR[j%5],long:j===1,ph:j,R:[6,-24]})})}},
- talk:{d(){hall('eve');[8,16,24,32,40].forEach((x,i)=>cad(x,40.4,.62,{mouth:floor(W.T/2)%5===i?'talk':'smile',look:[i<2?1:-1,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===0,ph:i}))}}
-};
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== the greenhouse: a team grows like a plant when its needs are met ===== */
+const GY=40;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.45)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+let CURID='title';
+const ORDERS=['title','why','n1','n2','q1','act','e1','e2','e3','talk','q2','end'];
+const at=id=>CURID===id,S_=()=>W.ST;
+const GROW={title:.2,why:.3,n1:.45,n2:.6,q1:.65,act:.7,e1:.78,e2:.86,e3:.94,talk:1,q2:1,end:1};
+function house(){BX('#4a6a4a',-80,-80,260,200,0);BX(lg(0,-30,0,GY,'#cfe8d8','#eef8f0'),-6,-20,72,60,0);P('#cfe8d8',[[-6,-20],[30,-34],[66,-20]],0);
+ g.strokeStyle='#5f6873';g.lineWidth=.5;for(let k=0;k<=8;k++){L('#5f6873',.4,-6+k*9,-20,-6+k*9,GY)}L('#5f6873',.6,-6,-20,30,-34,66,-20);for(let k=0;k<4;k++)L('#5f6873',.3,-6,-10+k*12,66,-10+k*12);
+ for(let k=0;k<5;k++){g.save();g.globalAlpha=.12;g.fillStyle='#fff6c0';g.beginPath();g.moveTo(10+k*12,-30);g.lineTo(4+k*12,GY);g.lineTo(12+k*12,GY);g.closePath();g.fill();g.restore()}
+ BX('#8a6238',-80,GY,260,30,0);for(let k=0;k<6;k++){BX('#a8743f',-4+k*12,GY-6,8,6,.3);for(let j=0;j<3;j++){const x=-2+k*12+j*2.4;L('#3f8a4a',.5,x,GY-6,x,GY-9-(j%2));O('#5aa04a',x,GY-9.4-(j%2),.8,.15)}}}
+function plant(p){/* the team: a plant whose leaves are team members */const x=30,base=GY-6;BX('#b0443a',x-6,base,12,6,.35);BX('#8a4a32',x-6.6,base-1,13.2,1.4,.3);const h=8+p*26;L('#3f8a4a',1,x,base,x+sin(T*.8)*.6,base-h);
+ const n=floor(3+p*6);for(let i=0;i<n;i++){const y=base-4-i*(h-6)/n,d=i%2?1:-1,len=4+p*3;g.save();g.translate(x,y);g.rotate(d*(.5+sin(T+i)*.05));g.fillStyle='#5aa04a';g.strokeStyle=DARK;g.lineWidth=.25;g.beginPath();g.ellipse(d*len/2,0,len/2,1.4,0,0,TAU);g.fill();g.stroke();g.restore();const fx=x+d*(len+.6),fy=y-d*.6;O(CSK[i%5],fx+d*1.4,fy-1.6,1.3,.25)}
+ if(p>=.9)for(let k=0;k<4;k++){const a=k/4*TAU+T*.2;O(['#ff8aa0','#ffcf24','#ff8a3a','#c0a0f0'][k],x+cos(a)*3,base-h+sin(a)*2,1.3,.25);O('#ffcf24',x+cos(a)*3,base-h+sin(a)*2,.4,0)}}
+function gardener(x,m='smile',lk=[1,0]){cad(x,GY,.42,kc(m,lk,1,{c:'#2f8a3a'}));BX('#e9dcc0',x-2.4,GY-9,4.8,5,.2)}
+function can(x,y,on){P('#9aa4aa',[[x-2,y-2],[x+2,y-2],[x+2,y+2],[x-2,y+2]],.3);L('#9aa4aa',.6,x+2,y-1,x+5,y-3);if(on)for(let k=0;k<4;k++){const q=(T*1.4+k/4)%1;O('#6ad0ff',x+5+q*2,y-3+q*6,.25,0)}}
+function scene(){house();plant(GROW[CURID]);const s=S_();
+ gardener(46,['n1','n2','e1','e2','e3'].includes(CURID)?'talk':'smile',[-1,0]);
+ if(at('why')){lab('HELP PEOPLE GROW',30,-14,'#2f8a3a');lab('AN EFFECTIVE TEAM LEADER',30,-10,'#1d3f7a',.95)}
+ if(at('n1')){if(s>=1){for(let k=0;k<4;k++)O('#6a4a2a',27+k*2,GY-7,.6,0);lab('ACCEPTANCE BY THE TEAM',30,-14,'#e2a83a',.95)}if(s>=2)lab('UNDERSTOOD BY LEADERS',30,-9.6,'#1f6fb5',.95)}
+ if(at('n2')){if(s>=1){O('#ffcf24',20,-20,3,.3);for(let k=0;k<8;k++){const a=k/8*TAU;L('#ffcf24',.4,20+cos(a)*4,-20+sin(a)*4,20+cos(a)*5.4,-20+sin(a)*5.4)}lab('APPROVAL',20,-13,'#e2a83a')}if(s>=2){lab('NEW TASKS AND ROLES',40,-13,'#2f8a3a',.95)}}
+ if(at('act')){[['GOOD LEADERSHIP','#d42a20',4],['COMMUNICATION','#1f6fb5',30],['SUPERVISION','#2f8a3a',56]].forEach(([t,c,x])=>{BX(c,x-6,-4,12,4,.3);txt(t,x,-1.4,.75,'#fff')})}
+ if(at('e1')){const E=['LEAD BY EXAMPLE',"THE TEAM'S NEEDS FIRST",'CULTURAL AND GENDER DIFFERENCES'];E.forEach((t,i)=>{if(s>i)lab(t,24,-16+i*5.2,'#d42a20',.9)});can(52,GY-12,s>=1)}
+ if(at('e2')){const E=['SAY WHAT IS EXPECTED','EXPLAIN CHANGES','ASK, DON\'T JUST ORDER','CONCRETE EXAMPLES'];E.forEach((t,i)=>{if(s>i){lab(t,24,-16+i*5.2,'#1f6fb5',.9)}});L('#8a6a3a',.4,38,GY-6,38,GY-11);BX('#fff',35,GY-14,6,3,.25);txt('WATER',38,GY-12,.6,'#1f6fb5')}
+ if(at('e3')){const E=['A SAFE PLACE','NO OVER-SUPERVISION','RECOGNIZE GOOD WORK'];E.forEach((t,i)=>{if(s>i)lab(t,24,-16+i*5.2,'#2f8a3a',.9)});if(s>=3)star(30,-26,1.2)}
+ if(at('talk')){for(let k=0;k<3;k++)cad(4+k*6,GY,.36,kc(k===floor(T/3)%3?'talk':'smile',[1,0],k+2));lab('IN A CIRCLE',12,-14,'#1d3f7a')}
+ if(at('end'))for(let k=0;k<5;k++)star(14+k*8,-24+sin(T*3+k),1)}
+const VIEWS={x:()=>{house();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};FIT[id]=fitR([4,-22,56,GY+2])});
+Object.assign(FIT,{title:fitR([-10,-36,70,GY+4]),act:fitR([-8,-22,68,GY+2]),talk:fitR([-4,-22,56,GY+2]),end:fitR([-10,-36,70,GY+4])});
+const MOOD={};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
-
-const FIT={};const MOOD={end:'evening'};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
