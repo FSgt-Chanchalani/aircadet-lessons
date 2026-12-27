@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M140.01 Launch a Water Rocket</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M140.01, launch a water rocket. Launch day in a busy park: kites, bleachers of cheering cadets, a dog chasing a ball. A book is pushed and pulled, a satellite keeps going, blocks accelerate under one push, three pushes and five times the mass, a bottle rocket gets lighter and faster, water goes down as the rocket goes up, the launch site from above, the safety briefing, an empty bottle launch and a one-third-water launch at the same pressure.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an upbeat launch-day officer with a countdown in their pocket: short calls, big grins, safety first.
+   IDEA: launch day in the park. A book is pushed and pulled across a picnic table, a satellite keeps going in space, blocks race under one push, three pushes and five times the mass, a bottle rocket gets lighter and faster, water shoots down as the rocket goes up; then the launch site from above, the safety briefing, the empty-bottle launch with a pressure gauge, the one-third-water launch, and a height comparison.
+   PICTURE: a park that never stops: drifting clouds, three kites, swaying trees, bleachers of cheering cadets, a dog chasing a ball, birds.
+   COLOUR and TYPE: sky blue, grass green, rocket red, kite yellow, water blue. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a pale wash, the launch picture right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e9f5fb;--ink:#17304a;--inkdk:#ffffff;--acc:#d63a2c;--accdk:#f7b0a6;--lab:#2f7bd6;--labdk:#a8cdf7}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M140.01 · 90 min</p><h1 class="lt">Launch a Water Rocket</h1><p class="big">Newton, a bottle and <b>air</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Launch a Water Rocket.</p><p>By the end of this lesson you will have launched a water rocket.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>See the laws</h2><p class="big">Watch the laws <b>fly</b></p></div><aside class="say" hidden><p>This lesson will demonstrate for you Newton's Laws of Motion, and you will see them in action when you launch a water rocket.</p></aside></section>
+<section class="slide" data-id="force"><div class="col"><p class="k">Newton's laws · 15 min</p><h2>What is a force?</h2><p class="big">A <b>push</b> or a <b>pull</b></p></div><aside class="say" hidden><p>Newton's three laws of motion were first compiled by Sir Isaac Newton in Philosophiae Naturalis Principia Mathematica, first published on July 5, 1687. They form the basis for classical mechanics and describe the relationship between the forces acting on a body and its motion.</p><p>A force can be defined as a push or a pull on an object. Demonstrate force by pushing and pulling an object (book, pen, etc.) in a straight line across a flat surface.</p></aside></section>
+<section class="slide" data-id="first" data-steps="3"><div class="col"><p class="k">Newton's laws</p><h2>First law</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">At <b>rest</b>, it stays</li>
+<li class="big" data-s="2">Moving, it keeps <b>going</b></li>
+<li class="big" data-s="3">This is <b>inertia</b></li></ul></div><aside class="say" hidden><p>Newton's first law states that every object remains at rest or in uniform motion in a straight line until an external or internal force is applied to the object. Point to a movable object at rest: it is following the first law.</p><p>If there is no force on an object, it keeps a constant velocity; if that velocity is zero, it stays at rest. Constant velocity can only happen in a vacuum like space. On Earth, air and gravity create resistance or friction that slows the object down. A satellite in space keeps to its path unless the gravity of an object it passes changes it.</p><p>Inertia is the resistance of any physical object to a change in its state of motion or rest. The water rocket on the launch tower will not move, apart from a slight wobble in the wind, until it is pressurized and launched.</p></aside></section>
+<section class="slide" data-id="second" data-steps="3"><div class="col"><p class="k">Newton's laws</p><h2>Second law: F = ma</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Moves the way it is <b>pushed</b></li>
+<li class="big" data-s="2">3x the force, <b>3x</b> the acceleration</li>
+<li class="big" data-s="3">5x the mass, <b>1/5</b> the acceleration</li></ul></div><aside class="say" hidden><p>Newton's second law explains how an object changes velocity when forces are applied. If a force is applied, the object accelerates in the direction of the force.</p><p>Acceleration is directly proportional to the force. Push an object three times harder and its acceleration is three times greater.</p><p>Acceleration is inversely proportional to mass. Push two objects equally, and the one with five times the mass accelerates at one fifth the rate. Forces that can change an object's state include gravity, air resistance, friction, and external or internal force. The formula is F = ma: force equals mass times acceleration.</p></aside></section>
+<section class="slide" data-id="lighter"><div class="col"><p class="k">Newton's laws</p><h2>Lighter is faster</h2><p class="big">Less <b>mass</b>, more <b>speed</b></p></div><aside class="say" hidden><p>Rockets burn some of their propellant during launch, so they become lighter. As the mass drops and the engine keeps producing the same thrust, the rocket accelerates.</p></aside></section>
+<section class="slide" data-id="third"><div class="col"><p class="k">Newton's laws</p><h2>Third law</h2><p class="big">Equal and <b>opposite</b></p></div><aside class="say" hidden><p>Newton's third law states that for every action or force in nature there is an equal and opposite reaction.</p><p>A rocket engine forces gases or propellant out of its nozzle, pushing the rocket in the opposite direction. In a water rocket, water is pushed down and the rocket is pushed up.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">First law?</span><div class="ans" data-s="1"><span>At rest or moving straight until a <b>force</b> acts</span></div></li>
+<li><span class="q">Second law?</span><div class="ans" data-s="2"><span>A push or pull <b>changes velocity</b></span></div></li>
+<li><span class="q">Third law?</span><div class="ans" data-s="3"><span>Equal and <b>opposite</b> reaction</span></div></li></ol></div><aside class="say" hidden><p>Q1. What is Newton's First Law of Motion? Every object remains at rest or in uniform motion in a straight line until an external or internal force is applied to the object.</p><p>Q2. What is Newton's Second Law of Motion? It explains how an object changes velocity if it is pushed or pulled upon.</p><p>Q3. What is Newton's Third Law of Motion? For every action or force in nature there is an equal and opposite reaction.</p></aside></section>
+<section class="slide" data-id="site" data-steps="4"><div class="col"><p class="k">Launch · 65 min</p><h2>The launch site</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Area <b>10 m by 20 m</b></li>
+<li class="big" data-s="2">Spectators <b>20 m</b> back</li>
+<li class="big" data-s="3">A <b>rendezvous</b> point</li>
+<li class="big" data-s="4">Tower on the <b>windward</b> side</li></ul></div><aside class="say" hidden><p>Set up the launch site as in Attachment B, Figure 1-B. You need an outdoor area 10 by 20 square metres (or an indoor area that is easy to clean, such as a gym floor), a launch system, a pump (a bicycle pump or tire inflator is best), a two-litre carbonated soda bottle in good condition, safety glasses for every cadet and instructor, and water.</p><p>The spectators should be located in an area at least 20 m from the launch tower. Bleachers at a baseball field or soccer field are suitable. The rocket can reach a height of 60 m (200 feet) at apogee and can be flown safely from the suggested field size.</p><p>A safe rendezvous point will be clearly indicated. In the event of an emergency, launch site staff will move all cadets and staff to this point.</p><p>Wind direction should be accounted for by placing the tower closer to the windward side of the field.</p></aside></section>
+<section class="slide" data-id="safety" data-steps="4"><div class="col"><p class="k">Launch</p><h2>Safety briefing</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Safe</b> mode</li>
+<li class="big" data-s="2"><b>"Heads up"</b></li>
+<li class="big" data-s="3">No <b>horseplay</b></li>
+<li class="big" data-s="4"><b>Rendezvous</b> point</li></ul></div><aside class="say" hidden><p>Have the cadets participate in a safety briefing before the launch site is set up, covering the following points:</p><p>All launch systems will be placed in "safe" mode between each flight.</p><p>When a rocket is descending out of control, launch site personnel will point at the rocket and repeat the phrase "heads up" until the rocket has landed.</p><p>No horseplay will be tolerated.</p><p>A safe rendezvous point will be clearly indicated. In the event of an emergency, launch site staff will move all cadets and staff to this point. Follow the Water Rocket Safety Orders at Attachment C.</p></aside></section>
+<section class="slide" data-id="launch1" data-steps="2"><div class="col"><p class="k">Launch</p><h2>Launch 1: empty bottle</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Pressurize to <b>50 to 60 psi</b></li>
+<li class="big" data-s="2">Count down from <b>five</b></li></ul></div><aside class="say" hidden><p>Mount the empty two-litre soda bottle on the water rocket launch tower. Explain that the bottle is demonstrating Newton's First Law of Motion: it is stationary and the only force applied is gravity.</p><p>Pressurize the launch tower to 50 to 60 psi.</p><p>Have the cadets count down from five and launch the soda bottle. The force of the air escaping pushes the bottle into the air. First law: the rocket at rest on the tower. Second law: the escaping air pushes the bottle in a straight line off the tower. Third law: the reaction of the air pushed out forces the bottle away from the tower.</p></aside></section>
+<section class="slide" data-id="launch2" data-steps="2"><div class="col"><p class="k">Launch</p><h2>Launch 2: one third water</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Fill <b>one third</b> with water</li>
+<li class="big" data-s="2"><b>Same</b> pressure, count down</li></ul></div><aside class="say" hidden><p>Recover the soda bottle and fill it one third full with water. Reload the soda bottle onto the launch tower.</p><p>Pressurize the launch tower to the same pressure as the empty bottle launch. Have the cadets count down from five and launch the water rocket. The water's mass slows the rocket at first, but the mass of water forced out pushes the bottle much higher. As the bottle gets lighter it accelerates faster until the propellant and pressure run out; even after the water is gone, the air left in the bottle keeps giving thrust until it is used up.</p></aside></section>
+<section class="slide" data-id="compare"><div class="col"><p class="k">Launch</p><h2>Compare the launches</h2><p class="big">Why did water go <b>higher</b>?</p></div><aside class="say" hidden><p>Have the cadets discuss the difference between the two launches. Your participation in the activity is the confirmation of this lesson.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#16304a,#f5b82e,#e5483a" data-qs="banner"><ul class="fin-sum"><li>A force is a <b>push</b> or a <b>pull</b>.</li><li><b>F = ma</b>: lighter goes faster.</li><li>Water down, rocket <b>up</b>.</li></ul><p class="fin-close">Newton's Laws of Motion apply to everything around us. In rocketry, these laws govern the entire flight profile of a rocket before, during and after launch.</p><p class="fin-note">End of lesson: which law kept the rocket on the tower?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt:txt0,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const INK='#17304a',SKY='#bfe3f7',GRASS='#7fbf5a',RED='#e5483a',BLU='#2f7bd6',YEL='#f5b82e',GRN='#2fa86b',WATER='#5fb6f0',BOT='#d8eef8';
+const al2=(a,f)=>{const G=W.g,o=G.globalAlpha;G.globalAlpha=o*a;f();G.globalAlpha=o};
+const txt=(s,x,y,z,c,o)=>{if(c!=='#fff'&&!(o&&o.nb)){const w2=String(s).length*z*.5+z*.8;al2(.95,()=>{const G=W.g;G.fillStyle='#f6fbff';G.beginPath();G.roundRect(x-w2/2,y-z*1.05,w2,z*1.45,z*.35);G.fill()})}txt0(s,x,y,z,c,o)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---------- launch day in the park: Newton's laws, then water rockets ---------- */
+function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+function tag(s,x,y,c=INK,p=1){al(clamp(p*1.5));pill(s,x,y,{bg:c,z:2.4});al(1)}
+function arrow(c,w,x1,y1,x2,y2,p=1){const x=mix(x1,x2,p),y=mix(y1,y2,p);line(c,w,x1,y1,x,y);if(p>.9){const a=atan2(y2-y1,x2-x1),h=w*3;fp(c,[x,y,x-cos(a-.45)*h,y-sin(a-.45)*h,x-cos(a+.45)*h,y-sin(a+.45)*h])}}
+/* the launch tower: a CPVC pipe on a T base with a bottle; water fills to 'fill' (0..1) */
+function tower(x,y,s=1){box('#e9eef2',x-.6*s,y-14*s,1.2*s,14*s);box('#e9eef2',x-8*s,y,16*s,1.2*s);box('#e9eef2',x-8*s,y-2*s,1.2*s,3*s);box('#e9eef2',x+7*s,y-2*s,1.2*s,3*s);box(RED,x+3*s,y-3*s,2*s,2*s);line('#888',.3,x+4*s,y-2*s,x+12*s,y+1*s)}
+function bottle(x,y,s=1,fill=0,a=0){const G=g();G.save();G.translate(x,y);G.rotate(a);G.scale(s,s);
+ fp('rgba(220,240,250,.9)',[-2.6,0,2.6,0,2.6,-12,1.6,-14,1,-16,-1,-16,-1.6,-14,-2.6,-12]);if(fill>0)fp(WATER,[-2.6,0,2.6,0,2.6,-12*fill*1.05,-2.6,-12*fill*1.05]);
+ fp(RED,[-1,-16,1,-16,0,-19]);fp(RED,[-2.6,-3,-5,1,-2.6,0]);fp(RED,[2.6,-3,5,1,2.6,0]);G.strokeStyle='rgba(23,48,74,.6)';G.lineWidth=.25;G.strokeRect(-2.6,-12,5.2,12);box('#7ab',-1,0,2,1.2);G.restore()}
+function spray(x,y,k,s=1){for(let i=0;i<14;i++){const q=W.R[i],t=(W.T*2+q[0])%1;al((1-t)*k);dot(WATER,x+(q[1]-.5)*t*10*s,y+t*12*s,(.4+q[2]*.6)*s);al(1)}}
+function crowd(x,y,n,s=1){for(let i=0;i<n;i++){const j=sin(W.T*3+i)>.8?1:0;person(x+i*4*s,y-j,s*.9,[RED,BLU,YEL,GRN][i%4])}}
+function bookObj(x,y,s=1){box('#c94a3a',x-5*s,y-2*s,10*s,4*s);box('#fff',x-4.6*s,y-1.6*s,9.2*s,.8*s)}
+const S={
+ title:{m:'park',z:1.25,d(){/* countdown, then launch */const t=(W.E%9),cnt=5-floor(t),launch=t>5?sm((t-5)/1.4):0,y=24-launch*60;tower(12,28);bottle(12,y,1.2,launch>0?max(0,.33-launch*.4):.33);if(launch>0&&launch<.8)spray(12,y+2,1);if(t<5)tag(String(cnt),26,-6,RED);crowd(-14,32,5,1)}},
+ why:{m:'park',z:1.25,d(){const k=sm((W.E%5)/3);bottle(12,mix(22,-14,k),1.4,.2);spray(12,mix(22,-14,k)+2,1-k);word('NEWTON IN ACTION',12,34,3,INK,pr(.6,.4))}},
+ force:{m:'park',z:1.25,d(){/* a force is a push or a pull */const t=(W.T*.5)%2,dir=t<1?1:-1,u=t%1,x=mix(dir>0?-4:24,dir>0?24:-4,sm(u));box('#a77a4a',-14,16,48,2.4);box('#8a5e36',-12,18,2,12);box('#8a5e36',30,18,2,12);bookObj(x,12,1.2);
+  person(x-(dir>0?10:-10),14,1.4,BLU);arrow(RED,.6,x+(dir>0?-4:4),6,x+(dir>0?6:-6),6,1);word(dir>0?'PUSH':'PULL',x,0,3,RED)}},
+ first:{m:'park',z:1.25,d(){/* an object stays at rest, or keeps moving straight, until a force acts */const st=W.ST;
+  if(st>=1){al(stp(0));box('#a77a4a',-18,12,24,2);box('#3a4a5a',-10,9,8,1.2);word('AT REST',-6,22,2.6,INK);al(1)}
+  if(st>=2){al(stp(1));box('#1a2448',10,-14,32,24);for(let i=0;i<14;i++){const q=W.R[i];dot('#fff',10+q[0]*32,-14+q[1]*24,.3)}const x=12+((W.T*4)%28);box(YEL,x-2,-3,4,2);box('#9ab',x-5,-2.6,3,1.2);box('#9ab',x+2,-2.6,3,1.2);word('KEEPS GOING',26,16,2.6,BLU);al(1)}
+  if(st>=3)tag('INERTIA',12,30,RED,stp(2))}},
+ second:{m:'park',z:1.25,d(){/* F = ma: more force, more acceleration; more mass, less */const st=W.ST,G=g();
+  const row=(y,f,m,label,c,k)=>{al(k);const s=sqrt(m),acc=f/m,x=-14+((W.T*acc*6)%40);box(c,x,y-4*s,6*s,4*s);for(let i=0;i<f;i++)arrow(RED,.5,x-8-i*2.4,y-2*s,x-1.6,y-2*s,1);txt(label,30,y-2,2,INK);al(1)};
+  if(st>=1)row(-12,1,1,'1 push',BLU,stp(0));if(st>=2)row(4,3,1,'3 pushes: 3x faster',BLU,stp(1));if(st>=3)row(22,1,5,'5x mass: 1/5',GRN,stp(2));if(st<1)word('F = ma',12,6,6,INK,pr(.6,.3))}},
+ lighter:{m:'park',z:1.25,d(){/* as a rocket burns propellant it gets lighter, so the same thrust accelerates it more */const k=(W.E*.25)%1,fill=max(0,.33-k*.5),y=28-k*k*64;bottle(12,y,1.3,fill);spray(12,y+2,fill>0?1:.3);const v=k*k;box('#dfe7ee',30,-14,4,40);box(GRN,30,26-40*min(1,v*1.8),4,40*min(1,v*1.8));txt('SPEED',32,30,2,INK);box('#dfe7ee',-6,-14,4,40);box(WATER,-6,26-40*fill*3,4,40*fill*3);txt('MASS',-4,30,2,INK)}},
+ third:{m:'park',z:1.25,d(){/* every action has an equal and opposite reaction */const k=(W.E*.4)%1,y=10-k*20;bottle(12,y,1.4,.2*(1-k));spray(12,y+2,1-k*.5);arrow(BLU,.8,4,y-4,4,y-18,1);word('ROCKET UP',-4,y-20,2.4,BLU);arrow(RED,.8,22,y+6,22,y+20,1);word('WATER DOWN',30,y+22,2.4,RED);tag('EQUAL AND OPPOSITE',12,-20,INK,pr(.5,.4))}},
+ chk1:{m:'park',z:1.25,d(){tower(12,24);bottle(12,22,1.3,.33);['FIRST LAW?','SECOND LAW?','THIRD LAW?'].forEach((s,i)=>{if(W.ST>i)tag(s,30,-8+i*10,[BLU,GRN,RED][i])})}},
+ site:{m:'park',z:1.25,d(){/* the launch site, from above */const st=W.ST,G=g();box('#8fcf6a',-18,-24,60,52);G.strokeStyle='#fff';G.lineWidth=.4;G.strokeRect(-16,-22,56,48);
+  dot('#e9eef2',4,0,2.4);dot(RED,4,0,1);txt('TOWER',4,6,2,INK);if(st>=1){G.setLineDash([1.2,1]);G.strokeStyle=RED;G.beginPath();G.arc(4,0,18,0,TAU);G.stroke();G.setLineDash([]);txt('20 m',4,-20,2,RED)}
+  if(st>=2){box('#c9cfd6',28,-18,10,40);crowd(29,-10,2,.6);crowd(29,4,2,.6);txt('SPECTATORS',33,26,1.8,INK)}if(st>=3){fp(YEL,[-12,18,-8,18,-10,14]);txt('RENDEZVOUS',-10,22,1.8,INK)}
+  if(st>=4){for(let i=0;i<3;i++){const q=(W.T*.5+i/3)%1;arrow(BLU,.4,-16+q*10,-14+i*6,-12+q*10,-14+i*6,1)}txt('WIND',-12,-18,1.8,BLU)}}},
+ safety:{m:'park',z:1.25,d(){/* the safety briefing */const st=W.ST,L=[['SAFE MODE',GRN],['"HEADS UP!"',RED],['NO HORSEPLAY',YEL],['RENDEZVOUS',BLU]];
+  L.forEach(([s,c],i)=>{if(st<=i)return;const k=stp(i),x=-6+(i%2)*28,y=-10+floor(i/2)*20;al(k);dot(c,x,y,7);if(i===0){box('#fff',x-2.6,y-1,5.2,4);line('#fff',.6,x-1.4,y-1,x-1.4,y-3);line('#fff',.6,x+1.4,y-1,x+1.4,y-3)}if(i===1){line('#fff',.8,x-3,y+3,x+2,y-3);dot('#fff',x+2.4,y-3.4,1)}if(i===2){line('#fff',.8,x-4,y-4,x+4,y+4);line('#fff',.8,x+4,y-4,x-4,y+4)}if(i===3){fp('#fff',[x-3,y+3,x+3,y+3,x,y-3])}txt(s,x,y+11,2.2,c);al(1)});word('SAFETY GLASSES ON',12,34,2.6,RED,pr(.5,.4))}},
+ launch1:{m:'park',z:1.25,d(){/* launch 1: an empty bottle at 50 to 60 psi */const st=W.ST,G=g();tower(4,30);const go=st>=2?sm((W.SE)*.8):0,y=28-go*(1-go)*4*22-go*0;bottle(4,st>=2?18-sm(min(1,W.SE*.9))*22-max(0,W.SE-1.1)*20:18,1.2,0);
+  if(st>=1){const p=st===1?clamp(W.SE*.4):1;dot('#fff',28,4,7);G.strokeStyle=INK;G.lineWidth=.4;G.beginPath();G.arc(28,4,7,0,TAU);G.stroke();const a=PI*.75+p*PI*1.1;line(RED,.6,28,4,28+cos(a)*5,4+sin(a)*5);txt(floor(p*55)+' PSI',28,15,2.2,INK)}
+  if(st>=2){spray(4,16,clamp(1-W.SE),.6)}tag('EMPTY BOTTLE',4,-16,BLU,pr(.5,.3))}},
+ launch2:{m:'park',z:1.25,d(){/* launch 2: one third full of water, same pressure, much higher */const st=W.ST,u=st>=2?W.SE:0,y=st>=2?18-min(70,u*u*30):18;tower(4,30);bottle(4,y,1.2,st>=1?max(0,.33-u*.2):0);if(st>=2&&u<1.6)spray(4,y+2,1);
+  if(st>=1){box('#dfe7ee',24,-16,8,30);box(WATER,24,4,8,10);txt('1/3 WATER',28,18,2.2,BLU)}tag('SAME PRESSURE',4,-18,GRN,pr(.5,.3))}},
+ compare:{m:'park',z:1.25,d(){/* compare the two launches */const k=sm(pr(1.4,.3));box('#dfe7ee',-6,-20,10,44);box(BLU,-6,24-10*k,10,10*k);txt('EMPTY',-1,28,2.2,INK);box('#dfe7ee',20,-20,10,44);box(WATER,20,24-42*k,10,42*k);txt('WATER',25,28,2.2,INK)}},
+ end:{m:'parkdk',z:1.2,d(){const k=(W.T*.2)%1;bottle(12,mix(30,-30,k),1.2,.1);spray(12,mix(30,-30,k)+2,1-k)}}
+};
+const FIT={title:[1.35,10,10],why:[1.35,12,8],force:[1.35,10,12],first:[1.25,12,8],second:[1.3,12,6],lighter:[1.3,12,8],third:[1.3,12,6],chk1:[1.35,12,10],site:[1.15,12,2],safety:[1.25,12,8],launch1:[1.35,10,10],launch2:[1.25,10,6],compare:[1.25,12,4],end:[1.05,12,4]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8];S[k].d=function(){if(k==='end')box('#16304a',-140,-90,280,200);else{box(lg(0,-90,0,110,'#9fd4f2','#dff2fb','#cfeec0'),-140,-90,280,200);Amb.draw(W.g,innerWidth,innerHeight,W.T,'park',{dpr:W.g.canvas.width/innerWidth,boost:2})}const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+W.init({
+ moods:{park:{sky:['#9fd4f2','#dff2fb','#cfeec0'],hill:['#cfeec0','#cfeec0'],ground:['#7fbf5a','#5f9f42'],deco:'#dff2fb'},parkdk:{sky:['#16304a','#16304a','#16304a'],hill:['#16304a','#16304a'],ground:['#16304a','#16304a'],deco:'#16304a',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
