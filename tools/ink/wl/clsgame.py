@@ -113,7 +113,7 @@ for _l in q.split('\n'):
 q='\n'.join(_out)  # _dedupe
 open(f'/tmp/gk/d{ID}.js','w').write(q+tail)
 kit=open('/tmp/wl/kit_ink.js').read()+open('/tmp/wl/kit_helpers.js').read()
-h=open('/tmp/wl/hrange.js' if opt.get('range') else '/tmp/wl/hlife.js' if opt.get('life') else '/tmp/wl/hclass.js').read().replace("const exp=Math.exp,","const ")
+h=open(opt['world']).read().replace('const exp=Math.exp,','const ') if opt.get('world') else open('/tmp/wl/hrange.js' if opt.get('range') else '/tmp/wl/hlife.js' if opt.get('life') else '/tmp/wl/hclass.js').read().replace("const exp=Math.exp,","const ")
 f=open('/tmp/gk/g10602h.js').read();frame=f[f.index("function bgHall()"):]
 pre="""const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
 const W={T:0,SE:99};const sm=v=>{v=clamp(v);return v*v*(3-2*v)};const GRN2='#2fbf4f';
@@ -139,8 +139,8 @@ function bay(PN,bad,done,age){/* the team's place at the safety table on the ran
  rso(46,.72,{mouth:bad?'o':done?'grin':'talk',L:[-7,-22]});
  if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',30+k*3,14-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,10+sin(W.T*3+k),1.4)}
 '''
-ex=(ex[:ex.index('function bay(')]+RANGEBAY) if opt.get('range') else (ex[:ex.index('function bay(')]+LIFEBAY) if opt.get('life') else ex
-frame=frame.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}") if opt.get('range') else frame.replace("rangeRoom('day',{fl:31,lanes:1});","hall('day');" if opt.get('life') else "room('day',{});")
+ex=(ex[:ex.index('function bay(')]+open(opt['bay']).read()) if opt.get('bay') else (ex[:ex.index('function bay(')]+RANGEBAY) if opt.get('range') else (ex[:ex.index('function bay(')]+LIFEBAY) if opt.get('life') else ex
+frame=frame.replace("rangeRoom('day',{fl:31,lanes:1});",opt.get('bgcall','')) if opt.get('bay') else frame.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}") if opt.get('range') else frame.replace("rangeRoom('day',{fl:31,lanes:1});","hall('day');" if opt.get('life') else "room('day',{});")
 frame=frame.replace("g.fillStyle='#e9e4da';g.fillRect(0,0,w,h);","g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);")
 frame=frame.replace("s2='CHECK AGAIN'","s2="+json.dumps(opt.get('wrongMsg','NOT QUITE'))).replace("s2='PROVED SAFE'","s2="+json.dumps(opt.get('doneMsg','LESSON COMPLETE'))).replace("+' CHECKS'","+' "+opt.get('unit','steps').upper()+"'")
 frame=frame.replace("g.translate(-22,-21);bay(Pp,bad,done,age);","g.translate(-24,-14);bay(Pp,bad,done,age);").replace("const cw=Wd*.64,u=min(cw/50,Hd/30);","const cw=Wd*.64,u=min(cw/52,Hd/56);")
