@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M107.04 Review Game: State the Aim and Motto of the Air Cadet Program</title>
-<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.04, state the aim and motto of the air cadet program. The squadron drill hall: each squad learns the aim and motto; every right answer brings one more cadet into the line and ticks the next point on the rolling whiteboard; a wrong answer and the squad hesitates.">
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M107.04, the aim and motto of the air cadet program. The squadron banner: every right answer stitches one more emblem on.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet coach.
-   IDEA: the lesson's drill hall. Each squad learns the aim and motto: every right answer brings one more cadet into the line and ticks the next point on the rolling whiteboard.
-   PICTURE: each squad's view of the drill hall with high windows and pennants, the rolling whiteboard, the squad leader talking, eight cadets lining up, a card of ticks. A wrong answer and the squad hesitates.
-   COLOUR and TYPE: drill hall cream and wood, uniform blue, marker blue, red and green. Barlow Condensed for labels, Barlow for questions.
-   LAYOUT: question and answers on the left, the squads on the right; on a phone they sit between them. */
+/* VOICE: a friendly senior cadet on a first parade night.
+   IDEA: the game: each right answer stitches one more emblem onto the team banner on the squadron hall wall, where a banner unrolls for each part: the mission as a path from youth to adulthood, the vision as a sunrise, the aim as three panels, and the motto on the crest.
+   PICTURE: the inked drill hall, a wooden rod with a cloth banner that unrolls from the top, new cadets looking up at it.
+   COLOUR and TYPE: hall cream, navy and gold banners, sky blue and green for the vision. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the banner right; on a phone it is on top. Full text for every slide is in the presenter notes. */
 :root{--bg:#e8e2d4;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
 *{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
@@ -68,10 +68,10 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
 <form id="menu" class="full"><div class="box">
  <p class="lab">EO M107.04 · Review game</p>
  <h1>State the Aim and Motto of the Air Cadet Program</h1>
- <p>Your squad learns the aim and motto. A right answer <b>brings one more cadet into the line</b>; a wrong one and the squad hesitates. Get all eight. Stuck? Pass to the other squad.</p>
+ <p>Your team makes the squadron banner. A right answer <b>stitches one more emblem on</b>; a wrong one and you unpick it. Stitch all eight. Stuck? Pass to the other team.</p>
  <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
  <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
- <button class="go" id="start" type="submit">Fall in</button>
+ <button class="go" id="start" type="submit">Hang the banner</button>
  <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
  <small>Powered by FSgt Chanchalani</small>
 </div></form>
@@ -81,7 +81,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
  <div id="opts"></div><div id="task"></div>
 </main>
 <div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
-<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New squad</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New banner</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {
@@ -112,7 +112,7 @@ sections[1].task=()=>({q:'Put the motto in order.',order:['To Learn','To Serve',
 sections[0].task=()=>({q:'Put the three parts of the aim in the order the guide lists them.',order:['Citizenship and leadership','Physical fitness','Sea, land and air activities of the CF'],why:'Citizenship and leadership; physical fitness; sea, land and air activities.'});
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' emblems',scoreName:'Emblems',teamNames:["Red squad", "Blue squad"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
@@ -193,14 +193,80 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const CK=["MISSION", "VISION", "CITIZENSHIP", "LEADERSHIP", "FITNESS", "SEA LAND AIR", "TO LEARN", "TO SERVE"];const BOARD="OUR AIM";
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
 
-function bay(PN,bad,done,age){/* the team's squad in the drill hall: each right answer brings one more cadet into the line */const n=floor(PN+.001);hall('day');
- wb(()=>{btxt(BOARD,24,-10,3,MK[0]);for(let i=0;i<8;i++){const x=10.4+i*3.6,y=-2;BX(null,x-1.3,y-1.3,2.6,2.6,.25);if(i<n)tickB(x,y)}},14,40);lead(4,.72,{mouth:bad?'o':done?'grin':'talk',R:[9,-24]});
- for(let i=0;i<8;i++){const on=i<n,x=12+i*4.4;al(on?1:.25,()=>cad(x,46,.52,{mouth:on?(done?'grin':'smile'):'flat',look:[0,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1,ph:i}))}
- if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',30+k*3,26-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,20+sin(W.T*3+k),1.4)}
+const lb=(t,x,y,c='#14161c')=>pill(t,x,y,c,'#fff',1.3);
+const BNX=35,BNW=14.4,BNY=10.8,BNH=20.2;
+function banner(col,u,f){const h=BNH*clamp(u);BX('#8a6238',BNX-BNW/2-1,BNY-1,BNW+2,1,.3);O('#ffcf24',BNX-BNW/2-1.2,BNY-.5,.6,.2);O('#ffcf24',BNX+BNW/2+1.2,BNY-.5,.6,.2);
+ if(h<.3)return;g.save();g.beginPath();g.rect(BNX-BNW/2,BNY,BNW,h);g.clip();BX(col,BNX-BNW/2,BNY,BNW,BNH,0);P(col,[[BNX-BNW/2,BNY+BNH],[BNX,BNY+BNH+2],[BNX+BNW/2,BNY+BNH]],0);if(f)f();g.restore();
+ g.strokeStyle=DARK;g.lineWidth=.3;g.strokeRect(BNX-BNW/2,BNY,BNW,h);if(u<1)BX('#ffcf24',BNX-BNW/2,BNY+h-.5,BNW,1,.25)}
+function crowd(){[[25.4,0],[45,3]].forEach(([x,k],i)=>cad(x,40.4,.32,{mouth:'smile',look:[x<BNX?.6:-.6,-.6],skin:CSK[k],hair:CHR[(k+1)%5],long:i===1,ph:i}))}
+function hall(){hallBG();BX("#7a5530",BNX-10,8.8,20,26.8,.4);BX("#efe6d2",BNX-9.2,9.6,18.4,25.2,.25);crowd()}
+function roll(){return sm(clamp(W.E/1.2))}
+function house(x,y,c){BX(c,x-1.4,y-1.2,2.8,2.4,.25);P('#d42a20',[[x-1.8,y-1.2],[x+1.8,y-1.2],[x,y-3]],.25)}
+function mission(st){L('#c9b98f',1.6,BNX-5,28.6,BNX+4.4,13.6);const q=st>=1?sm(clamp((W.E)%6/5)):0;
+ if(st>=3){house(BNX+3.2,25.6,'#fff');house(BNX+5.6,27.2,'#f3ecd8')}
+ cad(mix(BNX-4.4,BNX+3.6,q),mix(29.4,15.6,q),mix(.17,.25,q),{mouth:'smile',look:[1,0],skin:CSK[1],hair:CHR[2],ph:0});
+ if(st>=1)pill('YOUTH',BNX-4,30.4,'#1f6fb5','#fff',.95);if(st>=2)pill('ADULTHOOD',BNX-2.6,12.6,'#2f8a3a','#fff',.95);if(st>=3)pill('COMMUNITY',BNX+3.6,30.4,'#b06a1a','#fff',.95)}
+function vision(st){O('#ffcf24',BNX,26,4+sin(T)*.2,.3);for(let i=0;i<9;i++){const a=PI+i*PI/8;L('#ffcf24',.4,BNX+cos(a)*5,26+sin(a)*5,BNX+cos(a)*7,26+sin(a)*7)}BX('#2f8a3a',BNX-BNW/2,26,BNW,6,0);
+ const B=['FUN','CHALLENGING','WELL ORGANIZED','SAFE'];if(st>=2)B.forEach((b,i)=>pill(b,BNX-3.6+(i%2)*7.2,15.2+floor(i/2)*2.8,'#fff','#1d3f7a',.85));if(st>=3)lb('LEADERS OF TOMORROW',BNX,29,'#14161c');if(st>=1&&st<2)lb('PROGRAM OF CHOICE',BNX,16,'#14161c')}
+function icon3(k,x,y){if(k===0){house(x-1.6,y+.6,'#fff');cad(x+1.4,y+2,.12,{mouth:'smile',look:[-1,0],skin:CSK[2],hair:CHR[1],ph:0})}
+ if(k===1){const r=T*4;cad(x,y+2.2,.13,{mouth:'grin',look:[1,0],skin:CSK[4],hair:CHR[3],ph:r})}
+ if(k===2){P('#5f6873',[[x-2.6,y+1.4],[x+2.2,y+1.4],[x+1.6,y+2.4],[x-2,y+2.4]],.2);BX('#5f6873',x-1,y,1.6,1.4,.2);P('#fff',[[x-2.4,y-1.6],[x+2.4,y-2.2],[x+2.4,y-1.4]],.2);P('#fff',[[x,y-2.4],[x+.8,y-1.8],[x,y-.8]],.15)}}
+const AIM=[['CITIZENS AND LEADERS','#1d3f7a'],['PHYSICAL FITNESS','#d42a20'],['SEA, LAND AND AIR','#2f8a3a']];
+function aimPanels(st,only){AIM.forEach(([n,c],i)=>{const x=BNX-5.2+i*5.2,on=only===undefined?(st===0||i<st):i===only;al(on?1:.25,()=>{RR('#fff',x-2.4,15,4.8,8,.4,.25);icon3(i,x,18.4);pill(['CITIZENS','FITNESS','FORCES'][i],x,25.4,c,'#fff',.85)})})}
+function crest(st){O("#1d3f7a",BNX,17,4.6,.4);O("#ffcf24",BNX,17,3.4,.3);P('#1f6fb5',[[BNX-2.4,17.4],[BNX+2.4,16.4],[BNX+2.4,17.2]],.2);P('#1f6fb5',[[BNX-.4,15],[BNX+.8,17],[BNX-.2,18.6]],.15);
+ ['TO LEARN','TO SERVE','TO ADVANCE'].forEach((m,i)=>{if(st===0||i<st){const y=23.4+i*2.5;RR("#f3ecd8",BNX-5.6,y-1.05,11.2,2.1,.3,.25);txt(m,BNX,y+.4,1.05,'#1d3f7a')}})}
+const CK=["MISSION", "VISION", "CITIZENSHIP", "LEADERSHIP", "FITNESS", "SEA LAND AIR", "TO LEARN", "TO SERVE"];const BOARD="OUR AIM";
+function bay(PN,bad,done,age){/* the squadron banner: each right answer stitches one more emblem onto the team's banner */const n=floor(PN+.001);hallBG();
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ const X=24,Y=4,Wd=14,H=21;BX('#8a6238',X-Wd/2-1,Y-1,Wd+2,1,.3);BX('#1d3f7a',X-Wd/2,Y,Wd,H,.35);P('#1d3f7a',[[X-Wd/2,Y+H],[X,Y+H+2.4],[X+Wd/2,Y+H]],.35);
+ for(let i=0;i<8;i++){const x=X-3.2+(i%2)*6.4,y=Y+3.4+floor(i/2)*4.8;if(i<n){O('#ffcf24',x,y,2,.3);txt('★',x,y+.6,2,'#1d3f7a')}else O('rgba(255,255,255,.18)',x,y,2,0)}
+ cad(40,40.4,.42,{mouth:bad?'flat':done?'grin':'smile',look:[-1,-.4],skin:CSK[2],hair:CHR[1],ph:0});
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',36+k*3,20-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(10+k*9,36+sin(T*3+k),1.4)}
 function bgHall(){}
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);hall('day');g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);hallBG();g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
  const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
   let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
   const n=G.teams.length,rh=ah/n;
@@ -211,10 +277,10 @@ function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T
    /* the checklist on the team's kneeboard */const kx=x0+cw+Wd*.02,kw=Wd*.32,ky=y0+Hd*.16,kh=Hd*.8;g.fillStyle='#f5f1e6';g.beginPath();g.roundRect(kx,ky,kw,kh,6);g.fill();g.fillStyle='#8d97a3';g.fillRect(kx+kw/2-14,ky-5,28,9);
    const lh=kh/(N+.6),fs2=max(9,min(15,lh*.52));g.font=`700 ${fs2}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
    for(let k=0;k<N;k++){const yy=ky+lh*(k+.8),on=k<floor(Pp+.001);g.strokeStyle=on?GRN2:'#8a8070';g.lineWidth=1.6;g.beginPath();g.arc(kx+12,yy,fs2*.45,0,TAU);g.stroke();if(on){g.beginPath();g.moveTo(kx+12-fs2*.25,yy);g.lineTo(kx+12-fs2*.05,yy+fs2*.22);g.lineTo(kx+12+fs2*.3,yy-fs2*.25);g.stroke()}g.fillStyle=on?'#1f6b2f':'#5a5448';g.fillText(CK[k],kx+12+fs2*.9,yy)}
-   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="NOT QUITE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
-   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="TO ADVANCE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
+   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="UNPICK IT";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
+   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="BANNER COMPLETE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
    g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
-   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' CADETS';
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' EMBLEMS';
    g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
    g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
  requestAnimationFrame(frame)}
