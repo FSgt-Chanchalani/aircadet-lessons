@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M336.01 Describe Properties of the Atmosphere</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M336.01, describe properties of the atmosphere. A weather balloon rises from a weather station and the sky darkens as the deck climbs: 100 molecules of air, water vapour becoming cloud, the four layers with a tennis-ball-and-bowls demonstration, the jet stream, the ozone layer, a balloon pop, meteors, the sun-blasted thermosphere, the standard atmosphere card and air parcels rising and sinking.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a weather-station technician on launch day: curious, steady, a little awed by how high the balloon goes.
+   IDEA: the atmosphere seen on one weather balloon ascent. The deck rises: the sky moves from pale blue to navy to black with stars, and a radiosonde readout shows altitude, temperature and pressure. A jar of 100 molecules (78 nitrogen, 21 oxygen, 1 other), vapour becoming drops, ice and cloud, the four layers with a tennis ball and clear bowls, the jet stream and tropopause, the ozone layer stopping sun rays as the balloon grows and pops, meteors burning in the mesosphere, the sun-blasted thermosphere, the standard atmosphere card, and air parcels moving, rising and sinking.
+   PICTURE: a sky gradient that darkens slide by slide, a white balloon with an orange radiosonde, layer bands in blues.
+   COLOUR and TYPE: sky blues to night navy, white, orange; blue nitrogen, red oxygen, yellow other. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a wash, the sky right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#cfeaf9;--ink:#10233a;--inkdk:#ffffff;--acc:#c8331c;--accdk:#ffb36a;--lab:#1f5fae;--labdk:#9fd8ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
+.ls li small{display:block;font-size:.78em;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M336.01 · 30 min</p><h1 class="lt">Describe Properties of the Atmosphere</h1><p class="big">Up through the <b>atmosphere</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe Properties of the Atmosphere.</p><p>By the end of this lesson you will have described properties of the atmosphere.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Where weather comes from</h2><p class="big">Know the air, understand the <b>weather</b></p></div><aside class="say" hidden><p>Describing the properties of the atmosphere helps you understand how weather conditions are created.</p></aside></section>
+<section class="slide" data-id="mix" data-steps="3"><div class="col"><p class="k">Composition · 5 min</p><h2>What air is made of</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Nitrogen</strong>78%</li>
+<li class="big" data-s="2"><strong>Oxygen</strong>21%</li>
+<li class="big" data-s="3"><strong>Other gases</strong>About 1%</li></ul></div><aside class="say" hidden><p>The atmosphere is a mixture of invisible gases, with small particles of dust and debris in the lower levels. Up to 250 000 feet above sea level it is mostly nitrogen, oxygen, argon, carbon dioxide, hydrogen, water vapour and several other gases. Nitrogen is the most abundant at 78 percent.</p><p>Oxygen is second at 21 percent.</p><p>The rest of the gases make up about 1 percent.</p></aside></section>
+<section class="slide" data-id="water"><div class="col"><p class="k">Composition</p><h2>Water vapour</h2><p class="big">The most important gas for <b>weather</b></p></div><aside class="say" hidden><p>Water vapour is found only in the lower layers of the atmosphere, and the amount is never constant. From the standpoint of weather it is the most important gas: it can change from a gas into water droplets or ice crystals, and it is responsible for forming clouds.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Nitrogen?</span><div class="ans" data-s="1"><span><b>78</b> percent</span></div></li>
+<li><span class="q">Oxygen?</span><div class="ans" data-s="2"><span><b>21</b> percent</span></div></li>
+<li><span class="q">Most important for weather?</span><div class="ans" data-s="3"><span><b>Water vapour</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. How much of the atmosphere is nitrogen? 78 percent.</p><p>Q2. How much is oxygen? 21 percent.</p><p>Q3. From the standpoint of weather, which gas is the most important? Water vapour.</p></aside></section>
+<section class="slide" data-id="layers" data-steps="5"><div class="col"><p class="k">Layers · 10 min</p><h2>Four layers</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Troposphere</b></li>
+<li class="big" data-s="2"><b>Stratosphere</b></li>
+<li class="big" data-s="3"><b>Mesosphere</b></li>
+<li class="big" data-s="4"><b>Thermosphere</b></li></ul></div><aside class="say" hidden><p>Show Figure 13-1-1. The atmosphere is divided into four distinct layers. Demonstrate with a tennis ball (or small globe) and clear plastic bowls: put the ball on a table and place a bowl over it as you introduce each layer. The troposphere,</p><p>the stratosphere,</p><p>the mesosphere,</p><p>and the thermosphere.</p><p>The exosphere is not actually a layer of the atmosphere: it is the first vestiges of outer space.</p></aside></section>
+<section class="slide" data-id="tropo" data-steps="3"><div class="col"><p class="k">Layers</p><h2>Troposphere</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Most <b>weather</b> happens here</li>
+<li class="big" data-s="2">Colder as you climb, to <b>-56°C</b></li>
+<li class="big" data-s="3">The <b>jet stream</b> is near the top</li></ul></div><aside class="say" hidden><p>The troposphere is the lowest layer, from the ground to varying heights. Pressure, density and temperature all decrease with altitude; the temperature drops to a low of -56 degrees Celsius.</p><p>Most weather occurs here because of water vapour and strong vertical currents caused by terrestrial radiation. That radiation makes the troposphere extend to varying heights: there is more radiation at the equator than at the poles.</p><p>The jet stream is in the upper troposphere. The top of the troposphere is the tropopause, the boundary with the stratosphere.</p></aside></section>
+<section class="slide" data-id="strato" data-steps="2"><div class="col"><p class="k">Layers</p><h2>Stratosphere</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">The <b>ozone</b> layer</li>
+<li class="big" data-s="2">Warmer as you climb, to <b>0°C</b></li></ul></div><aside class="say" hidden><p>The stratosphere extends 50 000 feet upward from the tropopause. Pressure keeps decreasing. The bulk of the ozone layer is here, stopping more harmful solar radiation from reaching the earth's surface;</p><p>that absorption explains why the temperature gradually rises to 0 degrees Celsius. The top of the stratosphere is the stratopause, the boundary with the mesosphere.</p></aside></section>
+<section class="slide" data-id="meso" data-steps="2"><div class="col"><p class="k">Layers</p><h2>Mesosphere</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Meteors</b> burn up</li>
+<li class="big" data-s="2">Down to <b>-100°C</b></li></ul></div><aside class="say" hidden><p>In the mesosphere the temperature decreases again. Meteorites usually burn up in this layer.</p><p>The temperature reaches a low of -100 degrees Celsius at about 275 000 feet. The top of the mesosphere is the mesopause, the boundary with the thermosphere.</p></aside></section>
+<section class="slide" data-id="thermo"><div class="col"><p class="k">Layers</p><h2>Thermosphere</h2><p class="big">The first layer the <b>sun</b> hits</p></div><aside class="say" hidden><p>The thermosphere is the highest of the four layers, named for its intense temperatures. It is the first layer affected by solar radiation, and the few oxygen molecules there absorb a great deal of it. The temperature varies with solar activity.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Four layers?</span><div class="ans" data-s="1"><span>Tropo, strato, meso, <b>thermo</b></span></div></li>
+<li><span class="q">Most weather?</span><div class="ans" data-s="2"><span>The <b>troposphere</b></span></div></li>
+<li><span class="q">Ozone layer?</span><div class="ans" data-s="3"><span>The <b>stratosphere</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Name the four layers of the atmosphere. Troposphere, stratosphere, mesosphere and thermosphere.</p><p>Q2. In which layer does most weather occur? The troposphere.</p><p>Q3. In which layer is the ozone layer found? The stratosphere.</p></aside></section>
+<section class="slide" data-id="isa" data-steps="4"><div class="col"><p class="k">Standard atmosphere · 5 min</p><h2>ICAO standard atmosphere</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Perfectly <b>dry</b> air</li>
+<li class="big" data-s="2"><b>29.92</b> in Hg at sea level</li>
+<li class="big" data-s="3"><b>15°C</b> at sea level</li>
+<li class="big" data-s="4"><b>-1.98°C</b> per 1 000 ft</li></ul></div><aside class="say" hidden><p>How temperature, pressure and density fall with altitude is not constant; it varies with local conditions, so aviation needs an international standard. Different regions have different standards. North America's ICAO standard is based on the summer and winter averages at 40 degrees north latitude, and assumes: the air is a perfectly dry gas;</p><p>a mean sea level pressure of 29.92 inches of mercury;</p><p>a mean sea level temperature of 15 degrees Celsius;</p><p>and a temperature decrease of 1.98 degrees Celsius per 1 000 feet.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Why a standard?</span><div class="ans" data-s="1"><span>Real air <b>varies</b></span></div></li>
+<li><span class="q">Based on?</span><div class="ans" data-s="2"><span>Averages at <b>40° north</b></span></div></li>
+<li><span class="q">Four assumptions?</span><div class="ans" data-s="3"><span>Dry, 29.92, 15°C, <b>1.98°C</b>/1 000 ft</span></div></li></ol></div><aside class="say" hidden><p>Q1. Why is there an international standard atmosphere? The decrease in temperature, pressure and density with altitude is not constant but varies with local conditions.</p><p>Q2. What is the basis for North America's ICAO standard atmosphere? The summer and winter averages for 40 degrees north latitude.</p><p>Q3. What are its four assumptions? Perfectly dry air; mean sea level pressure of 29.92 inches of mercury; mean sea level temperature of 15 degrees Celsius; temperature decreasing 1.98 degrees Celsius per 1 000 feet.</p></aside></section>
+<section class="slide" data-id="props" data-steps="3"><div class="col"><p class="k">Properties · 5 min</p><h2>Three properties</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Mobility</strong>Air moves around</li>
+<li class="big" data-s="2"><strong>Expansion</strong>Rises, expands, cools</li>
+<li class="big" data-s="3"><strong>Compression</strong>Sinks, shrinks, warms</li></ul></div><aside class="say" hidden><p>The properties of the atmosphere make weather possible. Mobility: air can move from place to place, which is why an air mass that forms over the Arctic can affect places to the south.</p><p>Capacity for expansion, the most important: rising air meets lower pressure, so it expands and cools. The cooling may be enough for condensation, clouds and precipitation.</p><p>Capacity for compression, the opposite: cooled, denser air sinks, decreasing in volume and increasing in temperature.</p></aside></section>
+<section class="slide" data-id="factors"><div class="col"><p class="k">Properties</p><h2>What drives them</h2><p class="big">Temperature, density, <b>pressure</b></p></div><aside class="say" hidden><p>Three factors affect these properties: temperature, density and pressure. Temperature changes air density, which makes air move vertically, expanding and compressing. That vertical movement creates pressure differences, so air moves horizontally across the surface to fill the gaps: mobility.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Three properties?</span><div class="ans" data-s="1"><span>Mobility, expansion, <b>compression</b></span></div></li>
+<li><span class="q">Most important?</span><div class="ans" data-s="2"><span>Capacity for <b>expansion</b></span></div></li>
+<li><span class="q">Three factors?</span><div class="ans" data-s="3"><span>Temperature, density, <b>pressure</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What are the three properties of the atmosphere? Mobility, capacity for expansion and capacity for compression.</p><p>Q2. Which is the most important? Capacity for expansion.</p><p>Q3. What three factors affect them? Temperature, density and pressure.</p><p>End of lesson: name the four layers; why is there an international standard atmosphere; which property is most important?</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="stars" data-pal="#04050d,#7cc4f2,#ff8a3d" data-qs="banner"><ul class="fin-sum"><li>Air: <b>78%</b> nitrogen, <b>21%</b> oxygen; water vapour makes weather.</li><li>Troposphere, stratosphere, mesosphere, <b>thermosphere</b>.</li><li>Mobility, compression and, most of all, <b>expansion</b>.</li></ul><p class="fin-close">Understanding why weather happens lets you anticipate flying conditions, from flight planning to deciding whether to take an umbrella.</p><p class="fin-note">Atmosphere is part of the Aviation Subjects combined assessment.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
+const INK='#10233a',WH='#ffffff',N2='#3f7fe0',O2='#e5483a',OT='#f2c230',GRN='#2fa86b',ORA='#ff8a3d',LAY=['#7cc4f2','#4a78c8','#2e3a8c','#1a1446'];
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+let ALT=0;/* 0 ground .. 1 top of the thermosphere: the sky changes as the deck rises */
+/* ---------- a weather balloon's ascent: the sky darkens as we rise ---------- */
+function sky(){const a=ALT,top=a<.3?mixc('#5fb2ea','#2b4ea8',a/.3):a<.6?mixc('#2b4ea8','#0d1240',(a-.3)/.3):mixc('#0d1240','#04050d',(a-.6)/.4),bot=a<.3?mixc('#cfeaf9','#6f9be0',a/.3):a<.6?mixc('#6f9be0','#1c2470',(a-.3)/.3):mixc('#1c2470','#0a0c22',(a-.6)/.4);
+ box(lg(0,-90,0,110,top,bot),-140,-90,280,200);if(a>.35){for(let i=0;i<70;i++){const q=W.R[i];al(clamp((a-.35)*2)*(.4+.5*q[2]));dot('#fff',-140+q[0]*280,-90+q[1]*200,.18+q[2]*.25);al(1)}}
+ if(a<.15){box(lg(0,40,0,110,'#6fa860','#3f7a3a'),-140,40+a*200,280,120)}}
+function mixc(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);t=clamp(t);const c=[16,8,0].map(s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function dkText(){return ALT>.3}
+function word(s,x,y,z,c,p=1){al(clamp(p*1.5));txt(s,x,y,z,c||(dkText()?WH:INK));al(1)}
+function tag(s,x,y,c=INK,p=1){al(clamp(p*1.5));pill(s,x,y,{bg:c,z:2.4});al(1)}
+/* the weather balloon with its radiosonde; r = balloon radius (it grows as pressure falls) */
+function balloon(x,y,r=5,sw=0){const G=g();const bx=x+sin(W.T*.8)*sw;G.strokeStyle=dkText()?'#cfd6e6':'#55606e';G.lineWidth=.2;G.beginPath();G.moveTo(bx,y+r);G.lineTo(x,y+r+10);G.stroke();
+ const gr=G.createRadialGradient(bx-r*.35,y-r*.35,r*.1,bx,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d9dde6');G.fillStyle=gr;G.beginPath();G.ellipse(bx,y,r*.92,r,0,0,TAU);G.fill();fp('#c9cfd9',[bx-1,y+r-.2,bx+1,y+r-.2,bx,y+r+1]);
+ box(ORA,x-1.6,y+r+10,3.2,2.6);box('#fff',x-1,y+r+10.6,2,.6)}
+function readout(x,y,alt,tc,p){const G=g();G.fillStyle='rgba(8,14,28,.82)';G.beginPath();G.roundRect(x,y,24,12,1.2);G.fill();txt('ALT '+alt,x+2,y+3.6,1.9,'#9fe8ff',{a:'left'});txt('TEMP '+tc,x+2,y+7,1.9,'#ffd27a',{a:'left'});txt('PRESS '+p,x+2,y+10.4,1.9,'#a8f0b8',{a:'left'})}
+function arrow(c,w,x1,y1,x2,y2,p=1){const x=mix(x1,x2,p),y=mix(y1,y2,p);line(c,w,x1,y1,x,y);if(p>.9){const a=atan2(y2-y1,x2-x1),h=w*3;fp(c,[x,y,x-cos(a-.45)*h,y-sin(a-.45)*h,x-cos(a+.45)*h,y-sin(a+.45)*h])}}
+function cloud(x,y,s,c='#fff',a=1){al(a);ell(c,x,y,6*s,2.4*s);ell(c,x-3*s,y-1.4*s,3.4*s,2.6*s);ell(c,x+2.6*s,y-2*s,3.8*s,3*s);al(1)}
+/* the four layers as a cross-section; hi marks one layer */
+function layers(x,y,w,h,hi=-1,p=1){const nm=['TROPOSPHERE','STRATOSPHERE','MESOSPHERE','THERMOSPHERE'],hs=[.2,.24,.24,.32];let yy=y+h;nm.forEach((n,i)=>{const hh=h*hs[i];yy-=hh;if(i>=p*4+.01)return;al(hi<0||hi===i?1:.4);box(LAY[i],x,yy,w,hh);txt(n,x+w/2,yy+hh*.6,2.3,WH);if(i<3){box('rgba(255,255,255,.5)',x,yy,w,.25)}al(1)})}
+const S={
+ title:{m:'sky',A:0,z:1.25,d(){const k=sm(pr(3,.4));const G=g();box('#e9ecef',-12,30,14,10);fp('#c94a3a',[-14,30,4,30,-5,24]);line('#55606e',.4,14,40,14,20);balloon(mix(8,14,k),mix(22,-14,k),mix(4.6,5.8,k),1.2);readout(20,-2,floor(k*12000)+' ft',(15-k*24).toFixed(0)+'°C',(29.9-k*11).toFixed(1))}},
+ why:{m:'sky',A:.02,z:1.25,d(){const k=(W.T*.15)%1;for(let i=0;i<3;i++)cloud(-6+i*18,4+sin(i)*4,1+.3*sm(k*2-i*.3),'#fff',.9);balloon(14,-12,5,1);word('HOW WEATHER IS MADE',12,30,3,INK,pr(.6,.4))}},
+ mix:{m:'sky',A:.04,z:1.25,d(){/* 100 molecules: 78 nitrogen, 21 oxygen, 1 other */const st=W.ST;const G=g();G.fillStyle='rgba(255,255,255,.55)';G.beginPath();G.roundRect(-14,-20,40,44,3);G.fill();
+  for(let i=0;i<100;i++){const c=i<78?N2:i<99?O2:OT,show=i<78?st>=1:i<99?st>=2:st>=3,x=-11+(i%10)*3.8+sin(W.T*2+i)*.3,y=-17+floor(i/10)*3.8+cos(W.T*1.7+i)*.3;dot(show?c:'rgba(16,35,58,.15)',x,y,1.2)}
+  const L=[['NITROGEN 78%',N2],['OXYGEN 21%',O2],['OTHER 1%',OT]];L.forEach(([s,c],i)=>{if(st>i)tag(s,38,-12+i*10,c,stp(i))})}},
+ water:{m:'sky',A:.05,z:1.25,d(){/* water vapour changes into droplets or ice and makes clouds */const t=(W.T*.25)%1;for(let i=0;i<14;i++){const q=W.R[i+30],y=30-((t+q[0])%1)*40,x=-10+q[1]*44;const k=clamp((20-y)/30);al(.8);if(k<.4)dot('rgba(255,255,255,.7)',x,y,.4);else if(k<.75)dot('#5fa8ff',x,y,.8);else fp('#e8f6ff',[x,y-1,x+.9,y,x,y+1,x-.9,y]);al(1)}cloud(12,-16,1.6,'#fff',.95);word('VAPOUR → DROPS → ICE',12,32,2.6,INK,pr(.6,.4));tag('MOST IMPORTANT FOR WEATHER',12,-30,N2,pr(.6,1.2))}},
+ chk1:{m:'sky',A:.05,z:1.25,d(){balloon(12,0,6,1);['NITROGEN?','OXYGEN?','FOR WEATHER?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-14,-14,32][i],[N2,O2,GRN][i])})}},
+ layers:{m:'sky',A:.08,z:1.25,d(){/* the four layers, and the bowl demonstration: a tennis ball, a bowl per layer */const st=W.ST;layers(-18,-26,26,60,st>=1&&st<=4?st-1:-1,clamp(st/4));
+  const bx=25,by=26;dot('#c9e84a',bx,by,3);for(let i=0;i<min(4,st);i++){const r=5+i*3,G=g();G.strokeStyle='rgba(255,255,255,.75)';G.lineWidth=.5;G.beginPath();G.arc(bx,by+.2,r,PI,TAU);G.stroke()}box('#8a6a4a',bx-18,by+.2,36,1.4);
+  if(st>=5)word('EXOSPHERE: EDGE OF SPACE',12,-30,2.4,INK,stp(4))}},
+ tropo:{m:'sky',A:.15,z:1.25,d(){/* troposphere: weather, falling temperature, jet stream; taller at the equator */cloud(-2,18,1.3);cloud(22,14,1);balloon(10,-4,5.2,1);readout(20,-14,'30 000 ft','-45°C','8.9');
+  const G=g();G.strokeStyle='rgba(255,255,255,.9)';G.lineWidth=.6;G.setLineDash([2,1]);G.beginPath();for(let x=-20;x<=46;x+=2)G.lineTo(x,-22+sin(x*.12+W.T*.8)*1.6);G.stroke();G.setLineDash([]);word('JET STREAM',-8,-25,2.2,INK,pr(.6,.6));word('TROPOPAUSE',30,-27,2.2,INK,pr(.6,1));
+  tag('-56°C AT THE TOP',12,34,N2,pr(.6,1.4))}},
+ strato:{m:'skyhi',A:.4,z:1.25,d(){/* stratosphere: the ozone layer stops harmful sun rays; temperature climbs toward 0 °C */const k=sm(pr(2,.5));al(.55);box('#6fd2a8',-24,-4,72,8);al(1);word('OZONE LAYER',12,1,2.6,WH);
+  for(let i=0;i<6;i++){const x=-14+i*10,q=(W.T*.6+i/6)%1,y=-30+q*26;al(1-q*.3);line('#ffd23f',.5,x+2,-30,x+2,min(y,-4));al(1)}
+  const r=mix(6,9,k);if(k<.95)balloon(28,22-k*8,r,.6);else{for(let i=0;i<8;i++){const a=i/8*TAU;line('#fff',.4,28+cos(a)*3,14+sin(a)*3,28+cos(a)*7,14+sin(a)*7)}word('POP!',28,26,2.6,WH)}readout(-14,16,'100 000 ft','-10°C','0.3')}},
+ meso:{m:'skyhi',A:.68,z:1.25,d(){/* mesosphere: meteors burn up; down to -100 °C */for(let i=0;i<4;i++){const q=(W.T*.3+i*.27)%1,x=40-q*60,y=-26+q*40+i*4;for(let k=0;k<10;k++){al((1-k/10)*(1-q*.6));dot(k<2?'#fff':ORA,x+k*1.4,y-k*.9,.9-k*.06);al(1)}}tag('METEORS BURN UP',12,30,ORA,pr(.6,.4));tag('-100°C',12,-30,'#3a5ad8',pr(.6,.9))}},
+ thermo:{m:'skyhi',A:.9,z:1.25,d(){/* thermosphere: the first layer hit by the sun; very hot */const G=g();const gr=G.createRadialGradient(46,-26,2,46,-26,26);gr.addColorStop(0,'#fff6c8');gr.addColorStop(.3,'#ffcf3a');gr.addColorStop(1,'rgba(255,160,40,0)');G.fillStyle=gr;G.fillRect(10,-60,80,70);
+  for(let i=0;i<14;i++){const q=W.R[i+50],x=-14+q[0]*40,y=-10+q[1]*34;al(.5+.5*sin(W.T*4+i));dot('#ff6a3d',x,y,.7);al(1)}word('FEW MOLECULES, VERY HOT',8,30,2.6,WH,pr(.6,.5))}},
+ chk2:{m:'skyhi',A:.3,z:1.25,d(){layers(0,-26,24,60);['FOUR LAYERS?','MOST WEATHER?','OZONE?'].forEach((s,i)=>{if(W.ST>i)tag(s,38,-14+i*14,[N2,GRN,ORA][i])})}},
+ isa:{m:'sky',A:.05,z:1.25,d(){/* ICAO standard atmosphere for North America */const st=W.ST,G=g();G.fillStyle='#fff';G.beginPath();G.roundRect(-14,-24,52,52,2);G.fill();box(INK,-14,-24,52,7);txt('STANDARD ATMOSPHERE',12,-19.4,2.4,WH);txt('40° NORTH, SUMMER + WINTER AVERAGES',12,-13,1.7,'#4a5a70');
+  const L=[['DRY AIR','Perfectly dry gas'],['29.92 in Hg','Sea level pressure'],['15°C','Sea level temperature'],['−1.98°C','per 1 000 ft']];L.forEach(([a,b],i)=>{if(st<=i)return;al(stp(i));box(['#e8f1ff','#fff1e4','#eafbef','#f4ecff'][i],-11,-9+i*9,46,7.6);txt(a,-8,-4+i*9,2.6,INK,{a:'left'});txt(b,34,-4+i*9,1.9,'#4a5a70',{a:'right'});al(1)})}},
+ chk3:{m:'sky',A:.05,z:1.25,d(){balloon(12,-2,6,1);['WHY A STANDARD?','BASED ON?','FOUR ASSUMPTIONS?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-14,-14,32][i],[N2,GRN,O2][i])})}},
+ props:{m:'sky',A:.03,z:1.25,d(){/* mobility, expansion, compression */const st=W.ST,q=(W.T*.35)%1;
+  if(st>=1){al(stp(0));const x=-8+mix(-6,6,q),y=mix(-12,10,q);ell('#bfe4ff',x,y,6,3);arrow(N2,.5,-14,-16,0,14,1);txt('MOBILITY',-8,-24,2.6,N2);txt('Arctic air moves south',-8,26,1.9,INK);al(1)}
+  if(st>=2){al(stp(1));const y=18-q*30,rr=2+q*3;dot(q>.7?'#ffffff':'#ffb36a',14,y,rr);if(q>.7)cloud(14,y-1,.5+q*.3);txt('EXPANSION',14,-24,2.6,O2);txt('Rises, expands, cools',14,26,1.9,INK);al(1)}
+  if(st>=3){al(stp(2));const y=-12+q*26,rr=5-q*2.4;dot(q>.5?'#ffb36a':'#bfe4ff',36,y,rr);txt('COMPRESSION',36,-24,2.6,GRN);txt('Sinks, shrinks, warms',36,26,1.9,INK);al(1)}}},
+ factors:{m:'sky',A:.03,z:1.25,d(){/* temperature changes density, density moves air up and down, that makes pressure differences, and air moves across to fill the gaps */const N=['TEMPERATURE','DENSITY','PRESSURE'],C=[O2,N2,GRN];N.forEach((s,i)=>{const a=-PI/2+i*TAU/3,x=12+cos(a)*20,y=6+sin(a)*18,p=pr(.5,.3+i*.4);al(clamp(p*1.5));dot(C[i],x,y,7.5);txt(s,x,y+1,2.2,WH);al(1)});
+  const t=W.T*.8;for(let i=0;i<3;i++){const a0=-PI/2+i*TAU/3+.5,a1=a0+TAU/3-1,G=g();G.strokeStyle=INK;G.lineWidth=.5;G.beginPath();G.arc(12,6,19,a0,a1);G.stroke();const e=a1;fp(INK,[12+cos(e)*19,6+sin(e)*19,12+cos(e-.12)*21,6+sin(e-.12)*21,12+cos(e-.12)*17,6+sin(e-.12)*17])}const q=(t%TAU);dot(OT,12+cos(q)*19,6+sin(q)*19,1)}},
+ chk4:{m:'sky',A:.03,z:1.25,d(){balloon(12,-2,6,1);['THREE PROPERTIES?','MOST IMPORTANT?','THREE FACTORS?'].forEach((s,i)=>{if(W.ST>i)tag(s,[-6,30,12][i],[-14,-14,32][i],[N2,O2,GRN][i])})}},
+ end:{m:'skydk',A:.5,z:1.2,d(){layers(-2,-26,28,60)}}
+};
+const FIT={title:[1.1,12,8],why:[1.1,12,6],mix:[1.05,15,4],water:[1.1,12,2],chk1:[1.1,12,8],layers:[1,10,4],tropo:[1.1,12,4],strato:[1.1,12,2],meso:[1.1,12,2],thermo:[1.1,12,2],chk2:[1,14,4],isa:[1.1,12,2],chk3:[1.1,12,8],props:[1.05,14,2],factors:[1.15,12,6],chk4:[1.1,12,8],end:[1,10,4]};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8],A=S[k].A||0;S[k].d=function(){ALT=A;sky();const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+const moods={};Object.keys(S).forEach(k=>{});
+W.init({
+ moods:{sky:{sky:['#5fb2ea','#9fd2f2','#cfeaf9'],hill:['#cfeaf9','#cfeaf9'],ground:['#6fa860','#3f7a3a'],deco:'#cfeaf9'},skyhi:{sky:['#0d1240','#1c2470','#2b3a90'],hill:['#2b3a90','#2b3a90'],ground:['#0d1240','#0d1240'],deco:'#2b3a90',dk:1},skydk:{sky:['#04050d','#0d1240','#1c2470'],hill:['#1c2470','#1c2470'],ground:['#04050d','#04050d'],deco:'#1c2470',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
