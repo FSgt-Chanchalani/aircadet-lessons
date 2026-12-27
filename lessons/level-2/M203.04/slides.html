@@ -4,66 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M203.04 Demonstrate Positive Group Dynamics</title>
-<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.04, demonstrate positive group dynamics. An ink-wash hand scroll of a long northern lake: a flock of geese migrates along it, joining a V one by one, landing in a circle to talk, turning together, taking turns at the front, and landing at sunset. A turtle on a log sticks its neck out to show trying new things.">
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.04, demonstrate positive group dynamics. The squadron drill hall: how groups grow, seven things good group members do, then a face-to-face speaking and listening activity.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a calm older cadet beside you on a long trip: warm, plain, encouraging.
-   IDEA: a good group is a flock. Each goose that joins makes the V stronger; they talk, listen, take turns at the front and land together. The deck is one migration along a lake, unrolled like a hand scroll.
-   PICTURE: ink-wash mountains and a long lake on rice paper; the camera travels along the shore as a flock of Canada geese builds its V, lands in a ring to talk, turns to face one way, swaps the lead, bumps and recovers, celebrates, and lands at a red sunset. A turtle on a log sticks its neck out.
-   COLOUR and TYPE: rice-paper cream, sumi ink black and greys, seal vermilion for key words and the stamps, a little autumn ochre. Georgia italic for headings, Barlow for sentences, Barlow Condensed for small labels.
-   LAYOUT: words on the left of the scroll like a painted inscription; the picture on the right. Navigation is a row of square red seal stamps along the bottom edge. */
-:root{--paper:#f2ead9;--paper2:#e8dcc4;--ink:#1f1d1b;--grey:#6b655c;--seal:#b8321f;--ochre:#b9822a}
+/* VOICE: a friendly senior cadet: real cadet life, short and clear.
+   IDEA: the squadron drill hall: how groups grow, what good group members do, then cadets face to face speaking and listening.
+   PICTURE: the inked drill hall with high windows, pennants and honour boards, inked cartoon cadets, the rolling whiteboard.
+   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:5vw;top:9vh;bottom:14vh;width:min(38vw,620px);display:flex;flex-direction:column}
-.col>*{opacity:0;filter:blur(3px);transition:opacity .2s,filter .2s}.slide.on .col>*{opacity:1;filter:none;transition:opacity .9s .15s,filter .9s .15s}
-.slide.on .col>*:nth-child(2){transition-delay:.3s}.slide.on .col>*:nth-child(3){transition-delay:.45s}.slide.on .col>*:nth-child(4){transition-delay:.6s}
-.k{margin:0 0 .9em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--grey)}
-.k::before{content:"";display:inline-block;width:.8em;height:.8em;background:var(--seal);margin-right:.6em;vertical-align:-.05em}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;line-height:1;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(56px,min(7.6vw,13vh),128px)}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
 .col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
-.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--grey)}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
 b{font-weight:700}
-.col p b,.col li b,.qc .ans b{color:var(--seal);font-size:1.08em}
-.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.3vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
-.ls li{position:relative;padding-left:1.4em;transition:opacity .5s,transform .5s}
-.ls li::before{content:"";position:absolute;left:0;top:.45em;width:.7em;height:2px;background:var(--ink)}
-.ls li.in::before{background:var(--seal);height:.5em;top:.35em}
-.ls[data-steps] li{opacity:.25}.ls[data-steps] li.in{opacity:1}
-.ls.tight{gap:clamp(3px,.8vh,10px);font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
-.ls li small{display:block;font-size:.78em;color:var(--grey)}
-.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(10px,2vh,18px);counter-reset:q}
-.qc li{counter-increment:q;padding-left:2.2em;position:relative}
-.qc li::before{content:counter(q);position:absolute;left:0;top:.1em;width:1.5em;height:1.5em;display:grid;place-items:center;border:2px solid var(--seal);color:var(--seal);font:700 clamp(14px,1.6vh,18px) "Barlow Condensed",sans-serif}
-.qc .q{display:block;font:italic clamp(20px,min(2.1vw,3.7vh),33px)/1.15 Georgia,serif}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s,opacity .6s;font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
-.qc .ans>span{overflow:hidden;padding-top:2px}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-.qc .ans.in>span{border-bottom:3px solid rgba(184,50,31,.35)}
-#seals{position:fixed;left:5vw;right:5vw;bottom:3.6vh;display:flex;gap:7px;z-index:5;flex-wrap:wrap}
-#seals button{appearance:none;width:15px;height:15px;border:1.5px solid rgba(31,29,27,.35);padding:0;background:transparent;cursor:pointer}
-#seals button.done{background:rgba(184,50,31,.35);border-color:transparent}#seals button.cur{background:var(--seal);border-color:var(--seal);transform:scale(1.25)}
-#seals button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (max-aspect-ratio:105/100){
- .col{left:6vw;right:6vw;width:auto;top:auto;bottom:8vh;max-height:50vh;overflow:hidden}
- h1{font-size:clamp(44px,13vw,72px)}.ls,.ls.tight{font-size:clamp(14px,3.8vw,18px);gap:5px}
- #seals{bottom:2.6vh;gap:4px}#seals button{width:10px;height:10px}
-}
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;filter:none!important}}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 
-<section class="slide" data-g="9" data-id="title" data-m="v"><div class="col"><p class="k">EO M203.04</p><h1 class="lt">Demonstrate Positive Group Dynamics</h1><p class="big">Show positive group dynamics in your team</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Demonstrate Positive Group Dynamics</p><p>Show positive group dynamics in your team.</p></aside></section>
-<section class="slide" data-g="5" data-id="review" data-m="v"><div class="col"><p class="k">Review · M103.03</p><h2>A successful team</h2><ul class="ls tight"><li class="big">Clear communication</li><li class="big">Mutual cooperation and support</li><li class="big">A common goal</li><li class="big">High esprit de corps</li></ul></div><aside class="say" hidden=""><p>A successful team</p><p>Clear communication</p><p>Mutual cooperation and support</p><p>A common goal</p><p>High esprit de corps</p><p>Teamwork: everyone included, tasks easier, communication grows.</p></aside></section>
-<section class="slide" data-g="9" data-id="why" data-m="v"><div class="col"><p class="k">Why it matters</p><h2>Better together</h2><p class="big">Positive group dynamics build your leadership skills</p></div><aside class="say" hidden=""><p>Better together</p><p>Positive group dynamics build your leadership skills.</p><p>Being a supportive team member can grow your self-confidence.</p></aside></section>
-<section class="slide" data-g="6" data-id="myth" data-m="lone"><div class="col"><p class="k">Part 1 · Group dynamics</p><h2>"Nobody feels the way I do"</h2><p class="big">That is a myth</p><p class="big" data-s="1">All groups grow in predictable ways</p></div><aside class="say" hidden=""><p>"Nobody feels the way I do"</p><p>That is a myth. Feeling alone in a new group is common.</p><p>All groups grow in predictable ways. Learn how yours works and how you fit in.</p></aside></section>
-<section class="slide" data-g="7" data-id="rules" data-m="circle"><div class="col"><p class="k">Part 1 · Sit in a circle</p><h2>Talking rules</h2><ul class="ls tight"><li class="big">Listen respectfully. Don't interrupt</li><li class="big">One person speaks at a time</li><li class="big">No one's ideas are made fun of</li><li class="big">Disagree with ideas, not the person</li></ul></div><aside class="say" hidden=""><p>Talking rules</p><p>Listen respectfully. Don't interrupt.</p><p>One person speaks at a time.</p><p>No one's ideas are made fun of.</p><p>Disagree with ideas, not the person.</p><p>You can pass if you wish.</p></aside></section>
-<section class="slide" data-id="seven" data-m="build" data-steps="7"><div class="col"><p class="k">Part 1 · Good group members</p><ul class="ls tight" data-steps="7">
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M203.04 · 60 min</p><h1 class="lt">Demonstrate Positive Group Dynamics</h1><p class="big">Show positive group dynamics in your team</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Demonstrate Positive Group Dynamics</p><p>Show positive group dynamics in your team.</p></aside></section>
+<section class="slide" data-id="review"><div class="col"><p class="k">Review · M103.03</p><h2>A successful team</h2><ul class="ls">
+<li class="big">Clear communication</li>
+<li class="big">Mutual cooperation and support</li>
+<li class="big">A common goal</li>
+<li class="big">High esprit de corps</li></ul></div><aside class="say" hidden=""><p>A successful team</p><p>Clear communication</p><p>Mutual cooperation and support</p><p>A common goal</p><p>High esprit de corps</p><p>Teamwork: everyone included, tasks easier, communication grows.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Better together</h2><p class="big">Positive group dynamics build your leadership skills</p></div><aside class="say" hidden=""><p>Better together</p><p>Positive group dynamics build your leadership skills.</p><p>Being a supportive team member can grow your self-confidence.</p></aside></section>
+<section class="slide" data-id="myth"><div class="col"><p class="k">Part 1 · Group dynamics</p><h2>"Nobody feels the way I do"</h2><p class="big">That is a myth</p><p class="big">All groups grow in predictable ways</p></div><aside class="say" hidden=""><p>"Nobody feels the way I do"</p><p>That is a myth. Feeling alone in a new group is common.</p><p>All groups grow in predictable ways. Learn how yours works and how you fit in.</p></aside></section>
+<section class="slide" data-id="rules"><div class="col"><p class="k">Part 1 · Sit in a circle</p><h2>Talking rules</h2><ul class="ls">
+<li class="big">Listen respectfully. Don't interrupt</li>
+<li class="big">One person speaks at a time</li>
+<li class="big">No one's ideas are made fun of</li>
+<li class="big">Disagree with ideas, not the person</li></ul></div><aside class="say" hidden=""><p>Talking rules</p><p>Listen respectfully. Don't interrupt.</p><p>One person speaks at a time.</p><p>No one's ideas are made fun of.</p><p>Disagree with ideas, not the person.</p><p>You can pass if you wish.</p></aside></section>
+<section class="slide" data-id="seven" data-steps="7"><div class="col"><p class="k">Part 1 · Good group members</p><ul class="ls" data-steps="7">
 <li class="big" data-s="1">Contribute to the group's goal</li>
 <li class="big" data-s="2">Show trust in the group</li>
 <li class="big" data-s="3">Make it safe for others to share opinions</li>
@@ -71,132 +78,164 @@ b{font-weight:700}
 <li class="big" data-s="5">Finish the task</li>
 <li class="big" data-s="6">Show esprit de corps</li>
 <li class="big" data-s="7">Appreciate others in the group</li></ul></div><aside class="say" hidden=""><p>Contribute to the group's goal</p><p>Show trust in the group</p><p>Make it safe for others to share opinions</p><p>Follow the leader</p><p>Finish the task</p><p>Show esprit de corps</p><p>Appreciate others in the group</p></aside></section>
-<section class="slide" data-g="8" data-id="talk" data-m="circle" data-steps="3"><div class="col"><p class="k">Part 1 · Discuss</p><h2>Your turn to talk</h2><ul class="ls" data-steps="3"><li class="big" data-s="1">What must a cadet show</li><li class="big" data-s="2">Do some of these matter more than others? Why?</li><li class="big" data-s="3">Where else would these help you?</li></ul></div><aside class="say" hidden=""><p>Your turn to talk</p><p>What must a cadet show so the team succeeds?</p><p>Do some of these matter more than others? Why?</p><p>Where else would these help you?</p></aside></section>
-<section class="slide" data-g="8" data-id="q1" data-m="v"><div class="col"><p class="k">Check · Part 1</p><ol class="qc">
+<section class="slide" data-id="talk" data-steps="3"><div class="col"><p class="k">Part 1 · Discuss</p><h2>Your turn to talk</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">What must a cadet show</li>
+<li class="big" data-s="2">Do some of these matter more than others? Why?</li>
+<li class="big" data-s="3">Where else would these help you?</li></ul></div><aside class="say" hidden=""><p>Your turn to talk</p><p>What must a cadet show so the team succeeds?</p><p>Do some of these matter more than others? Why?</p><p>Where else would these help you?</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check · Part 1</p><ol class="qc">
 <li><span class="q">A common myth about new groups?</span><div class="ans" data-s="1"><span>"<b>Nobody</b> feels the way I do."</span></div></li>
 <li><span class="q">How do all groups develop?</span><div class="ans" data-s="2"><span>In <b>predictable</b> ways.</span></div></li>
 <li><span class="q">Name two things good group members do.</span><div class="ans" data-s="3"><span>For example: <b>contribute</b>, <b>trust</b>, <b>finish</b> the task.</span></div></li></ol></div><aside class="say" hidden=""><p>A common myth about new groups?</p><p>" Nobody feels the way I do."</p><p>How do all groups develop?</p><p>In predictable ways.</p><p>Name two things good group members do.</p><p>For example: contribute, trust, finish the task.</p></aside></section>
-<section class="slide" data-g="9" data-id="input" data-m="v" data-steps="3"><div class="col"><p class="k">Part 2 · Show it</p><h2>Speak up, aim together</h2><ul class="ls" data-steps="3"><li class="big" data-s="1">Contribute to every discussion</li><li class="big" data-s="2">Be motivated</li><li class="big" data-s="3">Help set the team's goals</li></ul></div><aside class="say" hidden=""><p>Speak up, aim together</p><p>Contribute to every discussion. No new idea? Agree, disagree, ask.</p><p>Be motivated: your best effort every time.</p><p>Help set the team's goals. Keep them in line with cadet aims.</p></aside></section>
-<section class="slide" data-g="5" data-id="turtle" data-m="turtle" data-steps="1"><div class="col"><p class="k">Part 2 · Try new things</p><h2>Remember the turtle</h2><p class="big">In its shell it is safe</p><p class="big" data-s="1">To move ahead</p></div><aside class="say" hidden=""><p>Remember the turtle</p><p>In its shell it is safe.</p><p>To move ahead, it must stick its neck out. Trying new things shows courage.</p></aside></section>
-<section class="slide" data-g="4" data-id="views" data-m="views" data-steps="2"><div class="col"><p class="k">Part 2 · Other points of view</p><h2>Hear every side</h2><p class="big">Listen to others</p><p class="big" data-s="1">Be respectful when others disagree</p></div><aside class="say" hidden=""><p>Hear every side</p><p>Listen to others. Say your view, even if it is different.</p><p>Be respectful when others disagree.</p><p>Be willing to compromise to agree.</p></aside></section>
-<section class="slide" data-g="7" data-id="strong" data-m="rotate" data-steps="2"><div class="col"><p class="k">Part 2 · Know your team, know yourself</p><ul class="ls" data-steps="2"><li class="big" data-s="1">Know teammates' strengths and weaknesses</li><li class="big" data-s="2">Positive self-talk</li></ul></div><aside class="say" hidden=""><p>Know teammates' strengths and weaknesses. Use everyone at their best.</p><p>Positive self-talk: think about what you do well. It builds confidence.</p></aside></section>
-<section class="slide" data-g="7" data-id="coop" data-m="bump" data-steps="2"><div class="col"><p class="k">Part 2 · Work as one</p><ul class="ls" data-steps="2"><li class="big" data-s="1">Be cooperative</li><li class="big" data-s="2">Solve conflicts fast</li></ul></div><aside class="say" hidden=""><p>Be cooperative: be polite, share work and information. Don't compete.</p><p>Solve conflicts fast, at the lowest level. Then let them go. No grudges.</p></aside></section>
-<section class="slide" data-g="9" data-id="party" data-m="party"><div class="col"><p class="k">Part 2 · Celebrate successes</p><h2>Job well done</h2><p class="big">Share the joy</p><p class="big">Everyone likes to be congratulated</p></div><aside class="say" hidden=""><p>Job well done</p><p>Share the joy. Praise teammates in front of others.</p><p>Everyone likes to be congratulated. It builds enthusiasm.</p></aside></section>
-<section class="slide" data-g="9" data-id="q2" data-m="v"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
+<section class="slide" data-id="input" data-steps="3"><div class="col"><p class="k">Part 2 · Show it</p><h2>Speak up, aim together</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Contribute to every discussion</li>
+<li class="big" data-s="2">Be motivated</li>
+<li class="big" data-s="3">Help set the team's goals</li></ul></div><aside class="say" hidden=""><p>Speak up, aim together</p><p>Contribute to every discussion. No new idea? Agree, disagree, ask.</p><p>Be motivated: your best effort every time.</p><p>Help set the team's goals. Keep them in line with cadet aims.</p></aside></section>
+<section class="slide" data-id="turtle" data-steps="1"><div class="col"><p class="k">Part 2 · Try new things</p><h2>Remember the turtle</h2><p class="big">In its shell it is safe</p><p class="big">To move ahead</p></div><aside class="say" hidden=""><p>Remember the turtle</p><p>In its shell it is safe.</p><p>To move ahead, it must stick its neck out. Trying new things shows courage.</p></aside></section>
+<section class="slide" data-id="views" data-steps="2"><div class="col"><p class="k">Part 2 · Other points of view</p><h2>Hear every side</h2><p class="big">Listen to others</p><p class="big">Be respectful when others disagree</p></div><aside class="say" hidden=""><p>Hear every side</p><p>Listen to others. Say your view, even if it is different.</p><p>Be respectful when others disagree.</p><p>Be willing to compromise to agree.</p></aside></section>
+<section class="slide" data-id="strong" data-steps="2"><div class="col"><p class="k">Part 2 · Know your team, know yourself</p><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Know teammates' strengths and weaknesses</li>
+<li class="big" data-s="2">Positive self-talk</li></ul></div><aside class="say" hidden=""><p>Know teammates' strengths and weaknesses. Use everyone at their best.</p><p>Positive self-talk: think about what you do well. It builds confidence.</p></aside></section>
+<section class="slide" data-id="coop" data-steps="2"><div class="col"><p class="k">Part 2 · Work as one</p><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Be cooperative</li>
+<li class="big" data-s="2">Solve conflicts fast</li></ul></div><aside class="say" hidden=""><p>Be cooperative: be polite, share work and information. Don't compete.</p><p>Solve conflicts fast, at the lowest level. Then let them go. No grudges.</p></aside></section>
+<section class="slide" data-id="party"><div class="col"><p class="k">Part 2 · Celebrate successes</p><h2>Job well done</h2><p class="big">Share the joy</p><p class="big">Everyone likes to be congratulated</p></div><aside class="say" hidden=""><p>Job well done</p><p>Share the joy. Praise teammates in front of others.</p><p>Everyone likes to be congratulated. It builds enthusiasm.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
 <li><span class="q">How can you contribute to group discussions?</span><div class="ans" data-s="1"><span>Give <b>input</b> in every discussion.</span></div></li>
 <li><span class="q">Why not be afraid to try new things?</span><div class="ans" data-s="2"><span>It shows <b>initiative</b>, a leadership quality.</span></div></li>
 <li><span class="q">Why celebrate successes?</span><div class="ans" data-s="3"><span>Everyone likes to be congratulated. It builds enthusiasm and confidence</span></div></li></ol></div><aside class="say" hidden=""><p>How can you contribute to group discussions?</p><p>Give input in every discussion.</p><p>Why not be afraid to try new things?</p><p>It shows initiative, a leadership quality.</p><p>Why celebrate successes?</p><p>Everyone likes to be congratulated. It builds enthusiasm and confidence.</p></aside></section>
-<section class="slide" data-g="2" data-id="setup" data-m="pair"><div class="col"><p class="k">Part 3 · Activity</p><h2>Face to face</h2><ul class="ls tight"><li class="big">Don't know well</li><li class="big">Sit facing each other. Eye contact</li><li class="big">Open posture</li></ul></div><aside class="say" hidden=""><p>Face to face</p><p>Pick a partner you don't know well.</p><p>Sit facing each other. Eye contact.</p><p>Open posture: no crossed arms or legs, no slouching.</p><p>Trust comes from talking openly.</p></aside></section>
-<section class="slide" data-g="2" data-id="turns" data-m="pair" data-steps="4"><div class="col"><p class="k">Part 3 · Speak and listen</p><ul class="ls tight" data-steps="4">
+<section class="slide" data-id="setup"><div class="col"><p class="k">Part 3 · Activity</p><h2>Face to face</h2><ul class="ls">
+<li class="big">Don't know well</li>
+<li class="big">Sit facing each other. Eye contact</li>
+<li class="big">Open posture</li></ul></div><aside class="say" hidden=""><p>Face to face</p><p>Pick a partner you don't know well.</p><p>Sit facing each other. Eye contact.</p><p>Open posture: no crossed arms or legs, no slouching.</p><p>Trust comes from talking openly.</p></aside></section>
+<section class="slide" data-id="turns" data-steps="4"><div class="col"><p class="k">Part 3 · Speak and listen</p><ul class="ls" data-steps="4">
 <li class="big" data-s="1">Cadet 1</li>
 <li class="big" data-s="2">Switch: cadet 2 speaks. 2 min</li>
 <li class="big" data-s="3">Cadet 1</li>
 <li class="big" data-s="4">Switch: cadet 2 speaks. 1 min</li></ul></div><aside class="say" hidden=""><p>Cadet 1: "What I like about myself." 2 min</p><p>Switch: cadet 2 speaks. 2 min</p><p>Cadet 1: "What I don't like about myself." 1 min</p><p>Switch: cadet 2 speaks. 1 min</p><p>Listener: no words. Nod, lean in, smile.</p></aside></section>
-<section class="slide" data-g="8" data-id="debrief" data-m="circle"><div class="col"><p class="k">Part 3 · Debrief</p><ul class="ls tight"><li class="big">Was it hard to stay silent and interested?</li><li class="big">Strengths, weaknesses</li><li class="big">Easier to talk about your strengths or weaknesses?</li><li class="big">Body language</li></ul></div><aside class="say" hidden=""><p>Was it hard to stay silent and interested?</p><p>Easier to hear strengths or weaknesses? Why?</p><p>Easier to talk about your strengths or weaknesses?</p><p>Did the listener's body language help you open up?</p></aside></section>
-<section class="slide" data-g="9" data-id="q3" data-m="v"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
+<section class="slide" data-id="debrief"><div class="col"><p class="k">Part 3 · Debrief</p><ul class="ls">
+<li class="big">Was it hard to stay silent and interested?</li>
+<li class="big">Strengths, weaknesses</li>
+<li class="big">Easier to talk about your strengths or weaknesses?</li>
+<li class="big">Body language</li></ul></div><aside class="say" hidden=""><p>Was it hard to stay silent and interested?</p><p>Easier to hear strengths or weaknesses? Why?</p><p>Easier to talk about your strengths or weaknesses?</p><p>Did the listener's body language help you open up?</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
 <li><span class="q">How does the listener show interest?</span><div class="ans" data-s="1"><span><b>Body language</b>: nod, lean forward, smile.</span></div></li>
 <li><span class="q">What is an open posture?</span><div class="ans" data-s="2"><span>No <b>crossed</b> arms or legs, no slouching.</span></div></li>
 <li><span class="q">Trust in a team is built on…</span><div class="ans" data-s="3"><span>Talking <b>openly</b> with each other.</span></div></li></ol></div><aside class="say" hidden=""><p>How does the listener show interest?</p><p>Body language: nod, lean forward, smile.</p><p>What is an open posture?</p><p>No crossed arms or legs, no slouching.</p><p>Trust in a team is built on…</p><p>Talking openly with each other.</p></aside></section>
-<section class="slide" data-g="9" data-id="end" data-m="land"><div class="fin" data-fx="feathers" data-pal="#2a2a4a,#4a5a8a,#ffd36b" data-qs="cloud"><ul class="fin-sum"><li>Be a <b>supportive</b>, encouraging team member.</li><li>Positive group dynamics help the whole team.</li><li>You enjoy tasks more and grow your confidence.</li></ul><p class="fin-close">A flock, not a crowd.</p></div></section>
+<section class="slide" data-g="9" data-id="end" data-m="land"><div class="fin" data-fx="feathers" data-pal="#2a2a4a,#4a5a8a,#ffd36b" data-qs="cloud"><ul class="fin-sum"><li>Be a <b>supportive</b>, encouraging team member.</li><li>Positive group dynamics help the whole team.</li><li>You enjoy tasks more and grow your confidence.</li></ul><p class="fin-close">A team, not a crowd.</p></div></section>
 
-<nav id="seals" aria-label="Slides"></nav>
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id);
-const INK='#1f1d1b',SEAL='#b8321f',OCHRE='#b9822a',PAPER='#f2ead9';
-let T=0,lt=0,C=0,last=-1,lastStep=-1,stepT=0,slideT=0;
-/* nine geese: x,y screen position, fly 1 = flying, 0 = on water, dir 1 = facing right, a = alpha */
-const geese=[...Array(9)].map((_,i)=>({x:-100,y:200,fly:1,dir:1,a:0,ph:random()*TAU,glow:0}));
-const leaves=[],ripples=[];
-function ridge(x,seed,amp){return amp*(.55*sin(x*.9+seed)+.3*sin(x*2.3+seed*2.1)+.15*sin(x*5.1+seed*3.7))}
-function goose(x,y,s,o){/* o: fly 0..1, dir, ph, a, nod */g.save();g.translate(x,y);g.scale(o.dir,1);g.globalAlpha=o.a;
- if(o.glow>0){const r=s*3.2*(1+.08*sin(T*3));const gr=g.createRadialGradient(0,0,s*.4,0,0,r);gr.addColorStop(0,`rgba(185,130,42,${.45*o.glow})`);gr.addColorStop(1,'rgba(185,130,42,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,TAU);g.fill()}
- g.fillStyle=INK;g.strokeStyle=INK;g.lineCap='round';
- if(o.fly>.5){const f=sin(o.ph);
-  g.beginPath();g.ellipse(0,0,s*1.15,s*.36,0,0,TAU);g.fillStyle='#4a443d';g.fill();
-  g.fillStyle=INK;g.beginPath();g.ellipse(-s*1.05,-s*.02,s*.3,s*.2,0,0,TAU);g.fill();
-  g.lineWidth=s*.24;g.beginPath();g.moveTo(s*.8,-s*.08);g.quadraticCurveTo(s*1.35,-s*.25,s*1.85,-s*.2);g.stroke();
-  g.beginPath();g.ellipse(s*2.0,-s*.2,s*.26,s*.17,0,0,TAU);g.fill();g.fillStyle=PAPER;g.beginPath();g.ellipse(s*1.95,-s*.12,s*.1,s*.06,0,0,TAU);g.fill();
-  g.fillStyle='#2b2723';g.beginPath();g.moveTo(-s*.4,-s*.1);g.quadraticCurveTo(-s*.1,-s*(.3+1.6*f),s*.15,-s*(.1+1.75*f));g.quadraticCurveTo(s*.4,-s*(.3+.9*f),s*.45,-s*.1);g.closePath();g.fill();
- }else{const nod=o.nod||0;
-  g.fillStyle='rgba(31,29,27,.12)';g.beginPath();g.ellipse(0,s*.55,s*1.3,s*.2,0,0,TAU);g.fill();
-  g.fillStyle='#4a443d';g.beginPath();g.moveTo(-s*1.3,-s*.3);g.quadraticCurveTo(-s*.2,-s*.9,s*.8,-s*.35);g.quadraticCurveTo(s*1,s*.2,s*.5,s*.4);g.lineTo(-s*.9,s*.4);g.closePath();g.fill();
-  g.fillStyle='#2b2723';g.beginPath();g.moveTo(-s*1.3,-s*.3);g.quadraticCurveTo(-s*.4,-s*.7,s*.4,-s*.35);g.quadraticCurveTo(-s*.2,-s*.1,-s*1.3,-s*.3);g.fill();
-  const hx=s*.9,hy=-s*1.7+nod*s*.35;g.lineWidth=s*.26;g.beginPath();g.moveTo(s*.6,-s*.35);g.quadraticCurveTo(s*.75,-s*1.1,hx,hy);g.stroke();
-  g.fillStyle=INK;g.beginPath();g.ellipse(hx+s*.15,hy,s*.28,s*.18,nod*.4,0,TAU);g.fill();g.fillStyle=PAPER;g.beginPath();g.ellipse(hx+s*.05,hy+s*.08,s*.1,s*.06,0,0,TAU);g.fill()}
- g.restore()}
-function turtle(x,y,s,out){g.save();g.translate(x,y);
- g.fillStyle='#5a4a32';g.fillRect(-s*6,s*.6,s*12,s*1.1);g.fillStyle='#3e3222';for(let k=0;k<5;k++)g.fillRect(-s*5+k*s*2.4,s*.9,s*1.2,s*.15);
- g.fillStyle='rgba(31,29,27,.15)';g.fillRect(-s*6,s*1.8,s*12,s*.4);
- const walk=out*sin(T*4)*s*.15;g.fillStyle='#3d4a35';
- if(out>.02){[-1,1].forEach(k=>{g.beginPath();g.ellipse(k*s*.9+(k>0?walk:-walk),s*.45,s*.22,s*.35*out,0,0,TAU);g.fill()});
-  g.lineWidth=s*.42;g.strokeStyle='#3d4a35';g.lineCap='round';g.beginPath();g.moveTo(s*1.2,0);g.lineTo(s*(1.2+1.1*out),-s*.35*out);g.stroke();g.beginPath();g.ellipse(s*(1.35+1.2*out),-s*.4*out,s*.42,s*.3,0,0,TAU);g.fill();g.fillStyle=INK;g.beginPath();g.arc(s*(1.5+1.2*out),-s*.48*out,s*.07,0,TAU);g.fill()}
- g.fillStyle='#2f2a22';g.beginPath();g.ellipse(0,s*.1,s*1.5,s*1.0,0,PI,TAU);g.fill();g.fillRect(-s*1.5,0,s*3,s*.4);
- g.strokeStyle='rgba(242,234,217,.35)';g.lineWidth=1.2;g.beginPath();g.moveTo(-s*.6,-s*.75);g.lineTo(-s*.3,-s*.2);g.lineTo(s*.3,-s*.2);g.lineTo(s*.6,-s*.75);g.moveTo(-s*.3,-s*.2);g.lineTo(-s*.8,s*.3);g.moveTo(s*.3,-s*.2);g.lineTo(s*.8,s*.3);g.stroke();g.restore()}
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
- if(Deck.i!==last){last=Deck.i;lastStep=-1;slideT=T}if(Deck.step!==lastStep){if(lastStep>=0||Deck.step>0)stepT=T;lastStep=Deck.step}
- const d=secs[Deck.i].dataset,id=d.id,m=d.m,st=Deck.step,i=Deck.i,E=T-stepT;
- if(!frame.c0){frame.c0=1;C=i}C+=(i-C)*(RM?1:1-exp(-dt*1.1));
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
- /* paper grain */g.fillStyle='rgba(120,100,70,.05)';for(let k=0;k<160;k++){g.fillRect((k*197.3)%w,(k*113.7)%h,2,1)}
- const S=min(w,h)/100,HY=wide?h*.6:h*.3,X0=wide?w*.44:0,PW=w-X0;
- /* sun: pale through the day, red at the end */const sunk=clamp((C-(ids.length-3))/2),sx=wide?w*.8:w*.72,sy=mix(HY-S*30,HY-S*6,sunk);
- g.fillStyle=sunk>.05?`rgba(184,50,31,${.25+.6*sunk})`:'rgba(185,130,42,.18)';g.beginPath();g.arc(sx,sy,S*(7+3*sunk),0,TAU);g.fill();
- /* far and mid mountains in ink wash, scrolling with parallax */
- [[.12,'rgba(31,29,27,.10)',S*16,1.3,S*14],[.3,'rgba(31,29,27,.17)',S*11,4.1,S*6],[.6,'rgba(31,29,27,.27)',S*6,8.2,S*1.5]].forEach(([par,col,amp,seed,base])=>{
-  g.fillStyle=col;g.beginPath();g.moveTo(0,HY);for(let x=0;x<=w+10;x+=8){const wx=x/w*3+C*par;g.lineTo(x,HY-base-abs(ridge(wx,seed,amp)))}g.lineTo(w,HY);g.closePath();g.fill()});
- /* pine stands on the mid ridge */for(let k=-2;k<16;k++){const wx=k*1.3+.4,x=(wx-C*.6)*w/3;if(x<-40||x>w+40)continue;const bh=S*(3+2*abs(sin(k*7.1)));for(let j=0;j<3;j++){const px=x+j*S*1.6,py=HY-S*.8;g.fillStyle='rgba(31,29,27,.45)';g.beginPath();g.moveTo(px,py-bh);g.lineTo(px-S*.9,py);g.lineTo(px+S*.9,py);g.closePath();g.fill()}}
- /* lake */const lg=g.createLinearGradient(0,HY,0,h);lg.addColorStop(0,'rgba(107,101,92,.22)');lg.addColorStop(1,'rgba(107,101,92,.04)');g.fillStyle=lg;g.fillRect(0,HY,w,h-HY);
- g.strokeStyle='rgba(31,29,27,.18)';g.lineWidth=1;for(let k=0;k<22;k++){const y=HY+((k*37)%100)/100*(h-HY)*.9+4,x=((k*211-C*w*.35+T*6*(k%3+1))%(w+200)+w+200)%(w+200)-100,L=S*(3+(k%4)*2);g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y);g.stroke()}
- /* reeds in the foreground, fastest layer */for(let k=-3;k<40;k++){const x=((k*.55)-C*1.2)*w/4;if(x<-20||x>w+20)continue;const by=h-S*1,rh=S*(6+4*abs(sin(k*3.3)));const sw=sin(T*1.3+k)*S*.6;g.strokeStyle='rgba(31,29,27,.55)';g.lineWidth=1.6;g.beginPath();g.moveTo(x,by);g.quadraticCurveTo(x+sw*.3,by-rh*.6,x+sw,by-rh);g.stroke();if(k%3===0){g.fillStyle='rgba(90,60,30,.7)';g.fillRect(x+sw-S*.25,by-rh-S*.3,S*.5,S*1.6)}}
- /* flock anchor in the picture */const FX=wide?X0+PW*.62:w*.6,FY=wide?h*.3:h*.12,gs=wide?S*1.75:S*1.3,gw=wide?S*2.3:S*1.6,sp=gs*4.2;
- const PCX=wide?X0+PW*.5:w*.5,PCY=wide?HY+(h-HY)*.38:HY+S*7,rx=wide?PW*.3:w*.36,ry=wide?S*9:S*5;
- const nG=d.g?+d.g:m==='build'?1+st:9;
- const slot=(k,lead=0)=>{let r=(k-lead+9)%9;if(r===0)return[FX,FY];const side=r%2?1:-1,row=Math.ceil(r/2);return[FX-row*sp,FY+side*row*sp*.42]};
- let lead=0;if(m==='rotate'&&st>=1)lead=1;
- geese.forEach((q,k)=>{let tx,ty,fly=1,dir=1,a=k<nG?1:0,glow=0,nod=0,bob=sin(T*1.6+k)*S*.35;
-  if(m==='circle'||m==='land'){if(m==='land'){const r2=k>=5,c=r2?k-5:k,n=r2?4:5;tx=PCX+(c-(n-1)/2)*gw*3.4+(r2?gw*1.2:0);ty=PCY+(r2?gw*2.6:0);dir=1}else{const n=nG,an=k/n*TAU+T*.05;tx=PCX+cos(an)*rx;ty=PCY+sin(an)*ry;dir=cos(an)>0?-1:1}fly=0;bob=sin(T*1.2+k)*S*.15}
-  else if(m==='views'){const n=nG;tx=PCX+(k-(n-1)/2)*gw*3.6;ty=PCY+S*2;fly=0;dir=st>=2?1:(k%2?-1:1);if(st===1&&k%2)dir=-1;bob=sin(T*1.2+k)*S*.15}
-  else if(m==='pair'){tx=PCX+(k?1:-1)*gw*2.6;ty=PCY+S*2;fly=0;dir=k?-1:1;bob=sin(T*1.1+k)*S*.12;
-   if(id==='turns'&&st>0){const spk=(st-1)%2;if(k!==spk)nod=.5+.5*sin(T*5)}}
-  else{[tx,ty]=slot(k,lead);
-   if(m==='lone'&&k===5&&st===0){tx=FX-sp*4.5;ty=FY+sp*2.6;bob+=sin(T*.7)*S}
-   if(m==='build'&&k>0&&k>=nG){tx=X0-S*20;ty=FY+S*10}
-   if(m==='bump'&&st===1&&(k===3||k===5)){const s2=k===3?1:-1;ty=FY+sp*.42*2+s2*S*.4*sin(T*9);tx=FX-2*sp+s2*S*1.5}
-   if(m==='party'){ty+=sin(T*2.2+k*.7)*S*3;tx+=cos(T*1.7+k)*S*1.5}
-   if(m==='turtle'){tx=FX+(tx-FX)*.6;ty=FY-S*4+(ty-FY)*.6}
-   if(m==='rotate'&&st>=2&&k===4)glow=1}
-  const kk=RM?1:1-exp(-dt*(m==='build'?2.2:1.6));q.x+=(tx-q.x)*kk;q.y+=(ty+bob-q.y)*kk;q.fly+=(fly-q.fly)*(RM?1:1-exp(-dt*3));q.a+=(a-q.a)*(RM?1:1-exp(-dt*2.5));q.glow+=(glow-q.glow)*(RM?1:1-exp(-dt*2));
-  if(abs(dir-q.dir)>0)q.dir+=(dir-q.dir)*(RM?1:1-exp(-dt*5));
-  const speed=m==='input'&&st>=2?11:m==='party'?9:6.5;q.ph+=dt*speed*(q.fly>.5?1:0);q.nod=nod;
-  if(q.fly<.5&&q.a>.5&&random()<dt*.25)ripples.push({x:q.x,y:q.y+gw*.55,t:T});
- });
- /* the turtle on its log */if(abs(C-ids.indexOf('turtle'))<.7){const ti=ids.indexOf('turtle'),off=(ti-C)*PW*1.3;g.globalAlpha=clamp(1.4-abs(C-ti)*2);const out=id==='turtle'&&st>=1?clamp(E*.8):0;const tx=PCX+off-(out*S*3*clamp(E*.25)),ty=PCY+S*1;turtle(tx,ty,wide?S*2.6:S*1.8,out);g.globalAlpha=1}
- /* ripples on water */for(let k=ripples.length-1;k>=0;k--){const r=ripples[k],a=T-r.t;if(a>3){ripples.splice(k,1);continue}g.strokeStyle=`rgba(31,29,27,${.25*(1-a/3)})`;g.lineWidth=1;g.beginPath();g.ellipse(r.x,r.y,S*(1+a*2.5),S*(.25+a*.6),0,0,TAU);g.stroke()}
- if(m==='circle'&&id==='talk'&&st>0){const k=(st*3)%nG,q=geese[k],a=(T-stepT)%1.6;g.strokeStyle=`rgba(184,50,31,${.6*(1-a/1.6)})`;g.lineWidth=2;for(let j=0;j<3;j++){g.beginPath();g.arc(q.x,q.y-gw*1.8,gw*(.8+j*.7+a*1.2),-.9,-.2);g.stroke()}}
- /* geese, back to front */[...geese].sort((a,b)=>a.y-b.y).forEach(q=>{if(q.a>.02)goose(q.x,q.y,mix(gw,gs,q.fly),{fly:q.fly,dir:q.dir>=0?max(.15,q.dir):min(-.15,q.dir),ph:q.ph,a:q.a,glow:q.glow,nod:q.nod})});
- /* honks: ink arcs ahead of each goose */if(m==='v'&&id==='input'||id==='input'){if(st>=1)geese.forEach((q,k)=>{if(k>=nG)return;const a=(T*1.2+k*.37)%1;g.strokeStyle=`rgba(184,50,31,${.55*(1-a)})`;g.lineWidth=1.6;g.beginPath();g.arc(q.x+gs*2.2,q.y-gs*.2,gs*(.5+a*1.4),-.7,.7);g.stroke()});
-  if(st>=3){const gx=wide?w*.95:w*.94,gy=HY-S*2;g.strokeStyle='rgba(184,50,31,.5)';g.setLineDash([4,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(FX+gs*2.6,FY);g.lineTo(gx,gy);g.stroke();g.setLineDash([]);g.fillStyle=SEAL;g.fillRect(gx-S*1.2,gy-S*1.2,S*2.4,S*2.4);g.fillStyle=PAPER;g.fillRect(gx-S*.5,gy-S*.5,S,S)}}
- /* speaker arcs in the pair activity, and a timer seal */if(id==='turns'&&st>0){const spk=(st-1)%2,q=geese[spk],a=(T*.9)%1;g.strokeStyle=`rgba(184,50,31,${.6*(1-a)})`;g.lineWidth=2;const dx=spk?-1:1;for(let j=0;j<3;j++){g.beginPath();g.arc(q.x+dx*gw*1.3,q.y-gw*1.7,gw*(.6+j*.6+a),dx>0?-.7:PI-.7,dx>0?.5:PI+.5);g.stroke()}
-  const mins=st<=2?2:1,cx=PCX,cy=PCY-S*(wide?15:11),R=S*(wide?4.2:3.4),p=((T-stepT)/(mins*6))%1;g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();g.fillStyle='rgba(184,50,31,.85)';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R-3,-PI/2,-PI/2+TAU*(1-p));g.closePath();g.fill();
-  g.font=`700 ${max(13,S*2.2)}px "Barlow Condensed",sans-serif`;g.fillStyle=INK;g.textAlign='center';g.textBaseline='top';g.fillText(mins+' MIN',cx,cy+R+S*.8)}
- /* bump: a small ink spark, then calm */if(m==='bump'&&st===1){const a=geese[3],b=geese[5],x=(a.x+b.x)/2,y=(a.y+b.y)/2;g.strokeStyle=SEAL;g.lineWidth=2;for(let j=0;j<6;j++){const an=j/6*TAU+T*2,r1=gs*.8,r2=gs*(1.3+.3*sin(T*12+j));g.beginPath();g.moveTo(x+cos(an)*r1,y+sin(an)*r1);g.lineTo(x+cos(an)*r2,y+sin(an)*r2);g.stroke()}}
- if(m==='bump'&&st===2){g.strokeStyle='rgba(31,29,27,.25)';g.lineWidth=1;geese.forEach((q,k)=>{if(k===0||k>=nG)return;const L=gs*(2+.5*sin(T*3+k));g.beginPath();g.moveTo(q.x-gs*1.5,q.y);g.lineTo(q.x-gs*1.5-L,q.y);g.stroke()})}
- /* celebration: red and ochre leaves */if(m==='party'&&!RM&&random()<dt*14)leaves.push({x:FX-sp*2+(random()-.5)*sp*5,y:FY-S*6,vx:(random()-.5)*S*6,vy:S*(2+random()*4),r:random()*TAU,c:random()<.6?SEAL:OCHRE,t:T});
- for(let k=leaves.length-1;k>=0;k--){const L=leaves[k],a=T-L.t;L.x+=(L.vx+sin(T*2+k)*S*3)*dt;L.y+=L.vy*dt;L.r+=dt*2;if(a>5||L.y>h){leaves.splice(k,1);continue}g.save();g.translate(L.x,L.y);g.rotate(L.r);g.globalAlpha=clamp(1-a/5);g.fillStyle=L.c;g.beginPath();g.ellipse(0,0,S*.9,S*.4,0,0,TAU);g.fill();g.restore()}
- g.globalAlpha=1;
- /* paper wash behind the words */if(wide){const sg=g.createLinearGradient(0,0,w*.47,0);sg.addColorStop(0,'rgba(242,234,217,.95)');sg.addColorStop(.55,'rgba(242,234,217,.88)');sg.addColorStop(1,'rgba(242,234,217,0)');g.fillStyle=sg;g.fillRect(0,0,w*.47,h)}else{const sg=g.createLinearGradient(0,h*.4,0,h*.52);sg.addColorStop(0,'rgba(242,234,217,0)');sg.addColorStop(1,'rgba(242,234,217,.95)');g.fillStyle=sg;g.fillRect(0,h*.4,w,h*.6)}
- /* scroll edges */g.fillStyle='rgba(31,29,27,.08)';g.fillRect(0,0,w,S*.6);g.fillRect(0,h-S*.6,w,S*.6);
- requestAnimationFrame(frame)}
-const nb=document.getElementById('seals');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+/* ================= EO M203.04: the squadron drill hall ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+const DECK={"title": {"h": "", "l": ["SHOW POSITIVE GROUP DYNAMICS\u2026"], "qc": false, "s": 0}, "review": {"h": "A SUCCESSFUL TEAM", "l": ["CLEAR COMMUNICATION", "MUTUAL COOPERATION AND SUPPORT", "A COMMON GOAL", "HIGH ESPRIT DE CORPS"], "qc": false, "s": 0}, "why": {"h": "BETTER TOGETHER", "l": ["POSITIVE GROUP DYNAMICS BUILD\u2026"], "qc": false, "s": 0}, "myth": {"h": "\"NOBODY FEELS THE WAY I\u2026", "l": ["THAT IS A MYTH", "ALL GROUPS GROW IN\u2026"], "qc": false, "s": 0}, "rules": {"h": "TALKING RULES", "l": ["LISTEN RESPECTFULLY. DON'T\u2026", "ONE PERSON SPEAKS AT A TIME", "NO ONE'S IDEAS ARE MADE FUN OF", "DISAGREE WITH IDEAS, NOT THE\u2026"], "qc": false, "s": 0}, "seven": {"h": "", "l": ["CONTRIBUTE TO THE GROUP'S GOAL", "SHOW TRUST IN THE GROUP", "MAKE IT SAFE FOR OTHERS TO\u2026", "FOLLOW THE LEADER", "FINISH THE TASK", "SHOW ESPRIT DE CORPS"], "qc": false, "s": 7}, "talk": {"h": "YOUR TURN TO TALK", "l": ["WHAT MUST A CADET SHOW", "DO SOME OF THESE MATTER MORE\u2026", "WHERE ELSE WOULD THESE HELP\u2026"], "qc": false, "s": 3}, "q1": {"h": "", "l": ["A COMMON MYTH ABOUT NEW\u2026", "HOW DO ALL GROUPS DEVELOP?IN\u2026", "NAME TWO THINGS GOOD GROUP\u2026"], "qc": true, "s": 0}, "input": {"h": "SPEAK UP, AIM TOGETHER", "l": ["CONTRIBUTE TO EVERY DISCUSSION", "BE MOTIVATED", "HELP SET THE TEAM'S GOALS"], "qc": false, "s": 3}, "turtle": {"h": "REMEMBER THE TURTLE", "l": ["IN ITS SHELL IT IS SAFE", "TO MOVE AHEAD"], "qc": false, "s": 1}, "views": {"h": "HEAR EVERY SIDE", "l": ["LISTEN TO OTHERS", "BE RESPECTFUL WHEN OTHERS\u2026"], "qc": false, "s": 2}, "strong": {"h": "", "l": ["KNOW TEAMMATES' STRENGTHS AND\u2026", "POSITIVE SELF-TALK"], "qc": false, "s": 2}, "coop": {"h": "", "l": ["BE COOPERATIVE", "SOLVE CONFLICTS FAST"], "qc": false, "s": 2}, "party": {"h": "JOB WELL DONE", "l": ["SHARE THE JOY", "EVERYONE LIKES TO BE\u2026"], "qc": false, "s": 0}, "q2": {"h": "", "l": ["HOW CAN YOU CONTRIBUTE TO\u2026", "WHY NOT BE AFRAID TO TRY NEW\u2026", "WHY CELEBRATE\u2026"], "qc": true, "s": 0}, "setup": {"h": "FACE TO FACE", "l": ["DON'T KNOW WELL", "SIT FACING EACH OTHER. EYE\u2026", "OPEN POSTURE"], "qc": false, "s": 0}, "turns": {"h": "", "l": ["CADET 1", "SWITCH: CADET 2 SPEAKS. 2 MIN", "CADET 1", "SWITCH: CADET 2 SPEAKS. 1 MIN"], "qc": false, "s": 4}, "debrief": {"h": "", "l": ["WAS IT HARD TO STAY SILENT\u2026", "STRENGTHS, WEAKNESSES", "EASIER TO TALK ABOUT YOUR\u2026", "BODY LANGUAGE"], "qc": false, "s": 0}, "q3": {"h": "", "l": ["HOW DOES THE LISTENER SHOW\u2026", "WHAT IS AN OPEN POSTURE?NO\u2026", "TRUST IN A TEAM IS BUILT\u2026"], "qc": true, "s": 0}, "end": {"h": "", "l": ["BE A SUPPORTIVE, ENCOURAGING\u2026", "POSITIVE GROUP DYNAMICS HELP\u2026", "YOU ENJOY TASKS MORE AND GROW\u2026"], "qc": false, "s": 0}};
+
+function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
+ if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
+ room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
+const LIFE={mood:'day'};
+function circle(){[6,15,24,33,42].forEach((x,i)=>cad(x,40.4,.6,{mouth:floor(W.T/2)%5===i?'talk':'smile',look:[i<2?1:-1,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===0,ph:i}))}
+const S={
+ title:{d(){hall('day');crew([8,17,26,35,44],.6,{mouth:'grin'})}},
+ rules:{d(){hall('eve');circle();pill('ONE PERSON SPEAKS AT A TIME',24,-9,'#1f6fb5')}},
+ talk:{d(){hall('eve');circle()}},
+ setup:{d(){hall('day');cad(14,40.4,.72,{look:[1,0],mouth:'talk',ph:1,skin:CSK[1],hair:CHR[2]});cad(32,40.4,.72,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('FACE TO FACE',23,-9,'#1f6fb5')}},
+ turns:{d(){hall('day');const k=floor(W.T/3)%2;cad(14,40.4,.72,{look:[1,0],mouth:k?'smile':'talk',ph:1,skin:CSK[1],hair:CHR[2]});cad(32,40.4,.72,{look:[-1,0],mouth:k?'talk':'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});bubble(k?'MY TURN':'I\u2019M LISTENING',k?32:14,4,2)}},
+ party:{d(){hall('day');crew([8,17,26,35,44],.6,{mouth:'grin'});for(let k=0;k<8;k++){const q=(W.T*.4+k/8)%1;O(['#d42a20','#1f6fb5','#ffcf24','#1f8a3a'][k%4],6+k*5,-8+q*40,.5,0)}}}
+};
+
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+
+const FIT={};const MOOD={end:'evening'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
 Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
-geese.forEach((q,k)=>{q.x=w*.7-k*30;q.y=h*.3});
-requestAnimationFrame(frame);
 }
 </script>
 <script src="../../../assets/present.js"></script>
