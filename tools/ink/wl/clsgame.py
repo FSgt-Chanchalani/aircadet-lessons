@@ -152,3 +152,4 @@ json.dump(dd,open(f'/tmp/gk/s{ID}c.json','w'))
 print(subprocess.run(['python3','/tmp/gk/mkgame.py',gp,f'/tmp/gk/s{ID}c.json',f'/tmp/gk/d{ID}.js',f'/tmp/gk/g{ID}c.js'],capture_output=True,text=True).stdout.strip())
 if opt.get('range'):
   _s=open(gp).read();_s=_s.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}");open(gp,'w').write(_s)
+_s=open(gp).read();_s=_s.replace("wrong:-40,taskPts:150,unit:n=>min(N","wrong:0,taskPts:150,unit:n=>min(N");open(gp,'w').write(_s)
