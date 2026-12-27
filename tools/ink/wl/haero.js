@@ -177,10 +177,10 @@ function bigFront(x,y,s,a=0,o={}){g.save();g.translate(x,y);g.rotate(a);g.scale(
  g.save();g.globalAlpha=.3;O('#4d5560',0,-.6,6,0);g.restore();const pa=T*30;L(DARK,.5,-6*cos(pa),-.6-6*sin(pa),6*cos(pa),-.6+6*sin(pa));O('#d8dce0',0,-.6,.9,.3);
  strut(-3,1.6,4.4);strut(3,1.6,4.4);wheel(-3.4,4.4,1.1);wheel(3.4,4.4,1.1);g.restore()}
 /* airfoil section, chord 30, leading edge left (air comes from the left). o: aoa, sym, flap, slat, slot, spoiler, stall, thick */
-function foilPts(o){const t=o.thick||.13,c=o.sym?0:.05,up=[],lo=[];for(let i=0;i<=30;i++){const xx=i/30,yt=5*t*(.2969*sqrt(xx)-.126*xx-.3516*xx*xx+.2843*xx*xx*xx-.1036*Math.pow(xx,4)),yc=c*4*xx*(1-xx);up.push([-15+30*xx,-(yc+yt)*30]);lo.push([-15+30*xx,-(yc-yt)*30])}return up.concat(lo.reverse())}
+function foilPts(o){const t=o.thick||.13,c=o.sym?0:.05,up=[],lo=[];for(let i=0;i<=30;i++){const xx=i/30,yt=5*t*(.2969*Math.sqrt(xx)-.126*xx-.3516*xx*xx+.2843*xx*xx*xx-.1036*Math.pow(xx,4)),yc=c*4*xx*(1-xx);up.push([-15+30*xx,-(yc+yt)*30]);lo.push([-15+30*xx,-(yc-yt)*30])}return up.concat(lo.reverse())}
 function airfoil(x,y,s,o={}){const a=o.aoa||0;
  /* the air: streamlines, faster dots above */
- for(let i=-3;i<=3;i++){if(!i)continue;const y0=i*3.2,pts=[];for(let k=0;k<=40;k++){const xx=-32+k*1.6;let dy=0;const near=exp(-((xx/14)*(xx/14)));dy=(i<0?-1:1)*near*(3.2/(abs(i)+.6))*(o.sym&&!a?1:i<0?1.25:.7);if(xx>14)dy+=(xx-14)*a*.55*(o.stall&&i<0?0:1);const yy=y0+dy-(xx<14?xx*0:0)+xx*(-a*.0);pts.push([x+xx*s,y+(yy+xx*a*.12)*s])}
+ for(let i=-3;i<=3;i++){if(!i)continue;const y0=i*3.2,pts=[];const SP=o.span||32;for(let k=0;k<=40;k++){const xx=-SP+k*SP/20;let dy=0;const near=exp(-((xx/14)*(xx/14)));dy=(i<0?-1:1)*near*(3.2/(abs(i)+.6))*(o.sym&&!a?1:i<0?1.25:.7);if(xx>14)dy+=(xx-14)*a*.55*(o.stall&&i<0?0:1);const yy=y0+dy-(xx<14?xx*0:0)+xx*(-a*.0);pts.push([x+xx*s,y+(yy+xx*a*.12)*s])}
   g.strokeStyle=i<0?'rgba(31,111,181,.55)':'rgba(31,111,181,.35)';g.lineWidth=.3;g.beginPath();pts.forEach(([px,py],k)=>k?g.lineTo(px,py):g.moveTo(px,py));g.stroke();
   const n=i<0?6:4,sp=i<0?1.6:1;for(let m=0;m<n;m++){const q=((T*.22*sp+m/n)%1),idx=q*40,k0=floor(idx),f=idx-k0;if(k0<40){const [x1,y1]=pts[k0],[x2,y2]=pts[k0+1];O(FLOW,mix(x1,x2,f),mix(y1,y2,f),.38*s,0)}}}
  if(o.stall)for(let k=0;k<4;k++){const q=(T*.3+k/4)%1,cx=x+(2+q*22)*s,cy=y+(-4-q*3)*s;g.strokeStyle='rgba(212,42,32,.7)';g.lineWidth=.35;g.beginPath();g.arc(cx,cy,1.6*s,T*5+k,T*5+k+4.4);g.stroke()}
@@ -197,3 +197,7 @@ function forceA(x1,y1,x2,y2,c,lab,lx,ly){arrowR(x1,y1,x2,y2,c,.8);if(lab)pill(la
 function birdApron(){BX('#a3a8ad',-80,-60,240,130,0);for(let k=0;k<12;k++)BX('#ffcf24',-60+k*12,45,6,.6,0);L('#ffcf24',.6,-80,9,160,9);for(let k=0;k<20;k++)BX('#9aa0a6',-70+k*9,-60,.3,130,0)}
 function pedals(x,y,s,push){/* rudder pedals seen from the pilot's seat */g.save();g.translate(x,y);g.scale(s,s);BX('#3b3f48',-12,4,24,3,.4);for(const sd of[-1,1]){const dn=push===sd?1.6:0;L(DARK,.8,sd*5,4,sd*5,-2+dn);RR(push===sd?HI:'#5f6873',sd*5-2.6,-4+dn,5.2,3,.6,.4);txt(sd<0?'LEFT':'RIGHT',sd*5,9,1.6,DARK)}g.restore()}
 function stick(x,y,s,dx,dy){/* control column: dx side, dy back (+) */g.save();g.translate(x,y);g.scale(s,s);RR('#3b3f48',-5,6,10,2.4,.6,.4);L(DARK,1.2,0,6,dx*3,-6+dy*2.4);RR('#14161c',dx*3-3,-7+dy*2.4,6,1.6,.6,.3);g.restore()}
+function fan(x,y,s,on=1){g.save();g.translate(x,y);g.scale(s,s);RR('#5f6873',-1,4,2,8,.4,.35);RR('#3b3f48',-5,11.4,10,2,.6,.35);g.strokeStyle=DARK;g.lineWidth=.45;g.beginPath();g.arc(0,0,5.4,0,TAU);g.stroke();
+ for(let k=0;k<3;k++){const a=T*(on?14:0)+k*TAU/3;P('#a9d3ec',[[0,0],[4.6*cos(a-.3),4.6*sin(a-.3)],[4.6*cos(a+.3),4.6*sin(a+.3)]],.3)}O('#5f6873',0,0,1,.3);g.restore()}
+function balloon(x,y,c){g.save();g.beginPath();g.ellipse(x,y,3.2,4,0,0,TAU);g.fillStyle=c;g.fill();g.strokeStyle=K;g.lineWidth=.4;g.stroke();g.restore();O('#fff',x-1.2,y-1.6,.6,0)}
+function airDots(x1,y1,x2,y2,n=5,sp=1){for(let m=0;m<n;m++){const q=((T*.4*sp+m/n)%1);O(FLOW,mix(x1,x2,q),mix(y1,y2,q),.4,0)}}
