@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.06 Solve Problems</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.06, solve problems. The squadron classroom: the whiteboard walks through logical analysis, the five IRISE steps and the five TEACH steps, then cadets take a scenario and pick a method.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet: real cadet life, short and clear.
+   IDEA: the squadron classroom: the whiteboard walks through logical analysis, IRISE and TEACH step by step while cadets at their desks work a problem.
+   PICTURE: the inked classroom with a whiteboard, desks, a clock and a bulletin board, inked cartoon cadets with expressive faces, marker writing that appears step by step.
+   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the room right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M303.06</p><h1 class="lt">Solve Problems</h1><p class="big">There's more than one way through</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Solve Problems</p><p>There's more than one way through.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>More ways in</h2><p class="big"><b>Team leader</b></p><p class="big"><b>Methods</b>, <b>success</b></p></div><aside class="say" hidden=""><p>More ways in</p><p>Solving problems is a key team leader skill.</p><p>More methods to choose from means a better chance of success.</p></aside></section>
+<section class="slide" data-id="la" data-steps="8" style="--rc:#2a63b8"><div class="col"><p class="k">Part 1 · Review</p><h2>Logical analysis</h2><ul class="ls" data-steps="8">
+<li class="big" data-m="1" data-s="1">Confirm the task</li><li class="big" data-m="2" data-s="2">Identify the problem</li><li class="big" data-m="3" data-s="3">Determine the critical factor</li><li class="big" data-m="4" data-s="4">Develop alternative solutions</li><li class="big" data-m="5" data-s="5">Compare them</li><li class="big" data-m="6" data-s="6">Determine the best solution</li><li class="big" data-m="7" data-s="7">Implement it</li><li class="big" data-m="8" data-s="8">Evaluate the plan and implementation</li></ul></div><aside class="say" hidden=""><p>Logical analysis</p><p>Confirm the task</p><p>Identify the problem</p><p>Determine the critical factor</p><p>Develop alternative solutions</p><p>Compare them</p><p>Determine the best solution</p><p>Implement it</p><p>Evaluate the plan and implementation</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">The first step?</span><div class="ans" data-s="1"><span><b>Confirming the task.</b></span></div></li>
+<li><span class="q">The third step?</span><div class="ans" data-s="2"><span>Determining the <b>critical factor</b>.</span></div></li>
+<li><span class="q">The last step?</span><div class="ans" data-s="3"><span><b>Evaluating</b> the plan and the implementation.</span></div></li></ol></div><aside class="say" hidden=""><p>The first step?</p><p>Confirming the task.</p><p>The third step?</p><p>Determining the critical factor.</p><p>The last step?</p><p>Evaluating the plan and the implementation.</p></aside></section>
+<section class="slide" data-id="ir0"><div class="col"><p class="k">Part 2 · IRISE</p><h2>IRISE</h2><p class="big">Like logical analysis</p><p class="big">Developed for adolescents</p></div><aside class="say" hidden=""><p>IRISE</p><p>Like logical analysis, with fewer steps to remember.</p><p>Developed for adolescents.</p></aside></section>
+<section class="slide" data-id="ir" data-steps="5" style="--rc:#d9731e"><div class="col"><p class="k">Part 2 · Five steps</p><h2>I · R · I · S · E</h2><ul class="ls" data-steps="5">
+<li class="big" data-m="I" data-s="1"><strong>Identify the problem</strong></li>
+<li class="big" data-m="R" data-s="2"><strong>Research all the options</strong></li>
+<li class="big" data-m="I" data-s="3"><strong>Identify the consequences</strong></li>
+<li class="big" data-m="S" data-s="4"><strong>Select the best option</strong></li>
+<li class="big" data-m="E" data-s="5"><strong>Evaluate the decision</strong></li></ul></div><aside class="say" hidden=""><p>I · R · I · S · E</p><p>Identify the problem The real one. Aim, time, resources?</p><p>Research all the options Brainstorm. Simplest? Safest?</p><p>Identify the consequences Drop options with bad outcomes.</p><p>Select the best option Plan it, then act.</p><p>Evaluate the decision What did we learn?</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">IRISE was developed for…?</span><div class="ans" data-s="1"><span><b>Adolescents.</b></span></div></li>
+<li><span class="q">It's similar to…?</span><div class="ans" data-s="2"><span><b>Logical analysis.</b></span></div></li>
+<li><span class="q">Its steps?</span><div class="ans" data-s="3"><span>Identify the problem, research options, identify consequences, select, evaluate.</span></div></li></ol></div><aside class="say" hidden=""><p>IRISE was developed for…?</p><p>Adolescents.</p><p>It's similar to…?</p><p>Logical analysis.</p><p>Its steps?</p><p>Identify the problem, research options, identify consequences, select, evaluate.</p></aside></section>
+<section class="slide" data-id="te0"><div class="col"><p class="k">Part 3 · TEACH</p><h2>TEACH</h2><p class="big">Much like IRISE</p><p class="big">A chance to show positive team dynamics</p></div><aside class="say" hidden=""><p>TEACH</p><p>Much like IRISE, but built for a team approach.</p><p>A chance to show positive team dynamics.</p></aside></section>
+<section class="slide" data-id="te" data-steps="5" style="--rc:#7a3fb0"><div class="col"><p class="k">Part 3 · Five steps</p><h2>T · E · A · C · H</h2><ul class="ls" data-steps="5">
+<li class="big" data-m="T" data-s="1"><strong>Time</strong></li>
+<li class="big" data-m="E" data-s="2"><strong>Exposure</strong></li>
+<li class="big" data-m="A" data-s="3"><strong>Assistance</strong></li>
+<li class="big" data-m="C" data-s="4"><strong>Creativity</strong></li>
+<li class="big" data-m="H" data-s="5"><strong>Hit it</strong></li></ul></div><aside class="say" hidden=""><p>T · E · A · C · H</p><p>Time Together, find the real problem.</p><p>Exposure What have others done before?</p><p>Assistance Study it from different perspectives.</p><p>Creativity Brainstorm options and consequences.</p><p>Hit it Implement the best, then evaluate.</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">TEACH was developed for…?</span><div class="ans" data-s="1"><span>A <b>team approach</b>.</span></div></li>
+<li><span class="q">It's much like…?</span><div class="ans" data-s="2"><span>The <b>IRISE</b> method.</span></div></li>
+<li><span class="q">Its five steps?</span><div class="ans" data-s="3"><span>Time, exposure, assistance, creativity, hit it.</span></div></li></ol></div><aside class="say" hidden=""><p>TEACH was developed for…?</p><p>A team approach.</p><p>It's much like…?</p><p>The IRISE method.</p><p>Its five steps?</p><p>Time, exposure, assistance, creativity, hit it.</p></aside></section>
+<section class="slide" data-id="act" data-steps="3"><div class="col"><p class="k">Part 4 · Activity</p><h2>Pick your method</h2><ul class="ls" data-steps="3">
+<li class="big" data-m="1" data-s="1">Take a scenario</li>
+<li class="big" data-m="2" data-s="2">Find everyone with the same scenario</li>
+<li class="big" data-m="3" data-s="3">Each group presents its method and solutions</li></ul></div><aside class="say" hidden=""><p>Pick your method</p><p>Take a scenario. Choose a method; write its steps. 10 min.</p><p>Find everyone with the same scenario. Share. 5 min.</p><p>Each group presents its method and solutions.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="leaves" data-pal="#14301e,#2a5a3a,#ffd36b" data-qs="sign"><ul class="fin-sum"><li><b>Logical analysis</b>: eight steps.</li><li><b>IRISE</b>: five steps, made for adolescents.</li><li><b>TEACH</b>: five steps, made for a team.</li></ul><p class="fin-close">More methods give you a better chance of success.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M303.06: the squadron classroom ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
+function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
+ BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
+ /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
+ /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
+ if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
+ /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
+ if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
+ /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
+function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
+function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
+function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const DECK={"title": {"h": "", "l": ["THERE'S MORE THAN ONE WAY\u2026"], "qc": false, "s": 0}, "why": {"h": "MORE WAYS IN", "l": ["TEAM LEADER", "METHODS, SUCCESS"], "qc": false, "s": 0}, "la": {"h": "LOGICAL ANALYSIS", "l": ["CONFIRM THE TASK", "IDENTIFY THE PROBLEM", "DETERMINE THE CRITICAL FACTOR", "DEVELOP ALTERNATIVE SOLUTIONS", "COMPARE THEM", "DETERMINE THE BEST SOLUTION"], "qc": false, "s": 8}, "q1": {"h": "", "l": ["THE FIRST STEP?CONFIRMING THE\u2026", "THE THIRD STEP?DETERMINING\u2026", "THE LAST STEP?EVALUATING THE\u2026"], "qc": true, "s": 0}, "ir0": {"h": "IRISE", "l": ["LIKE LOGICAL ANALYSIS", "DEVELOPED FOR ADOLESCENTS"], "qc": false, "s": 0}, "ir": {"h": "I \u00b7 R \u00b7 I \u00b7 S \u00b7 E", "l": ["IDENTIFY THE PROBLEM", "RESEARCH ALL THE OPTIONS", "IDENTIFY THE CONSEQUENCES", "SELECT THE BEST OPTION", "EVALUATE THE DECISION"], "qc": false, "s": 5}, "q2": {"h": "", "l": ["IRISE WAS DEVELOPED\u2026", "IT'S SIMILAR TO\u2026?LOGICAL\u2026", "ITS STEPS?IDENTIFY THE\u2026"], "qc": true, "s": 0}, "te0": {"h": "TEACH", "l": ["MUCH LIKE IRISE", "A CHANCE TO SHOW POSITIVE\u2026"], "qc": false, "s": 0}, "te": {"h": "T \u00b7 E \u00b7 A \u00b7 C \u00b7 H", "l": ["TIME", "EXPOSURE", "ASSISTANCE", "CREATIVITY", "HIT IT"], "qc": false, "s": 5}, "q3": {"h": "", "l": ["TEACH WAS DEVELOPED FOR\u2026?A\u2026", "IT'S MUCH LIKE\u2026?THE IRISE\u2026", "ITS FIVE STEPS?TIME\u2026"], "qc": true, "s": 0}, "act": {"h": "PICK YOUR METHOD", "l": ["TAKE A SCENARIO", "FIND EVERYONE WITH THE SAME\u2026", "EACH GROUP PRESENTS ITS\u2026"], "qc": false, "s": 3}, "end": {"h": "", "l": ["LOGICAL ANALYSIS: EIGHT STEPS.", "IRISE: FIVE STEPS, MADE FOR\u2026", "TEACH: FIVE STEPS, MADE FOR A\u2026"], "qc": false, "s": 0}};
+
+function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
+ if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
+ room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
+const FIT={};const MOOD={end:"evening"};const S={};
+
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
