@@ -34,3 +34,14 @@ Before you change a lesson, run `python3 tools/ink/archive.py <ID>`. Old version
 - Classroom or drill hall games from an existing game's questions: `bash /tmp/wl/mkcls.sh <num> <level>/<ID> /tmp/wl/gopt<num>.json` (options: id, title, ck[8], board, doneMsg, search, voice, menu, start, again, life, subs, resubs, helpers, dropconst). Grep the old questions for old-theme words and reword them with subs.
 
 Then `python3 tools/check.py <ID>` until it says PASS.
+
+## Topic worlds (December 2026)
+
+Every lesson gets its own real setting; the classroom (`hclass.js`) is only for M309.x and M409.x, or a last resort. The world libraries in `tools/ink/wl/` cover most topics:
+
+- `hcstc.js` summer training centre, outdoors, flags, tents, bus, signposts; `hairshow.js` adds real aircraft (`acft.js`).
+- `haero.js` aerodynamics (forces, airfoils, control surfaces); `hbp.js` blueprints; `hfi.js` flight instruments and cockpit.
+- `h33602.js` sky and clouds, `hwsta.js` weather station, `hfront.js` fronts.
+- `hww.js` the world wars, memorials; `hnav.js` charts and the planning room; `huni.js` uniform and the drill hall; `hfield.js` river, trail, mountain, field; `hbooth.js` open house stations and subject icons (`icon(k)`).
+- `gen_world.py` builds a deck from a special file (`S`, `FIT`, `MOOD`); `bworld.sh` builds it into the lesson; `mkcls.sh` builds the game from a bay file and a `gopt` JSON. The per-lesson special files (`sw<num>.js`), bays (`bay_*.js`) and options (`gopt<num>.json`) are kept here as examples.
+- Camera: FIT is `[scale, cx, cy]`. At 16:9 the picture area to the right of the words is about screen units −30 to 50 across and −34 to 50 down, so `[min(80/(b-a),2.2), (a+b)/2+2/s, 10+42/s]` frames world x from a to b (see `fitAB` in `sw10701.js`).
