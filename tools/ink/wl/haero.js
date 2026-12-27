@@ -155,7 +155,7 @@ function bigSide(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(-a);g.scale(
  rot(-20.4,-1.2,e,()=>{P(HC(o,'elev',AR),[[0,-.6],[-3.6,-.2],[-3.6,.2],[0,.6]],.35);if(o.trim!==undefined)rot(-3.4,0,o.trim,()=>P(HC(o,'trim',HI),[[0,-.25],[-1.4,0],[0,.25]],.25))});
  if(o.bal)P(HC(o,'bal',AR),[[-20.4,-1.8],[-19.4,-2.2],[-19.4,-.2],[-20.4,-.6]],.3);
  P(HC(o,'wing',AW),[[-2,-6.4],[8,-6.4],[8.8,-5.6],[8,-5],[-2,-5.2]],.4);rot(-2,-5.8,-f,()=>P(HC(o,'flap',AW),[[0,-.55],[-3.4,-.1],[-3.4,.2],[0,.6]],.35));
- L(DARK,.4,4,-5.2,1.6,1.8);strut(4,2.4,4.4);wheel(4,4.4,1.3);strut(15,2.2,4.6);wheel(15,4.6,1);
+ L(DARK,.4,4,-5.2,1.6,1.8);if(o.gear!==0){strut(4,2.4,4.4);wheel(4,4.4,1.3);strut(15,2.2,4.6);wheel(15,4.6,1)}
  O('#d8dce0',19.6,-.2,1,.35);if(o.spin!==0)blur(20.2,-.2,.5,5.4);else L(DARK,.6,20.2,-5,20.2,4.6);g.restore()}
 /* top view, nose right. o: ailL/ailR (+ = trailing edge down: darker), flap, elev, rud (rad), hi, sw (sweep), plan: 'rect'|'taper'|'ellipse'|'delta', wl winglets, fence */
 function bigTop(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);const sh=v=>v>0?'#b9c0c8':v<0?'#ffffff':AW;
