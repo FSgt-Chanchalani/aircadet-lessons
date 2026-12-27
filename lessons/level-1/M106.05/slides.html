@@ -4,157 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M106.05 Participate in Marksmanship Familiarization Using the Cadet Air Rifle</title>
-<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M106.05, participate in marksmanship familiarization using the cadet air rifle. Styled as a printed 10 m target card with score boxes and a scoring magnifier: review of ACTS, the range briefing, the air rifle handling test, the course of fire, the equipment, hand washing and the closing.">
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M106.05, participate in marksmanship familiarization using the cadet air rifle. The squadron air rifle range: the range briefing, the course of fire, the air rifle handling test, the equipment on the firing point, firing a target and washing hands afterwards.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: range-day energy, but every line is a fact cadets need before they fire.
-   IDEA: the whole lesson is printed on an air rifle target card. The day fills the card: every slide adds a shot, and the scorer's magnifier checks each one.
-   PICTURE: a white target card with green print, a black aiming mark, numbered rings and a row of score boxes; pellet holes appear as the lesson moves on, and a round scoring magnifier glides over them.
-   COLOUR and TYPE: card white, printer's green for the card's print, black for the aiming mark, scorer's red pencil for marks and the current step. Barlow Condensed for card printing and numbers, Barlow for sentences.
-   LAYOUT: text on the left of the card, the target on the right; the score boxes along the bottom edge are the navigation. */
-:root{--card:#fbfbf6;--green:#17744a;--ink:#121212;--red:#d4232c;--pencil:#585b57;--tint:#e7f0ea}
+/* VOICE: a calm, upbeat range safety officer: fun, dynamic and safe.
+   IDEA: a marksmanship familiarization day on the squadron air rifle range: the briefing, the handling test, firing a target and washing hands.
+   PICTURE: the inked indoor range with the firing line, mats, the backstop and a target collecting hits, inked cadets and the RSO, a sink for washing hands.
+   COLOUR and TYPE: range cream and grey, uniform blue, safety red, green ticks. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the range right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e9e4da;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--green);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:calc(3vw + 34px);top:calc(3vh + 78px);bottom:calc(3vh + 70px);width:min(40vw,640px);display:flex;flex-direction:column}
-.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .2s}
-.k{margin:0 0 .6em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.92;margin:0 0 .35em;text-wrap:balance}
-h1{font-size:clamp(54px,min(7.4vw,13vh),124px);text-transform:uppercase;color:var(--ink)}
-h2{font-size:clamp(30px,min(3.7vw,6.6vh),60px)}
-.col p{margin:.25em 0;font-size:clamp(16px,min(1.7vw,3vh),25px);text-wrap:pretty}
-.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--pencil)}
-b{font-weight:600}
-.ls{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:clamp(3px,.8vh,10px);font-size:clamp(15px,min(1.55vw,2.75vh),23px)}
-.ls li{position:relative;padding-left:2.4em;transition:opacity .3s}
-.ls li::before{content:attr(data-n);position:absolute;left:0;top:.05em;width:1.8em;height:1.45em;display:grid;place-items:center;border:1.5px solid var(--green);color:var(--green);font:700 .82em/1 "Barlow Condensed",sans-serif}
-.ls[data-steps] li{opacity:.35}.ls[data-steps] li.in{opacity:1}.ls li.in::before{background:var(--green);color:#fff}
-.ls li.now::before{background:var(--red);border-color:var(--red);color:#fff}
-.fields{display:grid;gap:0;margin-top:6px;border-top:1.5px solid var(--green)}
-.fields div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:8px 0;border-bottom:1.5px solid var(--green);font-size:clamp(15px,min(1.5vw,2.7vh),22px);align-items:baseline}
-.fields span{font:700 .78em "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
-.fields i{font-style:normal;color:var(--pencil);border-bottom:1px dashed var(--pencil)}
-.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
-.qc li{border-top:1.5px solid var(--green);padding-top:8px;counter-increment:q}
-.qc .q{display:block;font:700 clamp(18px,min(1.9vw,3.3vh),28px)/1.1 "Barlow Condensed",sans-serif}
-.qc .q::before{content:counter(q) "  ";color:var(--red)}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),22px);color:var(--green)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
 .qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px}
-.flow div{border:1.5px solid var(--green);margin-left:-1.5px;padding:10px 10px 12px;font-size:clamp(14px,min(1.4vw,2.5vh),20px);opacity:.35;transition:opacity .35s}
-.flow div.in{opacity:1}.flow b{display:block;font:700 clamp(20px,min(2.2vw,3.8vh),34px)/1 "Barlow Condensed",sans-serif;color:var(--green)}
-#boxes{position:fixed;left:calc(3vw + 34px);right:calc(3vw + 34px);bottom:calc(3vh + 14px);display:flex;z-index:5}
-#boxes button{appearance:none;flex:1;height:38px;border:1.5px solid var(--green);margin-left:-1.5px;background:transparent;padding:0;cursor:pointer;position:relative;font:700 14px "Barlow Condensed",sans-serif;color:var(--red)}
-#boxes button::before{content:attr(data-n);position:absolute;left:3px;top:2px;font:600 9px "Barlow Condensed",sans-serif;color:var(--green)}
-#boxes button.cur{background:var(--tint)}
-#boxes button:focus-visible{outline:2px solid var(--red);outline-offset:1px;z-index:2}
-.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
-@media (max-aspect-ratio:105/100){
- .col{left:calc(3vw + 18px);right:calc(3vw + 18px);width:auto;top:auto;bottom:calc(3vh + 54px);max-height:52vh;overflow:hidden}
- #boxes{left:calc(3vw + 18px);right:calc(3vw + 18px);bottom:calc(3vh + 10px)}#boxes button{height:26px;font-size:11px}#boxes button::before{display:none}
- .flow{grid-template-columns:1fr 1fr}.flow div{margin-top:-1.5px}.fields div{grid-template-columns:7em 1fr;padding:5px 0}
-}
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
-/*EMPH*/.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]),.slide .a b:not([class]){color:var(--green);font-weight:700;font-size:1.08em}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 
-<section class="slide" data-id="title"><div class="col"><p class="k">EO M106.05</p><h1 class="lt">Participate in Marksmanship Familiarization Using the Cadet Air Rifle</h1><p class="big">Marksmanship familiarization with the cadet air rifle</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Participate in Marksmanship Familiarization Using the Cadet Air Rifle</p><p>Marksmanship familiarization with the cadet air rifle.</p></aside></section>
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M106.05 · 90 min</p><h1 class="lt">Participate in Marksmanship Familiarization Using the Cadet Air Rifle</h1><p class="big">Marksmanship familiarization with the cadet air rifle</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Participate in Marksmanship Familiarization Using the Cadet Air Rifle</p><p>Marksmanship familiarization with the cadet air rifle.</p></aside></section>
 <section class="slide" data-id="review"><div class="col"><p class="k">Review · M106.02</p><ol class="qc">
 <li><span class="q">Why do we follow safety regulations?</span><div class="ans" data-s="1"><span>To prevent accidents with the cadet air rifle.</span></div></li>
 <li><span class="q">How do you check the safety catch is ON?</span><div class="ans" data-s="2"><span>No red can be seen.</span></div></li>
 <li><span class="q">What are the four ACTS of firearm safety?</span><div class="ans" data-s="3"><span>A ssume every firearm is loaded</span></div></li></ol></div><aside class="say" hidden=""><p>Why do we follow safety regulations?</p><p>To prevent accidents with the cadet air rifle.</p><p>How do you check the safety catch is ON?</p><p>No red can be seen.</p><p>What are the four ACTS of firearm safety?</p><p>A ssume every firearm is loaded. C ontrol the muzzle direction at all times. T rigger finger off the trigger and out of the trigger guard. S ee that the firearm is unloaded: prove it safe.</p></aside></section>
 <section class="slide" data-id="why"><div class="col"><p class="k">Today</p><h2>Fun, dynamic and safe</h2><p class="big"><b>Experience marksmanship</b></p><p class="big">Every step below happens in this order</p></div><aside class="say" hidden=""><p>Fun, dynamic and safe</p><p>Today you get to experience marksmanship on a real range, in a safe and controlled way.</p><p>Every step below happens in this order.</p></aside></section>
-<section class="slide" data-id="flow" data-steps="4"><div class="col"><p class="k">The plan</p><h2>Four stages</h2><div class="flow"><div data-s="1"><b>1</b>Range briefing</div><div data-s="2"><b>2</b>Handling test</div><div data-s="3"><b>3</b>Fire</div><div data-s="4"><b>4</b>Wash hands</div></div></div><aside class="say" hidden=""><p>Four stages</p><p>Nobody fires until they are briefed and have passed the handling test.</p></aside></section>
-<section class="slide" data-id="b1" data-steps="5"><div class="col"><p class="k">Range briefing · 1 to 5</p><h2>Listen closely</h2><ol class="ls" data-steps="5">
-<li class="big" data-n="1" data-s="1">Welcome and staff introductions</li>
-<li class="big" data-n="2" data-s="2">The range layout</li>
-<li class="big" data-n="3" data-s="3">The general safety rules</li>
-<li class="big" data-n="4" data-s="4">The course of fire</li>
-<li class="big" data-n="5" data-s="5">The equipment</li></ol></div><aside class="say" hidden=""><p>Listen closely</p><p>Welcome and staff introductions.</p><p>The range layout: danger areas, facilities, ways in and out.</p><p>The general safety rules.</p><p>The course of fire: targets, rounds, scoring.</p><p>The equipment.</p><p>Usually given by the RSO.</p></aside></section>
-<section class="slide" data-id="b2" data-steps="5"><div class="col"><p class="k">Range briefing · 6 to 10</p><h2>Safety first</h2><ol class="ls" data-steps="5">
-<li class="big" data-n="6" data-s="1">Safety precautions and safe rifle status</li>
-<li class="big" data-n="7" data-s="2">The range commands you will hear</li>
-<li class="big" data-n="8" data-s="3">Cease fire</li>
-<li class="big" data-n="9" data-s="4">Stoppages and what to do</li>
-<li class="big" data-n="10" data-s="5">Wash your hands</li></ol></div><aside class="say" hidden=""><p>Safety first</p><p>Safety precautions and safe rifle status.</p><p>The range commands you will hear.</p><p>Cease fire: who calls it, and what you do.</p><p>Stoppages and what to do.</p><p>Wash your hands after handling pellets or rifles.</p></aside></section>
-<section class="slide" data-id="b3" data-steps="5"><div class="col"><p class="k">Range briefing · 11 to 15</p><h2>Who, when, where</h2><ol class="ls" data-steps="5">
-<li class="big" data-n="11" data-s="1">First aid and the emergency plan</li>
-<li class="big" data-n="12" data-s="2">Relays: which one you are in</li>
-<li class="big" data-n="13" data-s="3">Other activities going on</li>
-<li class="big" data-n="14" data-s="4">Times, breaks, set up and take down</li>
-<li class="big" data-n="15" data-s="5">Your questions. Ask now</li></ol></div><aside class="say" hidden=""><p>Who, when, where</p><p>First aid and the emergency plan.</p><p>Relays: which one you are in.</p><p>Other activities going on.</p><p>Times, breaks, set up and take down.</p><p>Your questions. Ask now.</p></aside></section>
-<section class="slide" data-id="course"><div class="col"><p class="k">Course of fire</p><h2>Today's card</h2><div class="fields"><div><span>Activity</span><i> </i></div><div><span>Distance</span><i> </i></div><div><span>Targets</span><i> </i></div><div><span>Rounds</span><i> </i></div><div><span>Scoring</span><i> </i></div><div><span>My relay</span><i> </i></div></div></div><aside class="say" hidden=""><p>Today's card</p><p>Your RSO fills these in during the briefing.</p></aside></section>
+<section class="slide" data-id="flow" data-steps="4"><div class="col"><p class="k">The plan</p><h2>Four stages</h2></div><aside class="say" hidden=""><p>Four stages</p><p>Nobody fires until they are briefed and have passed the handling test.</p></aside></section>
+<section class="slide" data-id="b1" data-steps="5"><div class="col"><p class="k">Range briefing · 1 to 5</p><h2>Listen closely</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">Welcome and staff introductions</li>
+<li class="big" data-s="2">The range layout</li>
+<li class="big" data-s="3">The general safety rules</li>
+<li class="big" data-s="4">The course of fire</li>
+<li class="big" data-s="5">The equipment</li></ul></div><aside class="say" hidden=""><p>Listen closely</p><p>Welcome and staff introductions.</p><p>The range layout: danger areas, facilities, ways in and out.</p><p>The general safety rules.</p><p>The course of fire: targets, rounds, scoring.</p><p>The equipment.</p><p>Usually given by the RSO.</p></aside></section>
+<section class="slide" data-id="b2" data-steps="5"><div class="col"><p class="k">Range briefing · 6 to 10</p><h2>Safety first</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">Safety precautions and safe rifle status</li>
+<li class="big" data-s="2">The range commands you will hear</li>
+<li class="big" data-s="3">Cease fire</li>
+<li class="big" data-s="4">Stoppages and what to do</li>
+<li class="big" data-s="5">Wash your hands</li></ul></div><aside class="say" hidden=""><p>Safety first</p><p>Safety precautions and safe rifle status.</p><p>The range commands you will hear.</p><p>Cease fire: who calls it, and what you do.</p><p>Stoppages and what to do.</p><p>Wash your hands after handling pellets or rifles.</p></aside></section>
+<section class="slide" data-id="b3" data-steps="5"><div class="col"><p class="k">Range briefing · 11 to 15</p><h2>Who, when, where</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">First aid and the emergency plan</li>
+<li class="big" data-s="2">Relays: which one you are in</li>
+<li class="big" data-s="3">Other activities going on</li>
+<li class="big" data-s="4">Times, breaks, set up and take down</li>
+<li class="big" data-s="5">Your questions. Ask now</li></ul></div><aside class="say" hidden=""><p>Who, when, where</p><p>First aid and the emergency plan.</p><p>Relays: which one you are in.</p><p>Other activities going on.</p><p>Times, breaks, set up and take down.</p><p>Your questions. Ask now.</p></aside></section>
+<section class="slide" data-id="course"><div class="col"><p class="k">Course of fire</p><h2>Today's card</h2></div><aside class="say" hidden=""><p>Today's card</p><p>Your RSO fills these in during the briefing.</p></aside></section>
 <section class="slide" data-id="test"><div class="col"><p class="k">Before you fire</p><h2>The air rifle handling test</h2><p class="big">Pass the Air Rifle Handling Test</p><p class="big">It checks safety</p></div><aside class="say" hidden=""><p>The air rifle handling test</p><p>Pass the Air Rifle Handling Test before you fire on a range.</p><p>It checks safety, loading, firing, unloading and range commands.</p><p>Your instructor uses the official test sheet.</p></aside></section>
-<section class="slide" data-id="equip" data-steps="10"><div class="col"><p class="k">On the range</p><h2>What's on the firing point</h2><ol class="ls" data-steps="10">
-<li class="big" data-n="1" data-s="1">Cadet air rifle</li>
-<li class="big" data-n="2" data-s="2">Air rifle pellets</li>
-<li class="big" data-n="3" data-s="3">Target frames, one per lane</li>
-<li class="big" data-n="4" data-s="4">Targets</li>
-<li class="big" data-n="5" data-s="5">Marksmanship mats, one per lane</li>
-<li class="big" data-n="6" data-s="6">Safety glasses or goggles</li>
-<li class="big" data-n="7" data-s="7">Scoring template</li>
-<li class="big" data-n="8" data-s="8">Scoring magnifier (.177 /.22)</li>
-<li class="big" data-n="9" data-s="9">Scoring plug</li>
-<li class="big" data-n="10" data-s="10">Pen or pencil</li></ol></div><aside class="say" hidden=""><p>What's on the firing point</p><p>Cadet air rifle, one per firing lane</p><p>Air rifle pellets</p><p>Target frames, one per lane</p><p>Targets</p><p>Marksmanship mats, one per lane</p><p>Safety glasses or goggles, one per lane and for range staff</p><p>Scoring template</p><p>Scoring magnifier (.177 /.22)</p><p>Scoring plug</p><p>Pen or pencil</p></aside></section>
+<section class="slide" data-id="equip" data-steps="10"><div class="col"><p class="k">On the range</p><h2>What's on the firing point</h2><ul class="ls" data-steps="10">
+<li class="big" data-s="1">Cadet air rifle</li>
+<li class="big" data-s="2">Air rifle pellets</li>
+<li class="big" data-s="3">Target frames, one per lane</li>
+<li class="big" data-s="4">Targets</li>
+<li class="big" data-s="5">Marksmanship mats, one per lane</li>
+<li class="big" data-s="6">Safety glasses or goggles</li>
+<li class="big" data-s="7">Scoring template</li>
+<li class="big" data-s="8">Scoring magnifier (.177 /.22)</li>
+<li class="big" data-s="9">Scoring plug</li>
+<li class="big" data-s="10">Pen or pencil</li></ul></div><aside class="say" hidden=""><p>What's on the firing point</p><p>Cadet air rifle, one per firing lane</p><p>Air rifle pellets</p><p>Target frames, one per lane</p><p>Targets</p><p>Marksmanship mats, one per lane</p><p>Safety glasses or goggles, one per lane and for range staff</p><p>Scoring template</p><p>Scoring magnifier (.177 /.22)</p><p>Scoring plug</p><p>Pen or pencil</p></aside></section>
 <section class="slide" data-id="fire"><div class="col"><p class="k">Familiarization</p><h2>Commence firing</h2><p class="big">Follow every command from the RSO</p><p class="big">Use what you practised</p></div><aside class="say" hidden=""><p>Commence firing</p><p>Follow every command from the RSO.</p><p>Use what you practised: position, hold, aim, squeeze. Pump only once per shot.</p><p>Waiting for your relay? Play the review game.</p></aside></section>
 <section class="slide" data-id="wash"><div class="col"><p class="k">After firing</p><h2>Wash your hands</h2><p class="big">Wash your hands</p></div><aside class="say" hidden=""><p>Wash your hands</p><p>Wash your hands after handling ammunition or rifles.</p><p>Hand-washing stations are set up for clean-up after the activity.</p></aside></section>
 <section class="slide" data-id="end"><div class="fin" data-fx="confetti" data-pal="#1b3a2a,#3a6a4a,#ffcf5a" data-qs="note"><ul class="fin-sum"><li>Follow the <b>range commands</b> safely.</li><li>Fire your target and review your results.</li><li><b>Wash your hands</b> after handling pellets.</li></ul><p class="fin-close">Marksmanship takes personal discipline and teamwork, and goes all the way to national competition.</p></div></section>
 
-<nav id="boxes" aria-label="Slides"></nav>
-
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
-<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
-const CARD='#fbfbf6',GR='#17744a',INK='#121212',RED='#d4232c',PEN='#585b57';
-/* fixed pseudo-random shot list (ring value and position), one per slide */
-const SHOTS=[...Array(N)].map((_,i)=>{const a=(i*2.399)%TAU,r=.06+((i*37)%10)/10*.42;return{a,r}});
-let T=0,E=0,lensX=null,lensY=null;
-function score(r){return max(0,min(10,10-floor(r*10)))}
-function card(){const m=min(w,h)*.03,cx=m,cy=m,cw=w-m*2,ch=h-m*2;g.fillStyle=CARD;g.fillRect(cx,cy,cw,ch);
- /* green print: header strip and frame */
- g.fillStyle=GR;g.fillRect(cx,cy,cw,wide?54:44);g.strokeStyle=GR;g.lineWidth=1.5;g.strokeRect(cx+14,cy+(wide?66:54),cw-28,ch-(wide?66:54)-14);
- g.fillStyle='#fff';g.font='700 15px "Barlow Condensed",sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillText('10 M AIR RIFLE · CADET FAMILIARIZATION',cx+16,cy+(wide?27:22));
- g.textAlign='right';g.fillText('CARD '+String(Deck.i+1).padStart(2,'0')+' / '+N,cx+cw-16,cy+(wide?27:22));
- return{cx,cy,cw,ch}}
-function target(x,y,R,shots){/* rings 1-10, aiming mark covers 4-10 like an air rifle target */
- for(let i=1;i<=10;i++){const r=R*(11-i)/10;g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=i>=4?INK:CARD;g.fill();g.strokeStyle=i>=4?CARD:GR;g.lineWidth=1;g.stroke()}
- g.beginPath();g.arc(x,y,R*.015,0,TAU);g.fillStyle=CARD;g.fill();
- g.font=`600 ${max(9,R*.055)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';
- for(let i=1;i<=8;i++){const r=R*(11-i-.5)/10;g.fillStyle=i>=4?CARD:GR;g.fillText(i,x,y-r);g.fillText(i,x,y+r);g.fillText(i,x-r,y);g.fillText(i,x+r,y)}
- shots.forEach((s,k)=>{const hx=x+cos(s.a)*s.r*R,hy=y+sin(s.a)*s.r*R,hr=max(3,R*.045);const age=clamp((T-(s.t||0))/.3);
-  g.beginPath();g.arc(hx,hy,hr*(1+(1-age)*1.5),0,TAU);g.fillStyle=age<1?RED:'#3a3a38';g.fill();g.strokeStyle=CARD;g.lineWidth=1.5;g.stroke()})}
-let born=[];
-function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=GR;g.fillRect(0,0,w,h);
- const c=card();Amb.draw(g,w,h,T,'range',{dpr,fade:.95});g.setTransform(dpr,0,0,dpr,0,0);
- let tx,ty,R;if(wide){tx=c.cx+c.cw*.74;ty=c.cy+c.ch*.5;R=min(c.cw*.2,c.ch*.33)}else{tx=c.cx+c.cw/2;ty=c.cy+c.ch*.27;R=min(c.cw*.34,c.ch*.17)}
- const n=Deck.i+1;while(born.length<n)born.push(T);born.length=n;
- const shots=SHOTS.slice(0,n).map((s,i)=>({...s,t:born[i]}));
- target(tx,ty,R,shots);
- /* scoring magnifier glides to the newest shot */
- const s=shots[shots.length-1],sx=tx+cos(s.a)*s.r*R,sy=ty+sin(s.a)*s.r*R;
- if(lensX===null||RM){lensX=sx;lensY=sy}lensX+=(sx-lensX)*.08;lensY+=(sy-lensY)*.08;
- const LR=R*.32,ox=lensX+LR*.9,oy=lensY-LR*.9;
- g.save();g.beginPath();g.arc(ox,oy,LR,0,TAU);g.clip();g.translate(ox,oy);g.scale(2.4,2.4);g.translate(-lensX,-lensY);target(tx,ty,R,shots);g.restore();
- g.beginPath();g.arc(ox,oy,LR,0,TAU);g.strokeStyle=INK;g.lineWidth=4;g.stroke();g.beginPath();g.arc(ox,oy,LR+5,0,TAU);g.strokeStyle=GR;g.lineWidth=2;g.stroke();
- g.strokeStyle=INK;g.lineWidth=8;g.lineCap='butt';g.beginPath();g.moveTo(ox+LR*.72,oy-LR*.72);g.lineTo(ox+LR*1.25,oy-LR*1.25);g.stroke();
- /* scorer's pencil value under the lens */
- const v=score(s.r);g.font=`700 ${max(14,R*.14)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=RED;g.fillText(v,ox,oy+LR+R*.11);
- requestAnimationFrame(frame)}
-const bx=document.getElementById('boxes');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.dataset.n=i+1;b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};bx.appendChild(b)});
-Deck.init({onChange(i){[...bx.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.textContent=k<=i?score(SHOTS[k].r):''})}});
-setInterval(()=>document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step)),120);
-requestAnimationFrame(frame);
+/* ================= EO M106.05: the squadron's indoor air rifle range, a familiarization day ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the squadron's indoor air rifle range ---- */
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',WOOD='#9a6a3a',WOOD2='#7a4f28',BLK='#1b1d22',MAT='#5c6b5a',LINE='#d42a20',WALLR='#e9e4da',WALLR2='#d8d1c4',GLASSB='#7fc4f0';
+function rangeRoom(mood,o={}){/* scene units: firing line at x = o.fl (default 21), targets at x 44, floor 40.6 */const fl=o.fl===undefined?21:o.fl,night=mood==='night';
+ BX(lg(0,-60,0,40,night?'#3a3848':WALLR,night?'#4a4458':WALLR2),-60,-60,180,101,0);
+ /* block wall courses */for(let r=0;r<20;r++){const y=-30+r*3.4;L(night?'rgba(255,255,255,.05)':'rgba(90,80,60,.1)',.25,-60,y,120,y);for(let k=0;k<20;k++)L(night?'rgba(255,255,255,.04)':'rgba(90,80,60,.08)',.25,-60+k*8+(r%2)*4,y,-60+k*8+(r%2)*4,y+3.4)}
+ /* ceiling lights */for(let k=0;k<6;k++){const x=-30+k*16;BX('#f5f3e8',x-3,-24,6,1,.3);al(.1,()=>P('#fffbe0',[[x-3,-23],[x+3,-23],[x+8,40],[x-8,40]],0))}
+ /* wall details: a clock, a safety-glasses sign, lane numbers */O('#fff',22,-14,2.4,.4);L(K,.3,22,-14,22+cos(W.T*.1)*1.6,-14+sin(W.T*.1)*1.6);L(K,.4,22,-14,22,-15.6);
+ BX('#1f6fb5',6,-17,7,7,.35);BX('#7fc4f0',7,-14.6,2.2,1.2,.2);BX('#7fc4f0',9.8,-14.6,2.2,1.2,.2);L('#fff',.3,9.2,-14,9.8,-14);
+ if(o.lanes){BX('#f5f7f9',fl-9,-4,5,5,.35);txt('1',fl-6.5,-1.4,3.4,K)}
+ /* range light and flag */O(o.cease?'#3a2020':(W.T%1.4<.7?'#ff3a2a':'#9a2a20'),36,-16,1,.3);txt(o.cease?'CEASE FIRE':'RANGE ACTIVE',36,-13.4,1.3,DARK,'center',700);
+ /* backstop and target frames */if(!o.close){BX(BLK,44.6,-6,20,46.6,.4);for(let k=0;k<12;k++)L('#2c2f36',.3,45.4+k*1.6,-6,45.4+k*1.6,40.6)}
+ if(o.targets!==false&&!o.close){L(STEEL,.4,44,6,44,40.6);target(44,o.ty||10,o.tz||1,o.hits||0)}
+ /* floor, lane line, firing line */BX(night?'#4a4650':'#b9b0a0',-60,40.6,180,8,0);L('rgba(255,255,255,.5)',.3,-60,44,120,44);
+ if(!o.close){BX(LINE,fl-.5,40.6,1,8,0);txt('FIRING LINE',fl,46.6,1.1,'#fff','center',700)}
+ if(o.mat!==false)BX(MAT,fl-26,39.4,26,1.2,.3)}
+function target(x,y,s=1,hits=0){/* a card target: rings and a black bull */g.save();g.translate(x,y);g.scale(s,s);BX('#f6f4ee',-.6,-4.4,1.2,8.8,.3);for(let r=4;r>0;r--)O(r<=2?BLK:'#f6f4ee',0,0,r,.12,r*1);for(let k=0;k<hits;k++)O('#e8e0c8',(R(k)-.5)*1.6,(R(k+5)-.5)*1.6,.25,0);g.restore()}
+function face(x,y,r,s=1){/* a big target face, seen front-on */g.save();g.translate(x,y);g.scale(s,s);BX('#f6f4ee',-r*1.2,-r*1.2,r*2.4,r*2.4,.4);for(let k=5;k>0;k--){O(k<=3?BLK:'#f6f4ee',0,0,r*k/5,.18);if(k>1)txt(String(6-k+5),r*(k-.5)/5*.0+r*(k-.5)/5,0,r*.07,k<=3?'#fff':K,'center',700)}g.restore()}
+/* the cadet air rifle, side view, muzzle right. o: bolt 'rear'|'fwd', catchOn, pump 'closed'|'part'|'open', rod (safety rod in), hi part name */
+function rifle(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const H=c=>o.hi===c;
+ /* pump lever, hinged at the front, under the barrel */const pa=o.pump==='open'?.75:o.pump==='part'?.16:0;g.save();g.translate(36,1.5);g.rotate(-pa);P(H('pump')?YEL:WOOD2,[[0,0],[-16,0],[-16,1.3],[0,1.4]],.35);g.restore();
+ P(H('stock')?YEL:WOOD,[[0,-1.6],[11,-1],[13,0],[12.4,2.4],[10,2.6],[2,5],[0,5]],.4);BX(BLK,-.6,-1.8,.8,7,.25);
+ BX(DARK,12,-1.4,9,2.6,.35);BX(DARK,20,-.7,19.4,1.6,.3);BX(DARK,38,-2.1,1.6,1.6,.2);BX(DARK,15,-2.6,1.6,1.2,.25);O(null,15.8,-2.6,.4,.15);
+ /* feed track with the red tip of the safety rod */BX('#555b64',16,-1.2,4,.6,.15);if(o.rod){BX(LINE,17.6,-1.15,1,.5,0);L('#d6d0c4',.5,39.6,0,43,0);L(LINE,.9,43,-1.6,43,1.6)}
+ /* bolt */const bx=o.bolt==='rear'?12.6:16.8;BX(H('bolt')?YEL:'#9aa3ad',bx,-1.8,4.4,1,.25);L(K,.35,bx+.6,-1.8,bx-.2,-3.6);O(H('bolt')?YEL:'#c9ced4',bx-.2,-3.8,.7,.2);
+ /* trigger guard, trigger and the safety catch just in front of it */g.strokeStyle=K;g.lineWidth=.45;g.beginPath();g.moveTo(12.4,1.2);g.quadraticCurveTo(13.8,4.6,16.4,1.2);g.stroke();L(K,.45,14,1.2,13.6,3.2);
+ BX(H('catch')?YEL:'#3a3f47',15.4,1,1.6,.9,.2);if(o.catchOn===false)BX(LINE,15.9,1.05,.6,.8,0);
+ g.restore()}
+/* a cadet lying prone, side view, facing right; feet left. Rifle shouldered (unless o.noRifle). o.glasses: safety glasses */
+function prone(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const sk=o.skin||CSK[0],hr=o.hair||CHR[0],b=sin(W.T*1.6+x)*.06,RS=.52;
+ O('rgba(0,0,0,.15)',-4,.4,16,0,.8);
+ /* legs: the left leg straight back, the right knee bent out */limb('#22396a',2.6,-6.4,-1.4,-12.4,-1,-18,-.9);limb('#26406e',2.6,-6.4,-1.8,-11,-2.6,-16.6,-1.6);O(K,-18.8,-1.6,1.1,.2,1.7);O(K,-17.4,-2.4,1.1,.2,1.6);
+ /* far arm (right): elbow on the mat, hand on the grip */const gx=1.4+12.8*RS,gy=-5.4+b+1.4*RS;if(!o.noRifle)limb(UNI2,1.6,0,-3.8,.6,-1,gx-.8,gy+.6);
+ /* torso, lying almost flat */P(UNI,[[-7.4,-3.6],[1.6,-5.6+b],[3,-3],[-7,-.2]],.45);L(YEL,.5,-1.2,-4.6,-.6,-1.4);
+ if(!o.noRifle)rifle(1.2,-5.4+b,RS,o.r||{bolt:'fwd',catchOn:true,pump:'closed'});
+ if(!o.noRifle)O(sk,gx-.8,gy+.6,.95,.3);
+ head(4.4,-8+b,2.4,{skin:sk,hair:hr,look:[1,0],mouth:o.mouth||'flat',long:o.long,ph:x});if(o.glasses!==false){BX('rgba(127,196,240,.6)',4.6,-8.7,2.8,1.2,.25)}
+ /* near arm (left): elbow on the mat under the rifle, hand under the fore-end */if(o.noRifle){limb(UNI,2,2,-3.6,6,-.6,8.6,-.4);O(sk,9,-.6,1,.3)}else{const fx=1.2+22*RS;limb(UNI,1.6,2.2,-3.9,6.6,-1.1,fx,-4.1+b);O(sk,fx+.2,-4.3+b,1,.3)}
+ g.restore()}
+function rso(x,s,o={}){cad(x,40.4,s,{c:OFF,mouth:o.mouth||'talk',look:[1,-.2],R:o.R,L:o.L,ph:7,skin:CSK[3],hair:CHR[1]})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function board(s,x,y,w=20,z=3){BX('#f5f7f9',x-w/2,y-z*1.4,w,z*2.8,.45);txt(s,x,y,z,K)}
+function badge(n,x,y,c=LINE){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const se=()=>W.SE||0,GOOD='#2fa24f';
+function lane(o={}){rangeRoom('day',{fl:31,...o})}
+function crowd(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[1,-.3],...o}))}
+function prn(o={}){prone(19,40.4,1.12,o)}
+function rifleMat(){rifle(16,38.2,.5,{bolt:'rear',pump:'part',catchOn:true})}
+function brief(st,list,n0){lane();BX('#f5f7f9',8,-8,14,17,.4);txt('RANGE',15,-4.6,1.8,K);txt('BRIEFING',15,-2.2,1.8,K);for(let k=0;k<5;k++){const on=st>k;L(on?GOOD:'#bbb',.4,10,1.6+k*1.6,20,1.6+k*1.6)}crowd([10,21],.7,{look:[-1,-.3]});rso(-6,.74,{mouth:'talk',R:[9,-26]});if(st>0)pill(list[min(list.length-1,st-1)],33,0,DARK,'#fff',1.7)}
+const S={
+ title:{d(){lane({lanes:1,hits:floor(W.T/2)%6});prn({mouth:'smile'});rso(-9,.74,{mouth:'smile'})}},
+ review:{d(){lane();BX('#f5f7f9',14,-12,22,11,.45);txt('REVIEW',25,-6.4,3,K);crowd([9,21],.72);rso(-6,.74,{L:[-7,-24]})}},
+ why:{d(){lane({lanes:1,hits:3});prn({mouth:'grin'});rso(-9,.74,{mouth:'smile'});pill('FUN, DYNAMIC AND SAFE',20,8,GOOD,'#fff',2)}},
+ flow:{d(){const st=W.ST;lane();const F=['BRIEFING','HANDLING TEST','FIRING','WASH HANDS'];F.forEach((s,i)=>{const x=-2+i*12,on=st>i;RR(on?(st===i+1?LINE:GOOD):'#f5f7f9',x-5.4,0,10.8,5,1,.4);txt(s,x,2.6,1.5,on?'#fff':DARK);if(i<3)arrowR(x+5.8,2.5,x+6.6,2.5,DARK,.4)});crowd([9,21],.7);rso(-6,.74,{L:[-7,-24]})}},
+ b1:{d(){brief(W.ST,['WELCOME AND STAFF','THE RANGE LAYOUT','GENERAL SAFETY RULES','THE COURSE OF FIRE','THE EQUIPMENT'])}},
+ b2:{d(){brief(W.ST,['SAFE RIFLE STATUS','RANGE COMMANDS','CEASE FIRE','STOPPAGES','WASH YOUR HANDS'])}},
+ b3:{d(){brief(W.ST,['FIRST AID, EMERGENCY PLAN','YOUR RELAY','OTHER ACTIVITIES','TIMES AND BREAKS','QUESTIONS'])}},
+ course:{d(){lane();BX('#f6f4ee',8,-8,22,24,.45);txt('COURSE OF FIRE',19,-5,1.9,K);['RELAY','ROUNDS','POSITION','TARGET'].forEach((s,i)=>{txt(s,10,0+i*4,1.4,DARK,'left',700);L('#bbb',.3,18,.4+i*4,28,.4+i*4)});const p=floor(W.T*1.2)%4;O(null,23,p*4,.6,.3);rso(-6,.74,{mouth:'talk',R:[10,-24]})}},
+ test:{d(){lane({lanes:1});BX('#7a6a54',2,26,24,1.6,.4);L(DARK,.7,4,27.6,4,40.4);L(DARK,.7,24,27.6,24,40.4);rifle(3,23.4,.48,{bolt:'rear',pump:'part',catchOn:true});cad(14,40.4,.7,{look:[0,.4],mouth:'flat',ph:1,skin:CSK[2],hair:CHR[1]});rso(-8,.74,{mouth:'smile',L:[-7,-22]});tick(30,14,1,floor(W.T/1.5)%2?GOOD:'#9aa3ad');pill('HANDLING TEST',30,10,DARK)}},
+ equip:{d(){const st=W.ST;lane({lanes:1,hits:2});rifleMat();BX('#7fc4f0',24,38.6,2.4,1.2,.25);BX('#d0a050',8,38.6,2.4,1.2,.25);crowd([6],.72);const E=['CADET AIR RIFLE','PELLETS','TARGET FRAME','TARGET','MAT','SAFETY GLASSES','SCORING TEMPLATE','SCORING MAGNIFIER','SCORING PLUG','PEN OR PENCIL'];if(st>0){badge(st,12,10);pill(E[min(9,st-1)],24,10,DARK,'#fff',1.7)}}},
+ fire:{d(){lane({lanes:1,hits:floor(W.T/1.6)%6});prn({mouth:'flat'});rso(-9,.74,{mouth:floor(W.T*2)%2?'talk':'smile',R:[8,-24]});bubble('COMMENCE FIRING',-9,6,2)}},
+ wash:{d(){lane({cease:true,mat:false});cad(15,40.4,.72,{look:[0,.5],mouth:'smile',L:[3,-18],R:[-3,-18],ph:2,skin:CSK[1],hair:CHR[3]});BX('#dfe6ea',7,25,16,4,.45);BX('#c9d3d9',9,25.6,12,1.6,.3);L('#9aa3ad',.7,20,22.4,20,25);L('#9aa3ad',.7,20,22.4,17.6,22.4);for(let k=0;k<3;k++){const q=(W.T*1.5+k/3)%1;O('#7fc4f0',17.6,23+q*2.4,.3,.12)}L(DARK,.7,9,29,9,40.4);L(DARK,.7,21,29,21,40.4);pill('WASH YOUR HANDS',30,8,'#1f6fb5','#fff',2)}},
+ end:{d(){lane({cease:true,lanes:1,hits:5});rifleMat();crowd([9,21],.7);rso(-9,.74,{mouth:'smile'})}}
+};
+const FIT={};const MOOD={};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#e9e4da','#e9e4da','#d8d1c4'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#e9e4da'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
 }
 </script>
 <script src="../../../assets/present.js"></script>
