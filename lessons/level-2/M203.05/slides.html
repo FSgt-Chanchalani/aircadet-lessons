@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.05, discuss influence behaviours. The squadron drill hall: three skits of the same hour, with Cadet Purple telling first year cadets what to do, explaining why to second year cadets, and deciding together with senior cadets; directive, persuasive and participative behaviours and when to use each.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet leader: real cadet life, short and clear.
-   IDEA: the squadron drill hall: skits in the barrack room at summer training, a leader telling, explaining and deciding together. The rolling whiteboard holds the key words and the cadets act the ideas out.
-   PICTURE: the inked drill hall with high windows, trusses, pennants and honour boards, inked cartoon cadets with expressive faces, speech bubbles, the rolling whiteboard on its stand.
-   COLOUR and TYPE: drill hall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the hall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet coaching peers.
+   IDEA: a board game on green felt: the barrack room is the board and cadet pawns get ready for inspection in one hour, three times; Cadet Purple leads by arrows (directive), by ripples of reasons (persuasive) and by a circle of ideas (participative), and cards show when each one fits.
+   PICTURE: an inked game board with bed, locker, door and mop tiles, inked cartoon cadet pawns with Cadet Purple, an hourglass, dice, cards and arrows.
+   COLOUR and TYPE: felt green, board cream, directive red, persuasive blue, participative green, Cadet Purple purple. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the board right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -107,7 +107,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M203.05: the squadron drill hall ================= */
+/* ================= EO M203.05: the board game ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -186,27 +186,97 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const DECK={"title": {"h": "", "l": ["THREE WAYS TO INFLUENCE YOUR\u2026"], "qc": false, "s": 0}, "why": {"h": "YOU HAVE INFLUENCE", "l": ["PICK THE RIGHT BEHAVIOUR FOR\u2026"], "qc": false, "s": 0}, "three": {"h": "THREE INFLUENCE\u2026", "l": ["DIRECTIVE: TELL", "PERSUASIVE: EXPLAIN AND\u2026", "PARTICIPATIVE: DECIDE TOGETHER"], "qc": false, "s": 0}, "skit1": {"h": "PURPLE TELLS", "l": ["VOLUNTEERS ACT OUT THE SKIT", "WATCH CADET PURPLE. WHAT DO\u2026"], "qc": false, "s": 0}, "dir": {"h": "TELL THEM WHAT TO DO", "l": ["WHAT TO DO", "A SIMPLE REQUEST"], "qc": false, "s": 0}, "dirwhen": {"h": "", "l": ["PASSING ON A SUPERIOR'S\u2026", "ASSIGNING AND CO-ORDINATING\u2026", "MOST OFTEN IN EMERGENCIES"], "qc": false, "s": 3}, "q1": {"h": "", "l": ["WHAT DOES DIRECTIVE BEHAVIOUR\u2026", "WHEN IS IT\u2026", "WHERE IS IT USED MOST\u2026"], "qc": true, "s": 0}, "skit2": {"h": "PURPLE EXPLAINS", "l": ["SAME HOUR, SAME JOBS. A NEW\u2026", "WATCH CADET PURPLE AGAIN.\u2026"], "qc": false, "s": 0}, "per": {"h": "EXPLAIN WHY", "l": ["MOTIVATION AND CONVINCING", "USE FACTS AND LOGIC, OR\u2026"], "qc": false, "s": 0}, "perwhen": {"h": "", "l": ["TO WIN AGREEMENT OR COMMITMENT", "WHEN A TASK NEEDS HIGH OR\u2026", "PROBLEM-SOLVING, COUNSELLING\u2026"], "qc": false, "s": 3}, "q2": {"h": "", "l": ["WHAT IS PERSUASIVE BEHAVIOUR\u2026", "WHAT DOES IT HELP TEAMMATES\u2026", "NAME THREE\u2026"], "qc": true, "s": 0}, "skit3": {"h": "EVERYONE DECIDES", "l": ["ONE LAST TIME THROUGH THE HOUR", "WHO HAS THE IDEAS NOW?"], "qc": false, "s": 0}, "par": {"h": "DECIDE TOGETHER", "l": ["SHARE DECISION-MAKING, FOR\u2026", "TWO METHODS"], "qc": false, "s": 0}, "parwhen": {"h": "", "l": ["WHEN THERE IS TIME TO INVOLVE\u2026", "WHEN TEAMMATES HAVE KEY\u2026", "PROBLEM-SOLVING\u2026"], "qc": false, "s": 3}, "q3": {"h": "", "l": ["WHAT DOES PARTICIPATIVE\u2026", "ITS TWO BASIC\u2026", "NAME THREE\u2026"], "qc": true, "s": 0}, "mix": {"h": "CHOOSE THE RIGHT\u2026", "l": ["GOOD LEADERS MIX BEHAVIOURS", "CHOOSE BY THE SITUATION"], "qc": false, "s": 0}, "talk": {"h": "", "l": ["WHEN IS DIRECTIVE BEST", "WHEN IS PERSUASIVE BEST?", "WHEN IS PARTICIPATIVE BEST?", "HOW ARE PERSUASIVE AND\u2026"], "qc": false, "s": 4}, "end": {"h": "", "l": ["DIRECTIVE, PERSUASIVE AND\u2026", "EACH ONE FITS A DIFFERENT\u2026", "THE RIGHT CHOICE HELPS THE\u2026"], "qc": false, "s": 0}};
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Discuss Influence Behaviours", "k": "EO M203.05 \u00b7 30 min", "t": "Discuss Influence Behaviours EO M203.05 \u00b7 30 min THREE WAYS TO INFLUENCE\u2026", "l": ["THREE WAYS TO INFLUENCE\u2026"], "qc": false, "s": 0, "i": 0}, "why": {"h": "You have influence", "k": "Why it matters", "t": "You have influence Why it matters PICK THE RIGHT BEHAVIOUR\u2026", "l": ["PICK THE RIGHT BEHAVIOUR\u2026"], "qc": false, "s": 0, "i": 1}, "three": {"h": "Three influence behaviours", "k": "Part 1 \u00b7 Three of eight", "t": "Three influence behaviours Part 1 \u00b7 Three of eight DIRECTIVE: TELL PERSUASIVE: EXPLAIN AND\u2026 PARTICIPATIVE: DECIDE\u2026", "l": ["DIRECTIVE: TELL", "PERSUASIVE: EXPLAIN AND\u2026", "PARTICIPATIVE: DECIDE\u2026"], "qc": false, "s": 0, "i": 2}, "skit1": {"h": "Purple tells", "k": "Skit 1 \u00b7 First year cadets", "t": "Purple tells Skit 1 \u00b7 First year cadets VOLUNTEERS ACT OUT THE\u2026 WATCH CADET PURPLE. WHAT\u2026", "l": ["VOLUNTEERS ACT OUT THE\u2026", "WATCH CADET PURPLE. WHAT\u2026"], "qc": false, "s": 0, "i": 3}, "dir": {"h": "Tell them what to do", "k": "Part 1 \u00b7 Directive", "t": "Tell them what to do Part 1 \u00b7 Directive WHAT TO DO A SIMPLE REQUEST", "l": ["WHAT TO DO", "A SIMPLE REQUEST"], "qc": false, "s": 0, "i": 4}, "dirwhen": {"h": "", "k": "Part 1 \u00b7 Directive \u00b7 When", "t": " Part 1 \u00b7 Directive \u00b7 When PASSING ON A SUPERIOR'S\u2026 ASSIGNING AND\u2026 MOST OFTEN IN EMERGENCIES", "l": ["PASSING ON A SUPERIOR'S\u2026", "ASSIGNING AND\u2026", "MOST OFTEN IN EMERGENCIES"], "qc": false, "s": 3, "i": 5}, "q1": {"h": "", "k": "Check \u00b7 Directive", "t": " Check \u00b7 Directive WHAT DOES DIRECTIVE\u2026 WHEN IS IT\u2026 EMERGENCIES", "l": ["WHAT DOES DIRECTIVE\u2026", "WHEN IS IT\u2026", "EMERGENCIES"], "qc": true, "s": 0, "i": 6}, "skit2": {"h": "Purple explains", "k": "Skit 2 \u00b7 Second year cadets", "t": "Purple explains Skit 2 \u00b7 Second year cadets SAME HOUR, SAME JOBS. A\u2026 WATCH CADET PURPLE AGAIN.\u2026", "l": ["SAME HOUR, SAME JOBS. A\u2026", "WATCH CADET PURPLE AGAIN.\u2026"], "qc": false, "s": 0, "i": 7}, "per": {"h": "Explain why", "k": "Part 2 \u00b7 Persuasive", "t": "Explain why Part 2 \u00b7 Persuasive MOTIVATION AND CONVINCING USE FACTS AND LOGIC, OR\u2026", "l": ["MOTIVATION AND CONVINCING", "USE FACTS AND LOGIC, OR\u2026"], "qc": false, "s": 0, "i": 8}, "perwhen": {"h": "", "k": "Part 2 \u00b7 Persuasive \u00b7 When", "t": " Part 2 \u00b7 Persuasive \u00b7 When TO WIN AGREEMENT OR\u2026 WHEN A TASK NEEDS HIGH OR\u2026 PROBLEM-SOLVING\u2026", "l": ["TO WIN AGREEMENT OR\u2026", "WHEN A TASK NEEDS HIGH OR\u2026", "PROBLEM-SOLVING\u2026"], "qc": false, "s": 3, "i": 9}, "q2": {"h": "", "k": "Check \u00b7 Persuasive", "t": " Check \u00b7 Persuasive DECISIONS BENEFITS NAME THREE\u2026", "l": ["DECISIONS", "BENEFITS", "NAME THREE\u2026"], "qc": true, "s": 0, "i": 10}, "skit3": {"h": "Everyone decides", "k": "Skit 3 \u00b7 Senior cadets", "t": "Everyone decides Skit 3 \u00b7 Senior cadets ONE LAST TIME THROUGH THE\u2026 WHO HAS THE IDEAS NOW?", "l": ["ONE LAST TIME THROUGH THE\u2026", "WHO HAS THE IDEAS NOW?"], "qc": false, "s": 0, "i": 11}, "par": {"h": "Decide together", "k": "Part 3 \u00b7 Participative", "t": "Decide together Part 3 \u00b7 Participative SHARE DECISION-MAKING\u2026 TWO METHODS", "l": ["SHARE DECISION-MAKING\u2026", "TWO METHODS"], "qc": false, "s": 0, "i": 12}, "parwhen": {"h": "", "k": "Part 3 \u00b7 Participative \u00b7 When", "t": " Part 3 \u00b7 Participative \u00b7 When WHEN THERE IS TIME TO\u2026 WHEN TEAMMATES HAVE KEY\u2026 PROBLEM-SOLVING\u2026", "l": ["WHEN THERE IS TIME TO\u2026", "WHEN TEAMMATES HAVE KEY\u2026", "PROBLEM-SOLVING\u2026"], "qc": false, "s": 3, "i": 13}, "q3": {"h": "", "k": "Check \u00b7 Participative", "t": " Check \u00b7 Participative SHARING CONSULTATION NAME THREE\u2026", "l": ["SHARING", "CONSULTATION", "NAME THREE\u2026"], "qc": true, "s": 0, "i": 14}, "mix": {"h": "Choose the right behaviour", "k": "Part 4 \u00b7 Discuss", "t": "Choose the right behaviour Part 4 \u00b7 Discuss GOOD LEADERS MIX\u2026 CHOOSE BY THE SITUATION", "l": ["GOOD LEADERS MIX\u2026", "CHOOSE BY THE SITUATION"], "qc": false, "s": 0, "i": 15}, "talk": {"h": "", "k": "Part 4 \u00b7 Sit in a circle", "t": " Part 4 \u00b7 Sit in a circle WHEN IS DIRECTIVE BEST WHEN IS PERSUASIVE BEST? WHEN IS PARTICIPATIVE\u2026 HOW ARE PERSUASIVE AND\u2026", "l": ["WHEN IS DIRECTIVE BEST", "WHEN IS PERSUASIVE BEST?", "WHEN IS PARTICIPATIVE\u2026", "HOW ARE PERSUASIVE AND\u2026"], "qc": false, "s": 4, "i": 16}, "end": {"h": "", "k": "", "t": "  DIRECTIVE EACH ONE FITS A DIFFERENT\u2026 THE RIGHT CHOICE HELPS\u2026", "l": ["DIRECTIVE", "EACH ONE FITS A DIFFERENT\u2026", "THE RIGHT CHOICE HELPS\u2026"], "qc": false, "s": 0, "i": 17}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const LIFE={mood:'day'};
-function squad(xs,o={}){xs.forEach((x,i)=>cad(x,40.4,.62,{mouth:'smile',look:[-1,0],ph:i,skin:CSK[(i+2)%5],hair:CHR[(i+1)%5],long:i%2===0,...o}))}
-const S={
- title:{d(){hall('day');lead(8,.8,{R:[9,-28]});squad([22,29,36,43]);bubble('LET\u2019S GO',8,4,2.2)}},
- skit1:{d(){hall('day');lead(8,.8,{R:[10,-24],mouth:'talk'});squad([22,29,36,43],{mouth:'flat'});bubble('YOU, SWEEP. YOU, DUST.',8,4,2);pill('CADET PURPLE TELLS',30,-9,'#d42a20')}},
- skit2:{d(){hall('day');lead(8,.8,{R:[8,-18],L:[-6,-20],mouth:'talk'});squad([22,29,36,43],{mouth:'smile'});bubble('IT KEEPS US SAFE',10,4,2);pill('CADET PURPLE EXPLAINS',30,-9,'#1f6fb5')}},
- skit3:{d(){hall('day');[10,18,26,34,42].forEach((x,i)=>cad(x,40.4,.66,{mouth:floor(W.T/1.6)%5===i?'talk':'smile',look:[i<2?1:-1,0],R:i===0?[8,-20]:undefined,pl4:i===0,skin:CSK[i%5],hair:CHR[(i+3)%5],long:i%2===1,ph:i}));pill('EVERYONE DECIDES',26,-9,'#1f8a3a')}},
- talk:{d(){hall('day');[8,16,24,32,40].forEach((x,i)=>cad(x,40.4,.62,{mouth:floor(W.T/2)%5===i?'talk':'smile',look:[i<2?1:-1,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===0,ph:i}));pill('SIT IN A CIRCLE',24,-9,DARK)}}
-};
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== a board game on green felt: the barrack room is the board ===== */
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.15)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const PUR='#7a3fa0';
+let CURID='title';
+const ORDERS=['title','why','three','skit1','dir','dirwhen','q1','skit2','per','perwhen','q2','skit3','par','parwhen','q3','mix','talk','end'];
+const at=id=>CURID===id,S_=()=>W.ST;
+const MODE={skit1:'dir',dir:'dir',dirwhen:'dir',q1:'dir',skit2:'per',per:'per',perwhen:'per',q2:'per',skit3:'par',par:'par',parwhen:'par',q3:'par',mix:'mix',talk:'par'};
+const TILES=[[4,14,'bed'],[14,14,'bed'],[24,14,'bed'],[34,14,'bed'],[44,14,'locker'],[52,14,'locker'],[4,30,'bed'],[14,30,'bed'],[24,30,'bed'],[44,30,'door'],[54,30,'mop']];
+function tile(x,y,k){BX('#f3ecd8',x,y,8,7,.25);if(k==='bed'){BX('#fff',x+1,y+1.4,6,4.4,.2);BX('#1f6fb5',x+1,y+3.4,6,2.4,.15);BX('#fff',x+1.4,y+1.6,2,1.4,.1)}if(k==='locker'){BX('#9aa4aa',x+1.6,y+.6,4.8,5.8,.25);L(DARK,.2,x+4,y+.6,x+4,y+6.4)}if(k==='door')BX('#8a6238',x+2,y+.4,4,6.2,.25);if(k==='mop'){L('#8a6238',.4,x+3,y+6,x+5.6,y+1);O('#c9b98f',x+5.6,y+1,.9,.15);BX('#9aa4aa',x+1,y+4.6,3,2,.2)}}
+const PW=[[10,24],[20,24],[30,24],[40,24],[50,24],[56,38]];
+function pawn(x,y,k,m='smile',lk=[0,0],c='#1d3f7a',s=.3){O('rgba(0,0,0,.25)',x,y+.2,1.8,0);cad(x,y,s,kc(m,lk,k,{c}))}
+function card(x,y,t,c,on=1,a=0){al(on?1:.25,()=>{g.save();g.translate(x,y);g.rotate(a);RR('#fff',-6,-4,12,8,.6,.3);BX(c,-6,-4,12,2,0);t.split('|').forEach((l,i,A)=>txt(l,0,.9+(i-(A.length-1)/2)*1.4,.85,'#14161c'));g.restore()})}
+function table(){BX('#5a3a22',-80,-80,260,200,0);BX('#2f6a3a',-14,-6,96,58,.4);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-14,-6+k*5,82,-6+k*5);BX('#e9dcc0',0,10,64,32,.45);BX('#c9b98f',0,10,64,2,0);txt('BARRACK ROOM',32,11.5,1,'#14161c');TILES.forEach(([x,y,k])=>tile(x,y,k));
+ /* the one-hour timer and dice */P('#e9d6a8',[[70,6],[76,6],[73,10]],.3);P('#e9d6a8',[[73,10],[70,14],[76,14]],.3);const q=(T*.08)%1;P('#d8b47a',[[70.6+q*2,6.4+q*3],[75.4-q*2,6.4+q*3],[73,9.6]],0);txt('1 HOUR',73,17,1,'#fff');
+ RR('#fff',66,24,5,5,.6,.3);O(DARK,67.4,25.4,.4,0);O(DARK,69.6,27.6,.4,0);RR('#fff',72,26,5,5,.6,.3);O(DARK,74.5,28.5,.4,0)}
+function scene(){table();const md=MODE[CURID],s=S_();
+ const px=at('mix')?32:(md==='par'?32:8),py=md==='par'?38:38;
+ /* the other pawns */const work=['skit1','skit2','skit3','dir','per','par'].includes(CURID);
+ for(let i=0;i<5;i++){let [x,y]=PW[i];if(md==='par'||at('talk')){const a=i/5*TAU+PI/2;x=32+cos(a)*17;y=26+sin(a)*7}else if(work){x=[8,18,28,38,48][i]+sin(T+i)*.6;y=21}pawn(x,y,i+1,md==='par'?'talk':'smile',[md==='par'?(32-x)/17:0,0],'#1d3f7a')}
+ pawn(md==='par'||at('talk')?32:px,md==='par'||at('talk')?33:py,0,['dir','per','par'].includes(md)?'talk':'smile',[1,0],PUR,.34);
+ const PX=md==='par'||at('talk')?32:px,PY=md==='par'||at('talk')?33:py;
+ if(md==='dir'&&['skit1','dir'].includes(CURID)){for(let i=0;i<5;i++){const tx=[8,18,28,38,48][i];L('#d42a20',.4,PX+2,PY-8,tx,24);P('#d42a20',[[tx-1,23.4],[tx+1,23.4],[tx,25]],0)}if(at('dir'))lab('A SIMPLE REQUEST',30,4,'#d42a20')}
+ if(md==='per'&&['skit2','per'].includes(CURID)){for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;g.strokeStyle='rgba(31,111,181,'+(1-q)+')';g.lineWidth=.4;g.beginPath();g.arc(PX,PY-9,4+q*26,-PI*.9,-PI*.1);g.stroke()}if(at('per')){O('#ffcf24',PX+5,PY-15,1.6,.3);lab('FACTS AND LOGIC, OR INSPIRE',36,4,'#1f6fb5',.95)}}
+ if(md==='par'&&['skit3','par'].includes(CURID)){for(let i=0;i<5;i++){const a=i/5*TAU+PI/2,x=32+cos(a)*17,y=26+sin(a)*7;if((floor(T*1.2)+i)%3===0){O('#ffcf24',x,y-12,1.1,.25)}}if(at('par'))lab('CONSULTATION, JOINT DECISION',32,4,'#2f8a3a',.95)}
+ if(at('three')){card(14,4,'DIRECTIVE|TELL','#d42a20');card(32,4,'PERSUASIVE|EXPLAIN','#1f6fb5');card(50,4,'PARTICIPATIVE|DECIDE TOGETHER','#2f8a3a')}
+ const W3={dirwhen:[["SUPERIOR'S|OBJECTIVE",'ASSIGN AND|CO-ORDINATE','EMERGENCIES'],'#d42a20'],perwhen:[['AGREEMENT OR|COMMITMENT','HIGH OR|LONG EFFORT','PROBLEMS,|COUNSELLING'],'#1f6fb5'],parwhen:[['TIME TO|INVOLVE OTHERS','KEY|KNOWLEDGE','TEAM-BUILDING,|CONFLICT'],'#2f8a3a']}[CURID];
+ if(W3)W3[0].forEach((t,i)=>card(14+i*18,4,t,W3[1],s>i,(i-1)*.05));
+ if(at('mix')){[['#d42a20',-1],['#1f6fb5',0],['#2f8a3a',1]].forEach(([c,i])=>{const a=T*1.4+i*2.1;O(c,32+cos(a)*6,4+sin(a)*2,1.8,.3)});lab('CHOOSE BY THE SITUATION',32,9,'#14161c',.95)}
+ if(at('talk')){const Q=['DIRECTIVE?','PERSUASIVE?','PARTICIPATIVE?','THE DIFFERENCE?'];if(s>0)lab(Q[min(s,4)-1],32,4,['#d42a20','#1f6fb5','#2f8a3a','#7a3fa0'][min(s,4)-1])}
+ if(at('why'))lab('PICK THE RIGHT BEHAVIOUR',32,4,PUR);
+ if(['skit1','skit2','skit3'].includes(CURID))lab(['FIRST YEAR','SECOND YEAR','SENIOR'][['skit1','skit2','skit3'].indexOf(CURID)]+' CADETS',32,4,PUR)}
+const VIEWS={x:()=>{table();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};FIT[id]=fitR([-2,-2,66,42])});
+Object.assign(FIT,{title:fitR([-14,-8,84,54]),end:fitR([-14,-8,84,54]),dir:fitR([0,0,56,42]),per:fitR([0,-2,60,42]),par:fitR([8,0,58,42]),talk:fitR([8,-2,58,42])});
+const MOOD={};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
-
-const FIT={};const MOOD={end:'evening'};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
