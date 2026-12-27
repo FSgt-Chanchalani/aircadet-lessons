@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M130.01 Review Game: Identify Aircraft as Military, Civilian and Cadet</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M130.01, identify aircraft as military, civilian and cadet. Each team fills its own binder page with eight aircraft cards: right answers flip a card into its sleeve, wrong ones are no match, with a memory-match challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an enthusiastic plane-spotter: quick, friendly, proud of the collection.
+   IDEA: the lesson's card binder. Each team fills its own page of eight sleeves; every question is a card.
+   PICTURE: a cream binder page with eight sleeves in two rows. A right answer flips the next aircraft card face up into its sleeve (grey military, blue civilian, yellow and blue cadet, yellow SAR); a wrong one sends a face-down card tumbling away with NO MATCH. A full page reads PAGE COMPLETE. A memory-match challenge has the team turn cards two at a time.
+   COLOUR and TYPE: binder navy, page cream, military grey, civilian blue, cadet yellow and blue. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the binders on the right; on a phone the binders sit between them. */
+:root{--bg:#1f2a44;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M130.01 · Review game</p>
+ <h1>Identify Aircraft as Military, Civilian and Cadet</h1>
+ <p>Your team fills its own binder page of aircraft cards. Each question is a card: a right answer <b>flips the next card into its sleeve</b>; a wrong one is no match. Eight cards fill the page. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the binder</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New page</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1f2a44',ORA='#c8331c',TEAL='#1f4fa0',RED='#d8402a',YEL='#f2c230',INK='#1a1f2b';
+const sections=[
+ {name:'Military',k:5,questions:[
+  ['Most military aircraft are painted…',['Flat grey or camouflage','Bright yellow and blue','Many bright colours'],'Flat grey or camouflage, for low visibility.',0,'m1'],
+  ['Military search and rescue aircraft are painted…',['Bright yellow and red','Flat grey','Yellow and blue'],'High-visibility SAR aircraft are bright yellow and red.',0,'m2'],
+  ['What does CC mean in a military aircraft\u2019s name?',['Carrier (transport)','Canadian cadet','Cargo copter'],'CC: Canadian carriers, transport.',0,'m3'],
+  ['CH stands for…',['Helicopter','Heavy carrier','Hornet'],'CH: Canadian helicopters.',0,'m4'],
+  ['CT stands for…',['Trainer','Transport','Tanker'],'CT: Canadian trainers.',0,'m5'],
+  ['CP stands for…',['Patrol','Passenger','Pilot'],'CP: Canadian patrol.',0,'m6'],
+  ['Four turboprops, high wings and a very large tail:',['CC-130 Hercules','CP-140 Aurora','CC-150 Polaris'],'The Hercules has four turboprops, high wings and a distinctively large tail.',0,'m7'],
+  ['Angled twin vertical tail fins identify the…',['CF-18 Hornet','CT-114 Tutor','CC-177 Globemaster III'],'The CF-18 is most easily identified by its angled twin fins.',0,'m8'],
+  ['Which jet do the Snowbirds fly?',['CT-114 Tutor','CF-18 Hornet','CT-156 Harvard II'],'The Snowbirds fly the CT-114 Tutor.',0,'m9'],
+  ['A prominent tail boom identifies the…',['CP-140 Aurora','CC-130 Hercules','CH-146 Griffon'],'The Aurora\u2019s tail boom is its most obvious feature.',0,'m10'],
+  ['A helicopter with two rotors is the…',['CH-147 Chinook','CH-146 Griffon','CH-149 Cormorant'],'The Chinook is a twin-rotor heavy-lift helicopter.',0,'m11'],
+  ['A bright yellow SAR helicopter with retractable gear is the…',['CH-149 Cormorant','CH-146 Griffon','CH-148 Cyclone'],'The Cormorant is a yellow SAR helicopter; the Griffon has skids.',0,'m12'],
+  ['Which can land on water, land, snow and ice with wheels, skis or floats?',['CC-138 Twin Otter','CC-177 Globemaster III','CF-18 Hornet'],'The Twin Otter suits Canada\u2019s North.',0,'m13']]},
+ {name:'Civilian',k:4,questions:[
+  ['Civilian aircraft are painted…',['In many different colours','Only grey','Only yellow and blue'],'Civilian aircraft use more colours than military aircraft.',0,'c1'],
+  ['Four seats, high wings, a single propeller, used for flight training:',['Cessna 172','Piper PA-28','Boeing 737'],'The Cessna 172 has high wings; the Piper PA-28 has low wings.',0,'c2'],
+  ['A low-wing, single-propeller training aircraft:',['Piper PA-28 Cherokee','Cessna 172','Bombardier 415'],'The PA-28 has low wings, tricycle gear and a single propeller.',0,'c3'],
+  ['Which jet do WestJet and Sunwing fly?',['Boeing 737','Airbus A320','CC-150 Polaris'],'The Boeing 737 is flown by airlines including WestJet and Sunwing.',0,'c4'],
+  ['Which jet does Air Canada fly?',['Airbus A320','Boeing 737','CC-177 Globemaster III'],'Air Canada flies the Airbus A320.',0,'c5'],
+  ['The only aircraft designed specifically for firefighting:',['Bombardier 415','Cessna 172','Airbus A320'],'The Bombardier 415 is a high-wing amphibian water bomber.',0,'c6']]},
+ {name:'Cadet',k:4,questions:[
+  ['Cadet aircraft are usually painted…',['Bright yellow and blue','Flat grey','Red and white'],'Cadet aircraft are usually bright yellow and blue.',0,'k1'],
+  ['The Air Cadet Gliding Program\u2019s glider is the…',['Schweizer SGS 2-33A','Bellanca Scout','Cessna 182P'],'A sturdy two-seat tandem glider with high wings.',0,'k2'],
+  ['Which tow plane has four seats and tricycle landing gear?',['Cessna 182P','Bellanca Scout','L-19 Bird Dog'],'The Scout and Bird Dog are two-seat tail-draggers.',0,'k3'],
+  ['Which tow plane has a rear window and more bend to the fuselage?',['L-19 Bird Dog','Bellanca Scout','SGS 2-33A'],'The Bird Dog has a rear window and a more bent fuselage than the Scout.',0,'k4'],
+  ['"Tandem" seating means…',['One seat in front of the other','Side by side','Four seats'],'Tandem: front and back, instead of side by side.',0,'k5'],
+  ['How can the SGS 2-33A be launched?',['Auto-tow, winch or tow-plane','Only by catapult','By its own engine'],'It can be launched by auto-tow, winch or tow-plane.',0,'k6']]}
+];
+sections[0].task=()=>({q:'Sort these from biggest to smallest.',order:['CC-177 Globemaster III','CC-130 Hercules','CC-138 Twin Otter','Cessna 172'],why:'Strategic transport, tactical transport, utility transport, light trainer.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each code to its job.',pairs:[['CC','Transport'],['CF','Fighter'],['CH','Helicopter'],['CT','Trainer'],['CP','Patrol']].sort(()=>random()-.5).slice(0,4),why:'Canadian military aircraft categories.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Civilian? True or false. Go fast.',items:[['Boeing 737',true],['CF-18 Hornet',false],['Piper PA-28',true],['Bellanca Scout',false],['Bombardier 415',true],['CH-146 Griffon',false],['Airbus A320',true]],secs:25,why:'Civilian aircraft from the lesson.'})}];
+/* real-time challenge: a real memory match, like the lesson game */
+const MP=[['CC-130 Hercules','Military transport'],['Boeing 737','Civilian jet'],['Bellanca Scout','Cadet tow plane'],['CH-147 Chinook','Military helicopter'],['SGS 2-33A','Cadet glider'],['Cessna 172','Civilian trainer'],['CP-140 Aurora','Military patrol']];
+sections[2].rounds=[{type:'custom',make:()=>{const pr=MP.slice().sort(()=>random()-.5).slice(0,4);let flips=0;return{q:'Memory match: turn two cards at a time and match each aircraft to what it is. Find all four pairs.',why:'Match each aircraft to military, civilian or cadet.',answer:pr.map(p=>p[0]+' = '+p[1]).join(' · '),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='repeat(4,1fr)';const cards=pr.flatMap((p,i)=>[[p[0],i],[p[1],i]]).sort(()=>random()-.5);let open=[],got=0,lock=0;
+  const bs=cards.map(([t,id],k)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent='?';b.style.minHeight='64px';b.onclick=()=>{if(lock||b.dataset.done||open.includes(k))return;b.textContent=t;open.push(k);if(open.length===2){flips++;const[a,c]=open;if(cards[a][1]===cards[c][1]){bs[a].dataset.done=1;bs[c].dataset.done=1;bs[a].classList.add('in');bs[c].classList.add('in');open=[];got++;if(got===4){const sc=max(0,1-max(0,flips-4)*.12);done(sc>=.75,sc,flips+' turns')}}else{lock=1;setTimeout(()=>{bs[a].textContent='?';bs[c].textContent='?';open=[];lock=0},900)}}};return b});box.replaceChildren(...bs)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cards',scoreName:'Cards',teamNames:['Navy binder','Gold binder'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const CARDS=[['#c9d0d8','#5e6a78','HERCULES'],['#dceaf8','#2a7ad8','CESSNA 172'],['#fff1bf','#1f4fa0','SGS 2-33A'],['#c9d0d8','#5e6a78','HORNET'],['#dceaf8','#2a7ad8','BOEING 737'],['#ffe9a0','#d89a00','CORMORANT'],['#fff1bf','#1f4fa0','BIRD DOG'],['#c9d0d8','#5e6a78','AURORA']];
+function plane(x,y,s,c,k){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=c;if(k===5){g.beginPath();g.ellipse(0,0,7,3,0,0,TAU);g.fill();g.fillRect(4,-1.5,8,1.6);g.fillRect(-9,-5,18,.8);g.restore();return}g.beginPath();g.moveTo(-10,-1);g.lineTo(9,-1);g.lineTo(11,0);g.lineTo(9,1.5);g.lineTo(-8,1.5);g.closePath();g.fill();g.beginPath();g.moveTo(-10,-1);g.lineTo(-11,-5);g.lineTo(-8,-5);g.lineTo(-6,-1);g.fill();g.fillRect(-2,k%3===1?-2:.6,9,1.1);g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#1f2a44';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.4));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#f2c230':'#8ac4ff',done=floor(P+.02),full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#f4f1ea';g.fillRect(x0,y0,W,H);g.fillStyle='#1f2a44';g.fillRect(x0,y0,W*.03,H);
+   /* eight sleeves on the binder page; each right answer files a card face up */const cw=W*.205,ch=min(H*.4,cw*1.3),sx=k=>x0+W*(.15+(k%4)*.235),sy=k=>y0+H*(.34+floor(k/4)*.44);
+   for(let k=0;k<N;k++){const x=sx(k),y=sy(k),on=k<done,arr=on&&k===done-1&&f&&f.ok&&age<.7,flip=arr?abs(cos((1-age/.7)*PI/2)):1;g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=1;g.strokeRect(x-cw/2,y-ch/2,cw,ch);
+    if(on){const[bg,fg,nm]=CARDS[k];g.save();g.translate(x,y);g.scale(max(.04,flip),1);g.fillStyle='#fff';g.fillRect(-cw/2,-ch/2,cw,ch);g.fillStyle=bg;g.fillRect(-cw/2+3,-ch/2+3,cw-6,ch*.6);plane(0,-ch*.12,cw/30,fg,k);g.fillStyle=fg;g.fillRect(-cw/2+3,ch*.16,cw-6,ch*.34-3);g.fillStyle='#fff';g.font=`700 ${max(10,ch*.11)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(nm,0,ch*.33);g.restore()}}
+   if(bad){const p=age/1.6;g.save();g.translate(x0+W*.5+p*W*.3,y0+H*.5+p*p*H);g.rotate(p*3);g.fillStyle='#1f2a44';g.fillRect(-cw/2,-ch/2,cw,ch);g.fillStyle='#c8b070';g.font=`800 ${ch*.3}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,0);g.restore();
+    g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('NO MATCH').width;g.fillStyle='#d8402a';g.fillRect(x0+W/2-tw/2-10,y0+H*.5-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('NO MATCH',x0+W/2,y0+H*.5);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.1),s='PAGE COMPLETE';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s).width;g.fillStyle='#1f2a44';g.fillRect(x0+W/2-tw/2-10,y0+H*.56-fz*.7,tw+20,fz*1.4);g.fillStyle='#f2c230';g.fillText(s,x0+W/2,y0+H*.56)}
+   g.restore();g.strokeStyle=act?col:'rgba(0,0,0,.4)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your binder').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' CARDS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?'#c8331c':'#1f2a44';g.fillRect(x0+W*.03+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+W*.03+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#1f2a44';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#f2c230';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
