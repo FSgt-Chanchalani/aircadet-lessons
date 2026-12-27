@@ -1,0 +1,6 @@
+function bay(PN,bad,done,age){/* each team races its own car: every right answer is one more lap */const n=floor(PN+.001);
+ BX(lg(0,-40,0,20,'#7fc4f0','#d6eefb'),-60,-40,140,70,0);BX('#9aa4aa',-60,8,140,8,.3);for(let r=0;r<2;r++)for(let i=0;i<30;i++)O(['#d42a20','#1f6fb5','#ffcf24','#2f8a3a','#fff'][(i+r)%5],-6+i*2.2,10+r*3,.6,0);BX('#8cc46a',-60,16,140,50,0);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ g.strokeStyle='#5f6873';g.lineWidth=5;g.beginPath();g.ellipse(28,28,15,8,0,0,TAU);g.stroke();g.strokeStyle='#fff';g.lineWidth=.3;g.setLineDash([1.2,1.2]);g.beginPath();g.ellipse(28,28,15,8,0,0,TAU);g.stroke();g.setLineDash([]);for(let r=0;r<3;r++)for(let i=0;i<2;i++)BX((r+i)%2?'#14161c':'#fff',27+i*1.2,33.6+r*1.2,1.2,1.2,0);
+ txt(String(n)+' / 8',28,29.4,3,'#14161c');const a=PI/2+(done?T*2:n/8*TAU+(bad?0:sin(T*3)*.05));g.save();g.translate(28+cos(a)*15,28+sin(a)*8);g.rotate(a+PI/2);g.scale(.5,.5);racecar(0,0,'#d42a20',7);g.restore();
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',22+k*3,22-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(12+k*9,4+sin(T*3+k),1.6)}
