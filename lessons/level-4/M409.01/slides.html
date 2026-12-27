@@ -229,9 +229,9 @@ const S={
  exp:{d(){const st=W.ST;room('day',{board(){btxt('EXPERIENTIAL LEARNING',24,-11,2.6,MK[1]);const L4=['EXPERIENCE','REFLECT','CONCEPT','ACT'];for(let k=0;k<4;k++){const a=-PI/2+k*TAU/4,x=24+cos(a)*9,y=0+sin(a)*6;if(st>k){O(k===st-1?'#fff7a8':null,x,y,3.2,.3);btxt((k+1)+' '+L4[k],x,y,1.4,MK[3])}}g.strokeStyle=MK[0];g.lineWidth=.4;g.beginPath();g.arc(24,0,7,0,TAU*(st/4));g.stroke()}});teacher(4,.76,{R:[9,-24]});desks([[14],[24],[34],[44]])}}
 };
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
 
-const FIT={};const MOOD={};
+const FIT={};const MOOD={end:'evening'};
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
  moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
