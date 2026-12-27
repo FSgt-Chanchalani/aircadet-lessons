@@ -1,0 +1,6 @@
+function bay(PN,bad,done,age){/* each team conducts its own orchestra: every right answer brings in the next player */const n=floor(PN+.001);
+ BX('#2a1414',-60,-40,140,100,0);P('#b0202a',[[8,-4],[13,-4],[12,40],[8,40]],.3);P('#b0202a',[[48,-4],[43,-4],[44,40],[48,40]],.3);BX('#a8743f',8,40,40,3,.3);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ const I=['vio','vio','flute','brass','brass','drum','vio','flute'];for(let row=0;row<2;row++)for(let i=0;i<4;i++){const k=row*4+i,px=19+i*7,py=row?GY:GY-15;g.save();g.translate(px,py);g.scale(.62,.62);g.translate(-px,-GY);if(k<n)player(px,k,I[k],1,1);else O('rgba(255,255,255,.12)',px,GY-2,1.4,0);g.restore()}
+ g.save();g.translate(14,0);g.scale(.8,1);g.restore();cad(13,GY,.3,kc(done?'grin':'smile',[1,0],1,{c:'#14161c'}));if(done)for(let k=0;k<4;k++){const q=(T*.7+k/4)%1;al(1-q,()=>txt('♪',20+k*6+q*2,14-q*8,1.6,'#ffcf24'))}
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',26+k*3,14-q*6,2.4,'#fff'))}if(done)for(let k=0;k<4;k++)star(12+k*9,4+sin(T*3+k),1.6)}
