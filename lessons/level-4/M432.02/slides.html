@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M432.02, describe propeller systems. The squadron classroom: a propeller as a rotating airfoil, torque, twist and pitch, fixed and variable pitch, feathering and reversing.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron classroom: a propeller spinning on the whiteboard, its pitch changing.
-   PICTURE: the inked classroom with a whiteboard, desks and a clock, inked cartoon cadets, marker drawings that move on the board.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet in the hangar: short and clear.
+   IDEA: a maintenance hangar: the light aircraft's propeller spinning, then the blade close up as its pitch changes, feathers and reverses.
+   PICTURE: the inked hangar with steel trusses, hanging lamps and open doors onto the airfield, a big inked light aircraft and moving parts.
+   COLOUR and TYPE: hangar grey and cream, aircraft white with a red stripe, fuel blue, highlight yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the aircraft right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -111,7 +111,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M432.02: the squadron classroom ================= */
+/* ================= EO M432.02: a maintenance hangar ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -153,51 +153,86 @@ function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.
 function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
 function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
 function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
-const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
-function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
- BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
- /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
- if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
- /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
- if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
- /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
-function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
-/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
-function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
- if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
- P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
- if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
-function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
-function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
-function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+/* ---- the world: a maintenance hangar ---- */
+const STEEL='#8d97a3',STEEL2='#5f6873',DARK='#2a2f36',ALU='#c9d0d8',ALU2='#a9b2bc',OIL='#c98a1a',FUEL='#e8b23a',AIRB='#6fb6e8',FIRE='#ff9a2e',CREAM='#f3eee2',PLANE='#f2f0ea',STRIPE='#d42a20';
+function hangar(mood){/* scene units, floor at y 40.6: steel trusses, hanging lamps, open doors onto the airfield, tool chests along the wall */
+ const dusk=mood==='dusk';
+ BX(lg(0,-50,0,40,dusk?'#3a3f52':'#e4e7ea',dusk?'#5a5560':'#cfd4d9'),-60,-60,180,101,0);
+ /* corrugated wall */for(let k=0;k<70;k++)L(dusk?'rgba(255,255,255,.04)':'rgba(40,50,60,.07)',.35,-60+k*2.6,-40,-60+k*2.6,39.6);
+ /* open hangar doors: the airfield outside */const dx=24,dw=40;BX(lg(0,-14,0,24,dusk?'#f0a46a':'#9fd4f2',dusk?'#ffd9a0':'#dff2fb'),dx-dw/2,-14,dw,38,0);
+ for(let i=0;i<3;i++){const cx=dx-dw/2+((T*1.2+i*15)%(dw+10))-5;al(.9,()=>{O('#fff',cx,-8+i*3,2.4,0,1.2);O('#fff',cx+2.2,-8.6+i*3,1.8,0,1)})}
+ BX(dusk?'#6f7b5a':'#8fbf6a',dx-dw/2,18,dw,6,0);BX('#9aa0a6',dx-dw/2,21,dw,3,0);for(let k=0;k<8;k++)BX('#fff',dx-dw/2+2+k*5,22.2,2.4,.4,0);
+ /* a plane taking off far away */{const q=(T*.06)%1,px=dx-dw/2+q*(dw+8)-4,py=19-max(0,q-.4)*14;g.save();g.translate(px,py);g.rotate(-max(0,q-.4)*.5);BX('#fff',-2,-.3,4,.6,0);BX('#fff',-.4,-.9,.8,1.8,0);g.restore()}
+ /* windsock */L(DARK,.3,dx+14,18,dx+14,10);P('#ff7a1a',[[dx+14,10],[dx+18+sin(T*2)*.4,10.6],[dx+18+sin(T*2)*.4,11.6],[dx+14,12]],.2);
+ /* door frames and rails */BX(STEEL2,dx-dw/2-3,-16,3,56,.4);BX(STEEL2,dx+dw/2,-16,3,56,.4);BX(STEEL2,-60,-17,180,2,.3);
+ for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx-dw/2-17+k*2.4,-14,2.3,54,0)}for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx+dw/2+3+k*2.4,-14,2.3,54,0)}
+ /* trusses and hanging lamps */for(let i=0;i<10;i++){const x=-40+i*12;L(STEEL2,.4,x,-30,x+6,-22,x+12,-30);L(STEEL2,.25,x+6,-22,x+6,-30)}L(STEEL2,.5,-60,-22,120,-22);L(STEEL2,.5,-60,-30,120,-30);
+ for(let i=0;i<4;i++){const x=-6+i*16,sw=sin(T*.9+i)*.4;L(DARK,.2,x,-22,x+sw,-18);P(DARK,[[x+sw-2,-18],[x+sw+2,-18],[x+sw+1,-17],[x+sw-1,-17]],.2);al(.18,()=>P(dusk?'#ffd28a':'#fffbe8',[[x+sw-1.6,-17],[x+sw+1.6,-17],[x+sw+8,40],[x+sw-8,40]],0))}
+ /* tool chest and drum by the wall, left */RR('#c43a2c',-14,26,9,14,.5,.4);for(let i=0;i<5;i++)L('#7a1f16',.3,-13.4,28.4+i*2.4,-5.6,28.4+i*2.4);RR('#2f6fb5',-3,30,6,10,.6,.4);L('#1b4a80',.3,-3,33,3,33);L('#1b4a80',.3,-3,37,3,37);
+ /* pegboard with tools */RR('#d9c7a3',-14,6,18,14,.4,.3);for(let r=0;r<5;r++)for(let c=0;c<8;c++)O('rgba(90,70,40,.35)',-12.6+c*2.2,7.4+r*2.6,.18,0);L(DARK,.5,-11,9,-11,15);O(DARK,-11,9,1,.2);L(DARK,.5,-7,9,-5,16);L(DARK,.5,-2,9,-2,14);O('#c43a2c',-2,15,1.2,.2);
+ /* floor: polished concrete with a painted safety line */BX(dusk?'#4b4c52':'#9ea4aa',-60,39.6,180,1,0);BX(lg(0,40,0,60,dusk?'#5a5b61':'#b9bec3',dusk?'#45464c':'#9aa0a6'),-60,40.6,180,30,0);L(YEL,.6,-60,45.5,120,45.5);
+ for(let k=0;k<14;k++)O('rgba(255,255,255,.12)',-10+k*5,48+(k%3),2.6,0,.5);O('rgba(60,40,10,.25)',30,44,2.4,0,.6);
+ /* dust in the lamp light */for(let i=0;i<40;i++){const x=-20+((R(i)*80+T*(1+R(i+7))*.7)%80),y=-16+((R(i+3)*56+T*.35*(1+R(i+5)))%56);O(dusk?'rgba(255,220,160,.35)':'rgba(255,255,255,.7)',x,y,.15+R(i+11)*.18,0)}}
+/* ---- engine parts, inked ---- */
+/* one air-cooled cylinder cutaway: crank centre at (x,y), size s; a = crank angle; hi = highlighted part */
+function cylinder(x,y,s,a,o={}){g.save();g.translate(x,y);g.scale(s,s);const r=3.2,Lr=9,hi=o.hi||'',H=k=>hi===k;
+ const pY=-(r*cos(a)+Math.sqrt(Lr*Lr-(r*sin(a))**2)),cx=r*sin(a),cy=-r*cos(a),burn=((a%TAU)+TAU)%TAU;
+ /* crankcase */P(H('crank')?'#ffd6d1':'#c3cad2',[[-8,-3],[8,-3],[9,3],[6,7],[-6,7],[-9,3]],.6);
+ /* barrel with cooling fins */for(let k=0;k<9;k++)RR(H('cyl')?'#ff8a7a':STEEL,-7.6,-24+k*2.2,15.2,1.2,.4,.3);BX(H('cyl')?'#ffd6d1':'#e9edf1',-5,-24,10,21,.5);
+ /* combustion gas */if(o.burn!==false&&burn<1.7)al(.75*(1-burn/1.7),()=>BX(FIRE,-4.6,-23.6,9.2,pY-2.2+23.6,0));
+ /* cylinder head */P(H('head')?'#ff8a7a':'#7d8792',[[-7,-24],[7,-24],[6,-28],[-6,-28]],.5);
+ if(o.valves){const open=k=>max(0,sin(a*.5+k)),vi=open(-.3)*1.4,ve=open(1.9)*1.4;
+  L(H('intake')?RED:GRN,.6,-2.6,-31,-2.6,-24+vi);BX(H('intake')?RED:GRN,-4.4,-24.4+vi,3.6,.8,.25);L(H('exhaust')?RED:'#b5452f',.6,2.6,-31,2.6,-24+ve);BX(H('exhaust')?RED:'#b5452f',.8,-24.4+ve,3.6,.8,.25);
+  O(DARK,-2.6,-31.6,.8,.2);O(DARK,2.6,-31.6,.8,.2)}
+ if(o.plugs){[-5.4,5.4].forEach((px,i)=>{BX(H('plug')?RED:'#f2f2f2',px-.5,-27.6,1,2.6,.25);BX(DARK,px-.6,-28.8,1.2,1.2,.2);if(burn>TAU-.25||burn<.12){for(let k=0;k<5;k++){const b=k*1.3;L(YEL,.25,px*.6,-24.6,px*.6+cos(b)*1.3,-24.6+sin(b)*1.2)}}})}
+ /* piston, rings, gudgeon pin */RR(H('piston')?'#ff8a7a':'#b8c0c9',-4.7,pY-3,9.4,5,.4,.45);L(DARK,.25,-4.7,pY-2,4.7,pY-2);L(DARK,.25,-4.7,pY-1.1,4.7,pY-1.1);
+ /* connecting rod */limb(H('rod')?'#ff8a7a':'#9aa3ad',1.6,0,pY,cx,cy);O(DARK,0,pY,.6,.2);
+ /* crankshaft throw and counterweight */g.save();g.rotate(a);P(H('crank')?RED:'#69737e',[[-3,1],[3,1],[2.2,4.4],[-2.2,4.4]],.4);g.restore();O(H('crank')?RED:'#4d5560',0,0,1.6,.4);O(DARK,cx,cy,.8,.25);
+ g.restore();return{pY:y+pY*s}}
+function plane(x,y,s,o={}){/* a high-wing light aircraft in profile, nose right; o.open shows the engine; o.spin turns the prop */g.save();g.translate(x,y);g.scale(s,s);
+ P(PLANE,[[-26,-4],[-6,-6],[12,-6],[18,-4],[19,0],[12,2],[-6,2],[-26,-1.6]],.6);P(PLANE,[[-26,-4],[-28,-13],[-24,-13],[-19,-4.6]],.5);P(STRIPE,[[-26,-2.8],[12,-3.4],[12,-2.2],[-26,-1.8]],0);
+ P('#bfe0f2',[[0,-5.6],[6,-5.6],[8,-2],[0,-2]],.4);P(PLANE,[[-6,-6.5],[10,-6.5],[10,-7.8],[-6,-7.8]],.5);L(DARK,.4,2,-6,4,2);
+ L(DARK,.6,4,2,3,7);O(DARK,3,7.4,1.6,.3);O('#666',3,7.4,.6,0);L(DARK,.5,-20,-1,-20,3.6);O(DARK,-20,3.9,.8,.25);
+ if(o.open){P('#3a4048',[[12,-5.4],[18.4,-4],[18.6,0],[12,1.6]],.4);for(let k=0;k<3;k++)RR('#9aa3ad',12.6+k*1.9,-4.8,1.5,5.6,.3,.2);P(PLANE,[[12,-6],[17,-9],[19,-8],[14.6,-5.4]],.4)}
+ const sp=o.spin||0;O(DARK,19.6,-2,1,.3);if(sp>.5){al(.35,()=>O('#7d8792',20,-2,.6,0,7))}else{g.save();g.translate(20,-2);g.rotate(T*sp*20);L(DARK,.8,0,-6.5,0,6.5);g.restore()}
+ g.restore()}
+function radialEng(x,y,R0,rot,crank,n=7,c=STEEL){/* front view: cylinders in a circle; rot turns the cylinders, crank turns the hub and prop */
+ for(let k=0;k<n;k++){g.save();g.translate(x,y);g.rotate(rot+k/n*TAU);for(let f=0;f<5;f++)RR(c,-R0*.18,-R0*(.42+f*.12),R0*.36,R0*.07,.2,.25);BX('#7d8792',-R0*.12,-R0*1.06,R0*.24,R0*.12,.25);g.restore()}
+ O('#4d5560',x,y,R0*.4,.5);O(DARK,x,y,R0*.16,.3);g.save();g.translate(x,y);g.rotate(crank);L(DARK,R0*.12,0,-R0*1.4,0,R0*1.4);g.restore()}
 function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
-function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
-function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
-function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
-const DECK={"title": {"h": "", "l": ["HOW A PROPELLER PULLS"], "qc": false, "s": 0}, "why": {"h": "FUTURE FLYING", "l": ["THE BASICS OF EVERY PROP"], "qc": false, "s": 0}, "thrust": {"h": "A ROTATING AIRFOIL", "l": ["ENGINE TURNS THE PROP", "BLADES FOLLOW A CORKSCREW", "AIR GOES BACK: THRUST"], "qc": false, "s": 3}, "torque": {"h": "PROPELLER TORQUE", "l": ["DRAG ON THE BLADES ROLLS THE\u2026"], "qc": false, "s": 0}, "twist": {"h": "A TWISTED BLADE", "l": ["MOST ANGLE AT THE HUB, LEAST\u2026"], "qc": false, "s": 0}, "speed": {"h": "THE TIP GOES FURTHEST", "l": ["SAME TURN, MORE DISTANCE"], "qc": false, "s": 0}, "forces": {"h": "EVEN THRUST", "l": ["UNIFORM THRUST ALONG THE BLADE"], "qc": false, "s": 0}, "tp": {"h": "TRACTOR OR PUSHER", "l": ["TRACTOR", "PUSHER"], "qc": false, "s": 2}, "pitch": {"h": "PITCH", "l": ["PITCH", "THEORETICAL", "PRACTICAL"], "qc": false, "s": 2}, "fc": {"h": "FINE OR COARSE", "l": ["FINE", "COARSE"], "qc": false, "s": 2}, "chk1": {"h": "", "l": ["THE PROPELLER PROVIDES?THRUST\u2026", "PROPELLER TORQUE?DRAG THAT\u2026", "FINE PITCH IS GOOD\u2026"], "qc": true, "s": 3}, "fixed": {"h": "FIXED PITCH", "l": ["THE MAKER SETS THE ANGLE"], "qc": false, "s": 0}, "vari": {"h": "VARIABLE PITCH", "l": ["ADJUSTABLE", "CONTROLLABLE", "CONSTANT SPEED"], "qc": false, "s": 3}, "mech": {"h": "CHANGING THE PITCH", "l": ["MECHANICAL", "HYDRAULIC", "ELECTRICAL"], "qc": false, "s": 3}, "oil": {"h": "OIL PRESSURE LOST", "l": ["MULTI-ENGINE", "SINGLE ENGINE"], "qc": false, "s": 2}, "chk2": {"h": "", "l": ["WHO SETS A FIXED PITCH?THE\u2026", "HOW IS PITCH\u2026", "OIL LOST, SINGLE ENGINE?GOES\u2026"], "qc": true, "s": 3}, "feather": {"h": "FEATHERING", "l": ["ENGINE OFF: BLADES EDGE-ON"], "qc": false, "s": 0}, "rev": {"h": "REVERSING", "l": ["A NEGATIVE ANGLE HELPS IT STOP"], "qc": false, "s": 0}, "chk3": {"h": "", "l": ["FEATHERING?EXTREME COARSE\u2026", "REVERSING IS FOR?STOPPING ON\u2026", "WHICH ANGLE?A NEGATIVE ANGLE"], "qc": true, "s": 3}, "end": {"h": "", "l": ["A PROPELLER IS A ROTATING\u2026", "FINE FOR TAKEOFF AND CLIMB\u2026", "FEATHER A DEAD ENGINE\u2026"], "qc": false, "s": 0}};
+function stand(x,y,w){/* a wheeled engine stand */BX('#c43a2c',x-w/2,y,w,1.6,.4);L(DARK,.6,x-w/2+1,y+1.6,x-w/2+1,40);L(DARK,.6,x+w/2-1,y+1.6,x+w/2-1,40);O(DARK,x-w/2+1,40.2,.9,.2);O(DARK,x+w/2-1,40.2,.9,.2);L('#c43a2c',.6,x-w/2+1,36,x+w/2-1,36)}
+function sign(s,x,y,w=22,z=3.6){RR('#fff',x-w/2,y-z*1.3,w,z*2.6,.8,.5);txt(s,x,y,z)}
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const FIT={};const MOOD={end:'evening'};
-function sc(t,f){room('day',{board(){btxt(t,24,-11,2.4,MK[1]);f()}});teacher(2,.76,{look:[1,0],R:[8,-22]});desks([[14],[24],[34],[44]])}
-function prop(x,y,s,sp,pitch=.4){g.save();g.translate(x,y);const a=W.T*sp;for(let k=0;k<2;k++){const b=a+k*PI;g.save();g.rotate(b);g.scale(1,.25+.75*abs(cos(b))*0+pitch);g.fillStyle='#fff';g.beginPath();g.ellipse(0,-4*s,1*s,4*s,0,0,TAU);g.fill();g.strokeStyle=MK[0];g.lineWidth=.35;g.stroke();g.restore()}O(MK[1],0,0,.9*s,.3);g.restore()}
-const S={
- title:{d(){sc('PROPELLERS',()=>prop(24,1,1.3,4))}},
- thrust:{d(){sc('A ROTATING AIRFOIL',()=>{prop(18,1,1.1,4);bline(MK[1],.6,26,1,34,1);P(MK[1],[[34,-.4],[36,1],[34,2.4]],0);btxt('THRUST',32,-2,1.5,MK[1])})}},
- twist:{d(){sc('A TWISTED BLADE',()=>{g.strokeStyle=MK[0];g.lineWidth=.4;for(let k=0;k<5;k++){const x=12+k*6,a=.9-k*.18;g.save();g.translate(x,1);g.rotate(-a);g.beginPath();g.ellipse(0,0,2.4,.7,0,0,TAU);g.stroke();g.restore()}btxt('HUB',12,6,1.4,MK[1]);btxt('TIP',36,6,1.4,MK[1])})}},
- fc:{d(){const k=floor(W.T/2.5)%2;sc(k?'COARSE PITCH':'FINE PITCH',()=>{g.save();g.translate(24,1);g.rotate(-(k?.25:.9));BX('#fff',-6,-1,12,2,.4);g.restore();bline(MK[3],.3,14,1,34,1)})}},
- feather:{d(){sc('FEATHERING',()=>{g.save();g.translate(24,1);g.rotate(-PI/2+.05);BX('#fff',-6,-1,12,2,.4);g.restore();bline(MK[3],.3,14,1,34,1);btxt('EDGE INTO THE WIND',24,8,1.5,MK[1])})}}
+const DECK={"title": {"h": "Describe Propeller Systems", "k": "EO M432.02 \u00b7 30 min", "t": "Describe Propeller Systems EO M432.02 \u00b7 30 min HOW A PROPELLER PULLS", "l": ["HOW A PROPELLER PULLS"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Future flying", "k": "Why it matters", "t": "Future flying Why it matters THE BASICS OF EVERY PROP", "l": ["THE BASICS OF EVERY PROP"], "qc": false, "s": 0, "i": 1}, "thrust": {"h": "A rotating airfoil", "k": "Propellers \u00b7 10 min", "t": "A rotating airfoil Propellers \u00b7 10 min PROP CORKSCREW THRUST", "l": ["PROP", "CORKSCREW", "THRUST"], "qc": false, "s": 3, "i": 2}, "torque": {"h": "Propeller torque", "k": "Propellers", "t": "Propeller torque Propellers DRAG ON THE BLADES ROLLS\u2026", "l": ["DRAG ON THE BLADES ROLLS\u2026"], "qc": false, "s": 0, "i": 3}, "twist": {"h": "A twisted blade", "k": "Propellers", "t": "A twisted blade Propellers MOST ANGLE AT THE HUB\u2026", "l": ["MOST ANGLE AT THE HUB\u2026"], "qc": false, "s": 0, "i": 4}, "speed": {"h": "The tip goes furthest", "k": "Propellers", "t": "The tip goes furthest Propellers SAME TURN, MORE DISTANCE", "l": ["SAME TURN, MORE DISTANCE"], "qc": false, "s": 0, "i": 5}, "forces": {"h": "Even thrust", "k": "Propellers", "t": "Even thrust Propellers UNIFORM THRUST ALONG THE\u2026", "l": ["UNIFORM THRUST ALONG THE\u2026"], "qc": false, "s": 0, "i": 6}, "tp": {"h": "Tractor or pusher", "k": "Propellers", "t": "Tractor or pusher Propellers TRACTOR PUSHER", "l": ["TRACTOR", "PUSHER"], "qc": false, "s": 2, "i": 7}, "pitch": {"h": "Pitch", "k": "Propellers", "t": "Pitch Propellers PITCH THEORETICAL PRACTICAL", "l": ["PITCH", "THEORETICAL", "PRACTICAL"], "qc": false, "s": 2, "i": 8}, "fc": {"h": "Fine or coarse", "k": "Propellers", "t": "Fine or coarse Propellers FINE COARSE", "l": ["FINE", "COARSE"], "qc": false, "s": 2, "i": 9}, "chk1": {"h": "", "k": "Check", "t": " Check THRUST ROLLS TAKEOFF", "l": ["THRUST", "ROLLS", "TAKEOFF"], "qc": true, "s": 3, "i": 10}, "fixed": {"h": "Fixed pitch", "k": "Types \u00b7 10 min", "t": "Fixed pitch Types \u00b7 10 min THE MAKER SETS THE ANGLE", "l": ["THE MAKER SETS THE ANGLE"], "qc": false, "s": 0, "i": 11}, "vari": {"h": "Variable pitch", "k": "Types", "t": "Variable pitch Types ADJUSTABLE CONTROLLABLE CONSTANT SPEED", "l": ["ADJUSTABLE", "CONTROLLABLE", "CONSTANT SPEED"], "qc": false, "s": 3, "i": 12}, "mech": {"h": "Changing the pitch", "k": "Types", "t": "Changing the pitch Types MECHANICAL HYDRAULIC ELECTRICAL", "l": ["MECHANICAL", "HYDRAULIC", "ELECTRICAL"], "qc": false, "s": 3, "i": 13}, "oil": {"h": "Oil pressure lost", "k": "Types", "t": "Oil pressure lost Types MULTI-ENGINE SINGLE ENGINE", "l": ["MULTI-ENGINE", "SINGLE ENGINE"], "qc": false, "s": 2, "i": 14}, "chk2": {"h": "", "k": "Check", "t": " Check MANUFACTURER ELECTRICAL FINE", "l": ["MANUFACTURER", "ELECTRICAL", "FINE"], "qc": true, "s": 3, "i": 15}, "feather": {"h": "Feathering", "k": "Feather and reverse \u00b7 5 min", "t": "Feathering Feather and reverse \u00b7 5 min ENGINE OFF: BLADES EDGE-ON", "l": ["ENGINE OFF: BLADES EDGE-ON"], "qc": false, "s": 0, "i": 16}, "rev": {"h": "Reversing", "k": "Feather and reverse", "t": "Reversing Feather and reverse A NEGATIVE ANGLE HELPS IT\u2026", "l": ["A NEGATIVE ANGLE HELPS IT\u2026"], "qc": false, "s": 0, "i": 17}, "chk3": {"h": "", "k": "Check", "t": " Check COARSE STOPPING NEGATIVE", "l": ["COARSE", "STOPPING", "NEGATIVE"], "qc": true, "s": 3, "i": 18}, "end": {"h": "", "k": "", "t": "  ROTATING AIRFOIL FINE FEATHER", "l": ["ROTATING AIRFOIL", "FINE", "FEATHER"], "qc": false, "s": 0, "i": 19}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const PX=18,PY=28,PS=1.3;
+function bladeX(x,y,s,pitch,spin){/* a blade seen end-on: its angle shows the pitch */g.save();g.translate(x,y);g.rotate(-pitch);g.scale(s,s);g.beginPath();g.ellipse(0,0,5,1.2,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.strokeStyle=K;g.lineWidth=.35;g.stroke();g.restore();if(spin){g.setLineDash([.8,.6]);L('#8d97a3',.3,x-8,y,x+8,y);g.setLineDash([])}}
+function bigProp(x,y,s,sp){g.save();g.translate(x,y);g.rotate(T*sp);for(let k=0;k<2;k++){g.rotate(PI);P('#4d5560',[[-.8,0],[.8,0],[1.4,-9*s],[-.4,-9.6*s]],.35);BX('#ffcf24',-.6,-9.6*s,1.6,1.2,0)}O('#9aa3ad',0,0,1.6,.4);g.restore()}
+function shed(){hangar('bay')}
+function panel(t,f){shed();plane(16,32,.9,{spin:1});RR('#fff',18,2,24,20,1,.5);txt(t,30,4.6,1.6,DARK);g.save();g.beginPath();g.rect(18,6,24,16);g.clip();f();g.restore()}
+const DEFFIT=[1.5,24,22];const TAGCOL=[31,4,4.2];
+const VIEWS={
+ plane:()=>{shed();plane(PX,PY,PS,{spin:1});return []},
+ thrust:()=>{shed();plane(PX,PY,PS,{spin:1});arrowR(PX+28,PY-2.6,PX+36,PY-2.6,'#1f8a3a',.8);pill('THRUST',PX+32,PY-6,'#1f8a3a','#fff',1.7);return []},
+ torque:()=>{shed();plane(PX,PY,PS,{spin:1});g.strokeStyle='#d42a20';g.lineWidth=.6;g.beginPath();g.arc(PX-6,PY-4,6,PI*1.1,PI*1.8);g.stroke();return []},
+ prop:()=>{shed();stand(26,34,14);bigProp(26,22,1.2,1.2);return []},
+ twist:()=>{panel('BLADE ANGLE, HUB TO TIP',()=>{[0,1,2,3].forEach(i=>bladeX(21.5+i*5.6,13,.5,.9-i*.22));txt('HUB',21.5,19,1.3,DARK);txt('TIP',38.3,19,1.3,DARK)});return null},
+ pitch:(d,st)=>{const k=floor(T/2.5)%2;panel('BLADE ANGLE',()=>{bladeX(30,13,.9,k?.9:.3,1)});pill(k?'COARSE':'FINE',30,24,k?'#1f6fb5':'#d42a20','#fff',1.8);return null},
+ feather:()=>{panel('BLADE ANGLE',()=>bladeX(30,13,.9,PI/2-.04,1));pill('FEATHERED',30,24,'#1f6fb5','#fff',1.8);return null},
+ reverse:()=>{panel('BLADE ANGLE',()=>{bladeX(30,13,.9,-.4,1);arrowR(38,17,32,17,'#d42a20',.6)});pill('REVERSE',30,24,'#d42a20','#fff',1.8);return null}
 };
+const ROUTE=[['feather','feather'],['revers','reverse'],['fine|coarse|pitch|variable|fixed|oil','pitch'],['twist|tip|angle','twist'],['torque','torque'],['thrust|airfoil','thrust'],['tractor|pusher','plane']];
+const ORDER=['plane','prop','thrust','pitch'];
+const S={title:{d(){VIEWS.plane()}},end:{d(){shed();const q=(W.E*.08)%1;plane(mix(10,40,q),30,1.2,{spin:1})}}};
+const FIT={};const MOOD={end:'day'};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ moods:{day:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'},bay:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
