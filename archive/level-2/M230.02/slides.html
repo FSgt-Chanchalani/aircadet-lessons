@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M230.02 Discuss Significant Events in 20th Century Canadian Military History</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M230.02. A quiet stone hall of stained-glass windows: each window tells one part of the story of Armistice Day, Remembrance Day, D-Day and the aircraft that flew on D-Day.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: quiet and plain, as if speaking in a memorial hall. No drama.
+   IDEA: a hall of stained-glass windows. Each slide is one window, and light comes through as the story is told.
+   PICTURE: a round poppy window; a clock at eleven; a field of crosses; a calendar; two minutes of still light; a name that changes; a bugler; five beaches; paratroopers at night; a Spitfire getting its stripes; a Halifax and a Lancaster in coloured glass.
+   COLOUR and TYPE: pale limestone with engraved slate lettering; ruby, cobalt, amber and bottle green glass with black lead lines. Barlow Condensed capitals for headings, Barlow for lines.
+   LAYOUT: words carved straight into the pale wall at the left under a thin bronze rule; navigation is a row of small arched windows. On a phone the words sit on the stone under the window. */
+:root{--bg:#d9d2c3;--ink:#2b2f38;--inkdk:#2b2f38;--acc:#9c1c28;--accdk:#9c1c28;--lab:#7a5a2a;--labdk:#7a5a2a}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+
+.col{left:4vw;top:13vh;bottom:auto;width:min(33vw,540px)}
+.col .k{padding-bottom:14px;border-bottom:3px solid #a97c3a;margin-bottom:1.3em}
+section.slide h1,section.slide h2{text-transform:uppercase;letter-spacing:.015em;text-shadow:0 1.5px 0 rgba(255,255,255,.75)}
+.col p,.ls li{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.ls li{padding-left:1.35em}.ls li::before{width:.5em;height:.78em;top:.22em;border-radius:.25em .25em 0 0;background:#2b2f38}
+.qc li{border-top:1.5px solid #a97c3a}
+#nav{left:4vw;right:auto;bottom:4vh;gap:4px;align-items:flex-end}#nav button{flex:0 0 13px;height:20px;border-radius:7px 7px 0 0;background:#8d8676;opacity:.55}#nav button.done{background:#2f5ca8;opacity:.75}#nav button.done:nth-child(3n){background:#b8862a}#nav button.done:nth-child(3n+1){background:#2f7a55}#nav button.cur,body.dk #nav button.cur{background:#b5202e;height:27px}
+@media (max-aspect-ratio:105/100){.col{left:5vw;right:5vw;width:auto;top:auto;bottom:10vh;max-height:42vh}.col .k{padding-bottom:8px;margin-bottom:.9em}#nav{left:5vw;gap:3px}#nav button{flex-basis:8px;height:15px}#nav button.cur{height:20px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M230.02 · 30 min</p><h1 class="lt">Discuss Significant Events in 20th Century Canadian Military History</h1><p class="big"><b>Remembrance Day</b> and <b>D-Day</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Discuss Significant Events in 20th Century Canadian Military History.</p><p>By the end of this lesson you will be able to discuss Armistice Day, which is now Remembrance Day, D-Day, and the planes flown during D-Day.</p></aside></section>
+<section class="slide" data-id="why" data-steps="2"><div class="col"><p class="k">Why it matters</p><h2>Why we learn this</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Canada’s <b>part</b> in D-Day</li>
+<li class="big" data-s="2">What the <b>parades</b> mean</li></ul></div><aside class="say" hidden><p>Knowing the aircraft flown on D-Day helps you understand Canada’s role.</p><p>It is also important to understand the meaning of Armistice Day, and the parades that commemorate the men and women who gave their lives.</p></aside></section>
+<section class="slide" data-id="guns" data-steps="3"><div class="col"><p class="k">Armistice Day</p><h2>The guns fall silent</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>11</b> o’clock</li>
+<li class="big" data-s="2"><b>11</b> November</li>
+<li class="big" data-s="3"><b>1918</b></li></ul></div><aside class="say" hidden><p>At the eleventh hour of the 11th day of the 11th month of 1918, after more than four years of fighting, the First World War came to an end.</p><p>An armistice is when the fighting in a conflict stops.</p></aside></section>
+<section class="slide" data-id="loss" data-steps="2"><div class="col"><p class="k">Armistice Day</p><h2>A great loss</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">About <b>60 000</b> Canadians killed</li>
+<li class="big" data-s="2">The war before: <b>267</b></li></ul></div><aside class="say" hidden><p>Some 60 000 Canadians were killed in the First World War. It left a deep sense of loss.</p><p>Before that, the country’s greatest military loss was 267 dead in the South African War of 1899 to 1902.</p><p>An annual day of commemoration for Canada’s war dead began after the First World War.</p></aside></section>
+<section class="slide" data-id="motion" data-steps="3"><div class="col"><p class="k">Armistice Day</p><h2>Which day?</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">April 1919: a day is <b>proposed</b></li>
+<li class="big" data-s="2">A <b>Monday</b>, or the <b>real</b> date?</li>
+<li class="big" data-s="3">Veterans: <b>November 11</b></li></ul></div><aside class="say" hidden><p>In April 1919, Isaac Pedlow, a Member of Parliament, proposed an annual Armistice Day on the second Monday of November.</p><p>Members agreed there should be a day, but not on which day.</p><p>Veterans felt it should be on the real anniversary, November 11.</p></aside></section>
+<section class="slide" data-id="silence" data-steps="3"><div class="col"><p class="k">Armistice Day</p><h2>Two minutes of silence</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">A request from the <b>King</b></li>
+<li class="big" data-s="2">November 11, <b>1919</b></li>
+<li class="big" data-s="3">Everything <b>stops</b> at 11:00</li></ul></div><aside class="say" hidden><p>On November 6, King George V asked the Empire to stop all ordinary activities and observe two minutes of silence at exactly 11:00 a.m. on November 11.</p><p>That settled the question. This was how Canada marked its first Armistice Day.</p></aside></section>
+<section class="slide" data-id="rename" data-steps="3"><div class="col"><p class="k">1931</p><h2>A new name</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">From <b>Armistice</b> Day</li>
+<li class="big" data-s="2">To <b>Remembrance</b> Day</li>
+<li class="big" data-s="3">Always <b>November 11</b></li></ul></div><aside class="say" hidden><p>In 1931, Parliament decided the day would be on November 11 and on no other date.</p><p>It also changed the name from Armistice Day to Remembrance Day, to put the emphasis on memory and on the soldiers who died.</p><p>Canada held its first Remembrance Day on November 11, 1931. Today it includes the dead of WWI, WWII, the Korean War, other conflicts and peacekeeping.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">When did the yearly day begin?</span><div class="ans" data-s="1"><span>After the <b>First World War</b></span></div></li>
+<li><span class="q">How was the first Armistice Day marked?</span><div class="ans" data-s="2"><span><b>Two minutes</b> of silence at 11:00</span></div></li>
+<li><span class="q">When was the first Remembrance Day?</span><div class="ans" data-s="3"><span>November 11, <b>1931</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. When did the annual day of commemoration begin? After World War I.</p><p>Q2. How did Canada mark its first Armistice Day? By stopping all ordinary activities and observing two minutes of silence at precisely 11:00 a.m. on November 11.</p><p>Q3. When did Canada hold its first Remembrance Day? November 11, 1931.</p></aside></section>
+<section class="slide" data-id="ceno" data-steps="3"><div class="col"><p class="k">Remembrance Day</p><h2>At the cenotaph</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">In cities and towns <b>every year</b></li>
+<li class="big" data-s="2">Prayers and <b>readings</b></li>
+<li class="big" data-s="3"><b>Last Post</b>, then <b>Reveille</b></li></ul></div><aside class="say" hidden><p>Every year, ceremonies are held at cenotaphs across the country. A cenotaph is a monument to people whose bodies are somewhere else.</p><p>There are prayers, recitations, and two bugle calls: Last Post, followed by Reveille.</p></aside></section>
+<section class="slide" data-id="ott" data-steps="3"><div class="col"><p class="k">Remembrance Day</p><h2>The largest ceremony</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">National War Memorial, <b>Ottawa</b></li>
+<li class="big" data-s="2">Prime Minister, Governor General</li>
+<li class="big" data-s="3">The <b>Silver Cross Mother</b></li></ul></div><aside class="say" hidden><p>The largest ceremony is at the National War Memorial in Ottawa. It is shown live on national television.</p><p>The Prime Minister, the Governor General and the Silver Cross Mother attend. The Silver Cross Mother is a mother who has lost a child or children in action.</p><p>Ceremonies let veterans remember and salute fallen comrades. They give all Canadians a chance to think about the sacrifices made.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What happens at cenotaphs?</span><div class="ans" data-s="1"><span>A <b>ceremony</b>, every year</span></div></li>
+<li><span class="q">Who attends in Ottawa?</span><div class="ans" data-s="2"><span>Prime Minister, Governor General, <b>Silver Cross Mother</b></span></div></li>
+<li><span class="q">What do ceremonies offer us?</span><div class="ans" data-s="3"><span>Time to <b>remember</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What happens every year at cenotaphs? Ceremonies with prayer, recitations and the bugle calls Last Post followed by Reveille.</p><p>Q2. Who attends the country’s largest ceremony? The Prime Minister, the Governor General and the Silver Cross Mother.</p><p>Q3. What do the ceremonies offer? Veterans can remember and salute fallen comrades, and all Canadians can reflect on the sacrifices made.</p></aside></section>
+<section class="slide" data-id="dday" data-steps="3"><div class="col"><p class="k">D-Day</p><h2>June 6, 1944</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Across the <b>English Channel</b></li>
+<li class="big" data-s="2"><b>Allies</b> against <b>Germany</b></li>
+<li class="big" data-s="3">Late <b>one day</b>: bad weather</li></ul></div><aside class="say" hidden><p>On June 6, 1944, the Second Front became a reality. D-Day was delayed one day by bad weather in the English Channel.</p><p>American, British and Canadian forces landed on the open beaches of Normandy, in France, north and west of the city of Caen.</p><p>In the weeks before, Allied air forces attacked the roads and railways used to move German troops.</p></aside></section>
+<section class="slide" data-id="beach" data-steps="3"><div class="col"><p class="k">D-Day</p><h2>Five beaches</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Two</b> American</li>
+<li class="big" data-s="2"><b>Two</b> British</li>
+<li class="big" data-s="3"><b>One</b> Canadian: <b>Juno</b></li></ul></div><aside class="say" hidden><p>The infantry got ashore on five beaches: two for the Americans, two for the British and one for the Canadians. The Canadian beach was Juno.</p><p>Canada’s assault force was the 3rd Canadian Infantry Division and the 2nd Canadian Armoured Brigade. Canadian destroyers, corvettes, minesweepers and landing craft supported them.</p></aside></section>
+<section class="slide" data-id="air" data-steps="3"><div class="col"><p class="k">D-Day</p><h2>First into action</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>RCAF</b> in the sky</li>
+<li class="big" data-s="2"><b>450</b> Canadian paratroopers</li>
+<li class="big" data-s="3">They took a <b>key bridge</b></li></ul></div><aside class="say" hidden><p>Canadian airmen and sailors were among the first into action. RCAF squadrons flew as part of the 171 Allied squadrons that attacked on D-Day.</p><p>RCAF Lancasters of No. 6 Bomber Group dropped thousands of tons of explosives on the German coastal defences.</p><p>In the dark, 450 Canadians jumped or landed in gliders behind the defences. They captured a German headquarters, destroyed a key bridge and seized an important crossroad.</p></aside></section>
+<section class="slide" data-id="cost" data-steps="3"><div class="col"><p class="k">D-Day</p><h2>The cost to Canada</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>340</b> killed</li>
+<li class="big" data-s="2"><b>574</b> wounded</li>
+<li class="big" data-s="3"><b>47</b> taken prisoner</li></ul></div><aside class="say" hidden><p>On D-Day, 340 Canadian soldiers died, 574 were wounded and 47 were taken prisoner.</p><p>Pause here for a moment before you go on.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What is the date of D-Day?</span><div class="ans" data-s="1"><span><b>June 6, 1944</b></span></div></li>
+<li><span class="q">Who was it between?</span><div class="ans" data-s="2"><span>The <b>Allied Forces</b> and <b>Germany</b></span></div></li>
+<li><span class="q">How many Canadians died that day?</span><div class="ans" data-s="3"><span><b>340</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What is the date of D-Day? June 6, 1944.</p><p>Q2. Between whom was the conflict? The Allied Forces and Germany.</p><p>Q3. How many Canadian soldiers died on D-Day? 340.</p></aside></section>
+<section class="slide" data-id="stripe" data-steps="3"><div class="col"><p class="k">Aircraft of D-Day</p><h2>Spitfire Mk. IXB</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Black and white</b> stripes</li>
+<li class="big" data-s="2">Painted the <b>day before</b></li>
+<li class="big" data-s="3">They mean: <b>friend</b></li></ul></div><aside class="say" hidden><p>The day before D-Day, at RAF Station Tangmere in the south of England, ground crew painted black and white invasion stripes on their Spitfires.</p><p>The stripes told friendly fighters not to shoot. Aircraft without stripes could be fired on.</p></aside></section>
+<section class="slide" data-id="hali" data-steps="3"><div class="col"><p class="k">Aircraft of D-Day</p><h2>Halifax LW170</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>28</b> missions in 1944</li>
+<li class="big" data-s="2">Bombed the <b>heavy guns</b></li>
+<li class="big" data-s="3">Then flew <b>weather</b> patrols</li></ul></div><aside class="say" hidden><p>From May to August 1944 this aircraft took part in 28 missions to Germany and France, before and during D-Day.</p><p>It took part in the bombing of the German heavy guns that threatened the Allied invasion fleet on the morning of June 6.</p><p>It was later repaired and flew with a weather patrol squadron until just after the war ended in 1945.</p></aside></section>
+<section class="slide" data-id="lanc" data-steps="3"><div class="col"><p class="k">Aircraft of D-Day</p><h2>Avro Lancaster</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Four</b> engines</li>
+<li class="big" data-s="2">Carried the <b>heaviest</b> bomb</li>
+<li class="big" data-s="3">Broke two <b>dams</b>, sank the <b>Tirpitz</b></li></ul></div><aside class="say" hidden><p>The four-engine Lancaster could carry the Grand Slam, also called Ten-Ton Tessie: the heaviest bomb lifted by any bomber of WWII.</p><p>Its most notable exploits were breaching the Mohne and Eder dams in May 1943 and sinking the German battleship Tirpitz in November 1944.</p></aside></section>
+<section class="slide" data-id="lanx" data-steps="3"><div class="col"><p class="k">Aircraft of D-Day</p><h2>Built in Canada</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>420</b> built in Malton, Ontario</li>
+<li class="big" data-s="2">After the war: <b>rescue</b> and <b>photos</b></li>
+<li class="big" data-s="3">Retired in <b>1964</b></li></ul></div><aside class="say" hidden><p>A total of 420 Lancaster Mk. Xs were built in Malton, Ontario.</p><p>After the war the RCAF used the Lancaster for photo reconnaissance, air and sea rescue, and maritime reconnaissance.</p><p>It was retired from the RCAF on April 1, 1964, after more than twenty years of service.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What did the stripes tell other fighters?</span><div class="ans" data-s="1"><span><b>Friend</b>. Do not shoot</span></div></li>
+<li><span class="q">How many missions did LW170 fly that summer?</span><div class="ans" data-s="2"><span><b>28</b></span></div></li>
+<li><span class="q">Name a famous Lancaster mission.</span><div class="ans" data-s="3"><span>The <b>dams</b>, or the <b>Tirpitz</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What did the black and white stripes indicate? To friendly fighters, not to shoot.</p><p>Q2. How many missions did Halifax LW170 take part in from May to August 1944? 28.</p><p>Q3. What were the Lancaster’s most notable exploits? Breaching the Mohne and Eder dams in May 1943 and sinking the Tirpitz in November 1944.</p><p>End of lesson: What does armistice mean? The end of fighting in a conflict. Why did the name change to Remembrance Day? It is a more flexible and inclusive term, for the dead of WWI, WWII, the Korean War, other conflicts and peacekeeping. Who were among the first into action at Juno Beach? Canadian airmen and sailors.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#1b2030,#34405e,#e0b050" data-fx="lanterns" data-qs="note"><ul class="fin-sum"><li><b>November 11</b>: we stop, and we remember.</li><li><b>June 6, 1944</b>: Canadians land at Juno Beach.</li><li>Stripes, Halifaxes and <b>Lancasters</b> flew above them.</li></ul><p class="fin-close">On parade on November 11, you know who it is for.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,ease,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const RUBY='#b5202e',COB='#2f5ca8',AMB='#e0a030',GRN='#2f7a55',SKY='#8fb9dc',PALE='#e9ddb8',LEAD='#1a1c22',STONE='#d9d2c3',VIO='#6a4a8c',INK='#2b2f38',OLV='#6f7f45',GREY='#8f97a3';
+const ago=s=>W.ST>s?9:W.ST===s?W.SE:-1,kk=(s,sp=1.6)=>W.ST>=s?ease(clamp(ago(s)*sp)):0;
+const hx=(a,b,p)=>'#'+W.mixc(W.rgb(a),W.rgb(b),p).map(v=>(v|0).toString(16).padStart(2,'0')).join('');
+const path=(G,p,sm)=>{G.beginPath();if(!sm){p.forEach((q,i)=>i?G.lineTo(q[0],q[1]):G.moveTo(q[0],q[1]))}else{const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const s=m(p[n-1],p[0]);G.moveTo(s[0],s[1]);for(let i=0;i<n;i++){const e=m(p[i],p[(i+1)%n]);G.quadraticCurveTo(p[i][0],p[i][1],e[0],e[1])}}G.closePath()};
+/* a piece of coloured glass with a lead edge */
+function gl(c,p,sm,lw=.6){const G=g();path(G,p,sm);G.fillStyle=c;G.fill();G.strokeStyle=LEAD;G.lineWidth=lw;G.lineJoin='round';G.stroke()}
+const gd=(c,x,y,r,lw=.6)=>{dot(LEAD,x,y,r+lw/2);dot(c,x,y,r-lw/2)};
+const qd=(c,x,y,a,b,lw)=>gl(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],0,lw);
+/* stone wall with joints, and a floor that catches the light */
+function wall(tint){box(STONE,-121,-80,242,108);for(let r=0;r<12;r++){const y=-80+r*9;line('rgba(90,80,60,.18)',.25,-121,y,121,y);for(let c=0;c<12;c++)line('rgba(90,80,60,.18)',.25,-118+c*21+(r%2)*10.5,y,-118+c*21+(r%2)*10.5,y+9)}box(lg(0,GY,0,GY+30,'#b9b09c','#948b78'),-121,GY,242,60);box('#a59c88',-121,GY-1.4,242,1.4);
+ if(tint)tint.forEach((c,i)=>{const x=-26+i*(76/tint.length);al(.2+.05*sin(W.T*.8+i));poly(c,[[x,GY],[x+76/tint.length,GY],[x+76/tint.length+16,GY+24],[x+16-4,GY+24]]);al(1)})}
+/* window shapes: path, then stone frame, then content clipped inside */
+function shape(G,x,y,w,h,k){G.beginPath();if(k==='o')G.arc(x+w/2,y+h/2,w/2,0,TAU);else if(k==='a'){const r=w*.62;G.moveTo(x,y+h);G.lineTo(x,y+r);G.quadraticCurveTo(x+w*.06,y+r*.3,x+w/2,y);G.quadraticCurveTo(x+w*.94,y+r*.3,x+w,y+r);G.lineTo(x+w,y+h);G.closePath()}else if(k==='r'){G.moveTo(x,y+h);G.lineTo(x,y+w*.2);G.quadraticCurveTo(x+w/2,y-w*.14,x+w,y+w*.2);G.lineTo(x+w,y+h);G.closePath()}else G.rect(x,y,w,h)}
+function win(x,y,w,h,k,pal,d,lit=1){const G=g();shape(G,x-3,y-3,w+6,h+6,k);G.fillStyle='#b5ab95';G.fill();shape(G,x-1.4,y-1.4,w+2.8,h+2.8,k);G.fillStyle='#8d8370';G.fill();G.save();shape(G,x,y,w,h,k);G.clip();
+ /* background panes */const sz=9,nx=Math.ceil(w/sz),ny=Math.ceil(h/sz);const P=(i,j)=>{const r=W.R[(i*13+j*37+k.charCodeAt(0))%590];return[x+i*w/nx+(i&&i<nx?(r[0]-.5)*4.6:0),y+j*h/ny+(j&&j<ny?(r[1]-.5)*4.6:0)]};
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const r=W.R[(i*7+j*23)%590],c=pal[floor(r[2]*pal.length)],s=.5+.5*sin(W.T*(.5+r[3]*.7)+r[4]*6);gl(hx(c,'#ffffff',.05+.2*s),[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)],0,.45)}
+ d&&d();/* light moving through the glass */if(!W.RM){const f=((W.T*.09)%1.6)*(w+50)-35;G.globalCompositeOperation='screen';al(.2);poly('#fff6d8',[[x+f,y],[x+f+11,y],[x+f-9,y+h],[x+f-20,y+h]]);G.globalCompositeOperation='source-over';al(1)}
+ if(lit<1){al((1-lit)*.72);box('#3a3a40',x-2,y-2,w+4,h+4);al(1)}G.restore();shape(G,x,y,w,h,k);G.strokeStyle=LEAD;G.lineWidth=1.1;G.stroke()}
+const txg=(s,x,y,z,c='#fff')=>txt(s,x,y,z,c);
+const poppy=(x,y,s,o=0)=>{for(let i=0;i<4;i++){const a=i*PI/2+PI/4+o,p=[];for(let j=0;j<7;j++){const b=a-.95+j*1.9/6,r=s*(j===0||j===6?.35:1+.1*sin(j*2));p.push([x+cos(b)*r,y+sin(b)*r])}p.push([x,y]);gl(i%2?RUBY:'#d2323c',p,1,s*.05)}gd(LEAD,x,y,s*.3);for(let i=0;i<8;i++){const a=i*PI/4;dot(AMB,x+cos(a)*s*.42,y+sin(a)*s*.42,s*.05)}};
+const cross=(x,y,s,c='#f4f0e2')=>gl(c,[[x-s*.14,y],[x-s*.14,y-s*.58],[x-s*.4,y-s*.58],[x-s*.4,y-s*.82],[x-s*.14,y-s*.82],[x-s*.14,y-s*1.1],[x+s*.14,y-s*1.1],[x+s*.14,y-s*.82],[x+s*.4,y-s*.82],[x+s*.4,y-s*.58],[x+s*.14,y-s*.58],[x+s*.14,y]],0,s*.07);
+const candle=(x,y,s)=>{qd('#f4f0e2',x-s*.3,y-s*1.6,s*.6,s*1.6,s*.12);const f=sin(W.T*7+x)*.1;al(.3);dot(AMB,x,y-s*2.1,s*1.1);al(1);gl(AMB,[[x-s*.28,y-s*1.8],[x+f*s,y-s*2.9],[x+s*.28,y-s*1.8],[x,y-s*1.6]],1,s*.08)};
+const fig=(x,y,s,c,o={})=>{const u=s/10;qd(o.l||'#2b2f38',x-1.5*u,y-4.4*u,3*u,4.4*u,.35);gl(c,[[x-2*u,y-8.2*u],[x+2*u,y-8.2*u],[x+2.3*u,y-3.4*u],[x-2.3*u,y-3.4*u]],0,.4);gd('#e7b893',x,y-9.8*u,1.55*u,.35);if(o.hat)qd(o.hat,x-1.8*u,y-11.5*u,3.6*u,1.2*u,.3);if(o.skirt)gl(c,[[x-2.2*u,y-4*u],[x+2.2*u,y-4*u],[x+3*u,y-.6*u],[x-3*u,y-.6*u]],0,.35)};
+const clock=(x,y,r,hr,mn)=>{gd('#f4f0e2',x,y,r,1);for(let i=0;i<12;i++){const a=i*PI/6;line(LEAD,.6,x+cos(a)*r*.78,y+sin(a)*r*.78,x+cos(a)*r*.9,y+sin(a)*r*.9)}const a=-PI/2+(hr+mn/60)/12*TAU,b=-PI/2+mn/60*TAU;line(LEAD,1.5,x,y,x+cos(a)*r*.48,y+sin(a)*r*.48);line(LEAD,1,x,y,x+cos(b)*r*.72,y+sin(b)*r*.72);dot(RUBY,x,y,1.3)};
+const ceno=(x,y,s)=>{const u=s/40;qd('#cfc8b6',x-14*u,y-4*u,28*u,4*u);qd('#dcd5c4',x-10*u,y-8*u,20*u,4*u);gl('#ece6d6',[[x-7*u,y-8*u],[x-5*u,y-38*u],[x+5*u,y-38*u],[x+7*u,y-8*u]]);gl('#dcd5c4',[[x-6.4*u,y-38*u],[x,y-43*u],[x+6.4*u,y-38*u]]);line('#a97c3a',1.1*u,x,y-32*u,x,y-16*u);line('#a97c3a',1.1*u,x-3.4*u,y-27*u,x+3.4*u,y-27*u)};
+const sea=(x,w,y,h)=>{for(let j=0;j<3;j++){const p=[];for(let i=0;i<=10;i++)p.push([x+i*w/10,y+j*h/3+(i%2?-1.1:1.1)+sin(W.T+j*2+i)*.4]);p.push([x+w,y+h+2],[x,y+h+2]);gl([SKY,'#4f86b8',COB][j],p,0,.45)}};
+const ship=(x,y,s,c=GREY)=>{const b=sin(W.T*1.2+x)*.5;gl(c,[[x-8*s,y+b],[x+9*s,y+b],[x+6.4*s,y+3.6*s+b],[x-6.4*s,y+3.6*s+b]],0,.45);gl('#b9c0ca',[[x-3.4*s,y+b],[x-3.4*s,y-3*s+b],[x+2.6*s,y-3*s+b],[x+2.6*s,y+b]],0,.4);gl(c,[[x-1*s,y-3*s+b],[x-1*s,y-5.6*s+b],[x+1*s,y-5.6*s+b],[x+1*s,y-3*s+b]],0,.35)};
+const rnd=(x,y,r)=>{gd(COB,x,y,r,.35);dot('#fff',x,y,r*.6);dot(RUBY,x,y,r*.34)};
+const prp=(x,y,r)=>{const a=abs(cos(W.T*9+x));ell('rgba(255,255,255,.25)',x,y,.8,r);line(LEAD,.8,x,y-r*a,x,y+r*a)};
+/* aircraft in glass; nose right, about 44 long */
+function spit(st){gl(OLV,[[21,-.8],[17,-3.2],[8,-4.4],[-3,-4.4],[-12,-2.8],[-22,-1.6],[-22,.4],[-10,2.4],[5,3.4],[17,2.6]],1);gl('#cfe3ee',[[4,-3.8],[2,-7.4],[-2.6,-7.2],[-5,-3.8]],1);gl('#57683a',[[-15,-2],[-18.6,-8.4],[-22.6,-7.4],[-23,0]],1);const w=[[7,1.4],[7.4,3.4],[0,13],[-6,15],[-7,11],[-5,2]];gl('#57683a',w,1);
+ if(st>0){const G=g();G.save();path(G,w,1);G.clip();for(let i=0;i<5;i++)if(st>i/5)poly(i%2?'#15161a':'#f7f4ea',[[-9,4+i*1.7],[9,3+i*1.7],[9,4.7+i*1.7],[-9,5.7+i*1.7]]);G.restore();path(G,w,1);G.strokeStyle=LEAD;G.lineWidth=.6;G.stroke();for(let i=0;i<5;i++)if(st>i/5)gl(i%2?'#15161a':'#f7f4ea',[[-17.2+i*1.25,-2.2-i*.1],[-15.95+i*1.25,-2.3-i*.1],[-15.95+i*1.25,1.2+i*.2],[-17.2+i*1.25,1.1+i*.2]],0,.15)}rnd(-7.6,-.9,2);prp(21.2,-.6,7.5)}
+function heavy(k){const L4=k==='lanc',c=L4?'#6a6f4a':'#5d6a72',d=L4?'#4f5438':'#47525a';gl(c,[[25,-1.4],[23,-3.4],[8,-5.2],[-10,-3.6],[-27,-1.6],[-27,.6],[-8,3],[12,3.8],[24,2.4]],1);gl('#cfe3ee',L4?[[17,-4.2],[14.6,-7.6],[7,-7.2],[4,-4.4]]:[[16,-4],[13,-6.4],[8,-6.2],[6,-4.4]],1);gl('#cfe3ee',[[25.6,-1.8],[25.8,1.8],[22,2],[22,-2]],1);gl(d,L4?[[-30,-9.6],[-24.6,-9.6],[-23,-5],[-24,2.6],[-29.4,2.6],[-30.6,-3]]:[[-30,-8.6],[-24,-8.6],[-23.4,2.8],[-30,2.8]],L4);gl(d,[[9,-1],[1,-1.4],[-12,11],[-12,14],[-6,13.6]]);[[8,2],[2.4,7.6]].forEach(([x,y])=>{gl(GREY,[[x+5,y-1.6],[x+5,y+1.6],[x-4,y+1.5],[x-4,y-1.5]],0,.45);prp(x+5.8,y,5)});gl('#cfe3ee',[[-6,-4],[-7,-6],[-10.6,-5.8],[-11,-3.6]],1,.4);rnd(-15,-.8,2.1)}
+const fly=(f,x,y,s,r=0)=>{const G=g();G.save();G.translate(x,y+(W.RM?0:sin(W.T*1.1+x)*.7));G.rotate(r+(W.RM?0:sin(W.T*.8+x)*.015));G.scale(s,s);f();G.restore()};
+const trio=(ds)=>{const C=[[COB,'#4f78c0',SKY],[AMB,PALE,'#d98a3a'],[GRN,'#5a9a78','#a8c88a']];wall([COB,AMB,GRN]);for(let i=0;i<3;i++){const x=-30+i*28.5;win(x,-30,23,54,'a',C[i],()=>{if(W.ST>i)ds[i](x+11.5)},W.ST>i?clamp(ago(i+1)*1.2+.1):.15);if(W.ST<=i)txt(String(i+1),x+11.5,0,11,'#e9ddb8')}};
+
+const S={
+ title:{m:'wall',z:1,d(){wall([RUBY,AMB,COB,GRN]);win(-21,-34,62,62,'o',[COB,'#2a4a86',SKY,VIO],()=>{const a=W.RM?0:W.T*.03;for(let i=0;i<12;i++){const b=i*PI/6+a;gl([AMB,GRN,PALE][i%3],[[10+cos(b-.2)*19,-3+sin(b-.2)*19],[10+cos(b-.22)*27,-3+sin(b-.22)*27],[10+cos(b)*30,-3+sin(b)*30],[10+cos(b+.22)*27,-3+sin(b+.22)*27],[10+cos(b+.2)*19,-3+sin(b+.2)*19]],1)}gd(PALE,10,-3,18.4,1);poppy(10,-3,16,0)})}},
+ why:{m:'wall',z:1,d(){wall([SKY,RUBY,AMB]);const st=W.ST;win(-30,-32,38,56,'a',[SKY,'#b9d2e6',PALE],()=>{sea(-31,42,12,14);if(st>=1){fly(()=>heavy('lanc'),-11,-6,.56);}},st>=1?clamp(ago(1)+.15):.2);win(15,-32,38,56,'a',[AMB,PALE,'#e7b860'],()=>{qd(GRN,14,16,42,12);if(st>=2){ceno(34,18,36);[21,47].forEach((x,i)=>poppy(x,13,4,i))}},st>=2?clamp(ago(2)+.15):.2)}},
+ guns:{m:'wall',z:1.02,d(){wall([AMB,RUBY,AMB]);const st=W.ST,t=W.RM?9:W.E;win(-16,-36,54,60,'r',[ '#d98a3a',AMB,PALE,'#c8643a'],()=>{const mn=st>=1?60:52+min(7.9,t*1.2);clock(11,-14,18,mn>=60?11:10,mn>=60?0:mn);gl('#6a5a3a',[[-18,14],[-4,10],[14,13],[28,9],[40,13],[40,26],[-18,26]]);if(st<1)for(let i=0;i<4;i++){const f=(W.T*.8+i*.27)%1;al(1-f);gl(RUBY,[[-8+i*13,9-f*3],[-5+i*13,4-f*4],[-2+i*13,9-f*3]],1);al(1)}if(st>=2){al(kk(2));qd(RUBY,-10,12,20,9);txg('NOV 11',0,16.6,5);al(1)}if(st>=3){al(kk(3));qd(COB,14,12,18,9);txg('1918',23,16.6,5.4);al(1)}})}},
+ loss:{m:'wall',z:.98,d(){wall([GRN,GRN,SKY]);const st=W.ST;win(-30,-34,82,58,'r',[SKY,'#b9d2e6','#d9e2c8'],()=>{gl('#7aa05a',[[-32,-6],[0,-11],[30,-8],[56,-12],[56,26],[-32,26]]);gl('#5f8a48',[[-32,6],[10,2],[56,5],[56,26],[-32,26]]);if(st>=1){const n=floor(clamp(ago(1)/2.2)*44);let k=0;for(let r=0;r<4;r++)for(let c=0;c<11;c++){if(k++>=n)break;cross(-27+c*7.6+(r%2)*3,0+r*7.4,4+r*.7)}}if(st>=1&&st<2){al(kk(1));qd(RUBY,-2,-25,28,11);txg('60 000',12,-19.2,7.4);al(1)}if(st>=2){qd(RUBY,-19,-25,30,11);txg('60 000',-4,-19.2,7.4);al(kk(2));qd(COB,20,-23.5,18,8);txg('267',29,-19.3,5.4);al(1)}for(let i=0;i<5;i++)poppy(-24+i*18,24,2.6,i)})}},
+ motion:{m:'wall',z:1,d(){wall([COB,AMB]);const st=W.ST;win(-30,-34,38,58,'a',[COB,'#4f78c0',VIO],()=>{/* Parliament */qd('#d8c9a0',-27,2,32,20);for(let i=0;i<6;i++)gl(AMB,[[-25.4+i*5,16],[-25.4+i*5,9],[-23.8+i*5,6.6],[-22.2+i*5,9],[-22.2+i*5,16]],0,.4);qd('#d8c9a0',-15,-16,8,38);gl(GRN,[[-16,-16],[-11,-28],[-6,-16]]);gd('#f4f0e2',-11,-9,2.8);if(st>=1){al(kk(1));qd(RUBY,-24,14,26,8);txg('APRIL 1919',-11,18.2,4.2);al(1)}},st>=1?1:.5);win(15,-34,38,58,'a',[AMB,PALE,'#d98a3a'],()=>{if(st<2)return;const pk=st>=3;for(let r=0;r<4;r++)for(let c=0;c<5;c++){const d=r*5+c+1,mon=c===0&&r===1,el=r===2&&c===0;const on=pk?el:(mon||el)&&sin(W.T*3+(el?PI:0))>0;qd(on?(el?RUBY:COB):'#f4f0e2',18+c*6.4,-10+r*7.4,6.2,7.2);if(el||mon)txg(el?'11':'M',21.1+c*6.4,-6.2+r*7.4,4.4,on?'#fff':INK)}qd(GRN,18,-18,32,7.6);txg('NOVEMBER',34,-14,4.2)},st>=2?clamp(ago(2)+.2):.2)}},
+ silence:{m:'dim',z:1.02,d(){wall([VIO,COB]);const st=W.ST;win(-18,-35,58,59,'a',[COB,'#22406e',VIO,'#3a4a86'],()=>{const still=st>=3;if(st>=1){const y=-14-(1-kk(1))*6;gl(AMB,[[1,y+5],[-1,y-5],[5,y-.6],[11,y-8],[17,y-.6],[23,y-5],[21,y+5]]);[[ -1,-5],[11,-8],[23,-5]].forEach(([x,d])=>gd(RUBY,x,y+d,1.6));qd('#f4f0e2',1,y+5,20,3)}if(st>=2){clock(11,7,11,11,still?min(2,ago(3)/6):0)}for(let i=0;i<6;i++){const x=-12+i*9.2;fig(x+(still||W.RM?0:sin(W.T*1.6+i)*2.4),24,12,[GREY,OLV,VIO,'#8a5a3a',GRN,COB][i],{hat:i%2?null:'#2b2f38'})}if(still){al(.25);for(let i=0;i<3;i++)box('#fff6d8',-18,24-i*18,58,9);al(1)}})}},
+ rename:{m:'wall',z:1,d(){wall([RUBY,AMB,RUBY]);const st=W.ST;win(-30,-32,84,54,'r',[PALE,'#e7c98a','#d9e2c8',SKY],()=>{const k=st>=2?kk(2,1):0;if(st<2||k<1){al(1-k);qd(GREY,-17,-16,58,13);txg('ARMISTICE DAY',12,-9.2,7.6);al(1)}if(st>=2){al(k);qd(RUBY,-23,-16,70,13);txg('REMEMBRANCE DAY',12,-9.2,7.8);al(1)}for(let i=0;i<9;i++){const kp=st>=2?ease(clamp(ago(2)*1.4-i*.12)):.0;if(kp>0){line('#3f6a3a',.9,-24+i*9,22,-24+i*9,12);poppy(-24+i*9,10,4.2*kp,i*.4+(W.RM?0:sin(W.T+i)*.08))}}if(st>=3){al(kk(3));qd(COB,-4,-29,32,10);txg('NOVEMBER 11',12,-23.8,5.2);al(1)}})}},
+ chk1:{m:'wall',z:1,d(){trio([x=>{cross(x,14,22)},x=>{clock(x,-2,9,11,0);txg('2 MIN',x,14,5.4,INK)},x=>{poppy(x,-4,9);txg('1931',x,13,7)}])}},
+ ceno:{m:'wall',z:1.02,d(){wall([SKY,GRN,AMB]);const st=W.ST;win(-24,-36,70,60,'a',[SKY,'#b9d2e6','#f0d9a8','#e7b860'],()=>{qd('#7aa05a',-26,16,76,12);ceno(11,19,46);if(st>=1)for(let i=0;i<3;i++){const k=ease(clamp(ago(1)*1.4-i*.3));al(k);poppy(4+i*7,17,3,i);al(1)}if(st>=2){al(kk(2));fig(-9,22,17,GREY,{hat:'#2b2f38'});qd('#f4f0e2',-7,10.6,6,4.6);al(1)}[-18,-14].forEach((x,i)=>fig(x-1+i,24,13,[COB,GRN][i],{hat:'#1c2c4a'}));if(st>=3){al(kk(3));fig(31,22,17,RUBY,{hat:'#2b2f38'});gl(AMB,[[29.6,7],[24,5.6],[20,3],[20,9.6],[24,7.4],[29.6,8.2]],0,.4);for(let i=0;i<4;i++){const f=(W.T*.35+i/4)%1;al((1-f)*.9);W.g.strokeStyle='#fff6d8';W.g.lineWidth=.8;W.g.beginPath();W.g.arc(21,6,3+f*20,PI*.82,PI*1.22);W.g.stroke()}al(1)}})}},
+ ott:{m:'wall',z:1,d(){wall([AMB,VIO,SKY]);const st=W.ST;win(-30,-35,84,59,'r',[SKY,'#9db4d8','#e9ddb8'],()=>{qd('#a9a08c',-32,19,90,8);/* the great arch */gl('#d3c9b2',[[-4,19],[-4,-15],[28,-15],[28,19],[20,19],[20,-2],[16,-8],[8,-8],[4,-2],[4,19]]);qd('#bfb49a',-6,-19,36,4.4);gl('#8f8468',[[6,-19],[8,-27],[12,-24],[16,-27],[18,-19]]);for(let i=0;i<4;i++)fig(7+i*3.4,18,9,'#8a7a5a',{l:'#6a5a3e'});if(st>=2){al(kk(2));fig(-18,23,17,COB);fig(-10,23,17,VIO);al(1)}if(st>=3){al(kk(3));fig(39,23,17,'#3a3a48',{skirt:1,hat:'#2b2f38'});const s=.9+.1*sin(W.T*2);al(.3);dot('#fff',39,12,4*s);al(1);cross(39,13.4,3.2,'#e9edf2');al(1)}})}},
+ chk2:{m:'wall',z:1,d(){trio([x=>ceno(x,20,36),x=>{fig(x-5,18,18,COB);fig(x+4,18,18,'#3a3a48',{skirt:1,hat:'#2b2f38'});cross(x+4,8,3,'#e9edf2')},x=>{candle(x,14,8)}])}},
+ dday:{m:'dim',z:1,d(){wall([COB,SKY,COB]);const st=W.ST;win(-30,-34,84,58,'r',['#4a5f86','#6a7fa6','#8a9ab8',VIO],()=>{const storm=st>=3;gl('#b9c88a',[[-32,-6],[-18,-9],[-12,2],[-18,10],[-32,12]]);gl('#d8c489',[[56,-8],[44,-6],[38,4],[42,14],[56,18]]);sea(-31,90,10,16);for(let i=0;i<5;i++){const f=((W.T*.05+i*.2)%1),x=mix(-16,40,f);ship(storm?-14+i*3:x,12+(i%3)*4,.75)}qd(RUBY,-8,-29,40,10);txg('JUNE 6, 1944',12,-23.8,6);if(st>=2){al(kk(2));qd(COB,-28,-14,20,7.6);txg('ALLIES',-18,-10,4.2);qd(LEAD,34,-18,19,7.6);txg('GERMANY',43.5,-14,3.8);al(1)}if(storm){al(kk(3));[[0,-10],[20,-8]].forEach(([x,y])=>{gl('#c3cad6',[[x-9,y+2],[x-6,y-4],[x,y-5],[x+6,y-4],[x+9,y+2]],1);for(let i=0;i<4;i++){const f=(W.T*1.5+i*.25)%1;line('#dfe8f4',.6,x-6+i*4,y+3+f*8,x-7+i*4,y+5+f*8)}});al(1)}})}},
+ beach:{m:'wall',z:.98,d(){wall([COB,AMB,RUBY,AMB]);const st=W.ST,C=[COB,COB,GRN,RUBY,GRN],who=['U.S.','U.S.','U.K.','CANADA','U.K.'],step=[1,1,2,3,2];for(let i=0;i<5;i++){const x=-31+i*17.3,on=st>=step[i];win(x,-30-(i===3&&st>=3?3:0),14,54+(i===3&&st>=3?3:0),'a',on?[C[i],hx(C[i],'#ffffff',.25),hx(C[i],'#ffffff',.45)]:['#8a8f98','#a3a8b0'],()=>{if(!on)return;const G=g();gl('#e3cf94',[[x-1,8],[x+15,5],[x+15,14],[x-1,16]]);sea(x-1,16,14,10);const f=W.RM?.5:(sin(W.T*.6+i)*.5+.5);gl(GREY,[[x+3,16-f*3],[x+11,16-f*3],[x+10,20-f*3],[x+4,20-f*3]],0,.4);for(let k=0;k<3;k++)fig(x+4+k*3,9+(1-f)*3,6,OLV,{hat:'#4a5230'});txg(who[i],x+7,-6,i===3?4:4.6);if(i===3)txg('JUNO',x+7,-13,5.6,'#fff')},on?clamp(ago(step[i])+.2):.35)}}},
+ air:{m:'dim',z:1,d(){wall([COB,VIO,COB]);const st=W.ST;win(-30,-35,84,59,'r',['#16244a','#22345e','#2a3f70',VIO],()=>{gd(PALE,44,-24,5);gl('#22402f',[[-32,14],[0,10],[26,14],[56,9],[56,26],[-32,26]]);if(st>=1)for(let i=0;i<3;i++)fly(()=>heavy('lanc'),-14+i*24,-22+(i%2)*9,.38);if(st>=2)for(let i=0;i<8;i++){const f=W.RM?.5:(W.T*.07+i*.13)%1,x=-22+i*9+sin(W.T+i)*1.5,y=mix(-10,14,f);al(sin(f*PI));gl(i%2?'#f4f0e2':PALE,[[x-4,y],[x-3,y-3.6],[x,y-4.6],[x+3,y-3.6],[x+4,y]],1,.4);line(LEAD,.25,x-3.4,y-.4,x,y+4);line(LEAD,.25,x+3.4,y-.4,x,y+4);fig(x,y+8,4.6,OLV);al(1)}if(st>=2){al(kk(2));qd(RUBY,-27,14,14,8);txg('450',-20,18.2,5);al(1)}if(st>=3){al(kk(3));qd('#a9a08c',8,15,34,2.6);gl('#8f8468',[[10,17.6],[14,17.6],[14,24],[10,24]]);gl('#8f8468',[[36,17.6],[40,17.6],[40,24],[36,24]]);gd(AMB,25,16,4.4+sin(W.T*3)*.3);txg('1',25,16.2,4,INK);al(1)}})}},
+ cost:{m:'dim',z:1,d(){wall([AMB,RUBY]);const st=W.ST;win(-20,-35,62,59,'a',['#3a2440','#4a2a4a','#2a2a50'],()=>{const V=['340','574','47'],N=['KILLED','WOUNDED','PRISONERS'],C=[RUBY,VIO,COB];for(let i=0;i<3;i++){if(st<=i)continue;al(kk(i+1,1));const y=[-12,-1,10][i];qd(C[i],-8,y-5,38,10);txg(V[i],1.5,y+.3,7);txg(N[i],19,y+.3,3.8);al(1)}for(let i=0;i<9;i++)candle(-13+i*6,24,2+.3*(i%2))})}},
+ chk3:{m:'wall',z:1,d(){trio([x=>{txg('JUNE',x,-10,7);txg('6',x,1,14);txg('1944',x,13,7)},x=>{ship(x,-6,1);fig(x-4,20,13,OLV,{hat:'#4a5230'});fig(x+4,20,13,GREY,{hat:'#3a3f48'})},x=>{[-6,0,6].forEach((d,i)=>candle(x+d,16-(i%2)*3,4))}])}},
+ stripe:{m:'wall',z:.94,d(){wall([SKY,PALE,SKY]);const st=W.ST;win(-32,-34,86,58,'r',[SKY,'#b9d2e6','#d6e4ee'],()=>{qd('#8fae68',-34,14,92,14);fly(()=>spit(st>=1?clamp(ago(1)/2.4):0),11,-7,1.55);if(st===2){al(kk(2));[-6,20].forEach((x,i)=>{fig(x,23,15,i?'#8a5a3a':COB,{hat:'#2b2f38'});line('#8a5a3a',.8,x+2,11,x+4,6+sin(W.T*5+i)*2);qd(i?'#15161a':'#f7f4ea',x+2.6,3.4+sin(W.T*5+i)*2,3,2.4,.3)});al(1)}if(st>=3){al(kk(3));qd(GRN,-12,14,46,8.6);txg('FRIEND: DO NOT SHOOT',11,18.6,4.6);al(1)}})}},
+ hali:{m:'dim',z:.96,d(){wall([COB,SKY,AMB]);const st=W.ST;win(-32,-34,86,58,'r',st>=3?['#8a9ab8','#b3bccb','#cfd6de']:['#e7a06a','#c8709a','#6a5f9a','#8a7ab0'],()=>{if(st>=3)[[-18,-22],[34,-26],[40,8]].forEach(([x,y],i)=>gl('#f0f3f6',[[x-10,y+3],[x-7,y-3],[x,y-5],[x+7,y-3],[x+10,y+3]],1));else sea(-33,90,16,12);fly(()=>heavy('hali'),12,-9,1.16);if(st===1){al(kk(1));for(let i=0;i<28;i++){if(i/28>clamp(ago(1)/2))break;qd(AMB,-26+(i%14)*5.3,12+floor(i/14)*5.4,3.8,3.8,.35)}al(1)}if(st===2){al(kk(2));gl('#b9a878',[[20,24],[26,14],[44,12],[54,16],[54,26],[20,26]]);qd('#4a4f58',28,11,12,5);line(LEAD,2.4,30,12,19,7);const f=(W.T*.8)%1;gd(AMB,34,12,1+f*5);al(1)}if(st>=3){al(kk(3));for(let i=0;i<9;i++){const f=(W.T*.9+i*.13)%1;line('#4f78b8',.7,-26+i*9,12+f*8,-27.4+i*9,15+f*8)}al(1)}})}},
+ lanc:{m:'wall',z:.96,d(){wall([AMB,COB,AMB]);const st=W.ST;win(-32,-34,86,58,'r',['#f0c070',AMB,'#e89a5a',PALE],()=>{if(st>=3){/* dam and lake */gl(COB,[[-34,6],[2,6],[2,26],[-34,26]]);gl('#b9b09c',[[0,2],[8,2],[16,26],[0,26]]);const n=kk(3);gl(SKY,[[4,9],[10,9+2],[24*n+6,26],[4,26]],1);sea(26,30,17,10);const G=g();G.save();G.translate(41,18);G.rotate(.28);ship(0,0,1,'#59616e');G.restore()}fly(()=>heavy('lanc'),12,-13,1.14);if(st>=1&&st<3){al(kk(1));for(let i=0;i<4;i++){gd(COB,-6+i*11,14,4.4);txg(String(i+1),-6+i*11,14.3,5)}al(1)}if(st===2){al(kk(2));gl('#4a4f58',[[-10,0],[14,-2.4],[20,1],[14,4.4],[-10,2.6],[-14,5],[-14,-3]].map(([x,y])=>[x+2,y-1+ease(clamp(ago(2)))*0+3]),1);al(1)}})}},
+ lanx:{m:'wall',z:1,d(){wall([GRN,SKY,RUBY]);const st=W.ST;win(-30,-33,39,57,'a',[PALE,'#e7c98a','#d9c08a'],()=>{/* the factory */qd('#8a4a3a',-29,4,37,14);for(let i=0;i<4;i++)gl('#a35a44',[[-29+i*9.2,4],[-29+i*9.2,-3],[-19.8+i*9.2,4]]);if(st>=1){const f=(W.T*.14)%1;for(let i=0;i<3;i++)fly(()=>heavy('lanc'),-34+((f+i/3)%1)*52,13,.22);qd(RUBY,-21,-20,21,9.6);txg(String(floor(min(420,ago(1)*260))),-10.5,-14.8,7)}},st>=1?1:.4);win(15,-33,39,57,'a',[SKY,'#b9d2e6','#6f9ac4'],()=>{sea(14,42,12,14);if(st>=2){fly(()=>heavy('lanc'),34,-9,.52);al(kk(2));gl('#f08a3a',[[30,16],[38,16],[36.6,19],[31.4,19]],0,.4);fig(34,17,7,RUBY);al(.3+.15*sin(W.T*3));poly('#fff6b0',[[33,-5],[26,18],[42,18]]);al(1)}if(st>=3){al(kk(3));qd(COB,24,-26+3,20,8);txg('1964',34,-18.8,5.6);al(1)}},st>=2?clamp(ago(2)+.2):.25)}},
+ chk4:{m:'wall',z:1,d(){trio([x=>{for(let i=0;i<5;i++)qd(i%2?'#15161a':'#f7f4ea',x-9+i*3.6,-8,3.6,18)},x=>{txg('28',x,-6,15,INK);fly(()=>heavy('hali'),x,10,.34)},x=>{fly(()=>heavy('lanc'),x,-8,.34);gl('#b9b09c',[[x-9,4],[x-2,4],[x+3,20],[x-9,20]]);gl(SKY,[[x-4,8],[x+2,10],[x+10,20],[x-2,20]],1)}])}},
+ end:{m:'night',z:.92,d(){box('#232a40',-121,-80,242,108);for(let r=0;r<12;r++){const y=-80+r*9;line('rgba(0,0,0,.25)',.25,-121,y,121,y)}box('#1a2032',-121,GY,242,60);al(.14);poly('#ffe0a0',[[-20,GY],[40,GY],[62,GY+26],[-30,GY+26]]);al(1);win(-20,-34,60,60,'a',[COB,'#2a4a86',VIO],()=>{poppy(10,8,10,W.RM?0:sin(W.T*.3)*.05);for(let i=0;i<7;i++)candle(-12+i*7.4,26,2.6)})}}
+};
+for(const k in S){const d=S[k].d;S[k].d=()=>{if(!W.wide){g().scale(.92,.92);g().translate(-11,4)}d()}}
+const M=(c,e={})=>({sky:[c,c,c],hill:[c,c],ground:['#b9b09c','#948b78'],deco:'#a97c3a',...e});
+W.init({moods:{wall:M('#d9d2c3'),dim:M('#cbc4b4'),night:M('#232a40',{dk:1,ground:['#1a2032','#12172a']})},
+ scenes:S,
+ deco(s,k,c){if(k%2){W.line('#8a6a30',s*.1,0,0,0,-s*1.1);W.box('#f4f0e2',-s*.1,-s*1.4,s*.2,s*.3);W.dot('#e0a030',0,-s*1.5,s*.09)}},
+ traveller(x,y,s,dir){/* a dove of white glass */const G=W.g;G.translate(x,y);G.scale(s/20*dir,s/20);const f=Math.sin(W.T*9)*6;gl('#f4f0e2',[[14,-2],[6,-5],[-8,-2],[-18,-5],[-16,3],[-4,5],[8,3]],1,.7);gl('#ffffff',[[4,-3],[-2,-14-f],[-12,-16-f],[-8,-2]],1,.7);dot('#1a1c22',10,-2.4,.8)}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
