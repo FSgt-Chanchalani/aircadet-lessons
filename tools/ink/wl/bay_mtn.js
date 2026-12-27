@@ -1,0 +1,5 @@
+function bay(PN,bad,done,age){/* each team climbs its own mountain: every right answer reaches the next camp */const n=floor(PN+.001);
+ BX(lg(0,-40,0,40,'#5aa0e0','#e8f4fb'),-60,-40,140,80,0);P('#8a9ab0',[[2,42],[28,-2],[54,42]],.35);P('#fff',[[22,6],[28,-2],[34,6],[30,4],[28,6],[26,4]],.2);BX('#8cc46a',-60,40,140,20,0);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ const C=[];for(let i=0;i<8;i++){const t=(i+1)/8;C.push([i%2?mix(36,30,t):mix(20,26,t),40-t*38])}C.forEach(([x,y],i)=>{if(i<n)tent(x,y,P6[i%6],.5);else O('rgba(255,255,255,.35)',x,y-1,.6,0)});const p=n?C[n-1]:[16,40];hiker(p[0]+2,p[1],2,bad?'flat':done?'grin':'smile',[1,0],.24);if(done)flag(28,-2,'#d42a20');
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',38+k*3,24-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(12+k*9,6+sin(T*3+k),1.6)}
