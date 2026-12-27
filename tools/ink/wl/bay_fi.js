@@ -1,0 +1,4 @@
+function bay(PN,bad,done,age){/* the team's panel: each right answer brings the next instrument to life */const n=floor(PN+.001);const s=done?state():{bank:0,pitch:0,spd:0,alt:0,vs:0,hdg:0,turn:0,ball:0};cockpitBG('day',s);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ const live=floor(n*6/8),S2=state();SIX.forEach((k,i)=>{const x=15+(i%3)*9,y=25+floor(i/3)*8.4;const on=i<live||done;al(on?1:.35,()=>INST[k](x,y,3.8,on?S2:{bank:0,pitch:0,spd:0,alt:0,vs:0,hdg:0,turn:0,ball:0},{}))});
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',36+k*3,14-q*6,2.4,'#fff'))}if(done)for(let k=0;k<4;k++)star(10+k*8,8+sin(T*3+k),1.4)}

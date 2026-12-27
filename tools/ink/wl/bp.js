@@ -5,8 +5,8 @@ function bpSheet(){BX(BPB,-80,-60,240,130,0);for(let i=-40;i<=80;i+=2){const b=i
 function bl(pts,close=1,w=.4,c=BPW,dash){g.strokeStyle=c;g.lineWidth=w;if(dash)g.setLineDash(dash);g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();g.stroke();if(dash)g.setLineDash([])}
 function bfill(pts,c){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
 function btxt(s,x,y,z=1.5,c=BPW){txt(s,x,y,z,c)}
-function dim(x1,y1,x2,y2,lab,c=BPY,off=1.6){const a=atan2(y2-y1,x2-x1),nx=-sin(a)*off,ny=cos(a)*off;L(c,.25,x1,y1,x1+nx*1.2,y1+ny*1.2);L(c,.25,x2,y2,x2+nx*1.2,y2+ny*1.2);const ax=x1+nx,ay=y1+ny,bx=x2+nx,by=y2+ny;L(c,.3,ax,ay,bx,by);
- for(const [px,py,d] of[[ax,ay,1],[bx,by,-1]])bfill([[px,py],[px+d*cos(a)*1.2-sin(a)*.45,py+d*sin(a)*1.2+cos(a)*.45],[px+d*cos(a)*1.2+sin(a)*.45,py+d*sin(a)*1.2-cos(a)*.45]],c);if(lab)pill(lab,(ax+bx)/2+nx*1.4,(ay+by)/2+ny*1.4,c,BPB,1.4)}
+function dim(x1,y1,x2,y2,lab,c=BPY,off=1.6,tc=BPB){const a=atan2(y2-y1,x2-x1),nx=-sin(a)*off,ny=cos(a)*off;L(c,.25,x1,y1,x1+nx*1.2,y1+ny*1.2);L(c,.25,x2,y2,x2+nx*1.2,y2+ny*1.2);const ax=x1+nx,ay=y1+ny,bx=x2+nx,by=y2+ny;L(c,.3,ax,ay,bx,by);
+ for(const [px,py,d] of[[ax,ay,1],[bx,by,-1]])bfill([[px,py],[px+d*cos(a)*1.2-sin(a)*.45,py+d*sin(a)*1.2+cos(a)*.45],[px+d*cos(a)*1.2+sin(a)*.45,py+d*sin(a)*1.2-cos(a)*.45]],c);if(lab)pill(lab,(ax+bx)/2+nx*1.4,(ay+by)/2+ny*1.4,c,tc,1.4)}
 function tf(pts,x,y,s,a=0){const c=cos(a),sn=sin(a);return pts.map(([px,py])=>[x+(px*c-py*sn)*s,y+(px*sn+py*c)*s])}
 function bpFoil(x,y,s,o={}){const a=o.aoa||0,F=tf(foilPts(o),x,y,s,a);if(o.fill)bfill(F,o.fill);bl(F,1,o.w||.45,o.c||BPW);
  if(o.chord){const A=tf([[-15,0],[15,0]],x,y,s,a);bl(A,0,.3,BPY,[1,.6])}
