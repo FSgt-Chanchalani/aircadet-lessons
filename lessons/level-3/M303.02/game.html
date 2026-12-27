@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M303.02 Review Game: Participate in a Mentoring Relationship</title>
-<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.02, participate in a mentoring relationship. The squadron drill hall: each squad builds a mentoring partnership; every right answer brings mentor and mentee closer and ticks the next point on the rolling whiteboard; a wrong answer and the squad hesitates.">
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.02, participate in a mentoring relationship. The sailing voyage: every right answer reaches the next buoy.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet coach.
-   IDEA: the lesson's drill hall. Each squad builds a mentoring partnership: every right answer brings mentor and mentee closer and ticks the next point on the rolling whiteboard.
-   PICTURE: each squad's view of the drill hall with high windows and pennants, the rolling whiteboard, the squad leader talking, eight cadets lining up, a card of ticks. A wrong answer and the squad hesitates.
-   COLOUR and TYPE: drill hall cream and wood, uniform blue, marker blue, red and green. Barlow Condensed for labels, Barlow for questions.
-   LAYOUT: question and answers on the left, the squads on the right; on a phone they sit between them. */
+/* VOICE: a friendly senior cadet coaching peers.
+   IDEA: the game: each team sails its own voyage, one buoy per right answer, on the same sailing voyage: the mentor at the helm and the cadet at the sail share one boat, leaving the harbour and sailing past islands for knowledge and confidence, treasure for both, a knot of trust, a climb to the crow's nest, signal flags both ways, a storm weathered by example, a calm reflection, a sunset of thanks and a campfire talk on the beach.
+   PICTURE: an inked sea with waves and clouds, a red sailboat with two inked cartoon cadets, a lighthouse and harbour, islands with palms, treasure chests, flags and a campfire.
+   COLOUR and TYPE: sea blue, sky blue, sail white and gold, hull red, sand. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the voyage right; on a phone it is on top. Full text for every slide is in the presenter notes. */
 :root{--bg:#e8e2d4;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
 *{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
@@ -68,10 +68,10 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
 <form id="menu" class="full"><div class="box">
  <p class="lab">EO M303.02 · Review game</p>
  <h1>Participate in a Mentoring Relationship</h1>
- <p>Your squad builds a mentoring partnership. A right answer <b>brings mentor and mentee closer</b>; a wrong one and the squad hesitates. Get all eight. Stuck? Pass to the other squad.</p>
+ <p>Your team sails its own mentoring voyage. A right answer <b>reaches the next buoy</b>; a wrong one blows you off course. Reach all eight. Stuck? Pass to the other team.</p>
  <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
  <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
- <button class="go" id="start" type="submit">Fall in</button>
+ <button class="go" id="start" type="submit">Cast off</button>
  <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
  <small>Powered by FSgt Chanchalani</small>
 </div></form>
@@ -81,7 +81,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
  <div id="opts"></div><div id="task"></div>
 </main>
 <div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
-<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New squad</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New voyage</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
 <script src="../../../assets/teamgame.js"></script>
 <script>
 {
@@ -114,7 +114,7 @@ sections[1].rounds=[{type:'match',make:()=>({q:'Who does what in the partnership
 sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Both people learn from mentoring',true],['Only the mentor gives feedback',false],['Failure can be a learning opportunity',true],['The mentoring match is built on trust',true],['A mentor never needs to prepare',false],['Trying new things takes courage',true],['A year 1 mentors a year 3',false]],secs:25,why:'The mentoring relationship.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' buoys',scoreName:'Buoys',teamNames:["Red squad", "Blue squad"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
@@ -195,14 +195,100 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const CK=["PURPOSE", "BENEFITS", "THE MATCH", "OPEN", "FEEDBACK", "EXAMPLE", "ACTIVITIES", "THANKS"];const BOARD="MENTORING";
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
 
-function bay(PN,bad,done,age){/* the team's squad in the drill hall: each right answer brings one more cadet into the line */const n=floor(PN+.001);hall('day');
- wb(()=>{btxt(BOARD,24,-10,3,MK[0]);for(let i=0;i<8;i++){const x=10.4+i*3.6,y=-2;BX(null,x-1.3,y-1.3,2.6,2.6,.25);if(i<n)tickB(x,y)}},14,40);lead(4,.72,{mouth:bad?'o':done?'grin':'talk',R:[9,-24]});
- for(let i=0;i<8;i++){const on=i<n,x=12+i*4.4;al(on?1:.25,()=>cad(x,46,.52,{mouth:on?(done?'grin':'smile'):'flat',look:[0,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1,ph:i}))}
- if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',30+k*3,26-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,20+sin(W.T*3+k),1.4)}
+/* ===== a sailing voyage: mentor and cadet in one boat ===== */
+const SW=44,SEA=32;
+const RS=['why','what','purpose','benefit','match','open','fb','storm','act','thanks','talk'];
+const rx=id=>RS.indexOf(id)*SW;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.15)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+let CURID='title';
+const ORDERS=['title','why','what','purpose','benefit','match','open','fb','storm','act','thanks','q1','talk','end'];
+function stOf(id){const a=ORDERS.indexOf(CURID),b=ORDERS.indexOf(id);if(a>b||['end','title'].includes(CURID))return 9;if(a<b)return 0;return W.ST}
+const wave=(x,amp=.6)=>SEA+sin(x*.3+T*1.6)*amp;
+function boat(x,o={}){const storm=o.storm,y=wave(x,storm?1.6:.6),tilt=storm?sin(T*2)*.12:sin(T*1.2)*.03;g.save();g.translate(x,y);g.rotate(tilt);
+ L('#6a4a2a',.7,0,-1,0,-22);P(o.sail||'#fff',[[.6,-21],[.6,-3],[10,-3]],.3);P('#ffcf24',[[-.6,-20],[-.6,-6],[-7,-6]],.3);if(o.nest){BX('#8a6238',-1.6,-22,3.2,1.6,.25)}
+ cad(-6,4,.3,kc(o.mm||'smile',[1,0],3,{c:'#1d3f7a'}));cad(5,4,.28,kc(o.cm||'smile',[-1,0],2,{c:'#2f8a3a'}));if(o.climb){cad(0,-15,.24,kc('grin',[0,-1],2,{c:'#2f8a3a'}))}
+ P('#b0443a',[[-11,-1],[11,-1],[8,3.4],[-8,3.4]],.35);BX('#fff',-11,-1,22,.8,.2);txt('MENTOR',-5,1.8,.7,'#fff');g.restore()}
+function seaBG(storm){BX(lg(0,-50,0,SEA,storm?'#5a6a7a':'#7fc4f0',storm?'#9aa4aa':'#e8f4fb'),-80,-80,RS.length*SW+160,SEA+80,0);
+ for(let k=0;k<RS.length*2;k++){const x=((k*37+T*1.4)%(RS.length*SW+80))-40,y=-10+(k%4)*4;O('#fff',x,y,2.4,0);O('#fff',x+3,y-.8,2,0)}
+ P('#2a6fb0',[...Array.from({length:RS.length*10+20},(_,i)=>{const x=-60+i*5;return [x,wave(x)+1.4]}),[RS.length*SW+80,SEA+60],[-60,SEA+60]],0);BX(lg(0,SEA,0,SEA+40,'#2a6fb0','#0d3a6a'),-80,SEA+2,RS.length*SW+160,60,0);
+ for(let k=0;k<RS.length*6;k++){const x=-40+k*8;L('rgba(255,255,255,.5)',.25,x,wave(x)+3+(k%3)*3,x+3,wave(x)+3+(k%3)*3)}}
+function island(x,w,h,c='#e9d6a8'){P(c,[[x-w/2,SEA+.6],[x-w/3,SEA-h*.6],[x,SEA-h],[x+w/3,SEA-h*.7],[x+w/2,SEA+.6]],.35);P('#8cc46a',[[x-w/3,SEA-h*.6],[x,SEA-h],[x+w/3,SEA-h*.7],[x+w/4,SEA-h*.4],[x-w/4,SEA-h*.4]],.2)}
+function palm(x,y){L('#8a6238',.8,x,y,x+1,y-8);for(let k=0;k<5;k++){const a=-PI/2+(k-2)*.6;L('#3f8a4a',.8,x+1,y-8,x+1+cos(a)*4,y-8+sin(a)*3+2)}}
+function scene(){const stormy=CURID==='storm';seaBG(stormy);
+ /* harbour and lighthouse */BX('#9aa4aa',-40,SEA-4,36,4,.35);for(let k=0;k<4;k++)L('#6a4a2a',.6,-36+k*9,SEA,-36+k*9,SEA+4);BX('#fff',-28,SEA-18,5,14,.35);for(let k=0;k<3;k++)BX('#d42a20',-28,SEA-16+k*4.6,5,1.8,0);BX('#ffcf24',-27,SEA-21,3,3,.3);
+ /* islands along the way */island(rx('purpose')+30,18,8);island(rx('open')+30,22,12);palm(rx('open')+28,SEA-10);island(rx('talk')+24,36,8);palm(rx('talk')+40,SEA-4);
+ const s=stOf(CURID),ci=RS.indexOf(CURID),bx=ci>=0?rx(CURID)+16:(CURID==='end'?-12:CURID==='q1'?rx('thanks')+16:0);
+ const o={};
+ if(CURID==='purpose'){o.cm='grin'}if(CURID==='open'){o.climb=1;o.nest=1}if(CURID==='storm'){o.storm=1;o.mm='talk'}if(CURID==='fb')o.mm=s>=2?'smile':'talk',o.cm=s>=2?'talk':'smile';if(CURID==='thanks'){o.mm='grin';o.cm='grin'}
+ if(CURID!=='talk')boat(bx,o);
+ const X=rx(CURID);
+ if(CURID==='why'){lab('LEADERSHIP',X+12,6,'#1d3f7a');lab('COMMUNICATION',X+30,10,'#2f8a3a');lab('FEEDBACK',X+16,14,'#e2a83a')}
+ if(CURID==='what'){lab('MENTOR: THE GUIDE',X+8,8,'#b0443a');lab('MENTEE',X+28,12,'#2f8a3a')}
+ if(CURID==='purpose'){lab('KNOWLEDGE',X+8,8,'#1f6fb5');lab('CONFIDENCE',X+28,8,'#2f8a3a');O('#fff',X+16,SEA-12,1.6,.3);L('#d42a20',.3,X+16,SEA-12,X+16,SEA-13.4)}
+ if(CURID==='benefit'){[['THE CADET','#2f8a3a',X+8],['THE MENTOR','#b0443a',X+32]].forEach(([t,c,x],i)=>{if(s>i){BX('#8a6238',x-3,4,6,4,.3);BX('#ffcf24',x-3,3,6,1.4,.25);star(x,1,.8);lab(t,x,11,c)}})}
+ if(CURID==='match'){g.strokeStyle='#c9a46a';g.lineWidth=.5;g.beginPath();g.moveTo(X+10,SEA-6);g.bezierCurveTo(X+14,SEA-12,X+18,SEA-2,X+22,SEA-8);g.stroke();O('#c9a46a',X+16,SEA-7,1,.25);lab('BUILT ON TRUST',X+22,6,'#1d3f7a')}
+ if(CURID==='open'){lab('TRY NEW THINGS',X+10,4,'#2f8a3a');lab('COURAGE',X+30,8,'#d42a20')}
+ if(CURID==='fb'){if(s>=1){BX('#d42a20',X+4,6,4,3,.25);P('#d42a20',[[X+9,10],[X+20,10],[X+20,9],[X+22,10.5],[X+20,12],[X+20,11],[X+9,11]],0);lab('MENTOR TO CADET',X+16,4,'#b0443a',.95)}if(s>=2){BX('#1f6fb5',X+32,14,4,3,.25);P('#1f6fb5',[[X+31,18],[X+20,18],[X+20,17],[X+18,18.5],[X+20,20],[X+20,19],[X+31,19]],0);lab('CADET TO MENTOR',X+26,23,'#2f8a3a',.95)}}
+ if(CURID==='storm'){for(let k=0;k<6;k++){const q=(T*1.2+k/6)%1;L('rgba(200,220,240,.6)',.2,X+k*8+q*3,-6+q*30,X+k*8+q*3-1,-4+q*30)}if(s>=1)lab('THE MENTOR SETS AN EXAMPLE',X+20,4,'#1d3f7a',.95);if(s>=2)lab('FAIL FORWARD',X+20,8.6,'#2f8a3a')}
+ if(CURID==='act'){for(let k=0;k<3;k++)L('rgba(255,255,255,.6)',.3,X+4+k*4,SEA+4+k*2,X+30-k*4,SEA+4+k*2);BX('#fff',X+30,8,8,10,.3);for(let k=0;k<4;k++)L('#9cc8ea',.2,X+31,10+k*2,X+37,10+k*2);lab('REFLECTION',X+10,6,'#1f6fb5');lab('SELF-ASSESSMENT',X+32,22,'#2f8a3a',.95)}
+ if(CURID==='thanks'){O('#ffcf24',X+34,SEA-2,5,0);for(let k=0;k<3;k++)star(X+12+k*6,6+sin(T*3+k),.8);lab('EFFORT, TIME, ACCOMPLISHMENTS',X+20,12,'#e2733a',.9)}
+ if(CURID==='talk'){const cx=X+24;for(let k=0;k<3;k++)L('#6a4a2a',.8,cx-2+k*2,SEA-9,cx+2-k*2,SEA-10.4);const f=sin(T*8)*.4;P('#ff6a2a',[[cx-2,SEA-9.6],[cx,SEA-15+f],[cx+2,SEA-9.6]],.25);for(let k=0;k<4;k++){cad(cx+[-10,-5,5,10][k],SEA-8.2,.28,kc(k===floor(T/3)%4?'talk':'smile',[k<2?1:-1,0],k,{c:k===0?'#1d3f7a':'#2f8a3a'}))}lab('TALK IT OVER',cx,2,'#1d3f7a')}
+ if(CURID==='end'){for(let k=0;k<4;k++)star(-20+k*8,0+sin(T*3+k),.9)}}
+
+const CK=["PURPOSE", "BENEFITS", "THE MATCH", "OPEN", "FEEDBACK", "EXAMPLE", "ACTIVITIES", "THANKS"];const BOARD="MENTORING";
+function bay(PN,bad,done,age){/* each team sails its own voyage: every right answer reaches the next buoy */const n=floor(PN+.001);
+ BX(lg(0,-40,0,SEA,'#7fc4f0','#e8f4fb'),-60,-40,140,80,0);BX('#2a6fb0',-60,SEA+1,140,30,0);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ for(let i=0;i<8;i++){const x=12+i*4.4;O(i<n?'#2fa24f':'#ffcf24',x,SEA+5,.8,.25);L('#5f6873',.3,x,SEA+5,x,SEA+3.4)}island(48,12,8);
+ const bx=n?12+(n-1)*4.4:6;g.save();g.translate(bx,SEA);g.scale(.62,.62);g.translate(-bx,-SEA);boat(bx,{storm:bad,mm:done?'grin':'smile',cm:done?'grin':'smile'});g.restore();
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',22+k*3,16-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(12+k*9,6+sin(T*3+k),1.6)}
 function bgHall(){}
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);hall('day');g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);BX('#7fc4f0',-60,-40,140,100,0);g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
  const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
   let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
   const n=G.teams.length,rh=ah/n;
@@ -213,10 +299,10 @@ function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T
    /* the checklist on the team's kneeboard */const kx=x0+cw+Wd*.02,kw=Wd*.32,ky=y0+Hd*.16,kh=Hd*.8;g.fillStyle='#f5f1e6';g.beginPath();g.roundRect(kx,ky,kw,kh,6);g.fill();g.fillStyle='#8d97a3';g.fillRect(kx+kw/2-14,ky-5,28,9);
    const lh=kh/(N+.6),fs2=max(9,min(15,lh*.52));g.font=`700 ${fs2}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
    for(let k=0;k<N;k++){const yy=ky+lh*(k+.8),on=k<floor(Pp+.001);g.strokeStyle=on?GRN2:'#8a8070';g.lineWidth=1.6;g.beginPath();g.arc(kx+12,yy,fs2*.45,0,TAU);g.stroke();if(on){g.beginPath();g.moveTo(kx+12-fs2*.25,yy);g.lineTo(kx+12-fs2*.05,yy+fs2*.22);g.lineTo(kx+12+fs2*.3,yy-fs2*.25);g.stroke()}g.fillStyle=on?'#1f6b2f':'#5a5448';g.fillText(CK[k],kx+12+fs2*.9,yy)}
-   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="NOT QUITE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
-   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="A STRONG PARTNERSHIP";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
+   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="OFF COURSE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
+   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="LAND HO";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
    g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
-   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' CADETS';
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' BUOYS';
    g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
    g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
  requestAnimationFrame(frame)}

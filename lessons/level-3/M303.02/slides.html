@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.02, participate in a mentoring relationship. The squadron drill hall: a senior cadet mentor and a junior cadet working side by side; purpose, benefits, choosing a match, being open, feedback both ways, learning from the example, mentoring activities and appreciation, then a group discussion.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron drill hall: a senior cadet mentor and a junior cadet working side by side. The rolling whiteboard holds the key words.
-   PICTURE: the inked drill hall with high windows, pennants and honour boards, inked cartoon cadets with expressive faces, speech bubbles, the rolling whiteboard.
-   COLOUR and TYPE: drill hall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the hall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet coaching peers.
+   IDEA: a sailing voyage: the mentor at the helm and the cadet at the sail share one boat, leaving the harbour and sailing past islands for knowledge and confidence, treasure for both, a knot of trust, a climb to the crow's nest, signal flags both ways, a storm weathered by example, a calm reflection, a sunset of thanks and a campfire talk on the beach.
+   PICTURE: an inked sea with waves and clouds, a red sailboat with two inked cartoon cadets, a lighthouse and harbour, islands with palms, treasure chests, flags and a campfire.
+   COLOUR and TYPE: sea blue, sky blue, sail white and gold, hull red, sand. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the voyage right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -90,7 +90,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M303.02: the squadron drill hall ================= */
+/* ================= EO M303.02: the sailing voyage ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -169,26 +169,105 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const DECK={"title": {"h": "", "l": ["TWO PEOPLE LEARNING TOGETHER"], "qc": false, "s": 0}, "why": {"h": "WHY MENTOR?", "l": ["MENTORING GROWS YOUR\u2026", "USEFUL FEEDBACK"], "qc": false, "s": 0}, "what": {"h": "MENTOR AND MENTEE", "l": ["TWO PEOPLE FOCUSED ON\u2026", "THE MENTOR IS THE EXPERIENCED\u2026"], "qc": false, "s": 0}, "purpose": {"h": "SHARE THE EXPERIENCE", "l": ["KNOWLEDGE, CONFIDENCE"], "qc": false, "s": 0}, "benefit": {"h": "BOTH GET SOMETHING", "l": ["THE CADET", "THE MENTOR"], "qc": false, "s": 2}, "match": {"h": "THE RIGHT MATCH", "l": ["IT'S BUILT ON TRUST"], "qc": false, "s": 0}, "open": {"h": "OPEN TO NEW THINGS", "l": ["TRY NEW THINGS", "IT TAKES COURAGE"], "qc": false, "s": 0}, "fb": {"h": "FEEDBACK BOTH WAYS", "l": ["MENTOR \u2192 CADET", "CADET \u2192 MENTOR"], "qc": false, "s": 2}, "storm": {"h": "LEARN FROM THE EXAMPLE", "l": ["THE MENTOR SETS AN EXAMPLE IN\u2026", "LEARN FROM FAILURES TOO. FAIL\u2026"], "qc": false, "s": 2}, "act": {"h": "MENTORING ACTIVITIES", "l": ["REFLECTION, SELF-ASSESSMENT"], "qc": false, "s": 0}, "thanks": {"h": "SHOW APPRECIATION", "l": ["APPRECIATE EACH OTHER'S\u2026"], "qc": false, "s": 0}, "q1": {"h": "", "l": ["THE BASIC BENEFIT FOR THE\u2026", "WHY BE OPEN TO NEW THINGS?TO\u2026", "SOME MENTORING\u2026"], "qc": true, "s": 0}, "talk": {"h": "TALK IT OVER", "l": ["WHAT ARE SELF-REFLECTION AND\u2026", "WHY KEEP A JOURNAL?", "WHAT DOES A MENTORING SESSION\u2026"], "qc": false, "s": 0}, "end": {"h": "", "l": ["A MENTOR SHARES EXPERIENCE\u2026", "FORMAL AND INFORMAL MENTORING\u2026", "MENTORING BUILDS TRUST."], "qc": false, "s": 0}};
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Participate in a Mentoring Relationship", "k": "EO M303.02 \u00b7 30 min", "t": "Participate in a Mentoring Relationship EO M303.02 \u00b7 30 min TWO PEOPLE LEARNING\u2026", "l": ["TWO PEOPLE LEARNING\u2026"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Why mentor?", "k": "Why it matters", "t": "Why mentor? Why it matters MENTORING GROWS YOUR\u2026 USEFUL FEEDBACK", "l": ["MENTORING GROWS YOUR\u2026", "USEFUL FEEDBACK"], "qc": false, "s": 0, "i": 1}, "what": {"h": "Mentor and mentee", "k": "Part 1 \u00b7 The mentoring relationship", "t": "Mentor and mentee Part 1 \u00b7 The mentoring relationship TWO PEOPLE FOCUSED ON\u2026 THE MENTOR IS THE\u2026", "l": ["TWO PEOPLE FOCUSED ON\u2026", "THE MENTOR IS THE\u2026"], "qc": false, "s": 0, "i": 2}, "purpose": {"h": "Share the experience", "k": "Part 1 \u00b7 Purpose", "t": "Share the experience Part 1 \u00b7 Purpose KNOWLEDGE, CONFIDENCE", "l": ["KNOWLEDGE, CONFIDENCE"], "qc": false, "s": 0, "i": 3}, "benefit": {"h": "Both get something", "k": "Part 1 \u00b7 Benefits", "t": "Both get something Part 1 \u00b7 Benefits THE CADET THE MENTOR", "l": ["THE CADET", "THE MENTOR"], "qc": false, "s": 2, "i": 4}, "match": {"h": "The right match", "k": "Part 1 \u00b7 The match", "t": "The right match Part 1 \u00b7 The match IT'S BUILT ON TRUST", "l": ["IT'S BUILT ON TRUST"], "qc": false, "s": 0, "i": 5}, "open": {"h": "Open to new things", "k": "Part 1 \u00b7 Open to new things", "t": "Open to new things Part 1 \u00b7 Open to new things TRY NEW THINGS IT TAKES COURAGE", "l": ["TRY NEW THINGS", "IT TAKES COURAGE"], "qc": false, "s": 0, "i": 6}, "fb": {"h": "Feedback both ways", "k": "Part 1 \u00b7 Feedback both ways", "t": "Feedback both ways Part 1 \u00b7 Feedback both ways MENTOR \u2192 CADET CADET \u2192 MENTOR", "l": ["MENTOR \u2192 CADET", "CADET \u2192 MENTOR"], "qc": false, "s": 2, "i": 7}, "storm": {"h": "Learn from the example", "k": "Part 1 \u00b7 Learn from the example", "t": "Learn from the example Part 1 \u00b7 Learn from the example THE MENTOR SETS AN\u2026 LEARN FROM FAILURES TOO.\u2026", "l": ["THE MENTOR SETS AN\u2026", "LEARN FROM FAILURES TOO.\u2026"], "qc": false, "s": 2, "i": 8}, "act": {"h": "Mentoring activities", "k": "Part 1 \u00b7 Mentoring activities", "t": "Mentoring activities Part 1 \u00b7 Mentoring activities REFLECTION\u2026", "l": ["REFLECTION\u2026"], "qc": false, "s": 0, "i": 9}, "thanks": {"h": "Show appreciation", "k": "Part 1 \u00b7 Appreciation", "t": "Show appreciation Part 1 \u00b7 Appreciation APPRECIATE EACH OTHER'S\u2026", "l": ["APPRECIATE EACH OTHER'S\u2026"], "qc": false, "s": 0, "i": 10}, "q1": {"h": "", "k": "Check", "t": " Check INDEPENDENT COURAGE SOME MENTORING\u2026", "l": ["INDEPENDENT", "COURAGE", "SOME MENTORING\u2026"], "qc": true, "s": 0, "i": 11}, "talk": {"h": "Talk it over", "k": "Part 2 \u00b7 Group discussion", "t": "Talk it over Part 2 \u00b7 Group discussion WHAT ARE SELF-REFLECTION\u2026 WHY KEEP A JOURNAL? WHAT DOES A MENTORING\u2026", "l": ["WHAT ARE SELF-REFLECTION\u2026", "WHY KEEP A JOURNAL?", "WHAT DOES A MENTORING\u2026"], "qc": false, "s": 0, "i": 12}, "end": {"h": "", "k": "", "t": "  SHARES EXPERIENCE FORMAL AND INFORMAL\u2026 TRUST", "l": ["SHARES EXPERIENCE", "FORMAL AND INFORMAL\u2026", "TRUST"], "qc": false, "s": 0, "i": 13}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const LIFE={mood:'day'};
-function pair(xm=14,xc=24,o={}){cad(xm,40.4,.82,{look:[1,0],mouth:o.mm||'talk',R:o.R||[7,-20],ph:1,skin:CSK[1],hair:CHR[2],pl4:true});cad(xc,40.4,.68,{look:[-1,0],mouth:o.cm||'smile',L:o.L,ph:2,skin:CSK[3],hair:CHR[0],long:true})}
-const S={
- title:{d(){hall('day');pair(18,28,{R:[3,-12],mm:'smile'});pill('MENTOR',18,-9,'#1f6fb5');pill('MENTEE',28,-9,'#1f8a3a');crew([40,46],.6,{look:[-1,0]})}},
- what:{d(){const st=W.ST;hall('day');pair(16,28);if(st>=1)pill('SHARES EXPERIENCE',16,-9,'#1f6fb5');if(st>=2)pill('LEARNS AND GROWS',30,-3,'#1f8a3a')}},
- fb:{d(){hall('day');const k=floor(W.T/2.5)%2;pair(16,28,{R:[4,-14],mm:k?'smile':'talk',cm:k?'talk':'smile'});bubble(k?'THAT HELPED ME':'TRY IT THIS WAY',k?28:16,10,2)}},
- talk:{d(){hall('eve');[8,16,24,32,40].forEach((x,i)=>cad(x,40.4,.62,{mouth:floor(W.T/2)%5===i?'talk':'smile',look:[i<2?1:-1,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===0,ph:i}))}}
-};
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== a sailing voyage: mentor and cadet in one boat ===== */
+const SW=44,SEA=32;
+const RS=['why','what','purpose','benefit','match','open','fb','storm','act','thanks','talk'];
+const rx=id=>RS.indexOf(id)*SW;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.15)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+let CURID='title';
+const ORDERS=['title','why','what','purpose','benefit','match','open','fb','storm','act','thanks','q1','talk','end'];
+function stOf(id){const a=ORDERS.indexOf(CURID),b=ORDERS.indexOf(id);if(a>b||['end','title'].includes(CURID))return 9;if(a<b)return 0;return W.ST}
+const wave=(x,amp=.6)=>SEA+sin(x*.3+T*1.6)*amp;
+function boat(x,o={}){const storm=o.storm,y=wave(x,storm?1.6:.6),tilt=storm?sin(T*2)*.12:sin(T*1.2)*.03;g.save();g.translate(x,y);g.rotate(tilt);
+ L('#6a4a2a',.7,0,-1,0,-22);P(o.sail||'#fff',[[.6,-21],[.6,-3],[10,-3]],.3);P('#ffcf24',[[-.6,-20],[-.6,-6],[-7,-6]],.3);if(o.nest){BX('#8a6238',-1.6,-22,3.2,1.6,.25)}
+ cad(-6,4,.3,kc(o.mm||'smile',[1,0],3,{c:'#1d3f7a'}));cad(5,4,.28,kc(o.cm||'smile',[-1,0],2,{c:'#2f8a3a'}));if(o.climb){cad(0,-15,.24,kc('grin',[0,-1],2,{c:'#2f8a3a'}))}
+ P('#b0443a',[[-11,-1],[11,-1],[8,3.4],[-8,3.4]],.35);BX('#fff',-11,-1,22,.8,.2);txt('MENTOR',-5,1.8,.7,'#fff');g.restore()}
+function seaBG(storm){BX(lg(0,-50,0,SEA,storm?'#5a6a7a':'#7fc4f0',storm?'#9aa4aa':'#e8f4fb'),-80,-80,RS.length*SW+160,SEA+80,0);
+ for(let k=0;k<RS.length*2;k++){const x=((k*37+T*1.4)%(RS.length*SW+80))-40,y=-10+(k%4)*4;O('#fff',x,y,2.4,0);O('#fff',x+3,y-.8,2,0)}
+ P('#2a6fb0',[...Array.from({length:RS.length*10+20},(_,i)=>{const x=-60+i*5;return [x,wave(x)+1.4]}),[RS.length*SW+80,SEA+60],[-60,SEA+60]],0);BX(lg(0,SEA,0,SEA+40,'#2a6fb0','#0d3a6a'),-80,SEA+2,RS.length*SW+160,60,0);
+ for(let k=0;k<RS.length*6;k++){const x=-40+k*8;L('rgba(255,255,255,.5)',.25,x,wave(x)+3+(k%3)*3,x+3,wave(x)+3+(k%3)*3)}}
+function island(x,w,h,c='#e9d6a8'){P(c,[[x-w/2,SEA+.6],[x-w/3,SEA-h*.6],[x,SEA-h],[x+w/3,SEA-h*.7],[x+w/2,SEA+.6]],.35);P('#8cc46a',[[x-w/3,SEA-h*.6],[x,SEA-h],[x+w/3,SEA-h*.7],[x+w/4,SEA-h*.4],[x-w/4,SEA-h*.4]],.2)}
+function palm(x,y){L('#8a6238',.8,x,y,x+1,y-8);for(let k=0;k<5;k++){const a=-PI/2+(k-2)*.6;L('#3f8a4a',.8,x+1,y-8,x+1+cos(a)*4,y-8+sin(a)*3+2)}}
+function scene(){const stormy=CURID==='storm';seaBG(stormy);
+ /* harbour and lighthouse */BX('#9aa4aa',-40,SEA-4,36,4,.35);for(let k=0;k<4;k++)L('#6a4a2a',.6,-36+k*9,SEA,-36+k*9,SEA+4);BX('#fff',-28,SEA-18,5,14,.35);for(let k=0;k<3;k++)BX('#d42a20',-28,SEA-16+k*4.6,5,1.8,0);BX('#ffcf24',-27,SEA-21,3,3,.3);
+ /* islands along the way */island(rx('purpose')+30,18,8);island(rx('open')+30,22,12);palm(rx('open')+28,SEA-10);island(rx('talk')+24,36,8);palm(rx('talk')+40,SEA-4);
+ const s=stOf(CURID),ci=RS.indexOf(CURID),bx=ci>=0?rx(CURID)+16:(CURID==='end'?-12:CURID==='q1'?rx('thanks')+16:0);
+ const o={};
+ if(CURID==='purpose'){o.cm='grin'}if(CURID==='open'){o.climb=1;o.nest=1}if(CURID==='storm'){o.storm=1;o.mm='talk'}if(CURID==='fb')o.mm=s>=2?'smile':'talk',o.cm=s>=2?'talk':'smile';if(CURID==='thanks'){o.mm='grin';o.cm='grin'}
+ if(CURID!=='talk')boat(bx,o);
+ const X=rx(CURID);
+ if(CURID==='why'){lab('LEADERSHIP',X+12,6,'#1d3f7a');lab('COMMUNICATION',X+30,10,'#2f8a3a');lab('FEEDBACK',X+16,14,'#e2a83a')}
+ if(CURID==='what'){lab('MENTOR: THE GUIDE',X+8,8,'#b0443a');lab('MENTEE',X+28,12,'#2f8a3a')}
+ if(CURID==='purpose'){lab('KNOWLEDGE',X+8,8,'#1f6fb5');lab('CONFIDENCE',X+28,8,'#2f8a3a');O('#fff',X+16,SEA-12,1.6,.3);L('#d42a20',.3,X+16,SEA-12,X+16,SEA-13.4)}
+ if(CURID==='benefit'){[['THE CADET','#2f8a3a',X+8],['THE MENTOR','#b0443a',X+32]].forEach(([t,c,x],i)=>{if(s>i){BX('#8a6238',x-3,4,6,4,.3);BX('#ffcf24',x-3,3,6,1.4,.25);star(x,1,.8);lab(t,x,11,c)}})}
+ if(CURID==='match'){g.strokeStyle='#c9a46a';g.lineWidth=.5;g.beginPath();g.moveTo(X+10,SEA-6);g.bezierCurveTo(X+14,SEA-12,X+18,SEA-2,X+22,SEA-8);g.stroke();O('#c9a46a',X+16,SEA-7,1,.25);lab('BUILT ON TRUST',X+22,6,'#1d3f7a')}
+ if(CURID==='open'){lab('TRY NEW THINGS',X+10,4,'#2f8a3a');lab('COURAGE',X+30,8,'#d42a20')}
+ if(CURID==='fb'){if(s>=1){BX('#d42a20',X+4,6,4,3,.25);P('#d42a20',[[X+9,10],[X+20,10],[X+20,9],[X+22,10.5],[X+20,12],[X+20,11],[X+9,11]],0);lab('MENTOR TO CADET',X+16,4,'#b0443a',.95)}if(s>=2){BX('#1f6fb5',X+32,14,4,3,.25);P('#1f6fb5',[[X+31,18],[X+20,18],[X+20,17],[X+18,18.5],[X+20,20],[X+20,19],[X+31,19]],0);lab('CADET TO MENTOR',X+26,23,'#2f8a3a',.95)}}
+ if(CURID==='storm'){for(let k=0;k<6;k++){const q=(T*1.2+k/6)%1;L('rgba(200,220,240,.6)',.2,X+k*8+q*3,-6+q*30,X+k*8+q*3-1,-4+q*30)}if(s>=1)lab('THE MENTOR SETS AN EXAMPLE',X+20,4,'#1d3f7a',.95);if(s>=2)lab('FAIL FORWARD',X+20,8.6,'#2f8a3a')}
+ if(CURID==='act'){for(let k=0;k<3;k++)L('rgba(255,255,255,.6)',.3,X+4+k*4,SEA+4+k*2,X+30-k*4,SEA+4+k*2);BX('#fff',X+30,8,8,10,.3);for(let k=0;k<4;k++)L('#9cc8ea',.2,X+31,10+k*2,X+37,10+k*2);lab('REFLECTION',X+10,6,'#1f6fb5');lab('SELF-ASSESSMENT',X+32,22,'#2f8a3a',.95)}
+ if(CURID==='thanks'){O('#ffcf24',X+34,SEA-2,5,0);for(let k=0;k<3;k++)star(X+12+k*6,6+sin(T*3+k),.8);lab('EFFORT, TIME, ACCOMPLISHMENTS',X+20,12,'#e2733a',.9)}
+ if(CURID==='talk'){const cx=X+24;for(let k=0;k<3;k++)L('#6a4a2a',.8,cx-2+k*2,SEA-9,cx+2-k*2,SEA-10.4);const f=sin(T*8)*.4;P('#ff6a2a',[[cx-2,SEA-9.6],[cx,SEA-15+f],[cx+2,SEA-9.6]],.25);for(let k=0;k<4;k++){cad(cx+[-10,-5,5,10][k],SEA-8.2,.28,kc(k===floor(T/3)%4?'talk':'smile',[k<2?1:-1,0],k,{c:k===0?'#1d3f7a':'#2f8a3a'}))}lab('TALK IT OVER',cx,2,'#1d3f7a')}
+ if(CURID==='end'){for(let k=0;k<4;k++)star(-20+k*8,0+sin(T*3+k),.9)}}
+const VIEWS={x:()=>{seaBG(0);return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};if(RS.includes(id))FIT[id]=fitR([rx(id)+1,-2,rx(id)+SW-1,SEA+8])});
+FIT.title=fitR([-44,-14,60,SEA+10]);FIT.q1=fitR([rx('what'),-10,rx('thanks')+SW,SEA+10]);FIT.end=fitR([-44,-14,40,SEA+10]);
+const MOOD={};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
-
-const FIT={};const MOOD={end:'evening'};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
