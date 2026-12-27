@@ -173,7 +173,7 @@ const DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'
 function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
  BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
  /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9,-20,2.2,.4);L(K,.3,-9,-20,-9+cos(W.T*.1)*1.5,-20+sin(W.T*.1)*1.5);L(K,.4,-9,-20,-9,-21.5);
+ /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
  if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
  /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
  if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
