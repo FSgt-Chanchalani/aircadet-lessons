@@ -7,167 +7,170 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M103.02, map a personal goal for the training year. A hiker's trail journal: what a goal is, short- and long-term goals, the five SMART letters, an example and the goal mapping activity, with an elevation profile as the slide navigation.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a cadet instructor, one short line per stop.
-   IDEA: the lesson is a hiker's field journal on the way to a summit; every slide is a waypoint on the trail, shown on an elevation profile across the top.
-   PICTURE: ink sketches with watercolour washes come alive on the journal page: a lens brings a vague goal into focus, tally marks fill, a giant peak is crossed out for a hill you can climb.
-   COLOUR and TYPE: cream paper, contour lines, forest-ink text; each SMART letter is a coloured stamp. Barlow Condensed headings, Georgia for the handwritten-style notes.
-   LAYOUT: notes on the left page, sketch on the right page; on a phone the sketch sits above the notes. */
-:root{--paper:#f6f0e1;--ink:#24352b;--pen:#3c5a7a;--S:#c8452c;--M:#d9822b;--A:#3c8a4e;--R:#2c6fb3;--T:#7a4fb3}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 19px/1.45 Georgia,"Times New Roman",serif;user-select:none;-webkit-user-select:none;touch-action:none}
+/* VOICE: a friendly senior cadet: real cadet life, short and clear.
+   IDEA: the squadron classroom: what a goal is, short-term steps toward a long-term goal, SMART on the whiteboard, then each cadet maps a goal for the year.
+   PICTURE: the inked classroom with a whiteboard, desks and a clock, inked cartoon cadets, a goal ladder drawn in marker that fills step by step.
+   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.notes{position:absolute;left:6vw;top:24vh;width:min(38vw,600px)}
-.notes>*{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .4s}
-.slide.on .notes>*{opacity:1;transform:none;transition:opacity .6s,transform .7s}
-.slide.on .notes>:nth-child(2){transition-delay:.15s}.slide.on .notes>:nth-child(3){transition-delay:.35s}.slide.on .notes>:nth-child(4){transition-delay:.55s}
-.eb{margin:0 0 .5em;font:700 14px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a7a5a}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance;color:var(--ink)}
-h2{font-size:clamp(40px,min(5vw,9vh),78px)}
-.notes p{margin:.3em 0;font-size:clamp(18px,min(2vw,3.6vh),30px);text-wrap:pretty}
-.notes p.s{font-size:clamp(15px,min(1.4vw,2.6vh),21px);font-style:italic;color:#5a6a5e}
-.hl{background:linear-gradient(transparent 58%,rgba(255,206,84,.6) 58%);padding:0 .1em}
-.L{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;color:#fff;font:700 .82em/1 Barlow,sans-serif;vertical-align:.08em;margin-right:.08em;transform:rotate(-6deg)}
-.LS{background:var(--S)}.LM{background:var(--M)}.LA{background:var(--A)}.LR{background:var(--R)}.LT{background:var(--T)}
-/* title and end */
-.cover{position:absolute;left:6vw;top:26vh;width:min(46vw,760px)}
-.cover p.eb{font:700 14px/1.3 Barlow,sans-serif;font-style:normal}.nw{white-space:nowrap}.cover h1{font-size:clamp(56px,min(8.4vw,15vh),140px)}.cover p{font-size:clamp(18px,min(2vw,3.6vh),30px);margin:.2em 0;font-style:italic}
-.cover>*{opacity:0;transform:translateY(16px);transition:opacity .3s,transform .4s}.slide.on .cover>*{opacity:1;transform:none;transition:opacity .8s .3s,transform .9s .3s}
-/* quick check: taped field notes that unfold */
-.notes.wide{width:min(46vw,760px);top:21vh}
-.tape{position:relative;background:#fffdf6;border:1px solid #e4d9bd;border-radius:3px;padding:12px 18px;margin:0 0 12px;box-shadow:0 6px 14px rgba(60,50,20,.12);transform:rotate(-.6deg)}
-.tape:nth-child(odd){transform:rotate(.5deg)}
-.tape::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:18px;margin-left:-35px;background:rgba(220,200,140,.55);transform:rotate(-3deg)}
-.tape .q{display:block;font:700 clamp(19px,min(2.2vw,3.9vh),32px)/1.15 "Barlow Condensed",sans-serif}
-.tape .a{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s,opacity .5s;font-size:clamp(16px,min(1.7vw,3vh),24px);color:var(--pen);font-style:italic}
-.tape .a>span{overflow:hidden}.tape .a.in{grid-template-rows:1fr;opacity:1}.tape .a i{display:block;padding-top:.25em}
-.steps p{display:none}.steps p.in{display:block;animation:pop .5s}
-@keyframes pop{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-#trail{position:fixed;left:0;right:0;top:0;height:16vh;pointer-events:none}
-#trail button{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;background:transparent;cursor:pointer;pointer-events:auto}
-#trail button:focus-visible{outline:3px solid var(--pen)}
-@media (max-aspect-ratio:105/100){
- .notes,.notes.wide,.cover{left:7vw;right:7vw;width:auto;top:auto;bottom:6vh}
- .notes.wide{bottom:4vh}.tape{padding:8px 12px;margin-bottom:8px}
- #trail{height:12vh}
-}
-@media (prefers-reduced-motion:reduce){.notes>*,.cover>*,.slide.on .notes>*,.slide.on .cover>*{transition:opacity .2s}.steps p.in{animation:none}}
-.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
-/*EMPH*/.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]),.slide .a b:not([class]){color:var(--pen);font-weight:700;font-size:1.08em}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<nav id="trail" aria-label="Waypoints"></nav>
 
-<section class="slide" data-id="title"><div class="cover"><p class="eb">EO M103.02</p><h1 class="lt">Map a Personal Goal for the Training Year</h1><p class="big"><b>Actually reach</b></p><p class="eb" style="margin-top:22px">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Map a Personal Goal for the Training Year</p><p>How to set a goal you will actually reach.</p></aside></section>
-<section class="slide" data-id="why"><div class="notes"><p class="eb">Waypoint 1 · Introduction</p><h2>Why set goals?</h2><p class="big"><b>Grow</b><br/><b>Motivated</b></p></div><aside class="say" hidden=""><p>Why set goals?</p><p>Goals help you grow and keep you motivated to finish things.</p></aside></section>
-<section class="slide" data-id="goal"><div class="notes"><p class="eb">Waypoint 2 · Goal setting</p><h2>What is a goal?</h2><p class="big">An aim that you</p></div><aside class="say" hidden=""><p>What is a goal?</p><p>An aim that you, or a group, work toward.</p></aside></section>
-<section class="slide" data-id="short"><div class="notes"><p class="eb">Waypoint 3 · Goal setting</p><h2>Short-term and long-term</h2><p class="big"><b>Short-term</b><br/><b>Long-term</b></p></div><aside class="say" hidden=""><p>Short-term and long-term</p><p>Short-term goals are quick steps on the way to a long-term goal.</p><p>Example: run 2 km in two months, on the way to 5 km by the end of the year.</p></aside></section>
-<section class="slide" data-id="spec"><div class="notes"><p class="eb">Waypoint 4 · SMART</p><h2><span class="L LS">S</span>pecific</h2><p class="big">Say exactly what you want</p></div><aside class="say" hidden=""><p>S pecific</p><p>Say exactly what you want. Not too vague.</p><p>What will you do, exactly?</p></aside></section>
-<section class="slide" data-id="meas"><div class="notes"><p class="eb">Waypoint 5 · SMART</p><h2><span class="L LM">M</span>easurable</h2><p class="big">How often</p></div><aside class="say" hidden=""><p>M easurable</p><p>How often, how long, and how will you track it?</p></aside></section>
-<section class="slide" data-id="att"><div class="notes"><p class="eb">Waypoint 6 · SMART</p><h2><span class="L LA">A</span>ttainable</h2><p class="big"><b>People</b><br/><b>Things</b></p></div><aside class="say" hidden=""><p>A ttainable</p><p>Find the people and things that can help you get there.</p></aside></section>
-<section class="slide" data-id="real"><div class="notes"><p class="eb">Waypoint 7 · SMART</p><h2><span class="L LR">R</span>ealistic</h2><p class="big">Can you really do it?</p></div><aside class="say" hidden=""><p>R ealistic</p><p>Can you really do it? If it is too big, make it smaller.</p></aside></section>
-<section class="slide" data-id="time"><div class="notes"><p class="eb">Waypoint 8 · SMART</p><h2><span class="L LT">T</span>imely</h2><p class="big"><b>Start date</b><br/><b>Finish date</b></p></div><aside class="say" hidden=""><p>T imely</p><p>Pick a start date and a finish date.</p></aside></section>
-<section class="slide" data-id="q1"><div class="notes wide"><p class="eb">Field check</p>
-<div class="tape"><span class="q">What is a goal?</span><div class="a" data-s="1"><span><i>An aim a person or group works toward.</i></span></div></div>
-<div class="tape"><span class="q">Short-term or long-term: what is the difference?</span><div class="a" data-s="2"><span><i>Short-term goals are met quickly, often on the way to a long-term goal.</i></span></div></div>
-<div class="tape"><span class="q">What does SMART stand for?</span><div class="a" data-s="3"><span><i>Specific, measurable, attainable, realistic, timely.</i></span></div></div></div><aside class="say" hidden=""><p>What is a goal?</p><p>Short-term or long-term: what is the difference?</p><p>What does SMART stand for?</p></aside></section>
-<section class="slide" data-id="example"><div class="notes"><p class="eb">Waypoint 9 · Example</p><h2>A SMART goal</h2><p class="big">“By the CO's parade in December</p></div><aside class="say" hidden=""><p>A SMART goal</p><p>“By the CO's parade in December, all my badges will be sewn on correctly.”</p><p>Each letter checks one part of it.</p></aside></section>
-<section class="slide" data-id="map"><div class="notes"><p class="eb">Waypoint 10 · Activity</p><h2>Map your goal</h2><div class="steps"><p class="big" data-only="0">As a group</p><p class="big" data-only="1">Pick one goal for yourself</p></div></div><aside class="say" hidden=""><p>Map your goal</p><p>As a group, list goals you could reach this training year.</p><p>Pick one goal for yourself.</p><p>Fill in each letter on the SMART Goal handout.</p><p>Your instructor checks it.</p><p>Keep it. Look at it all year.</p></aside></section>
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M103.02 · 30 min</p><h1 class="lt">Map a Personal Goal for the Training Year</h1><p class="big"><b>Actually reach</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Map a Personal Goal for the Training Year</p><p>How to set a goal you will actually reach.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Introduction</p><h2>Why set goals?</h2><p class="big"><b>Grow</b>, <b>Motivated</b></p></div><aside class="say" hidden=""><p>Why set goals?</p><p>Goals help you grow and keep you motivated to finish things.</p></aside></section>
+<section class="slide" data-id="goal"><div class="col"><p class="k">Goal setting</p><h2>What is a goal?</h2><p class="big">An aim you <b>work toward</b></p></div><aside class="say" hidden=""><p>What is a goal?</p><p>An aim that you, or a group, work toward.</p></aside></section>
+<section class="slide" data-id="short"><div class="col"><p class="k">Goal setting</p><h2>Short-term and long-term</h2><p class="big"><b>Short-term</b>, <b>Long-term</b></p></div><aside class="say" hidden=""><p>Short-term and long-term</p><p>Short-term goals are quick steps on the way to a long-term goal.</p><p>Example: run 2 km in two months, on the way to 5 km by the end of the year.</p></aside></section>
+<section class="slide" data-id="spec"><div class="col"><p class="k">SMART</p><h2>Specific</h2><p class="big">Say exactly what you want</p></div><aside class="say" hidden=""><p>S pecific</p><p>Say exactly what you want. Not too vague.</p><p>What will you do, exactly?</p></aside></section>
+<section class="slide" data-id="meas"><div class="col"><p class="k">SMART</p><h2>Measurable</h2><p class="big">How often</p></div><aside class="say" hidden=""><p>M easurable</p><p>How often, how long, and how will you track it?</p></aside></section>
+<section class="slide" data-id="att"><div class="col"><p class="k">SMART</p><h2>Attainable</h2><p class="big"><b>People</b>, <b>Things</b></p></div><aside class="say" hidden=""><p>A ttainable</p><p>Find the people and things that can help you get there.</p></aside></section>
+<section class="slide" data-id="real"><div class="col"><p class="k">SMART</p><h2>Realistic</h2><p class="big">Can you really do it?</p></div><aside class="say" hidden=""><p>R ealistic</p><p>Can you really do it? If it is too big, make it smaller.</p></aside></section>
+<section class="slide" data-id="time"><div class="col"><p class="k">SMART</p><h2>Timely</h2><p class="big"><b>Start date</b>, <b>Finish date</b></p></div><aside class="say" hidden=""><p>T imely</p><p>Pick a start date and a finish date.</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What is a goal?</span><div class="ans" data-s="1"><span>An aim a person or group works toward.</span></div></li>
+<li><span class="q">Short-term or long-term: what is the difference?</span><div class="ans" data-s="2"><span>Short-term goals are met quickly, often on the way to a long-term goal.</span></div></li>
+<li><span class="q">What does SMART stand for?</span><div class="ans" data-s="3"><span>Specific, measurable, attainable, realistic, timely.</span></div></li></ol></div><aside class="say" hidden=""><p>What is a goal?</p><p>Short-term or long-term: what is the difference?</p><p>What does SMART stand for?</p></aside></section>
+<section class="slide" data-id="example"><div class="col"><p class="k">Example</p><h2>A SMART goal</h2><p class="big">“By the CO's parade in December</p></div><aside class="say" hidden=""><p>A SMART goal</p><p>“By the CO's parade in December, all my badges will be sewn on correctly.”</p><p>Each letter checks one part of it.</p></aside></section>
+<section class="slide" data-id="map"><div class="col"><p class="k">Activity</p><h2>Map your goal</h2><p class="big">As a group</p><p class="big">Pick one goal for yourself</p></div><aside class="say" hidden=""><p>Map your goal</p><p>As a group, list goals you could reach this training year.</p><p>Pick one goal for yourself.</p><p>Fill in each letter on the SMART Goal handout.</p><p>Your instructor checks it.</p><p>Keep it. Look at it all year.</p></aside></section>
 <section class="slide" data-id="end"><div class="fin" data-fx="snow" data-pal="#1d2f4f,#3d6a8a,#ffc96b" data-qs="sign"><ul class="fin-sum"><li>A goal gives your year a <b>direction</b>.</li><li>Make it <b>SMART</b>: specific, measurable, attainable, realistic, timely.</li><li>Map the steps, then check your progress.</li></ul><p class="fin-close">Keep your goal map where you will see it.</p></div></section>
 
-
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
-<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,abs,min,max,floor,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;placePins()}
-const C={S:'#c8452c',M:'#d9822b',A:'#3c8a4e',R:'#2c6fb3',T:'#7a4fb3'},INK='#24352b';
-const ids=[...document.querySelectorAll('section.slide')].map(s=>s.dataset.id),N=ids.length;
-let T=0,E=0,pinU=0;
-/* ---------- the elevation profile across the top: one waypoint per slide ---------- */
-const prof=u=>.15+.75*u+.06*sin(u*13)+.04*sin(u*29+1);
-const PX=u=>w*mix(.05,.95,u),PY=u=>{const top=h*(wide?.03:.025),bot=h*(wide?.13:.1);return mix(bot,top,clamp(prof(u)))};
-const trail=document.getElementById('trail');
-ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Waypoint '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};trail.appendChild(b)});
-function placePins(){[...trail.children].forEach((b,i)=>{const u=i/(N-1);b.style.left=PX(u)+'px';b.style.top=PY(u)+'px'})}
-/* ---------- hand-drawn kit: wobbly ink lines and soft washes ---------- */
-const wob=(x,y,k=1)=>[x+sin(y*.07+x*.03)*k,y+cos(x*.06+y*.02)*k];
-function ink(pts,lw=2.4,c=INK,close=false){g.strokeStyle=c;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach((p,i)=>{const[a,b]=wob(p[0],p[1],lw*.35);i?g.lineTo(a,b):g.moveTo(a,b)});if(close)g.closePath();g.stroke()}
-function wash(pts,c,a=.35){g.fillStyle=c;g.globalAlpha*=a;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+sin(i)*2,p[1]+cos(i)*2):g.moveTo(p[0],p[1]));g.fill();g.globalAlpha/=a}
-function circ(x,y,r,c=INK,lw=2.2,fill){const p=[];for(let i=0;i<=40;i++){const a=i/40*TAU;p.push([x+cos(a)*r*(1+.02*sin(a*5)),y+sin(a)*r*(1+.02*cos(a*3))])}if(fill)wash(p,fill,.45);ink(p,lw,c)}
-function text(s,x,y,sz,c=INK,o={}){g.font=`${o.b?'700 ':''}${o.i?'italic ':''}${sz}px ${o.f||'Georgia,serif'}`;g.fillStyle=c;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillText(s,x,y)}
-function stamp(L,x,y,r,a=1){g.save();g.globalAlpha*=a;g.translate(x,y);g.rotate(-.12);circ(0,0,r,C[L],r*.1,C[L]);g.fillStyle=C[L];g.globalAlpha*=.85;g.beginPath();g.arc(0,0,r*.82,0,TAU);g.fill();g.globalAlpha/=.85;text(L,0,r*.04,r*1.1,'#fff',{b:1,f:'Barlow Condensed,sans-serif'});g.restore()}
-function tick(x,y,s,c='#3c8a4e'){ink([[x-s*.5,y],[x-s*.12,y+s*.4],[x+s*.6,y-s*.5]],s*.18,c)}
-function hiker(x,y,s,walk){const k=walk?sin(T*6):0;ink([[x,y-s*.45],[x+s*.2*k,y]],s*.08);ink([[x,y-s*.45],[x-s*.2*k,y]],s*.08);ink([[x,y-s*.45],[x,y-s*.95]],s*.09);circ(x,y-s*1.08,s*.13,INK,s*.06,'#e0ab83');
- wash([[x-s*.28,y-s*.92],[x-s*.05,y-s*.92],[x-s*.05,y-s*.5],[x-s*.28,y-s*.55]],'#b5793f',.9);ink([[x+s*.05,y-s*.8],[x+s*.32,y-s*.62],[x+s*.36,y]],s*.05,'#6b4a2a')}
-function flag(x,y,s,c='#c8452c'){ink([[x,y],[x,y-s]],s*.05);const f=[];for(let i=0;i<=6;i++)f.push([x+i/6*s*.6,y-s+sin(i-T*4)*s*.03]);for(let i=6;i>=0;i--)f.push([x+i/6*s*.6,y-s*.6+sin(i-T*4)*s*.03]);wash(f,c,.9);ink(f,s*.03,c,true)}
-function mountain(x,y,W,H,c='#6f8db0'){const p=[[x-W,y],[x-W*.3,y-H*.62],[x-W*.12,y-H*.8],[x,y-H],[x+W*.25,y-H*.7],[x+W,y]];wash(p,c,.38);ink(p,2.6);ink([[x-W*.12,y-H*.8],[x,y-H*.72],[x+W*.1,y-H*.82]],1.6)}
-/* ---------- the right page: one sketch per waypoint, in panel units (0..100 wide, 0..80 tall) ---------- */
-let P={x:0,y:0,s:1};const X=v=>P.x+v*P.s,Y=v=>P.y+v*P.s;
-const pt=(a,b)=>[X(a),Y(b)];
-const SK={
- title(){mountain(X(55),Y(74),48*P.s,62*P.s);const tr=[[18,74],[40,66],[30,56],[52,46],[44,36],[57,22],[55,13]].map(p=>pt(...p));g.setLineDash([6,7]);ink(tr,2,'#8a5a2e');g.setLineDash([]);flag(X(55),Y(13),14*P.s);
-  const u=(E*.06)%1.1,k=clamp(u)*(tr.length-1),i=min(tr.length-2,floor(k)),f=k-i;hiker(mix(tr[i][0],tr[i+1][0],f),mix(tr[i][1],tr[i+1][1],f),9*P.s,u<1);
-  'SMART'.split('').forEach((L,i)=>stamp(L,X(14+i*14),Y(88),5*P.s,sm(.6+i*.3,1.2+i*.3,E)))},
- why(){mountain(X(62),Y(72),36*P.s,48*P.s,'#87a3be');flag(X(62),Y(24),12*P.s,'#d9822b');hiker(X(16),Y(72),12*P.s,0);
-  const k=sm(.5,2.5,E%6);g.setLineDash([5,6]);ink([pt(22,58),pt(36,40),pt(56,28)].map((p,i)=>i?[mix(pt(22,58)[0],p[0],k),mix(pt(22,58)[1],p[1],k)]:p),2.2,'#3c5a7a');g.setLineDash([]);
-  text('grow',X(30),Y(36),5*P.s,'#3c5a7a',{i:1});text('stay motivated',X(40),Y(50),5*P.s,'#3c5a7a',{i:1})},
- goal(){const cx=X(50),cy=Y(40);[30,22,14,6].forEach((r,i)=>circ(cx,cy,r*P.s,INK,2.2,i%2?'#f6f0e1':'#d9822b'));const k=sm(.6,1.6,E%5);
-  const ax=mix(X(-10),cx,k),ay=mix(Y(70),cy,k);ink([[ax-24*P.s,ay+16*P.s],[ax,ay]],3,'#6b4a2a');ink([[ax-6*P.s,ay+1*P.s],[ax,ay],[ax-2*P.s,ay+6*P.s]],3,'#6b4a2a');
-  text('the aim',X(50),Y(77),6*P.s,'#3c5a7a',{i:1})},
- short(){const base=Y(70);ink([pt(4,70),pt(96,70)],1.4,'#b8ab8a');const hill=[[6,70],[20,62],[34,55],[50,44],[64,36],[80,22],[92,14]].map(p=>pt(...p));ink(hill,2.6);
-  [[34,55,'2 km','by Nov'],[64,36,'3.5 km','by Feb']].forEach(([a,b,s,d],i)=>{const k=sm(.6+i*.9,1.2+i*.9,E%9);g.globalAlpha=k;const p=pt(a,b);ink([[p[0]-5*P.s,p[1]],[p[0],p[1]-7*P.s],[p[0]+5*P.s,p[1]]],2,'#d9822b',true);text(s,p[0],p[1]+6*P.s,4.6*P.s,INK,{b:1,f:'Barlow Condensed,sans-serif'});text(d,p[0],p[1]+11*P.s,3.8*P.s,'#5a6a5e',{i:1});g.globalAlpha=1});
-  flag(X(92),Y(14),12*P.s,'#c8452c');text('5 km by June',X(84),Y(6),5*P.s,INK,{b:1,f:'Barlow Condensed,sans-serif'});
-  const u=(E*.09)%1.15,k=clamp(u)*(hill.length-1),i=min(hill.length-2,floor(k)),f=k-i;hiker(mix(hill[i][0],hill[i+1][0],f),mix(hill[i][1],hill[i+1][1],f),9*P.s,u<1);
-  text('short-term',X(48),Y(80),4.4*P.s,'#d9822b',{i:1});text('long-term',X(90),Y(30),4.4*P.s,'#c8452c',{i:1})},
- spec(){const t=E%8,k=sm(1.5,3.5,t)*(1-sm(7.4,8,t));g.save();g.filter=`blur(${(1-k)*5}px)`;text(k<.5?'Do better at cadets':'Sew all my badges on correctly',X(50),Y(40),(k<.5?7:5.6)*P.s,INK,{i:1});g.restore();g.filter='none';
-  const lx=mix(X(16),X(50),k),ly=Y(40);circ(lx,ly,15*P.s,'#24352b',3);g.globalAlpha=.12;g.fillStyle='#bfe0ff';g.beginPath();g.arc(lx,ly,15*P.s,0,TAU);g.fill();g.globalAlpha=1;ink([[lx+11*P.s,ly+11*P.s],[lx+22*P.s,ly+22*P.s]],6,'#6b4a2a');stamp('S',X(88),Y(10),6*P.s)},
- meas(){stamp('M',X(88),Y(10),6*P.s);const n=floor(clamp((E%10)/1.5,0,5));text('Thursday nights sewn',X(44),Y(14),5*P.s,INK,{i:1});
-  for(let i=0;i<5;i++){const x=X(14+i*13),y=Y(40);ink([[x,y-10*P.s],[x,y+10*P.s]],1.4,'#b8ab8a');if(i<n)ink([[x-1*P.s,y-9*P.s],[x+1*P.s,y+9*P.s]],3.4,'#d9822b')}
-  if(n>=5)ink([pt(8,32),pt(72,48)],3.4,'#d9822b');ink([pt(10,66),pt(80,66)],8,'#e7dcc2');ink([pt(10,66),[mix(X(10),X(80),n/5),Y(66)]],8,'#d9822b');text(n+' of 5',X(88),Y(66),5*P.s,INK,{b:1,f:'Barlow Condensed,sans-serif'})},
- att(){stamp('A',X(88),Y(10),6*P.s);hiker(X(50),Y(66),14*P.s,0);const H=[['Flight Sergeant',18,30],['Fellow cadets',50,16],['Family',82,34]];
-  H.forEach(([s,a,b],i)=>{const on=sm(.5+i*.8,1+i*.8,E%8);g.globalAlpha=on;circ(X(a),Y(b),7*P.s,INK,2,'#3c8a4e');text(s,X(a),Y(b)+12*P.s,4.4*P.s,INK,{i:1});g.setLineDash([5,5]);ink([pt(a,b+7),pt(50,50)],1.6,'#3c8a4e');g.setLineDash([]);g.globalAlpha=1})},
- real(){stamp('R',X(88),Y(10),6*P.s);const t=E%10,k=sm(3,4.2,t)*(1-sm(9.4,10,t));mountain(X(34),Y(72),26*P.s,58*P.s,'#87a3be');text('Run a marathon?',X(34),Y(8),5*P.s,INK,{i:1});
-  if(k>0){g.globalAlpha=k;ink([pt(14,16),pt(54,66)],5,'#c8452c');ink([pt(54,16),pt(14,66)],5,'#c8452c');g.globalAlpha=1}
-  const hk=sm(4,5.2,t);g.globalAlpha=.4+.6*hk;mountain(X(76),Y(72),16*P.s,22*P.s,'#9cc08f');flag(X(76),Y(50),9*P.s,'#2c6fb3');text('Join a running club',X(76),Y(80),4.6*P.s,INK,{i:1});if(hk>.9)tick(X(92),Y(58),7*P.s);g.globalAlpha=1},
- time(){stamp('T',X(88),Y(10),6*P.s);const M=['Sep','Oct','Nov','Dec'],t=E%10;M.forEach((m,i)=>{const x=X(8+i*21),y=Y(22);ink([[x,y],[x+19*P.s,y],[x+19*P.s,y+46*P.s],[x,y+46*P.s]],1.6,INK,true);text(m,x+9.5*P.s,y+5*P.s,4.6*P.s,INK,{b:1,f:'Barlow Condensed,sans-serif'});
-  for(let k=0;k<4;k++){const yy=y+14*P.s+k*8*P.s,n=i*4+k,on=n<t*1.7;if(on)ink([[x+4*P.s,yy],[x+15*P.s,yy]],3,'#7a4fb3')}});
-  circ(X(18),Y(36),5*P.s,'#3c8a4e',2.6);text('start',X(18),Y(76),4.4*P.s,'#3c8a4e',{i:1});circ(X(81),Y(60),5*P.s,'#c8452c',2.6);text('CO’s parade',X(81),Y(76),4.4*P.s,'#c8452c',{i:1})},
- q1(){},
- example(){const L=[['S','All badges sewn on, in the right spots.'],['M','Sew every Thursday. Flight Sgt checks.'],['A','Help from fellow cadets and my Flight Sgt.'],['R','One badge at a time: I can do this.'],['T','Start this week. Done by CO’s parade.']];
-  L.forEach(([k,s],i)=>{const on=RM?1:sm(.4+i*.7,.9+i*.7,E);g.globalAlpha=on;stamp(k,X(6),Y(10+i*16),5*P.s);text(s,X(14),Y(10+i*16),4.6*P.s,INK,{a:'left'});g.globalAlpha=1})},
- map(){const st=Deck.step,rows=['What do I want to do?','How much and how often?','How will I do it?','Can I do it?','When will I do it?'];
-  ink([pt(4,0),pt(96,0),pt(96,80),pt(4,80)],1.6,'#b8ab8a',true);text('My SMART goal',X(50),Y(7),5.6*P.s,INK,{b:1,f:'Barlow Condensed,sans-serif'});
-  'SMART'.split('').forEach((L,i)=>{const y=Y(20+i*13);stamp(L,X(12),y,4*P.s);text(rows[i],X(19),y-3*P.s,3.4*P.s,'#5a6a5e',{a:'left',i:1});ink([[X(19),y+3*P.s],[X(90),y+3*P.s]],1,'#b8ab8a');
-   if(st>=2){const k=clamp(((T-Deck.st0)-i*.6)/1.2);ink([[X(19),y+1.4*P.s],[mix(X(19),X(mix(50,86,(i*37%10)/10)),k),y+1.4*P.s+sin(T)*.3]],2,'#3c5a7a')}});
-  if(st>=3){circ(X(86),Y(7),5*P.s,'#3c8a4e',2.4);tick(X(86),Y(7),6*P.s)}},
- end(){mountain(X(55),Y(74),48*P.s,62*P.s);flag(X(55),Y(12),14*P.s,'#c8452c');hiker(X(52),Y(13),9*P.s,0);
-  for(let i=0;i<14;i++){const a=i/14*TAU+E*.2,r=(16+sin(E*2+i)*2)*P.s;g.globalAlpha=.6*sm(.4,1.4,E);ink([[X(55)+cos(a)*r*.6,Y(8)+sin(a)*r*.6],[X(55)+cos(a)*r,Y(8)+sin(a)*r]],2,'#d9822b');g.globalAlpha=1}}
+/* ================= EO M103.02: the squadron classroom ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
+function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
+ BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
+ /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
+ /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
+ if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
+ /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
+ if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
+ /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
+function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
+function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
+function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const DECK={"title": {"h": "", "l": ["ACTUALLY REACH"], "qc": false, "s": 0}, "why": {"h": "WHY SET GOALS?", "l": ["GROW, MOTIVATED"], "qc": false, "s": 0}, "goal": {"h": "WHAT IS A GOAL?", "l": ["AN AIM THAT YOU"], "qc": false, "s": 0}, "short": {"h": "SHORT-TERM AND LONG-TERM", "l": ["SHORT-TERM, LONG-TERM"], "qc": false, "s": 0}, "spec": {"h": "SPECIFIC", "l": ["SAY EXACTLY WHAT YOU WANT"], "qc": false, "s": 0}, "meas": {"h": "MEASURABLE", "l": ["HOW OFTEN"], "qc": false, "s": 0}, "att": {"h": "ATTAINABLE", "l": ["PEOPLE, THINGS"], "qc": false, "s": 0}, "real": {"h": "REALISTIC", "l": ["CAN YOU REALLY DO IT?"], "qc": false, "s": 0}, "time": {"h": "TIMELY", "l": ["START DATE, FINISH DATE"], "qc": false, "s": 0}, "q1": {"h": "", "l": ["WHAT IS A GOAL?AN AIM A\u2026", "SHORT-TERM OR LONG-TERM: WHAT\u2026", "WHAT DOES SMART STAND\u2026"], "qc": true, "s": 0}, "example": {"h": "A SMART GOAL", "l": ["\u201cBY THE CO'S PARADE IN\u2026"], "qc": false, "s": 0}, "map": {"h": "MAP YOUR GOAL", "l": ["AS A GROUP", "PICK ONE GOAL FOR YOURSELF"], "qc": false, "s": 0}, "end": {"h": "", "l": ["A GOAL GIVES YOUR YEAR A\u2026", "MAKE IT SMART: SPECIFIC\u2026", "MAP THE STEPS, THEN CHECK\u2026"], "qc": false, "s": 0}};
+
+function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
+ if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
+ room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
+const FIT={};const MOOD={end:'evening'};
+function ladder(n,hi){for(let i=0;i<n;i++){const y=6-i*4.2;BX(i<hi?'#1f8a3a':'#fff',20,y,8,3,.35)};}
+const S={
+ title:{d(){room('day',{board(){btxt('MY GOAL THIS YEAR',24,-11,2.6,MK[1]);ladder(4,1+floor(W.T/1.5)%4);btxt('\u2605',24,-10+0*0,0,MK[3])}});stander(4,.7,{look:[1,0],mouth:'smile',R:[6,-18]});desks([[14],[24],[34],[44]])}},
+ short:{d(){const st=W.ST;room('day',{board(){btxt('LONG-TERM',34,-11,2.4,MK[1]);btxt('\u2605',34,-6,4,MK[3]);for(let i=0;i<4;i++){const x=12+i*5.6,y=8-i*3.4;O(i<1+st?MK[2]:null,x,y,1.4,.35)}btxt('SHORT-TERM STEPS',16,10,1.8,MK[2])}});teacher(2,.76,{look:[1,0],R:[8,-22]});desks([[14],[24],[34],[44]])}},
+ example:{d(){room('day',{board(){btxt('A SMART GOAL',24,-11,2.6,MK[1]);['S','M','A','R','T'].forEach((c,i)=>{btxt(c,10+i*7,-3,4,MK[i%2?0:2]);btxt('\u2713',10+i*7,4,3,MK[2])})}});teacher(2,.76,{look:[1,0],R:[8,-22],mouth:'talk'});desks([[14],[24,1,{hand:1}],[34],[44]])}},
+ map:{d(){room('day',{board(){btxt('MAP YOUR GOAL',24,-11,2.6,MK[1]);ladder(4,1+floor(W.T/1.2)%4)}});stander(4,.7,{look:[1,0],mouth:'smile'});desks([[14,1,{hand:1}],[24],[34,1,{hand:1}],[44]])}}
 };
-/* ---------- frame ---------- */
-Deck.init({onChange(){}});size();addEventListener('resize',size);
-function frame(ms){T=ms/1000;E=T-Deck.t0;pinU+=(Deck.i/(N-1)-pinU)*(RM?1:.06);
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f6f0e1';g.fillRect(0,0,w,h);Amb.draw(g,w,h,T,'trail',{dpr});g.setTransform(dpr,0,0,dpr,0,0);
- /* contour lines on the paper */
- g.strokeStyle='rgba(150,130,90,.16)';g.lineWidth=1.2;for(let k=0;k<14;k++){g.beginPath();for(let x=-20;x<=w+20;x+=20){const y=h*.2+k*h*.065+sin(x*.004+k*.7)*h*.04+sin(x*.011+k)*h*.012;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
- if(wide){g.strokeStyle='rgba(120,100,60,.18)';g.lineWidth=2;g.beginPath();g.moveTo(w*.5,h*.18);g.lineTo(w*.5,h*.96);g.stroke()}
- /* elevation profile and waypoints */
- const pts=[];for(let i=0;i<=120;i++){const u=i/120;pts.push([PX(u),PY(u)])}const base=h*(wide?.15:.115);
- g.fillStyle='rgba(111,141,176,.18)';g.beginPath();g.moveTo(PX(0),base);pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(PX(1),base);g.fill();ink(pts,2,'#4f6b86');
- for(let i=0;i<N;i++){const u=i/(N-1),x=PX(u),y=PY(u),done=i<=Deck.i;g.fillStyle=done?'#d9822b':'#f6f0e1';g.strokeStyle='#4f6b86';g.lineWidth=2;g.beginPath();g.arc(x,y,i===Deck.i?7:5,0,TAU);g.fill();g.stroke()}
- hiker(PX(pinU),PY(pinU)-6,wide?26:20,abs(Deck.i/(N-1)-pinU)>.002);flag(PX(1),PY(1)-4,wide?24:18,'#c8452c');
- /* the sketch panel */
- const id=ids[Deck.i],cover=id==='title'||id==='end';
- if(wide){const pw=w*(cover?.42:.4),ph=pw*.8,pY=h*.22;P={x:w*(cover?.54:.55),y:pY+(h*.74-ph)/2,s:pw/100}}else{const pw=w*.86,ph=pw*.8;P={x:w*.07,y:h*.15,s:pw/100}}
- if(SK[id]&&id!=='q1'){g.save();SK[id]();g.restore()}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
 }
 </script>
 <script src="../../../assets/present.js"></script>
