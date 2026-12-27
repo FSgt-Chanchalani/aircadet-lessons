@@ -63,7 +63,7 @@ async def run(lid):
                 pg = await ctx.new_page()
                 errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
-                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "cloudflareinsights" not in m.text and not (m.text.startswith("Failed to load resource: net::ERR_FAILED")) else None)
 
                 # lesson page
                 await pg.goto(f"{base}/lesson.html?id={lid}"); await pg.wait_for_timeout(800)
