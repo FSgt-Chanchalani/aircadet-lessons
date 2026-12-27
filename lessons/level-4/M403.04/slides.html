@@ -4,183 +4,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M403.04 Provide Feedback to Team Members</title>
-<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.04, provide feedback to team members. An air traffic control radar scope: the team leader is the controller and team members are aircraft. Frequent, accurate, specific and timely calls keep them on course; vague, judging or overloaded calls make them drift. The five steps for giving feedback and five for receiving it (readback, say again) guide one aircraft from the edge of the scope to a landing.">
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M403.04, provide feedback to team members. The squadron drill hall: the principles and ground rules of feedback, giving and receiving it, and practice in pairs.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a calm air traffic controller: short, clear, exact. Say what you see.
-   IDEA: giving feedback is like talking aircraft onto the runway. Good calls are frequent, accurate, specific and timely, about what you see, never about the pilot. Good pilots read back and say "say again" when unsure.
-   PICTURE: a dark radar scope with a turning sweep and phosphor glow. Team members are aircraft blips with data tags. Each call is a pulse from the centre; a poor call makes the blip wander, a good one puts it back on the approach line. One aircraft flies in from the edge over the whole deck and lands at the end.
-   COLOUR and TYPE: scope black-green, phosphor green, data-tag amber, a muted red for poor calls, flight-strip buff for navigation. Barlow Condensed for headings and tags, Barlow for sentences.
-   LAYOUT: the controller's notes on the left; the scope on the right. Navigation is a rack of buff flight strips along the bottom. */
-:root{--bg:#040e0a;--txt:#dff5e7;--mute:#7fa892;--green:#46f08c;--amber:#ffb547;--red:#ff6b5b;--strip:#e9dfc3}
+/* VOICE: a friendly senior cadet: real cadet life, short and clear.
+   IDEA: the squadron drill hall: giving and receiving feedback, practised in pairs.
+   PICTURE: the inked drill hall with high windows, pennants and honour boards, inked cartoon cadets, the rolling whiteboard.
+   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
-.col{position:absolute;left:5vw;top:9vh;bottom:14vh;width:min(37vw,600px);display:flex;flex-direction:column}
-.col>*{opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .2s}.slide.on .col>*{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .3s,clip-path .7s steps(14)}
-.slide.on .col>*:nth-child(2){transition-delay:.15s}.slide.on .col>*:nth-child(3){transition-delay:.3s}.slide.on .col>*:nth-child(4){transition-delay:.45s}
-.k{margin:0 0 .9em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
-h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;margin:0 0 .4em;text-wrap:balance;text-transform:uppercase;letter-spacing:.02em}
-h1{font-size:clamp(58px,min(8vw,13.5vh),132px);color:var(--green)}h2{font-size:clamp(30px,min(3.6vw,6.4vh),58px)}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
 .col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
-.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);color:var(--mute)}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
 b{font-weight:700}
-.col p b,.col li b,.qc .ans b{color:var(--green);font-size:1.08em}
-.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(6px,1.3vh,16px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
-.ls li{position:relative;padding-left:1.5em;transition:opacity .4s}
-.ls li::before{content:"";position:absolute;left:0;top:.38em;width:.55em;height:.55em;border:1.5px solid var(--mute);transform:rotate(45deg)}
-.ls li.in::before{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green)}
-.ls[data-steps] li{opacity:.25}.ls[data-steps] li.in{opacity:1}
-.ls.tight{gap:clamp(3px,.8vh,10px);font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
-.say{display:grid;gap:clamp(8px,1.6vh,16px);margin-top:.6em}
-.say div{opacity:.15;transition:opacity .4s;border-left:4px solid var(--mute);padding:.25em 0 .25em .8em;font-size:clamp(17px,min(1.9vw,3.3vh),29px)}
-.say div.in{opacity:1}.say .no.in{border-color:var(--red)}.say .yes.in{border-color:var(--green)}
-.say small{display:block;font:600 .55em/1.2 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.say .no.in small{color:var(--red)}.say .yes.in small{color:var(--green)}
-.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(10px,2vh,18px);counter-reset:q}
-.qc li{counter-increment:q}
-.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.qc .q::before{content:"Q" counter(q) "  ";color:var(--amber)}
-.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .4s;font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
-.qc .ans>span{overflow:hidden}.qc .ans>span::before{content:"READBACK · ";font:600 .7em "Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--green)}.qc .ans.in{grid-template-rows:1fr;opacity:1}
-#rack{position:fixed;left:5vw;bottom:3vh;display:flex;gap:4px;z-index:5;max-width:min(60vw,760px);flex-wrap:wrap}
-#rack button{appearance:none;width:26px;height:12px;border:0;border-left:4px solid #6b6450;padding:0;background:rgba(233,223,195,.18);cursor:pointer}
-#rack button.done{background:rgba(233,223,195,.55)}#rack button.cur{background:var(--strip);border-left-color:var(--green);width:40px}
-#rack button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-@media (max-aspect-ratio:105/100){
- .col{left:6vw;right:6vw;width:auto;top:auto;bottom:8vh;max-height:50vh;overflow:hidden}
- h1{font-size:clamp(44px,13vw,70px)}.ls,.ls.tight{font-size:clamp(14px,3.8vw,18px);gap:5px}.say div{font-size:clamp(15px,4.2vw,19px)}
- #rack{bottom:2.4vh;left:4vw;right:4vw;max-width:none;gap:3px}#rack button{width:12px;height:9px;border-left-width:2px}#rack button.cur{width:18px}
-}
-@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;clip-path:none!important}}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 
-<section class="slide" data-id="title" data-sc="idle"><div class="col"><p class="k">EO M403.04 · 60 min</p><h1 class="lt">Provide Feedback to Team Members</h1><p>Give your team <b>feedback</b> that keeps them on course.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div></section>
-<section class="slide" data-id="review" data-sc="idle"><div class="col"><p class="k">Review · Level Three</p><h2>Feedback is a response</h2><p>It reacts to an action or input. It may:</p><ul class="ls tight"><li><b>answer</b> a question or a request for information</li><li><b>reply</b> to a point in a discussion</li><li>suggest a <b>revision</b> during a task</li><li><b>evaluate</b> how a task or job was done</li></ul></div></section>
-<section class="slide" data-id="why" data-sc="idle"><div class="col"><p class="k">Why it matters</p><h2>An essential leader skill</h2><p>Feedback helps team members <b>improve</b>.</p><p>Done right, it gives them <b>regular guidance</b> to finish their tasks.</p></div></section>
-
-<section class="slide" data-id="brain" data-sc="groups"><div class="col"><p class="k">Part 1 · Activity · 5 min</p><h2>When should feedback happen?</h2><p>Two groups. One flip chart each.</p><p>List every <b>opportunity</b> to give feedback. One cadet shares your list.</p></div></section>
-
-<section class="slide" data-id="fast" data-sc="fast" data-steps="4"><div class="col"><p class="k">Part 2 · Principles · 10 min</p><h2>Good feedback is…</h2><ul class="ls" data-steps="4"><li data-s="1"><b>Frequent</b></li><li data-s="2"><b>Accurate</b></li><li data-s="3"><b>Specific</b></li><li data-s="4"><b>Timely</b></li></ul><p class="s" style="margin-top:1em">For the whole team or for one member.</p></div></section>
-<section class="slide" data-id="fa" data-sc="fa" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2"><li data-s="1"><b>Frequent</b>: give it <b>often</b>. Not working? Say it a different way.</li><li data-s="2"><b>Accurate</b>: <b>truthful</b> and based on facts. Correct, balanced, fair. It keeps their <b>trust</b>.</li></ul></div></section>
-<section class="slide" data-id="st" data-sc="st" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2"><li data-s="1"><b>Specific</b>: <b>detailed</b> and clear-cut. Ask questions so they find the steps. Set goals and deadlines.</li><li data-s="2"><b>Timely</b>: at the <b>right time</b>. The sooner after the action, the bigger the impact.</li></ul></div></section>
-<section class="slide" data-id="beh" data-sc="beh"><div class="col"><p class="k">Part 2 · Always</p><h2>The action, not the person</h2><p>Base feedback on <b>behaviour</b> and <b>performance</b>.</p><p>Never on who they are or their <b>personality</b>.</p><p class="s" style="margin-top:1em">Ask: when did you get feedback like this?</p></div></section>
-<section class="slide" data-id="q2" data-sc="idle"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M403.04 · 60 min</p><h1 class="lt">Provide Feedback to Team Members</h1><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="review"><div class="col"><p class="k">Review · Level Three</p><h2>Feedback is a response</h2><ul class="ls">
+<li class="big"><b>answer</b> a question or a request for information</li>
+<li class="big"><b>reply</b> to a point in a discussion</li>
+<li class="big">suggest a <b>revision</b> during a task</li>
+<li class="big"><b>evaluate</b> how a task or job was done</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>An essential leader skill</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="brain"><div class="col"><p class="k">Part 1 · Activity · 5 min</p><h2>When should feedback happen?</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="fast" data-steps="4"><div class="col"><p class="k">Part 2 · Principles · 10 min</p><h2>Good feedback is…</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Frequent</b></li>
+<li class="big" data-s="2"><b>Accurate</b></li>
+<li class="big" data-s="3"><b>Specific</b></li>
+<li class="big" data-s="4"><b>Timely</b></li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="fa" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Frequent</b>: give it <b>often</b>. Not working? Say it a different way.</li>
+<li class="big" data-s="2"><b>Accurate</b>: <b>truthful</b> and based on facts. Correct, balanced, fair. It keeps their <b>trust</b>.</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="st" data-steps="2"><div class="col"><p class="k">Part 2 · Principles</p><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Specific</b>: <b>detailed</b> and clear-cut. Ask questions so they find the steps. Set goals and deadlines.</li>
+<li class="big" data-s="2"><b>Timely</b>: at the <b>right time</b>. The sooner after the action, the bigger the impact.</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="beh"><div class="col"><p class="k">Part 2 · Always</p><h2>The action, not the person</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check · Part 2</p><ol class="qc">
  <li><span class="q">Accurate feedback?</span><div class="ans" data-s="1"><span><b>Truthful</b> and fact-based.</span></div></li>
  <li><span class="q">Specific feedback?</span><div class="ans" data-s="2"><span><b>Detailed</b> and clear-cut.</span></div></li>
- <li><span class="q">Timely feedback?</span><div class="ans" data-s="3"><span>Given at the <b>right time</b>.</span></div></li></ol></div></section>
-
-<section class="slide" data-id="r1" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 1 of 6 · 10 min</p><h2>Say what you see</h2><p>Facts, not guesses.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Pay attention."</div><div class="yes" data-s="2"><small>Say</small>"You should be looking here."</div></div></div></section>
-<section class="slide" data-id="r2" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 2 of 6</p><h2>Focus on behaviour</h2><p>Not the person.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Don't be lazy."</div><div class="yes" data-s="2"><small>Say</small>"Stand up straight."</div></div></div></section>
-<section class="slide" data-id="r3" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 3 of 6</p><h2>Keep it neutral</h2><p>No judgments. Just facts.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"You are late a lot."</div><div class="yes" data-s="2"><small>Say</small>"You have been late three times in the past two months."</div></div></div></section>
-<section class="slide" data-id="r4" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 4 of 6</p><h2>Use it to inform</h2><p>Let them decide what to do.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"Everyone needs to work on their boots."</div><div class="yes" data-s="2"><small>Say</small>"Our team's boots are not meeting inspection standard."</div></div></div></section>
-<section class="slide" data-id="r5" data-sc="rule" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 5 of 6</p><h2>Make it supportive</h2><p>Reassuring, not a threat. Mind your <b>tone</b>.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"I want to talk to you about that activity."</div><div class="yes" data-s="2"><small>Say</small>"Your activity went well. Let's chat about making it even better."</div></div></div></section>
-<section class="slide" data-id="r6" data-sc="simple" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 6 of 6</p><h2>Keep it simple</h2><p>People take in <b>one or two</b> things at a time.</p><div class="say"><div class="no" data-s="1"><small>Not</small>"You look bad, you started at their backs, your comments made no sense."</div><div class="yes" data-s="2"><small>Say</small>"We will start with your uniform."</div></div></div></section>
-<section class="slide" data-id="pairs" data-sc="pairs"><div class="col"><p class="k">Part 3 · Partner activity · 5 min</p><h2>Your turn on the radio</h2><ul class="ls tight"><li>Find a partner.</li><li>Earliest birthday: say <b>one</b> ground rule.</li><li>Latest birthday: say <b>another</b>.</li><li>Take turns until all <b>six</b> are said.</li></ul></div></section>
-<section class="slide" data-id="q3" data-sc="idle"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
+ <li><span class="q">Timely feedback?</span><div class="ans" data-s="3"><span>Given at the <b>right time</b>.</span></div></li></ol></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r1" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 1 of 6 · 10 min</p><h2>Say what you see</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r2" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 2 of 6</p><h2>Focus on behaviour</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r3" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 3 of 6</p><h2>Keep it neutral</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r4" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 4 of 6</p><h2>Use it to inform</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r5" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 5 of 6</p><h2>Make it supportive</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="r6" data-steps="2"><div class="col"><p class="k">Part 3 · Ground rules · 6 of 6</p><h2>Keep it simple</h2></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="pairs"><div class="col"><p class="k">Part 3 · Partner activity · 5 min</p><h2>Your turn</h2><ul class="ls">
+<li class="big">Find a partner.</li>
+<li class="big">Earliest birthday: say <b>one</b> ground rule.</li>
+<li class="big">Latest birthday: say <b>another</b>.</li>
+<li class="big">Take turns until all <b>six</b> are said.</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Check · Part 3</p><ol class="qc">
  <li><span class="q">"Don't be lazy." Which rule does it break?</span><div class="ans" data-s="1"><span>Focus on <b>behaviour</b>, not the person.</span></div></li>
  <li><span class="q">Why base feedback on what you see?</span><div class="ans" data-s="2"><span>It is <b>factual</b>. A guess may be wrong.</span></div></li>
- <li><span class="q">How many points at once?</span><div class="ans" data-s="3"><span><b>One or two</b> major points.</span></div></li></ol></div></section>
-
-<section class="slide" data-id="give" data-sc="give" data-steps="5"><div class="col"><p class="k">Part 4 · Giving feedback · 10 min</p><h2>Five steps</h2><ul class="ls tight" data-steps="5"><li data-s="1"><b>Plan</b> what to say</li><li data-s="2">Give <b>examples</b> of the behaviour</li><li data-s="3">Allow <b>time</b> to discuss</li><li data-s="4"><b>Motivate</b></li><li data-s="5">Set a <b>timeline</b> and follow up</li></ul><p class="s" style="margin-top:.8em">Give feedback when they <b>meet</b> commitments too.</p></div></section>
-<section class="slide" data-id="recv" data-sc="recv" data-steps="5"><div class="col"><p class="k">Part 4 · Receiving feedback</p><h2>Five things to do</h2><ul class="ls tight" data-steps="5"><li data-s="1">See it as a <b>learning</b> chance</li><li data-s="2"><b>Listen</b> actively</li><li data-s="3">Not clear? <b>Ask</b> for more</li><li data-s="4">Be <b>honest</b> about how you feel. Don't take it personally.</li><li data-s="5">Stay <b>open-minded</b> about future feedback</li></ul></div></section>
-<section class="slide" data-id="q4" data-sc="idle"><div class="col"><p class="k">Check · Part 4</p><ol class="qc">
+ <li><span class="q">How many points at once?</span><div class="ans" data-s="3"><span><b>One or two</b> major points.</span></div></li></ol></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="give" data-steps="5"><div class="col"><p class="k">Part 4 · Giving feedback · 10 min</p><h2>Five steps</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1"><b>Plan</b> what to say</li>
+<li class="big" data-s="2">Give <b>examples</b> of the behaviour</li>
+<li class="big" data-s="3">Allow <b>time</b> to discuss</li>
+<li class="big" data-s="4"><b>Motivate</b></li>
+<li class="big" data-s="5">Set a <b>timeline</b> and follow up</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="recv" data-steps="5"><div class="col"><p class="k">Part 4 · Receiving feedback</p><h2>Five things to do</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">See it as a <b>learning</b> chance</li>
+<li class="big" data-s="2"><b>Listen</b> actively</li>
+<li class="big" data-s="3">Not clear? <b>Ask</b> for more</li>
+<li class="big" data-s="4">Be <b>honest</b> about how you feel. Don't take it personally.</li>
+<li class="big" data-s="5">Stay <b>open-minded</b> about future feedback</li></ul></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="q4"><div class="col"><p class="k">Check · Part 4</p><ol class="qc">
  <li><span class="q">Two steps for giving feedback?</span><div class="ans" data-s="1"><span>For example: <b>plan</b> what to say, give <b>examples</b>.</span></div></li>
  <li><span class="q">Two things to do when receiving?</span><div class="ans" data-s="2"><span>For example: <b>listen</b> actively, <b>ask</b> for more.</span></div></li>
- <li><span class="q">After you motivate, what is the last step?</span><div class="ans" data-s="3"><span>Set a <b>timeline</b> and follow up.</span></div></li></ol></div></section>
-
-<section class="slide" data-id="scen" data-sc="scen"><div class="col"><p class="k">Part 5 · Practise · 15 min</p><h2>Your scenario</h2><ul class="ls tight"><li>Read your scenario. <b>1 minute</b> to make notes.</li><li>A volunteer reads it out, then gives the <b>feedback</b>.</li><li>Repeat until everyone has had a turn.</li></ul><p class="s" style="margin-top:.8em">Use the six ground rules and the five steps.</p></div></section>
-
+ <li><span class="q">After you motivate, what is the last step?</span><div class="ans" data-s="3"><span>Set a <b>timeline</b> and follow up.</span></div></li></ol></div><aside class="say" hidden></aside></section>
+<section class="slide" data-id="scen"><div class="col"><p class="k">Part 5 · Practise · 15 min</p><h2>Your scenario</h2><ul class="ls">
+<li class="big">Read your scenario. <b>1 minute</b> to make notes.</li>
+<li class="big">A volunteer reads it out, then gives the <b>feedback</b>.</li>
+<li class="big">Repeat until everyone has had a turn.</li></ul></div><aside class="say" hidden></aside></section>
 <section class="slide" data-id="end" data-sc="land"><div class="fin" data-pal="#08201a,#14403a,#7fffb0" data-fx="stars" data-qs="screen"><ul class="fin-sum"><li>Feedback is an <b>essential</b> team leader skill.</li><li>Make it specific and timely.</li><li>It helps your team <b>improve</b>.</li></ul><p class="fin-close">Feedback guides your team through every task.</p></div></section>
 
-<nav id="rack" aria-label="Slides"></nav>
+<nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
 <script>
 {
-const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
-const {sin,cos,PI,min,max,floor,abs,random,exp,hypot,atan2}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
-let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
-const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id),N=ids.length;
-const GREEN='#46f08c',AMBER='#ffb547',RED='#ff6b5b',TXT='#dff5e7';
-let T=0,lt=0,last=-1,lastStep=-1,stepT=0,slideT=0,P=-1,drift=0,ang=0;
-const pulses=[];/* {t, to:[x,y] in unit scope coords or 'm', col, back} */
-/* traffic: other team members circling in the scope; unit coords -1..1 */
-const traffic=[...Array(5)].map((_,i)=>({r:.45+.1*(i%3),a:i/5*TAU,v:(i%2?1:-1)*.05,tag:'TM-'+(i+2),wob:0,ok:1}));
-/* the main aircraft's approach: from the edge to the runway at the centre */
-function path(p){const a=mix(-2.3,PI*.5,p),r=mix(.92,.0,p*p*.9+p*.1);return[cos(a)*r*1.05,sin(a)*r*.95-(p>.94?0:0)]}
-function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;
- const i=Deck.i,d=secs[i].dataset,sc=d.sc,st=Deck.step,id=d.id;
- if(i!==last){last=i;lastStep=-1;slideT=T}
- if(st!==lastStep){lastStep=st;stepT=T;cue(sc,st,id)}
- const E=T-slideT,SE=T-stepT;
- const tp=i/(N-1);if(P<0)P=tp;P+=(tp-P)*(RM?1:1-exp(-dt*.9));
- /* drift: a poor call pushes the main aircraft off its line; a good call brings it back */
- const tgtDrift=(sc==='rule'||sc==='simple')&&st===1?1:0;drift+=(tgtDrift-drift)*(RM?1:1-exp(-dt*1.6));
- g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#040e0a';g.fillRect(0,0,w,h);
- const X0=wide?w*.42:0,PW=w-X0,PH=wide?h:h*.47,R=min(PW*.46,PH*.44),CX=X0+PW*.52,CY=wide?h*.5:PH*.53;
- const U=(x,y)=>[CX+x*R,CY+y*R];
- /* scope face */const fg=g.createRadialGradient(CX,CY,R*.1,CX,CY,R*1.05);fg.addColorStop(0,'#0b2a1c');fg.addColorStop(1,'#051510');g.fillStyle=fg;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.fill();
- g.strokeStyle='rgba(70,240,140,.16)';g.lineWidth=1;for(let k=1;k<=4;k++){g.beginPath();g.arc(CX,CY,R*k/4,0,TAU);g.stroke()}
- for(let k=0;k<12;k++){const a=k/12*TAU;g.beginPath();g.moveTo(CX+cos(a)*R*.08,CY+sin(a)*R*.08);g.lineTo(CX+cos(a)*R,CY+sin(a)*R);g.stroke()}
- g.strokeStyle='rgba(70,240,140,.5)';g.lineWidth=2;g.beginPath();g.arc(CX,CY,R*1.02,0,TAU);g.stroke();
- for(let k=0;k<72;k++){const a=k/72*TAU,l=k%6?R*.025:R*.05;g.beginPath();g.moveTo(CX+cos(a)*R*1.02,CY+sin(a)*R*1.02);g.lineTo(CX+cos(a)*(R*1.02-l),CY+sin(a)*(R*1.02-l));g.stroke()}
- /* runway at the centre, approach line */g.save();g.translate(CX,CY);g.rotate(PI*.5);g.fillStyle='rgba(223,245,231,.55)';g.fillRect(-R*.012,-R*.09,R*.024,R*.18);g.restore();
- g.setLineDash([4,6]);g.strokeStyle='rgba(255,181,71,.35)';g.lineWidth=1.2;g.beginPath();for(let k=0;k<=40;k++){const [x,y]=path(k/40);const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([]);
- /* sweep with phosphor trail */ang+=dt*(RM?0:1.3);if(g.createConicGradient){const cg=g.createConicGradient(ang-.75,CX,CY);cg.addColorStop(0,'rgba(70,240,140,0)');cg.addColorStop(.119,'rgba(70,240,140,.28)');cg.addColorStop(.1194,'rgba(70,240,140,0)');cg.addColorStop(1,'rgba(70,240,140,0)');g.fillStyle=cg;g.beginPath();g.moveTo(CX,CY);g.arc(CX,CY,R,ang-.75,ang+.01);g.closePath();g.fill()}g.strokeStyle='rgba(70,240,140,.7)';g.lineWidth=2;g.beginPath();g.moveTo(CX,CY);g.lineTo(CX+cos(ang)*R,CY+sin(ang)*R);g.stroke()
- const lit=(x,y)=>{const a=((atan2(y,x)-ang)%TAU+TAU)%TAU;return .35+.65*exp(-(TAU-a)*1.2)};
- /* groups for the brainstorm */if(sc==='groups'){[[-.45,-.25,'GROUP A'],[.45,.25,'GROUP B']].forEach(([gx,gy,l])=>{const [sx,sy]=U(gx,gy);g.strokeStyle='rgba(255,181,71,.6)';g.setLineDash([3,5]);g.beginPath();g.arc(sx,sy,R*.26,0,TAU);g.stroke();g.setLineDash([]);tag(l,sx,sy-R*.3,AMBER,'center')})}
- /* traffic */traffic.forEach((t,k)=>{let tx,ty;
-  if(sc==='groups'){const gx=k%2?.45:-.45,gy=k%2?.25:-.25,a=T*.3+k*2.1;tx=gx+cos(a)*.13;ty=gy+sin(a)*.13}
-  else{t.a+=t.v*dt*(RM?0:1);tx=cos(t.a)*t.r;ty=sin(t.a)*t.r*.92}
-  t.x=tx;t.y=ty;const [sx,sy]=U(tx,ty),al=lit(tx,ty);
-  if(sc==='land'){t.x=t.x*.9}
-  g.fillStyle=`rgba(70,240,140,${al})`;g.fillRect(sx-3,sy-3,6,6);
-  if(sc!=='fast'&&sc!=='give'&&sc!=='recv'&&sc!=='rule'&&sc!=='simple')tag(t.tag,sx+8,sy-8,`rgba(255,181,71,${al*.8})`)});
- /* the main aircraft */const [mx0,my0]=path(P);const wob=drift*.12,mx=mx0+sin(T*1.3)*wob+wob*.8,my=my0+cos(T*1.1)*wob*.6-wob*.4;const [MX,MY]=U(mx,my);
- const hd=path(min(1,P+.02));const ha=atan2(hd[1]-my0,hd[0]-mx0)+sin(T*2)*drift*.6;
- if(sc!=='land'||E<6||true){g.save();g.translate(MX,MY);g.rotate(ha);g.fillStyle=drift>.5?RED:GREEN;g.beginPath();g.moveTo(R*.05,0);g.lineTo(-R*.035,-R*.032);g.lineTo(-R*.016,0);g.lineTo(-R*.035,R*.032);g.closePath();g.fill();g.restore();
-  g.strokeStyle=drift>.5?RED:GREEN;g.lineWidth=1;g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+cos(ha)*R*.12,MY+sin(ha)*R*.12);g.stroke();
-  const tl=tagLine(sc,st,id,SE);const lx=MX>CX?MX-R*.06:MX+R*.06,al=MX>CX?'right':'left';tag('TM-1'+(tl?'  '+tl:''),lx,MY-R*.07,drift>.5?RED:AMBER,al)}
- /* calls: pulses travel from the controller to an aircraft (or back) */
- for(let k=pulses.length-1;k>=0;k--){const p=pulses[k],a=(T-p.t)/1.1;if(a>1){pulses.splice(k,1);continue}if(a<0)continue;
-  let tx=p.to==='m'?mx:p.to.x!==undefined?p.to.x:p.to[0],ty=p.to==='m'?my:p.to.y!==undefined?p.to.y:p.to[1];let [x0,y0]=[0,0];if(p.back){[x0,y0]=[tx,ty];tx=0;ty=0}
-  const [ax,ay]=U(mix(x0,tx,a),mix(y0,ty,a));g.strokeStyle=p.col;g.globalAlpha=1-a*.6;g.lineWidth=2;g.beginPath();g.arc(ax,ay,R*.03+a*R*.02,0,TAU);g.stroke();g.beginPath();g.arc(ax,ay,R*.012,0,TAU);g.fillStyle=p.col;g.fill();g.globalAlpha=1;
-  if(p.scatter&&a>.55){for(let j=0;j<6;j++){const an=j/6*TAU+p.t,rr=(a-.55)*R*.25;g.fillStyle=p.col;g.fillRect(ax+cos(an)*rr-1.5,ay+sin(an)*rr-1.5,3,3)}}}
- /* a lock box on the aircraft for "accurate", heading vector for "specific", fix for "timely" */
- if(sc==='fast'&&st===2||sc==='fa'&&st===2){const s=R*(.06+.03*exp(-SE*2));g.strokeStyle=GREEN;g.lineWidth=1.5;g.strokeRect(MX-s,MY-s,s*2,s*2)}
- if(sc==='fast'&&st===3||sc==='st'&&st===1){g.strokeStyle=GREEN;g.lineWidth=2;g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+cos(ha)*R*.3,MY+sin(ha)*R*.3);g.stroke()}
- if(sc==='fast'&&st===4||sc==='st'&&st===2){const [fx,fy]=U(...path(min(1,P+.03)));g.strokeStyle=AMBER;g.lineWidth=1.5;g.beginPath();g.moveTo(fx-R*.03,fy);g.lineTo(fx,fy-R*.03);g.lineTo(fx+R*.03,fy);g.lineTo(fx,fy+R*.03);g.closePath();g.stroke()}
- /* the person, not just the blip: behaviour slide shows a dashed box around the track, not the aircraft */
- if(sc==='beh'){g.strokeStyle='rgba(70,240,140,.8)';g.setLineDash([5,4]);g.lineWidth=1.5;g.beginPath();for(let k=0;k<=10;k++){const [x,y]=path(max(0,P-.12+k*.012));const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([])}
- /* simple: six overlapping tags vs one */if(sc==='simple'&&st===1){['UNIFORM','BOOTS','ORDER','COMMENTS','TONE','POSTURE'].forEach((l,k)=>tag(l,MX+(k%2?R*.05:-R*.05),MY+R*.05+k*R*.035,`rgba(255,107,91,${.5+.5*sin(T*6+k)})`,MX>CX?'right':'left'))}
- /* give: timeline ring for follow-up */if(sc==='give'&&st>=5){const p=(SE/4)%1;g.strokeStyle=AMBER;g.lineWidth=2;g.beginPath();g.arc(MX,MY,R*.09,-PI/2,-PI/2+TAU*p);g.stroke()}
- if(sc==='give'&&st===4||sc==='give'&&st>=4){const gl=R*.08*(1+.2*sin(T*4));const gr=g.createRadialGradient(MX,MY,1,MX,MY,gl);gr.addColorStop(0,'rgba(70,240,140,.45)');gr.addColorStop(1,'rgba(70,240,140,0)');g.fillStyle=gr;g.beginPath();g.arc(MX,MY,gl,0,TAU);g.fill()}
- if(sc==='give'&&st>=1){g.setLineDash([2,4]);g.strokeStyle='rgba(70,240,140,.7)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<=12;k++){const [x,y]=path(min(1,P+k*.02));const [sx,sy]=U(x,y);k?g.lineTo(sx,sy):g.moveTo(sx,sy)}g.stroke();g.setLineDash([])}
- /* land: a short rollout flash on the runway */if(sc==='land'&&P>.97){const f=.5+.5*sin(T*3);g.fillStyle=`rgba(70,240,140,${.25*f})`;g.beginPath();g.arc(CX,CY,R*.15,0,TAU);g.fill();tag('LANDED',CX,CY+R*.2,GREEN,'center')}
- /* controller's centre mark */g.fillStyle=GREEN;g.beginPath();g.arc(CX,CY,3,0,TAU);g.fill();
- /* glass glare */const gg=g.createLinearGradient(CX-R,CY-R,CX+R,CY+R);gg.addColorStop(0,'rgba(255,255,255,.05)');gg.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gg;g.beginPath();g.arc(CX,CY,R,0,TAU);g.fill();
- /* periodic calls between clicks so the scope never sits still */if(!RM&&E>1.2&&floor((T-slideT)/2.6)!==floor((T-slideT-dt)/2.6))idleCall(sc,st);
- requestAnimationFrame(frame)}
-function tag(t,x,y,col,al){const S=min(w,h);g.font=`600 ${max(10,min(15,S*.019))}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';const m=g.measureText(t).width;const minx=wide?w*.44:4;if(al==='left'&&x+m>w-6)x=w-6-m;if(al==='right'&&x-m<minx)x=minx+m;if(al==='center')x=clamp(x,minx+m/2,w-6-m/2);g.fillText(t,x,y)}
-function tagLine(sc,st,id,SE){if(sc==='rule'||sc==='simple')return st===1?'OFF COURSE':st===2?'ON COURSE':'';if(sc==='land')return'';if(sc==='fast')return['','FREQUENT','ACCURATE','SPECIFIC','TIMELY'][st];if(sc==='fa')return['','FREQUENT','ACCURATE'][st];if(sc==='st')return['','HDG 270','NOW'][st];if(sc==='give')return['','PLAN','EXAMPLES','DISCUSS','MOTIVATE','FOLLOW-UP'][st];if(sc==='recv')return['','LEARN','LISTENING','SAY AGAIN','HONEST','OPEN'][st];return''}
-function cue(sc,st,id){if(RM)return;const t=T;
- if(sc==='rule'||sc==='simple'){if(st===1)pulses.push({t,to:'m',col:RED,scatter:1});if(st===2)pulses.push({t,to:'m',col:GREEN})}
- if(sc==='fast'||sc==='fa'||sc==='st'){if(st>=1){const n=(sc==='fast'&&st===1)||(sc==='fa'&&st===1)?3:1;for(let k=0;k<n;k++)pulses.push({t:t+k*.35,to:'m',col:GREEN})}}
- if(sc==='give'&&st>=1){pulses.push({t,to:'m',col:GREEN});if(st===3)pulses.push({t:t+.9,to:'m',col:AMBER,back:1})}
- if(sc==='recv'&&st>=1){pulses.push({t,to:'m',col:AMBER,back:1});if(st===3)pulses.push({t:t+1,to:'m',col:GREEN})}}
-function idleCall(sc,st){const t=T;if(sc==='pairs'){const a=traffic[floor(t)%5],b=traffic[(floor(t)+2)%5];pulses.push({t,to:a,col:GREEN},{t:t+.6,to:b,col:AMBER,back:1})}
- else if(sc==='scen'){pulses.push({t,to:traffic[floor(t*.7)%5],col:GREEN})}
- else if(sc==='idle'||sc==='beh'||sc==='groups'||(sc==='fa'||sc==='st'||sc==='fast')&&st===0)pulses.push({t,to:'m',col:GREEN});
- else if(sc==='rule'&&st===2||sc==='simple'&&st===2)pulses.push({t,to:'m',col:GREEN})}
-const nb=document.getElementById('rack');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+/* ================= EO M403.04: the squadron drill hall ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+const DECK={"title": {"h": "", "l": [], "qc": false, "s": 0}, "review": {"h": "FEEDBACK IS A RESPONSE", "l": ["ANSWER A QUESTION OR A\u2026", "REPLY TO A POINT IN A\u2026", "SUGGEST A REVISION DURING A\u2026", "EVALUATE HOW A TASK OR JOB\u2026"], "qc": false, "s": 0}, "why": {"h": "AN ESSENTIAL LEADER\u2026", "l": [], "qc": false, "s": 0}, "brain": {"h": "WHEN SHOULD FEEDBACK\u2026", "l": [], "qc": false, "s": 0}, "fast": {"h": "GOOD FEEDBACK IS\u2026", "l": ["FREQUENT", "ACCURATE", "SPECIFIC", "TIMELY"], "qc": false, "s": 4}, "fa": {"h": "", "l": ["FREQUENT: GIVE IT OFTEN. NOT\u2026", "ACCURATE: TRUTHFUL AND BASED\u2026"], "qc": false, "s": 2}, "st": {"h": "", "l": ["SPECIFIC: DETAILED AND\u2026", "TIMELY: AT THE RIGHT TIME.\u2026"], "qc": false, "s": 2}, "beh": {"h": "THE ACTION, NOT THE\u2026", "l": [], "qc": false, "s": 0}, "q2": {"h": "", "l": ["ACCURATE FEEDBACK?TRUTHFUL\u2026", "SPECIFIC FEEDBACK?DETAILED\u2026", "TIMELY FEEDBACK?GIVEN AT THE\u2026"], "qc": true, "s": 0}, "r1": {"h": "SAY WHAT YOU SEE", "l": [], "qc": false, "s": 2}, "r2": {"h": "FOCUS ON BEHAVIOUR", "l": [], "qc": false, "s": 2}, "r3": {"h": "KEEP IT NEUTRAL", "l": [], "qc": false, "s": 2}, "r4": {"h": "USE IT TO INFORM", "l": [], "qc": false, "s": 2}, "r5": {"h": "MAKE IT SUPPORTIVE", "l": [], "qc": false, "s": 2}, "r6": {"h": "KEEP IT SIMPLE", "l": [], "qc": false, "s": 2}, "pairs": {"h": "YOUR TURN", "l": ["FIND A PARTNER.", "EARLIEST BIRTHDAY: SAY ONE\u2026", "LATEST BIRTHDAY: SAY ANOTHER.", "TAKE TURNS UNTIL ALL SIX ARE\u2026"], "qc": false, "s": 0}, "q3": {"h": "", "l": ["\"DON'T BE LAZY.\" WHICH RULE\u2026", "WHY BASE FEEDBACK ON WHAT YOU\u2026", "HOW MANY POINTS AT ONCE?ONE\u2026"], "qc": true, "s": 0}, "give": {"h": "FIVE STEPS", "l": ["PLAN WHAT TO SAY", "GIVE EXAMPLES OF THE BEHAVIOUR", "ALLOW TIME TO DISCUSS", "MOTIVATE", "SET A TIMELINE AND FOLLOW UP"], "qc": false, "s": 5}, "recv": {"h": "FIVE THINGS TO DO", "l": ["SEE IT AS A LEARNING CHANCE", "LISTEN ACTIVELY", "NOT CLEAR? ASK FOR MORE", "BE HONEST ABOUT HOW YOU FEEL.\u2026", "STAY OPEN-MINDED ABOUT FUTURE\u2026"], "qc": false, "s": 5}, "q4": {"h": "", "l": ["TWO STEPS FOR GIVING\u2026", "TWO THINGS TO DO WHEN\u2026", "AFTER YOU MOTIVATE, WHAT IS\u2026"], "qc": true, "s": 0}, "scen": {"h": "YOUR SCENARIO", "l": ["READ YOUR SCENARIO. 1 MINUTE\u2026", "A VOLUNTEER READS IT OUT\u2026", "REPEAT UNTIL EVERYONE HAS HAD\u2026"], "qc": false, "s": 0}, "end": {"h": "", "l": ["FEEDBACK IS AN ESSENTIAL TEAM\u2026", "MAKE IT SPECIFIC AND TIMELY.", "IT HELPS YOUR TEAM IMPROVE."], "qc": false, "s": 0}};
+
+function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
+ if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
+ room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
+const LIFE={mood:'day'};
+const S={
+ title:{d(){hall('day');lead(12,.8,{R:[6,-14],mouth:'talk'});cad(30,40.4,.68,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[4],hair:CHR[3]});bubble('GOOD WORK ON THE KNOTS',12,4,1.9)}},
+ pairs:{d(){hall('day');const k=floor(W.T/3)%2;cad(14,40.4,.72,{look:[1,0],mouth:k?'smile':'talk',ph:1,skin:CSK[1],hair:CHR[2]});cad(32,40.4,.72,{look:[-1,0],mouth:k?'talk':'smile',ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('IN PAIRS',23,-9,'#1f6fb5')}},
+ give:{d(){hall('day');lead(12,.8,{R:[6,-14],mouth:'talk'});cad(30,40.4,.68,{look:[-1,0],mouth:'smile',ph:2,skin:CSK[4],hair:CHR[3]});pill('GIVING FEEDBACK',22,-9,'#1f8a3a')}},
+ recv:{d(){hall('day');lead(12,.8,{mouth:'talk'});cad(30,40.4,.68,{look:[-1,0],mouth:'smile',R:[-2,-30],ph:2,skin:CSK[4],hair:CHR[3]});pill('LISTEN, THEN THANK THEM',22,-9,'#1f6fb5')}}
+};
+
+Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+
+const FIT={};const MOOD={end:'evening'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
 Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
-requestAnimationFrame(frame);
 }
 </script>
 <script src="../../../assets/present.js"></script>
