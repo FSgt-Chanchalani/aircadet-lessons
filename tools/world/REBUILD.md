@@ -10,13 +10,13 @@ Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for
 - [x] M106.03 Apply Basic Marksmanship Techniques
 - [x] M106.04 Follow Rules and Commands on an Air Rifle Range
 - [x] M106.05 Participate in Marksmanship Familiarization Using the Cadet Air Rifle
-- [ ] M107.01 Discuss Year One Training
-- [ ] M107.02 Identify Air Cadet and RCAF Officer Ranks
-- [ ] M107.03 Observe Rules and Procedures for the Paying of Compliments
-- [ ] M107.04 State the Aim and Motto of the Air Cadet Program
-- [ ] M107.05 Wear the Air Cadet Uniform
-- [ ] M107.06 Discuss Summer Training Opportunities
-- [ ] M108.01 Adopt the Positions of Attention, Stand at Ease and Stand Easy
+- [x] M107.01 Discuss Year One Training
+- [x] M107.02 Identify Air Cadet and RCAF Officer Ranks
+- [x] M107.03 Observe Rules and Procedures for the Paying of Compliments
+- [x] M107.04 State the Aim and Motto of the Air Cadet Program
+- [x] M107.05 Wear the Air Cadet Uniform
+- [x] M107.06 Discuss Summer Training Opportunities
+- [x] M108.01 Adopt the Positions of Attention, Stand at Ease and Stand Easy
 - [ ] M121.01 Discuss Aviation Opportunities
 - [ ] M129.01 Recite the Phonetic Alphabet and Numbers
 - [ ] M130.01 Identify Aircraft as Military, Civilian and Cadet
