@@ -106,6 +106,11 @@ q=q.replace('const sections',opt.get('prelude','')+'const sections',1) if 'const
 init=open('/tmp/gk/d23202.js').read();kk=init.index('const N=8,STEP=100;')
 tail=init[kk:].replace("+' parts',scoreName:'Parts',teamNames:['Red crew','Blue crew'],",f"+' {opt.get('unit','steps')}',scoreName:'{opt.get('unit','steps').title()}',teamNames:{json.dumps(opt.get('names',['Red team','Blue team']))},")
 if opt.get('range'):tail=tail.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}");q="let CUR='';\n"+q
+_seen=set();_out=[]
+for _l in q.split('\n'):
+  if _l.startswith('const ') and _l in _seen: continue
+  _seen.add(_l);_out.append(_l)
+q='\n'.join(_out)  # _dedupe
 open(f'/tmp/gk/d{ID}.js','w').write(q+tail)
 kit=open('/tmp/wl/kit_ink.js').read()+open('/tmp/wl/kit_helpers.js').read()
 h=open('/tmp/wl/hrange.js' if opt.get('range') else '/tmp/wl/hlife.js' if opt.get('life') else '/tmp/wl/hclass.js').read().replace("const exp=Math.exp,","const ")

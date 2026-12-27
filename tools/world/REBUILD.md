@@ -46,47 +46,47 @@ Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for
 - [x] M231.05 Describe Aircraft Control Surfaces
 - [x] M232.01 Identify Types of Aircraft Engines
 - [x] M232.02 Identify the Components of Piston- Powered Internal Combustion Engines
-- [ ] M303.01 Define the Role of a Team Leader
+- [x] M303.01 Define the Role of a Team Leader
 - [x] M303.02 Participate in a Mentoring Relationship
-- [ ] M303.03 Practice Self-Assessment
-- [ ] M303.04 Communicate as a Team Leader
+- [x] M303.03 Practice Self-Assessment
+- [x] M303.04 Communicate as a Team Leader
 - [x] M303.05 Supervise Cadets
 - [x] M303.06 Solve Problems
 - [x] M303.07 Lead Cadets Through a Leadership Assignment
-- [ ] M306.01 Participate in a Recreational Marksmanship Activity
+- [x] M306.01 Participate in a Recreational Marksmanship Activity
 - [x] M307.01 Identify Proficiency Level Three Training Opportunities
 - [x] M307.02 Identify Year Three CSTC Training Opportunities
-- [ ] M307.03 Recognize the Partnership Between the Air Cadet League of Canada (ACLC) and DND
+- [x] M307.03 Recognize the Partnership Between the Air Cadet League of Canada (ACLC) and DND
 - [x] M309.01 Explain the Principles of Instruction
-- [ ] M309.02 Identify Methods of Instruction
-- [ ] M309.03 Describe Effective-Speaking Techniques
-- [ ] M309.04 Describe Questioning Techniques
-- [ ] M309.05 Select Appropriate Instructional Aids
+- [x] M309.02 Identify Methods of Instruction
+- [x] M309.03 Describe Effective-Speaking Techniques
+- [x] M309.04 Describe Questioning Techniques
+- [x] M309.05 Select Appropriate Instructional Aids
 - [x] M309.06 Plan a Lesson
 - [x] M309.07 Instruct a 15-Minute Lesson
 - [x] M331.01 Describe Aircraft Stability
-- [ ] M336.01 Describe Properties of the Atmosphere
+- [x] M336.01 Describe Properties of the Atmosphere
 - [x] M336.02 Explain the Formation of Clouds
-- [ ] M336.04 Explain the Effects of Humidity and Temperature on Weather
+- [x] M336.04 Explain the Effects of Humidity and Temperature on Weather
 - [x] M403.01 Describe Needs and Expectations of Team Members
 - [x] M403.02 Select a Leadership Approach
-- [ ] M403.03 Motivate Team Members
-- [ ] M403.04 Provide Feedback to Team Members
+- [x] M403.03 Motivate Team Members
+- [x] M403.04 Provide Feedback to Team Members
 - [x] M403.05 Participate in a Mentoring Relationship
 - [x] M403.06 Act as a Team Leader during a Leadership Appointment
 - [x] M406.01 Participate in a Recreational Marksmanship Activity
 - [x] M407.01 Discuss Proficiency Level Four Training Opportunities
-- [ ] M407.02 Discuss Year Four Cadet Summer Training Centre (CSTC) Training Opportunities
+- [x] M407.02 Discuss Year Four Cadet Summer Training Centre (CSTC) Training Opportunities
 - [x] M409.01 Identify Methods of Instruction
 - [x] M409.02 Identify Elements of a Positive Learning Environment
 - [x] M409.03 Describe Learner Needs
 - [x] M409.04 Explain Assessment
 - [x] M409.05 Instruct a 30-Minute Lesson
-- [ ] M431.01 Explain Features of Wing Design
-- [ ] M431.02 Describe Flight Instruments
-- [ ] M432.01 Describe Fuel Systems
-- [ ] M432.02 Describe Propeller Systems
+- [x] M431.01 Explain Features of Wing Design
+- [x] M431.02 Describe Flight Instruments
+- [x] M432.01 Describe Fuel Systems
+- [x] M432.02 Describe Propeller Systems
 - [x] M432.03 Describe Engine Instruments
 - [x] M436.01 Explain Winds
-- [ ] M436.02 Describe Air Masses and Fronts
-- [ ] M437.01 Define Air Navigation Terms
+- [x] M436.02 Describe Air Masses and Fronts
+- [x] M437.01 Define Air Navigation Terms
