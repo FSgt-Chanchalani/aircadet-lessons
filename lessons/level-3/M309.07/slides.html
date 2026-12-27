@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M309.07 Instruct a 15-Minute Lesson</title>
-<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M309.07, instruct a 15-minute lesson. An indoor climbing gym: the camera climbs one tall wall of colourful holds as cadets hand over their lesson plans, take a route number, set up the area, teach for 15 minutes on a live timer, get assessed and feedback, and ring the bell at the debrief.">
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M309.07, instruct a 15-minute lesson. The squadron classroom on practice day: cadets take turns teaching their peers; hand in the plan to the assessor, the teaching order on the board, set up the area, teach with a plan, a method and an aid, a big 15-minute timer, the assessment form, feedback and the next cadet, the debrief, and splitting a big group.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: an encouraging climbing coach at the bottom of the wall: steady, warm, proud of every climb.
-   IDEA: teaching your first 15-minute lesson is climbing your first route. One tall wall of an indoor climbing gym, and the deck climbs it slide by slide (height marks go up): a climber on an orange route, a lesson plan handed to the assessor, numbered route tags for the order, a whiteboard rolled into place, a climber going up while lesson plan, method and aid light up, a big live 15-minute timer where each click starts the next cadet, the assessment form with its grey areas, feedback and the next cadet, a summit bell for the debrief, and three walls side by side for big groups.
-   PICTURE: warm grey wall panels with bolt holes, bright resin holds in six colours, an orange rope.
-   COLOUR and TYPE: wall grey, navy ink, orange, blue, green, yellow, violet and pink holds. Barlow Condensed for labels, Barlow for sentences.
-   LAYOUT: words left on a pale wash, the wall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e9e6df;--ink:#1e2230;--inkdk:#ffffff;--acc:#d8432c;--accdk:#ffcc2e;--lab:#2f5fc8;--labdk:#9fc0ff}
+/* VOICE: an encouraging senior cadet coach: calm, clear, cheering on a first-time instructor.
+   IDEA: the squadron classroom on practice day. Cadets take turns teaching a 15-minute lesson to their peers: the plan goes to the assessor, the order goes up on the board, the area is set up, the lesson is taught with a plan, a method and an aid, a big timer counts down, the assessor fills in the form, feedback follows, the next cadet walks up, and the debrief closes the day.
+   PICTURE: inked whiteboard with marker writing and a big countdown timer, the first-time instructor at the front, an officer assessor with a clipboard, cadets seen from behind at their desks, inked cartoon cadets (no wedge caps indoors).
+   COLOUR and TYPE: classroom cream, whiteboard white, marker blue, red and green, uniform blue, timer green turning red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the classroom right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -52,8 +52,6 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
  .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
 }
 @media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
-.col b.y{color:var(--acc);font-size:1.08em}body.dk .col b.y{color:var(--accdk)}
-.ls li small{display:block;font-size:.78em;opacity:.75}
 </style>
 </head>
 <body>
@@ -83,56 +81,99 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <nav id="nav" aria-label="Slides"></nav>
 <script src="../../../assets/adapt.js"></script>
 <script src="../../../assets/deck.js"></script>
-<script src="../../../assets/ambient.js"></script>
 <script src="../../../assets/world.js"></script>
 <script>
 {
-const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,TAU,PI}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sqrt}=Math;const g=()=>W.g;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
-const fp=(c,a)=>poly(c,a.reduce((r,v,i)=>(i%2?r[r.length-1].push(v):r.push([v]),r),[]));
-const WALL='#d9d6cf',WALL2='#c9c5bc',INK='#1e2230',HOLD=['#ff5a36','#2f7bff','#22b573','#ffcc2e','#a35cff','#ff4fa3'],ROPE='#ff8a1e';
+/* ================= EO M309.07: the squadron classroom on practice day ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
-let LEVEL=0;/* how high up the wall this slide is: the climb goes up through the deck */
-/* ---------- an indoor climbing gym: one tall wall, climbed slide by slide ---------- */
-function wall(){box(WALL,-140,-90,280,200);const G=g();G.strokeStyle='rgba(0,0,0,.06)';G.lineWidth=.3;for(let x=-140;x<140;x+=24){G.beginPath();G.moveTo(x,-90);G.lineTo(x,110);G.stroke()}
- const off=(LEVEL*40)%24;for(let y=-90-off;y<110;y+=24){G.beginPath();G.moveTo(-140,y);G.lineTo(140,y);G.stroke()}
- /* bolt holes and scattered holds, shifted as we climb */for(let i=0;i<60;i++){const q=W.R[i],x=-130+q[0]*260,y=((q[1]*220+LEVEL*40)%220)-100;al(.35);dot('#8f8b82',x,y,.35);al(1);if(i%3===0){al(.45);hold(x+3,y+2,1+q[2]*1.6,HOLD[i%6],q[2]*6);al(1)}}
- /* height marks on the left edge */for(let k=-2;k<6;k++){const y=60-k*24+((LEVEL*40)%24);const m=floor(LEVEL*40/24)+k;if(m<0)continue;box(INK,43,y,4,.4);al(.6);txt(m*2+' m',40,y+.8,1.8,INK);al(1)}}
-function hold(x,y,r,c,a=0){const G=g();G.save();G.translate(x,y);G.rotate(a);G.fillStyle=c;G.beginPath();G.moveTo(r,0);for(let i=1;i<7;i++){const t=i/7*TAU,rr=r*(.75+.25*sin(i*2.3));G.lineTo(cos(t)*rr,sin(t)*rr)}G.closePath();G.fill();G.fillStyle='rgba(0,0,0,.18)';G.beginPath();G.arc(r*.2,r*.25,r*.45,0,TAU);G.fill();G.fillStyle='#555';G.beginPath();G.arc(0,0,r*.15,0,TAU);G.fill();G.restore()}
-/* a climber: hips at (x,y), reaching with a pose 0..1 */
-function climber(x,y,s,c='#2f7bff',reach=0){const G=g();G.save();G.translate(x,y);G.scale(s,s);const r=sin(reach*PI);G.strokeStyle=INK;G.lineCap='round';G.lineWidth=1.3;
- G.beginPath();G.moveTo(0,0);G.lineTo(-3,5);G.lineTo(-2,9);G.moveTo(0,0);G.lineTo(3,4);G.lineTo(4,8);G.stroke();
- G.strokeStyle=c;G.lineWidth=2.2;G.beginPath();G.moveTo(0,0);G.lineTo(0,-7);G.stroke();G.strokeStyle=INK;G.lineWidth=1.2;G.beginPath();G.moveTo(0,-6);G.lineTo(-4,-9-r*2);G.lineTo(-5,-13-r*3);G.moveTo(0,-6);G.lineTo(4,-8);G.lineTo(5,-12+r);G.stroke();
- G.fillStyle='#f0c8a0';G.beginPath();G.arc(0,-9.4,1.8,0,TAU);G.fill();G.fillStyle=c;G.beginPath();G.arc(0,-10,1.9,PI,TAU);G.fill();box(ROPE,-1.6,-.6,3.2,1.2);G.restore()}
-function stander(x,y,s,c='#2f5fc8'){const G=g();G.save();G.translate(x,y);G.scale(s,s);G.strokeStyle=INK;G.lineCap='round';G.lineWidth=1.3;G.beginPath();G.moveTo(-1.2,0);G.lineTo(-1.6,-6);G.moveTo(1.2,0);G.lineTo(1.6,-6);G.stroke();G.fillStyle=c;G.beginPath();G.roundRect(-2.6,-13,5.2,7.5,1.4);G.fill();G.beginPath();G.moveTo(-2.4,-12);G.lineTo(-4,-7);G.moveTo(2.4,-12);G.lineTo(4,-7);G.stroke();G.fillStyle='#f0c8a0';G.beginPath();G.arc(0,-15.2,2,0,TAU);G.fill();G.fillStyle=INK;G.beginPath();G.arc(0,-15.8,2.05,PI,TAU);G.fill();G.restore()}
-function rope(x1,y1,x2,y2,sag=3){const G=g();G.strokeStyle=ROPE;G.lineWidth=.5;G.beginPath();G.moveTo(x1,y1);G.quadraticCurveTo((x1+x2)/2+sag,(y1+y2)/2,x2,y2);G.stroke()}
-function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
-function route(x,y0,y1,c){for(let i=0;i<7;i++){const t=i/6,yy=mix(y0,y1,t),xx=x+sin(i*1.7)*5;hold(xx,yy,1.8,c,i);box(c,xx-1.6,yy+2.2,3.2,.5)}}
-/* a clipboard (lesson plan or assessment form) */
-function clip(x,y,w,h,rows,c='#fff',p=1){fp('#b98a4c',[x-w/2-1,y-h/2-1,x+w/2+1,y-h/2-1,x+w/2+1,y+h/2+1,x-w/2-1,y+h/2+1]);box(c,x-w/2,y-h/2,w,h);box('#8a8f9c',x-3,y-h/2-2,6,2.4);for(let i=0;i<rows;i++){if(i/rows>p)break;box(i%3===1?'#cfcac0':'#dad6cc',x-w/2+2,y-h/2+3+i*(h-5)/rows,(w-4)*(i%2?.7:.9),1.2)}}
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
+function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
+ BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
+ /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
+ /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
+ if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
+ /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
+ if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
+ /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
+function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
+function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
+function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const se=()=>W.SE||0;const ROW=[[14],[24],[34],[44]];
+function bt(s,c=MK[0],y=-11,z=2.8){btxt(s,24,y,z,c)}
+function asr(x=40,o={}){officer(x,.7,{mouth:o.mouth||'smile',look:[-1,0],L:o.L||[-4,-16],R:o.R||[4,-16],...o});if(o.form!==false){g.save();g.translate(x,31-15*.7);BX('#8a6a3a',-2.4,-2,4.8,6,.25);BX('#fff',-2,-1.4,4,5,.2);g.restore()}}
+function first(x=8,o={}){cad(x,31,.74,{mouth:'talk',look:[.4,0],R:o.R||[8,-24],L:o.L,ph:2,skin:CSK[4],hair:CHR[4],long:true,pl4:false,...o})}
+function cls(board,o={}){room('day',{board});if(o.t!==false)first(o.tx||8,o.tc||{});if(o.a!==false)asr(o.ax||40,o.ac||{});desks(o.row||ROW)}
 const S={
- title:{m:'gym',L:0,z:1.25,d(){route(14,34,-24,HOLD[0]);const k=(W.T*.15)%1,i=floor(k*6),e=sm((k*6)%1),y=mix(30-i*9.5,30-(i+1)*9.5,e);climber(14+sin(i*1.7)*3,y,1.2,'#2f7bff',e);rope(14,y,14,-30,2);word('15:00',34,-18,5,HOLD[0],pr(.6,.4))}},
- why:{m:'gym',L:1,z:1.25,d(){/* practise with your peers, get feedback, gain confidence */route(4,34,-22,HOLD[1]);const y=10+sin(W.T*.6)*4;climber(6,y,1.2,'#22b573',.5+.5*sin(W.T));rope(6,y,6,-30);stander(30,34,1.3*.9);pill('NICE MOVE!',30,14,{bg:HOLD[2],z:2.4});word('CONFIDENCE',4,-26,3,HOLD[1],pr(.6,.6))}},
- plan:{m:'gym',L:2,z:1.25,d(){/* step 1: give your lesson plan to the assessor */const k=sm(pr(1.2,.3));stander(-4,26,1.4*.9);stander(32,26,1.4*.9);clip(mix(2,22,k),mix(12,14,k),10,13,6);word('LESSON PLAN',mix(2,22,k),3,2.4,INK,pr(.5,.2));word('ASSESSOR',32,32,2.4,HOLD[1],pr(.5,1))}},
- order:{m:'gym',L:3,z:1.25,d(){/* step 2: decide the order: one route tag per cadet */for(let i=0;i<6;i++){const x=-14+i*10,k=sm(pr(.4,.2+i*.2));route(x,34,-14,HOLD[i]);al(k);fp(HOLD[i],[x-3,-24,x+3,-24,x+3,-19,x-3,-19]);txt(String(i+1),x,-20.4,2.6,'#fff');al(1)}word('THE ORDER',12,42,3,INK,pr(.5,1.4))}},
- prep:{m:'gym',L:4,z:1.25,d(){/* step 3: the next cadet prepares the area */const k=sm(pr(1.2,.3));fp('#2a3550',[-18,32,42,32,42,40,-18,40]);for(let i=0;i<5;i++)box('#3b4a6e',-16+i*12,33,10,6);/* whiteboard */box('#fff',0,-18+20*(1-k),24,16);box(INK,0,-18+20*(1-k),24,.8);box(INK,0,-2.8+20*(1-k),24,.8);
-  for(let i=0;i<3;i++)box(HOLD[i],3+i*6,-12+20*(1-k),4,1);stander(-8,22,1.4*.9);word('SET UP THE AREA',12,-22,3,INK,pr(.5,.6))}},
- teach:{m:'gym',L:5,z:1.25,d(){/* step 4: instruct 15 minutes, with a lesson plan, a method and an aid */const st=W.ST;route(6,34,-24,HOLD[3]);const y=20-W.E*1.2%30;climber(8,max(-14,20-W.E*2),1.2,'#a35cff',(W.T*.8)%1);rope(8,max(-14,20-W.E*2),8,-32);
-  const L=['LESSON PLAN','METHOD','AID'];L.forEach((s,i)=>{if(st>i)pill(s,32,-12+i*10,{bg:[HOLD[0],HOLD[1],HOLD[2]][i],z:2.6})})}},
- timer:{m:'gym',L:5.5,z:1.25,d(){/* a 15-minute lesson timer: each click starts the next cadet */const st=W.ST,left=st>0?max(0,900-W.SE):900,mm=floor(left/60),ss=floor(left%60),G=g();
-  G.fillStyle=INK;G.beginPath();G.roundRect(-14,-16,52,34,3);G.fill();const t=(st>0?mm:15)+':'+String(st>0?ss:0).padStart(2,'0');txt(t,12,4,13,left<=120&&st>0?HOLD[0]:HOLD[3]);
-  const p=1-left/900;box('#3a4258',-10,12,44,2);box(left<=120?HOLD[0]:HOLD[2],-10,12,44*p,2);txt(st>0?'CADET '+st:'CLICK TO START',12,-9,3,'#fff');if(st>0&&left<=0)pill('TIME',12,26,{bg:HOLD[0],z:3})}},
- assess:{m:'gym',L:6,z:1.25,d(){/* step 5: assess with the Instructional Techniques Assessment Form */clip(12,8,30,40,10,'#fff',pr(1.6,.3));for(let i=0;i<4;i++){box('#b9b6ae',0,-5+i*9,24,4)}word('GREY = 309 PC',12,36,2.6,INK,pr(.5,1.4));const k=(W.T*.6)%1;fp(INK,[30-k*4,-8+k*20,33-k*4,-11+k*20,34-k*4,-10+k*20,31-k*4,-7+k*20])}},
- feed:{m:'gym',L:7,z:1.25,d(){/* step 6: feedback after each lesson; then the next cadet */const st=W.ST;stander(-2,26,1.5*.9);stander(26,26,1.5*.9);if(st>=1){pill('FEEDBACK',12,4,{bg:HOLD[2],z:3})}if(st>=2){const k=stp(1,.8);al(k);route(38,30,-14,HOLD[4]);climber(38,mix(30,12,k),1,'#ff4fa3',.5);al(1);word('NEXT CADET',38,-20,2.8,HOLD[4],k)}}},
- brief:{m:'gym',L:8,z:1.25,d(){/* the debrief at the top: best practices, trends, re-motivation */const st=W.ST;fp('#e9e6df',[-20,4,44,4,44,8,-20,8]);
-  /* the summit bell */const sw=sin(W.T*4)*.3*(st>=3?1:0),G=g();G.save();G.translate(36,-14);G.rotate(sw);fp('#d9a441',[-4,0,4,0,5,7,-5,7]);dot('#a8782a',0,8,1.2);G.restore();line(INK,.6,36,-20,36,-14);
-  for(let i=0;i<3;i++)climber(-6+i*12,2,1.1,HOLD[i+1],0);const L=['BEST PRACTICES','TRENDS TO IMPROVE','RE-MOTIVATION'];L.forEach((s,i)=>{if(st>i)pill(s,6,16+i*8,{bg:[HOLD[2],HOLD[1],HOLD[0]][i],z:2.4})})}},
- groups:{m:'gym',L:8.5,z:1.25,d(){/* large group: split it, with more instructors */for(let w=0;w<3;w++){const x=-10+w*22,k=sm(pr(.5,.2+w*.3));al(k);fp(['#cfcac0','#d4d0c7','#cbc6bb'][w],[x-9,-22,x+9,-22,x+9,30,x-9,30]);route(x,26,-16,HOLD[w*2]);climber(x+1,8-w*6,1,HOLD[w+1],.4);stander(x,38,1.1*.9);al(1)}word('MORE INSTRUCTORS',12,-28,2.8,INK,pr(.5,1.2))}},
- end:{m:'gymdk',L:9,z:1.2,d(){route(12,30,-20,HOLD[3]);climber(13,-14,1.3,'#2f7bff',.2);rope(13,-14,13,-30)}}
+ title:{d(){cls(()=>{bt('MY FIRST LESSON',MK[1]);btxt('15 MIN',24,0,6,MK[0])})}},
+ why:{d(){cls(()=>{bt('PRACTISE WITH FRIENDS');['PRACTISE','FEEDBACK','CONFIDENCE'].forEach((s,i)=>{btxt(s,24,-4+i*5,2.6,MK[i])})},{row:[[14,1,{hand:1}],[24],[34,1,{hand:-1}],[44]]})}},
+ plan:{d(){const q=min(1,(se()%4)/2);cls(()=>{bt('STEP 1: HAND IN YOUR PLAN')},{tx:mix(12,32,q),tc:{R:[7,-16],look:[1,0],walk:q<1?W.T*5:undefined},ac:{L:[-6,-16]}});sheet(mix(12,32,q)+5,20,4,5,.1)}},
+ order:{d(){cls(()=>{bt('STEP 2: THE ORDER');for(let k=0;k<6;k++){const on=k===floor(W.T/2)%6;BX(on?'#fff7a8':null,10+(k%3)*10,-5+floor(k/3)*6,8,4.4,.3);btxt('CADET '+(k+1),14+(k%3)*10,-2.8+floor(k/3)*6,1.6,MK[3])}},{t:false})}},
+ prep:{d(){cls(()=>{bt('STEP 3: SET UP')},{tx:20,tc:{R:[6,-10],L:[-6,-10],look:[0,.6],mouth:'flat'}});BX('#9a6a3a',12,22,18,2,.4);L(DARK,.6,14,24,14,31);L(DARK,.6,28,24,28,31);g.save();g.translate(16,19.6);P('#fff',[[-3,0],[3,-.3],[3.6,0],[3,.3]],.25);P('#d42a20',[[-2.6,0],[-3.2,-1.4],[-2.4,-1.4],[-2,0]],.2);g.restore();sheet(24,20.4,4,3,0)}},
+ teach:{d(){const st=W.ST;cls(()=>{bt('STEP 4: TEACH 15 MINUTES');if(st>=2){btxt('METHOD: DEMONSTRATION',24,-3,2.2,MK[0])}if(st>=3){P('#fff',[[18,4],[28,3],[30,4],[28,5]],.3);P('#d42a20',[[19,4],[18,2],[19.4,2],[20.4,4]],.25);btxt('AID',34,4,2.2,MK[2])}},{tc:{R:st>=1?[6,-18]:[8,-24],hold:st>=1?()=>BX('#fff',4.6,-22,4,5,.2):undefined}})}},
+ timer:{d(){const st=W.ST,left=st>0?max(0,900-se()):900,mm=floor(left/60),ss=floor(left%60),red=left<=120&&st>0;cls(()=>{BX('#14161c',10,-13,28,18,.4);btxt((st>0?mm:15)+':'+String(st>0?ss:0).padStart(2,'0'),24,-5,10,red?'#ff4a3a':'#7fe0a0');const p=1-left/900;BX('#3a4258',12,1.4,24,1.6,0);BX(red?'#ff4a3a':'#7fe0a0',12,1.4,24*p,1.6,0);btxt(st>0?'CADET '+st:'CLICK TO START',24,8,2.4,MK[3]);if(st>0&&left<=0)btxt('TIME',36,-10,2.4,MK[1])})}},
+ assess:{d(){cls(()=>{bt('STEP 5: ASSESS');BX('#fff',14,-6,20,16,.3);for(let k=0;k<4;k++){BX('#cfd4d9',16,-4+k*3.4,12,1.6,0);if(k<=floor(W.T/1.5)%5-1)tickB(31,-3.2+k*3.4)}},{ax:36,ac:{L:[-2,-14],R:[3,-12],mouth:'flat'}})}},
+ feed:{d(){const st=W.ST;const q=st>=2?min(1,(se()%5)/3):0;cls(()=>{bt(st>=2?'NEXT CADET':'FEEDBACK',st>=2?MK[2]:MK[1])},{tc:{mouth:'smile',look:[1,0],R:[6.4,-11.6]},ac:{mouth:st===1?'talk':'smile',L:[-7,-24]},ax:20});if(st>=2)cad(mix(46,32,q),31,.7,{mouth:'grin',walk:q<1?W.T*5:undefined,look:[-1,0],skin:CSK[2],hair:CHR[3],ph:7})}},
+ brief:{d(){const st=W.ST;cls(()=>{bt('DEBRIEF');['BEST PRACTICES','TRENDS TO IMPROVE','RE-MOTIVATION'].forEach((s,i)=>{if(st>i){tickB(12,-4+i*5,MK[i]);btxt(s,15,-4+i*5,2.4,MK[3],'left')}})},{t:false,ax:8,ac:{look:[1,0],L:[-7,-24],mouth:'talk',form:false}})}},
+ groups:{d(){room('day',{board(){bt('SPLIT INTO GROUPS');btxt('GROUP 1',15,0,2.6,MK[0]);btxt('GROUP 2',33,0,2.6,MK[2]);bline(MK[3],.4,24,-6,24,8)}});first(8,{});asr(42,{form:true});desks([[10],[18],[34],[42]])}},
+ end:{d(){room('evening',{board(){btxt('PLAN, METHOD, AID',24,-6,3.4,MK[0]);btxt('EVERY TIME',24,1,2.6,MK[2])}});desks([])}}
 };
-const FIT={title:[1.05,14,8],why:[1.1,12,6],plan:[1.15,12,14],order:[1.05,12,6],prep:[1.05,12,8],teach:[1.1,14,6],timer:[1.25,12,4],assess:[1.15,12,8],feed:[1.05,15,8],brief:[1.15,12,10],groups:[1.05,12,6],end:[1.1,12,6]};
-Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.1,12,8],LV=S[k].L||0;S[k].d=function(){LEVEL=LV;k==='end'?box('#1c2232',-140,-90,280,200):wall();if(k!=='end')Amb.draw(W.g,innerWidth,innerHeight,W.T,'gym',{dpr:W.g.canvas.width/innerWidth});const G=g();G.save();G.translate(12,8);G.scale(kk,kk);G.translate(-cx,-cy);d0.call(this);G.restore()}});
+const FIT={};const MOOD={end:'evening'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{gym:{sky:[WALL,WALL,WALL],hill:[WALL,WALL],ground:[WALL,WALL],deco:WALL},gymdk:{sky:['#1c2232','#1c2232','#1c2232'],hill:['#1c2232','#1c2232'],ground:['#1c2232','#1c2232'],deco:'#1c2232',dk:1}},
+ moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
