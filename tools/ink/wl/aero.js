@@ -5,7 +5,7 @@ function skyBG(mood='day',flow=1,ground=1){const ev=mood==='evening';BX(lg(0,-30
  if(ground){P(ev?'#c9a77a':'#a9c98e',[[-80,52],[-20,50],[40,51],[160,49],[160,70],[-80,70]],0);for(let k=0;k<12;k++){const x=(((k*17-T*2*flow)%200)+200)%200-60;BX('#8fb877',x,51,6,.8,0)}}}
 function speedLines(n=6,y0=14,dy=6,sp=1){for(let i=0;i<n;i++){const q=((T*1.2*sp+i*.37)%1);al(.5,()=>L('#fff',.35,60-q*90,y0+i*dy,52-q*90,y0+i*dy))}}
 function rot(px,py,a,fn){g.save();g.translate(px,py);g.rotate(a);fn();g.restore()}
-function HC(o,k,c){return (o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k))))?(sin(T*5)>-.3?HI:c):c}
+function HC(o,k,c){if(o.cols&&o.cols[k])return o.cols[k];return (o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k))))?(sin(T*5)>-.3?HI:c):c}
 /* side view, nose right, local ground y 5.6. o: elev (+ up), flap (+ down), trim, rud (swing shading), hi, spin */
 function bigSide(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(-a);g.scale(s,s);const e=o.elev||0,f=o.flap||0;
  P(HC(o,'fin',AW),[[-15,-3],[-20,-3],[-22.6,-11],[-19.8,-11]],.4);
@@ -56,3 +56,6 @@ function vortex(x,y,r,dir=1){for(let k=0;k<3;k++){g.strokeStyle='rgba(255,255,25
 function axisLine(x1,y1,x2,y2,c,lab,lx,ly){g.setLineDash([1,.6]);L(c,.45,x1,y1,x2,y2);g.setLineDash([]);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
 function curl(x,y,r,a0,a1,c){g.strokeStyle=c;g.lineWidth=.6;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();const ex=x+r*cos(a1),ey=y+r*sin(a1),tx=-sin(a1),ty=cos(a1);P(c,[[ex+tx*1.4,ey+ty*1.4],[ex-ty*.8,ey+tx*.8],[ex+ty*.8,ey-tx*.8]],0)}
 function forceA(x1,y1,x2,y2,c,lab,lx,ly){arrowR(x1,y1,x2,y2,c,.8);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
+function birdApron(){BX('#a3a8ad',-80,-60,240,130,0);for(let k=0;k<12;k++)BX('#ffcf24',-60+k*12,45,6,.6,0);L('#ffcf24',.6,-80,9,160,9);for(let k=0;k<20;k++)BX('#9aa0a6',-70+k*9,-60,.3,130,0)}
+function pedals(x,y,s,push){/* rudder pedals seen from the pilot's seat */g.save();g.translate(x,y);g.scale(s,s);BX('#3b3f48',-12,4,24,3,.4);for(const sd of[-1,1]){const dn=push===sd?1.6:0;L(DARK,.8,sd*5,4,sd*5,-2+dn);RR(push===sd?HI:'#5f6873',sd*5-2.6,-4+dn,5.2,3,.6,.4);txt(sd<0?'LEFT':'RIGHT',sd*5,9,1.6,DARK)}g.restore()}
+function stick(x,y,s,dx,dy){/* control column: dx side, dy back (+) */g.save();g.translate(x,y);g.scale(s,s);RR('#3b3f48',-5,6,10,2.4,.6,.4);L(DARK,1.2,0,6,dx*3,-6+dy*2.4);RR('#14161c',dx*3-3,-7+dy*2.4,6,1.6,.6,.3);g.restore()}
