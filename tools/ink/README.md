@@ -37,7 +37,7 @@ Then `python3 tools/check.py <ID>` until it says PASS.
 
 ## Topic worlds (December 2026)
 
-Every lesson gets its own real setting; the classroom (`hclass.js`) is only for M309.x and M409.x, or a last resort. The world libraries in `tools/ink/wl/` cover most topics:
+Every lesson gets its own world: a good cadet setting when there is one, otherwise a fun themed world (see STYLE.md). The plain classroom (`hclass.js`) is no longer used as a theme. The fun worlds built in December 2026 (comic page, corkboard, shadow board, doll-house school, climbing gym, winter carnival, planner's table, TV studio, reef, railway, race weekend, concert hall, puppet theatre, control tower, rocket, sailing, board game, big top, building site, mountain, stars, mirror lake, greenhouse, geese, paper planes) are in `wl/sw<num>.js` with their game bays `wl/bay_*.js`. The world libraries in `tools/ink/wl/` cover most topics:
 
 - `hcstc.js` summer training centre, outdoors, flags, tents, bus, signposts; `hairshow.js` adds real aircraft (`acft.js`).
 - `haero.js` aerodynamics (forces, airfoils, control surfaces); `hbp.js` blueprints; `hfi.js` flight instruments and cockpit.
