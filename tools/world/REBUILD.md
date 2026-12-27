@@ -8,8 +8,8 @@ Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for
 - [x] M106.01 Identify the Parts and the Characteristics of the Daisy 853c Air Rifle
 - [x] M106.02 Carry Out Safety Precautions on the Cadet Air Rifle
 - [x] M106.03 Apply Basic Marksmanship Techniques
-- [ ] M106.04 Follow Rules and Commands on an Air Rifle Range
-- [ ] M106.05 Participate in Marksmanship Familiarization Using the Cadet Air Rifle
+- [x] M106.04 Follow Rules and Commands on an Air Rifle Range
+- [x] M106.05 Participate in Marksmanship Familiarization Using the Cadet Air Rifle
 - [ ] M107.01 Discuss Year One Training
 - [ ] M107.02 Identify Air Cadet and RCAF Officer Ranks
 - [ ] M107.03 Observe Rules and Procedures for the Paying of Compliments

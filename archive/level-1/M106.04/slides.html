@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>EO M106.04 Follow Rules and Commands on an Air Rifle Range</title>
+<meta content="Animated presentation for Air Cadets lesson EO M106.04, follow rules and commands on an air rifle range. A split-flap command board flips each RSO command, and a top-down plan of the range lanes shows what cadets do: the eight range rules, cover off your firing point, adopt the prone position, load and commence firing, cease fire, unload and prepare for inspection, change targets and change relays." name="claude:search"/>
+<link href="../../../assets/fonts.css" rel="stylesheet"/>
+<style>
+/* VOICE: the RSO. Firm, short, nothing extra. The command, then exactly what you do.
+   IDEA: a split-flap departures board that calls range commands. When the board flips, the range moves.
+   PICTURE: a black split-flap board across the top flips each command letter by letter; under it, a top-down plan of three range lanes (targets at 10 m, mats on the firing point, the area behind it) shows the cadets moving as each command is given.
+   COLOUR and TYPE: off-white range-plan paper with black ink, a black board with signal-yellow letters, red only for stop and danger. Barlow Condensed for the board and labels, Barlow for actions.
+   LAYOUT: board on top, full width; actions at left below it; the lane plan at right; numbered lane markers along the bottom are the navigation. */
+:root{--paper:#efeee9;--ink:#141414;--board:#121212;--flap:#ffd23f;--red:#e3412b;--mute:#6b6a64;--rule:#c9c7bf}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4vw;top:calc(var(--bh,24vh) + 4vh);bottom:11vh;width:min(42vw,680px);display:flex;flex-direction:column}
+.col>*{opacity:0;transition:opacity .2s}.slide.on .col>*{opacity:1;transition:opacity .45s .35s}
+.k{margin:0 0 .6em;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.k em{font-style:normal;color:var(--red)}
+h2{font:700 clamp(28px,min(3.4vw,6vh),54px)/.95 "Barlow Condensed",sans-serif;margin:0 0 .35em;text-wrap:balance}
+.col p{margin:.25em 0;font-size:clamp(16px,min(1.65vw,2.9vh),25px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.25vw,2.2vh),18px);color:var(--mute)}
+b{font-weight:600}
+.ls{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:clamp(2px,.55vh,7px);font-size:clamp(14px,min(1.4vw,2.55vh),21px);counter-reset:n var(--start,0)}
+.ls li{position:relative;padding-left:2.1em;counter-increment:n;transition:opacity .3s}
+.ls li::before{content:counter(n);position:absolute;left:0;top:.08em;min-width:1.55em;text-align:center;font:700 .85em/1.5 "Barlow Condensed",sans-serif;background:var(--board);color:var(--flap)}
+.ls[data-steps] li{opacity:.33}.ls[data-steps] li.in{opacity:1}
+.ls li.now::before{background:var(--red);color:#fff}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
+.qc li{border-top:2px solid var(--ink);padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(18px,min(1.9vw,3.3vh),28px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:"Q" counter(q) "  ";color:var(--red)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),22px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+#lanes{position:fixed;left:4vw;right:4vw;bottom:3.2vh;display:flex;gap:3px;z-index:5}
+#lanes button{appearance:none;flex:1;max-width:40px;height:24px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 11px "Barlow Condensed",sans-serif;padding:0;cursor:pointer}
+#lanes button.done{background:var(--ink);color:var(--paper)}#lanes button.cur{background:var(--flap);border-color:var(--ink);color:var(--ink)}
+#lanes button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7.5vh;max-height:44vh;overflow:hidden}
+ .ls{gap:1px}#lanes{bottom:2.4vh;gap:2px}#lanes button{height:16px;font-size:9px;border-width:1px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important}}
+/*EMPH*/.slide p>b:not([class]),.slide li>b:not([class]),.slide .ans b:not([class]),.slide .a b:not([class]){color:var(--red);font-weight:700;font-size:1.08em}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true" id="c"></canvas>
+<section class="slide" data-board="FOLLOW RULES AND|COMMANDS ON THE RANGE" data-id="title"><div class="col"><p class="k">EO M106.04</p><h2 class="lt">Follow Rules and Commands on an Air Rifle Range</h2><p class="big">Range rules</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Follow Rules and Commands on an Air Rifle Range</p><p>Range rules, and what to do on every command.</p></aside></section>
+<section class="slide" data-board="REVIEW|M106.03" data-id="review"><div class="col"><ol class="qc">
+<li><span class="q">A good prone position helps you keep?</span><div class="ans" data-s="1"><span>Comfort and stability.</span></div></li>
+<li><span class="q">Sight alignment is made of which three things?</span><div class="ans" data-s="2"><span>The eye, the rear sight and the front sight.</span></div></li>
+<li><span class="q">What is added to the innermost ring for a sight picture?</span><div class="ans" data-s="3"><span>A bull's-eye.</span></div></li></ol></div><aside class="say" hidden=""><p>A good prone position helps you keep which two things?</p><p>Comfort and stability.</p><p>Sight alignment is made of which three things?</p><p>The eye, the rear sight and the front sight.</p><p>What is added to the innermost ring for a sight picture?</p><p>A bull's-eye.</p></aside></section>
+<section class="slide" data-board="SAFETY IS|NUMBER ONE" data-id="why"><div class="col"><p class="k">Why this matters</p><h2>Everyone does their part</h2><p class="big">Firearms safety is the number one priority</p><p class="big"><b>Not knowing</b><br/><b>Mishandling</b></p></div><aside class="say" hidden=""><p>Everyone does their part</p><p>Firearms safety is the number one priority, on and off the range.</p><p>Most incidents in marksmanship come from not knowing the proper rifle procedures, or from mishandling.</p></aside></section>
+<section class="slide" data-board="RANGE STANDING|ORDERS" data-id="rso"><div class="col"><p class="k">Rules</p><h2>Every range has its own orders</h2><p class="big"><b>Range Standing Orders</b></p></div><aside class="say" hidden=""><p>Every range has its own orders</p><p>Range Standing Orders are written for each range. They list the rules for that range.</p><p>Your instructor will read the local Range Standing Orders now.</p><p>Then: the general rules that apply on every range.</p></aside></section>
+<section class="slide" data-board="RULES ON|EVERY RANGE" data-id="rules" data-steps="8"><div class="col"><p class="k">Rules · General</p><ol class="ls" data-steps="8">
+<li class="big" data-s="1">Prove rifles safe when picked up</li>
+<li class="big" data-s="2">Rifles are never pointed at any person</li>
+<li class="big" data-s="3">Safety rods in when not in use</li>
+<li class="big" data-s="4">Horseplay is forbidden on the range</li>
+<li class="big" data-s="5">Always point down range</li>
+<li class="big" data-s="6">No eating</li>
+<li class="big" data-s="7">Everyone reads the Range Standing Orders</li>
+<li class="big" data-s="8">Always obey the RSO</li></ol></div><aside class="say" hidden=""><p>Prove rifles safe when picked up, handed to or received from another person.</p><p>Rifles are never pointed at any person.</p><p>Safety rods go in the barrels of rifles not in use on the range.</p><p>Horseplay is forbidden on the range.</p><p>Rifles, loaded or not, always point down range.</p><p>No eating on or near the range, or around the pellets.</p><p>Everyone reads, or is briefed on, the Range Standing Orders.</p><p>The RSO's directions and orders are obeyed at all times.</p></aside></section>
+<section class="slide" data-board="CHECK|RULES" data-id="q1"><div class="col"><ol class="qc">
+<li><span class="q">When do you prove a rifle safe?</span><div class="ans" data-s="1"><span>When it is picked up</span></div></li>
+<li><span class="q">When can a rifle be pointed at someone?</span><div class="ans" data-s="2"><span>Never.</span></div></li>
+<li><span class="q">When do you follow the RSO's directions and orders?</span><div class="ans" data-s="3"><span>At all times.</span></div></li></ol></div><aside class="say" hidden=""><p>When do you prove a rifle safe?</p><p>When it is picked up, handed to or received from another person.</p><p>When can a rifle be pointed at someone?</p><p>Never.</p><p>When do you follow the RSO's directions and orders?</p><p>At all times.</p></aside></section>
+<section class="slide" data-board="RANGE COMMANDS|DRY FIRE ONLY" data-id="cmds"><div class="col"><p class="k">Commands</p><h2>Watch, then copy</h2><p class="big">All loading and firing is simulated</p></div><aside class="say" hidden=""><p>Watch, then copy</p><p>Your instructor shows each command and what you do. Then you do it.</p><p>All loading and firing is simulated. No pellets are fired.</p></aside></section>
+<section class="slide" data-board="COVER OFF YOUR|FIRING POINT" data-id="cover"><div class="col"><p class="k"><em>Command</em> · 1</p><h2>Stand up, move behind the firing point</h2><p class="big">Then wait for the next command</p></div><aside class="say" hidden=""><p>Stand up, move behind the firing point</p><p>Then wait for the next command.</p></aside></section>
+<section class="slide" data-board="PLACE YOUR EQUIPMENT|DOWN AND STAND BACK" data-id="equip"><div class="col"><p class="k"><em>Command</em> · 2</p><h2>Equipment on the mat, stand back</h2><p class="big">Lay your equipment down on the mat</p></div><aside class="say" hidden=""><p>Equipment on the mat, stand back</p><p>Lay your equipment down on the mat. Stand back when you are finished.</p></aside></section>
+<section class="slide" data-board="ADOPT THE PRONE|POSITION" data-id="prone"><div class="col"><p class="k"><em>Command</em> · 3</p><h2>Down, rifle up, protection on</h2><p class="big">Adopt the prone position</p><p class="big">Put on eye protection</p></div><aside class="say" hidden=""><p>Down, rifle up, protection on</p><p>Adopt the prone position. Pick up the rifle. Ready your equipment.</p><p>Put on eye protection, and hearing protection if used.</p></aside></section>
+<section class="slide" data-board="RELAY 1  10 METRES|5 ROUNDS  GROUPING" data-id="type"><div class="col"><p class="k"><em>Command</em> · 4 · Type of firing</p><h2>Listen for the details</h2><p class="big">For example</p></div><aside class="say" hidden=""><p>Listen for the details</p><p>This command tells you about the range and the type of firing.</p><p>For example: relay number, 10 metres, five rounds, grouping, on your own time.</p></aside></section>
+<section class="slide" data-board="RELAY, LOAD,|COMMENCE FIRING" data-id="load" data-steps="12"><div class="col"><p class="k"><em>Command</em> · 5</p><ol class="ls" data-steps="12">
+<li class="big" data-s="1">Pick up the rifle with the left hand</li>
+<li class="big" data-s="2">Make sure the safety catch is ON</li>
+<li class="big" data-s="3">Pump, pause 3 seconds</li>
+<li class="big" data-s="4">Bring the pump handle back to closed</li>
+<li class="big" data-s="5">Load the pellet (simulate it today)</li>
+<li class="big" data-s="6">Close the bolt</li>
+<li class="big" data-s="7">Safety catch OFF, aim</li>
+<li class="big" data-s="8">Squeeze the trigger</li>
+<li class="big" data-s="9">Open the bolt, pump, reload, fire</li>
+<li class="big" data-s="10">Repeat the last step</li>
+<li class="big" data-s="11">Safety catch ON, bolt open, pump partly open</li>
+<li class="big" data-s="12">Lay down the rifle</li></ol></div><aside class="say" hidden=""><p>Pick up the rifle with the left hand.</p><p>Make sure the safety catch is ON.</p><p>Pump, pausing 3 seconds with the pump handle fully extended.</p><p>Bring the pump handle back to closed.</p><p>Load the pellet (simulate it today).</p><p>Close the bolt.</p><p>Safety catch OFF. Aim at the target.</p><p>Squeeze the trigger.</p><p>Open the bolt, pump, re-load, aim and fire.</p><p>Repeat the last step until firing is complete.</p><p>Then: safety catch ON, open the bolt, partially open the pump lever.</p><p>Lay down the rifle.</p></aside></section>
+<section class="slide" data-board="RELAY,|CEASE FIRE" data-id="cease" data-steps="1"><div class="col"><p class="k"><em>May be given</em> · Any time</p><h2>Stop. Safety ON. Rifle down.</h2><p class="big">On “Relay, cease fire”</p><p class="big rv" data-s="1" style="transition:opacity .4s">On “Relay, resume fire”</p></div><aside class="say" hidden=""><p>Stop. Safety ON. Rifle down.</p><p>On “Relay, cease fire”: stop firing immediately, put the safety catch ON and lay the rifle down.</p><p>On “Relay, resume fire”: put the safety OFF and continue the practice.</p></aside></section>
+<section class="slide" data-board="RELAY, UNLOAD AND|PREPARE FOR INSPECTION" data-id="un1" data-steps="7"><div class="col"><p class="k"><em>Command</em> · 6 · Steps 1 to 7</p><ol class="ls" data-steps="7">
+<li class="big" data-s="1">Pick up the rifle</li>
+<li class="big" data-s="2">Remove the five-pellet clip, if used</li>
+<li class="big" data-s="3">Pump (hold for 3 seconds and close)</li>
+<li class="big" data-s="4">Move the bolt forward</li>
+<li class="big" data-s="5">Safety catch OFF</li>
+<li class="big" data-s="6">Aim the rifle at the target</li>
+<li class="big" data-s="7">Pull the trigger</li></ol></div><aside class="say" hidden=""><p>Pick up the rifle.</p><p>Remove the five-pellet clip, if used.</p><p>Pump (hold for 3 seconds and close).</p><p>Move the bolt forward.</p><p>Safety catch OFF.</p><p>Aim the rifle at the target.</p><p>Pull the trigger.</p></aside></section>
+<section class="slide" data-board="RELAY, UNLOAD AND|PREPARE FOR INSPECTION" data-id="un2" data-steps="7"><div class="col"><p class="k"><em>Command</em> · 6 · Steps 8 to 14</p><ol class="ls" data-steps="7" style="--start:7">
+<li class="big" data-s="1">Open the bolt</li>
+<li class="big" data-s="2">Safety catch ON</li>
+<li class="big" data-s="3">Pump lever open 5 to 8 cm</li>
+<li class="big" data-s="4">Rifle on the shoulder, down range</li>
+<li class="big" data-s="5">Wait to be cleared by the RSO</li>
+<li class="big" data-s="6">Lay the rifle down</li>
+<li class="big" data-s="7">Remove eye protection</li></ol></div><aside class="say" hidden=""><p>Open the bolt.</p><p>Safety catch ON.</p><p>Open the pump lever 5 to 8 cm.</p><p>Rifle on the shoulder, muzzle down range.</p><p>Wait to be cleared by the RSO.</p><p>Lay the rifle down.</p><p>Remove eye protection, and hearing protection if used.</p></aside></section>
+<section class="slide" data-board="RELAY,|STAND UP" data-id="stand"><div class="col"><p class="k"><em>Command</em> · 7</p><h2>Stand up, leave it down</h2></div><aside class="say" hidden=""><p>Stand up, leave it down</p><p>Stand up and leave the equipment on the ground.</p></aside></section>
+<section class="slide" data-board="CHANGE|TARGETS" data-id="targets"><div class="col"><p class="k"><em>Command</em> · 8</p><h2>Walk down, swap, walk back</h2><p class="big">Move forward and walk down the lane</p><p class="big">Return to the firing point</p></div><aside class="say" hidden=""><p>Walk down, swap, walk back</p><p>Move forward and walk down the lane. Take down the old targets and put up new ones.</p><p>Return to the firing point.</p></aside></section>
+<section class="slide" data-board="CHANGE|RELAYS" data-id="relays"><div class="col"><p class="k"><em>Command</em> · 9</p><h2>Off you go, next relay in</h2><p class="big"><b>Covers off</b></p></div><aside class="say" hidden=""><p>Off you go, next relay in</p><p>Cadets who just fired pick up their personal equipment and move off the firing point.</p><p>The new relay covers off behind the firing point.</p></aside></section>
+<section class="slide" data-board="END OF LESSON|CHECK" data-id="q2"><div class="col"><ol class="qc">
+<li><span class="q">When is horseplay allowed on the range?</span><div class="ans" data-s="1"><span>Never. It is forbidden.</span></div></li>
+<li><span class="q">Who must read or be briefed on the Range Standing Orders?</span><div class="ans" data-s="2"><span>Everyone.</span></div></li>
+<li><span class="q">Which way must rifles point on the range?</span><div class="ans" data-s="3"><span>Down range, at all times.</span></div></li></ol></div><aside class="say" hidden=""><p>When is horseplay allowed on the range?</p><p>Never. It is forbidden.</p><p>Who must read or be briefed on the Range Standing Orders?</p><p>Everyone.</p><p>Which way must rifles point on the range?</p><p>Down range, at all times.</p></aside></section>
+<section class="slide" data-board="RANGE|CLEAR" data-id="end"><div class="fin" data-fx="stars" data-pal="#122030,#2a4560,#ffd36b" data-qs="screen"><ul class="fin-sum"><li><b>Safety</b> is the number one priority.</li><li>Follow the range rules and the RSO.</li><li>Know every <b>range command</b> and its action.</li></ul><p class="fin-close">Review the range commands handout before every marksmanship activity.</p></div></section>
+<nav aria-label="Slides" id="lanes"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d'),RM=Deck.reduced;
+const {sin,cos,PI,min,max,floor,round}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('section.slide')],ids=secs.map(s=>s.dataset.id),N=ids.length;
+const INK='#141414',PAPER='#efeee9',FLAP='#ffd23f',RED='#e3412b',MUTE='#6b6a64',RULE='#c9c7bf';
+/* reveal paragraphs with data-s inside .col (the resume-fire line) */
+document.querySelectorAll('.rv').forEach(p=>p.style.opacity=.25);
+/* ---------- split-flap board ---------- */
+const CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,.-';
+let cols,rows,cells=[],T=0,E=0,bx,by,bw,bh,cw,chh;
+function layout(){cols=wide?24:15;rows=wide?2:3;bx=w*.04;bw=w*.92;cw=bw/cols;chh=min(cw*1.42,wide?h*.085:h*.06);bh=chh*rows+(rows-1)*6+24;by=h*.035;document.documentElement.style.setProperty('--bh',(by+bh)+'px')}
+function wrap(text){const parts=text.split('|'),out=[];for(const p of parts){let line='';for(const wd of p.split(' ')){if(!wd){line+=' ';continue}const t=line?line+' '+wd:wd;if(t.length>cols){out.push(line);line=wd}else line=t}out.push(line)}
+ while(out.length>rows){const a=out.pop();out[out.length-1]+=' '+a}while(out.length<rows)out.push('');return out.map(l=>l.slice(0,cols).padEnd(cols,' '))}
+function setBoard(text){const lines=wrap(text);cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const to=lines[r][c],start=T+(RM?0:(c*.025+r*.08)),n=to===' '?0:3+floor(Math.random()*5);cells.push({to,start,n})}}
+function cellChar(cl){if(RM)return cl.to;const k=(T-cl.start)/.06;if(k<0)return ' ';if(k>=cl.n)return cl.to;return CH[1+floor(Math.random()*36)]}
+function board(){g.fillStyle='#121212';g.fillRect(bx,by,bw,bh);g.strokeStyle=INK;g.lineWidth=1;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cl=cells[r*cols+c];if(!cl)continue;const x=bx+c*cw+2,y=by+12+r*(chh+6),ww=cw-4;
+  g.fillStyle='#1f1f1f';g.fillRect(x,y,ww,chh);g.fillStyle='#000';g.fillRect(x,y+chh/2-1,ww,2);
+  const ch=cellChar(cl),flip=!RM&&T-cl.start>=0&&(T-cl.start)/.06<cl.n;
+  g.font=`700 ${chh*.72}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=flip?'#b89b2e':FLAP;g.fillText(ch,x+ww/2,y+chh*.53)}}
+/* ---------- lane plan ---------- */
+let px,py,pw,ph;function planRect(){const top=by+bh+h*.035;if(wide){px=w*.5;pw=w*.46;py=top;ph=h*.86-top}else{px=w*.05;pw=w*.9;py=top;ph=h*.5-top-8}}
+const st={who:[],};
+function person(x,y,s,mode,glasses){/* top-down: mode stand | prone */
+ g.fillStyle=INK;g.strokeStyle=INK;
+ if(mode==='prone'){g.beginPath();g.ellipse(x,y+s*1.2,s*.55,s*1.25,0,0,TAU);g.fill();g.beginPath();g.moveTo(x-s*.25,y+s*2.3);g.lineTo(x-s*.35,y+s*3.4);g.moveTo(x+s*.25,y+s*2.3);g.lineTo(x+s*.55,y+s*3.3);g.lineWidth=s*.28;g.lineCap='round';g.stroke();g.beginPath();g.arc(x,y-s*.05,s*.42,0,TAU);g.fill()}
+ else{g.beginPath();g.ellipse(x,y+s*.1,s*.8,s*.38,0,0,TAU);g.fill();g.beginPath();g.arc(x,y-s*.05,s*.36,0,TAU);g.fillStyle=INK;g.fill();g.strokeStyle=PAPER;g.lineWidth=2;g.stroke()}
+ if(glasses){g.fillStyle=FLAP;g.fillRect(x-s*.45,y-s*.3,s*.9,s*.16)}}
+function rifleTop(x,y,s,up){g.strokeStyle=INK;g.lineWidth=max(2,s*.18);g.lineCap='butt';g.beginPath();g.moveTo(x,y);g.lineTo(x,y-s*(up?3:2.6));g.stroke();g.lineWidth=max(3,s*.34);g.beginPath();g.moveTo(x,y+s*.2);g.lineTo(x,y-s*.8);g.stroke()}
+function arrow(x1,y1,x2,y2,c,lw=2){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1),k=8;g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-k*cos(a-.45),y2-k*sin(a-.45));g.lineTo(x2-k*cos(a+.45),y2-k*sin(a+.45));g.fill()}
+function lbl(t,x,y,sz,c=INK,al='center'){g.font=`700 ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function plan(id,s){g.fillStyle='#f7f6f2';g.fillRect(px,py,pw,ph);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(px+.75,py+.75,pw-1.5,ph-1.5);
+ g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();const L=3,lw=pw/L,tY=py+ph*.1,fpY=py+ph*.55,mY=fpY+ph*.03,mH=ph*.17,behY=py+ph*.85,u=min(lw*.15,ph*.055),fs=max(10,min(16,u*1.1));
+ /* lanes */
+ for(let i=1;i<L;i++){g.setLineDash([4,5]);g.strokeStyle=RULE;g.lineWidth=1;g.beginPath();g.moveTo(px+i*lw,tY);g.lineTo(px+i*lw,fpY);g.stroke();g.setLineDash([])}
+ lbl('DOWN RANGE ↑',px+pw/2,py+ph*.035,fs*.9,MUTE);
+ /* firing point line */
+ g.fillStyle=INK;g.fillRect(px,fpY-2,pw,4);lbl('FIRING POINT',px+8,fpY-fs*.8,fs*.8,INK,'left');
+ /* 10 m dimension */
+ if(id==='type'||id==='targets'){const dx=px+pw-14;arrow(dx,fpY-6,dx,tY+u*1.6,RED,1.5);arrow(dx,tY+u*1.6,dx,fpY-6,RED,1.5);lbl('10 M',dx-6,(tY+fpY)/2,fs*1.2,RED,'right')}
+ const T2=E;
+ for(let i=0;i<L;i++){const cx=px+lw*(i+.5);
+  /* target */
+  let fresh=1;if(id==='targets'){const c=(T2%7)/7;fresh=c>.45?1:0}
+  g.fillStyle='#fff';g.fillRect(cx-u*1.4,tY,u*2.8,u*2.8);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(cx-u*1.4,tY,u*2.8,u*2.8);for(let r=3;r>=1;r--){g.beginPath();g.arc(cx,tY+u*1.4,u*.4*r,0,TAU);g.fillStyle=r===1?INK:'#fff';g.fill();g.stroke()}
+  if(!fresh){g.fillStyle=MUTE;for(let k=0;k<4;k++){g.beginPath();g.arc(cx+sin(k*2.3+i)*u*.6,tY+u*1.4+cos(k*1.7+i)*u*.6,u*.12,0,TAU);g.fill()}}
+  /* mat */
+  g.fillStyle='rgba(20,20,20,.08)';g.fillRect(cx-lw*.3,mY,lw*.6,mH);g.strokeStyle=INK;g.lineWidth=1;g.strokeRect(cx-lw*.3,mY,lw*.6,mH);
+  const eq=['equip','prone','type','load','cease','un1','un2','stand','targets'].includes(id);
+  /* equipment on the mat: rifle, glasses */
+  const onMat=['equip','stand','targets'].includes(id)||(id==='relays'&&((T2%8)/8)<.3)||(id==='cease');
+  const prone=['prone','type','load','un1','un2','rules'].includes(id)||(id==='cease');
+  if(onMat&&!prone){rifleTop(cx-u*.8,mY+mH*.85,u*.9,true);g.fillStyle=FLAP;g.fillRect(cx+u*.6,mY+mH*.6,u*.9,u*.3);g.strokeStyle=INK;g.strokeRect(cx+u*.6,mY+mH*.6,u*.9,u*.3)}
+  if(prone){person(cx,mY+mH*.18,u*.9,'prone',id!=='rules');
+   const laid=id==='cease'&&s===0||(id==='load'&&s===12)||(id==='un2'&&s>=6);
+   if(!laid){rifleTop(cx+u*.35,mY+mH*.2,u*.9,true);if(id==='load'&&s>=7&&s<=10||id==='un1'&&s>=6||id==='cease'&&s===1){g.setLineDash([3,4]);arrow(cx+u*.35,mY,cx,tY+u*3.2,RED,1.2);g.setLineDash([])}}
+   else{g.strokeStyle=INK;g.lineWidth=max(2,u*.2);g.beginPath();g.moveTo(cx+u*1.2,mY+mH*.95);g.lineTo(cx+u*1.2,mY+mH*.35);g.stroke()}}
+  /* standing cadets */
+  let sy=null,sx=cx;
+  if(['title','why','rso','cmds','cover','review','q1','q2','end'].includes(id))sy=behY;
+  if(id==='equip'){sy=mix(mY+mH*.5,behY,sm(.2,.8,(T2%5)/5*1.6))}
+  if(id==='stand')sy=mY+mH*.5;
+  if(id==='targets'){const c=(T2%7)/7;sy=c<.4?mix(mY+mH*.5,tY+u*4,sm(0,.4,c)):c<.5?tY+u*4:mix(tY+u*4,mY+mH*.5,sm(.5,.9,c))}
+  if(id==='relays'){const c=(T2%8)/8;const out=mix(mY+mH*.5,ph+py+u*2,sm(.1,.45,c));if(c<.5){person(sx,out,u*.9,'stand');if(c<.3){}}
+   const inn=mix(py+ph+u*2,behY,sm(.5,.85,c));if(c>=.45)person(sx,inn,u*.9,'stand')}
+  if(sy!==null)person(sx,sy,u*.9,'stand',id==='targets'||id==='stand');
+  if(id==='rules'&&s===5||id==='rules'&&s===2){arrow(cx+u*.35,mY,cx,tY+u*3.2,RED,1.5)}
+ }
+ if(['cover','title','relays'].includes(id))lbl('BEHIND THE FIRING POINT',px+8,behY-u*1.6,fs*.8,MUTE,'left');
+ if(id==='cease'&&s===0){lbl('STOP',px+pw/2,py+ph*.4,fs*3,RED)}
+ if(id==='cease'&&s===1)lbl('RESUME',px+pw/2,py+ph*.4,fs*2.4,INK);
+ if(id==='rules'){const msg=['','PROVE IT SAFE','NEVER AT A PERSON','SAFETY RODS IN','NO HORSEPLAY','ALWAYS DOWN RANGE','NO EATING','READ THE ORDERS','OBEY THE RSO'][s]||'';if(msg)lbl(msg,px+pw/2,py+ph*.4,fs*2,RED)}
+ if(id==='un2'&&s===4)lbl('MUZZLE DOWN RANGE',px+pw/2,py+ph*.4,fs*1.8,INK);
+ if(id==='un2'&&s===5)lbl('WAIT FOR THE RSO',px+pw/2,py+ph*.4,fs*2,RED);g.restore()}
+function frame(ms){T=ms/1000;E=T-Deck.t0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=PAPER;g.fillRect(0,0,w,h);
+ const id=ids[Deck.i];board();planRect();plan(id,Deck.step);requestAnimationFrame(frame)}
+const nav=document.getElementById('lanes');ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nav.appendChild(b)});
+let lastBoard='';
+function onChange(i){[...nav.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});
+ const t=secs[i].dataset.board||'';if(t!==lastBoard){lastBoard=t;setBoard(t)}
+ document.querySelectorAll('.rv').forEach(p=>p.style.opacity=Deck.step>=+p.dataset.s?1:.25);
+ document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step))}
+layout();addEventListener('resize',()=>{layout();setBoard(lastBoard)});
+Deck.init({onChange});
+setInterval(()=>{document.querySelectorAll('.rv').forEach(p=>p.style.opacity=Deck.step>=+p.dataset.s?1:.25);document.querySelectorAll('.slide.on .ls li').forEach(li=>li.classList.toggle('now',+li.dataset.s===Deck.step))},120);
+requestAnimationFrame(frame);
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
