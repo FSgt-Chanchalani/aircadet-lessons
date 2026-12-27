@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.01 Review Game: Identify Methods of Instruction</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M409.01, identify methods of instruction. Each team runs a TV channel in the lesson's studio: every right answer puts the right show on air and books a slot in the evening schedule; a wrong answer means technical difficulties. Solo or two teams, pass and steal, match-up, rapid-fire and a vision-mixer challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm floor director counting down to air: short, friendly cues.
+   IDEA: the lesson's TV studio. Each team runs a channel; the question is a lesson that needs a show, and your answer is the show you put on air.
+   PICTURE: one on-air monitor per team under the lighting grid, with a tally light and a lower third; a right answer cuts to that show and books a slot in the team's evening schedule; a wrong answer shows static and a "technical difficulties" card.
+   COLOUR and TYPE: dark studio plum-black, tally red, lamp amber, colour-bar teal. Barlow Condensed small capitals for labels, Barlow for questions.
+   LAYOUT: question and answers left; the channels right; on a phone the channels sit between the question and the answers. */
+:root{--bg:#14131c;--panel:#1d1b28;--edge:#4a4760;--txt:#f6f1e8;--mute:#9a96ad;--amb:#ffc14d;--red:#e5383b;--teal:#38c7d1;--ok:#4cc46a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{border:1px solid var(--edge);background:var(--panel)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#ff5154}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--amb);color:var(--amb)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px);border-top:4px solid var(--red)}
+#menu h1{font-size:clamp(30px,4.4vw,54px)}#menu p{margin:.7em 0 1.2em;color:var(--mute)}#menu p b{color:var(--txt)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2a2838;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--amb)}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px;border-left:5px solid var(--red)}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#2a2838;margin-top:12px}#tm b{display:block;height:100%;background:var(--red);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:12px 16px 12px 64px;border:1px solid var(--edge);background:#191824;font-size:clamp(17px,min(1.7vw,3vh),23px)}
+.opt::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:46px;display:grid;place-items:center;background:#2a2838;font:700 17px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){border-color:var(--amb)}.opt:hover:not(:disabled)::before{background:var(--amb);color:#14131c}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);color:#14131c}
+.opt.no{border-color:var(--red)}.opt.no::before{background:var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 54px;border:1px solid var(--edge);background:#191824;font-size:16px}
+#task .piece::before{content:attr(data-n);position:absolute;left:0;top:0;bottom:0;width:40px;display:grid;place-items:center;background:#2a2838;color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--amb)}#task .piece.in::before{background:var(--amb);color:#14131c}
+#task .piece.cut{border-color:var(--red)}#task .piece.cut::before{background:var(--red);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#2a2838;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);border-top:4px solid var(--red)}#end h1{font-size:clamp(38px,6vw,64px)}#end h2{font-size:18px;margin:24px 0 10px;color:var(--teal);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2a2838}.res i b{display:block;height:100%;background:var(--amb)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:44px;padding:12px 14px}#qb h2{font-size:clamp(19px,5.2vw,26px)}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:50px;font-size:16px}#task .piece{min-height:44px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M409.01 · Review game</p>
+ <h1>Identify Methods of Instruction</h1>
+ <p>Each team runs a channel tonight. Every question is a lesson that needs a show. Put the <b>right method</b> on air and you book a slot in your evening schedule. The wrong one? <b>Technical difficulties.</b> Fill all eight slots. Stuck? Pass to the other channel.</p>
+ <fieldset><legend class="lab">Channels</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Go to air</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Run the show again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,random,abs}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const AMB='#ffc14d',RED='#e5383b',TEAL='#38c7d1',GRN='#4cc46a',MAG='#c75bd1',BLU='#4a6cf0',CRM='#f6f1e8',INK='#14131c',MUTE='#9a96ad';
+const BARS=['#e8e8e8','#e3d43a','#38c7d1','#3ab54a','#c43ac4','#d6343a','#2b3bc4'];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sections=[
+ {name:'Methods you know',k:4,questions:[
+  ['The cadets watch you do the task, then practise it while you supervise. Which show goes on air?',['Demonstration and performance','Interactive lecture','Field trip'],'Demonstration and performance: cadets watch the instructor perform the task, then rehearse it under supervision.',null,'dp'],
+  ['You lecture, but break it up with videos, brainstorming and handouts. What is this show?',['Interactive lecture','Case study','Practical activity'],'Interactive lecture: an instructor-driven method that combines lecture and interaction.',null,'il'],
+  ['You are making up a game for your lesson. What should it be like?',['Fast, few rules, maximum participation','Long, with many rules','Lots of equipment, few players'],'A good game is fast to play, quick to organize, has few rules, uses little equipment and involves everyone.',null,'gm'],
+  ['The class goes to see equipment that cannot easily be shown in the classroom. Which method?',['Field trip','In-class activity','Game'],'A field trip lets cadets view operations or equipment that cannot easily be shown in class.',null,'ft'],
+  ['You want to teach new material with a practical activity. What else do you need?',['Other methods, so cadets have the background','Nothing: it works alone','A second practical activity'],'Used for new material, a practical activity must be combined with other methods to give the background.',null,'pa'],
+  ['You set up for a demonstration. How do you organize the area?',['So all cadets can see it and then perform it','So only the front row can see','So cadets face the wall'],'Organize the area so all cadets can see the demonstration and perform the task.',null,'dp2'],
+  ['Learning stations, brainstorming and debating, all in the classroom. What is on?',['In-class activity','Field trip','Demonstration and performance'],'In-class activities include learning stations, videos, brainstorming, debating and group work.',null,'ica'],
+  ['Mid-lecture, the cadets look sleepy. What do you do?',['Ask for questions or pose questions to the group','Talk faster','End the lesson early'],'Deal with alertness problems by asking for questions and posing questions to the group.',null,'il2']],
+  task:()=>({q:'Run the game segment. Put the steps in order.',order:['Brief the objective and rules','Play the game','Supervise closely','End the game','Debrief the cadets'],why:'Brief, play, supervise, end, then debrief.'}),
+  rounds:[{type:'match',make:()=>({q:'Match each show to its summary.',pairs:sh([['Interactive lecture','Instructor presents, cadets answer and discuss'],['Demonstration and performance','Instructor shows, cadets practise'],['In-class activity','Activities that reinforce topics'],['Practical activity','Cadets experience skill-based lessons'],['Field trip','Real-life applications seen first-hand']]).slice(0,5),why:'From the Method of Instruction Summary handout.'})}]},
+ {name:'Six new methods',k:4,questions:[
+  ['Small groups share knowledge, opinions and feelings. You ask very few questions. Which show?',['Group discussion','Guided discussion','Case study'],'Group discussion: small groups share knowledge, opinions and feelings; questioning is flexible and minimal.',null,'gd'],
+  ['You lead the group in steps toward the aim with open lead-off questions. Which show?',['Guided discussion','Group discussion','Role-play'],'Guided discussion: learners are guided in steps to reach the objectives.',null,'gu'],
+  ['Cadets act out a realistic situation in assigned roles. Which show?',['Role-play','Case study','Experiential learning'],'Role-play: learners play out and practise realistic behaviours in specific roles.',null,'rp'],
+  ['Cadets get a written problem, situation or scenario to work through. Which show?',['Case study','Role-play','Group discussion'],'Case study: a written problem, situation or scenario.',null,'cs'],
+  ['Groups solve a problem from the work environment. You ask questions but do not steer their decisions.',['Problem-based learning','Interactive lecture','Guided discussion'],'Problem-based learning: instructors pose questions and guide without influencing decisions.',null,'pbl'],
+  ['A method with four stages, from concrete experience to active experimentation. Which show?',['Experiential learning','Case study','Problem-based learning'],'Experiential learning has four stages: concrete experience, reflective observation, abstract conceptualization, active experimentation.',null,'el']],
+  task:()=>({q:'Experiential learning: put the four stages in order.',order:['Concrete experience','Reflective observation','Abstract conceptualization','Active experimentation'],why:'Experience, reflect, make connections, then plan to apply it.'}),
+  rounds:[{type:'match',make:()=>({q:'Match each new show to its summary.',pairs:[['Group discussion','Cadets learn from peer responses'],['Guided discussion','Structured questions direct the learning'],['Role-play','Roles for realistic situations'],['Experiential learning','New knowledge through direct experience'],['Case study','Understand the principles behind a solution']],why:'From the Method of Instruction Summary handout.'})}]},
+ {name:'Running the show',k:5,questions:[
+  ['Role-play is about to start. What do you tell the cadets?',['It is a learning process; nobody has to be perfect at first','Only perfect performances count','There is no debrief'],'Explain that role-play is a learning process and no one has to play the role perfectly from the start.',null,'rp1'],
+  ['Mid role-play. When do you step in?',['Off topic, needing cues or help, or a safety issue','Whenever you want to add a joke','Never, not even for safety'],'Do not interfere unless learners go off topic, need cues or help, or a safety issue comes up.',null,'rp2'],
+  ['Setting up a group discussion. How do the cadets sit?',['In circles or horseshoes','In rows facing the front','Standing apart'],'Put groups in circles or horseshoes.',null,'gd1'],
+  ['How big is a usual problem-based learning group?',['5 to 7 learners','2 learners','The whole squadron'],'Usually small groups of 5 to 7 learners, or pre-established teams.',null,'pbl1'],
+  ['A case study. What four headings do the answers go under?',['Facts, assumptions, problems, solutions','Who, what, where, when','Pros, cons, cost, time'],'Record responses under facts, assumptions, problems and solutions.',null,'cs1'],
+  ['Which is a con of guided discussion?',['It can get off topic','It needs no preparation','It never uses cadet knowledge'],'Guided discussion can get off topic, consumes time and may not reach its goals.',null,'gu1'],
+  ['Which is a pro of experiential learning?',['Everyone is actively involved','It is cheap','It is best for learning details'],'Everyone is actively involved. It is expensive and may not suit learning details.',null,'el1'],
+  ['Guided discussion: when do cadets get the reading material?',['In advance','After the lesson','Never'],'Reading material is given in advance so learners know the concepts.',null,'gu2']],
+  task:()=>({q:'Run a role-play. Put the steps in order.',order:['Explain the objective','Explain each role','Demonstrate the role-play','Cycle through the role-plays','Debrief each one'],why:'Objective, roles, demonstration, cycle, debrief.'}),
+  rounds:[{type:'rapid',make:()=>({q:'True or false? Quick, before the break ends.',items:[['A case study must be well organized and facilitated',true],['Group discussion needs highly skilled instructors',true],['Experiential learning is cheap',false],['In problem-based learning you lead learners to the answer',false],['Role-play builds experience in a supportive setting',true],['Guided discussion always reaches its goals',false],['Problem-based learning uses realistic problems',true]],secs:25,why:'Pros and cons of the six new methods.'})}]},
+ {name:'Pick the method',k:6,questions:[
+  ['Tonight\'s lesson is full of facts and dates from history. Which show do you book?',['Interactive lecture','Practical activity','Game'],'Lessons with facts or dates, including history, suit an interactive lecture.',null,'a1'],
+  ['The lesson is rope work. Which show?',['Demonstration and performance','Case study','Field trip'],'Any drill or skill, such as first aid and rope work: demonstration and performance.',null,'a2'],
+  ['Warm-up and cool-down activities for sports. Which show?',['Practical activity','Guided discussion','Case study'],'Map and compass, and warm-ups and cool-downs: practical activity.',null,'a3'],
+  ['A lesson on labelling and defining terms. Which show?',['Game','Field trip','Role-play'],'Labelling or defining terms suits a game.',null,'a4'],
+  ['Cadets will visit an airport. Which show?',['Field trip','In-class activity','Interactive lecture'],'Visiting an airport, a ship, a museum or a college: field trip.',null,'a5'],
+  ['Everyone shares views on the qualities of a good leader. Which show?',['Group discussion','Demonstration and performance','Field trip'],'Qualities of a good leader, healthy living, environmental issues: group discussion.',null,'a6'],
+  ['Explaining decision-making processes. Which show?',['Guided discussion','Practical activity','Game'],'Personal integrity and decision-making processes: guided discussion.',null,'a7'],
+  ['Leadership scenarios and influence behaviours. Which show?',['Role-play','Field trip','Interactive lecture'],'Influence behaviours, leadership scenarios and history: role-play.',null,'a8'],
+  ['Cadets attend weekend training. Which show?',['Experiential learning','Game','Case study'],'Citizenship activities and weekend training: experiential learning.',null,'a9'],
+  ['Teambuilding activities. Which show?',['Problem-based learning','Interactive lecture','Field trip'],'Teambuilding and leadership styles: problem-based learning.',null,'a10'],
+  ['Brainstorming and worksheets on environmental stewardship. Which show?',['In-class activity','Field trip','Role-play'],'Brainstorming, worksheets and group work: in-class activity.',null,'a11'],
+  ['Choosing a method. Which is NOT on the Method Madness handout?',['The colour of the room','The cost','Your ability as an instructor'],'Check the objective, content, your cadets, materials and facilities, cost and your ability.',null,'a12']],
+  task:()=>({q:'Plan a field trip. Put the steps in order.',order:['Tell cadets the time, place and departure','Brief objectives, timings and groups','During: safety, participation, objectives','After: debrief and confirm objectives','Thank the facilitators'],why:'Inform, brief, run it safely, debrief, then express appreciation.'}),
+  rounds:[{type:'custom',make:()=>{const P=sh([['History lesson with dates','Interactive lecture'],['First aid skill','Demonstration and performance'],['Map and compass','Practical activity'],['Visit a college to view careers','Field trip'],['Healthy living','Group discussion'],['Personal integrity','Guided discussion'],['Leadership styles','Problem-based learning'],['Events in history, from a written scenario','Case study']]).slice(0,3);
+   const M=['Interactive lecture','Demonstration and performance','Practical activity','Field trip','Group discussion','Guided discussion','Problem-based learning','Case study'];let iv=null;
+   return{q:'Vision mixer: three lessons are coming up. Cut to the right show for each one.',why:P.map(p=>p[0]+': '+p[1]).join('. ')+'.',answer:P.map(p=>p[0]+': '+p[1]).join('; '),stop(){clearInterval(iv)},
+    mount(box,done){box.style.gridTemplateColumns='1fr 1fr';let n=0,good=0;const head=document.createElement('div');head.className='piece cut';head.style.gridColumn='1 / -1';head.style.minHeight='64px';head.style.fontSize='1.1em';
+     const opts=()=>sh([P[n][1],...sh(M.filter(m=>m!==P[n][1])).slice(0,3)]);
+     const draw=()=>{if(n>=P.length){done(good===P.length,good/P.length,good+' of '+P.length+' cuts right');return}head.dataset.n='ON';head.textContent='Up next: '+P[n][0];
+      const bs=opts().map((m,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.dataset.n=i+1;b.textContent=m;b.onclick=()=>{const ok=m===P[n][1];if(ok)good++;cutFx.push({t:T,ok,team:TeamGame.cur,m:P[n][1]});b.classList.add(ok?'in':'cut');setTimeout(()=>{n++;draw()},380)};return b});
+      box.replaceChildren(head,...bs)};draw()}}}}]}
+];
+/* each method has its own look on the monitor */
+const KEY={'Interactive lecture':'lecture','Demonstration and performance':'demo','In-class activity':'inclass','Practical activity':'practical','Game':'game','Field trip':'field','Group discussion':'gd','Guided discussion':'guided','Role-play':'role','Experiential learning':'exp','Problem-based learning':'pbl','Case study':'cased'};
+const LV=8,STEP=100;let T=0;const fx=[],cutFx=[],pos=[0,0],showing=[null,null];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>Math.round(n)+' ratings points',scoreName:'Ratings',teamNames:['Channel 1','Channel 2'],
+ on:{answer(ok,team,gain,item,gave){const r=item&&item.q?item.q[1][0]:null;if(ok&&KEY[r])showing[team]=KEY[r];if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;cutFx.length=0;pos[0]=pos[1]=0;showing[0]=showing[1]=null}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function lab(x,y,t,col,sz,al='center',wt=700){g.font=`${wt} ${sz}px "Barlow Condensed",sans-serif`;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+function rect(c,x,y,a,b){g.fillStyle=c;g.fillRect(x,y,a,b)}
+function dot(c,x,y,r){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+function person(x,y,s,c,arm=0){const k=s/10;g.lineCap='round';g.strokeStyle='#1d2433';g.lineWidth=k*1.5;g.beginPath();g.moveTo(-k*0+x,y-k*4);g.lineTo(x-k*.8,y);g.moveTo(x,y-k*4);g.lineTo(x+k*.8,y);g.stroke();rect(c,x-k*1.6,y-k*8.2,k*3.2,k*4.6);g.strokeStyle=c;g.lineWidth=k*1.2;g.beginPath();g.moveTo(x+k*.8,y-k*7.6);g.lineTo(x+k*.8+cos(-PI/2*arm+PI*.42)*k*3.6,y-k*7.6+sin(-PI/2*arm+PI*.42)*k*3.6);g.stroke();dot('#e7b893',x,y-k*9.6,k*1.45);g.lineCap='butt'}
+/* a show, drawn inside a monitor of size a x b */
+function show(k,a,b){const s=min(a,b)/10,cx=a/2,cy=b/2;rect('#101826',0,0,a,b);
+ const P=[RED,AMB,TEAL,MAG,GRN,BLU];
+ if(k==='lecture'){rect('#26324a',cx+s*.5,cy-s*3.5,s*3.5,s*2.6);for(let i=0;i<3;i++){const hh=s*(.8+i*.5+.3*sin(T*2+i));rect(AMB,cx+s*1+i*s,cy-s*1.1-hh,s*.6,hh)}person(cx-s*1.5,cy+s*2.4,s*4.4,BLU,.2+.3*abs(sin(T*2)));rect('#3a3848',cx-s*4,cy+s*2.4,s*8,s*2)}
+ else if(k==='demo'){person(cx-s*1.8,cy+s*3,s*5,RED,.5+.4*sin(T*2.4));person(cx+s*1.8,cy+s*3,s*5,TEAL,.5+.4*sin(T*2.4-1))}
+ else if(k==='inclass'){rect(CRM,cx-s*3.5,cy-s*2.6,s*7,s*5);for(let i=0;i<6;i++){g.globalAlpha=clamp((T*1.2+i*.7)%4);rect(P[i],cx-s*3+(i%3)*s*2.2,cy-s*2+floor(i/3)*s*2.3,s*1.7,s*1.7);g.globalAlpha=1}}
+ else if(k==='practical'){dot(CRM,cx,cy,s*3);dot(INK,cx,cy,s*2.6);g.save();g.translate(cx,cy);g.rotate(sin(T*1.6)*.6);g.fillStyle=RED;g.beginPath();g.moveTo(0,-s*2.3);g.lineTo(s*.5,0);g.lineTo(-s*.5,0);g.fill();g.fillStyle=CRM;g.beginPath();g.moveTo(0,s*2.3);g.lineTo(s*.5,0);g.lineTo(-s*.5,0);g.fill();g.restore()}
+ else if(k==='game'){for(let i=0;i<3;i++){const lit=floor(T*2.5)%3===i;rect('#3a3848',cx-s*3.4+i*s*2.4,cy,s*1.9,s*2.2);dot(lit?[RED,AMB,TEAL][i]:'#4a4856',cx-s*2.45+i*s*2.4,cy-s*.2,s*.8)}}
+ else if(k==='field'){const x=cx+((T*s*2)%(s*10))-s*5;rect(AMB,x-s*2.6,cy-s*1.8,s*5.2,s*2.8);for(let i=0;i<3;i++)rect('#1a3a5a',x-s*2+i*s*1.6,cy-s*1.4,s*1.1,s);dot('#111',x-s*1.4,cy+s*1.1,s*.6);dot('#111',x+s*1.4,cy+s*1.1,s*.6);rect('#3a3848',0,cy+s*1.7,a,s*.25)}
+ else if(k==='gd'){for(let i=0;i<5;i++){const t=i/5*TAU+T*.3;person(cx+cos(t)*s*3,cy+s*2+sin(t)*s*.8,s*3.4,P[i],i===floor(T)%5?.9:0)}}
+ else if(k==='guided'){for(let i=0;i<4;i++)rect('#33407a',cx-s*4+i*s*2,cy+s*2-i*s*1.2,s*2,s*1.2+i*s*1.2+s);const p=(T*.5)%1,i=floor(p*4);person(cx-s*3+i*s*2,cy+s*2-i*s*1.2,s*3,TEAL);dot(RED,cx+s*3.6,cy-s*3,s*1.2);dot(CRM,cx+s*3.6,cy-s*3,s*.6)}
+ else if(k==='role'){person(cx-s*2,cy+s*3.4,s*5.2,MAG,.6+.3*sin(T*3));g.save();g.translate(cx+s*2,0);g.scale(-1,1);person(0,cy+s*3.4,s*5.2,GRN,.4);g.restore()}
+ else if(k==='exp'){g.save();g.translate(cx,cy);g.rotate(T*.8);[RED,AMB,TEAL,GRN].forEach((c,i)=>{g.rotate(PI/2);g.strokeStyle=c;g.lineWidth=s*.7;g.beginPath();g.arc(0,0,s*2.6,0,PI/2-.25);g.stroke();g.fillStyle=c;g.beginPath();g.moveTo(0,s*3.3);g.lineTo(-s*.8,s*2.6);g.lineTo(0,s*1.9);g.fill()});g.restore()}
+ else if(k==='pbl'){lab(cx-s*1.2,cy,'?',AMB,s*5);const x=cx+s*1+sin(T*1.3)*s*1.4;g.strokeStyle=CRM;g.lineWidth=s*.5;g.beginPath();g.arc(x,cy-s*.6,s*1.8,0,TAU);g.stroke();g.beginPath();g.moveTo(x+s*1.3,cy+s*.7);g.lineTo(x+s*2.6,cy+s*2);g.stroke()}
+ else if(k==='cased'){rect('#c9a36a',cx-s*3.6,cy-s*2.4,s*7.2,s*5);rect('#e0bd82',cx-s*3.6,cy-s*2.9,s*2.8,s*.6);const q=floor(T*.8)%4;['FACTS','ASSUMPTIONS','PROBLEMS','SOLUTIONS'].forEach((t,i)=>{rect(i===q?CRM:'#e8dcc0',cx-s*3+(i%2)*s*3.2,cy-s*1.8+floor(i/2)*s*2.2,s*2.8,s*1.8)});lab(cx,cy+s*3.6,['FACTS','ASSUMPTIONS','PROBLEMS','SOLUTIONS'][q],CRM,max(10,s*1.1))}
+ else{BARS.forEach((c,i)=>rect(c,((i/7*a+T*12)%a+a)%a,0,a/7+1,b*.72));rect('#1c1c4a',0,b*.72,a,b*.28)}}
+function staticfx(a,b){for(let i=0;i<160;i++){g.fillStyle=random()>.5?'#ddd':'#555';g.fillRect(random()*a,random()*b,2,1.5)}}
+function channel(x,y,ww,hh,team,label,active){const G=TeamGame,sc=G.teams[team]?.score||0,n=min(LV,max(0,floor(sc/STEP))),f=fx.filter(e=>e.team===team).pop(),bad=f&&!f.ok&&T-f.t<1.4,good=f&&f.ok&&T-f.t<1,cut=cutFx.filter(e=>e.team===team).pop(),cutNow=cut&&T-cut.t<.9;pos[team]+=(min(LV,max(0,sc/STEP))-pos[team])*.08;
+ /* lamp cone from the grid */g.globalAlpha=(active?.1:.05)+.02*sin(T*2+team);g.fillStyle=AMB;g.beginPath();g.moveTo(x+ww*.46,y-10);g.lineTo(x+ww*.54,y-10);g.lineTo(x+ww,y+hh);g.lineTo(x,y+hh);g.fill();g.globalAlpha=1;
+ /* tally light and channel name */const ty=y;rect('#0b0a10',x+ww/2-40,ty,80,22);rect(active?RED:'#3a1416',x+ww/2-37,ty+3,74,16);lab(x+ww/2,ty+11.5,active?'ON AIR':'STANDBY',active?'#fff':'#7a4a4c',13);
+ /* the monitor */const my=ty+32,mh=min(hh*.5,ww*.62),mw=ww;rect('#0b0a10',x-4,my-4,mw+8,mh+8);rect('#2a2838',x-2,my-2,mw+4,mh+4);g.save();g.beginPath();g.rect(x,my,mw,mh);g.clip();g.translate(x,my);
+ if(bad){staticfx(mw,mh);rect('rgba(20,19,28,.85)',0,mh*.36,mw,mh*.28);lab(mw/2,mh*.5,'TECHNICAL DIFFICULTIES',AMB,max(12,min(22,mw*.07)))}
+ else if(cutNow){if(T-cut.t<.12)rect('#fff',0,0,mw,mh);else{show(KEY[cut.m],mw,mh);if(!cut.ok){g.globalAlpha=.75;staticfx(mw,mh);g.globalAlpha=1}}}
+ else show(showing[team]||'bars',mw,mh);
+ if(good){g.globalAlpha=1-(T-f.t);rect('#fff',0,0,mw,mh);g.globalAlpha=1}
+ for(let k=0;k<mh;k+=3){g.fillStyle='rgba(255,255,255,.04)';g.fillRect(0,k,mw,1)}
+ /* lower third with the channel name */rect('rgba(20,19,28,.85)',0,mh-26,mw,26);rect(RED,0,mh-26,6,26);lab(14,mh-13,label.toUpperCase(),CRM,14,'left');lab(mw-10,mh-13,n===LV?'FULL SCHEDULE':'',AMB,13,'right');g.restore();
+ /* the evening schedule: eight slots */const sy=my+mh+16,sw=(mw-7*4)/8,shh=min(42,max(24,hh-(sy-y)-30));for(let i=0;i<LV;i++){const sx=x+i*(sw+4),filled=i<pos[team]-.02,part=clamp(pos[team]-i);rect('#1e1c28',sx,sy,sw,shh);if(part>0){rect(i===n-1&&good?AMB:'#3a3460',sx,sy,sw*part,shh)}lab(sx+sw/2,sy+shh/2,sw>34?(i+5)+':00':String(i+5),filled?CRM:'#5a5670',max(10,min(13,sw*.28)))}
+ lab(x+ww/2,sy+shh+14,(active?'YOUR TURN · ':'')+n+' of '+LV+' slots booked',active?AMB:MUTE,13);
+ /* the studio floor: the channel's host and camera react to every answer */const fy=y+hh,room=fy-(sy+shh+30);if(room>50){const ps=min(room*.8,ww*.3,150),hx=x+ww*.36,j=good?abs(sin((T-f.t)*12))*ps*.12:0,sh2=bad?sin((T-f.t)*30)*ps*.04:0;
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(hx,fy,ps*.3,ps*.05,0,0,TAU);g.fill();person(hx+sh2,fy-j,ps,team?TEAL:AMB,good?1:bad?0:.25+.15*sin(T*2+team));
+  if(bad){lab(hx+ps*.32,fy-ps*1.15,'?',RED,ps*.3)}if(n===LV){lab(hx,fy-ps*1.25,'★',AMB,ps*.3)}
+  /* camera on a pedestal looking at the host */const cx=x+ww*.8,cs=ps*.55;g.strokeStyle='#3a3848';g.lineWidth=3;g.beginPath();g.moveTo(cx-cs*.4,fy);g.lineTo(cx,fy-cs*.35);g.lineTo(cx+cs*.4,fy);g.moveTo(cx,fy-cs*.35);g.lineTo(cx,fy-cs*.9);g.stroke();rect('#2e2c3a',cx-cs*.45,fy-cs*1.25,cs*.8,cs*.42);rect('#1a1922',cx-cs*.75,fy-cs*1.18,cs*.3,cs*.28);rect(active?RED:'#4a1a1c',cx,fy-cs*1.36,cs*.18,cs*.1)}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0c0b14');bg.addColorStop(.7,'#1b1a27');bg.addColorStop(1,'#26232f');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ /* the lighting grid */g.fillStyle='#3a3848';g.fillRect(0,h*.035,w,3);for(let x=24;x<w;x+=74){rect('#3a3848',x,h*.035,2,10);rect('#2e2c38',x-8,h*.035+10,18,12)}
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.46;ay=h*.1;ah=h*.8}else{ax=w*.04;aw=w*.92;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(90,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=22;let sw=n===2?(aw-gap)/2:min(aw,ah*1.3);if(!wide&&n===1)sw=min(aw,ah*1.25);const sx=n===2?ax:ax+(aw-sw)/2;
+  G.teams.forEach((t,i)=>channel(sx+i*(sw+gap),ay,sw,ah,i,n===2?t.name:'Your channel',G.phase==='q'&&(n===1||G.cur===i)))}
+ else{/* menu: the studio waits, colour bars on a monitor behind the menu */const mw=min(w*.5,560),mh=mw*.56;g.save();g.translate(w/2-mw/2,h/2-mh/2);g.globalAlpha=.25;BARS.forEach((c,i)=>rect(c,i/7*mw,0,mw/7+1,mh));g.restore();g.globalAlpha=1}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

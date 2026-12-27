@@ -1,6 +1,6 @@
 # Lessons to redraw in the house style
 
-Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for every lesson", toolkit in `tools/ink/`), in its real setting. Keep the slide text, the official content and the end slide; rebuild the game in the same setting and reword old-theme questions. Run `python3 tools/check.py <ID>`, then tick it here in the same commit. Work top to bottom.
+Redraw each lesson below in the inked cartoon style (STYLE.md "One art style for every lesson", toolkit in `tools/ink/`), in its real setting. Keep the slide text, the official content and the end slide; rebuild the game in the same setting and reword old-theme questions. Run `python3 tools/check.py <ID>`, then tick it here in the same commit. Before changing a lesson, run `python3 tools/ink/archive.py <ID>` to keep its old version. Work top to bottom.
 
 - [ ] M103.01 Identify the Responsibilities of a Follower in a Team
 - [ ] M103.02 Map a Personal Goal for the Training Year

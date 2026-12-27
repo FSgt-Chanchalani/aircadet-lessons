@@ -17,6 +17,8 @@ Every lesson has four parts, all in its folder `lessons/<level>/<ID>/` (the `pat
 - **People** are always the inked cartoon cadets of `tools/ink/wl/kit_ink.js` (`cad()`), only when they make sense.
 - **Build with the shared toolkit in `tools/ink/`** (see `tools/ink/README.md`): `kit_ink.js` and `kit_helpers.js` for drawing, the setting files (`hclass.js` classroom, `hlife.js` drill hall, `hrange.js` range, `h23201.js` museum, `h23202.js` hangar, `h43203.js` cockpit, `h33101.js` wind tunnel, `h33602.js` sky, `h23101.js` gliding site, `h43601.js` winds) and the game builder in `tools/ink/gk/`. A new setting is drawn with the same kit and the same rules.
 
+**Keep the old versions.** Before you redraw a lesson, run `python3 tools/ink/archive.py <ID>`: it copies the current slides, game and plan to `archive/<level>/<ID>/` and lists them on `archive/index.html`. Never delete an archived copy, never force-push, and never rewrite history.
+
 Lessons share `assets/fonts.css`, `assets/deck.js` (navigation) and `assets/teamgame.js` (game rules) as well. Before you design, read the `theme` field of every `ready` lesson in `lessons.json` so no two lessons use the same scene, and open `M403.06` and `M309.01` to match the style.
 
 ---

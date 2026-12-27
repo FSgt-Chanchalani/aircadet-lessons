@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M336.02 Review Game: Explain the Formation of Clouds</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M336.02, explain the formation of clouds. Each team paints its own watercolour sky on an easel in a busy studio: every right answer brushes in one more cloud (cumulus, cirrus, altocumulus, stratus, cirrocumulus, nimbostratus, altostratus, cumulonimbus); a wrong answer is a SMUDGE; with an order-the-cloud-heights challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm watercolour painter who reads the sky while painting it.
+   IDEA: the lesson's easel. Each team paints its own sky; every right answer brushes in one more cloud, eight clouds make a masterpiece.
+   PICTURE: a busy studio behind (washes blooming, rinse jars swirling, sketches swaying). Each canvas has a painted sky and hills; a brush paints the next cloud. A wrong answer is a SMUDGE that drips; eight clouds is a MASTERPIECE SKY. A challenge has the team order the four cloud families from the lowest base to the highest.
+   COLOUR and TYPE: warm paper, sky blue, cloud white and greys, coral and blue teams. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the canvases on the right; on a phone they sit between them. */
+:root{--bg:#f6efe0;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M336.02 · Review game</p>
+ <h1>Explain the Formation of Clouds</h1>
+ <p>Your team paints its own sky on an easel. A right answer <b>brushes in one more cloud</b>; a wrong one is a smudge. Eight clouds make a masterpiece. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Pick up the brush</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fresh canvas</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#2b2a3a',ORA='#d0604a',TEAL='#3f74c4',RED='#d0604a',YEL='#f2c14e',INK='#2b2a3a';
+const sections=[
+ {name:'Classification',k:4,questions:[
+  ['Clouds are classified by…',['Type of formation and height','Colour and size','Speed and direction'],'By type of formation and height.',0,'c1'],
+  ['Puffy, cottony clouds formed by unstable air are…',['Cumulus','Stratus','Cirrus'],'Cumulus clouds form in unstable air.',0,'c2'],
+  ['Flat clouds formed in stable air are…',['Stratus','Cumulus','Cumulonimbus'],'Stratus clouds form in stable air.',0,'c3'],
+  ['Low cloud bases range from the surface to…',['6 500 feet AGL','23 000 feet AGL','45 000 feet AGL'],'Low clouds: surface to 6 500 feet AGL.',0,'c4'],
+  ['Middle clouds use the prefix…',['Alto','Cirro','Nimbo'],'Middle clouds use alto, as in altocumulus.',0,'c5'],
+  ['High clouds are made of…',['Ice crystals','Water droplets only','Dust'],'High clouds are composed of ice crystals.',0,'c6'],
+  ['A "mackerel sky" is made of…',['Cirrocumulus','Nimbostratus','Stratus'],'Cirrocumulus ripples look like fish scales.',0,'c7'],
+  ['Dark grey layer cloud with continuous rain or snow is…',['Nimbostratus','Cirrus','Altocumulus'],'Nimbostratus brings continuously falling rain or snow.',0,'c8'],
+  ['Thunderstorm clouds with hail and lightning are…',['Cumulonimbus','Altostratus','Cirrocumulus'],'Cumulonimbus form if cumulus keep building.',0,'c9'],
+  ['Altocumulus on a warm, humid summer morning often mean…',['Thunderstorms by late afternoon','A cold night','Clear skies all day'],'They often mean thunderstorms by late afternoon.',0,'c10']]},
+ {name:'Air stability',k:4,questions:[
+  ['What may create vertical currents of air?',['A change in temperature','A change in colour','The moon'],'Normally a change in temperature.',0,'s1'],
+  ['Rising air that is cooler than the air around it…',['Sinks back: stable','Keeps rising: unstable','Turns into rain'],'Cooler rising air sinks back to its original position.',0,'s2'],
+  ['Rising air still warmer than the new air around it…',['Keeps rising: unstable','Sinks back: stable','Stops at once'],'Warmer rising air continues to rise.',0,'s3'],
+  ['When air rises, it…',['Expands and cools','Shrinks and warms','Stays the same'],'Rising air expands and cools.',0,'s4'],
+  ['Smooth flying and poor low-level visibility come with…',['Stable air','Unstable air','Convergence only'],'Stable air: fog, stratus, steady winds, smooth flying.',0,'s5'],
+  ['Gusty winds and moderate to severe turbulence come with…',['Unstable air','Stable air','Fog'],'Unstable air: good visibility, cumulus, showers, gusts, turbulence.',0,'s6']]},
+ {name:'Lift and formation',k:4,questions:[
+  ['Air heated by contact with the earth\'s surface rises by…',['Convection','Convergence','Orographic lift'],'Convection: heating from the surface.',0,'l1'],
+  ['Sloping terrain forcing air upward is…',['Orographic lift','Frontal lift','Convection'],'Orographic lift.',0,'l2'],
+  ['When air masses meet, the warm air is forced up by…',['The denser cold air','The sun','The mountains'],'Frontal lift: denser cold air forces warm air up.',0,'l3'],
+  ['Friction from forests, buildings and quarries causes…',['Mechanical turbulence','Convergence','Frontal lift'],'Friction causes eddies: mechanical turbulence.',0,'l4'],
+  ['In a low, wind blows to the centre and the air is forced up. This is…',['Convergence','Convection','Advection'],'Convergence.',0,'l5'],
+  ['A cloud forms when the temperature drops to saturation, or when…',['More water enters the air at the same temperature','The wind stops','The air gets drier'],'The two ways clouds form.',0,'l6'],
+  ['Clouds formed in unstable air are…',['Cumulus-type','Stratus-type','Never formed'],'Unstable air makes cumulus-type clouds.',0,'l7'],
+  ['Orographic lift is usually linked to…',['Stable air','Unstable air','Thunderstorms only'],'Lifted air cools and becomes dense: like positive stability.',0,'l8']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each cloud to its family.',pairs:[['Cirrus','High'],['Altostratus','Middle'],['Nimbostratus','Low'],['Cumulonimbus','Vertical development']],why:'The common clouds and their families.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Comes with STABLE air? True or false. Go fast.',items:[['Smooth flying',true],['Gusty winds',false],['Fog',true],['Cumulus cloud',false],['Steady precipitation',true],['Severe turbulence',false],['Stratus cloud',true]],secs:25,why:'Stable air: poor visibility, stratus, steady precipitation and winds, smooth flying.'})}];
+const HT=['Low','Vertical development','Middle','High'];
+sections[2].rounds=[{type:'custom',make:()=>{let tm;return{q:'Tap the four cloud families from the lowest base to the highest base. 15 seconds.',why:'Low from the surface, vertical development from 1 500 ft, middle from 6 500 ft, high from 16 500 ft.',answer:HT.join(', '),stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 22px Barlow Condensed,sans-serif';let left=15,n=0,fin=0;t.textContent='15';
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/HT.length,msg)};
+  const bs=HT.map((s,i)=>[s,i]).sort(()=>random()-.5).map(([s,i])=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='46px';b.onclick=()=>{if(fin)return;if(i===n){n++;b.classList.add('in');b.disabled=true;b.textContent=n+'. '+s;if(n===HT.length)end(true,'lowest to highest')}else{b.classList.add('no');end(false,'out of order')}};return b});
+  box.replaceChildren(t,...bs);tm=setInterval(()=>{left--;t.textContent=left;if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' clouds',scoreName:'Clouds',teamNames:['Coral team','Blue team'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const CL=[[.2,.62,'cu'],[.72,.25,'ci'],[.45,.45,'ac'],[.78,.7,'st'],[.3,.22,'cc'],[.82,.47,'ns'],[.15,.4,'as'],[.5,.82,'cb']];
+function cloudAt(x,y,s,kind,k){g.globalAlpha=min(1,k);g.fillStyle='#fff';if(kind==='cu'||kind==='cb'){const hh=kind==='cb'?2.4:1;for(const [ax,ay,ar] of [[0,-.6*hh,.7],[-.7,-.2,.5],[.7,-.25,.55]]){g.beginPath();g.arc(x+ax*s,y+ay*s,ar*s,0,TAU);g.fill()}g.fillRect(x-s*1.1,y-s*.3,s*2.2,s*.4);if(kind==='cb'){g.fillRect(x-s*.5,y-s*2.3,s,s*2);g.fillRect(x-s*1.4,y-s*2.5,s*2.8,s*.35)}}
+ else if(kind==='ci'){g.strokeStyle='#fff';g.lineWidth=max(1.5,s*.12);for(let j=0;j<3;j++){g.beginPath();g.moveTo(x-s,y+j*s*.3);g.quadraticCurveTo(x,y-s*.3+j*s*.3,x+s*1.2,y-s*.5+j*s*.3);g.stroke()}}
+ else if(kind==='cc'){for(let j=0;j<8;j++){g.beginPath();g.arc(x-s+(j%4)*s*.6,y+floor(j/4)*s*.4,s*.2,0,TAU);g.fill()}}
+ else if(kind==='ac'){g.fillStyle='#eef1f6';for(let j=0;j<4;j++){g.beginPath();g.arc(x-s+j*s*.7,y+(j%2)*s*.15,s*.35,0,TAU);g.fill()}}
+ else{g.fillStyle=kind==='ns'?'#9aa2ae':kind==='as'?'#cfd6df':'#e1e5eb';g.fillRect(x-s*1.4,y-s*.25,s*2.8,s*.5);if(kind==='ns'){g.strokeStyle='#5a8fd6';g.lineWidth=1.5;for(let j=0;j<5;j++){const q=(T*2+j*.3)%1;g.beginPath();g.moveTo(x-s+j*s*.5,y+s*.3+q*s);g.lineTo(x-s+j*s*.5-2,y+s*.6+q*s);g.stroke()}}}g.globalAlpha=1}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#f6efe0';g.fillRect(0,0,w,h);if(window.Amb)Amb.draw(g,w,h,T,'studio',{dpr,boost:2,soft:wide?.5:0});g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.5));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i===0?'#d0604a':'#3f74c4',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.fillStyle='#7a5a3a';g.fillRect(x0,y0,W,H);const cx0=x0+6,cy0=y0+6,CW=W-12,CH=H-12;g.save();g.beginPath();g.rect(cx0,cy0,CW,CH);g.clip();
+   const gr=g.createLinearGradient(0,cy0,0,cy0+CH);gr.addColorStop(0,'#a9cdf0');gr.addColorStop(1,'#eef5fb');g.fillStyle=gr;g.fillRect(cx0,cy0,CW,CH);
+   g.fillStyle='rgba(143,191,134,.8)';g.beginPath();g.moveTo(cx0,cy0+CH);g.lineTo(cx0,cy0+CH*.86);g.quadraticCurveTo(cx0+CW*.3,cy0+CH*.78,cx0+CW*.55,cy0+CH*.86);g.quadraticCurveTo(cx0+CW*.8,cy0+CH*.8,cx0+CW,cy0+CH*.85);g.lineTo(cx0+CW,cy0+CH);g.fill();
+   /* each right answer paints one more cloud; the newest is still being brushed in */const s=min(CW*.07,CH*.12);CL.forEach(([fx2,fy,k],j)=>{const kk=P-j;if(kk>0)cloudAt(cx0+CW*fx2+sin(T*.3+j)*4,cy0+CH*fy,s,k,kk)});
+   /* the brush */const j=min(N-1,floor(P)),[bx,by]=CL[j],bxx=cx0+CW*bx+s*1.5+sin(T*5)*s*.4,byy=cy0+CH*by-s*.6;if(!full){g.strokeStyle='#8a5a2a';g.lineWidth=max(3,s*.18);g.beginPath();g.moveTo(bxx,byy);g.lineTo(bxx+s*1.6,byy-s*1.6);g.stroke();g.fillStyle=col;g.beginPath();g.ellipse(bxx,byy,s*.16,s*.3,-.8,0,TAU);g.fill()}
+   if(bad){g.globalAlpha=min(1,(1.6-age)*1.5);g.fillStyle='rgba(120,110,140,.6)';for(let k=0;k<5;k++){g.beginPath();g.ellipse(cx0+CW*.5+(k-2)*s*.5,cy0+CH*.3+(1.6-age)*0+k%2*s*.3+(1.6-age<1?(1-(1.6-age))*CH*.3:0),s*.25,s*.6,0,0,TAU);g.fill()}const fz=max(15,CH*.11);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('SMUDGE!').width;g.fillStyle='#2b2a3a';g.fillRect(cx0+CW/2-tw/2-10,cy0+CH*.55-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('SMUDGE!',cx0+CW/2,cy0+CH*.55);g.globalAlpha=1}
+   if(full){const fz=max(15,CH*.1),s2='MASTERPIECE SKY';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#2b2a3a';g.fillRect(cx0+CW/2-tw/2-10,cy0+CH*.9-fz*.7,tw+20,fz*1.4);g.fillStyle='#f2c14e';g.fillText(s2,cx0+CW/2,cy0+CH*.9)}
+   g.restore();g.strokeStyle=act?col:'rgba(43,42,58,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your sky').toUpperCase()+(act?' · PAINTING':''),r2=min(N,floor(tgt+.001))+' / '+N+' CLOUDS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#2b2a3a';g.fillRect(x0+10,y0+10,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+16,y0+10+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#2b2a3a';g.fillRect(x0+W-rw-22,y0+10,rw+12,ls*1.4);g.fillStyle='#f2c14e';g.fillText(r2,x0+W-16,y0+10+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

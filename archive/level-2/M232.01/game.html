@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M232.01 Review Game: Identify Types of Aircraft Engines</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M232.01, identify types of aircraft engines. Each team winds up its own tin toy airplane on a wooden shelf: every right answer is one more wind and the toy rolls further toward the flag, a wrong one slips the spring, with a name-the-engine challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a toy collector showing off a shelf of treasures: playful, proud, surprisingly precise.
+   IDEA: the lesson's tin toy shelf. Each team has its own wind-up tin airplane; every question is one more wind of the key.
+   PICTURE: a cream striped wall and a walnut shelf with tick marks and a chequered flag at the end. A right answer winds the yellow key and the toy rolls forward, wheels and propeller spinning; a wrong one shakes it with SPRING SLIPPED. Eight winds reach the flag: ACROSS THE SHELF. A challenge has the team name each aircraft's engine type against the clock.
+   COLOUR and TYPE: cream, walnut, toy red or blue, yellow keys. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the shelves on the right; on a phone they sit between them. */
+:root{--bg:#f2e3c6;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M232.01 · Review game</p>
+ <h1>Identify Types of Aircraft Engines</h1>
+ <p>Your team has its own tin wind-up airplane. Each question is one more wind: a right answer <b>rolls your toy toward the flag</b>; a wrong one slips the spring. Eight winds cross the shelf. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Wind it up</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Wind again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#2a1c14',ORA='#d7312a',TEAL='#245aa8',RED='#d7312a',YEL='#f2b81c',INK='#2a1c14';
+const sections=[
+ {name:'Propulsion',k:4,questions:[
+  ['A powered aircraft needs propulsion to overcome…',['Drag','Lift','Gravity only'],'Propulsion overcomes drag so the wings make enough lift to beat weight.',0,'p1'],
+  ['A propeller gives thrust by…',['Accelerating a large mass of air a little','Accelerating a small mass of air a lot','Pushing on the ground'],'A propeller acts on a large mass of air with a small acceleration.',0,'p2'],
+  ['Which engine type was the first used for propulsion?',['The rocket','The piston engine','The turbofan'],'Ancient Chinese fire arrows were rocket-powered.',0,'p3'],
+  ['Why can a rocket work in outer space?',['It carries its own oxidizer','It uses the air','It has a big propeller'],'Self-contained with its own oxidizer, a rocket works in a vacuum.',0,'p4'],
+  ['All propulsion systems use Newton\u2019s…',['Third law: equal and opposite reaction','First law only','Law of gravity'],'They are reactive: an equal and opposite reaction.',0,'p5'],
+  ['What engine did the Wright brothers use in 1903?',['A four-cylinder piston engine','A turbojet','A rocket'],'The 1903 Flyer had a four-cylinder piston-powered engine.',0,'p6'],
+  ['Why does a gas turbine jet engine need a starting motor?',['No high-pressure air until the compressor turns','It has no fuel','To steer'],'Until the turbine and compressor run, there is no high-pressure air.',0,'p7'],
+  ['A ramjet can\u2019t start until…',['It is moving at high speed','It is cold','The propeller turns'],'It must be launched from a speeding vehicle.',0,'p8']]},
+ {name:'Combustion',k:4,questions:[
+  ['Rocket, gas turbine and piston engines are all…',['Internal combustion engines','Electric motors','Steam engines'],'They capture the energy of hot expanding gases in a closed container.',0,'c1'],
+  ['What causes burning gases to expand?',['The heat of combustion','Cold air','The shaft turning'],'Heat from combustion makes the gases expand.',0,'c2'],
+  ['Rusting, burning and exploding differ by…',['The speed of oxidization','The colour of the fuel','The size of the engine'],'All are fuel combining with oxygen; the difference is speed.',0,'c3'],
+  ['Which engine uses expanding gases most directly?',['The rocket','The piston engine','The turboprop'],'A rocket simply ejects the gases.',0,'c4'],
+  ['What spins the turbine in a gas turbine engine?',['Part of the hot gases from the combustor','The starter only','The propeller'],'A portion of the hot expanding gases spins the turbine.',0,'c5'],
+  ['Air is only about ___ percent oxygen.',['20','50','80'],'Mostly nitrogen, about 20 percent oxygen, so a jet compresses it.',0,'c6']]},
+ {name:'Engine types',k:4,questions:[
+  ['A gas turbine giving thrust with no rotating shaft output is a…',['Turbojet','Turboprop','Turboshaft'],'Turbojet: thrust only.',0,'e1'],
+  ['A gas turbine that drives a helicopter rotor is usually a…',['Turboshaft','Turbofan','Ramjet'],'Turboshaft, with its output shaft separate.',0,'e2'],
+  ['Which is the most common variation of the gas turbine?',['Turbofan','Turbojet','Ramjet'],'The turbofan: quieter and fuel-efficient for airliners.',0,'e3'],
+  ['The CC-130 Hercules has four…',['Turboprops','Turbofans','Piston engines'],'Four turboprops: a tactical transport for short, rough fields.',0,'e4'],
+  ['The CT-114 Tutor, flown by the Snowbirds, has one…',['Turbojet','Turboshaft','Radial piston engine'],'One General Electric J85 turbojet.',0,'e5'],
+  ['The Harvard T-6J has one…',['Nine-cylinder radial piston engine','Turbofan','Rocket'],'A nine-cylinder Pratt & Whitney radial.',0,'e6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each aircraft to its engine.',pairs:[['CC-130 Hercules','Turboprops'],['CC-150 Polaris','Turbofans'],['CT-114 Tutor','Turbojet'],['CH-146 Griffon','Turboshaft'],['Harvard T-6J','Radial piston']].sort(()=>random()-.5).slice(0,4),why:'Aircraft and their engine types.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Internal combustion engine? True or false. Go fast.',items:[['Rocket',true],['Turbofan',true],['Piston engine',true],['Windmill',false],['Turboprop',true],['Rubber-band motor',false]],secs:25,why:'Rocket, gas turbine and piston engines all burn fuel in a closed container.'})}];
+const ENG=[['CC-130 Hercules','Turboprop'],['CC-150 Polaris','Turbofan'],['CT-114 Tutor','Turbojet'],['CH-146 Griffon','Turboshaft'],['Harvard T-6J','Piston'],['Space shuttle main engine','Rocket']];
+sections[2].rounds=[{type:'custom',make:()=>{let tm;const list=ENG.slice().sort(()=>random()-.5).slice(0,5);return{q:'Name the engine type for each aircraft. Five in 15 seconds.',why:'Each aircraft uses the engine that suits its job.',answer:list.map(e=>e[0]+': '+e[1]).join(' · '),stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:800 22px Barlow Condensed,sans-serif';let left=15,n=0,fin=0;const head=()=>{t.textContent=(list[n]?list[n][0].toUpperCase():'')+'  \u00b7  '+left+'s'};head();
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/list.length,msg)};
+  const bs=['Turboprop','Turbofan','Turbojet','Turboshaft','Piston','Rocket'].map(s=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.style.minHeight='46px';b.onclick=()=>{if(fin)return;if(list[n][1]===s){n++;if(n===list.length)end(true,'all five');else head()}else{b.classList.add('no');end(false,list[n][0]+': '+list[n][1].toLowerCase())}};return b});
+  box.replaceChildren(t,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' winds',scoreName:'Winds',teamNames:['Red toy','Blue toy'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function P(c,a,x,y,s){const gr=g.createLinearGradient(0,y-4*s,0,y+4*s);gr.addColorStop(0,'#fff');gr.addColorStop(.2,c);gr.addColorStop(1,'#00000066');g.fillStyle=c;g.beginPath();g.moveTo(x+a[0]*s,y+a[1]*s);for(let i=2;i<a.length;i+=2)g.lineTo(x+a[i]*s,y+a[i+1]*s);g.closePath();g.fill();g.fillStyle=gr;g.globalAlpha=.45;g.fill();g.globalAlpha=1;g.strokeStyle='#2a1c14';g.lineWidth=1;g.stroke()}
+function toy(x,y,s,c,run){[-6,6].forEach(d=>{g.save();g.translate(x+d*s,y+4*s);g.rotate(run*T*6);g.fillStyle='#2a1c14';g.beginPath();g.arc(0,0,1.8*s,0,TAU);g.fill();g.fillStyle='#d9d2c2';g.beginPath();g.arc(0,0,1,0,TAU);g.fill();g.fillRect(-.2*s,-1.5*s,.4*s,3*s);g.restore()});
+ P(c,[-12,-1,-10,-3,8,-3,12,-1.4,12,1.6,8,3,-10,2.4],x,y,s);P('#f6ecd2',[-4,-1,6,-1,6,.6,-4,.6],x,y,s);P('#245aa8',[-12,-1,-15,-7,-12,-7,-8,-1],x,y,s);P('#b8bfc6',[12,-1.6,14,-1,14,1,12,1.6],x,y,s);const a=T*24*run;g.fillStyle='#2a1c14';g.fillRect(x+14.2*s,y-5*sin(a)*s,.7*s,10*sin(a)*s||1);
+ /* the wind-up key on top */g.save();g.translate(x-2*s,y-4*s);g.fillStyle='#8a8f96';g.fillRect(-.4*s,-3*s,.8*s,3*s);g.translate(0,-3*s);g.rotate(T*3*(run?2:.3));g.fillStyle='#f2b81c';g.fillRect(-3*s,-1*s,2.2*s,2*s);g.fillRect(.8*s,-1*s,2.2*s,2*s);g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#f2e3c6';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;const old=pos[i];pos[i]+=(tgt-pos[i])*(1-exp(-dt*2));const run=abs(pos[i]-old)>.0008?1:0,act=n===2&&G.cur===i&&G.phase==='q',col=i?'#245aa8':'#d7312a',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#f6ead0';g.fillRect(x0,y0,W,H);g.strokeStyle='rgba(122,75,42,.1)';for(let x=x0;x<x0+W;x+=10){g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+H);g.stroke()}
+   /* the shelf, with a chequered flag at the far end */const sy=y0+H*.74;g.fillStyle='#8a5530';g.fillRect(x0,sy,W,H*.08);g.fillStyle='#4a2c18';g.fillRect(x0,sy+H*.08,W,3);for(let k=0;k<N;k++){g.fillStyle='rgba(74,44,24,.35)';g.fillRect(x0+W*(.14+k*.095),sy+H*.02,2,H*.04)}
+   const fxp=x0+W*.93;for(let r=0;r<4;r++)for(let c2=0;c2<3;c2++){g.fillStyle=(r+c2)%2?'#2a1c14':'#fff';g.fillRect(fxp+c2*5,sy-H*.36+r*5,5,5)}g.fillStyle='#2a1c14';g.fillRect(fxp-1,sy-H*.36,2,H*.36);
+   const s=min(W/100,H/24),px=x0+W*.1+pos[i]*W*.082,py=sy-5.8*s+(bad?sin(age*30)*2:0);toy(px,py,s,col,run||full?1:0);
+   const ls=max(12,min(17,H*.07));
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('SPRING SLIPPED').width;g.fillStyle='#d7312a';g.fillRect(x0+W/2-tw/2-10,y0+H*.3-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('SPRING SLIPPED',x0+W/2,y0+H*.3);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.1),s2='ACROSS THE SHELF';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#2f8f5b';g.fillRect(x0+W/2-tw/2-10,y0+H*.3-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+W/2,y0+H*.3)}
+   g.restore();g.strokeStyle=act?col:'rgba(42,28,20,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your toy').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' WINDS';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#2a1c14';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#2a1c14';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#f2b81c';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

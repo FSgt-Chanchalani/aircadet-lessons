@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.03 Describe Learner Needs</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M409.03, describe learner needs. A model railway layout: the camera follows the track from the engine shed past platforms, freight yards and signal boxes. Each learning style is its own train (blue visual, orange auditory, green kinaesthetic) and each developmental period its own line; retention is wagons filling with cargo and processing time is a siding.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm railway dispatcher talking a new instructor through the layout: short, clear, practical.
+   IDEA: a class is a model railway and the instructor is the dispatcher. Every learner is a train with its own needs: the three learning styles are three trains (blue sees, orange hears, green does), the developmental periods are lines of different lengths, retention is cargo filling the wagons, and processing time is a siding to the long-term shed.
+   PICTURE: the camera follows the track across the layout from the engine shed at dawn, past platforms, goods sheds, a station clock, signal gantries, a level crossing, a turntable and a water tower, to the station at night with all three trains lit. Steam puffs, wheels turn and trains roll in on every click; a little red engine leads the way between stops.
+   COLOUR and TYPE: signal red, locomotive blue, orange and green, brass and cream on dawn, day and dusk skies. Barlow Condensed for labels and headings, Barlow for lines.
+   LAYOUT: words on the left over a wash of the sky, the layout on the right; on a phone the layout is on top. A railway line of sleepers runs along the bottom as the navigation, with a red signal for the current slide. */
+:root{--bg:#16233a;--ink:#1d2230;--inkdk:#ffffff;--acc:#c8262b;--accdk:#ffd45a;--lab:#2a62b8;--labdk:#9ac0ff}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+#nav{gap:0;border-bottom:3px solid currentColor;padding-bottom:3px}
+#nav button{flex:1 1 0;max-width:34px;height:10px;background:transparent;border-left:4px solid currentColor;opacity:.35}
+#nav button.done{opacity:.6}
+#nav button.cur{opacity:1;background:var(--acc);border-left-color:var(--acc)}body.dk #nav button.cur{background:var(--accdk);border-left-color:var(--accdk)}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M409.03 · 60 min</p><h1 class="lt">Describe Learner Needs</h1><p class="big">Every learner runs on a <b>different line</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe Learner Needs.</p><p>By the end of this lesson you will have described how developmental periods and learning styles determine learner needs.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Know your learners</h2><p class="big">Respect <b>every</b> learning style</p><p class="big">Plan <b>relevant</b>, meaningful lessons</p></div><aside class="say" hidden><p>Instructors must develop an appreciation for all learning styles in order to meet learner needs.</p><p>Being aware of developmental periods will give you the tools to plan relevant and meaningful lessons.</p></aside></section>
+<section class="slide" data-id="rel" data-steps="2"><div class="col"><p class="k">Relevant and meaningful · 1</p><h2>Relevant: why learn it?</h2><p class="big" data-s="1">Learners decide <b>if</b> they will remember</p><p class="big" data-s="2">Teach to their level. <b>Less is more</b></p></div><aside class="say" hidden><p>Show the Tiger comic (Attachment A) to focus thoughts on the learning process.</p><p>Learning is a complex process. Deciding what is relevant is the first step to make learning meaningful.</p><p>Relevant: deciding why and if the material is necessary to know. Once this is decided, the learner decides whether or not to commit the information to memory.</p><p>Albert Einstein said, "Everything should be made as simple as possible, but not simpler." In other words, teach to the level of the cadets. The level of difficulty decides whether or not cadets engage in the lesson. Less is more when it comes to new material.</p></aside></section>
+<section class="slide" data-id="mean" data-steps="3"><div class="col"><p class="k">Relevant and meaningful · 2</p><h2>Meaningful learning</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Reflect</b> on what you know</li>
+<li class="big" data-s="2"><b>Relate</b> to real life</li>
+<li class="big" data-s="3"><b>Apply</b> it in the future</li></ul></div><aside class="say" hidden><p>Meaningful and relevant material gives greater overall retention.</p><p>Learning becomes meaningful when cadets understand the material and store it in the brain. A learning experience is meaningful when learners engage in three processes:</p><p>1. Reflecting upon prior knowledge. 2. Relating to real-life experiences. 3. Applying knowledge in future experiences.</p></aside></section>
+<section class="slide" data-id="ret" data-steps="2"><div class="col"><p class="k">Relevant and meaningful · 3</p><h2>Retention</h2><p class="big" data-s="1"><b>Retention</b>: remembering it later</p><p class="big" data-s="2">Say it and <b>do</b> it: 90%</p></div><aside class="say" hidden><p>Retention is the ability to remember material after it is presented. The more information is repeated, the better the retention.</p><p>Write on the board. Learners retain: 10% of what they read, 26% of what they hear, 30% of what they see, 50% of what they see and hear, 70% of what they say, and 90% of what they say and do.</p></aside></section>
+<section class="slide" data-id="mem" data-steps="4"><div class="col"><p class="k">Relevant and meaningful · 4</p><h2>Four kinds of memory</h2><p class="big">Stored in <b>different places</b></p><p class="big">Strong <b>emotions</b>, strong memory</p></div><aside class="say" hidden><p>Information is stored in different places in the brain depending on the type of information.</p><p>Semantic memory: words, facts and places. Episodic memory: location. Automatic memory: involuntary response to stimuli or situations. Procedural memory: sensory, body-kinaesthetic.</p><p>Emotions have a great influence on learning. The stronger the emotions connected with an experience, the stronger the memory.</p></aside></section>
+<section class="slide" data-id="proc" data-steps="2"><div class="col"><p class="k">Relevant and meaningful · 5</p><h2>Processing time</h2><p class="big" data-s="1"><b>Attention span</b>: 1 min per year of age, up to 15</p><p class="big" data-s="2">Time to <b>think about thinking</b></p></div><aside class="say" hidden><p>Attention span: the average attention span is about one minute per year of age, to a maximum of 15 years.</p><p>Give cadets time to apply their learning so they can move information from their working memory to their long-term memory.</p><p>Processing time is known as "thinking about thinking": cadets reflect on the lesson and plan, monitor and evaluate their own thinking and learning.</p><p>Hand out the Learning Pyramid (Attachment B) to show how learning and remembering are linked.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What does relevant mean?</span><div class="ans" data-s="1"><span>Why and if we <b>need to know</b> it</span></div></li>
+<li><span class="q">Three steps to meaningful learning?</span><div class="ans" data-s="2"><span><b>Reflect</b>, <b>relate</b>, <b>apply</b></span></div></li>
+<li><span class="q">What is retention?</span><div class="ans" data-s="3"><span>Remembering it later. <b>Repeat</b> to build it</span></div></li></ol></div><aside class="say" hidden><p>Q1. What does relevant mean? Deciding why and if the material is necessary to know. Then the learner decides whether or not to commit the information to memory.</p><p>Q2. What three processes make a learning experience meaningful? The learner reflects upon prior knowledge, relates to real-life experiences, and applies knowledge in future experiences.</p><p>Q3. What is retention? How is it increased? Retention is the ability to remember material after it is presented. The more information is repeated, the better the retention.</p></aside></section>
+<section class="slide" data-id="dps" data-steps="3"><div class="col"><p class="k">Developmental periods · 1</p><h2>Three periods, by age</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>DP 1 · 12–14</strong><b>Experience-based</b></li>
+<li class="big" data-s="2"><strong>DP 2 · 15–16</strong><b>Developmental</b></li>
+<li class="big" data-s="3"><strong>DP 3 · 17–18</strong><b>Competency</b></li></ul></div><aside class="say" hidden><p>The mental, physical, emotional and social development of a cadet are considered when deciding a developmental period (DP).</p><p>DPs are age-based and focus on refining higher-level thinking skills such as reasoning, reflective thinking and problem solving. They are also known as age-appropriate learning categories.</p><p>DP 1, Experience-Based, 12–14 years: well-developed automatic responses; higher-level thinking is just beginning to develop.</p><p>DP 2, Developmental, 15–16 years: higher-level thinking skills are developing; learning about the decision-making process.</p><p>DP 3, Competency, 17–18 years: higher-level thinking skills are refined; learners are independent and responsible.</p></aside></section>
+<section class="slide" data-id="len" data-steps="3"><div class="col"><p class="k">Developmental periods · 2</p><h2>How long an activity runs</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">DP 1: ends the <b>same lesson</b></li>
+<li class="big" data-s="2">DP 2: <b>2 to 3</b> lessons</li>
+<li class="big" data-s="3">DP 3: <b>4 or more</b> lessons</li></ul></div><aside class="say" hidden><p>An instructor must plan lessons based on the DP of the cadets: what type of activities, and what questions to ask. For example, each DP shows how long an activity should last.</p><p>DP 1: activities in a lesson should end in that same lesson.</p><p>DP 2: activities started in a lesson may extend over two to three lessons.</p><p>DP 3: activities started in a lesson may extend over four or more lessons.</p><p>The rest of this lesson focuses on DPs 1 and 2 only, since you will not be planning lessons for cadets in DP 3.</p></aside></section>
+<section class="slide" data-id="dp1" data-steps="4"><div class="col"><p class="k">Developmental periods · 3</p><h2>DP 1 needs</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Concrete</b> and real</li>
+<li class="big" data-s="2"><b>Close</b> supervision</li>
+<li class="big" data-s="3"><b>Interaction</b> and activity</li>
+<li class="big" data-s="4">Very <b>“me”</b> oriented</li></ul></div><aside class="say" hidden><p>Experience-based DP 1 (12–14 years):</p><p>Understand what is concrete or real, not abstract. Have mastered reflexive responses. Require close supervision. Want interaction and activity in lessons. Are very "me" oriented.</p></aside></section>
+<section class="slide" data-id="dp2" data-steps="4"><div class="col"><p class="k">Developmental periods · 4</p><h2>DP 2 needs</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Concrete to <b>abstract</b></li>
+<li class="big" data-s="2">Practise new <b>thinking skills</b></li>
+<li class="big" data-s="3"><b>Cause and effect</b>, fairness</li>
+<li class="big" data-s="4">“How do I <b>fit in</b>?”</li></ul></div><aside class="say" hidden><p>Developmental DP 2 (15–16 years):</p><p>In a transition period: moving from understanding the concrete to understanding the abstract. Beginning to use higher-level thinking skills, and comfortable with the concrete.</p><p>Want to practise and explore new thinking skills. Begin to understand cause and effect relationships.</p><p>Concerned with fairness: the value system kicks in, with a need for equality for all.</p><p>Asking questions like "how do I fit in?" and "how does this affect me?"</p></aside></section>
+<section class="slide" data-id="crit" data-steps="4"><div class="col"><p class="k">Developmental periods · 5</p><h2>Plan for the period</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Active</b> and interactive: always</li>
+<li class="big" data-s="2"><b>Structure</b>: very, then some</li>
+<li class="big" data-s="3"><b>Choice</b>: minimal, then some</li>
+<li class="big" data-s="4"><b>Goals</b>: concrete, then clear</li></ul></div><aside class="say" hidden><p>Four areas to consider when teaching within these DPs: active and interactive lessons, structured activities, the opportunity for choice within the lesson, and goals definition. Each area varies from low to high depending on the age and DP. Active and interactive lessons are emphasized in all three DPs.</p><p>Active and interactive: yes for experience-based, developmental and competency.</p><p>Structured: very (experience-based), some (developmental), cadet-run and supervised by officers (competency).</p><p>Provide choice: minimal, some, much.</p><p>Goals: clear and concrete, clear, abstract.</p></aside></section>
+<section class="slide" data-id="strips" data-steps="4"><div class="col"><p class="k">Activity · 5 min</p><h2>Sort the strips</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Take a <b>strip</b></li>
+<li class="big" data-s="2">Read it <b>aloud</b></li>
+<li class="big" data-s="3">Decide: <b>DP 1</b> or <b>DP 2</b>?</li>
+<li class="big" data-s="4"><b>Tape</b> it under its period</li></ul></div><aside class="say" hidden><p>Hand out the strips from Attachment C. There are only 10 strips: with more than 10 cadets, work in pairs or groups; with fewer, some cadets take more than one.</p><p>Cadets with a strip come forward and tape it on the board.</p><p>Each cadet reads their strip to the class and decides which DP it describes. Other cadets may help.</p><p>Once decided, tape the strip under its category. Use page C-3 as the answer key.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Ages 12–14 are in which DP?</span><div class="ans" data-s="1"><span><b>DP 1</b>, experience-based</span></div></li>
+<li><span class="q">How long can a DP 2 activity run?</span><div class="ans" data-s="2"><span><b>Two to three</b> lessons</span></div></li>
+<li><span class="q">Who needs close supervision?</span><div class="ans" data-s="3"><span><b>DP 1</b> cadets</span></div></li></ol></div><aside class="say" hidden><p>Taking part in the strip activity confirms this teaching point. Use these questions to check.</p><p>Q1. Cadets aged 12–14 are in which DP? DP 1, experience-based.</p><p>Q2. How long can an activity started in a DP 2 lesson run? Over two to three lessons.</p><p>Q3. Which DP requires close supervision? DP 1.</p></aside></section>
+<section class="slide" data-id="styles" data-steps="3"><div class="col"><p class="k">Learning styles · 1</p><h2>Three ways to learn</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Visual</strong>Readers and <b>observers</b></li>
+<li class="big" data-s="2"><strong>Auditory</strong>Listeners and <b>talkers</b></li>
+<li class="big" data-s="3"><strong>Kinaesthetic</strong><b>Doers</b></li></ul></div><aside class="say" hidden><p>Hand out the Learning Styles Information Sheet (Attachment D) and read it together.</p><p>Learning occurs using the senses: seeing (visual), hearing (auditory) and touching (kinaesthetic).</p><p>Visual learners are readers and observers. They learn through seeing, think in pictures, benefit from and enjoy visual aids, and are better at reading than listening.</p><p>Auditory learners are listeners and talkers. They process information through their ears, are good working in louder environments, are great socialisers, and need to ask questions to confirm learning.</p><p>Kinaesthetic learners are doers. They learn through moving, touching and doing, process information through their muscles, and learn best when combining muscles with reading or talking.</p></aside></section>
+<section class="slide" data-id="dom" data-steps="2"><div class="col"><p class="k">Learning styles · 2</p><h2>Most learn by seeing</h2><p class="big" data-s="1">Everyone mixes <b>all three</b></p><p class="big" data-s="2">So teach <b>all three</b> ways</p></div><aside class="say" hidden><p>A combination of the three senses is used to process information: no learning style is completely independent.</p><p>Each person has a dominant learning style: how they process information most and learn best. Most of the population learn best by seeing, so they are visual learners. The information sheet shows about 48% visual, 33% kinaesthetic and 19% auditory.</p><p>When preparing a lesson, give multiple opportunities for all three styles of learning.</p></aside></section>
+<section class="slide" data-id="survey" data-steps="3"><div class="col"><p class="k">Activity · learning styles</p><h2>Find your style</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Take the <b>survey</b></li>
+<li class="big" data-s="2">Count your <b>V</b>, <b>A</b> and <b>K</b></li>
+<li class="big" data-s="3">Move to your <b>group</b></li></ul></div><aside class="say" hidden><p>Hand out the Learning Styles Survey (Attachment E). Cadets read each question and choose the answer that fits best, then total each letter to find their learning style.</p><p>Mark three areas of the classroom: visual, kinaesthetic and auditory. Cadets move to the group that matches their survey result.</p><p>The groups should be uneven. Compare the class results with the percentages on the information sheet. Then cadets return to their seats.</p></aside></section>
+<section class="slide" data-id="try" data-steps="3"><div class="col"><p class="k">Activity · try each style</p><h2>Fold it three ways</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Hear</b> it: a paper boat</li>
+<li class="big" data-s="2"><b>See</b> it: a jumping frog</li>
+<li class="big" data-s="3"><b>Watch</b> and do: a triangle box</li></ul><p class="s">2–3 min each. Feel it, don't finish it.</p></div><aside class="say" hidden><p>Give each cadet a letter-size sheet, three square sticky notes and one 4 inch by 6 inch sticky note. The aim is to experience each style, not to finish. Allow 2–3 minutes for each.</p><p>Auditory: with the letter-size paper, cadets listen and fold as you speak, with no questions. Read: 1. Fold a piece of paper in half, from top to bottom. 2. Fold the right corner into the middle of the paper. 3. Fold the left corner into the middle of the paper. 4. Fold the bottom of the paper up against both sides. 5. Insert thumbs into the bottom to make a square. 6. Fold the bottom corners over each other to create a triangle. 7. Insert thumbs into the bottom to make a square. 8. Hold the paper with flaps down. 9. Fold the corners to the top point. 10. Pull the middle out to form a square. 11. Pull the two triangles at the top apart to create a boat.</p><p>Visual: hand out How to Make a Jumping Frog (Attachment F). With the 4 by 6 sticky note, cadets look at the pictures, read the directions and fold without help.</p><p>Kinaesthetic: with a square sticky note, demonstrate the triangular box (Attachment G) with no spoken or written directions. Cadets watch and fold without help.</p><p>Discuss: What learning style was dominant in each activity? What task was most difficult? What task was the easiest? Then show the Schoolies comic (Attachment H).</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Most people learn best by…?</span><div class="ans" data-s="1"><span><b>Seeing</b>: visual</span></div></li>
+<li><span class="q">Who learns by moving and touching?</span><div class="ans" data-s="2"><span><b>Kinaesthetic</b> learners</span></div></li>
+<li><span class="q">Who asks questions to confirm?</span><div class="ans" data-s="3"><span><b>Auditory</b> learners</span></div></li></ol></div><aside class="say" hidden><p>Taking part in the activity confirms this teaching point. Use these questions to check.</p><p>Q1. How do most people learn best? By seeing: they are visual learners.</p><p>Q2. Which learners learn through moving, touching and doing? Kinaesthetic learners.</p><p>Q3. Which learners need to ask questions to confirm learning? Auditory learners.</p></aside></section>
+<section class="slide" data-id="tips" data-steps="3"><div class="col"><p class="k">Structure the lesson · 1</p><h2>Tips for each style</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Visual</strong>Seats to <b>see</b>, written directions</li>
+<li class="big" data-s="2"><strong>Auditory</strong><b>Discussion</b>, rhymes, repeat back</li>
+<li class="big" data-s="3"><strong>Kinaesthetic</strong><b>Hands-on</b>, room to move</li></ul></div><aside class="say" hidden><p>From the Instructor Tips for Learning Styles answer key (Attachment J):</p><p>Visual: let cadets sit where they can see clearly; keep visual aids in view long enough to be seen and referred back to; write out directions; use posters, pictures, models, real items and people; avoid meaningless movement and decorations; provide a space with few distractions.</p><p>Auditory: let cadets sit where they can hear clearly; read written material aloud; buddy up to teach each other; provide discussion opportunities; use rhymes, mnemonics and acronyms; change pitch, tone and speed for emphasis; have cadets repeat things back.</p><p>Kinaesthetic: use hands-on activities; let cadets get up and move; use items that can be handled and moved; use real items in context; let cadets do what is asked, not describe it; allow matching or reorganizing rather than naming; provide space to move around.</p></aside></section>
+<section class="slide" data-id="acts" data-steps="2"><div class="col"><p class="k">Structure the lesson · 2</p><h2>DP 1 or DP 2 lesson?</h2><p class="big" data-s="1">DP 1: <b>very structured</b>, lots of play, short</p><p class="big" data-s="2">DP 2: <b>reasons</b>, some choice, 2–3 lessons</p></div><aside class="say" hidden><p>From the Activities in Developmental Periods answer key (Attachment L):</p><p>DP 1 (ages 12–14): clear, simple processes; closely supervised; very structured; lots of play; trial and error activities; clear and concrete goals (one goal, one activity); results oriented; assessment focuses on participation and observation; short learning sessions.</p><p>DP 2 (ages 15–16): provide reasons for the activity; some structure (the instructor chooses the groups but leaves some choices to the group); semi-independent and less supervised; clear goals with some choice in process; no instant result needed at the end of the first session, and the activity can stretch over 2–3 lessons; formal, effective assessment is appropriate, and cadets begin to develop self-assessment skills.</p></aside></section>
+<section class="slide" data-id="stations" data-steps="4"><div class="col"><p class="k">Activity · 15 min</p><h2>Plan it at the stations</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Two groups, <b>two worksheets</b></li>
+<li class="big" data-s="2">Mark with the <b>answer key</b></li>
+<li class="big" data-s="3"><b>Pair up</b> at a station</li>
+<li class="big" data-s="4">Chart a <b>DP 1</b> vs <b>DP 2</b> lesson</li></ul></div><aside class="say" hidden><p>Tape flip chart paper around the room as workstations (class size divided by two if small, by four if large).</p><p>Number cadets 1 and 2 and seat each group on opposite sides of the room. Group 1 gets the Instructor Tips for Learning Styles worksheet (Attachment I). Group 2 gets the Activities in Developmental Periods worksheet (Attachment K). Give two minutes; it is not important to finish.</p><p>Give the answer key (Attachment J or L) to one cadet in each group. That cadet reads out the answers while the others mark their sheets and fill in missing answers.</p><p>Each cadet pairs up with a cadet from the other side of the room and moves to a workstation. With a large class, put two pairs at each workstation.</p><p>Give 2–3 minutes to explain on the chart paper how a DP 1 lesson would be structured differently from a DP 2 lesson, using the worksheets and handouts. Then each group discusses its ideas for 2–3 minutes.</p><p>Hand out the remaining copies of Attachments I and K to cadets who did not get them.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">A tip for visual learners?</span><div class="ans" data-s="1"><span>Keep <b>visual aids</b> in view</span></div></li>
+<li><span class="q">A tip for kinaesthetic learners?</span><div class="ans" data-s="2"><span>Use <b>hands-on</b> activities</span></div></li>
+<li><span class="q">Lots of play, very structured: which DP?</span><div class="ans" data-s="3"><span><b>DP 1</b></span></div></li></ol></div><aside class="say" hidden><p>Taking part in the workstation activity confirms this teaching point. Use these questions to check.</p><p>Q1. Give a tip for visual learners. Keep visual aids in view long enough to be seen and referred back to (also: sit where they can see clearly, write out directions).</p><p>Q2. Give a tip for kinaesthetic learners. Use hands-on activities (also: provide space to move around, use real items in context).</p><p>Q3. Lots of play and very structured activities suit which DP? DP 1.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#16233a,#2a62b8,#d9a53a" data-fx="stars" data-qs="sign"><ul class="fin-sum"><li>Make it <b>relevant</b> and meaningful; give <b>processing time</b>.</li><li>Plan for the <b>developmental period</b>: DP 1 or DP 2.</li><li>Teach to <b>all three</b> styles: see, hear, do.</li></ul><p class="fin-close">Meet each learner's needs, and every cadet gets where they are going.</p><p class="fin-note">Cadets keep the handouts in the binder from EO M409.01.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,ease,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;
+const INK='#1d2230',RED='#c8262b',BRASS='#d9a53a',CREAM='#efe4c8',VIS='#2a62b8',AUD='#e07a1f',KIN='#2e8b4a',STEEL='#6a707c',WOOD='#6b4a2e',PLUM='#7a3a7a',SLATE='#3a4458';
+const g=W.g;
+/* track: sleepers and a rail */
+function track(x0,x1,y=GY,k=1){for(let x=x0;x<x1;x+=2.4*k)box(WOOD,x,y-.35*k,1.3*k,.9*k);box(STEEL,x0,y-.8*k,x1-x0,.45*k)}
+function wheel(x,y,r,ph){dot(INK,x,y,r);dot('#9aa0aa',x,y,r*.35);line('#c9ced6',r*.2,x,y,x+cos(ph)*r*.8,y+sin(ph)*r*.8)}
+/* a steam loco facing right; x is the front buffer area, y the rail */
+function loco(x,y,k,c,o={}){const ph=o.ph||0;
+ if(o.steam!==0)for(let i=0;i<5;i++){const f=(W.T*.7+i/5)%1;al(.5*(1-f)*(o.sa??1));dot('#f6f6f6',x+.3*k-f*7*k,y-10.2*k-f*6*k,(.7+f*2.2)*k);al(1)}
+ box(c,x-7*k,y-6.4*k,8.6*k,4*k);dot(c,x+1.4*k,y-4.4*k,2*k);box(INK,x-11*k,y-2.8*k,14.2*k,1*k);
+ box(c,x-11.4*k,y-10*k,4.8*k,7.4*k);box(INK,x-12*k,y-10.9*k,6*k,1*k);box(o.lit?'#ffe9a8':'#dfe7ee',x-10.4*k,y-9*k,2.8*k,2.4*k);
+ box(INK,x-.6*k,y-9.8*k,1.6*k,3.6*k);dot(BRASS,x-3.6*k,y-6.8*k,.9*k);box(BRASS,x-7*k,y-4.9*k,8.4*k,.35*k);
+ poly(INK,[[x+2.6*k,y-2.2*k],[x+4.6*k,y-.3*k],[x+2.6*k,y-.3*k]]);dot('#fff3b8',x+3.3*k,y-5.8*k,.65*k);
+ wheel(x-9*k,y-1.3*k,1.3*k,ph);wheel(x-4.6*k,y-1.9*k,1.9*k,ph);wheel(x-.4*k,y-1.9*k,1.9*k,ph+.6);
+ line('#c9ced6',.35*k,x-4.6*k+cos(ph)*1.2*k,y-1.9*k+sin(ph)*1.2*k,x-.4*k+cos(ph)*1.2*k,y-1.9*k+sin(ph)*1.2*k)}
+/* a wagon centred on x; o.load 0..1 fills it with cargo of colour o.lc */
+function wagon(x,y,k,c,o={}){const ph=o.ph||0,hh=(o.h||4)*k;if(o.load){const lh=o.load*(o.lmax||6)*k;box(o.lc||BRASS,x-3.2*k,y-2.6*k-hh-lh,6.4*k,lh+.5)}
+ box(c,x-3.6*k,y-2.6*k-hh,7.2*k,hh);box('rgba(0,0,0,.18)',x-3.6*k,y-2.6*k-hh*.35,7.2*k,.35*k);box(INK,x-3.9*k,y-2.8*k,7.8*k,.8*k);wheel(x-2.2*k,y-1.3*k,1.2*k,ph);wheel(x+2.2*k,y-1.3*k,1.2*k,ph)}
+function coach(x,y,k,c,o={}){box(c,x-4.4*k,y-8*k,8.8*k,5.4*k);box(INK,x-4.6*k,y-8.6*k,9.2*k,.8*k);for(let i=0;i<3;i++)box(o.lit?'#ffe9a8':'#dfe7ee',x-3.6*k+i*2.6*k,y-7*k,1.9*k,2*k);box(INK,x-4.6*k,y-2.8*k,9.2*k,.8*k);wheel(x-2.6*k,y-1.3*k,1.2*k,o.ph||0);wheel(x+2.6*k,y-1.3*k,1.2*k,o.ph||0)}
+/* a whole train: loco at x, n wagons behind it */
+function train(x,y,k,c,n,o={}){const ph=x/(1.9*k);for(let i=0;i<n;i++){const wx=x-16.5*k-i*8.2*k;(o.coach?coach:wagon)(wx,y,k,o.wc||c,{ph,...(o.w?o.w(i):{})})}loco(x,y,k,c,{ph,...o})}
+/* a signal: on = green */
+function signal(x,y,on,k=1){line(INK,.6*k,x,y,x,y-15*k);box(INK,x-1.4*k,y-20*k,2.8*k,5.6*k);dot(on?'#3a2020':RED,x,y-18.4*k,.85*k);dot(on?'#4bea7a':'#183a22',x,y-16*k,.85*k);
+ const c=on?'rgba(75,234,122,.45)':'rgba(230,50,40,.45)';dot(rg(x,on?y-16*k:y-18.4*k,4*k,c,'rgba(0,0,0,0)'),x,on?y-16*k:y-18.4*k,4*k)}
+function platform(x0,x1,y=GY,c='#b9ab8c'){box(c,x0,y-2.4,x1-x0,2.4);box('#e6dcc4',x0,y-2.7,x1-x0,.5);for(let x=x0+.6;x<x1;x+=3)box('rgba(0,0,0,.08)',x,y-2.2,.2,2.2)}
+function canopy(x0,x1,y=GY,c=RED){for(let x=x0+2;x<x1;x+=8)box(INK,x,y-14,.6,11.4);poly(c,[[x0-1,y-14],[x1+1,y-14],[x1-1,y-17],[x0+1,y-17]]);for(let x=x0;x<x1;x+=2)poly(c,[[x,y-14],[x+2,y-14],[x+1,y-13]])}
+function house(x,w,hgt,c='#c9a77c',rf='#8a3a2a'){box(c,x,GY-hgt,w,hgt);poly(rf,[[x-1.5,GY-hgt],[x+w+1.5,GY-hgt],[x+w/2,GY-hgt-w*.32]]);for(let i=0;i<floor(w/6);i++)box('#2a3550',x+2+i*6,GY-hgt+3,3,4)}
+function cloud(x,y,r){dot('#fff',x,y,r);dot('#fff',x-r*.9,y+r*.25,r*.7);dot('#fff',x+r*.9,y+r*.2,r*.75)}
+function sun(x,y,r,c='#ffe2a0'){dot(rg(x,y,r*3.5,'rgba(255,226,150,.55)','rgba(255,226,150,0)'),x,y,r*3.5);dot(c,x,y,r)}
+function lamp(x,y,on=1){line(INK,.5,x,y,x,y-12);box(INK,x-1,y-13.6,2,1.8);if(on){dot('#ffe9a8',x,y-12.7,.7);dot(rg(x,y-12.7,5,'rgba(255,230,160,.5)','rgba(255,230,160,0)'),x,y-12.7,5)}}
+function sign(s,x,y,o={}){return pill(s,x,y,{bg:o.bg||INK,fg:o.fg||'#fff',z:o.z||2.6,a:o.a})}
+/* a dispatcher with a flag */
+function disp(x,y=GY,s=9,o={}){person(x,y,s,{c:SLATE,arm:o.arm??.9,hc:RED,walk:o.walk});const k=s/10,ax=x+.8*k+cos(-PI/2*(o.arm??.9)+PI*.42)*k*3.6,ay=y-7.6*k+sin(-PI/2*(o.arm??.9)+PI*.42)*k*3.6;line(INK,.3,ax,ay,ax,ay-3*k);poly(o.fc||'#3cbf5a',[[ax,ay-3*k],[ax+2.4*k+sin(W.T*5)*.3,ay-2.4*k],[ax,ay-1.6*k]])}
+/* a loop position: back and forth along a line */
+const run=(a,b,sp,o=0)=>{const c=(W.E*sp+o)%2;return mix(a,b,c<1?ease(c):ease(2-c))};
+const S={
+ title:{m:'dawn',z:.8,d(){const E=W.E;sun(30,-20,4.5);cloud(-20,-32,3);cloud(18,-36,2.4);
+  /* the engine shed */box('#7a4a32',14,GY-20,34,20);poly('#4a2a20',[[12,GY-20],[50,GY-20],[45,GY-26],[17,GY-26]]);[[16,VIS],[27,AUD],[38,KIN]].forEach(([x,c])=>{box('#2a1a14',x,GY-14,9,14);poly('#2a1a14',[[x,GY-14],[x+9,GY-14],[x+4.5,GY-17]])});
+  track(-36,50,GY-7,.6);track(-36,50,GY-3.5,.8);track(-36,50,GY,1);
+  const xs=[mix(22,-14,smooth(.5,6,E)),mix(32,4,smooth(2,8,E)),mix(44,24,smooth(3.5,10,E))];
+  train(xs[0],GY-7,.6,VIS,2,{sa:.7});train(xs[1],GY-3.5,.8,AUD,1);train(xs[2],GY,1,KIN,0,{});
+  disp(-30,GY,9,{arm:.7+.25*sin(W.T*2)})}},
+ why:{m:'day',d(){const E=W.E;cloud(-14,-34,3);cloud(24,-30,3.6);
+  /* signal box */box('#9b5a3a',-34,GY-12,14,12);box('#e8d9b8',-35,GY-22,16,10);for(let i=0;i<3;i++)box('#2a3550',-33.5+i*5,GY-20.5,4,5);poly('#5a2a20',[[-36.5,GY-22],[-17.5,GY-22],[-21,GY-26],[-33,GY-26]]);person(-27,GY-12.6,6,{c:SLATE,hc:RED,arm:.5+.4*sin(W.T*1.5)});
+  track(-16,50,GY-8,.55);track(-16,50,GY-4,.75);track(-16,50,GY,1);
+  const L=[[VIS,'VISUAL',.55,GY-8,.09,0],[AUD,'AUDITORY',.75,GY-4,.13,.7],[KIN,'KINAESTHETIC',1,GY,.07,1.3]];
+  L.forEach(([c,t,k,y,sp,o])=>{const f=(W.T*sp+o)%1,x=mix(-6,74,f);g.save();g.beginPath();g.rect(-16,-60,70,100);g.clip();train(x,y,k,c,1);g.restore()});
+  const tw=[[VIS,'SEES',4,-30],[AUD,'HEARS',22,-24],[KIN,'DOES',40,-30]];tw.forEach(([c,t,x,y],i)=>{const k=smooth(i*.6+.3,i*.6+1,E);al(k);sign(t,x,y+(1-k)*3,{bg:c});al(1)})}},
+ rel:{m:'day',d(){const st=W.ST,SE=W.SE;
+  if(st<2){platform(-30,44);canopy(-30,44,GY-2.4);track(-36,50);
+   /* departure board: question then reason */box(INK,-6,GY-24,22,6);txt(st<1?'WHY?':'BECAUSE IT HELPS YOU',5,GY-21,st<1?3.4:2.2,'#ffd45a');
+   const boarded=st>=1?smooth(.4,2.2,SE):0;const px=mix(-22,8,boarded);if(boarded<1)person(px,GY-2.6,8.5,{c:'#7a5ab0',walk:st>=1?W.T*8:undefined,arm:st<1?.6+.3*sin(W.T*3):0});
+   if(st<1){al(.9);ell('#fff',-14,-12,6,3.2);poly('#fff',[[-17,-9.8],[-15,-9.8],[-18,-7.4]]);txt('?',-14,-12,4,INK);al(1)}
+   const tx=st>=1?mix(30,70,smooth(2.4,6,SE)):30;g.save();g.beginPath();g.rect(-36,-60,86,100);g.clip();train(tx,GY,1,VIS,2,{coach:1,wc:'#3a72c8',lit:1});g.restore()}
+  else{track(-36,50);const k=smooth(0,.8,SE);
+   /* too much: a wobbling overloaded wagon */const wob=sin(W.T*5)*.08*min(1,SE);g.save();g.translate(-14,GY);g.rotate(wob);for(let i=0;i<7;i++){const ty=-6.6-i*3.2,fall=i>3?smooth(1.5+i*.3,2.4+i*.3,SE):0;g.save();g.translate(fall*(6+i*2),fall*(ty*-.9));g.rotate(fall*1.5);box(['#c9a66b','#a0784a','#d8b57a'][i%3],-3.4,ty,6.8,3);g.restore()}g.restore();wagon(-14,GY,1,'#5a6070');
+   al(k);sign('TOO MUCH',-14,-34,{bg:RED});
+   /* just right: one wagon, one neat crate, rolling */wagon(22,GY,1,'#5a6070',{load:.5,lc:'#c9a66b'});sign('JUST RIGHT',22,-22,{bg:KIN});al(1)}}},
+ mean:{m:'noon',d(){const st=W.ST,SE=W.SE;const P=[-24,8,40],N=['WHAT I KNOW','REAL LIFE','USE IT LATER'],C=[VIS,AUD,KIN];
+  track(-36,52);P.forEach((x,i)=>{platform(x-9,x+9);const on=i<st;box(on?C[i]:'#8a8a8a',x-.4,GY-14,.8,11.4);al(on?1:.45);sign(N[i],x,GY-16,{bg:on?C[i]:SLATE,z:2.4});al(1)});
+  const from=st>0?P[st-1]:-50,to=st>0?P[min(2,st-1)]:-50;const prev=st>1?P[st-2]:-48;const x=st<1?mix(-58,-40,smooth(0,2,W.E)):mix(prev,P[st-1],ease(smooth(0,2.2,SE)));
+  g.save();g.beginPath();g.rect(-36,-60,92,100);g.clip();train(x+8,GY,.9,BRASS,1,{coach:1,wc:'#8a5a2a'});g.restore();
+  for(let i=0;i<st;i++){const k=i===st-1?smooth(1.6,2.6,SE):1;al(k);for(let j=0;j<3;j++){const f=(W.T*.6+j/3)%1;al(k*(1-f));dot(C[i],P[i]+sin(j*2+W.T)*3,GY-20-f*10,.6);}al(1)}}},
+ ret:{m:'after',z:.95,d(){const st=W.ST,SE=W.SE,E=W.E;const D=[['READ',10],['HEAR',26],['SEE',30],['SEE + HEAR',50],['SAY',70],['SAY + DO',90]];
+  track(-36,52);const arr=smooth(0,1.6,E),x0=mix(80,44,arr),tt=st>=1?99:E;
+  for(let i=0;i<6;i++){const wx=x0-16-(5-i)*10.6;const f=clamp((tt-1-i*.35)/1),ld=D[i][1]/100*f;
+   const big=i===5&&st>=2;box(big?'#ffd45a':'#5a6070',wx-4.6,GY-7.6,9.2,5);if(ld>0)box(['#8aa2c8','#e8a860','#9ac0e8','#a0c8a0','#f0b860','#e8d060'][i],wx-4.2,GY-7.6-ld*22,8.4,ld*22);
+   frame('rgba(255,255,255,.6)',.25,wx-4.2,GY-29.6,8.4,22);box(INK,wx-4.8,GY-2.8,9.6,.8);wheel(wx-2.8,GY-1.3,1.2,x0);wheel(wx+2.8,GY-1.3,1.2,x0);
+   if(f>0)txt(Math.round(D[i][1]*f)+'%',wx,GY-10,2.4,INK);
+   const k=st>=1?smooth(i*.12,i*.12+.5,st===1?SE:9):0;al(k);sign(D[i][0],wx,-5-(i%3)*4.2,{bg:big?RED:SLATE,z:2.2});al(1)}
+  loco(x0+2,GY,1,RED,{ph:x0});if(st>=2){const p=(SE*.8)%1;al(1-p);frame('#ffd45a',.5,x0-16-4.2-p*2,GY-29.6-p*2,8.4+p*4,22+p*4);al(1)}}},
+ mem:{m:'noon',d(){const st=W.ST,SE=W.SE;const M=[['SEMANTIC','WORDS, FACTS',VIS],['EPISODIC','LOCATION',PLUM],['AUTOMATIC','REFLEXES',RED],['PROCEDURAL','BODY, SENSES',KIN]];
+  track(-36,52);M.forEach(([n,t,c],i)=>{const x=-26+i*18.5;box('#8a6a4a',x-8,GY-15,16,15);poly('#5a3a2a',[[x-9,GY-15],[x+9,GY-15],[x,GY-20]]);box('#2a1a14',x-4.5,GY-11,9,11);const on=i<st;
+   sign(n,x,GY-23,{bg:on?c:SLATE,z:2.1});if(on){const k=i===st-1?smooth(0,1.6,SE):1;const wx=mix(-50,x,ease(k));if(k<1){wagon(wx,GY,.8,c)}else{al(.9);box(c,x-4.5,GY-11,9,11*smooth(1.6,2.4,SE+ (i<st-1?9:0)));al(1)}
+    const k2=i===st-1?smooth(1.6,2.4,SE):1;al(k2);sign(t,x,GY-28-(i%2)*4.4,{bg:'#fff',fg:c,z:2});al(1)}});
+  /* a heart pulse for emotions */const hb=1+.15*abs(sin(W.T*3));g.save();g.translate(38,-34);g.scale(hb,hb);poly(RED,[[0,2],[-3,-1],[-2,-3],[0,-2],[2,-3],[3,-1]]);g.restore()}},
+ proc:{m:'after',d(){const st=W.ST,SE=W.SE;
+  if(st<2){/* the station clock */house(-6,30,20,'#d8c8a8','#5a3a2a');const cx=9,cy=GY-32;dot(INK,cx,cy,9.4);dot(CREAM,cx,cy,8.6);for(let i=0;i<12;i++){const a=i/12*TAU;line(INK,.5,cx+cos(a)*7.2,cy+sin(a)*7.2,cx+cos(a)*8,cy+sin(a)*8)}
+   const lim=st>=1?15:12,sw=st>=1?smooth(0,3,SE)*lim/60:smooth(0,3,W.E)*12/60;al(.8);g.fillStyle=st>=1?'rgba(200,38,43,.4)':'rgba(42,98,184,.35)';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,8.2,-PI/2,-PI/2+sw*TAU);g.fill();al(1);
+   line(INK,.7,cx,cy,cx+cos(-PI/2+sw*TAU)*7,cy+sin(-PI/2+sw*TAU)*7);line(INK,.9,cx,cy,cx+cos(W.T*.2)*4.4,cy+sin(W.T*.2)*4.4);dot(RED,cx,cy,.8);
+   txt(st>=1?'15 MIN':'',cx,cy+4.4,2.4,RED);if(st>=1){sign('AGE 15+  =  15 MIN',36,-22,{bg:RED,z:2.4})}else sign('AGE 12  =  12 MIN',36,-22,{bg:VIS,z:2.4});
+   track(-36,52);for(let i=0;i<3;i++)person(-24+i*5,GY,8,{c:[VIS,AUD,KIN][i]})}
+  else{/* siding: working memory to long-term memory */track(-36,52);line(STEEL,.45,4,GY-.6,20,GY-8);track(20,52,GY-8,.8);
+   box('#8a6a4a',28,GY-24,20,16);poly('#5a3a2a',[[27,GY-24],[49,GY-24],[38,GY-29]]);sign('LONG-TERM',38,-6,{bg:KIN,z:2.2});platform(-30,-6);sign('WORKING',-18,GY-6,{bg:AUD,z:2.2});
+   const p=smooth(.3,4,SE),x=p<.5?mix(-14,10,p*2):mix(10,34,(p-.5)*2),y=p<.5?GY:mix(GY,GY-8,smooth(0,.6,(p-.5)*2));train(x,y,p<.5?1:mix(1,.8,(p-.5)*2),AUD,1);
+   if(p>=1){for(let j=0;j<3;j++){const f=(W.T*.5+j/3)%1;al(1-f);txt('?',30+j*5,-14-f*10,2.6,INK);al(1)}}}}},
+ chk1:{m:'after',z:.95,d(){const st=W.ST,SE=W.SE;track(-36,52);box(INK,-30,GY-30,72,1.6);line(INK,1,-28,GY,-28,GY-30);line(INK,1,40,GY,40,GY-30);
+  for(let i=0;i<3;i++){const x=-10+i*18,on=i<st;line(INK,.6,x,GY-28.4,x,GY-26);box(INK,x-1.6,GY-26,3.2,6);dot(on?'#3a2020':RED,x,GY-24.4,.9);dot(on?'#4bea7a':'#183a22',x,GY-21.6,.9);if(on){const k=i===st-1?smooth(0,.6,SE):1;dot(rg(x,GY-21.6,5*k,'rgba(75,234,122,.5)','rgba(0,0,0,0)'),x,GY-21.6,5*k)}txt(String(i+1),x,GY-32.5,2.6,'#fff')}
+  const go=st>=3?smooth(0,4,SE):0;g.save();g.beginPath();g.rect(-36,-60,90,100);g.clip();train(mix(-20,70,go)+sin(W.T*2)*(go?0:.3),GY,1,BRASS,2,{coach:1,wc:'#7a3a2a'});g.restore()}},
+ dps:{m:'day',d(){const st=W.ST,SE=W.SE;const D=[['DP 1','12–14',VIS,0],['DP 2','15–16',AUD,7],['DP 3','17–18',KIN,14]];
+  D.forEach(([n,a,c,h],i)=>{const x=-22+i*24,on=i<st;box(on?'#b9ab8c':'#9a9488',x-10,GY-4-h,20,4+h);box('#e6dcc4',x-10,GY-4.4-h,20,.6);if(on){canopy(x-10,x+10,GY-4-h,c)}
+   al(on?1:.4);sign(n+'  ·  '+a,x,GY-24-h,{bg:on?c:SLATE,z:2.4});al(1);
+   if(on){const k=i===st-1?smooth(0,1.2,SE):1;for(let j=0;j<i+2;j++)person(x-6+j*4,GY-4-h-(1-k)*0,7+i*.6,{c,arm:j===0?.3+.3*sin(W.T*2+i):0})}});
+  track(-36,52,GY,.8);const f=(W.T*.08)%1;g.save();g.beginPath();g.rect(-36,-60,90,100);g.clip();train(mix(-50,90,f),GY,.7,SLATE,2,{});g.restore()}},
+ len:{m:'noon',z:.95,d(){const st=W.ST,SE=W.SE;const R=[[GY-20,VIS,1],[GY-10,AUD,3],[GY,KIN,5]];
+  R.forEach(([y,c,n],i)=>{const on=i<st;track(-30,50,y,.6);for(let p=1;p<=5;p++){const px=-24+p*13;box(on&&p<=n?c:'#8a8a8a',px-.25,y-5,.5,4.4);txt(p===5?'4+':String(p),px,y-6.6,2,on&&p<=n?c:'#7a7a7a')}
+   al(on?1:.35);sign('DP '+(i+1),-30,y-3,{bg:on?c:SLATE,z:2.2,a:'left'});al(1);
+   if(on){const span=i===0?13:i===1?mix(26,39,.5+.5*sin(W.T*.7)):52+6*sin(W.T*.4),k=i===st-1?smooth(0,3,SE):1;const xx=i===0?-24+13*sin(PI*((W.E*.25)%1)):-24+span*k;train(xx+2,y,.55,c,0,{})}})}},
+ dp1:{m:'day',d(){const st=W.ST,SE=W.SE;track(-36,52);platform(-30,6);sign('DP 1  ·  12–14',-12,-30,{bg:VIS});
+  const x=8+sin(W.T*.6)*2;train(x+20,GY,1,VIS,1,{w:()=>st>=1?{load:.5,lc:'#c98a4a'}:{}});
+  if(st>=1){const k=st===1?smooth(0,.6,SE):1;al(k);sign('REAL',x+3.5,GY-15,{bg:'#c98a4a',z:2.2});al(1)}
+  if(st>=2){disp(x+26,GY,8.5,{arm:.6+.2*sin(W.T*3)})}else disp(-26,GY-2.6,8.5,{arm:.2});
+  const n=st>=3?4:2;for(let i=0;i<n;i++){const ph=st>=3?W.T*5+i:undefined;person(-24+i*6,GY-2.6-(st>=3?abs(sin(W.T*4+i))*1.2:0),7.5,{c:['#7a5ab0','#2a8a9a','#c05a8a','#5a8a3a'][i],arm:st>=3?.5+.5*sin(W.T*4+i):0})}
+  if(st>=4){const k=smooth(0,.6,SE);g.save();g.translate(x+20+4.6,GY-5.8);g.scale(k,k);box('#ffd45a',-3,-2,6,4);txt('ME',0,0,2.8,INK);g.restore()}}},
+ dp2:{m:'after',d(){const st=W.ST,SE=W.SE;sign('DP 2  ·  15–16',20,-34,{bg:AUD});
+  /* the line runs from solid track into a dashed, abstract line */track(-36,10);g.setLineDash([1.6,1.4]);line(st>=1?AUD:'#8a8a8a',.5,10,GY-.6,52,GY-.6);g.setLineDash([]);
+  if(st>=2){line(STEEL,.45,4,GY-.6,26,GY-10);track(26,52,GY-10,.8);const lv=smooth(0,.8,SE);box(INK,-6,GY-4,4,4);line(RED,.6,-4,GY-4,-4+sin(-.6+lv*1.2)*5,GY-4-cos(-.6+lv*1.2)*5)}
+  if(st>=3){const k=smooth(0,1,SE);signal(30,GY-10,k>.5||st>3,.7);/* balance scale */const bx=-22,by=-22,a=sin(W.T*1.3)*.05*(st>3?.3:1);line(INK,.5,bx,by,bx,by+10);g.save();g.translate(bx,by);g.rotate(a);line(INK,.5,-8,0,8,0);[[-8,VIS],[8,KIN]].forEach(([dx,c])=>{line(INK,.25,dx,0,dx-2,4,dx+2,4,dx,0);box(c,dx-1.4,2.2,2.8,1.8)});g.restore();sign('FAIR',bx,by+14,{bg:SLATE,z:2})}
+  const p=st>=1?smooth(0,3,st===1?SE:9):0;const x=mix(-14,8,p)+sin(W.T*.8)*.6;train(x,GY,.9,AUD,1);
+  if(st>=4){const k=smooth(0,3,SE);for(let i=0;i<2;i++)train(mix(70,40,k)-i*0+ (i?20:0),GY-10,.7,[VIS,KIN][i],0,{});al(smooth(2.5,3.2,SE));sign('FIT IN?',40,-26,{bg:AUD,z:2.4});al(1)}}},
+ crit:{m:'noon',z:.95,d(){const st=W.ST,SE=W.SE;/* two split-flap boards */const R=[['ACTIVE','YES','YES'],['STRUCTURE','VERY','SOME'],['CHOICE','MINIMAL','SOME'],['GOALS','CLEAR, CONCRETE','CLEAR']];
+  box(INK,-34,-36,84,50);box('#2a3040',-33,-35,82,48);txt('DP 1',8,-31,2.8,'#9ac0ff');txt('DP 2',34,-31,2.8,'#ffbf80');line('#556',.2,-32,-28,48,-28);
+  R.forEach(([a,b,c],i)=>{const y=-22+i*9.5,on=i<st,k=i===st-1?SE:9;txt(a,-31,y,2.4,on?'#fff':'#667',{a:'left'});
+   [[b,8,'#9ac0ff'],[c,34,'#ffbf80']].forEach(([s,x,col],j)=>{const fl=on?smooth(j*.3,j*.3+.6,k):0;box('#151a24',x-11,y-3,22,6);if(fl>0){g.save();g.translate(x,y);g.scale(1,max(.05,abs(cos((1-fl)*PI/2))));txt(s,0,0,2.3,col);g.restore()}else{line('#2a3040',.2,x-11,y,x+11,y)}})});
+  track(-36,52);train(run(-10,30,.08),GY,.8,SLATE,1,{})}},
+ strips:{m:'after',d(){const st=W.ST,SE=W.SE;/* a noticeboard on the station wall */house(-30,60,26,'#d8c8a8','#5a3a2a');box('#c9a67a',-24,-28,48,30);frame(WOOD,1,-24,-28,48,30);
+  sign('DP 1',-12,-24,{bg:VIS,z:2.4});sign('DP 2',12,-24,{bg:AUD,z:2.4});line(WOOD,.4,0,-26,0,1);
+  const S=[[-12,0],[12,1],[-12,2],[12,3],[-12,4],[12,5]];const n=st<1?0:st===1?1:st===2?2:st===3?3:6;
+  for(let i=0;i<min(n,6);i++){const [x,r]=S[i],y=-18+floor(r/2)*6;const k=i===n-1&&st<4?smooth(0,1,SE):st>=4?smooth(i*.2,i*.2+.6,SE):1;const fx=mix(40,x,ease(k)),fy=mix(GY-10,y,ease(k));
+   box('#fff',fx-9,fy-1.8,18,3.6);for(let j=0;j<3;j++)box('#999',fx-7+j*5,fy-.3,4,.3);if(k>=1){box('rgba(230,220,150,.8)',fx-10,fy-2.2,2.4,1.2);box('rgba(230,220,150,.8)',fx+7.6,fy-2.2,2.4,1.2)}}
+  if(st>=2&&st<4){for(let j=0;j<3;j++){const f=(W.T*.7+j/3)%1;al(1-f);line(AUD,.35,34+f*4,GY-16-f*2,34+f*4,GY-12+f*2);al(1)}}
+  person(30,GY,9,{c:'#7a5ab0',arm:st>=1&&st<4?.8:0})}},
+ chk2:{m:'dusk',z:.95,d(){const st=W.ST,SE=W.SE;/* a level crossing: the barrier lifts as answers arrive */track(-36,52);box('#4a4a52',-36,GY-.2,88,.6);
+  const up=st>=3?smooth(0,1.4,SE):0;for(let i=0;i<3;i++){const x=-14+i*20,on=i<st;line(INK,.6,x,GY,x,GY-12);const bl=on?(sin(W.T*6+i*PI)>0):false;dot(on?(bl?RED:'#5a2020'):'#3a3a3a',x-1.4,GY-12,.9);dot(on?(!bl?RED:'#5a2020'):'#3a3a3a',x+1.4,GY-12,.9);txt(String(i+1),x,GY-15.6,2.4,'#fff');if(on&&i===st-1){al(1-smooth(0,1,SE));dot(rg(x,GY-12,6,'rgba(255,80,60,.6)','rgba(0,0,0,0)'),x,GY-12,6);al(1)}}
+  g.save();g.translate(-30,GY-5);g.rotate(-up*1.35);for(let i=0;i<10;i++)box(i%2?'#fff':RED,i*4,-.6,4,1.2);g.restore();box(INK,-31.5,GY-6,3,6);
+  const x=st>=3?mix(-60,20,smooth(.8,4,SE)):-60;lamp(44,GY,1);person(x,GY,8.5,{c:VIS,walk:st>=3?W.T*7:undefined});person(x-6,GY,8.5,{c:AUD,walk:st>=3?W.T*7+1:undefined});person(x-12,GY,8.5,{c:KIN,walk:st>=3?W.T*7+2:undefined})}},
+ styles:{m:'day',d(){const st=W.ST,SE=W.SE;const T=[[VIS,GY-16,.62],[AUD,GY-8,.8],[KIN,GY,1]];
+  T.forEach(([c,y,k],i)=>{track(-34,52,y,k);if(i>=st)return;const a=i===st-1?smooth(0,2,SE):1,x=mix(70,18+i*8,ease(a));train(x,y,k,c,1);
+   if(i===0){/* eyes on the lamp and a picture board */al(a);box('#fff',x-20*k,y-15*k,7*k,5*k);poly(VIS,[[x-19*k,y-10.6*k],[x-16.5*k,y-14*k],[x-14*k,y-10.6*k]]);dot('#ffd45a',x-15*k,y-13.6*k,.8*k);al(1)}
+   if(i===1){for(let j=0;j<3;j++){const f=(W.T*.8+j/3)%1;al((1-f)*a);g.strokeStyle=AUD;g.lineWidth=.35;g.beginPath();g.arc(x+4*k,y-8*k,2+f*6,-.6,.6);g.stroke();al(1)}}
+   if(i===2){const pm=sin(W.T*4);person(x-18*k,y-6.4*k,6,{c:'#5a8a3a',arm:.5+.5*pm});person(x-14*k,y-6.4*k,6,{c:'#5a8a3a',arm:.5-.5*pm})}
+   al(a);sign(['SEE','HEAR','DO'][i],x+10*k+4,y-8*k,{bg:c,z:2.2});al(1)})}},
+ dom:{m:'noon',d(){const st=W.ST,SE=W.SE,E=W.E;/* a round enamel sign on the station: the pie of dominant styles */house(-14,44,18,'#d8c8a8','#5a3a2a');line(INK,.8,8,GY-18,8,GY-24);
+  const cx=8,cy=-14,r=13,P=[[.48,VIS,'VISUAL 48%'],[.33,KIN,'KINAESTHETIC 33%'],[.19,AUD,'AUDITORY 19%']];dot(INK,cx,cy,r+1);let a=-PI/2;const grow=smooth(0,2.5,E);
+  P.forEach(([f,c,t],i)=>{const b=a+f*TAU*grow;g.fillStyle=c;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a,b);g.fill();const m=(a+b)/2;a=b});
+  if(grow>.98){a=-PI/2;P.forEach(([f,c,t],i)=>{const m=a+f*PI;a+=f*TAU;const lx=cx+cos(m)*(r+9),ly=cy+sin(m)*(r+5);sign(t,clamp(lx,-24,40),clamp(ly,-36,0),{bg:c,z:2.2})})}
+  if(st>=1){const k=smooth(0,1.2,SE);al(k*.85);g.strokeStyle='#fff';g.lineWidth=.6;for(let j=0;j<3;j++){g.beginPath();g.arc(cx,cy,r*(.35+.3*j)+sin(W.T*2+j)*.5,0,TAU);g.stroke()}al(1)}
+  track(-36,52);if(st>=2){const k=smooth(0,3,SE);[VIS,AUD,KIN].forEach((c,i)=>train(mix(-60,-2+i*19,k),GY,.7,c,0,{}))}}},
+ survey:{m:'after',d(){const st=W.ST,SE=W.SE;const P=[[-22,VIS,'V'],[8,AUD,'A'],[36,KIN,'K']],cnt=[5,2,3];
+  track(-36,52);P.forEach(([x,c,l])=>{platform(x-10,x+10);box(c,x-.4,GY-14,.8,11.4);sign(l,x,GY-16,{bg:c,z:3})});
+  if(st<3){/* a clipboard survey with ticks */box('#fff',-2,-36,22,24);frame(INK,.4,-2,-36,22,24);box(WOOD,6,-37.4,6,2);for(let i=0;i<7;i++){const y=-31+i*2.8;line('#bbb',.25,1,y,16,y);if(i<floor((st>=1?99:W.E*1.4))){txt('VAK'[i%3],18,y-.4,1.8,[VIS,AUD,KIN][i%3])}}
+   if(st>=2){const k=smooth(0,1,SE);al(k);['V 7','A 3','K 4'].forEach((t,i)=>sign(t,30,-32+i*5,{bg:[VIS,AUD,KIN][i],z:2}));al(1)}
+   for(let i=0;i<10;i++)person(-26+i*5.4,GY-2.6,6.5,{c:'#6a6a7a'})}
+  else{let n=0;P.forEach(([x,c],j)=>{for(let i=0;i<cnt[j];i++){const k=smooth(n*.15,n*.15+1.6,SE),sx=-26+n*5.4;person(mix(sx,x-7+i*3.6,ease(k)),GY-2.6,6.5,{c:k>.9?c:'#6a6a7a',walk:k>0&&k<1?W.T*8+n:undefined});n++}})}}},
+ try:{m:'noon',z:.95,d(){const st=W.ST,SE=W.SE;track(-36,52);const L=[[AUD,-22,'HEAR'],[VIS,8,'SEE'],[KIN,38,'WATCH']];
+  L.forEach(([c,x,t],i)=>{wagon(x,GY,1.3,c,{h:3});if(i>=st){al(.45);sign(t,x,-6,{bg:SLATE,z:2.2});al(1);return}const k=i===st-1?smooth(0,2.4,SE):1,y=GY-7.6;
+   sign(t,x,-6,{bg:c,z:2.2});
+   if(i===0){/* sound waves into a paper boat */for(let j=0;j<3;j++){const f=(W.T*.8+j/3)%1;al(1-f);g.strokeStyle=c;g.lineWidth=.35;g.beginPath();g.arc(x-10,-20,2+f*7,-.5,.5);g.stroke();al(1)}poly('#fff',[[x-6*k,y-3*k],[x+6*k,y-3*k],[x+4*k,y],[x-4*k,y]]);poly('#f0f0f0',[[x-3*k,y-3*k],[x+3*k,y-3*k],[x,y-9*k]])}
+   if(i===1){/* a picture card, then a frog that jumps */box('#fff',x-6,-30,12,9);poly(VIS,[[x-4,-23],[x,-28],[x+4,-23]]);const hop=abs(sin(W.T*3))*3*k;poly('#7ad07a',[[x-4*k,y-hop],[x+4*k,y-hop],[x+2*k,y-4*k-hop],[x-2*k,y-4*k-hop]]);dot('#fff',x-1.4*k,y-4*k-hop,.6);dot('#fff',x+1.4*k,y-4*k-hop,.6)}
+   if(i===2){/* a hand folds a triangle box */const r=4*k;poly('#ffe08a',[[x-r,y],[x+r,y],[x,y-r*1.6]]);line('#c9a040',.3,x,y,x,y-r*1.6);person(x+9,GY-6,6.5,{c:SLATE,arm:.5+.4*sin(W.T*3)})}})}},
+ chk3:{m:'gold',z:.95,d(){const st=W.ST,SE=W.SE;/* a turntable: each answer turns it to a new road */track(-36,-14);track(18,52);const cx=2,cy=GY-3;ell('#4a4048',cx,cy+1,16,4);ell('#6a6068',cx,cy,15,3.4);
+  const ang=[0,.0,.5,-.5][min(st,3)],a=mix(st>0?[0,0,.5,-.5][st-1]:0,ang,smooth(0,1.2,SE));g.save();g.translate(cx,cy);g.scale(1,.25);g.rotate(a);box(STEEL,-14,-1.4,28,2.8);g.restore();
+  loco(cx+7+sin(a)*2,cy-.6,.75,[BRASS,VIS,KIN,AUD][min(st,3)],{});
+  for(let i=0;i<3;i++){const on=i<st;sign(String(i+1),-20+i*20,-30,{bg:on?[VIS,KIN,AUD][i]:SLATE,z:2.6})}}},
+ tips:{m:'day',d(){const st=W.ST,SE=W.SE;const T=[[VIS,'SEE CLEARLY · WRITTEN · POSTERS',GY-28,.7],[AUD,'DISCUSS · RHYMES · REPEAT BACK',GY-14,.8],[KIN,'HANDS-ON · ROOM TO MOVE · REAL ITEMS',GY,.9]];
+  T.forEach(([c,L,y,k],i)=>{track(-34,52,y,k);const on=i<st,a=i===st-1?smooth(0,2,SE):on?1:0,x=mix(70,48,ease(a));if(!on)return;const tse=i===st-1?SE:9;train(x,y,k,c,3,{w:j=>({load:smooth(.6+j*.4,1.2+j*.4,tse),lc:'#f0e0b0',lmax:2.5})});
+   const kk=smooth(1.6,2.2,tse);al(kk);sign(L,49,y-12.5*k-1,{bg:c,z:2,a:'right'});al(1)})}},
+ acts:{m:'after',d(){const st=W.ST,SE=W.SE;const A=[[VIS,'STRUCTURED · SUPERVISED · PLAY · SHORT',GY-17,'DP 1'],[AUD,'REASONS · SOME CHOICE · 2–3 LESSONS',GY,'DP 2']];
+  A.forEach(([c,L,y,n],i)=>{track(-34,52,y,.75);sign(n,-30,y-4,{bg:c,z:2.2,a:'left'});if(i>=st)return;const a=i===st-1?smooth(0,2.2,SE):1,x=mix(80,48,ease(a)),tse=i===st-1?SE:9;
+   train(x,y,.75,c,4,{w:()=>({h:3})});const kk=smooth(1.8,2.4,tse);al(kk);sign(L,49,y-10.5,{bg:'#fff',fg:c,z:2,a:'right'});al(1)})}},
+ stations:{m:'noon',d(){const st=W.ST,SE=W.SE;platform(-32,52);track(-36,52,GY+.01,.5);const P=[-18,6,30];
+  P.forEach((x,i)=>{box(INK,x-.4,GY-16,.8,13.4);box('#fff',x-7,GY-26,14,10);frame('#bbb',.25,x-7,GY-26,14,10);if(st>=4){const k=smooth(i*.3,i*.3+2,SE);line(VIS,.4,x-5,GY-23,x-5+4*k,GY-23);line(AUD,.4,x+1,GY-23,x+1+4*k,GY-23);for(let j=0;j<3;j++){line('#999',.25,x-5,GY-21+j*1.6,x-5+4*k,GY-21+j*1.6);line('#999',.25,x+1,GY-21+j*1.6,x+1+4*k,GY-21+j*1.6)}txt('DP 1',x-3,GY-24.6,1.6,VIS);txt('DP 2',x+3,GY-24.6,1.6,AUD)}});
+  if(st<3){[[VIS,-26],[AUD,26]].forEach(([c,gx],j)=>{for(let i=0;i<3;i++)person(gx+(j?1:-1)*i*4.4,GY-2.6,7,{c});if(st>=1){al(st===1?smooth(0,.6,SE):1);box('#fff',gx-3+(j?4:-4),GY-14,5,6);for(let r=0;r<3;r++)line(c,.25,gx-2+(j?4:-4),GY-12.6+r*1.5,gx+1+(j?4:-4),GY-12.6+r*1.5);al(1)}if(st>=2){const k=smooth(0,1,SE);al(st===2?k:1);txt('✓',gx+(j?4:-4)+1.6,GY-16,2.6,KIN);al(1)}})}
+  else{P.forEach((x,i)=>{const k=st===3?smooth(i*.2,i*.2+1.8,SE):1;person(mix(-40,x-3,ease(k)),GY-2.6,7,{c:VIS,walk:k<1?W.T*8:undefined,arm:st>=4?.6+.3*sin(W.T*3+i):0});person(mix(70,x+3,ease(k)),GY-2.6,7,{c:AUD,walk:k<1?W.T*8+1:undefined})})}
+  sign(st<3?'GROUP 1  ·  GROUP 2':'WORKSTATIONS',8,-36,{bg:SLATE,z:2.2})}},
+ chk4:{m:'dusk',z:.95,d(){const st=W.ST,SE=W.SE;/* a water tower fills a third with each answer */track(-36,52);line(INK,.8,-6,GY,-2,GY-18);line(INK,.8,14,GY,10,GY-18);line(INK,.5,-4,GY-9,12,GY-9);
+  const f=min(3,st)/3,pf=st>0?(st-1)/3:0,lv=mix(pf,f,smooth(0,1.4,SE));box('#5a3a2a',-6,-30,20,12);box('#4aa0e8',-5.4,-18.6-10.8*lv,18.8,10.8*lv);frame(INK,.5,-6,-30,20,12);poly(INK,[[-7,-30],[15,-30],[4,-34]]);
+  for(let i=0;i<3;i++)txt(String(i+1),-10,-20.5-i*3.6,2,i<st?'#4aa0e8':'#888');
+  if(st>=3){const k=smooth(1.2,4,SE);train(mix(-40,30,k),GY,1,KIN,1,{lit:1})}else train(-22,GY,1,KIN,1,{steam:0})}},
+ end:{m:'night',z:.82,d(){const E=W.E;for(let i=0;i<20;i++){}house(-30,26,16,'#5a4a5a','#2a1a2a');for(let i=0;i<4;i++)box('#ffe9a8',-28+i*6,GY-12,3,4);lamp(-2,GY);lamp(22,GY);
+  track(-36,52,GY-12,.55);track(-36,52,GY-6,.75);track(-36,52,GY,1);
+  [[VIS,GY-12,.55,.05,0],[AUD,GY-6,.75,.07,.4],[KIN,GY,1,.06,.8]].forEach(([c,y,k,sp,o])=>{const f=(W.T*sp+o)%1;g.save();g.beginPath();g.rect(-36,-60,74,100);g.clip();train(mix(-40,70,f),y,k,c,2,{coach:1,wc:c,lit:1});g.restore()});
+  for(let i=0;i<3;i++){const f=(W.T*.2+i/3)%1;al(1-f);dot(['#9ac0ff','#ffbf80','#9ae0a0'][i],-20+i*16,-20-f*14,.6);al(1)}}}
+};
+W.init({
+ moods:{dawn:{sky:['#2d3a6a','#8a8ab8','#f4c8a0'],hill:['#7a86a8','#5a6a90'],ground:['#6a8a5a','#3f6a46'],deco:'#2a4a3a',dk:1},
+  day:{sky:['#8cc4e8','#c4e0f0','#f4f0e0'],hill:['#a8c0a8','#86a88a'],ground:['#8ab06a','#5a8a50'],deco:'#3a6040'},
+  noon:{sky:['#6ab4e8','#b0d8f0','#f6f2e2'],hill:['#b8c8a0','#90b088'],ground:['#94b664','#628a44'],deco:'#3a5a34'},
+  after:{sky:['#7aa8d8','#c8d8e4','#f6e4c4'],hill:['#a8b4b0','#8a9c96'],ground:['#86a25e','#587a46'],deco:'#34503a'},
+  gold:{sky:['#4a4a8a','#c88a7a','#ffd08a'],hill:['#8a7a9a','#5e5a80'],ground:['#6a7a4a','#3a5038'],deco:'#2a3a2a',dk:1},
+  dusk:{sky:['#24285a','#6a5a8a','#e8a088'],hill:['#4a4a6a','#363a5a'],ground:['#3a4a3a','#24342a'],deco:'#1a2a22',dk:1},
+  night:{sky:['#070c22','#141f48','#26386a'],hill:['#14204a','#0e183a'],ground:['#1a2a2a','#0c1a1a'],deco:'#0c1c1a',stars:1,dk:1}},
+ scenes:S,
+ /* small things beside the line: telegraph poles, bushes, mileposts, a hut */
+ deco(s,k,c){if(k===0){W.line('#4a3426',s*.08,0,0,0,-s*1.6);W.line('#4a3426',s*.06,-s*.35,-s*1.4,s*.35,-s*1.4);return}if(k===1){W.dot(c,0,-s*.3,s*.35);W.dot(c,s*.35,-s*.25,s*.28);return}if(k===2){W.box('#e8e0d0',-s*.07,-s*.5,s*.14,s*.5);W.box('#1d2230',-s*.07,-s*.5,s*.14,s*.1);return}W.box('#8a5a3a',-s*.35,-s*.5,s*.7,s*.5);W.poly('#5a2a20',[[-s*.45,-s*.5],[s*.45,-s*.5],[0,-s*.8]])},
+ traveller(x,y,s,dir,p){const g=W.g;g.translate(x,y);g.scale(dir,1);const k=s/22;g.fillStyle=RED;g.fillRect(-7*k,-6.4*k,8.6*k,4*k);g.fillRect(-11.4*k,-10*k,4.8*k,7.4*k);g.fillStyle=INK;g.fillRect(-12*k,-10.9*k,6*k,1*k);g.fillRect(-.6*k,-9.8*k,1.6*k,3.6*k);g.fillRect(-11*k,-2.8*k,14*k,1*k);
+  for(const [wx,r] of [[-9,1.3],[-4.6,1.9],[-.4,1.9]]){g.fillStyle=INK;g.beginPath();g.arc(wx*k,-1.6*k,r*k,0,TAU);g.fill()}for(let i=0;i<4;i++){const f=(W.T*1.4+i/4)%1;g.globalAlpha=.6*(1-f)*min(1,sin(PI*p)*2);g.fillStyle='#fff';g.beginPath();g.arc(-f*9*k,-10.5*k-f*5*k,(.8+f*2)*k,0,TAU);g.fill()}}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

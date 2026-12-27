@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M232.02 Review Game: Identify the Components of Piston-Powered Internal Combustion Engines</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M232.02, piston-powered engine components. Piston-powered baseball in a sunny ballpark: each team has its own diamond, a right answer moves its runner one base and a wrong one is an OUT; a little piston engine in the dugout pumps faster; with a fire-the-spark-plug timing challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly ballpark announcer who loves engines: quick calls, "batter up".
+   IDEA: the lesson's piston-powered baseball. Each team has its own diamond; every right answer moves the runner one base, every four bases is a run.
+   PICTURE: a busy ballpark behind (pennants, fans doing the wave, a vendor with popcorn). Each team's diamond has a runner and a dugout piston engine that pumps faster as the team scores. A wrong answer is an OUT; eight bases is a GRAND SLAM SEASON. A challenge has the team fire the spark plug just before the piston reaches the top.
+   COLOUR and TYPE: outfield green, infield dirt, red and blue runners, steel grey, yellow scoreboard digits. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the diamonds on the right; on a phone they sit between them. */
+:root{--bg:#eef6fa;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M232.02 · Review game</p>
+ <h1>Identify the Components of Piston-Powered Internal Combustion Engines</h1>
+ <p>Piston-powered baseball. Your team is at bat on its own diamond. A right answer <b>moves your runner one base</b>; a wrong one is an out. Every four bases is a run; eight bases wins the season. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Batter up</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New inning</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/ambient.js"></script>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#1d2b3a',ORA='#d8432f',TEAL='#2f6fd6',RED='#d8432f',YEL='#f2b52a',INK='#1d2b3a';
+const sections=[
+ {name:'Engine parts',k:4,questions:[
+  ['Where does combustion take place in a piston-powered engine?',['In the cylinder','In the crankshaft','In the oil sump'],'In the cylinder.',0,'p1'],
+  ['What two valves does a piston-powered engine have?',['Intake and exhaust','Fuel and oil','Spark and air'],'An intake valve and an exhaust valve.',0,'p2'],
+  ['Why does the piston go up and down?',['The burning air and fuel drive it','The propeller pulls it','The oil pushes it'],'The burning air and fuel mixture drives it.',0,'p3'],
+  ['What joins the piston to the crankshaft?',['The connecting rod','The camshaft','The distributor'],'A connecting rod, with bearings at each end.',0,'p4'],
+  ['The crankshaft turns the piston\'s up-and-down motion into…',['Spinning motion','Heat','Electricity'],'Reciprocating motion becomes rotary motion.',0,'p5'],
+  ['What opens and closes the valves at the right time?',['Cams on the camshaft','The spark plug','The carburetor'],'Bumps called cams on the camshaft.',0,'p6'],
+  ['Most aircraft have how many spark plugs in every cylinder?',['Two','One','Four'],'Most aircraft have two spark plugs per cylinder.',0,'p7'],
+  ['When should the spark happen?',['A fraction of a second before the piston reaches the top','When the piston is at the bottom','After the exhaust valve opens'],'The fuel takes time to burn, so the spark comes just before the top.',0,'p8'],
+  ['What does a carburetor do?',['Mixes fuel with air in tiny droplets','Stores the oil','Times the spark'],'It mixes fuel and air in exact proportion.',0,'p9'],
+  ['A dry sump stores the oil…',['In a separate tank','In the crankcase','In the cylinder'],'A wet sump uses the crankcase; a dry sump a separate tank.',0,'p10']]},
+ {name:'Rotary and radial',k:4,questions:[
+  ['In a rotary engine, which part spins?',['The cylinders','The crankshaft','Nothing'],'The cylinders rotate around a stationary crankshaft.',0,'r1'],
+  ['In a radial engine, which part spins?',['The crankshaft','The cylinders','The whole engine'],'Stationary cylinders, rotating crankshaft.',0,'r2'],
+  ['Why was the rotary engine abandoned for aircraft?',['The spinning weight interfered with turning','It was too quiet','It used too little fuel'],'The great weight of the spinning cylinders interfered with turning in flight.',0,'r3'],
+  ['How are the cylinders arranged in a radial engine?',['In a circle, tops pointing out','In a straight row','Flat and opposite'],'In a circle at the front, cylinder tops pointed outwards.',0,'r4'],
+  ['Rotary engines were used…',['Before and during World War I','Only after World War II','Only in helicopters'],'Rotary engines came before radials, around World War I.',0,'r5']]},
+ {name:'Arrangements',k:4,questions:[
+  ['Which arrangement is most common in general aviation airplanes?',['Horizontally opposed','In-line','Rotary'],'Horizontally opposed.',0,'a1'],
+  ['How are the cylinders arranged in a horizontally opposed engine?',['Two banks lying flat, directly opposite','One row, tops up','A circle'],'Two flat banks on the same crankshaft.',0,'a2'],
+  ['Why are horizontally opposed engines favoured for small aircraft?',['Their flat shape makes less form drag','They are the oldest','They have no crankshaft'],'The flat shape generates less form drag.',0,'a3'],
+  ['How are the cylinders arranged in an in-line engine?',['In a row from front to back','In a circle','Flat and opposite'],'Lined up in a row, tops pointed up.',0,'a4'],
+  ['Form drag is…',['A force that opposes the aircraft\'s movement through the air','The pull of gravity','The engine\'s thrust'],'Form drag opposes movement through the air.',0,'a5'],
+  ['The first type of aircraft engine used in great numbers was the…',['In-line engine','Horizontally opposed engine','Jet engine'],'The in-line engine.',0,'a6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each part to its job.',pairs:[['Cylinder','Where combustion happens'],['Camshaft','Opens and closes the valves'],['Carburetor','Mixes fuel and air'],['Oil','Cleans, cools and seals']],why:'The parts of a piston-powered engine.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'RADIAL engine? True or false. Go fast.',items:[['Cylinders stay still',true],['Crankshaft stays still',false],['Cylinders in a circle',true],['Cylinders spin round',false],['Crankshaft turns',true],['Abandoned for hurting turns',false],['Tops point outwards',true]],secs:25,why:'Radial: stationary cylinders in a circle, rotating crankshaft.'})}];
+sections[2].rounds=[{type:'custom',make:()=>{let raf;return{q:'Fire the spark plug a fraction of a second before the piston reaches the top. Three sparks: get two right.',why:'The fuel takes time to burn, so the spark must come just before the top of the stroke.',answer:'Just before the top',stop(){cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const big=innerWidth>1100,cw=big?288:192,ch=big?180:120;const c=document.createElement('canvas');c.width=cw*2;c.height=ch*2;c.style.cssText=`width:${cw}px;height:${ch}px;justify-self:center;background:#eef6fa`;const x=c.getContext('2d');x.scale(2,2);
+  let a=0,hits=0,tries=0,fin=0,flash=0,last='';const b=document.createElement('button');b.type='button';b.className='piece';b.textContent='Spark!';b.style.minHeight='46px';
+  b.onclick=()=>{if(fin)return;tries++;const d=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);const ok=d>2*Math.PI-1.0&&d<2*Math.PI-.08;if(ok)hits++;flash=1;last=ok?'good':(d<1.2?'late':'too early');if(tries>=3){fin=1;setTimeout(()=>done(hits>=2,hits/3,hits+' of 3 good sparks'),500)}};
+  const draw=()=>{a+=.045;x.clearRect(0,0,cw,ch);const cx=cw/2,cy=ch*.78,r=ch*.12,L=ch*.32,py=cy-(r*Math.cos(a)+Math.sqrt(L*L-(r*Math.sin(a))**2));x.fillStyle='#e6e0d4';x.fillRect(cx-ch*.14,ch*.08,ch*.28,ch*.46);x.fillStyle='#55636f';x.fillRect(cx-ch*.16,ch*.06,ch*.32,ch*.03);
+   if(flash>0){x.fillStyle=`rgba(255,179,71,${flash})`;x.fillRect(cx-ch*.14,ch*.09,ch*.28,max(0,py-ch*.09-ch*.04));flash-=.04}x.fillStyle='#9aa7b4';x.fillRect(cx-ch*.13,py-ch*.04,ch*.26,ch*.09);x.strokeStyle='#55636f';x.lineWidth=4;x.beginPath();x.moveTo(cx,py);x.lineTo(cx+r*Math.sin(a),cy-r*Math.cos(a));x.stroke();x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,2*Math.PI);x.stroke();
+   x.fillStyle='#1d2b3a';x.font='700 13px Barlow Condensed,sans-serif';x.fillText('Sparks: '+tries+'/3  good: '+hits+(last?'  ('+last+')':''),6,14);raf=requestAnimationFrame(draw)};draw();
+  box.replaceChildren(c,b)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' bases',scoreName:'Bases',teamNames:['Red pistons','Blue cranks'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#eef6fa';g.fillRect(0,0,w,h);if(window.Amb)Amb.draw(g,w,h,T,'ballpark',{dpr,boost:2,soft:wide?.5:0});g.setTransform(dpr,0,0,dpr,0,0);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.5));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i===0?'#d8432f':'#2f6fd6',full=floor(tgt+.001)>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   g.fillStyle='rgba(127,192,106,.9)';g.fillRect(x0,y0,W,H);
+   /* this team's diamond: the runner goes base to base, one base per right answer; two laps is two runs */const cx=x0+W*.42,cy=y0+H*.56,s=min(W*.3,H*.36);const B=[[cx,cy+s],[cx+s,cy],[cx,cy-s],[cx-s,cy]];
+   g.fillStyle='#c8955f';g.beginPath();g.moveTo(cx,cy+s*1.15);g.lineTo(cx+s*1.15,cy);g.lineTo(cx,cy-s*1.15);g.lineTo(cx-s*1.15,cy);g.fill();g.fillStyle='#7fc06a';g.beginPath();g.moveTo(cx,cy+s*.8);g.lineTo(cx+s*.8,cy);g.lineTo(cx,cy-s*.8);g.lineTo(cx-s*.8,cy);g.fill();
+   g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();B.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.stroke();B.forEach(([x,y])=>{g.fillStyle='#fff';g.fillRect(x-5,y-5,10,10)});g.fillStyle='#c8955f';g.beginPath();g.arc(cx,cy,s*.12,0,TAU);g.fill();
+   const lap=P%4,j=floor(lap),fr2=lap-j,p1=B[j%4],p2=B[(j+1)%4],rx=p1[0]+(p2[0]-p1[0])*fr2,ry=p1[1]+(p2[1]-p1[1])*fr2,bob=abs(sin(T*8))*3*(abs(tgt-P)>.02?1:0);
+   g.fillStyle=col;g.beginPath();g.arc(rx,ry-14-bob,5,0,TAU);g.fill();g.fillRect(rx-3,ry-10-bob,6,10);g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();g.moveTo(rx,ry-bob);g.lineTo(rx-3+sin(T*12)*3,ry+4);g.moveTo(rx,ry-bob);g.lineTo(rx+3-sin(T*12)*3,ry+4);g.stroke();
+   /* a little piston engine pumping in the dugout, faster after each right answer */const ex=x0+W*.86,ey=y0+H*.7,es=min(W*.06,H*.08),ea=T*(2+P);const py=ey-es*(1.2+.5*cos(ea));g.fillStyle='#e6e0d4';g.fillRect(ex-es*.6,ey-es*2.2,es*1.2,es*1.6);g.fillStyle='#9aa7b4';g.fillRect(ex-es*.55,py-es*.3,es*1.1,es*.5);g.strokeStyle='#55636f';g.lineWidth=2;g.beginPath();g.moveTo(ex,py);g.lineTo(ex+es*.4*sin(ea),ey-es*.4*cos(ea)+es*.2);g.stroke();g.beginPath();g.arc(ex,ey+es*.2,es*.4,0,TAU);g.stroke();
+   const runs=floor(tgt/4+.001),ls=max(12,min(17,H*.07));g.font=`800 ${ls*1.3}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#1e4632';g.fillRect(ex-ls*2.4,y0+H*.2,ls*4.8,ls*2);g.fillStyle='#f2b52a';g.fillText('RUNS '+runs,ex,y0+H*.2+ls);
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.12);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;const tw=g.measureText('OUT!').width;g.fillStyle='#1d2b3a';g.fillRect(cx-tw/2-10,cy-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('OUT!',cx,cy);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.1),s2='GRAND SLAM SEASON';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s2).width;g.fillStyle='#1d2b3a';g.fillRect(cx-tw/2-10,cy-fz*.7,tw+20,fz*1.4);g.fillStyle='#f2b52a';g.fillText(s2,cx,cy)}
+   g.restore();g.strokeStyle=act?col:'rgba(29,43,58,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?' · AT BAT':''),r2=min(N,floor(tgt+.001))+' / '+N+' BASES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#1d2b3a';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#1d2b3a';g.fillRect(x0+W-rw-18,y0+H-ls*1.4-6,rw+12,ls*1.4);g.fillStyle='#f2b52a';g.fillText(r2,x0+W-12,y0+H-ls*1.4-6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

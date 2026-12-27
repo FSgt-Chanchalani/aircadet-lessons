@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M409.05 Instruct a 30-Minute Lesson</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M409.05, instruct a 30-minute lesson. An evening at the concert hall: the instructor is the conductor, the lesson plan is the score, and the introduction, body, conclusion and feedback are the parts of the concert.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a stage manager before the show: calm, exact, encouraging.
+   IDEA: a concert. The instructor is the conductor, the lesson plan is the score, and cadets are the orchestra who make the music.
+   PICTURE: a hall with red curtains; a score with moving notes; an empty stage being set; a baton opening the first bar; an orchestra joining section by section; a final bow; a metronome and a 30-minute dial; sound waves reaching the back row; a backstage chat; a bright finale.
+   COLOUR and TYPE: velvet maroon, warm stage gold, black and ivory. Georgia italic for headings, Barlow for lines.
+   LAYOUT: ivory words straight on the dark hall at the left beside a thin gold staff line; navigation is notes on a staff. On a phone the words sit under the stage. */
+:root{--bg:#1d0a10;--ink:#fff6e0;--inkdk:#fff6e0;--acc:#ffc45a;--accdk:#ffc45a;--lab:#ffc45a;--labdk:#ffc45a}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+
+.col{left:4vw;top:11vh;bottom:auto;width:min(34vw,560px);padding-left:2vw;border-left:1px solid #ffc45a}
+.col::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:3px;background:#ffc45a;opacity:1!important}
+section.slide h1,section.slide h2{font-family:Georgia,"Times New Roman",serif!important;font-style:italic;font-weight:700;letter-spacing:-.01em}
+.qc .q{font-family:Georgia,"Times New Roman",serif!important;font-style:italic}
+.ls li{padding-left:1.5em}.ls li::before{width:.62em;height:.46em;top:.42em;border-radius:50%;transform:rotate(-22deg);opacity:.35}
+.ls li::after{content:"";position:absolute;left:.56em;top:-.28em;width:2px;height:.9em;background:currentColor;opacity:.35}.ls li.in::after{background:#ffc45a;opacity:1}
+#nav{left:4vw;right:auto;bottom:4vh;gap:0;height:26px;align-items:center;background:repeating-linear-gradient(#ffc45a55 0 1px,transparent 1px 6px)}#nav button{flex:0 0 24px;height:26px;background:none;opacity:1;position:relative}#nav button::after{content:"";position:absolute;left:7px;top:10px;width:9px;height:7px;border-radius:50%;background:#a0645a;transform:rotate(-20deg)}#nav button:nth-child(3n+1)::after{top:4px}#nav button:nth-child(3n)::after{top:16px}#nav button.done::after{background:#ffc45a88}#nav button.cur,body.dk #nav button.cur{background:none}#nav button.cur::after{background:#ffc45a;width:13px;height:10px;left:5px}
+@media (max-aspect-ratio:105/100){.col{left:5vw;right:5vw;width:auto;top:auto;bottom:10vh;padding-left:18px;max-height:42vh}#nav{left:5vw}#nav button{flex-basis:14px}#nav button::after{left:3px}#nav button.cur::after{left:1px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M409.05 · 90 min</p><h1 class="lt">Instruct a 30-Minute Lesson</h1><p class="big">Today <b>you</b> lead the class.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Instruct a 30-Minute Lesson.</p><p>By the end of today you will have instructed a 30-minute lesson, using a lesson plan, a method of instruction and an instructional aid.</p><p>A conductor does not play every instrument. A conductor helps everyone else play. A good instructor does the same.</p></aside></section>
+<section class="slide" data-id="why" data-steps="3"><div class="col"><p class="k">Why it matters</p><h2>Why we do it</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Practise</b> in a safe place</li>
+<li class="big" data-s="2">Get <b>feedback</b></li>
+<li class="big" data-s="3">Build <b>confidence</b></li></ul></div><aside class="say" hidden><p>Teaching your peers lets you practise instructional techniques in a safe and controlled place.</p><p>You get feedback you can use the next time you teach.</p><p>Each lesson you teach builds your confidence.</p></aside></section>
+<section class="slide" data-id="run" data-steps="3"><div class="col"><p class="k">Today</p><h2>How it runs</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Short <b>brief</b></li>
+<li class="big" data-s="2"><b>30 minutes</b> each</li>
+<li class="big" data-s="3"><b>Feedback</b> after every lesson</li></ul></div><aside class="say" hidden><p>Brief, then teach, then feedback, then change over. At the end there is a debrief for everyone.</p><p>With several cadets to assess, work in small groups at the same time, each with an assessor.</p></aside></section>
+<section class="slide" data-id="score" data-steps="3"><div class="col"><p class="k">Be ready</p><h2>Your lesson plan</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Give a <b>copy</b> to the assessor</li>
+<li class="big" data-s="2">Keep yours <b>close</b></li>
+<li class="big" data-s="3">Look <b>up</b> more than down</li></ul></div><aside class="say" hidden><p>Your lesson plan is your score. It tells you what comes next and how long it takes.</p><p>Give one copy to your assessor before you start. Keep one where you can see it.</p><p>Know it well enough that you look at your class, not at the page.</p></aside></section>
+<section class="slide" data-id="stage" data-steps="3"><div class="col"><p class="k">Be ready</p><h2>Set up the room</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Seats</b>: everyone can see</li>
+<li class="big" data-s="2"><b>Aids</b>: tested</li>
+<li class="big" data-s="3"><b>Handouts</b>: counted</li></ul></div><aside class="say" hidden><p>Set up before the class comes in. Sit in the back row for a moment and check the view.</p><p>Test the screen, the markers or the model. Count the handouts and put them in order.</p><p>Check the room for anything unsafe.</p></aside></section>
+<section class="slide" data-id="intro" data-steps="2"><div class="col"><p class="k">The lesson</p><h2>Introduction</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Get their <b>attention</b></li>
+<li class="big" data-s="2">Say <b>what</b> and <b>why</b></li></ul></div><aside class="say" hidden><p>Start with something that makes them lean in: a question, an object or a short story.</p><p>Review the last lesson if it helps. Then say what they will learn and why it matters to them.</p></aside></section>
+<section class="slide" data-id="body" data-steps="3"><div class="col"><p class="k">The lesson</p><h2>Body</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">One <b>teaching point</b> at a time</li>
+<li class="big" data-s="2">Get cadets <b>involved</b></li>
+<li class="big" data-s="3"><b>Confirm</b> before you go on</li></ul></div><aside class="say" hidden><p>Teach one point, get cadets doing something with it, then check that they have it. Then go to the next point.</p><p>Use a method that fits: an interactive lecture, a demonstration and performance, an activity, a game.</p><p>Confirm with questions, or by watching cadets do the skill.</p></aside></section>
+<section class="slide" data-id="concl" data-steps="3"><div class="col"><p class="k">The lesson</p><h2>Conclusion</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Confirm</b> the whole lesson</li>
+<li class="big" data-s="2"><b>Sum up</b></li>
+<li class="big" data-s="3">Say what comes <b>next</b></li></ul></div><aside class="say" hidden><p>Check the whole lesson with a few questions or a short activity.</p><p>Sum up the main points. Say why it matters one more time, and what comes next.</p><p>Do not add new material in the conclusion.</p></aside></section>
+<section class="slide" data-id="time" data-steps="3"><div class="col"><p class="k">On stage</p><h2>Keep time</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Know your <b>minutes</b></li>
+<li class="big" data-s="2">Watch the <b>clock</b></li>
+<li class="big" data-s="3">Save time for the <b>end</b></li></ul></div><aside class="say" hidden><p>Write the minutes for each part in your plan. Rehearse it out loud with a timer.</p><p>Put a clock where you can see it and the class can’t.</p><p>If you run late, shorten an example. Do not skip the confirmation or the conclusion.</p></aside></section>
+<section class="slide" data-id="voice" data-steps="3"><div class="col"><p class="k">On stage</p><h2>Voice, eyes and questions</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Speak to the <b>back row</b></li>
+<li class="big" data-s="2"><b>Look</b> at everyone</li>
+<li class="big" data-s="3">Ask, <b>pause</b>, then name</li></ul></div><aside class="say" hidden><p>Speak loudly enough for the back row. Change your speed and your tone, and pause.</p><p>Look around the whole class. Stand where everyone can see you.</p><p>Ask the question, pause so everyone thinks, then name a cadet. Praise good effort.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What are the three parts of a lesson?</span><div class="ans" data-s="1"><span><b>Introduction, body, conclusion</b></span></div></li>
+<li><span class="q">When do you confirm learning?</span><div class="ans" data-s="2"><span>After <b>each point</b>, and at the end</span></div></li>
+<li><span class="q">You are running late. What stays?</span><div class="ans" data-s="3"><span>The <b>confirmation</b> and the <b>conclusion</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What are the three parts of a lesson? Introduction, body and conclusion.</p><p>Q2. When do you confirm learning? After each teaching point and at the end of the lesson.</p><p>Q3. You are running late. What do you keep? The confirmation and the conclusion. Shorten an example instead.</p></aside></section>
+<section class="slide" data-id="go1" data-steps="3"><div class="col"><p class="k">Lesson 1 · 30 min</p><h2>You have the floor</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Teach</b></li>
+<li class="big" data-s="2"><b>Take part</b></li>
+<li class="big" data-s="3"><b>Take notes</b> for feedback</li></ul></div><aside class="say" hidden><p>One cadet teaches. The others are a good class: they take part, answer and follow instructions.</p><p>The assessor watches and writes notes on the instructional techniques assessment form. Do not stop the lesson unless something is unsafe.</p><p>Leave this slide up, or switch to the cadet’s own aids. The dial on the stage fills once in 30 minutes.</p></aside></section>
+<section class="slide" data-id="fb" data-steps="3"><div class="col"><p class="k">After each lesson · 5 min</p><h2>Feedback</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">What went <b>well</b></li>
+<li class="big" data-s="2">One thing to <b>improve</b></li>
+<li class="big" data-s="3">How to <b>do it</b></li></ul></div><aside class="say" hidden><p>Ask the instructor first: What went well? What would you change?</p><p>Say what went well, with an example. Then give one or two things to improve and say how.</p><p>Talk about the teaching, not the person. Be kind, be clear, be specific.</p><p>If you are getting feedback: listen, say thank you, and write it down.</p></aside></section>
+<section class="slide" data-id="go2" data-steps="3"><div class="col"><p class="k">Lesson 2 · 30 min</p><h2>Change over</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Reset</b> the room</li>
+<li class="big" data-s="2">Next <b>instructor</b> up</li>
+<li class="big" data-s="3">Use the <b>feedback</b></li></ul></div><aside class="say" hidden><p>Reset the room quickly and bring up the next instructor.</p><p>Use what you heard in the first round of feedback.</p><p>Give feedback again after this lesson: 5 minutes.</p></aside></section>
+<section class="slide" data-id="deb" data-steps="3"><div class="col"><p class="k">Debrief</p><h2>What we learned</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Best</b> moments</li>
+<li class="big" data-s="2"><b>Trends</b> to work on</li>
+<li class="big" data-s="3"><b>Well done</b>, everyone</li></ul></div><aside class="say" hidden><p>Best practices: name good things you saw today.</p><p>General trends: one or two areas most people can improve.</p><p>Finish by pointing out the effort and what the group achieved.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#1d0a10,#5a1524,#ffc45a" data-fx="notes" data-qs="banner"><ul class="fin-sum"><li><b>Plan</b> it and rehearse it.</li><li><b>Involve</b> your class and confirm each point.</li><li>Use <b>feedback</b> to teach better next time.</li></ul><p class="fin-close">Every good instructor started with a first lesson.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,ease,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;const g=()=>W.g;
+const MAR='#7a1a2c',DMR='#4a0f1c',GOLD='#e0a030',LG='#ffc45a',IV='#fff6e0',INK='#1a0b10',WOOD='#b5713a',WD='#7e4a24',BLU='#2f5f8f',GRN='#3f7f5a';
+const ago=s=>W.ST>s?9:W.ST===s?W.SE:-1,kk=(s,sp=2)=>W.ST>=s?ease(clamp(ago(s)*sp)):0;
+const B=1.9;/* beats per second */const beat=(o=0)=>W.RM?0:sin(W.T*B*PI+o);
+/* the hall: back wall, floor boards, curtains */
+function hall(o={}){const c=o.open===undefined?1:o.open;box(lg(0,-70,0,GY,'#2a0d15',o.wall||'#5a1f2a'),-121,-70,242,98);for(let i=0;i<7;i++){const x=-40+i*17;box('rgba(255,196,90,.07)',x,-60,9,GY+60)}box(lg(0,GY,0,GY+30,'#b5713a','#5a2f1a'),-121,GY,242,46);for(let i=-12;i<13;i++)line('rgba(40,10,0,.35)',.35,12+i*9,GY,12+i*15,GY+46);box(GOLD,-121,GY+13,242,1.4);box('#3a1118',-121,GY+14.4,242,40);
+ if(o.spot!==0){const x=o.sx===undefined?12:o.sx;al(.14+.02*sin(W.T*2));poly('#ffe7a8',[[x-3,-60],[x+3,-60],[x+24,GY+6],[x-24,GY+6]]);al(.2);ell('#ffe7a8',x,GY+6,24,4);al(1)}
+ if(o.cur!==0){const w=mix(52,13,c);[0,1].forEach(s=>{for(let i=0;i<6;i++){const u=w/6,x=s?62-(i+1)*u:-38+i*u,sw=sin(W.T*1.1+i+s*2)*.5;poly(i%2?MAR:'#94243a',[[x,-70],[x+u+.2,-70],[x+u+.2+sw,GY+3],[x+sw,GY+3]])}});for(let i=0;i<9;i++){const x=-40+i*12;W.g.fillStyle=i%2?'#94243a':MAR;W.g.beginPath();W.g.moveTo(x,-50);W.g.lineTo(x+12,-50);W.g.lineTo(x+12,-40);W.g.quadraticCurveTo(x+6,-33,x,-40);W.g.fill()}box(GOLD,-121,-51,242,1)}}
+const stand=(x,y,s=1,c=IV)=>{line(INK,.7*s,x,y,x,y-9*s);line(INK,.7*s,x-3*s,y,x+3*s,y);poly(c,[[x-5*s,y-9*s],[x+5*s,y-9*s],[x+4.4*s,y-15*s],[x-4.4*s,y-15*s]]);for(let i=0;i<3;i++)line('#b79a78',.35*s,x-3.2*s,y-(10.6+i*1.5)*s,x+3.2*s,y-(10.6+i*1.5)*s)};
+/* conductor from behind-ish: black coat, baton on the beat */
+function cond(x,y,s,o={}){const k=s/10,b=o.still?0:beat(),G=g();G.save();G.translate(x,y);G.scale(k,k);G.lineCap='round';line('#111',1.5,-.8,-4,-.9,0);line('#111',1.5,.8,-4,.9,0);poly('#16161c',[[-1.9,-8.4],[1.9,-8.4],[2.2,-3],[0,-2],[-2.2,-3]]);line('#16161c',1.2,1.5,-7.8,3.6,-9+b*1.6);line(IV,.32,3.6,-9+b*1.6,6.2,-11+b*2.6);line('#16161c',1.2,-1.5,-7.8,-3.5,-8.6-b*1.2);dot('#e7b893',-3.6,-8.7-b*1.2,.55);dot('#e7b893',0,-9.9,1.5);W.g.fillStyle='#2a1a14';W.g.beginPath();W.g.arc(0,-10.1,1.55,PI,TAU);W.g.fill();G.lineCap='butt';G.restore()}
+/* musicians: v violin, c cello, t trumpet, d drum, f flute, h horn */
+function mus(k,x,y,s,o={}){const u=s/10,b=o.q?0:beat(x*.2),G=g();G.save();G.translate(x,y+(o.q?0:abs(b)*-.25*u));G.scale(u,u);G.lineCap='round';box('#16161c',-1.7,-4.4,3.4,4.4);poly(o.c||'#2f5f8f',[[-1.8,-8.3],[1.8,-8.3],[2,-3.6],[-2,-3.6]]);dot('#e7b893',0,-9.8,1.45);G.fillStyle=o.h||'#3a2418';G.beginPath();G.arc(0,-10.1,1.5,PI,TAU);G.fill();
+ if(k==='v'){ell('#a8501e',2,-8,2.1,.9,-.35);line('#3a1a0a',.4,3.6,-8.6,5.6,-9.4);line(IV,.25,1+b*1.6,-11,3.4+b*1.6,-5.6)}
+ if(k==='c'){ell('#a8501e',1.6,-3.6,1.7,2.8);ell('#8a3c12',1.6,-4.6,1.1,.5);line('#3a1a0a',.5,1.6,-6.2,1.2,-10.4);line(IV,.25,-1.4+b*1.4,-3.8,4.4+b*1.4,-4.6)}
+ if(k==='t'){line(LG,.7,1.2,-8.8,5.4,-8.8);poly(LG,[[5.2,-9.2],[7,-10.4],[7,-7.4],[5.2,-8.4]]);box(LG,2.6,-9,1.6,1.8)}
+ if(k==='h'){G.strokeStyle=LG;G.lineWidth=.7;G.beginPath();G.arc(2.6,-6.6,1.7,0,TAU);G.stroke();poly(LG,[[3.8,-5.6],[6.2,-6.4],[5.4,-3.4]])}
+ if(k==='f')line('#dfe6ee',.6,.6,-8.9,6,-8.4);
+ if(k==='d'){box('#94243a',1.2,-4.6,5,4.4);box(IV,1.2,-5,5,.8);line(WOOD,.5,1,-7.4,3.2,-5.6+b*1.4);line(WOOD,.5,2.4,-8,4.6,-5.6-b*1.4)}
+ G.lineCap='butt';G.restore()}
+const note=(x,y,s,c,dbl)=>{const G=g();G.fillStyle=c;G.beginPath();G.ellipse(x,y,1.5*s,1.1*s,-.35,0,TAU);G.fill();line(c,.42*s,x+1.35*s,y-.3*s,x+1.35*s,y-6*s);if(dbl){G.beginPath();G.ellipse(x+5*s,y-.6*s,1.5*s,1.1*s,-.35,0,TAU);G.fill();line(c,.42*s,x+6.35*s,y-.9*s,x+6.35*s,y-6.6*s);poly(c,[[x+1.2*s,y-6.2*s],[x+6.5*s,y-6.9*s],[x+6.5*s,y-5.7*s],[x+1.2*s,y-5*s]])}else poly(c,[[x+1.35*s,y-6*s],[x+3.4*s,y-3.8*s],[x+3*s,y-3*s],[x+1.35*s,y-4.6*s]])};
+const drift=(n,x0,x1,y0,y1,c)=>{for(let i=0;i<n;i++){const f=(W.T*.22+i/n)%1;al(sin(f*PI)*.9);note(mix(x0,x1,f)+sin(W.T+i*2)*1.5,mix(y0,y1,f),.9+.3*(i%3),c||LG,i%2);al(1)}};
+const ORCH=[['v',-20,0],['v',-12,3],['c',-2,0],['f',24,0],['h',33,3],['t',42,0]];
+const band=(n,y,s,o={})=>{const C=['#2f5f8f','#3f7f5a','#8a3f6a','#c8821a','#4a5a9a','#3a7a80'];ORCH.forEach(([k,x,d],i)=>{if(i<n)mus(k,x,y+d,s,{c:C[i],h:['#3a2418','#111','#7a4a1e'][i%3],...o})})};
+const paper=(x,y,w,h,c=IV)=>{box('rgba(0,0,0,.25)',x+1,y+1,w,h);box(c,x,y,w,h)};
+const staff=(x,y,w,c='#8a6a4a')=>{for(let i=0;i<5;i++)line(c,.28,x,y+i*2,x+w,y+i*2)};
+function dial(x,y,r,f,c=LG){const G=g();dot('rgba(0,0,0,.4)',x,y,r+1.4);dot(IV,x,y,r);G.fillStyle=c;G.beginPath();G.moveTo(x,y);G.arc(x,y,r*.92,-PI/2,-PI/2+TAU*min(.9999,f));G.fill();for(let i=0;i<12;i++){const a=i*PI/6;line(INK,.35,x+cos(a)*r*.82,y+sin(a)*r*.82,x+cos(a)*r*.94,y+sin(a)*r*.94)}const a=-PI/2+TAU*f;line(INK,.9,x,y,x+cos(a)*r*.74,y+sin(a)*r*.74);dot(INK,x,y,1)}
+
+const S={
+ title:{m:'hall',z:.95,d(){const o=W.RM?1:ease(clamp((W.E-.8)/2.4));hall({open:o});al(clamp(o*1.6-.6));band(6,GY+1,16);cond(11,GY+7,19);drift(6,-8,30,-4,-36);al(1)}},
+ why:{m:'hall',z:1.02,d(){hall();cond(12,GY+4,24);const st=W.ST;if(st>=1)for(let i=0;i<3;i++){const f=(W.T*.5+i/3)%1;al((1-f)*kk(1));W.g.strokeStyle=LG;W.g.lineWidth=.7;W.g.beginPath();W.g.arc(12,-2,8+f*22,PI*1.05,PI*1.95);W.g.stroke();al(1)}if(st>=2){al(kk(2));[[-20,'GOOD START',GRN],[42,'TRY THIS',BLU]].forEach(([x,s,c],i)=>{const y=-18+sin(W.T*1.6+i)*1;box(c,x-12,y-5,24,10);poly(c,[[x-2,y+5],[x+2,y+5],[x+(i?-6:6),y+9]]);txt(s,x,y,3.6,'#fff')});al(1)}if(st>=3){for(let i=0;i<12;i++){const a=i/12*TAU+W.T*.2,r=15+sin(W.T*3+i)*1.5;dot(LG,12+cos(a)*r,-2+sin(a)*r,.8*kk(3))}}}},
+ run:{m:'prog',z:1,d(){hall({cur:0,spot:0,wall:'#4a1824'});/* a concert programme, opened flat */paper(-28,-36,78,62);box(MAR,-28,-36,78,9);txt('PROGRAMME',11,-31.2,5,IV);const R=[['BRIEF','9 min',7,LG,1],['LESSON 1','30 min',15,BLU,2],['FEEDBACK','5 min',6,GRN,3],['LESSON 2','30 min',15,BLU,2],['FEEDBACK','5 min',6,GRN,3]];let y=-25;R.forEach(([s,m,hh,c,at],i)=>{const k=kk(at,1.5);box('#f0e2c0',-24,y,70,hh-.8);if(k>0){box(c,-24,y,70*k,hh-.8);al(k);txt(s,-4,y+hh/2-.2,3.9,c===LG?INK:'#fff');txt(m,36,y+hh/2-.2,3.9,c===LG?INK:'#fff');al(1)}y+=hh});if(W.ST>=2){const f=(W.T*.12)%1;poly(LG,[[-30,-25+f*49-1.6],[-26.4,-25+f*49],[-30,-25+f*49+1.6]])}}},
+ score:{m:'prog',z:1.06,d(){hall({cur:0,spot:0,wall:'#4a1824'});/* the score close up: the lesson plan read like music */paper(-22,-36,66,48);box('rgba(0,0,0,.08)',10.4,-36,1,48);const st=W.ST;['INTRODUCTION','BODY','CONCLUSION'].forEach((s,i)=>{const y=-32+i*15;txt(s,-19,y,3,MAR,{a:'left'});staff(-19,y+3,60);for(let j=0;j<7;j++){const n=((W.T*1.2)%21),on=n>i*7+j;note(3+j*5.8,y+7+sin(j*2.1+i)*2.6,.7,on?MAR:'#d8c4a0',0)}});box(INK,8,12,6,GY-6);box(INK,-4,GY+5,30,2);
+  if(st>=1){const k=kk(1);al(k);paper(33,14-(1-k)*14,18,15,'#e8d6ac');txt('COPY',42,19-(1-k)*14,3.6,MAR);for(let j=0;j<3;j++)box('#b79a78',36,22+j*2-(1-k)*14,12,.7);al(1)}if(st>=3){al(kk(3));const e=sin(W.T*.8)*2;[-18,-8].forEach(x=>{ell('#fff',x,20,4.2,2.9);dot(INK,x+e*.6,18.6,1.5)});al(1)}}},
+ stage:{m:'hall',z:1,d(){hall();const st=W.ST;/* chairs slide in, then aids, then paper */for(let i=0;i<6;i++){const k=ease(clamp(ago(1)*1.6-i*.14)),x=mix(-70,-20+i*8,k);if(st<1)continue;box(MAR,x-2.4,GY-3,5,1.2);box(MAR,x-2.6,GY-9,1.2,7);line(INK,.5,x-2,GY-2,x-2,GY+2);line(INK,.5,x+2,GY-2,x+2,GY+2)}if(st>=2){const k=kk(2);const y=mix(-70,-30,k);box(INK,-11,y-1,32,21);box(IV,-10,y,30,19);const p=(W.T*.5)%2;poly(BLU,[[-4,y+15],[4,y+5],[8,y+15]]);dot(GOLD,12,y+6,2.4+.3*sin(W.T*3));if(p>1)pill('TEST OK',5,y+22.5,{bg:GRN,z:3})}if(st>=3){box(WOOD,34,GY-10,17,1.6);box(WD,36,GY-8.4,1.4,8.4);box(WD,48,GY-8.4,1.4,8.4);for(let i=0;i<6;i++){const k=clamp(ago(3)*3-i*.4);al(k);box(i%2?'#e8d6ac':IV,37+(i%2)*.6,GY-11-i*1.1,10,1);al(1)}txt(String(min(6,1+floor(clamp(ago(3)*3,0,5)))),42,-5,7,LG)}if(st<1)stand(12,GY+4,1.4)}},
+ intro:{m:'hall',z:1.05,d(){hall({sx:-8});const st=W.ST;cond(-8,GY+5,23,{still:st<1});[16,27,38].forEach((x,i)=>mus(['v','f','t'][i],x,GY+2+(i%2)*2,17,{q:1,c:[BLU,GRN,'#8a3f6a'][i]}));if(st>=1){const f=W.RM?.5:(W.T*.7)%1;for(let i=0;i<8;i++){const a=i/8*TAU;al(1-f);line(LG,.9,6+cos(a)*f*8,-18+sin(a)*f*8,6+cos(a)*(f*8+3),-18+sin(a)*(f*8+3))}al(1);[16,27,38].forEach((x,i)=>{al(kk(1));txt('!',x,-5-abs(beat(i))*1.5,7,LG);al(1)})}if(st>=2){al(kk(2));[['WHAT',BLU,20],['WHY',GRN,40]].forEach(([s,c,x],i)=>{box(c,x-8,-33,17,10);txt(s,x+.5,-27.8,5,'#fff')});al(1)}}},
+ body:{m:'hall',z:1,d(){hall();const st=W.ST;/* three teaching points: three sections join, one after another */const G3=[[['v',-22],['v',-13]],[['f',4],['h',13]],[['t',30],['d',39]]];const on=st>=2?floor(W.T*.6)%4:st===1?0:-1;G3.forEach((a,i)=>{const act=st>=1&&(i<=on||st>=3);a.forEach(([k,x],j)=>mus(k,x,GY+1,16,{q:!act,c:act?[BLU,GRN,'#8a3f6a'][i]:'#5a4a4a'}));const x=a[0][1]+4.5;box(act?[BLU,GRN,'#8a3f6a'][i]:'#3a1a22',x-9,-33,18,8);txt('POINT '+(i+1),x,-28.8,3.6,act?'#fff':'#a0847c');if(act&&st>=2)for(let n=0;n<2;n++){const f=(W.T*.6+n*.5+i*.2)%1;al(1-f);note(x+n*5-3,mix(6,-20,f),.8,LG,n);al(1)}if(st>=3){const k=clamp(ago(3)*2-i*.5);al(k);dot(GRN,x,GY+9,3.2);line('#fff',.8,x-1.4,GY+9,x-.3,GY+10.3,x+1.7,GY+7.6);al(1)}})}},
+ concl:{m:'hall',z:.97,d(){hall();const st=W.ST;band(6,GY,14.5);if(st<3)cond(11,GY+7,19);else{/* a bow */const b=W.RM?.5:clamp(sin(W.T*1.4)*.5+.5);const G=g();G.save();G.translate(11,GY+7);G.lineCap='round';line('#111',2.8,-1.5,-7,-1.7,0);line('#111',2.8,1.5,-7,1.7,0);G.translate(0,-7);G.rotate(b*.9);poly('#16161c',[[-3.4,-9],[3.4,-9],[3.6,0],[-3.6,0]]);dot('#e7b893',0,-11.8,2.8);G.lineCap='butt';G.restore()}if(st>=1){al(kk(1));for(let i=0;i<3;i++){const x=-5+i*16;dot(GRN,x,-24,4);line('#fff',1,x-1.8,-24,x-.4,-22.4,x+2.2,-26)}al(1)}if(st>=2){al(kk(2));box(IV,-10,-17,42,8);txt('1   2   3   SUMMARY',11,-12.8,4,MAR);al(1)}if(st>=3)for(let i=0;i<9;i++){const f=(W.T*.3+W.R[i][0])%1;al(1-f*.6);ell(['#d8445a',LG,IV][i%3],-20+W.R[i][1]*62,mix(-40,GY+8,f),1.4,.8,f*9);al(1)}}},
+ time:{m:'prog',z:1.04,d(){hall({cur:0,spot:0,wall:'#4a1824'});const st=W.ST;/* metronome and a 30-minute dial */poly(WOOD,[[-28,GY+4],[-20,-26],[-10,-26],[-2,GY+4]]);poly(WD,[[-24,GY],[-18.6,-20],[-11.4,-20],[-6,GY]]);const a=W.RM?0:sin(W.T*2.4)*.42;line(IV,1,-15,GY-4,-15+sin(a)*40,GY-4-cos(a)*40);dot(LG,-15+sin(a)*27,GY-4-cos(a)*27,2.4);const f=st>=2?(W.T*.08)%1:st>=1?.999:0;const cx=30,cy=-8,r=22;dial(cx,cy,r,0);const G=g();if(st>=1){[[0,3,LG,'INTRO'],[3,26,BLU,'BODY'],[26,30,GRN,'END']].forEach(([a0,a1,c,s],i)=>{const k=kk(1);G.fillStyle=c;G.beginPath();G.moveTo(cx,cy);G.arc(cx,cy,r*.9,-PI/2+TAU*a0/30,-PI/2+TAU*mix(a0,a1,k)/30);G.fill()});txt('BODY',cx,cy+12,5,'#fff');al(kk(1));pill('INTRO',cx+13,cy-25.5,{bg:LG,fg:INK,z:3});pill('END',cx-13,cy-25.5,{bg:GRN,z:3});al(1)}const h=-PI/2+TAU*f;line(INK,1.2,cx,cy,cx+cos(h)*r*.8,cy+sin(h)*r*.8);dot(INK,cx,cy,1.6);if(st>=3){al(.5+.5*abs(sin(W.T*3)));G.strokeStyle=IV;G.lineWidth=1.4;G.beginPath();G.arc(cx,cy,r+1.6,-PI/2+TAU*26/30,-PI/2+TAU);G.stroke();al(1);pill('SAVE THIS',cx,cy+29,{bg:GRN,z:3.6})}}},
+ voice:{m:'hall',z:.95,d(){/* seen from the side: the stage and the rows of seats climbing away */box(lg(0,-70,0,GY,'#2a0d15','#5a1f2a'),-121,-70,242,98);box('#3a1118',-121,GY,242,60);box(WOOD,-40,GY-6,36,6);cond(-22,GY-6,21);const st=W.ST;for(let r=0;r<4;r++){const x=8+r*13,y=GY-r*7;box('#4a1824',x-5,y,62,GY-y+1);mus('n',x,y+1,12.5,{q:1,c:[BLU,GRN,'#8a3f6a',GOLD][r],h:['#3a2418','#111','#7a4a1e','#3a2418'][r]});box(MAR,x-5,y-5.6,1.8,6.6)}
+  if(st>=1)for(let i=0;i<5;i++){const f=(W.T*.4+i/5)%1;al((1-f)*.9*kk(1));W.g.strokeStyle=LG;W.g.lineWidth=1;W.g.beginPath();W.g.arc(-20,0,8+f*66,-.62,.12);W.g.stroke();al(1)}if(st===2){const k=floor(W.T*1.1)%4,x=8+k*13,y=GY-k*7-11;W.g.setLineDash([1.6,1.4]);line(IV,.6,-20,2,x,y);W.g.setLineDash([]);W.g.strokeStyle=IV;W.g.lineWidth=.8;W.g.beginPath();W.g.arc(x,y,3.4,0,TAU);W.g.stroke()}if(st>=3){const p=W.RM?2:floor((W.T*.5)%3);[['ASK',BLU],['PAUSE',GOLD],['NAME',GRN]].forEach(([s,c],i)=>{const x=-24+i*21;al(kk(3));box(i<=p?c:'#4a2a30',x-9,-35,18,9);txt(s,x,-30.4,4.4,'#fff');al(1)})}}},
+ chk1:{m:'hall',z:1,d(){hall({spot:0});const st=W.ST;[0,1,2].forEach(i=>{const x=-14+i*25,on=st>i;if(on){al(.22);poly('#ffe7a8',[[x-2,-52],[x+2,-52],[x+11,GY+5],[x-11,GY+5]]);al(1)}mus(['v','c','t'][i],x,GY+3,21,{q:!on,c:on?[BLU,GRN,'#8a3f6a'][i]:'#3a2a2e',h:on?'#3a2418':'#1a0f12'});if(on){const f=(W.T*.5+i*.3)%1;al(1-f);note(x+4,mix(-8,-32,f),1.1,LG,i%2);al(1)}else txt(String(i+1),x,-14,9,'#a0647a')})}},
+ go1:{m:'hall',z:1,d(){hall();const st=W.ST;cond(-10,GY+5,22);if(st>=2)[4,13].forEach((x,i)=>{mus(['v','f'][i],x+2,GY+3,15,{c:[GRN,BLU][i]});});if(st>=3){mus('n',44,GY+4,17,{q:1,c:'#8a3f6a'});paper(47,GY-11,8,10);for(let j=0;j<3;j++)box(MAR,48.4,GY-9+j*2.6,5*clamp((W.T*.5+j*.2)%1.5),.8)}/* a real 30-minute dial */const f=clamp(W.E/1800);dial(26,-20,14,f);pill(floor(W.E/60)+' of 30 min',26,-2,{bg:MAR,z:3.2});if(st>=1&&st<3)drift(3,-2,8,-6,-34)}},
+ fb:{m:'back',z:1.06,d(){/* backstage: two people, a mirror with lights */box('#3a2a44',-121,-70,242,98);box('#2a1d33',-121,GY,242,60);box(WD,-6,-38,40,34);box('#b9cfe0',-3,-35,34,28);al(.3);poly('#fff',[[0,-7],[14,-35],[22,-35],[8,-7]]);al(1);for(let i=0;i<6;i++){const l=.6+.4*sin(W.T*3+i);al(l);dot('#fff0b8',-4.4+i*7.4,-36.6,1.3);al(1)}const st=W.ST;mus('n',-8,GY+3,24,{q:1,c:BLU});mus('n',36,GY+3,24,{q:1,c:'#8a3f6a',h:'#111'});[['WENT WELL',GRN],['IMPROVE',GOLD],['HOW',BLU]].forEach(([s,c],i)=>{if(st<=i)return;const k=kk(i+1),y=-28+i*11;al(k);box(c,0,y-4.4,28,9);txt(s,14,y+.2,4.6,i===1?INK:'#fff');al(1)});}},
+ go2:{m:'hall',z:1,d(){const st=W.ST,t=st===1?ago(1):9,c=st<1?1:t<1.4?mix(1,.05,ease(t/1.4)):mix(.05,1,ease(clamp((t-1.8)/1.4)));hall({open:c});if(c>.6){if(st>=2){const x=mix(50,12,kk(2,.8));cond(x,GY+5,22,{still:st<3&&x>13})}if(st>=3){band(6,GY,14);drift(5,-6,30,0,-36)}}else{}if(st<2&&c>.9)stand(12,GY+4,1.4)}},
+ deb:{m:'prog',z:1,d(){hall({cur:0,spot:0,wall:'#5a1f2a'});const st=W.ST;/* seats in a circle, seen from above the stage */ell('#8a4f28',12,8,42,26);ell(WOOD,12,7,42,26);al(.22);ell('#ffe7a8',12,7,26,15);al(1);for(let i=0;i<10;i++){const a=i/10*TAU-PI/2,x=12+cos(a)*32,y=9+sin(a)*18;mus('n',x,y+5,11+sin(a)*2.5,{q:1,c:[BLU,GRN,'#8a3f6a',GOLD,'#4a5a9a'][i%5],h:['#3a2418','#111','#7a4a1e'][i%3]})}if(st>=1){al(kk(1));for(let i=0;i<3;i++){const r=4+sin(W.T*3+i)*.4,x=2+i*10,y=-1;const p=[];for(let j=0;j<10;j++){const a=j*PI/5-PI/2,q=j%2?r*.45:r;p.push([x+cos(a)*q,y+sin(a)*q])}poly(LG,p)}al(1)}if(st>=2){al(kk(2));line(IV,1,-2,12,6,9,12,11,18,6,26,3);poly(IV,[[26,1],[30,2],[26.6,5.4]]);al(1)}if(st>=3){al(kk(3));for(let i=0;i<14;i++){const f=(W.T*.35+W.R[i+20][0])%1;ell(['#d8445a',LG,IV,BLU][i%4],-24+W.R[i+20][1]*72,mix(-44,30,f),1.2,.7,f*8)}al(1)}}},
+ end:{m:'hall',z:.88,d(){hall();band(6,GY,15);cond(11,GY+8,19);drift(9,-20,40,0,-40)}}
+};
+for(const k in S){const d=S[k].d;S[k].d=()=>{if(!W.wide){g().scale(.92,.92);g().translate(-10,2)}d()}}
+const M=(a,b,c,x)=>({sky:[a,b,c],hill:[c,c],ground:['#3a1118','#1d0a10'],deco:'#e0a030',dk:1});
+W.init({moods:{hall:M('#1d0a10','#2a0d15','#3a1118'),prog:M('#2a0d15','#34121c','#3a1118'),back:M('#1f1628','#2a1d33','#2a1d33')},
+ scenes:S,
+ deco(s,k,c){W.line('#1a0b10',s*.08,0,0,0,-s*.8);W.poly('#fff6e0',[[-s*.4,-s*.8],[s*.4,-s*.8],[s*.34,-s*1.2],[-s*.34,-s*1.2]])},
+ traveller(x,y,s,dir,p){for(let i=0;i<4;i++)note(x-dir*i*s*.5,y+Math.sin(p*14+i)*s*.2,s/9,i%2?'#fff6e0':'#ffc45a',i%2)}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

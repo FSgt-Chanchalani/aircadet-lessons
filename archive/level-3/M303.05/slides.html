@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.05 Supervise Cadets</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M303.05, supervise cadets. A building site: a team of cadets builds a three-storey building while the team leader in an orange vest supervises the whole time; each purpose and responsibility of supervision happens on site (hard hats and a barrier for safety, water break, encouragement, extra responsibility, keeping on task, fixing a crooked beam, reporting up the chain of command, the completion checklist); the finished building becomes the squadron, with the places cadets must be supervised.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a site foreman on the first day: clear, steady, all about the team.
+   IDEA: supervising is running a building project. One day on a construction job, a new stop for every slide: the gate at dawn, the hand-over of the hard hat, safety, support and quality on site, a supervisor hovering too close, the crane, a timeline from start to end, each responsibility as its own moment, the site office at dusk, the finished squadron building with its stairways and hallways, the squadron at night, and the ribbon cutting at sunset.
+   PICTURE: the camera flies between stops while a crane beam swings across; the sky turns from dawn to day, dusk, night and gold.
+   COLOUR and TYPE: concrete and steel under a changing sky, safety yellow; vest orange for key words. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a wash of the sky, the scene right; on a phone the scene is on top. */
+:root{--bg:#cfe0ea;--ink:#1c2738;--inkdk:#ffffff;--acc:#c4461a;--accdk:#ffc47e;--lab:#8a6a00;--labdk:#ffe2a0}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M303.05</p><h1 class="lt">Supervise Cadets</h1><p class="big">Lead the team through the whole task</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Supervise Cadets</p><p>Lead the team through the whole task.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>Part of leading</h2><p class="big"><b>Fundamental element</b></p><p class="big"><b>Leadership assignments</b></p></div><aside class="say" hidden=""><p>Part of leading</p><p>Effective supervision is a fundamental element of becoming a leader.</p><p>At Level Three you'll supervise your team on leadership assignments.</p></aside></section>
+<section class="slide" data-id="purp" data-steps="3"><div class="col"><p class="k">Part 1 · Purposes</p><h2>Three purposes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Protection</strong></li>
+<li class="big" data-s="2"><strong>Support</strong></li>
+<li class="big" data-s="3"><strong>Quality assurance</strong></li></ul></div><aside class="say" hidden=""><p>Three purposes</p><p>Protection Safety and well-being. Unsafe? Stop it immediately.</p><p>Support Everyone is assisted, provided for and encouraged.</p><p>Quality assurance Outcomes meet expectations for the task.</p></aside></section>
+<section class="slide" data-id="micro"><div class="col"><p class="k">Part 1 · A caution</p><h2>Don't hover</h2><p class="big">No one likes to be over-supervised</p><p class="big">Don't micromanage your team</p></div><aside class="say" hidden=""><p>Don't hover</p><p>No one likes to be over-supervised.</p><p>Don't micromanage your team.</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">The purposes of supervision?</span><div class="ans" data-s="1"><span><b>Protection</b>, <b>support</b>, <b>quality assurance</b>.</span></div></li>
+<li><span class="q">How does it provide support?</span><div class="ans" data-s="2"><span>Everyone is assisted, provided for and <b>encouraged</b> during tasks.</span></div></li>
+<li><span class="q">How does it provide quality assurance?</span><div class="ans" data-s="3"><span>Outcomes <b>meet expectations</b> for the task.</span></div></li></ol></div><aside class="say" hidden=""><p>The purposes of supervision?</p><p>Protection, support, quality assurance.</p><p>How does it provide support?</p><p>Everyone is assisted, provided for and encouraged during tasks.</p><p>How does it provide quality assurance?</p><p>Outcomes meet expectations for the task.</p></aside></section>
+<section class="slide" data-id="when"><div class="col"><p class="k">Part 2 · How to supervise</p><h2>The entire task</h2><p class="big">Supervision happens during the entire task</p></div><aside class="say" hidden=""><p>The entire task</p><p>Supervision happens during the entire task, not just at the start or the end.</p></aside></section>
+<section class="slide" data-id="rA" data-steps="4"><div class="col"><p class="k">Part 2 · Responsibilities 1 to 4</p><h2>Team leaders…</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Ensure safety</strong></li>
+<li class="big" data-s="2"><strong>Ensure well-being</strong></li>
+<li class="big" data-s="3"><strong>Encourage cadets</strong></li>
+<li class="big" data-s="4"><strong>Adjust responsibilities</strong></li></ul></div><aside class="say" hidden=""><p>Team leaders…</p><p>Ensure safety The primary concern of all members.</p><p>Ensure well-being Cadets' welfare comes first.</p><p>Encourage cadets Inspire results through praise.</p><p>Adjust responsibilities Experienced cadets may get extra.</p></aside></section>
+<section class="slide" data-id="rB" data-steps="4"><div class="col"><p class="k">Part 2 · Responsibilities 5 to 8</p><h2>…and they</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Maintain control</strong></li>
+<li class="big" data-s="2"><strong>Correct errors</strong></li>
+<li class="big" data-s="3"><strong>Report misconduct</strong></li>
+<li class="big" data-s="4"><strong>Ensure completion</strong></li></ul></div><aside class="say" hidden=""><p>…and they</p><p>Maintain control Keep cadets on task and focused.</p><p>Correct errors Say what's wrong; revise and remedy.</p><p>Report misconduct Up the chain of command.</p><p>Ensure completion Every delegated task gets done.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">When does supervision take place?</span><div class="ans" data-s="1"><span>During the <b>entire task</b>.</span></div></li>
+<li><span class="q">The responsibilities?</span><div class="ans" data-s="2"><span>Safety, well-being, encourage, adjust, control, correct, report, ensure completion.</span></div></li>
+<li><span class="q">Everyone's primary concern?</span><div class="ans" data-s="3"><span>Every situation is carried out <b>safely</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>When does supervision take place?</p><p>During the entire task.</p><p>The responsibilities?</p><p>Safety, well-being, encourage, adjust, control, correct, report, ensure completion.</p><p>Everyone's primary concern?</p><p>Every situation is carried out safely.</p></aside></section>
+<section class="slide" data-id="d1" data-steps="4"><div class="col"><p class="k">Part 3 · Group discussion</p><h2>Talk supervision</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">What does an effective supervisor do?</li>
+<li class="big" data-s="2">Which responsibility matters most? Why?</li>
+<li class="big" data-s="3">Which is used the least?</li>
+<li class="big" data-s="4">Examples of leaders using them?</li></ul></div><aside class="say" hidden=""><p>Talk supervision</p><p>What does an effective supervisor do?</p><p>Which responsibility matters most? Why?</p><p>Which is used the least? Why?</p><p>Examples of leaders using them?</p></aside></section>
+<section class="slide" data-id="sq" data-steps="6"><div class="col"><p class="k">Part 4 · At the squadron</p><h2>Where we supervise</h2><p class="big">To protect, support and check quality in:</p><ul class="ls" data-steps="6">
+<li class="big" data-s="1">Stairways</li><li class="big" data-s="2">Doorways</li><li class="big" data-s="3">Hallways</li><li class="big" data-s="4">Classrooms</li><li class="big" data-s="5">The canteen</li><li class="big" data-s="6">The parade square</li></ul></div><aside class="say" hidden=""><p>Where we supervise</p><p>To protect, support and check quality in:</p><p>Stairways</p><p>Doorways</p><p>Hallways</p><p>Classrooms</p><p>The canteen</p><p>The parade square</p></aside></section>
+<section class="slide" data-id="d2" data-steps="4"><div class="col"><p class="k">Part 4 · Discussion</p><h2>Your squadron</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">These areas</li>
+<li class="big" data-s="2">Different in the rest of the building? Outside it?</li>
+<li class="big" data-s="3">How can you encourage cadets?</li>
+<li class="big" data-s="4">What misconduct would you report?</li></ul></div><aside class="say" hidden=""><p>Your squadron</p><p>How will you supervise these areas?</p><p>Different in the rest of the building? Outside it?</p><p>How can you encourage cadets?</p><p>What misconduct would you report?</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="confetti" data-pal="#1c2738,#3a4a68,#ffc47e" data-qs="sign"><ul class="fin-sum"><li>Supervision gives <b>protection</b>, <b>support</b> and <b>quality assurance</b>.</li><li>It happens during the <b>entire task</b>.</li><li>Eight responsibilities, from safety to completion.</li></ul><p class="fin-close">Successful supervisors are usually successful leaders.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor}=Math;
+const STEEL='#22324a',YEL='#f2b705',ORG='#e2571e',WK='#4a5f7d';
+const worker=(x,y,s,o={})=>person(x,y,s,{c:o.lead?ORG:WK,hc:YEL,...o});
+function hat(x,y,s){W.g.fillStyle=YEL;W.g.beginPath();W.g.arc(x,y,s*.16,PI,TAU);W.g.fill();box(YEL,x-s*.2,y-s*.02,s*.4,s*.05)}
+function frameB(x0,x1,floors,fh=10,walls=floors){for(let f=0;f<floors;f++){const y1=GY-f*fh;if(f<walls)box('#d9d4ca',x0,y1-fh,x1-x0,fh);for(let c=0;c<=3;c++)line(STEEL,.7,mix(x0,x1,c/3),y1,mix(x0,x1,c/3),y1-fh);line(STEEL,.7,x0,y1-fh,x1,y1-fh)}}
+function crane(x,top,hk){line(YEL,.8,x,GY,x,top);line(YEL,.8,x-28,top,x+6,top);for(let y=top;y<GY;y+=4)line(YEL,.2,x-1,y,x+1,y+4);const hx=x-6-hk*18;line(STEEL,.2,hx,top,hx,top+10+hk*4);return [hx,top+10+hk*4]}
+function cone(x){poly(ORG,[[x-1.4,GY],[x+1.4,GY],[x,GY-4]]);box('#fff',x-.8,GY-2.6,1.6,.6)}
+function stars(x,y,n=5){for(let i=0;i<n;i++){const a=W.T*2+i*TAU/n;al(.8);W.g.fillStyle=YEL;const r=1;W.g.beginPath();for(let k=0;k<10;k++){const aa=-PI/2+k*PI/5,rr=k%2?r*.45:r;W.g.lineTo(x+cos(a)*5+cos(aa)*rr,y+sin(a)*2+sin(aa)*rr)}W.g.fill();al(1)}}
+const S={
+ title:{m:'dawn',z:.8,d(){box('#8d97a5',-40,GY-14,1,14);box('#8d97a5',40,GY-14,1,14);for(let i=0;i<20;i++)line('rgba(141,151,165,.6)',.2,-40+i*4,GY-13,-40+i*4,GY);line('#8d97a5',.4,-40,GY-13,40,GY-13);frameB(-6,18,2,10,1);const [hx,hy]=crane(30,-30,.5+.5*sin(W.T*.4));box(STEEL,hx-5,hy,10,1.2);const k=smooth(0,6,W.E);worker(mix(-70,-24,k),GY,10,{lead:1,walk:k<1?W.T*7:undefined});for(let i=0;i<3;i++)worker(mix(-76,-30,k)-i*5,GY,9.5,{walk:k<1?W.T*7+i:undefined})}},
+ why:{m:'day',d(){const k=smooth(.5,2,W.E);person(-14,GY,11,{c:'#24426b',arm:.6});worker(10,GY,10.5,{lead:1,arm:.6});const hx=mix(-9,6,k),hy=GY-16-sin(k*PI)*5;hat(hx,hy,8);box('#fff',mix(-9,6,smooth(1.5,3,W.E)),GY-11,3.5,4.5);if(W.E>3){pill('TEAM LEADER',10,-14,{bg:ORG})}pill('LEVEL THREE',-14,-24,{bg:STEEL})}},
+ purp:{m:'day',d(){const st=W.ST,SE=W.SE;frameB(-10,22,2,11,st>=3?2:1);
+  if(st===0||st===1){for(let i=0;i<8;i++)box(i%2?ORG:'#fff',-10+i*4,GY-24,4,1.4);[-30,-24,30,36].forEach((x,i)=>{worker(x,GY,9.5,{});hat(x,GY-12.6+(1-smooth(i*.2,i*.2+.6,SE))*-8,7)});cone(-18);cone(28);if(st)pill('PROTECTION',6,-32,{bg:STEEL})}
+  if(st===2){const p=(W.E*.15)%1;const x=mix(-36,-12,p);worker(x,GY,9.5,{walk:W.T*7});worker(x+6,GY,9.5,{lead:1,walk:W.T*7+1});box('#8d6e4a',x-3,GY-10.5,12,1);pill('SUPPORT',6,-32,{bg:STEEL})}
+  if(st>=3){const lx=6,ly=GY-16;box(YEL,lx-8,ly-1.2,16,2.4);box('#c6f0c0',lx-2,ly-.8,4,1.6);dot('#3a8a3a',lx+sin(W.T*2)*1.4*Math.exp(-SE*.8),ly,.6);if(SE>1.6){line('#2e8b57',1,lx+10,ly-1,lx+11.5,ly+1,lx+14,ly-3)}worker(-18,GY,10,{lead:1,arm:.6});pill('QUALITY ASSURANCE',6,-32,{bg:STEEL})}}},
+ micro:{m:'day',d(){worker(0,GY,10,{arm:.3});const j=sin(W.T*9)*.6;worker(5+j,GY,10.5,{lead:1,lean:-.18});W.g.strokeStyle=STEEL;W.g.lineWidth=.5;W.g.beginPath();W.g.arc(2+j,GY-12,2.4,0,TAU);W.g.stroke();for(let d=0;d<3;d++){const f=(W.T+d/3)%1;dot('rgba(75,144,200,.8)',-2,GY-14+f*5,.5)}[-30,-22,24,32].forEach((x,i)=>worker(x,GY,9.5,{lean:.05*sin(W.T+i)}));pill('TOO CLOSE',2,-24,{bg:ORG})}},
+ q1:{m:'after',d(){const st=W.ST;const [hx,hy]=crane(30,-34,.3+.2*sin(W.T*.5));for(let i=0;i<3;i++){const on=i<st;const x=-24+i*12,y=GY-6-(on?0:0);box(on?ORG:'#c9c5bb',x-4,y,8,6);txt(String(i+1),x,y+3,3,'#fff')}box(STEEL,hx-4,hy,8,1.2);worker(-38,GY,9.5,{lead:1})}},
+ when:{m:'after',z:.92,d(){const p=(W.E*.09)%1;line('rgba(34,50,74,.3)',1.6,-40,-22,40,-22);line(ORG,1.6,-40,-22,mix(-40,40,p),-22);txt('START',-40,-18,2.4,STEEL,{a:'left'});txt('END',40,-18,2.4,STEEL,{a:'right'});frameB(-12,12,3,8,min(3,floor(p*3.3)));const x=mix(-34,34,p);worker(x,GY,10,{lead:1,walk:W.T*7});pill('SUPERVISING',x,-28,{bg:ORG});const sx=mix(-40,40,p),sy=-40+sin(p*PI)*-6+6;W.dot(rg(sx,sy,6,'rgba(255,220,130,.8)','rgba(255,220,130,0)'),sx,sy,6);dot('#ffd66b',sx,sy,2.4)}},
+ rA:{m:'day',d(){const st=W.ST,SE=W.SE;const L=['','1 · SAFETY','2 · WELL-BEING','3 · ENCOURAGE','4 · ADJUST RESPONSIBILITIES'][st];if(L)pill(L,0,-34,{bg:STEEL});
+  if(st<=1){frameB(-12,12,2,10);for(let i=0;i<6;i++)box(i%2?ORG:'#fff',-12+i*4,GY-21.4,4,1.4);[-30,-22,22,30].forEach((x,i)=>{worker(x,GY,9.5,{});if(st)hat(x,GY-12.6+(1-smooth(i*.2,i*.2+.5,SE))*-6,7)});cone(-16);cone(16)}
+  if(st===2){poly('#c8312a',[[-20,GY-16],[4,GY-16],[8,GY-12],[-24,GY-12]]);line('#888',.4,-22,GY-12,-22,GY);line('#888',.4,6,GY-12,6,GY);box('#4b90c8',-6,GY-7,4,5);box('#fff',-6.6,GY-2,5.2,2);for(let d=0;d<3;d++){const f=(W.T*1.2+d/3)%1;dot('rgba(75,144,200,.8)',-4,GY-7+f*0,.0)}worker(-14,GY,9.5,{arm:.8});worker(2,GY,9.5,{});worker(18,GY,10,{lead:1})}
+  if(st===3){frameB(-6,18,2,10);worker(-24,GY,10.5,{lead:1,arm:.9});worker(-12,GY,9.5,{});bubble(-24,-14,'GREAT WORK!');stars(-12,-8)}
+  if(st===4){worker(-18,GY,10,{lead:1});worker(6,GY,9.5,{arm:.6});const k=smooth(0,1,SE);box('#fff',mix(-14,9,k),GY-12-sin(k*PI)*4,3,4);W.g.fillStyle=YEL;W.g.beginPath();for(let q=0;q<10;q++){const a=-PI/2+q*PI/5,r=q%2?.6:1.4;W.g.lineTo(6+cos(a)*r,GY-15.5+sin(a)*r)}W.g.fill();pill('EXPERIENCED',6,GY-21,{bg:ORG,z:2.4});worker(20,GY,9.5,{})}}},
+ rB:{m:'after',d(){const st=W.ST,SE=W.SE;const L=['','5 · CONTROL','6 · CORRECT ERRORS','7 · REPORT MISCONDUCT','8 · ENSURE COMPLETION'][st];if(L)pill(L,0,-34,{bg:STEEL});
+  if(st<=1){frameB(-6,18,2,10);const p=(SE%5)/5,x=p<.4?mix(-14,-40,p/.4):p<.6?-40:mix(-40,-14,(p-.6)/.4);worker(x,GY,9.5,{walk:W.T*7});worker(-24,GY,10,{lead:1,arm:p>.35&&p<.65?.8:.2});W.g.setLineDash([1,1]);line(ORG,.3,-14,GY+2,-40,GY+2);W.g.setLineDash([])}
+  if(st===2){frameB(-14,14,2,10);const k=smooth(.8,2,SE);W.g.save();W.g.translate(0,GY-24);W.g.rotate(mix(.25,0,k));box(k>=1?STEEL:'#b0402a',-14,-.8,28,1.6);W.g.restore();worker(-24,GY,10,{lead:1,arm:.8});worker(22,GY,9.5,{arm:.8});if(k>=1)line('#2e8b57',1,18,-14,19.5,-12,22,-16)}
+  if(st===3){for(let i=0;i<3;i++){box('#c9c5bb',10+i*8,GY-6-i*7,8,6+i*7);person(14+i*8,GY-6-i*7,9,{c:['#24426b','#24426b','#1c2c4a'][i]})}worker(-14,GY,10,{lead:1,arm:.7});for(let r=0;r<3;r++){const f=(W.T*.6+r/3)%1;al(1-f);W.g.strokeStyle=ORG;W.g.lineWidth=.4;W.g.beginPath();W.g.arc(-12,GY-14,2+f*8,-PI*.7,-PI*.15);W.g.stroke();al(1)}pill('UP THE CHAIN OF COMMAND',22,-24,{bg:ORG})}
+  if(st===4){frameB(-6,18,3,8);box('#fff',-36,-22,14,20);frame(STEEL,.4,-36,-22,14,20);for(let r=0;r<4;r++){const y=-18+r*4.6,on=SE>r*.5+.3;frame(STEEL,.3,-34.5,y-1.2,2.4,2.4);if(on)line('#2e8b57',.6,-34.1,y,-33.3,y+.9,-31.9,y-1.4);box('#ddd',-30.5,y-.3,7,.6)}worker(-14,GY,10,{lead:1,arm:.6})}}},
+ q2:{m:'after',d(){const st=W.ST;for(let f=0;f<3;f++){const on=f<st;box(on?'#f6f3ec':'#d9d4ca',-14,GY-(f+1)*10,28,10);if(on){for(let w_=0;w_<3;w_++)box('#ffd66b',-10+w_*9,GY-(f+1)*10+3,5,4)}}frameB(-14,14,3,10,0);worker(-24,GY,10,{lead:1});worker(24,GY,9.5,{})}},
+ d1:{m:'dusk',d(){const st=W.ST;box('#e9e4d8',-30,GY-14,40,14);box('#c9c5bb',-31,GY-15,42,1.6);box('#ffd66b',-24,GY-10,8,5);box('#ffd66b',-8,GY-10,8,5);box(STEEL,4,GY-11,5,11);for(let i=0;i<5;i++){const a=i/5*TAU+.4;worker(24+cos(a)*8,GY+sin(a)*1.2,8.5,{lead:i===0})}const lab=['','WHAT DOES A GOOD SUPERVISOR DO?','WHICH MATTERS MOST?','WHICH IS USED LEAST?','EXAMPLES?'][st];if(lab)bubble(24,-12,lab)}},
+ sq:{m:'day',z:.92,d(){const st=W.ST,SE=W.SE;const x0=-10,x1=26,fh=11;for(let f=0;f<3;f++){box('#f6f3ec',x0,GY-(f+1)*fh,x1-x0,fh);line(STEEL,.6,x0,GY-(f+1)*fh,x1,GY-(f+1)*fh)}box(STEEL,x0-1,GY-3*fh-2,x1-x0+2,2);frame(STEEL,.6,x0,GY-3*fh,x1-x0,3*fh);const cw=(x1-x0)/4;for(let f=0;f<3;f++){const y1=GY-f*fh;line('rgba(34,50,74,.55)',.4,...[...Array(6)].flatMap((_,k)=>[x1-cw+cw*k/5,y1-fh*k/5]))}box('#7a5a36',x0+2,GY-7,3.4,7);
+  box('#9fa3a8',-44,GY,28,1.4);line(STEEL,.4,-38,GY,-38,GY-18);box(ORG,-38,GY-18,4,2.6);
+  const R=[['STAIRWAY',x1-cw/2,GY-1.5*fh],['DOORWAY',x0+4,GY-9],['HALLWAY',x0+cw*1.5,GY-1.5*fh],['CLASSROOM',x0+cw*1.5,GY-2.5*fh],['CANTEEN',x0+cw*1.5,GY-.5*fh],['PARADE SQUARE',-30,GY+4]];R.forEach(([t,x,y],k)=>{if(k>=st)return;const cur=k===st-1;al(cur?smooth(0,.4,SE):1);pill(t,x,y,{bg:cur?ORG:STEEL,z:2.4});al(1)});
+  const p=(W.E*.08)%1;worker(mix(-36,-18,(sin(p*TAU)+1)/2),GY,8.5,{lead:1,walk:W.T*6})}},
+ d2:{m:'night',d(){const st=W.ST;box('#2a3550',-6,GY-26,34,26);for(let r=0;r<3;r++)for(let c=0;c<4;c++)box(((r+c+floor(W.T*.3))%5)?'#ffd66b':'#3a4560',-3+c*8,GY-23+r*8,5,4.5);box('#9fa3a8',-44,GY,34,1.2);line('#9aa',.4,-40,GY,-40,GY-20);box(ORG,-40,GY-20,4,2.4);
+  const lab=['','HOW WILL YOU SUPERVISE?','INSIDE OR OUTSIDE?','HOW TO ENCOURAGE?','WHAT WOULD YOU REPORT?'][st];for(let i=0;i<4;i++)worker(-34+i*6,GY,9,{lead:i===0});if(lab)bubble(-12,-14,lab,'#fff')}},
+ end:{m:'gold',z:.85,d(){const x0=-10,x1=26;for(let f=0;f<3;f++){box('#f6f3ec',x0,GY-(f+1)*11,x1-x0,11);for(let c=0;c<3;c++)box('#ffd66b',x0+3+c*12,GY-(f+1)*11+3,6,5)}box(STEEL,x0-1,GY-35,x1-x0+2,2);line('#999',.4,8,GY-35,8,GY-45);box(ORG,8,GY-45,6,3.4+sin(W.T*4)*.3);const k=smooth(1,2,W.E);line('#c8312a',.6,x0-14,GY-8,mix(x0+4,x0-6,k),GY-8+k*4);line('#c8312a',.6,x0+20,GY-8,mix(x0+8,x0+18,k),GY-8+k*4);for(let i=0;i<5;i++)worker(-40+i*5.5,GY,9.5,{lead:i===2,arm:.4+.4*sin(W.T*3+i)});if(k>=1)stars(-26,-14,6)}}
+};
+function bubble(x,y,t,bg='#fff'){W.pill(t,x,y,{bg,fg:STEEL});poly(bg,[[x-1,y+1.8],[x+1,y+1.8],[x-.5,y+4]])}
+W.init({
+ moods:{dawn:{sky:['#33416e','#8b9cc0','#f1c79a'],hill:['#8a93ad','#6a7694'],ground:['#a39477','#7d6f57'],deco:'#4a5a4a',dk:1},
+  day:{sky:['#8ec0e2','#cfe0ea','#f2efe6'],hill:['#b8b8b0','#9c9c94'],ground:['#b9a98e','#93856c'],deco:'#5a6a5a'},
+  after:{sky:['#7ab0d8','#c6d6de','#f2e6cc'],hill:['#b0ada0','#94928a'],ground:['#b2a084','#8a7c62'],deco:'#566650'},
+  dusk:{sky:['#3c3a6a','#a97a8a','#f2a46a'],hill:['#7a6a80','#5c5068'],ground:['#7a6a54','#4e4436'],deco:'#3a4038',dk:1},
+  night:{sky:['#0a1230','#18244e','#2e3c6e'],hill:['#1e2a50','#161f40'],ground:['#3a3a40','#22222a'],deco:'#1a2220',stars:1,dk:1},
+  gold:{sky:['#3a3c74','#c0828a','#ffc47e'],hill:['#8a6c88','#6a5470'],ground:['#9a8460','#6a5a40'],deco:'#3a4430',dk:1}},
+ scenes:S,
+ deco(s,k,c){if(k===0){W.poly('#e2571e',[[-s*.15,0],[s*.15,0],[0,-s*.4]]);W.box('#fff',-s*.09,-s*.24,s*.18,s*.05)}else if(k===1){W.box('#9a9a9a',-s*.4,-s*.25,s*.8,s*.25);W.box('#888',-s*.3,-s*.45,s*.6,s*.2)}else{W.box('#5a4232',-s*.05,-s*.4,s*.1,s*.4);W.dot(c,0,-s*.6,s*.32)}},
+ traveller(x,y,s,dir,p){const g=W.g;g.translate(x,y);g.scale(dir,1);g.strokeStyle='#f2b705';g.lineWidth=s*.03;g.beginPath();g.moveTo(-s*.4,0);g.lineTo(s*.4,0);g.stroke();g.strokeStyle='#22324a';g.lineWidth=s*.008;g.beginPath();g.moveTo(-s*.2,-s*.25);g.lineTo(-s*.25,0);g.moveTo(s*.2,-s*.25);g.lineTo(s*.25,0);g.stroke();g.fillStyle='#22324a';g.fillRect(-s*.42,-s*.02,s*.84,s*.04);g.fillStyle='#f2b705';g.fillRect(-s*.35,-s*.32,s*.7,s*.06)}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

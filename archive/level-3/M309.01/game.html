@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M309.01 Review Game: Explain the Principles of Instruction</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M309.01, explain the principles of instruction. Each team builds an ice palace of eight towers on a frozen lake: right answers stack and light a tower, wrong ones melt a little, with an ICEPAC stacking task and a keep-the-lanterns-lit challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a carnival guide, quick and friendly.
+   IDEA: the lesson's winter carnival. Each team builds its own ice palace; every question is a moment in front of a class.
+   PICTURE: two palaces on a frozen lake at night. A right answer stacks and lights a tower; a wrong one melts some ice. Eight towers raise the flag.
+   COLOUR and TYPE: ice white cards, deep night blue, lantern orange and carnival pink. Barlow Condensed and Barlow.
+   LAYOUT: question and answers left on ice-white slabs, palaces right; on a phone the palaces sit between. */
+:root{--bg:#0d2348;--card:#f3fbff;--txt:#12304a;--mute:#48627a;--pri:#c2255c;--ont:#fff;--sel:#cdeefa;--rule:#b9d9e8;--hot:#ff9a3c}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 var(--body,Barlow),system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 var(--body,Barlow),sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:var(--head,"Barlow Condensed"),sans-serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+.box{background:var(--card);border:1px solid var(--rule)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pri);margin:0 0 10px}
+.go{background:var(--pri);color:var(--ont);padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.go:hover{filter:brightness(1.15)}
+.alt{border:1px solid var(--txt);padding:13px 22px;min-height:50px}.alt:hover{background:var(--sel)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--txt);font-weight:600;font-size:16px}
+.seg span::before{content:"";width:10px;height:10px;border:1px solid var(--txt)}
+.seg input:checked+span{background:var(--sel)}.seg input:checked+span::before{background:var(--pri);border-color:var(--pri)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:var(--qx,3vw);top:4vh;width:min(42vw,640px);padding:16px 22px 18px}
+#qb h2{font-size:clamp(22px,min(2.5vw,4.4vh),38px);line-height:1.1}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pri)}
+#tm{height:5px;background:var(--rule);margin-top:12px}#tm b{display:block;height:100%;background:var(--hot);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--txt);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:var(--sel)}
+#opts,#task{position:absolute;left:var(--qx,3vw);width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:60px;padding:11px 16px 11px 62px;background:var(--card);font-size:clamp(17px,min(1.6vw,2.9vh),23px);border:1px solid var(--rule)}
+.opt::before{content:attr(data-n);position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:var(--sel);font:700 17px "Barlow Condensed",sans-serif}
+.opt:hover:not(:disabled){background-color:var(--sel)}
+.opt.ok{background-color:#dff3d4;color:#1d4f27}.opt.ok::before{background:#2e7d3a;color:#fff}
+.opt.no{background-color:#f7d3cd;color:#5a1710}.opt.no::before{background:#b8301f;color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:50px;padding:9px 12px 9px 52px;background:var(--card);border:1px solid var(--rule);font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+#task .piece::before{content:attr(data-n);position:absolute;left:11px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:var(--sel)}#task .piece.in::before{background:var(--pri);border:1px solid var(--pri);color:var(--ont)}
+#task .check{margin-top:6px;justify-self:start;background:var(--pri);color:var(--ont);padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}#task .check:disabled{opacity:.45}
+#task .live{background:var(--card);border:1px solid var(--rule);padding:12px 14px}#task .live b{display:block;font-size:clamp(18px,min(1.8vw,3.2vh),25px);line-height:1.2}
+#task .bar{height:14px;background:var(--rule);margin-top:10px}#task .bar i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#task input[type=range]{width:100%;accent-color:var(--pri);min-height:34px}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:var(--qx,3vw);bottom:4vh;width:min(42vw,640px);padding:16px 22px;border-top:6px solid #2e7d3a;max-height:60vh;overflow:auto}
+#fb.bad{border-top-color:#b8301f}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute);font-size:16px}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px);max-height:94vh;overflow:auto}#end h1{font-size:clamp(38px,5.6vw,62px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute)}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:var(--rule)}.res i b{display:block;height:100%;background:var(--pri)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.box,.opt{border-left:10px solid #8fd6ea}.opt{border-left-width:6px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:1.5vh;padding:12px 14px}#qb h2{padding-right:62px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:2vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:2vh}.opt{min-height:52px}#task .piece{min-height:44px;padding:6px 8px 6px 44px;font-size:14px}#task .piece::before{left:8px}.res div{grid-template-columns:minmax(0,9em) 1fr 3em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M309.01 · Review game</p>
+ <h1>Explain the Principles of Instruction</h1>
+ <p>Your team builds an ice palace. A right answer <b>stacks and lights a tower</b>; a wrong one melts some ice. Raise all eight towers to fly your flag. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start building</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New palace</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,dpr,wide,T=0,lt=0;const fx=[],pos=[0,0],N=8,STEP=100;
+function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const R=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)},D=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,max(0,r),0,TAU);g.fill()},E=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,max(0,a),max(0,b),r,0,TAU);g.fill()};
+const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const tag=(s,x,y,fs,bg,fg,a='left')=>{g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width+fs*.8,x0=a==='left'?x:a==='right'?x-tw:x-tw/2;R(bg,x0,y,tw,fs*1.45);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+tw/2,y+fs*.77)};
+const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;return b};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* live round: prompts come one at a time while a meter drains; each right pick tops it up. cards: [prompt, right]; picks: the buttons */
+function live({q,why,cards,picks,n=6,secs=30,word='Meter',cols=2}){return{type:'custom',make(){const set=shuf(cards).slice(0,n);let iv=0;return{q,why,answer:set.map(c=>c[0]+' → '+c[1]).join('; '),stop(){clearInterval(iv)},mount(box,done){
+ let k=0,good=0,m=1,last=performance.now();const p=document.createElement('div');p.className='live';p.style.gridColumn='1 / -1';p.innerHTML='<b></b><div class="bar"><i></i></div>';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const nx=()=>{if(k>=set.length)return fin();p.firstChild.textContent=(k+1)+' of '+set.length+'. '+set[k][0]};const fin=()=>{clearInterval(iv);done(good>=Math.ceil(set.length*.7),good/set.length,good+' of '+set.length+' right')};
+ const bs=picks.map(x=>{const b=mk('piece',x);b.dataset.n='•';b.onclick=()=>{if(k>=set.length)return;const ok=set[k][1]===x;if(ok){good++;m=min(1,m+.25)}else m=max(0,m-.15);b.style.background=ok?'#cfeec0':'#f7c9c2';b.style.color='#111';setTimeout(()=>{b.style.background='';b.style.color=''},260);k++;nx()};return b});
+ iv=setInterval(()=>{const t=performance.now();m-=(t-last)/1000/secs;last=t;p.querySelector('i').style.transform=`scaleX(${clamp(m)})`;if(m<=0)fin()},80);box.replaceChildren(p,...bs);nx()}}}}}
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+
+const NAMES=['Orange palace','Pink palace'],COL=['#d86a10','#c2255c'],HOT='#ffc94d',SOLO='Your palace',WORD='TOWERS',SIDE='left',UNIT=n=>n>0&&n%STEP===0?(n/STEP)+(n===STEP?' tower':' towers'):Math.round(n)+' points';
+const PR=['Interest','Comprehension','Emphasis','Participation','Accomplishment','Confirmation'];
+const sections=[
+ {name:'The six principles',k:5,questions:[
+  ['You carve a sign for the palace gate. What is a principle?',['A basic truth to reason or act from','A list of cadets','A type of test'],'Principle: a fundamental truth or law as the basis of reasoning or action.',0,'def'],
+  ['Cadets wander off to the skating rink. The lesson has no interest. What happens?',['They listen less and will not learn','They learn faster','Nothing changes'],'Without interest, cadets will be less inclined to listen and will not learn.',0,'noint'],
+  ['You set a new block on the wall. What should new content rest on?',['What has already been taught','The hardest topic you know','Nothing at all'],'Readiness to learn new material is influenced by what has previously been taught.',0,'prev'],
+  ['One fact matters most. How can you make it stand out?',['Voice, training aids and activities','Whisper it once','Leave it out'],'Emphasize important information through voice control, training aids and in-class activities.',0,'emph'],
+  ['Cadets remember more when they are…',['Mentally and physically involved','Sitting very still','Reading alone'],'Cadets are more likely to retain information if they are both mentally and physically involved.',0,'invol'],
+  ['The last block is in and the flag goes up. Which principle is this feeling?',['Accomplishment','Emphasis','Comprehension'],'Cadets should leave satisfied that they were able to accomplish something.',0,'acc'],
+  ['You test the ice. Who finds out how well it was understood?',['The instructor and the cadet','Only the instructor','Only the cadet'],'Confirmation lets both the instructor and the cadet see how well the information is understood.',0,'conf'],
+  ['A cadet forgets the six principles. Which word helps?',['ICEPAC','IGLOO','ICECAP'],'ICEPAC: interest, comprehension, emphasis, participation, accomplishment, confirmation.',0,'acro'],
+  ['When are cadets most open to learning?',['When they are curious','When they are tired','When it is silent'],'Cadets are more receptive when they are curious and have an emotional connection to a topic.',0,'cur']]},
+ {name:'Using the principles',k:5,questions:[
+  ['Your lesson starts in a minute. The class looks bored. Which principle do you reach for?',['Interest','Confirmation','Accomplishment'],'The instructor must arouse, create and maintain interest.',0,'u1'],
+  ['The class looks lost. The topic is above their level. Which principle did you miss?',['Comprehension','Emphasis','Participation'],'New content should not exceed the knowledge level of the cadets.',0,'u2'],
+  ['You have talked for ten minutes and nobody has moved. What do you add?',['An activity with action','More talking','A longer handout'],'Participation: conduct activities that contain action, activity and excitement. Cadets learn by doing.',0,'u3'],
+  ['The lesson is nearly over. How do you check that it stuck?',['Confirm what they understood','Send them home','Start a new topic'],'Confirmation is an essential part of learning and instructing.',0,'u4'],
+  ['When do you use the principles of instruction?',['When you plan and when you instruct','Only after the lesson','Only for drill'],'The principles are applied when planning and instructing a lesson.',0,'u5'],
+  ['In front of a class, what do the principles help you make?',['Informed decisions','Longer lessons','New rules'],'They help the instructor make informed decisions while in front of a class.',0,'u6'],
+  ['You slow down and raise your voice on one key point. Which principle?',['Emphasis','Interest','Accomplishment'],'Voice control is one way to emphasize important information.',0,'u7']]}
+];
+sections[0].task=()=>({q:'Stack the blocks in ICEPAC order.',order:PR,why:'ICEPAC: interest, comprehension, emphasis, participation, accomplishment, confirmation.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each principle to what it means.',pairs:[['Interest','Cadets are curious'],['Comprehension','Cadets understand'],['Emphasis','Key points stand out'],['Participation','Cadets learn by doing'],['Confirmation','Check what was understood']],why:'Each principle has its own job.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Cadets learn by doing',true],['New content should be above their level',false],['Interest must be kept up, not just started',true],['Training aids can show what is important',true],['Confirmation is only for the instructor',false],['There are six principles in ICEPAC',true],['A lesson should leave cadets feeling they did something',true],['Activities should have no action in them',false]],secs:25,why:'All from the six principles.'})},
+ live({q:'Keep the lanterns lit. Tap the principle that fixes each problem before the light runs out.',why:'Pick the principle that fits the problem in front of you.',picks:PR,cards:[['The cadets are not curious.','Interest'],['The cadets do not understand the words you use.','Comprehension'],['Nobody can tell which point matters most.','Emphasis'],['Everyone has been sitting and listening.','Participation'],['Cadets leave feeling they did nothing.','Accomplishment'],['You do not know if they understood.','Confirmation'],['The new material is too hard for them.','Comprehension'],['Your voice never changes.','Emphasis'],['There is nothing for cadets to do.','Participation']]})];
+/* the world: two ice palaces on a frozen lake at night */
+const TC=['#ff9a3c','#e8467c','#5ac8e8','#9a7af0','#4ad0a0','#f2c230','#ff7a6a','#7ad0ff'],HH=[.3,.42,.54,.66,.66,.54,.42,.3];
+function back(){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#050d26');q.addColorStop(.6,'#15365c');q.addColorStop(1,'#6f9cc0');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<70;i++){const x=(i*97.3)%w,f=still?(i*.37)%1:(T*(.03+i%5*.008)+i*.137)%1;g.globalAlpha=.65;D('#fff',x+sin(T+i)*8,f*h,1+i%3*.8)}g.globalAlpha=1}
+function lane(o){const {i,x,y,W,H,Q,full}=o;const s=g.createLinearGradient(0,y,0,y+H);s.addColorStop(0,'#071230');s.addColorStop(.75,'#1d4a78');g.fillStyle=s;g.fillRect(x,y,W,H);
+ for(let k=0;k<18;k++){const a=x+W*k/17;g.globalAlpha=(full?.3:.14)+.06*sin(T+k);const yy=y+H*(.22+.06*sin(k*.5+T*.5+i));const gr=g.createLinearGradient(0,yy-H*.14,0,yy+H*.14);gr.addColorStop(0,'rgba(90,240,190,0)');gr.addColorStop(.5,i?'#d07af0':'#5af0be');gr.addColorStop(1,'rgba(90,240,190,0)');g.fillStyle=gr;g.fillRect(a,yy-H*.14,W/17+1,H*.28)}g.globalAlpha=1;
+ const gy=y+H*.84;R('#b9d9ec',x,gy,W,H*.16);E('#dff4fb',x+W/2,gy+H*.07,W*.42,H*.045);
+ const tw=W*.088,x0=x+W/2-tw*4,shake=o.bad>=0?sin(T*40)*3*(1-o.bad/1.8):0;
+ for(let k=0;k<8;k++){const p=clamp(Q-k);const tx=x0+k*tw,hh=H*HH[k],n=5;g.globalAlpha=.25;g.strokeStyle='#bfeaf5';g.lineWidth=1;g.setLineDash([4,4]);g.strokeRect(tx+1,gy-hh,tw-2,hh);g.setLineDash([]);g.globalAlpha=1;
+  for(let b=0;b<n;b++){const q=clamp(p*n-b);if(q<=0)continue;const bh=hh/n,by=gy-(b+1)*bh-(1-ease(q))*H*.15,bx=tx+1+(k===floor(Q)?shake:0);g.globalAlpha=q;const c=g.createLinearGradient(bx,by,bx+tw,by+bh);c.addColorStop(0,'#eefcff');c.addColorStop(1,'#6fc0dc');g.fillStyle=c;g.fillRect(bx,by,tw-2,bh-1);if(p>=1){g.globalAlpha=.5+.15*sin(T*3+k);R(TC[k],bx,by,tw-2,bh-1)}g.globalAlpha=1}
+  if(p>=1)for(let m=0;m<3;m++)R('#e4f8ff',tx+1+m*tw*.36,gy-hh-H*.02,tw*.22,H*.02)}
+ if(full){const fx0=x+W/2;L('#5a4030',3,fx0,gy-H*.66,fx0,gy-H*.78);P(COL[i],[[fx0,gy-H*.78],[fx0+W*.08,gy-H*.76+sin(T*5)*3],[fx0,gy-H*.73]]);for(let k=0;k<14;k++){const f=(T*.5+k*.21)%1;g.globalAlpha=1-f;D(TC[k%8],x+W/2+cos(k*2.4)*f*W*.4,y+H*.34+sin(k*2.4)*f*H*.22,3)}g.globalAlpha=1}
+ for(let k=0;k<3;k++){const f=still?.3*k:(T*.06+k/3)%1,p=f<.5?f*2:2-f*2,px=x+W*(.12+.76*p),py=gy+H*(.05+k*.025),u=max(4,H*.02);E(TC[k+i*3],px,py-u*1.6,u*.6,u*1.3,f<.5?.2:-.2);D('#e7b893',px+(f<.5?u*.4:-u*.4),py-u*3.2,u*.6)}
+ if(o.bad>=0){g.globalAlpha=1-o.bad/1.8;for(let k=0;k<10;k++)D('#bfeaf5',x0+tw*(Q+.5)+sin(k*9)*tw,gy-H*.3+o.bad*H*.3*(1+k%3*.3),3+k%3);tag('IT MELTS A LITTLE',x+W/2,y+H*.2,max(13,H*.06),'#8a1c3c','#fff','c');g.globalAlpha=1}}
+
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:UNIT,scoreName:'Score',teamNames:NAMES,on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;back();
+ const G=TeamGame;if(G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=SIDE==='right'?w*.03:w*.49;aw=w*.48;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.015+qh+8;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(110,h-h*.02-ob-8-ay)}
+  const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>{const tgt=min(N,(t.score||0)/STEP),d=tgt-pos[i];pos[i]+=d*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x=ax+3,y=ay+rh*i+3,W=aw-6,H=rh-6;g.save();g.beginPath();g.rect(x,y,W,H);g.clip();lane({i,x,y,W,H,Q:pos[i],full:tgt>=N&&pos[i]>N-.05,moving:abs(d)>.02,up:d>=0,good:f&&f.ok&&age<1.8?age:-1,bad:f&&!f.ok&&age<1.8?age:-1,solo:n===1});g.restore();
+   g.globalAlpha=1;g.strokeStyle=act?HOT:'rgba(255,255,255,.35)';g.lineWidth=act?4:1.5;g.strokeRect(x,y,W,H);const fs=max(12,min(18,H*.065));
+   tag((n===2?t.name:SOLO).toUpperCase()+(act?'  ·  YOUR TURN':''),x+6,y+6,fs,act?HOT:COL[i],act?'#14181f':'#fff');tag(min(N,floor(tgt+.001))+' / '+N+' '+WORD,x+W-6,y+6,fs,'#14181f','#fff','right')})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

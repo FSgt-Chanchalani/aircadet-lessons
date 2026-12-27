@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.05 Review Game: Supervise Cadets</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.05, supervise cadets. Each team supervises a building site; good supervision calls raise the building piece by piece, bad ones drop a beam.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a site foreman calling the next decision: brisk and fair.
+   IDEA: the lesson's building site. Each team leader supervises a crew putting up a building; every question is a moment on site that needs a supervisor's call.
+   PICTURE: side-by-side sites with a swinging crane. A good call adds the next piece (frame, walls, floor by floor, then roof and flag); a bad call drops a beam with a puff of dust.
+   COLOUR and TYPE: concrete, steel navy, safety yellow, vest orange. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left; the sites on the right; on a phone they sit between them. */
+:root{--panel:#eceae4;--inset:#ffffff;--txt:#22324a;--eng:#6b6e72;--ok:#22324a;--amb:#e2571e;--no:#c0392b;--edge:#22324a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #22324a;background:#fff;box-shadow:5px 5px 0 rgba(242,183,5,.55)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#16243a}.go:disabled{background:#d3cfc6;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e4e1d9;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e4e1d9;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e4e1d9;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e4e1d9;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d3cfc6;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e4e1d9}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.05 · Review game</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Supervise Cadets</h1>
+ <p>You're the team leader on a building site. Each question is a moment that needs a supervisor's call: a good call <b>adds the next piece</b> of your building; a bad one drops a beam. Eight pieces to the flag on the roof. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the site</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New site</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const STEEL='#22324a',YEL='#f2b705',ORG='#e2571e';
+const sections=[
+ {name:'Purposes',k:5,questions:[
+  ['A cadet is standing on a wobbly chair to hang a banner. You…',['Stop it immediately','Let them finish','Take a photo'],'Safety is the number one issue; when situations are not safe, they are stopped immediately.',0,'u1'],
+  ['Supervision that makes sure everyone is assisted, provided for and encouraged is…',['Support','Quality assurance','Protection'],'To provide support: all team members are assisted, provided for and encouraged.',0,'u2'],
+  ['Checking that the finished task meets expectations is…',['Quality assurance','Protection','Support'],'Quality assurance ensures outcomes meet the expectations for the task.',0,'u3'],
+  ['You check on one cadet every 20 seconds. That’s…',['Micromanaging','Good support','Quality assurance'],'No one likes to be over-supervised. Don’t micromanage your team.',0,'u4'],
+  ['The three purposes of supervision:',['Protection, support, quality assurance','Rank, rules, reports','Speed, size, score'],'Supervision provides protection, support and quality assurance.',0,'u5']]},
+ {name:'Responsibilities',k:7,questions:[
+  ['When does supervision take place?',['During the entire task','Only at the start','Only at the end'],'Supervision takes place during the entire task.',0,'r1'],
+  ['A cadet looks pale and dizzy mid-task. Your responsibility is…',['Ensuring well-being','Adjusting responsibilities','Reporting misconduct'],'The welfare of cadets is a primary concern in all training.',0,'r2'],
+  ['A cadet did great work on the display. You…',['Praise them','Say nothing','Give them more chores'],'Encourage cadets: inspiring results through praise creates a positive outcome.',0,'r3'],
+  ['An experienced cadet finishes early. You can…',['Give them extra responsibilities','Send them home','Ignore them'],'Cadets with experience may need less supervision and may be given extra responsibilities.',0,'r4'],
+  ['Two cadets drift off to chat during setup. You…',['Keep them on task','Join the chat','Let them be'],'Maintaining control: keep cadets on task and focused.',0,'r5'],
+  ['A cadet folds the flags the wrong way. You…',['Tell them, show how, fix it','Redo it yourself in secret','Laugh'],'Correcting errors: communicate, revise what and how, and remedy errors.',0,'r6'],
+  ['A cadet bullies a junior cadet. You…',['Report it up the chain of command','Keep it quiet','Bully back'],'Behaviour inconsistent with core leadership qualities should be reported up the chain of command.',0,'r7'],
+  ['You delegated three tasks. Before you finish, you…',['Make sure all three are done','Assume they’re done','Do them all yourself'],'The supervisor ensures all delegated tasks are completed.',0,'r8']]},
+ {name:'At the squadron',k:3,questions:[
+  ['Everyone’s primary concern in the Cadet Program is…',['Safety','Speed','Winning'],'Ensuring every situation is carried out in a safe manner is the primary concern of all members.',0,'q1'],
+  ['A place at the squadron where cadets are supervised:',['Stairways','The parking lot of a mall','Your home'],'Locations include stairways, doorways, hallways, parade square, classrooms and the canteen.',0,'q2'],
+  ['Successful supervisors are usually…',['Successful leaders','Strict bosses','Lucky'],'Successful supervisors are usually successful leaders.',0,'q3']]}
+];
+sections[1].task=()=>({q:'Put these in the order they happen on a task you delegate.',order:['Ensure safety before starting','Keep cadets on task','Correct errors as they come up','Ensure the delegated tasks are completed'],why:'Supervision happens during the entire task: safe from the start, on task, errors fixed, finished.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each purpose to what it ensures.',pairs:[['Protection','Safety and well-being'],['Support','Assisted and encouraged'],['Quality assurance','Outcomes meet expectations']],why:'The three purposes of supervision.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Unsafe situations are stopped immediately',true],['Micromanaging is good supervision',false],['Experienced cadets may need less supervision',true],['Misconduct is reported up the chain of command',true],['Supervision happens only at the end',false],['Praise inspires results',true],['Delegated tasks are no longer your concern',false]],secs:25,why:'How to supervise.'})}];
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(N,max(0,floor(n/STEP)))+' of '+N+' pieces',scoreName:'Building',teamNames:['Site A','Site B'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function person(x,y,s,col,ph,vest){const leg=sin(ph)*s*.8,hy=y-s*6.2;g.strokeStyle='#2b2b2b';g.lineWidth=max(2,s*.55);g.lineCap='round';g.beginPath();g.moveTo(x,y-s*2.8);g.lineTo(x+leg,y);g.moveTo(x,y-s*2.8);g.lineTo(x-leg,y);g.stroke();g.lineCap='butt';
+ g.fillStyle=col;g.fillRect(x-s*.9,hy+s*.9,s*1.8,s*2.6);if(vest){g.fillStyle=YEL;g.fillRect(x-s*.9,hy+s*2,s*1.8,s*.35)}g.fillStyle='#e7b893';g.beginPath();g.arc(x,hy,s*.85,0,TAU);g.fill();g.fillStyle=YEL;g.beginPath();g.arc(x,hy-s*.2,s*1,PI,TAU);g.fill();g.fillRect(x-s*1.3,hy-s*.3,s*2.6,s*.3)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#eceae4';g.fillRect(0,0,w,h);
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.6));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i];
+   const x0=ax+cw*i+6,y0=ay+6,W=cw-12,H=ah-12;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   const sk=g.createLinearGradient(0,y0,0,y0+H);sk.addColorStop(0,'#bcd3e3');sk.addColorStop(1,'#eef1f2');g.fillStyle=sk;g.fillRect(x0,y0,W,H);
+   const gy=y0+H*.86,u=min(W,H)/100;g.fillStyle='#b9a98e';g.fillRect(x0,gy,W,H);
+   const bx0=x0+W*.26,bx1=x0+W*.7,fh=H*.17;
+   for(let f=0;f<3;f++){const y1=gy-fh*f,y0f=y1-fh,fr=clamp(P-f*2),wl=clamp(P-f*2-1);if(fr<=0)break;if(wl>0){g.globalAlpha=wl;g.fillStyle='#d9d4ca';g.fillRect(bx0,y0f,bx1-bx0,fh);g.globalAlpha=1}
+    g.strokeStyle=STEEL;g.lineWidth=max(2,u*.9);for(let c=0;c<=3;c++){const x=mix(bx0,bx1,c/3);g.beginPath();g.moveTo(x,y1);g.lineTo(x,y1-fh*clamp(fr*1.5-c*.15));g.stroke()}if(fr>.6){g.beginPath();g.moveTo(bx0,y0f);g.lineTo(mix(bx0,bx1,clamp((fr-.6)/.4)),y0f);g.stroke()}}
+   if(P>6){g.globalAlpha=clamp(P-6);g.fillStyle=STEEL;g.fillRect(bx0-u*2,gy-fh*3-u*2.4,bx1-bx0+u*4,u*2.4);g.globalAlpha=1}
+   if(P>7){const fx_=mix(bx0,bx1,.5),ft=gy-fh*3-u*2.4;g.strokeStyle=STEEL;g.lineWidth=2;g.beginPath();g.moveTo(fx_,ft);g.lineTo(fx_,ft-fh*.7*clamp(P-7));g.stroke();g.fillStyle=ORG;g.fillRect(fx_,ft-fh*.7*clamp(P-7),u*7,u*4+sin(T*4)*u*.3)}
+   /* crane */const cx=x0+W*.88,ct=y0+H*.14;g.strokeStyle=YEL;g.lineWidth=max(2,u);g.beginPath();g.moveTo(cx,gy);g.lineTo(cx,ct);g.moveTo(x0+W*.3,ct);g.lineTo(x0+W,ct);g.stroke();
+   const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;const hk=mix(x0+W*.5,x0+W*.8,.5+.5*sin(T*.6+i));g.strokeStyle=STEEL;g.lineWidth=1.5;
+   if(f&&!f.ok&&age<1.6){/* the beam slips and falls */g.beginPath();g.moveTo(hk,ct);g.lineTo(hk,ct+H*.12);g.stroke();const a=age/1.6,yy=mix(ct+H*.12,gy-u,clamp(a/.5)**2);if(a<.5){g.save();g.translate(hk,yy);g.rotate(a*4);g.fillStyle=STEEL;g.fillRect(-u*7,-u*.8,u*14,u*1.6);g.restore()}else{g.fillStyle=`rgba(150,130,100,${1-(a-.5)/1.1})`;for(let k=0;k<6;k++){g.beginPath();g.arc(hk+(k-2.5)*u*2.5*(a+.2),gy-u*2-abs(k-2.5)*u*(a-.5)*3,u*2*(a+.3),0,TAU);g.fill()}g.save();g.translate(hk,gy-u);g.rotate(.15);g.fillStyle=STEEL;g.fillRect(-u*7,-u*.8,u*14,u*1.6);g.restore()}}
+   else{const hy=ct+H*(.12+.06*sin(T*.6+i));g.beginPath();g.moveTo(hk,ct);g.lineTo(hk,hy);g.stroke();g.fillStyle=STEEL;g.fillRect(hk-u*6,hy,u*12,u*1.4)}
+   /* crew and the supervisor */const done=floor(tgt)>=N;const ps=min(W/45,H/60);for(let m=0;m<2;m++)person(x0+W*(.07+m*.1),gy,ps,'#4a5f7d',sin(T*3+m)*.4,false);const sx=x0+W*(.15+.7*(.5+.5*sin(T*.35+i*2)));person(sx,gy,ps,ORG,T*8,true);
+   if(f&&f.ok&&age<1.2){g.fillStyle=`rgba(242,183,5,${1-age/1.2})`;for(let k=0;k<6;k++){const an=k/6*TAU;g.fillRect(mix(bx0,bx1,.5)+cos(an)*u*8*(1+age),gy-fh*min(3,floor(P/2)+.5)+sin(an)*u*5*(1+age),u*1.2,u*1.2)}}
+   g.restore();g.strokeStyle=act?ORG:'rgba(34,50,74,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const fs=max(12,min(17,W*.045));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your site').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N;
+   g.fillStyle='rgba(255,255,255,.88)';g.textAlign='left';const lw=g.measureText(lab).width;g.fillRect(x0+6,y0+6,lw+12,fs*1.4);g.fillStyle=act?ORG:STEEL;g.fillText(lab,x0+12,y0+6+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(x0+W-rw-18,y0+6+fs*1.6,rw+12,fs*1.4);g.fillStyle=STEEL;g.fillText(r2,x0+W-12,y0+6+fs*1.8);
+   if(done){g.font=`800 ${fs*1.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=ORG;g.fillText('COMPLETE',x0+W*.48,y0+H*.08+fs*1.6)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

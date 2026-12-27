@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M303.06 Review Game: Solve Problems</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M303.06, solve problems (logical analysis, IRISE, TEACH). Each team walks its own hedge maze; right answers reach the next checkpoint, wrong ones hit a dead end.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a guide at the maze gate: quick and encouraging.
+   IDEA: the lesson's hedge maze. Each team walks its own maze to the fountain; every question is a turn on the way.
+   PICTURE: side-by-side mazes seen from above. A right call moves the walker to the next numbered checkpoint along a marching route line; a wrong call bumps into a dead end and the hedges shake. Eight checkpoints to the centre.
+   COLOUR and TYPE: hedge green, gravel sand, blue and violet routes. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left; the mazes on the right; on a phone they sit between them. */
+:root{--panel:#f3eee2;--inset:#ffffff;--txt:#1e2b22;--eng:#6a6f66;--ok:#1f7a4a;--amb:#2a63b8;--no:#c0392b;--edge:#1e2b22}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #1e2b22;background:#fff;box-shadow:5px 5px 0 rgba(47,107,63,.4)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#185c38}.go:disabled{background:#d8d2c2;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6dcc3;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e6dcc3;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e6dcc3;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e6dcc3;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8d2c2;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6dcc3}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;opacity:.6;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M303.06 · Review game</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Solve Problems</h1>
+ <p>Your team is at the gate of a hedge maze. Each question is a turn: the right call <b>reaches the next checkpoint</b>; the wrong one runs into a dead end. Eight checkpoints to the fountain at the centre. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Enter the maze</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Start again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,round,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const INK='#1e2b22',COLS=['#2a63b8','#7a3fb0'];
+const sections=[
+ {name:'Logical analysis',k:4,questions:[
+  ['The first step in logical analysis is…',['Confirming the task','Implementing the solution','Comparing alternatives'],'Logical analysis starts by confirming the task.',0,'l1'],
+  ['The third step in logical analysis is…',['Determining the critical factor','Evaluating','Developing alternatives'],'Step 3 is determining the critical factor.',0,'l2'],
+  ['The last step in logical analysis is…',['Evaluating the plan and the implementation','Confirming the task','Selecting an option'],'The last step is evaluating the plan and the implementation.',0,'l3'],
+  ['How many steps does logical analysis have?',['Eight','Five','Three'],'Logical analysis has eight steps.',0,'l4']]},
+ {name:'IRISE',k:5,questions:[
+  ['IRISE was developed for…',['Adolescents','Pilots','Teachers'],'The IRISE method was developed for adolescents.',0,'i1'],
+  ['IRISE is much like…',['Logical analysis','TEACH only','Trial and error'],'IRISE is much like logical analysis but has fewer steps.',0,'i2'],
+  ['Your team solves the wrong problem. Which IRISE step was skipped?',['Identifying the (real) problem','Evaluating the decision','Selecting an option'],'If the problem isn’t clearly identified, you may solve one that isn’t the real problem.',0,'i3'],
+  ['Thinking about what each option might lead to, before acting, is…',['Identifying the consequences','Researching the options','Hit it'],'Knowing the consequences first helps eliminate options with undesirable consequences.',0,'i4'],
+  ['“What lessons were learned?” belongs to…',['Evaluating the decision','Identifying the problem','Researching the options'],'Evaluation questions include: what lessons were learned?',0,'i5']]},
+ {name:'TEACH',k:5,questions:[
+  ['TEACH was developed for…',['A team approach','Working alone','Adolescents only'],'The TEACH method was developed for a team approach.',0,'t1'],
+  ['Finding out what others did in a similar situation is…',['Exposure','Time','Hit it'],'Exposure uncovers what others have done, which increases the options.',0,'t2'],
+  ['Your team studies the problem from different points of view. That’s…',['Assistance','Creativity','Time'],'Assistance: the team studies all the information from different perspectives.',0,'t3'],
+  ['Brainstorming options and their consequences as a team is…',['Creativity','Exposure','Assistance'],'Creativity: the team brainstorms options and their consequences.',0,'t4'],
+  ['“Hit it” means…',['Implementing the best option, then evaluating','Starting over','Picking at random'],'Hit it: implement the best option, then evaluate it.',0,'t5']]}
+];
+sections[1].task=()=>({q:'Put the IRISE steps in order.',order:['Identify the problem','Research all the options','Identify the consequences','Select the most appropriate option','Evaluate the decision'],why:'I-R-I-S-E.'});
+sections[2].task=()=>({q:'Put the TEACH steps in order.',order:['Time','Exposure','Assistance','Creativity','Hit it'],why:'T-E-A-C-H.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each method to who or what it was developed for.',pairs:[['IRISE','Adolescents'],['TEACH','A team approach'],['Logical analysis','Eight steps, taught in Level Two']],why:'Three problem-solving methods.'})}];
+sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['IRISE has five steps',true],['TEACH is meant for one person alone',false],['Exposure means learning what others have done',true],['You can choose any method for the scenario',true],['Logical analysis has five steps',false],['IRISE starts with identifying the problem',true],['TEACH ends with Time',false]],secs:25,why:'Problem-solving methods.'})}];
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+/* one small maze per team */const C=9,MID=4;const D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+function maze(seed){let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const E=[...Array(C*C)].map(()=>[1,1,1,1]),vis=new Set([MID*C+MID]),st=[[MID,MID]];
+ while(st.length){const [x,y]=st[st.length-1];const nb=D.filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<C&&ny<C&&!vis.has(ny*C+nx)});if(!nb.length){st.pop();continue}const [dx,dy,a,b]=nb[floor(rnd()*nb.length)];E[y*C+x][a]=0;E[(y+dy)*C+x+dx][b]=0;vis.add((y+dy)*C+x+dx);st.push([x+dx,y+dy])}
+ const par=new Map([[MID*C+MID,null]]),q=[[MID,MID]];while(q.length){const [x,y]=q.shift();D.forEach(([dx,dy,a])=>{if(E[y*C+x][a])return;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=C||ny>=C)return;const k=ny*C+nx;if(par.has(k))return;par.set(k,[x,y]);q.push([nx,ny])})}
+ const p=[[0,C-1]];let c=[0,C-1];while(par.get(c[1]*C+c[0])){c=par.get(c[1]*C+c[0]);p.push(c)}E[(C-1)*C][3]=0;const at=[...Array(N)].map((_,j)=>round((j+1)/N*(p.length-1)));return {E,p,at}}
+const MZ=[maze(11),maze(29)];
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>n<STEP?'a little':min(N,max(0,floor(n/STEP)))+' of '+N+' checkpoints',scoreName:'Maze',teamNames:['Team Blue','Team Violet'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f3eee2';g.fillRect(0,0,w,h);
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,cw=aw/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.6));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=COLS[i],M=MZ[i];
+   const x0=ax+cw*i+6,y0=ay+6,W=cw-12,H=ah-12;const fs=max(12,min(17,W*.045)),top=fs*2.2,S=min(W-16,H-top-12),mx=x0+(W-S)/2,my=y0+top+(H-top-S)/2,cs=S/C;
+   g.fillStyle='#e6dcc3';g.fillRect(mx,my,S,S);const hw=cs*.24;
+   const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.4,shake=bad?sin(age*40)*cs*.06*(1-age/1.4):0;
+   g.fillStyle='#2f6b3f';for(let y=0;y<C;y++)for(let x=0;x<C;x++){const c=M.E[y*C+x],X0=mx+x*cs+shake,Y0=my+y*cs;if(c[0])g.fillRect(X0-hw/2,Y0-hw/2,cs+hw,hw);if(c[3])g.fillRect(X0-hw/2,Y0-hw/2,hw,cs+hw);if(x===C-1&&c[1])g.fillRect(X0+cs-hw/2,Y0-hw/2,hw,cs+hw);if(y===C-1&&c[2])g.fillRect(X0-hw/2,Y0+cs-hw/2,cs+hw,hw)}
+   const fxc=mx+(MID+.5)*cs,fyc=my+(MID+.5)*cs;g.fillStyle='#6fb2d6';g.beginPath();g.arc(fxc,fyc,cs*.36,0,TAU);g.fill();for(let r=0;r<2;r++){const p=((T*.5+r/2)%1);g.strokeStyle=`rgba(255,255,255,${.7*(1-p)})`;g.lineWidth=1.2;g.beginPath();g.arc(fxc,fyc,cs*(.06+p*.3),0,TAU);g.stroke()}
+   const L=M.p.length-1,idx=P<=0?0:P>=N?L:mix(P<1?0:M.at[floor(P)-1],M.at[min(N-1,floor(P))],P-floor(P)),pt=v=>{const a=M.p[clamp(floor(v),0,L)],b=M.p[clamp(floor(v)+1,0,L)],q=v-floor(v);return [mx+(mix(a[0],b[0],q)+.5)*cs,my+(mix(a[1],b[1],q)+.5)*cs]};
+   g.strokeStyle=col;g.lineWidth=max(2,cs*.12);g.lineCap='round';g.lineJoin='round';g.setLineDash([cs*.22,cs*.16]);g.lineDashOffset=-T*cs*.8;g.beginPath();for(let v=0;v<=idx;v+=.25){const [x,y]=pt(min(v,idx));v?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);g.lineCap='butt';
+   M.at.forEach((a,j)=>{if(a>idx+.01)return;const [x,y]=pt(a),sz=cs*.42;g.fillStyle=col;g.fillRect(x-sz/2,y-sz/2,sz,sz);g.fillStyle='#fff';g.font=`700 ${sz*.7}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(j+1),x,y+sz*.04)});
+   let [wx,wy]=pt(idx);if(bad){/* bump into a dead end and back */const nb=M.p[min(L,floor(idx)+1)]||M.p[L],dx=(nb[0]-M.p[floor(idx)][0]),dy=(nb[1]-M.p[floor(idx)][1]);const k=sin(clamp(age/1.4)*PI)*cs*.35;wx-=dy*k;wy+=dx*k}
+   g.fillStyle='#fff';g.beginPath();g.arc(wx,wy,cs*.22,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.arc(wx,wy,cs*.15,0,TAU);g.fill();
+   if(bad){g.fillStyle=`rgba(192,57,43,${1-age/1.4})`;g.font=`800 ${cs*.5}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillText('DEAD END',wx,wy-cs*.5)}
+   g.strokeStyle=act?col:'rgba(30,43,34,.3)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';g.fillStyle=act?col:INK;g.fillText((n===2?t.name:'Your route').toUpperCase()+(act?'  ·  YOUR CALL':''),x0+10,y0+top/2);
+   g.textAlign='right';g.fillStyle=INK;g.fillText(min(N,floor(tgt+.001))+' / '+N,x0+W-10,y0+top/2);
+   if(floor(tgt)>=N){g.font=`800 ${fs*1.4}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=col;g.fillText('SOLVED!',x0+W/2,y0+top/2)}});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

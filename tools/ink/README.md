@@ -10,6 +10,10 @@ mkdir -p /tmp/wl /tmp/gk && cp tools/ink/wl/* /tmp/wl/ && cp tools/ink/gk/* /tmp
 
 The scripts expect to run from the repository root and read their files from `/tmp/wl` and `/tmp/gk`.
 
+## Keep the old version first
+
+Before you change a lesson, run `python3 tools/ink/archive.py <ID>`. Old versions live in `archive/` and are listed at `archive/index.html`.
+
 ## Drawing
 
 - `kit_ink.js`, `kit_helpers.js`: the ink drawing helpers (`cad()` inked cadets, `O`, `L`, `P`, `BX`, `RR`, `txt`, `pill`, `bubble`).
