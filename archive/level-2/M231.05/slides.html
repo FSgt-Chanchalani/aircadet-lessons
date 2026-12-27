@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.05 Describe Aircraft Control Surfaces</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M231.05, describe aircraft control surfaces. A day flying a yellow crop-dusting plane over the prairies: the empennage at the hangar, stabilizers against the gusts, the rudder and pedals over the patchwork fields, the elevator climbing over a grain elevator, a circle of cadets acting as control surfaces, ailerons banking over canola, flaps for a short landing on a grass strip, trim tabs on a long crosswind leg, a dynamically balanced rudder and colouring the drawing.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm prairie crop-duster pilot who has flown the same fields for years: plain, patient, a little proud of the plane.
+   IDEA: one day flying a yellow crop-dusting plane over the prairies. Every slide is a new stop of that day: the tail in the hangar at dawn, gusts over the fields for the stabilizers, a view from above for the rudder, the pedals in the cockpit, a climb over a grain elevator for the elevator, a circle of cadets on the grass strip, the wing from above over canola, banking for the ailerons, a short landing with flaps, a long crosswind leg for trim tabs, a balanced rudder and colouring the drawing.
+   PICTURE: side, top and rear views of one yellow plane whose control surfaces light up in their own colours (rudder red, elevator blue, ailerons green, flaps purple, trim tab orange, stabilizers teal), patchwork fields, grain elevators, barns, windmills and big skies.
+   COLOUR and TYPE: wheat gold, canola yellow, prairie sky blue, barn red, navy ink. Barlow Condensed for labels, Barlow for sentences.
+   LAYOUT: words left on a soft wash of the sky, the plane and its world right; on a phone the words sit under the picture. Full text for every slide is in the presenter notes. */
+:root{--bg:#eef4e4;--ink:#22301f;--inkdk:#ffffff;--acc:#b8321e;--accdk:#ffd34d;--lab:#7a5a14;--labdk:#ffd9a0}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:9vh;bottom:12vh;width:min(36vw,580px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(32px,min(3.6vw,6.4vh),58px)}
+.col p{margin:.25em 0;font-size:clamp(17px,min(1.95vw,3.4vh),30px);text-wrap:pretty}
+.col p.s{font-size:clamp(14px,min(1.3vw,2.3vh),19px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(16px,min(1.75vw,3vh),26px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(20px,min(2.1vw,3.7vh),33px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(15px,min(1.55vw,2.7vh),23px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(34px,min(4.4vw,7.4vh),74px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(14px,3.8vw,18px);gap:6px}.col p{font-size:clamp(15px,4.2vw,20px)}h2{font-size:clamp(26px,7vw,36px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M231.05 · 60 min</p><h1 class="lt">Describe Aircraft Control Surfaces</h1><p class="big">A day of flying over the <b>prairies</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe Aircraft Control Surfaces.</p><p>Quick review: the four forces are weight, drag, thrust and lift. An aircraft moves around its axes in yaw, pitch and roll.</p><p>By the end of this lesson you will be able to identify and describe where the control surfaces are, how they work, how the pilot moves them and what they are for.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>How a pilot steers</h2><p class="big">Control surfaces move the aircraft on its <b>three axes</b></p></div><aside class="say" hidden><p>Learning about aircraft control surfaces helps you understand the principles of flight that come next.</p></aside></section>
+
+<section class="slide" data-id="tail" data-steps="3"><div class="col"><p class="k">The tail · 4 min</p><h2>The empennage</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Two stabilizers</strong>Fin and tailplane</li>
+<li class="big" data-s="2"><b>Rudder</b> on the fin: yaw</li>
+<li class="big" data-s="3"><b>Elevator</b> on the tailplane: pitch</li></ul></div><aside class="say" hidden><p>Use a model of a light aircraft to show the tail. The empennage is very often called the tail section. Its most obvious parts are the vertical and horizontal stabilizers. The vertical stabilizer is also called the fin. The horizontal stabilizer is also called the tailplane.</p><p>The rudder is hinged to the back of the vertical stabilizer, or fin. It is used to steer (yaw) the aircraft around the vertical axis. Show Figure A-1.</p><p>The elevator is hinged to the back of the horizontal stabilizer, or tailplane. It is used to climb or descend by changing pitch around the lateral axis.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Two stabilizers?</span><div class="ans" data-s="1"><span><b>Fin</b> and <b>tailplane</b></span></div></li>
+<li><span class="q">Two moving surfaces?</span><div class="ans" data-s="2"><span><b>Rudder</b> and <b>elevator</b></span></div></li>
+<li><span class="q">What do they do?</span><div class="ans" data-s="3"><span>Rudder: <b>yaw</b>. Elevator: <b>pitch</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What two stabilizers are found on the empennage? The vertical stabilizer, or fin, and the horizontal stabilizer, or tailplane.</p><p>Q2. Which two moveable control surfaces are in the empennage? The rudder and the elevator.</p><p>Q3. What axial movements do they produce? The rudder changes yaw around the vertical axis and the elevator changes pitch around the lateral axis.</p></aside></section>
+
+<section class="slide" data-id="stab" data-steps="2"><div class="col"><p class="k">Stabilizers · 4 min</p><h2>Steady in the wind</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Fin</b>: stops unwanted yaw</li>
+<li class="big" data-s="2"><b>Tailplane</b>: stops unwanted pitch and roll</li></ul></div><aside class="say" hidden><p>Use the model to show the vertical and horizontal stabilizers. The stabilizers reduce unwanted pitch and yaw. Air moving past their flat surfaces resists a change of direction, as Newton's second law predicts: a force must be applied to change the motion of the air. The passing wind holds the control surfaces straight.</p><p>The vertical stabilizer, or fin, gives directional stability. Air moving past the fin resists any unwanted yaw around the vertical axis.</p><p>The horizontal stabilizer, or tailplane, gives longitudinal stability. Air moving past the tailplane resists unwanted roll around the longitudinal axis and unwanted pitch around the lateral axis.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">The fin reduces?</span><div class="ans" data-s="1"><span>Unwanted <b>yaw</b></span></div></li>
+<li><span class="q">The tailplane reduces?</span><div class="ans" data-s="2"><span>Unwanted <b>pitch</b> and <b>roll</b></span></div></li>
+<li><span class="q">How?</span><div class="ans" data-s="3"><span>Passing air <b>resists</b> a change</span></div></li></ol></div><aside class="say" hidden><p>Q1. What axial movement does the vertical stabilizer, or fin, reduce? Unwanted yaw.</p><p>Q2. What axial movement does the horizontal stabilizer, or tailplane, reduce? Unwanted roll and unwanted pitch.</p><p>Q3. How do stabilizers reduce unwanted axial movements? Air moving past the flat stabilizer surfaces tends to resist any change of motion.</p></aside></section>
+
+<section class="slide" data-id="rudder" data-steps="2"><div class="col"><p class="k">Rudder · 5 min</p><h2>The rudder makes yaw</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Rudder <b>right</b>: tail left, nose right</li>
+<li class="big" data-s="2">Rudder <b>left</b>: tail right, nose left</li></ul></div><aside class="say" hidden><p>The rudder is at the very back of the aircraft, hinged to the trailing edge of the vertical stabilizer, or fin. It turns left and right to give the pilot directional control. It rotates the aircraft about its vertical (yaw) axis by pushing the tail left or right. The rudder used by itself makes the aircraft yaw.</p><p>Rudder turned to the right: the moving air pushes the tail to the left, and the aircraft yaws to the right.</p><p>Rudder turned to the left: the moving air pushes the tail to the right, and the aircraft yaws to the left.</p></aside></section>
+<section class="slide" data-id="pedals" data-steps="2"><div class="col"><p class="k">Rudder</p><h2>Rudder pedals</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Push <b>left</b> pedal: nose left</li>
+<li class="big" data-s="2">Push <b>right</b> pedal: nose right</li></ul></div><aside class="say" hidden><p>Show Figure B-1. The rudder is worked by the rudder bar or pedals in the cockpit. The pedals work together. When they are level, the rudder is straight. Pressing the right pedal moves the left pedal up, and the other way round.</p><p>Pressure on the left pedal moves the rudder to the left into the airflow. Pressure rises on the left side and forces the tail to the right, so the nose moves to the left.</p><p>Pressure on the right pedal moves the rudder to the right. The tail moves left and the aircraft yaws to the right.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Where is the rudder?</span><div class="ans" data-s="1"><span>Back of the <b>fin</b></span></div></li>
+<li><span class="q">What is it for?</span><div class="ans" data-s="2"><span>Controlled <b>yaw</b></span></div></li>
+<li><span class="q">What moves it?</span><div class="ans" data-s="3"><span>The <b>pedals</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Where is the rudder? Hinged to the trailing edge of the vertical stabilizer, or fin.</p><p>Q2. What is the rudder used for? To produce controlled yaw by rotating the aircraft about its vertical (yaw) axis.</p><p>Q3. What controls the rudder? A set of pedals in the cockpit.</p></aside></section>
+
+<section class="slide" data-id="elev" data-steps="2"><div class="col"><p class="k">Elevator · 5 min</p><h2>The elevator makes pitch</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Pull</b> back: elevator up, climb</li>
+<li class="big" data-s="2"><b>Push</b> forward: elevator down, descend</li></ul></div><aside class="say" hidden><p>Both sides of the tailplane have a moveable elevator on the trailing edge. It rotates the aircraft about its lateral (pitch) axis by pushing the tail up or down. The pilot works it by pushing or pulling the control column. Show Figure C-1.</p><p>Pulling the control column back raises the elevator into the wind passing over the tailplane. The tail is pushed down, the nose rises and the aircraft climbs.</p><p>Pushing the control column forward lowers the elevator into the wind passing under the tailplane. The tail is pushed up, the nose drops and the aircraft descends.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Where is the elevator?</span><div class="ans" data-s="1"><span>Back of the <b>tailplane</b></span></div></li>
+<li><span class="q">It controls?</span><div class="ans" data-s="2"><span><b>Pitch</b>, lateral axis</span></div></li>
+<li><span class="q">How does the pilot use it?</span><div class="ans" data-s="3"><span><b>Push</b> to descend, <b>pull</b> to climb</span></div></li></ol></div><aside class="say" hidden><p>Q1. Where is the elevator? On the trailing edge of the horizontal stabilizer.</p><p>Q2. What axial movement does the elevator control? Pitch around the aircraft's lateral axis.</p><p>Q3. How does the pilot operate the elevator? Push the control column to descend, pull back to climb.</p></aside></section>
+
+<section class="slide" data-id="act" data-steps="2"><div class="col"><p class="k">Activity · 5 min</p><h2>Be the control surfaces</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Rudders</b>: left arm. <b>Elevators</b>: right arm</li>
+<li class="big" data-s="2">Then <b>both</b> arms at once</li></ul></div><aside class="say" hidden><p>Review which cockpit control moves which tail surface. Form the cadets into a circle. One cadet is the pilot, seated where everyone can see. The pilot pretends to move the pedals or the control column, only one at a time.</p><p>Divide the rest into rudders and elevators. They copy the correct control surface: right arm for the elevator (up and down), left arm for the rudder (left and right).</p><p>After a minute of imaginary flight, have everyone do both elevator and rudder movements with both hands at once. Taking part confirms this teaching point.</p></aside></section>
+
+<section class="slide" data-id="wing" data-steps="2"><div class="col"><p class="k">Wing surfaces · 5 min</p><h2>Ailerons and flaps</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Ailerons</strong>Near the tips: roll</li>
+<li class="big" data-s="2"><strong>Flaps</strong>Near the fuselage: lift and slow down</li></ul></div><aside class="say" hidden><p>Show Figure A-1. Ailerons control roll. They are near the ends of the wings, on the trailing edge. They work at the same time but in opposite directions. The down-going aileron increases its wing's lift; the up-going aileron decreases it. The aircraft keeps rolling until the ailerons are returned. To recover, apply the ailerons the opposite way until level, then neutralize them. Show Figure D-1.</p><p>Flaps are nearer the fuselage on the trailing edge. Both work together with one control. Lowered into the air under the wing, they create lift and slow the aircraft with form drag and induced drag. Fully lowered, the drag is more than the lift. Flaps allow shorter landings.</p></aside></section>
+<section class="slide" data-id="chk5" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Always move opposite?</span><div class="ans" data-s="1"><span>Left and right <b>ailerons</b></span></div></li>
+<li><span class="q">Ailerons control?</span><div class="ans" data-s="2"><span><b>Roll</b>, longitudinal axis</span></div></li>
+<li><span class="q">Flaps help landings how?</span><div class="ans" data-s="3"><span>They slow it: <b>shorter</b> landings</span></div></li></ol></div><aside class="say" hidden><p>Q1. Which two wing control surfaces always move in opposite directions? The left aileron and the right aileron.</p><p>Q2. What axial movement do ailerons control? Roll around the longitudinal axis.</p><p>Q3. How do flaps help with landings? Flaps slow the aircraft, allowing shorter landings.</p></aside></section>
+
+<section class="slide" data-id="ail" data-steps="3"><div class="col"><p class="k">Ailerons · 5 min</p><h2>Ailerons make roll</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Stick <b>right</b>: roll right</li>
+<li class="big" data-s="2">Stick <b>centre</b>: stay banked</li>
+<li class="big" data-s="3">Opposite way: back to <b>level</b></li></ul></div><aside class="say" hidden><p>Ailerons lift one wing and lower the other at the same time, worked by one cockpit control: the control column moved side to side. Control column to the right: the left aileron goes down and the right aileron goes up, so the aircraft rolls right into a bank. To the left: the left aileron goes up, the right one down, and it rolls left.</p><p>To stop the roll and stay banked, return the control column to centre; the ailerons retract.</p><p>To recover to level, move the ailerons the opposite way, then return them for level flight.</p></aside></section>
+<section class="slide" data-id="chk6" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">How do ailerons roll it?</span><div class="ans" data-s="1"><span>One <b>up</b>, one <b>down</b></span></div></li>
+<li><span class="q">How does the pilot work them?</span><div class="ans" data-s="2"><span>Control column <b>side to side</b></span></div></li>
+<li><span class="q">Stay in the bank?</span><div class="ans" data-s="3"><span>Column back to <b>centre</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. How do ailerons produce roll around the longitudinal axis? As one aileron is raised the other is lowered, so they push up on one wing and down on the other at the same time.</p><p>Q2. How does the pilot control the ailerons? Control column left to roll left, right to roll right.</p><p>Q3. How does the pilot stop the roll and stay banked? Return the control column to centre.</p></aside></section>
+
+<section class="slide" data-id="flaps" data-steps="2"><div class="col"><p class="k">Flaps · 3 min</p><h2>Flaps for a short landing</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Both down: <b>lift</b> and <b>drag</b></li>
+<li class="big" data-s="2"><b>Shorter</b>, safer landings</li></ul></div><aside class="say" hidden><p>Show Figure A-1. Flaps are on the trailing edge, like ailerons, but nearer the fuselage. They make lift at the cost of airspeed. Both flaps work together: raised together and lowered together. Lowered into the air under the wing, they slow the air and the air pushes them up: lift, while form drag and induced drag slow the aircraft. Fully lowered, the drag is more than the lift.</p><p>Flaps allow shorter and safer landings.</p></aside></section>
+<section class="slide" data-id="chk7" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Where are the flaps?</span><div class="ans" data-s="1"><span>Trailing edge, near the <b>fuselage</b></span></div></li>
+<li><span class="q">What are they for?</span><div class="ans" data-s="2"><span><b>Slow</b> down and make <b>lift</b></span></div></li>
+<li><span class="q">Effect on landing?</span><div class="ans" data-s="3"><span><b>Shorter</b> and safer</span></div></li></ol></div><aside class="say" hidden><p>Q1. Where are an aircraft's flaps? On the trailing edge of the wings, close to the fuselage.</p><p>Q2. What are flaps used for? To slow the aircraft and generate lift at the same time.</p><p>Q3. How do flaps affect landing performance? By slowing the aircraft, flaps allow shorter and safer landings.</p></aside></section>
+
+<section class="slide" data-id="trim" data-steps="2"><div class="col"><p class="k">Trim tabs · 5 min</p><h2>Trim tabs</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">A <b>small</b> surface on a control surface</li>
+<li class="big" data-s="2">The <b>wind</b> holds it there</li></ul></div><aside class="say" hidden><p>Holding control surfaces in position is hard work. With a course set in a crosswind, they often stay in a working position for a long time. Trim tabs hold control surfaces in position without constant pressure from the pilot. A trim tab is a small, adjustable control surface on the trailing edge of a control surface: a control surface hinged onto a larger one.</p><p>The wind pushing on the extended trim tab gives the force to hold the main control surface in position. Trim tabs are often on the trailing edge of the rudder, the elevators and the ailerons.</p></aside></section>
+<section class="slide" data-id="chk8" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">What are trim tabs for?</span><div class="ans" data-s="1"><span><b>Hold</b> a surface without pressure</span></div></li>
+<li><span class="q">Where are they?</span><div class="ans" data-s="2"><span><b>Trailing edge</b> of control surfaces</span></div></li>
+<li><span class="q">How do they work?</span><div class="ans" data-s="3"><span>Air <b>pushes</b> on the tab</span></div></li></ol></div><aside class="say" hidden><p>Q1. What are trim tabs for? To hold control surfaces in position without constant control pressure from the pilot.</p><p>Q2. Where are trim tabs? Often on the trailing edge of control surfaces.</p><p>Q3. How does a trim tab work? Air pushes on the extended tab and gives the force to hold the control surface in position.</p></aside></section>
+
+<section class="slide" data-id="bal" data-steps="2"><div class="col"><p class="k">Balance · 4 min</p><h2>Dynamically balanced</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Part sits <b>in front</b> of the hinge</li>
+<li class="big" data-s="2">Wind helps: controls feel <b>lighter</b></li></ul></div><aside class="say" hidden><p>Dynamically balanced control surfaces make the pilot's work easier. They use air pressure to help move the controls: part of the control surface is in front of its own hinge to catch the passing air.</p><p>This takes load off the pilot's controls. The wind itself helps push the surface into the position the pilot has chosen, so the controls feel lighter.</p></aside></section>
+<section class="slide" data-id="chk9" data-steps="3"><div class="col"><p class="k">Check</p><ol class="qc">
+<li><span class="q">Why balance them?</span><div class="ans" data-s="1"><span><b>Easier</b> to work</span></div></li>
+<li><span class="q">What helps the pilot?</span><div class="ans" data-s="2"><span>The force of the <b>wind</b></span></div></li>
+<li><span class="q">How?</span><div class="ans" data-s="3"><span>A part <b>ahead of the hinge</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Why are control surfaces dynamically balanced? To make them easier to operate.</p><p>Q2. What do dynamically balanced controls use to help the pilot? The force of the wind.</p><p>Q3. How does dynamic balance get the wind to help? Part of the control surface projects into the wind in front of its own hinge to catch the passing air.</p></aside></section>
+
+<section class="slide" data-id="colour"><div class="col"><p class="k">Activity · 5 min</p><h2 data-needs="drawing">Colour and label</h2><h2 data-alt="drawing">Draw and label</h2><p class="big">Every <b>control surface</b>, in colour</p></div><aside class="say" hidden><p>Give each cadet a copy of the aircraft drawing (Annex E) and coloured pencils. Each cadet colours the control surfaces and labels them. Supervise and answer questions so the colouring and labelling are accurate. Taking part confirms this teaching point.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#2b2a55,#e9a64a,#ffd34d" data-fx="feathers" data-qs="sign"><ul class="fin-sum"><li><b>Rudder</b>: yaw. <b>Elevator</b>: pitch. <b>Ailerons</b>: roll.</li><li><b>Flaps</b> make lift and slow you for a short landing.</li><li><b>Trim tabs</b> and <b>balance</b> let the wind do the work.</li></ul><p class="fin-close">Control surfaces move an aircraft around its three axes.</p><p class="fin-note">End-of-lesson check: name five moving control surfaces and what each does.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+const {dot,ell,poly,line,box,frame,pill,txt,al,lg,rg,person,mix,clamp,smooth,TAU,PI,GY}=W;const {sin,cos,abs,min,max,floor,atan2,hypot,exp,sign}=Math;const G=W.g;
+const sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+const stp=(i,sp=1.5)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+const pr=(d=1,o=0)=>clamp((W.E-o)/d);
+const Y='#f3c22c',YD='#d6a312',NAV='#203a5c',INK='#22301f',GL='#bfe3f2',RED='#b8321e';
+const SURF={rud:'#d8402a',elev:'#2f6fd0',ail:'#249a48',flap:'#8a4fc0',tab:'#ff7a1a',stab:'#178a8a',horn:'#ff7a1a'};
+const FC=['#d8b44c','#ecd448','#98b552','#c99c3e','#8fa7cf','#b9c75a','#e2c46a'];
+const sc=(o,p)=>o.hl&&o.hl.includes(p)?SURF[(p==='fin'||p==='tp')?'stab':p]:(o.base||YD);
+function arrow(c,x0,y0,x1,y1,w=.8){line(c,w,x0,y0,x1,y1);const a=atan2(y1-y0,x1-x0),h=w*2.6;poly(c,[[x1+cos(a)*h*.8,y1+sin(a)*h*.8],[x1+cos(a+2.4)*h,y1+sin(a+2.4)*h],[x1+cos(a-2.4)*h,y1+sin(a-2.4)*h]])}
+function word(s,x,y,z,c=INK,p=1){al(clamp(p*1.5));txt(s,x,y,z,c);al(1)}
+function tag(s,x,y,bg,p=1,z=2.6){if(p<=0)return;al(clamp(p*1.6));pill(s,x,y,{bg,z});al(1)}
+
+/* ---------- the plane: side view (nose right) ---------- */
+function sideP(x,y,s,o={}){G.save();G.translate(x,y);G.rotate(o.pitch||0);G.scale(s,s);
+ const rud=o.rud||0,wd=3.2*(1-abs(rud)*.5);
+ /* fin and rudder */
+ if(o.horn){poly(sc(o,'fin'),[[-14,-3.5],[-16.6,-11],[-20.3,-11],[-20.6,-3]]);poly(sc(o,'rud'),[[-20.3,-11],[-20.3-wd,-12.8],[-20.3-wd,-3],[-20.6,-3]]);poly(o.hl&&o.hl.includes('horn')?SURF.horn:sc(o,'rud'),[[-20.3,-11],[-17,-11],[-17,-13.6],[-20.3-wd,-13.2],[-20.3-wd,-12.6],[-20.3,-12.6]]);line(NAV,.25,-20.3,-12.6,-20.3,-3)}
+ else{poly(sc(o,'fin'),[[-14,-3.5],[-17,-12],[-20.3,-12.4],[-20.6,-3]]);poly(sc(o,'rud'),[[-20.3,-12.4],[-20.3-wd,-11.8],[-20.3-wd,-3],[-20.6,-3]]);line(NAV,.25,-20.3,-12.4,-20.6,-3)}
+ if(o.tab)box(SURF.tab,-20.3-wd-.9,-7.4,.9,2.6);
+ /* fuselage */
+ poly(Y,[[20,-1],[18.4,-4.2],[8,-6.6],[-2,-6.6],[-14,-3.6],[-22,-3.1],[-22,-1.3],[-12,1.4],[4,3],[16,2.2]]);
+ poly(NAV,[[18.6,-1.6],[-21.6,-2.6],[-21.6,-1.9],[18.6,-.6]]);poly(GL,[[7,-6.1],[0,-6.1],[-1.2,-2.8],[7.6,-2.8]]);line(YD,.25,2.2,-6.1,2.6,-2.8);
+ /* tailplane and elevator */
+ poly(sc(o,'tp'),[[-13.5,-2.9],[-19.6,-3.1],[-19.6,-1.8],[-13.5,-1.7]]);
+ G.save();G.translate(-19.6,-2.45);G.rotate(o.el||0);poly(sc(o,'elev'),[[0,-.62],[-3.9,-.25],[-3.9,.25],[0,.62]]);if(o.etab){G.translate(-3.9,0);G.rotate(-(o.el||0)*2.2-(o.etab||0));box(SURF.tab,-1.3,-.22,1.3,.44)}G.restore();
+ /* wing seen end-on as its airfoil, with the flap */
+ poly(Y,[[8.4,-7.3],[6.6,-8.6],[1,-8.9],[-1.2,-8.4],[-1.2,-6.9],[6.4,-6.8]]);
+ G.save();G.translate(-1.2,-7.65);G.rotate(-(o.flap||0)*.75);poly(sc(o,'flap'),[[0,-.75],[-4,-.2],[-4,.2],[0,.75]]);G.restore();
+ line(NAV,.45,2,-7,4.4,1.8);line(NAV,.6,6,2.6,8,7);dot('#1d1d1d',8,7.4,1.75);dot('#999',8,7.4,.6);line(NAV,.35,-20.4,-1.6,-20.8,-.2);dot('#1d1d1d',-20.8,-.1,.6);
+ poly('#c9ced6',[[19.9,-3],[22.3,-1.1],[19.9,.8]]);
+ if(o.prop===0){line('#333',.7,21,-6.5,21,4.5)}else{al(.28);ell('#444',21.1,-1,.45,5.6);al(1);const a=W.T*(o.idle?8:40);line('#333',.6,21.1,-1+sin(a)*5.6,21.1,-1-sin(a)*5.6)}
+ G.restore()}
+/* ---------- top view (nose right; the pilot's right wing is +y) ---------- */
+function topP(x,y,s,o={}){G.save();G.translate(x,y);G.rotate(o.yaw||0);G.scale(s,s);
+ if(o.shadow){al(.18);G.save();G.translate(3,5);ell('#000',0,0,22,4);box('#000',-2,-26,8,52);G.restore();al(1)}
+ poly(o.body||Y,[[6.4,-25.6],[6.8,-24],[6.8,24],[6.4,25.6],[-2,26],[-2,-26]]);
+ [-1,1].forEach(sg=>{const ya=sg<0?-25.6:15,yf=sg<0?-14:3;box(sc(o,'ail'),-2,ya,2.6,10.6);const d=sg<0?(o.ailL||0):(o.ailR||0);if(d){al(abs(d)*.45);box(d<0?'#fff':'#000',-2,ya,2.6,10.6);al(1)}
+  box(sc(o,'flap'),-2,yf,2.6,11);if(o.flap){al(o.flap*.35);box('#000',-2,yf,2.6,11);al(1)}
+  if(o.atab&&sg>0)box(SURF.tab,-2.9,ya+3,.9,3)});
+ line(YD,.2,0.6,-26,0.6,26);
+ poly(sc(o,'tp'),[[-13.4,-9.6],[-13.4,9.6],[-17.8,9.6],[-17.8,-9.6]]);box(sc(o,'elev'),-20.4,-9.6,2.6,8.7);box(sc(o,'elev'),-20.4,.9,2.6,8.7);if(o.etab)box(SURF.tab,-21.3,4,.9,3);
+ poly(o.body||Y,[[20,0],[17.4,-2.5],[6,-2.9],[-6,-2.2],[-20,-.8],[-21,0],[-20,.8],[-6,2.2],[6,2.9],[17.4,2.5]]);line(NAV,.5,17,0,-20,0);ell(GL,10,0,3.2,1.9);
+ box(sc(o,'fin'),-20.3,-.5,6.6,1);
+ G.save();G.translate(-20.3,0);G.rotate(-(o.rud||0));box(sc(o,'rud'),-3.7,-.5,3.7,1);if(o.rtab){G.translate(-3.7,0);G.rotate((o.rud||0)*2.2);box(SURF.tab,-1.5,-.38,1.5,.76)}G.restore();
+ al(.3);box('#444',20.3,-5.6,.6,11.2);al(1);G.restore()}
+/* ---------- rear view (seen from behind: the pilot's right is screen right) ---------- */
+function rearP(x,y,s,o={}){G.save();G.translate(x,y);G.rotate(o.bank||0);G.scale(s,s);
+ [-1,1].forEach(sg=>{line(NAV,.5,sg*2.6,1,sg*12,-5.4);line(NAV,.7,sg*2,3,sg*6,7.4);dot('#1d1d1d',sg*6,8,1.7)});
+ box(Y,-28,-7.2,56,1.7);
+ [-1,1].forEach(sg=>{const d=sg<0?(o.ailL||0):(o.ailR||0),xa=sg<0?-27:16;box(sc(o,'ail'),xa,-5.7,11,.5);if(d>0)box(sc(o,'ail'),xa,-5.6,11,d*2.6);if(d<0)box(sc(o,'ail'),xa,-7.2+d*2.6,11,-d*2.6);
+  if(o.flap){box(sc(o,'flap'),sg<0?-14:3,-5.6,11,o.flap*2.4)}});
+ ell(Y,0,-.6,3.4,4.3);box(NAV,-3.3,-.9,6.6,.7);ell(YD,0,-1.2,1.3,1.3);
+ const el=o.el||0;box(sc(o,'tp'),-10,-2.3,20,1);if(el>0)box(sc(o,'elev'),-10,-2.3-el*2.2,20,el*2.2);if(el<0)box(sc(o,'elev'),-10,-1.3,20,-el*2.2);
+ poly(sc(o,'fin'),[[-.75,-2.6],[.75,-2.6],[.38,-13.6],[-.38,-13.6]]);const r=o.rud||0;if(abs(r)<.05)box(sc(o,'rud'),-.36,-13.3,.72,10.5);else box(sc(o,'rud'),r>0?0:r*3.4,-13.3,abs(r)*3.4,10.5);
+ G.restore()}
+/* ---------- prairie things ---------- */
+function fields(x0=-150,x1=90,y0=GY,k=0){const ys=[0,1.4,3.2,5.8,9.4,14.4,21.6,32];for(let i=0;i<7;i++){box(FC[(i+k)%FC.length],x0,y0+ys[i],x1-x0,ys[i+1]-ys[i]+.1)}al(.25);for(let i=1;i<7;i++)line('#5a4a20',.12,x0,y0+ys[i],x1,y0+ys[i]);al(1)}
+function aerial(k=0,off=0,dir=0){/* fields seen from above, drifting under the plane */G.save();G.rotate(dir);const P=26;for(let i=-4;i<5;i++)for(let j=-3;j<4;j++){const q=W.R[((i+9)*7+j+9+k*13)%500],x=i*P-((off%P)+P)%P;box(FC[floor(q[0]*FC.length)],x,j*P-6,P+.2,P+.2);al(.16);const rows=q[1]>.5;for(let r=1;r<6;r++)rows?line('#3d3a18',.15,x,j*P-6+r*P/6,x+P,j*P-6+r*P/6):line('#3d3a18',.15,x+r*P/6,j*P-6,x+r*P/6,j*P-6+P);al(1)}
+ for(let i=-4;i<5;i++){const x=i*P-((off%P)+P)%P;box('#c9b48a',x-.4,-90,.8,180)}box('#c9b48a',-120,7,240,.8);G.restore()}
+function gElev(x,s=1,c='#b5452e'){G.save();G.translate(x,GY);G.scale(s,s);box('#8a3424',4,-12,6,12);poly('#5a2a20',[[4,-12],[10,-9],[10,-12]]);box(c,-4,-23,8,23);poly('#7a2e22',[[-4.6,-23],[0,-27.5],[4.6,-23]]);box(c,-1.6,-31,3.2,4);poly('#7a2e22',[[-2.2,-31],[0,-33],[2.2,-31]]);box('#f3ead8',-3.4,-19,6.8,1.6);for(let i=0;i<3;i++)box('#f3ead8',-.6,-15+i*4,1.2,1.6);G.restore()}
+function barn(x,s=1){G.save();G.translate(x,GY);G.scale(s,s);box('#b8352a',-8,-9,16,9);poly('#5a2a24',[[-9,-9],[-7.4,-14],[0,-17.4],[7.4,-14],[9,-9]]);box('#f3ead8',-2.6,-6.4,5.2,6.4);line('#b8352a',.4,-2.6,-6.4,2.6,0);line('#b8352a',.4,2.6,-6.4,-2.6,0);box('#f3ead8',-1,-13.4,2,2);G.restore()}
+function cloud(x,y,r,sp=.6){const xx=((x+W.T*sp+80)%170+170)%170-80;al(.9);dot('#fff',xx,y,r);dot('#fff',xx-r*.9,y+r*.3,r*.7);dot('#fff',xx+r*.95,y+r*.25,r*.75);dot('#fff',xx+r*.2,y+r*.5,r*.8);al(1)}
+function wheat(x0,x1,y=GY+1.5,n=46,c='#c99a2e'){for(let i=0;i<n;i++){const x=mix(x0,x1,(i+W.R[i][0]*.6)/n),h=3+W.R[i][1]*2.4,sw=sin(W.T*1.6+x*.15)*.9;line(c,.3,x,y,x+sw,y-h);ell('#e2b94a',x+sw*1.05,y-h-.7,.45,1.1,sw*.2)}}
+function sock(x,y,dir=1,k=1){line('#555',.5,x,y,x,y-12);for(let i=0;i<5;i++){const t=i/5,dr=(1-k)*t*t*7,wv=sin(W.T*6-i)*.25*k;poly(i%2?'#fff':'#e4512c',[[x+dir*t*8,y-12+dr+wv-.9+t*.3],[x+dir*(t+.2)*8,y-12+dr+wv-.8+t*.4],[x+dir*(t+.2)*8,y-12+dr+wv+.8-t*.4],[x+dir*t*8,y-12+dr+wv+.9-t*.3]])}}
+function windmill(x,s=1){G.save();G.translate(x,GY);G.scale(s,s);line('#6a6a6a',.5,-4,0,-.6,-20);line('#6a6a6a',.5,4,0,.6,-20);for(let i=1;i<5;i++){const y=-i*4.4,w=4-i*.8;line('#6a6a6a',.25,-w,y,w,y)}const a=W.T*2.4;for(let i=0;i<12;i++){const b=a+i*TAU/12;line('#8a8a8a',.7,0,-21,cos(b)*5,-21+sin(b)*5)}dot('#555',0,-21,.8);poly('#8a8a8a',[[0,-21.6],[-7,-22.2],[-7,-19.8],[0,-20.4]]);G.restore()}
+function gust(y,ph=0,c='rgba(255,255,255,.8)'){for(let i=0;i<5;i++){const f=((W.T*.7+ph+i*.2)%1),x=mix(80,-50,f);al(sin(f*PI)*.8);line(c,.4,x,y+i*3.2,x+9,y+i*3.2);al(1)}}
+function hay(x,r=2.6){dot('#c9a24a',x,GY-r,r);G.strokeStyle='#9a7a2a';G.lineWidth=.25;G.beginPath();G.arc(x,GY-r,r*.6,0,TAU);G.stroke();G.beginPath();G.arc(x,GY-r,r*.25,0,TAU);G.stroke()}
+function stickF(x,y,s,sx=0,sy=0,c=NAV){/* control column seen from the seat: sx side, sy forward(+)/back(-) */G.save();G.translate(x,y);G.scale(s,s);box('#3a3f48',-6,0,12,2);const tx=sx*4,ty=-11+sy*1.6,gs=1-sy*.12;line(c,1.1,0,0,tx,ty);box('#1f232b',tx-3.4*gs,ty-1.2*gs,6.8*gs,1.8*gs);box('#1f232b',tx-3.4*gs,ty-3.6*gs,1.2*gs,3.4*gs);box('#1f232b',tx+2.2*gs,ty-3.6*gs,1.2*gs,3.4*gs);G.restore()}
+function pedalsF(x,y,s,p=0){/* rudder pedals seen from the seat: p<0 left pedal pushed */G.save();G.translate(x,y);G.scale(s,s);box('#3a3f48',-12,1.5,24,1.4);const L=[-6.5,p*3,1+p*.14],R=[6.5,-p*3,1-p*.14];line('#6b7380',.8,L[0],L[1],R[0],R[1]);dot('#6b7380',0,0,1);[L,R].forEach(([px,py,k])=>{box('#222831',px-2.6*k,py-4*k,5.2*k,6.4*k);for(let i=0;i<3;i++)box('#59616e',px-2*k,py-3*k+i*1.9*k,4*k,.6*k)});G.restore()}
+function cadetF(x,y,s,o={}){/* a cadet seen from the front. o.r: rudder arm (their left, screen right) tilts like a fin; o.e: elevator arm (their right, screen left) tilts like a tailplane; null = hanging */G.save();G.translate(x,y);G.scale(s,s);G.lineCap='round';const c=o.c||'#2b4f86';line('#1d2433',1.2,-.8,0,-.9,-4);line('#1d2433',1.2,.8,0,.9,-4);box(c,-1.8,-8.6,3.6,5);
+ if(o.e==null){line(c,1,-1.7,-8,-2.4,-4.6);dot('#e7b893',-2.4,-4.4,.55)}else{const hx=-1.8-4.4*cos(o.e*.6),hy=-7.9-4.4*sin(o.e*.6);line(c,1,-1.8,-7.9,hx,hy);dot('#e7b893',hx,hy,.6)}
+ if(o.r==null){line(c,1,1.7,-8,2.4,-4.6);dot('#e7b893',2.4,-4.4,.55)}else{const ex=4.2,ey=-7.6,hx=ex+sin(o.r*.7)*3.6,hy=ey-cos(o.r*.7)*3.6;line(c,1,1.8,-7.9,ex,ey);line(c,1,ex,ey,hx,hy);dot('#e7b893',hx,hy,.6)}
+ dot('#e7b893',0,-10,1.45);box('#1c2c4a',-1.6,-11.7,3.2,.9);G.lineCap='butt';G.restore()}
+
+const S={
+ title:{m:'dawn',z:1,d(){const E=W.E;W.dot(rg(36,8,26,'rgba(255,214,150,.75)','rgba(255,214,150,0)'),36,8,26);dot('#ffd98a',36,10-sm(E/8)*6,4.5);fields(-150,90,GY,2);
+  /* a quonset hangar */G.save();G.translate(-22,GY);poly('#8e98a6',[[-14,0],[-13,-8],[-8,-14],[0,-16],[8,-14],[13,-8],[14,0]]);poly('#2a2f3a',[[-10,0],[-9.4,-7],[-5.6,-11],[0,-12.4],[5.6,-11],[9.4,-7],[10,0]]);al(.3+.2*sin(W.T*2));dot('#ffd27a',0,-11,1.2);al(1);G.restore();
+  gElev(44,.95);sideP(mix(4,14,sm(E/4)),GY-9.6,1.05,{idle:1});wheat(-40,60,GY+6,50,'#a5822a')}},
+ why:{m:'day',z:1,d(){fields();gElev(-22,.7);gElev(-12,.6,'#9e5a2a');cloud(-10,-30,4,.5);cloud(40,-22,3,.8);
+  const u=W.E%3,ax=floor(W.E/3)%3,k=sin(clamp((u-.4)/2.2)*PI),fd=sm(u*3)*(1-sm((u-2.6)*3)),bob=sin(W.T*.8)*1.5;al(fd);
+  if(ax===0)topP(12,-6+bob,.8,{yaw:k*.45,rud:k*.5,hl:['rud']});if(ax===1)sideP(12,-6+bob,1.05,{pitch:-k*.25,el:k*.5,hl:['elev']});if(ax===2)rearP(12,-6+bob,1.05,{bank:k*.5,ailL:k*.8,ailR:-k*.8,hl:['ail']});al(1);
+  ['YAW','PITCH','ROLL'].forEach((s,i)=>tag(s,-2+i*14,-34,i===ax?[SURF.rud,SURF.elev,SURF.ail][i]:'#5d6b7a',1,2.8))}},
+ tail:{m:'day',z:1,d(){fields(-150,90,GY,4);cloud(-24,-8,3,.4);/* close-up on the tail in flight */const st=W.ST,hl=[];if(st>=1)hl.push('fin','tp');if(st>=2)hl.push('rud');if(st>=3)hl.push('elev');
+  const rud=st===2?sin(W.SE*2.4)*.5:0,el=st===3?sin(W.SE*2.4)*.45:0;sideP(90,20+sin(W.T*.7)*.6,4,{hl,rud,el});
+  /* from the side the rudder swings out of sight: show it from behind too */
+  if(st>=2){al(stp(1));box('rgba(255,255,255,.85)',-34,-37,30,19);rearP(-19,-29.5,.5,{hl:['rud','elev','fin','tp'],rud,el});txt('FROM BEHIND',-19,-20.4,1.8,INK);al(1)}
+  tag('FIN',22,-37,SURF.stab,stp(0));tag('TAILPLANE',48,-2,SURF.stab,stp(0));tag('RUDDER',-12,-12,SURF.rud,stp(1));tag('ELEVATOR',-12,14,SURF.elev,stp(2))}},
+ chk1:{m:'day',z:1,d(){fields(-150,90,GY,1);barn(-26,1.1);hay(36,3);hay(44,2.6);const r=sin(W.T*1.4)*.45,e=sin(W.T*1.1+1)*.4;rearP(10,-2,1.35,{hl:['rud','elev','fin','tp'],rud:r,el:e});
+  ['TWO STABILIZERS?','TWO SURFACES?','WHAT DO THEY DO?'].forEach((s,i)=>tag(s,10,[-34,22,34][i],[SURF.stab,SURF.rud,SURF.elev][i],stp(i)))}},
+ stab:{m:'wind',z:1,d(){fields(-150,90,GY,3);gust(-36,0);gust(-6,.5);/* a weathervane turns into the wind, like the fin */G.save();G.translate(48,GY);line('#555',.5,0,0,0,-22);G.save();G.translate(0,-22);G.scale(cos(sin(W.T*.7)*.4),1);poly('#333',[[-5,-.4],[4,-.4],[4,-1.8],[6.4,0],[4,1.8],[4,.4],[-5,.4]]);poly('#333',[[-5,-.4],[-7,-2],[-6,0],[-7,2],[-5,.4]]);G.restore();G.restore();
+  const st=W.ST,hl=[];if(st>=1)hl.push('fin');if(st>=2)hl.push('tp');
+  /* from above: a gust swings the nose and the fin brings it back */const k1=st>=1?stp(0,.5):0,yaw=sin(W.T*3)*.35*exp(-W.SE*.9*(st===1?1:0))*(st>=1?1:.3);topP(10,-18,.6,{hl,yaw:st>=1?(st===1?yaw:sin(W.T*3)*.03):sin(W.T*2)*.12});
+  const pit=st>=2?sin(W.T*3)*.25*exp(-W.SE*.9):sin(W.T*2.2)*.1;sideP(12,14,.9,{hl,pitch:pit});
+  tag('FIN: NO UNWANTED YAW',10,-38,SURF.stab,stp(0));tag('TAILPLANE: NO UNWANTED PITCH OR ROLL',12,26,SURF.stab,stp(1),2.4)}},
+ chk2:{m:'wind',z:1,d(){fields(-150,90,GY,5);windmill(-24,1.1);gust(-30,.2);const wob=sin(W.T*2.6)*.08;rearP(18,-4,1.15,{hl:['fin','tp'],bank:wob});
+  ['THE FIN?','THE TAILPLANE?','HOW?'].forEach((s,i)=>tag(s,18,[-30,16,26][i],[SURF.stab,SURF.stab,NAV][i],stp(i)))}},
+ rudder:{m:'noon',z:1,d(){const st=W.ST,dir=st===1?1:st>=2?-1:0,p=st>=1?sm(W.SE*.8):0,rud=dir*.55*sm(W.SE*2),yaw=dir*.5*p;
+  aerial(1,W.T*7,0);/* the path behind the plane bends with the yaw */G.save();G.translate(12,4);G.rotate(yaw);al(.7);G.setLineDash([1.2,1.2]);line('#fff',.5,-80,0,-24,0);G.setLineDash([]);al(1);G.restore();
+  topP(12,4,1,{hl:['rud'],rud,yaw,shadow:1});
+  if(st>=1){const c=cos(yaw),s=sin(yaw),P=(x,y)=>[12+x*c-y*s,4+x*s+y*c];const [tx,ty]=P(-24,0),[nx,ny]=P(22,0);const k=stp(st-1,1.2);al(k);arrow('#fff',tx,ty,tx+s*dir*9,ty-c*dir*9,.9);arrow(RED,nx,ny,nx-s*dir*9,ny+c*dir*9,.9);al(1);
+   tag(dir>0?'TAIL LEFT':'TAIL RIGHT',tx-4,ty+(dir>0?-14:14),NAV,k,2.4);tag(dir>0?'NOSE RIGHT':'NOSE LEFT',nx+2,ny+(dir>0?14:-14),RED,k,2.4)}
+  tag(st===0?'FROM ABOVE':st===1?'RUDDER RIGHT':'RUDDER LEFT',12,-36,st===0?NAV:SURF.rud,1,2.8)}},
+ pedals:{m:'noon',z:1,d(){const st=W.ST,ped=st===1?-sm(W.SE*1.5):st>=2?mix(-1,1,sm(W.SE*1.5)):sin(W.T*.8)*.08;
+  /* through the windscreen the horizon slides as the nose yaws */G.save();G.beginPath();G.rect(-30,-34,84,32);G.clip();box('#9fd0ee',-30,-34,84,32);box('#d7b65a',-30,-10,84,8);box('#a9c06a',-30,-7,84,2);G.translate(-ped*24,0);for(let i=-2;i<4;i++){G.save();G.translate(i*30,-38);gElev(0,.5,i%2?'#9e5a2a':'#b5452e');G.restore()}for(let i=0;i<4;i++)cloud(-30+i*28,-28+i%2*4,2.2,0);G.restore();
+  /* cockpit */box('#2a2f38',-36,-40,96,6);box('#2a2f38',-36,-40,6,90);box('#2a2f38',54,-40,6,90);box('#3a3f48',-30,-2,84,9);for(let i=0;i<4;i++){dot('#111',-16+i*12,2.5,3);dot('#ddd',-16+i*12,2.5,2.3);line('#d33',.35,-16+i*12,2.5,-16+i*12+cos(W.T+i)*1.7,2.5+sin(W.T+i)*1.7)}box('#1f232b',-30,7,84,40);
+  pedalsF(8,28,2,ped);tag(st===1?'LEFT PEDAL':st>=2?'RIGHT PEDAL':'PEDALS LEVEL',8,12,st?RED:NAV,1,2.6);
+  /* the rudder from above */box('rgba(255,255,255,.92)',32,12,20,26);G.save();G.beginPath();G.rect(32,12,20,26);G.clip();topP(42,4,.95,{hl:['rud'],rud:ped*.55,yaw:-PI/2});G.restore();txt('RUDDER',42,35.5,1.8,SURF.rud)}},
+ chk3:{m:'noon',z:1,d(){fields(-150,90,GY,6);gElev(-24,.8);/* a grain train rolls past */const off=(W.T*6)%140;for(let i=0;i<7;i++){const x=-60+i*11+off-70;if(x<-34||x>60)continue;box(i?'#7a5a3a':'#2e3a4a',x,GY-5,10,4.2);dot('#111',x+2,GY-.4,.9);dot('#111',x+8,GY-.4,.9)}
+  const r=sin(W.T*1.3)*.5;sideP(16,-10,1,{hl:['rud'],rud:r});['WHERE?','WHAT FOR?','WHAT MOVES IT?'].forEach((s,i)=>tag(s,16,[-34,10,18][i],[SURF.rud,NAV,RED][i],stp(i)))}},
+ elev:{m:'day',z:1,d(){fields(-150,90,GY,0);cloud(30,-34,3.4,.4);gElev(24,1.15);const st=W.ST,t=st>=1?W.SE:0;let y=0,pit=0,el=0,x=-14;
+  if(st===1){el=-.5*sm(t*2);pit=-.32*sm(t*1.2)*(1-sm((t-3.2)*.8));y=-sm(t*.35)*22;x=mix(-14,30,sm(t*.3))}if(st>=2){el=.5*sm(t*2);pit=.28*sm(t*1.2)*(1-sm((t-3.2)*.8));y=-22+sm(t*.35)*28;x=mix(30,10,sm(t*.3))}
+  /* the elevator moves against the airflow: up for a climb, down for a descent */sideP(x,y,.85,{hl:['elev'],el:-el*1.2,pitch:pit});
+  if(st>=1){const k=stp(st-1,1.5),c=cos(pit),s=sin(pit),tx=x+(-21*c+2.5*s)*.85,ty=y+(-21*s-2.5*c)*.85;al(k);arrow(SURF.elev,tx,ty+(st===1?-7:7),tx,ty+(st===1?-1.6:1.6),.8);al(1);tag(st===1?'TAIL DOWN, NOSE UP':'TAIL UP, NOSE DOWN',x,y+(st===1?14:-16),SURF.elev,k,2.4)}
+  /* the control column, from the side */G.save();G.translate(-28,GY+12);box('#3a3f48',-5,0,10,1.4);const a=st===1?-.45*sm(t*2):st>=2?.45*sm(t*2):0;G.rotate(a);line(NAV,1,0,0,0,-10);box('#1f232b',-1.4,-12,2.8,2.6);G.restore();tag(st===1?'PULL':st>=2?'PUSH':'COLUMN',-28,GY+17,st?RED:NAV,1,2.2)}},
+ chk4:{m:'after',z:1,d(){fields(-150,90,GY,2);/* a combine harvests a strip */const cx=mix(-30,52,(W.T*.05)%1);G.save();G.translate(cx,GY);box('#3f8a3a',-6,-7,10,6);box('#2e6a2a',-3,-10,4,3);box('#aee0f0',-2.4,-9.4,2.8,2);dot('#222',-4,-1,2);dot('#222',2,-.6,1.4);box('#d6c24a',4,-4,4,3);const a=W.T*5;for(let i=0;i<4;i++)line('#c9a24a',.3,6,-2.5,6+cos(a+i*1.57)*2,-2.5+sin(a+i*1.57)*2);G.restore();for(let i=0;i<6;i++){const f=(W.T*.8+i/6)%1;al(1-f);dot('#e2c46a',cx-6-f*8,GY-6-f*6,.5+f);al(1)}
+  const e=sin(W.T*1.2)*.4;sideP(14,-12,1,{hl:['elev'],el:e,pitch:-e*.18});['WHERE?','IT CONTROLS?','HOW?'].forEach((s,i)=>tag(s,14,[-34,6,14][i],[SURF.elev,NAV,RED][i],stp(i)))}},
+ act:{m:'noon',z:1,d(){fields(-150,90,GY,1);box('#7fae4a',-80,GY,170,30);/* the circle of cadets: rudders tilt the left arm like a fin, elevators tilt the right arm like a tailplane */const st=W.ST,u=W.E%2.2,ph=floor(W.E/2.2)%4,both=st>=2,k=sm(u*2.5)*(1-sm((u-1.7)*4)),on=st>=1;
+  const CALLS=both?[['LEFT PEDAL + PULL',1,1],['RIGHT PEDAL + PUSH',-1,-1],['LEFT PEDAL + PUSH',1,-1],['RIGHT PEDAL + PULL',-1,1]]:[['LEFT PEDAL',1,0],['PULL BACK',0,1],['RIGHT PEDAL',-1,0],['PUSH FORWARD',0,-1]];const [call,rr,ee]=CALLS[ph];
+  [-30,-19.5,-9,28,38.5,49].forEach((x,i)=>{const isR=i%2===0,c=isR?'#b8402a':'#2f5fb0',r=on&&(isR||both)?rr*k:0,e=on&&(!isR||both)?ee*k:0;cadetF(x,GY-.5,1.45,{c,r:(isR||both)?r:null,e:(!isR||both)?e:null})});
+  /* the pilot in a chair */G.save();G.translate(12,GY);box('#5a4030',-5,-6,10,1.4);box('#5a4030',-5,-15,1.4,9);line('#5a4030',.8,-4,-4.6,-4,0);line('#5a4030',.8,4,-4.6,4,0);G.restore();cadetF(12,GY-4.5,1.5,{c:'#3a3f48'});stickF(16,GY-6,.34,0,on?-ee*k:0);
+  tag('RUDDERS: LEFT ARM',-16,-22,'#b8402a',1,2.4);tag('ELEVATORS: RIGHT ARM',40,-22,'#2f5fb0',1,2.4);tag(on?call:'THE PILOT CALLS',12,-34,on?NAV:'#5d6b7a',1,2.8)}},
+ wing:{m:'after',z:1,d(){aerial(3,W.T*4,0);const st=W.ST,hl=[];if(st>=1)hl.push('ail');if(st>=2)hl.push('flap');const a=st===1?sin(W.SE*2.4)*.8:0,f=st>=2?sm(W.SE)*.8:0;
+  topP(12,4,1.25,{hl,ailL:-a,ailR:a,flap:f,shadow:1});tag('AILERON',4,-34,SURF.ail,stp(0));tag('AILERON',4,40,SURF.ail,stp(0));tag('FLAP',-16,-10,SURF.flap,stp(1));tag('FLAP',-16,18,SURF.flap,stp(1));
+  if(st>=1){al(stp(0));line(SURF.ail,.4,8,-31.5,10,-28);line(SURF.ail,.4,8,37.5,10,35);al(1)}if(st>=2){al(stp(1));line(SURF.flap,.4,-11,-10,8,-8);line(SURF.flap,.4,-11,18,8,16);al(1)}}},
+ chk5:{m:'after',z:1,d(){fields(-150,90,GY,1);for(let i=0;i<8;i++){const q=W.R[i+60],x=-30+q[0]*84+sin(W.T*2+i)*2,y=GY-3-q[1]*5+cos(W.T*3+i)*.8;dot('#3a2a10',x,y,.5);dot('#f2c61e',x+.3,y,.35)}
+  const b=sin(W.T*.9)*.35;rearP(14,-6,1.15,{hl:['ail','flap'],bank:b,ailL:sin(W.T*.9+1.57)*-.6,ailR:sin(W.T*.9+1.57)*.6});['OPPOSITE WAYS?','THEY CONTROL?','FLAPS AND LANDING?'].forEach((s,i)=>tag(s,14,[-34,12,22][i],[SURF.ail,NAV,SURF.flap][i],stp(i)))}},
+ ail:{m:'day',z:1,d(){fields(-150,90,GY,3);cloud(-20,-34,3,.5);cloud(44,-30,2.6,.7);const st=W.ST,t=W.SE;let bank=0,ail=0,sx=0;
+  if(st===1){ail=sm(t*2)*.9;sx=1;bank=.45*sm(t*.6)}if(st===2){ail=.9*(1-sm(t*2));sx=1-sm(t*2);bank=.45}if(st>=3){ail=-.9*(sm(t*2)-sm((t-2.6)*2));sx=-(sm(t*2)-sm((t-2.6)*2));bank=.45*(1-sm(t*.6))}
+  rearP(14,0,1.2,{hl:['ail'],ailL:ail,ailR:-ail,bank});
+  if(st>=1&&abs(ail)>.15){const c=cos(bank),s=sin(bank),P=(x,y)=>[14+(x*c-y*s)*1.2,(x*s+y*c)*1.2];const [lx,ly]=P(-22,-7),[rx,ry]=P(22,-7),u=ail>0?1:-1;const cL=ail>0?SURF.ail:RED,cR=ail>0?RED:SURF.ail;arrow(cL,lx,ly+u*2,lx,ly-u*8,.8);arrow(cR,rx,ry-u*2,rx,ry+u*8,.8);tag(ail>0?'MORE LIFT':'LESS LIFT',lx,max(-36,ly-u*13),cL,1,2.2);tag(ail>0?'LESS LIFT':'MORE LIFT',rx,max(-36,ry+u*13),cR,1,2.2)}
+  stickF(-26,GY+10,.9,sx,0);tag(st===1?'STICK RIGHT':st===2?'STICK CENTRE':st>=3?'STICK LEFT':'STICK',-26,GY+15,st?RED:NAV,1,2.2)}},
+ chk6:{m:'after',z:1,d(){fields(-150,90,GY,6);for(let i=0;i<22;i++){const x=-34+i*4+(i%2)*1.5,y=GY+2+(i%3)*3,sw=sin(W.T+i)*.3;line('#3f6a2a',.4,x,y,x+sw,y-5);dot('#e9a915',x+sw,y-5.6,1.5);dot('#5a3a14',x+sw,y-5.6,.6)}
+  const b=sin(W.T*.8)*.4;rearP(14,-10,1,{hl:['ail'],bank:b,ailL:cos(W.T*.8)*.7,ailR:-cos(W.T*.8)*.7});['HOW DO THEY ROLL IT?','HOW TO WORK THEM?','STAY IN THE BANK?'].forEach((s,i)=>tag(s,14,[-34,6,14][i],[SURF.ail,NAV,RED][i],stp(i)))}},
+ flaps:{m:'eve',z:1,d(){box('#8fbf5a',-80,GY,170,6);box('#d8c48a',-40,GY+.6,96,2.2);for(let i=0;i<6;i++)box('#fff',-34+i*16,GY+1.4,6,.5);for(let i=0;i<5;i++)line('#7a5a3a',.4,-40+i*3,GY,-40+i*3,GY-3);hay(54,3);hay(48,2.4);
+  const st=W.ST,t=W.SE;let x=-14,y=-14,f=0,pit=.05;if(st>=1){f=sm(t*1.2);x=mix(-14,-4,sm(t*.5));y=mix(-14,-8,sm(t*.5))}if(st>=2){f=1;x=mix(-4,26,sm(t*.35));y=mix(-8,GY-7.8,sm(t*.6));pit=mix(.05,-.06,sm(t*.6))}
+  sideP(x,y,.85,{hl:['flap'],flap:f,pitch:pit});if(st===1){const k=stp(0);al(k);arrow(NAV,x+1,y-8,x+1,y-8-f*9,.8);arrow(RED,x-4,y-6,x-4-f*12,y-6,.8);al(1);tag('LIFT',x+1,y-21,NAV,k,2.4);tag('DRAG',x-24,y-6,RED,k,2.4)}
+  if(st>=2){const k=stp(1,.6);al(k);G.setLineDash([1,1]);line('#fff',.4,8,GY+4,50,GY+4);G.setLineDash([]);line(INK,.5,8,GY+5.6,28,GY+5.6);line(INK,.5,8,GY+4.6,8,GY+6.6);line(INK,.5,28,GY+4.6,28,GY+6.6);al(1);tag('SHORT LANDING',18,GY+10,SURF.flap,k,2.4)}}},
+ chk7:{m:'eve',z:1,d(){fields(-150,90,GY,4);/* in the hangar door, flaps down */G.save();G.translate(14,GY);poly('#8e98a6',[[-36,0],[-34,-20],[-22,-34],[0,-38],[22,-34],[34,-20],[36,0]]);poly('#3a3f4a',[[-30,0],[-28,-17],[-18,-28],[0,-31],[18,-28],[28,-17],[30,0]]);al(.3+.15*sin(W.T*1.5));dot('#ffd27a',0,-28,2);al(1);G.restore();
+  sideP(14,GY-8.7,.95,{hl:['flap'],flap:.9,prop:0});['WHERE?','WHAT FOR?','LANDING?'].forEach((s,i)=>tag(s,14,[-14,-6,2][i],[SURF.flap,NAV,RED][i],stp(i)))}},
+ trim:{m:'wind',z:1,d(){aerial(5,W.T*5,0);/* a crosswind blows the plane sideways: it crabs into the wind along the road */for(let i=0;i<6;i++){const f=(W.T*.5+i/6)%1;al(sin(f*PI)*.9);arrow('#fff',-20+i*12,mix(-40,-26,f),-20+i*12,mix(-36,-22,f),.5);al(1)}
+  const st=W.ST;topP(14,-10,.62,{yaw:-.25,rud:-.3,rtab:st>=1?1:0,hl:st>=1?['rud','tab']:['rud'],shadow:1});tag('CROSSWIND',30,-36,NAV,1,2.4);
+  /* close-up of the rudder from above: the small tab pushes it */box('rgba(255,255,255,.92)',-30,8,52,30);G.save();G.translate(4,22);poly(SURF.stab,[[-26,0],[-20,-2.4],[-6,-1.6],[-6,1.6],[-20,2.4]]);G.save();G.translate(-6,0);G.rotate(-.35);poly(SURF.rud,[[0,-1.6],[12,-.6],[12,.6],[0,1.6]]);
+  if(st>=1){G.translate(12,0);const a=.9*stp(0);G.rotate(a);box(SURF.tab,0,-.5,4,1);G.restore();const k=stp(0);for(let i=0;i<3;i++){const f=(W.T*.8+i/3)%1;al(k*sin(f*PI));arrow('#5a6b7a',mix(-20,8,f),-6+i*.4,mix(-18,10,f),-6+i*.4,.4);al(1)}tag('TRIM TAB',12,-8,SURF.tab,k,2.2)}else G.restore();G.restore();
+  /* the pilot's effort */const eff=st>=2?1-sm(W.SE*.7)*.9:1;box('#e6e2d6',30,10,6,26);box(eff>.5?RED:SURF.ail,30,10+26*(1-eff),6,26*eff);txt('PILOT',33,7,1.9,INK);txt(st>=2?'HANDS FREE':'HOLDING',33,39.5,1.9,INK)}},
+ chk8:{m:'wind',z:1,d(){fields(-150,90,GY,3);/* a prairie town: water tower and church */G.save();G.translate(-22,GY);for(let i=0;i<4;i++)line('#7a8a9a',.5,-4+i*2.6,0,-3+i*2,-16);ell('#9fb3c4',0,-19,7,4);box('#9fb3c4',-7,-19,14,3);G.restore();box('#e9e2cf',40,GY-8,7,8);poly('#7a3a2a',[[39.4,GY-8],[43.5,GY-12],[47.6,GY-8]]);box('#e9e2cf',42.6,GY-16,1.8,5);
+  sideP(14,-10,1.05,{hl:['tab','rud','elev'],tab:1,etab:.4,el:.1,rud:.2});['WHAT FOR?','WHERE?','HOW?'].forEach((s,i)=>tag(s,14,[-34,6,14][i],[SURF.tab,NAV,RED][i],stp(i)))}},
+ bal:{m:'day',z:1,d(){fields(-150,90,GY,0);const st=W.ST,a=st>=2?sin(W.SE*1.6)*.45:sin(W.T*.9)*.12;
+  /* the fin from the side with a horn-balanced rudder */sideP(58,GY-1,2.7,{horn:1,hl:st>=1?['horn','rud','fin']:['rud','fin'],rud:a*.5});
+  /* the same rudder from above, cut through: the part in front of the hinge catches the air */box('rgba(255,255,255,.92)',2,-36,54,24);G.save();G.translate(26,-23);poly(SURF.stab,[[-22,0],[-16,-3],[-2,-2.2],[-2,2.2],[-16,3]]);
+  for(let i=0;i<4;i++){const f=(W.T*.7+i/4)%1;al(sin(f*PI)*.8);line('#5a7a9a',.35,mix(-24,22,f)-4,-8+i*5.3,mix(-24,22,f),-8+i*5.3);al(1)}
+  G.save();G.translate(2,0);G.rotate(a);poly(st>=1?SURF.horn:SURF.rud,[[-4,-1.6],[0,-2.2],[0,2.2],[-4,1.6]]);poly(SURF.rud,[[0,-2.2],[16,-.6],[16,.6],[0,2.2]]);G.restore();dot('#fff',2,0,1);dot(INK,2,0,.5);txt('HINGE',8,3.4,1.7,INK);
+  G.restore();if(st>=1)tag('IN FRONT OF THE HINGE',22,-32.5,SURF.horn,stp(0),2.2);if(st>=2){const k=stp(1),sg=a>0?1:-1;al(k);G.save();G.translate(26,-23);arrow(RED,-1,-sg*8,-1,-sg*2.8,.6);G.restore();al(1);tag('WIND HELPS',46,-15,RED,k,2.2)}
+  }},
+ chk9:{m:'after',z:1,d(){fields(-150,90,GY,5);for(let i=0;i<5;i++)hay(-28+i*20,2.4+(i%2)*.6);windmill(48,.8);sideP(12,-12,1.05,{horn:1,hl:['horn','rud'],rud:sin(W.T*1.2)*.4});['WHY BALANCE?','WHAT HELPS?','HOW?'].forEach((s,i)=>tag(s,12,[-34,6,14][i],[SURF.horn,NAV,RED][i],stp(i)))}},
+ colour:{m:'after',z:1,d(){fields(-150,90,GY,2);/* an easel on the grass with the drawing */line('#6a4024',1.2,-20,GY+4,-8,-38);line('#6a4024',1.2,46,GY+4,34,-38);line('#6a4024',1,13,GY+2,13,-38);box('#8a5a34',-30,21,86,2.4);box('#fdfbf4',-30,-38,86,58);frame('#cfc8b4',.3,-30,-38,86,58);
+  const n=floor(W.E/1.6),L=[['RUDDER','rud'],['ELEVATOR','elev'],['AILERON','ail'],['FLAP','flap'],['TRIM TAB','tab']],hl=L.slice(0,min(5,n%7)).map(l=>l[1]);
+  G.save();G.filter='drop-shadow(0 0 1px #22301f)';topP(13,-9,.95,{hl,base:'#fff',body:'#fff',etab:hl.includes('tab')?1:0});G.filter='none';G.restore();
+  const TP={rud:[-18,-18],elev:[-18,0],ail:[30,-35],flap:[32,14],tab:[-18,9]};hl.forEach((h,i)=>tag(L[i][0],TP[h][0],TP[h][1],SURF[h],1,2.2));
+  /* the coloured pencil at work */const c=hl.length?SURF[hl[hl.length-1]]:'#888',px=44+sin(W.T*7)*1.2,py=6+cos(W.T*5)*.8;G.save();G.translate(px,py);G.rotate(-.7);box(c,0,-1,14,2);poly('#e8c89a',[[0,-1],[-3,0],[0,1]]);poly(c,[[-2,-.35],[-3,0],[-2,.35]]);G.restore();
+  for(let i=0;i<5;i++)box(Object.values(SURF)[i],-24+i*7,19.4,6,1.4)}},
+ end:{m:'gold',z:1,d(){W.dot(rg(-20,GY-6,34,'rgba(255,180,100,.7)','rgba(255,180,100,0)'),-20,GY-6,34);dot('#ffb46b',-20,GY-2-sm(W.E/10)*3,6);fields(-150,90,GY,4);gElev(30,.9);barn(-28,.9);sock(44,GY,1,.25);
+  sideP(4,GY-9.15,1,{prop:0});for(let b=0;b<4;b++){const f=(W.T*.04+b*.06)%1,bx=mix(-40,50,f),by=-30+b*2;line('#2a2440',.35,bx-1.2,by-.6,bx,by,bx+1.2,by-.6)}}}
+};
+W.init({
+ moods:{dawn:{sky:['#3b4f86','#c99aa6','#ffd59a'],hill:['#8a8fa8','#6f7a8e'],ground:['#a7924e','#7a6a34'],deco:'#4a4428',dk:1},
+  day:{sky:['#5aa7e0','#a9d4f0','#eef4e4'],hill:['#b7c7a0','#9cb27e'],ground:['#d7b65a','#b8913a'],deco:'#5d6a30'},
+  noon:{sky:['#3f98dc','#9ccff2','#f4f2d8'],hill:['#c4c98e','#a9b46c'],ground:['#e2c25e','#c49a3a'],deco:'#5a6a2a'},
+  after:{sky:['#5c9fd6','#c6d9e2','#f6dfb4'],hill:['#b9bf9a','#9aa77a'],ground:['#d4b45a','#a8873a'],deco:'#52602c'},
+  wind:{sky:['#6f8796','#a8b8bf','#dfe3da'],hill:['#9aa69a','#7f8f80'],ground:['#b9a25e','#8f7a3e'],deco:'#4a5a3a'},
+  eve:{sky:['#5a7fb8','#d6b4a0','#ffd8a0'],hill:['#a89a9a','#8a8080'],ground:['#c4a25a','#9a7a3a'],deco:'#4a4a2a'},
+  gold:{sky:['#433d7a','#c2788a','#ffbf6e'],hill:['#7b6b98','#57557f'],ground:['#8a6a3a','#5a4a2a'],deco:'#3a3020',dk:1}},
+ scenes:S,
+ deco(s,k,c){if(k===0){W.box('#4a3426',-s*.05,-s*.4,s*.1,s*.4);W.ell(c,0,-s*1.1,s*.28,s*.8);return}if(k===1){W.dot('#c9a24a',0,-s*.3,s*.3);return}if(k===2){W.box('#6a5030',-s*.05,-s*.5,s*.1,s*.5);W.line('#6a5030',s*.04,-s*.6,-s*.38,s*.6,-s*.38);return}W.box('#b9c0c8',-s*.3,-s*.6,s*.6,s*.6);W.poly('#9aa2ac',[[-s*.34,-s*.6],[0,-s*.85],[s*.34,-s*.6]])},
+ traveller(x,y,s,dir,p){const g=W.g;g.translate(x,y);g.scale(dir*s/44,s/44);g.rotate(-.08);g.fillStyle='#f3c22c';g.beginPath();g.moveTo(20,-1);g.lineTo(18,-4);g.lineTo(-2,-6.5);g.lineTo(-14,-3.5);g.lineTo(-22,-3);g.lineTo(-22,-1);g.lineTo(4,3);g.lineTo(16,2);g.fill();g.fillRect(-2,-9,10,2);g.fillStyle='#d8402a';g.beginPath();g.moveTo(-15,-3.5);g.lineTo(-18,-12);g.lineTo(-22.5,-12);g.lineTo(-22,-3);g.fill();g.fillStyle='#203a5c';g.fillRect(-20,-2.6,38,1);g.globalAlpha*=.3;g.fillStyle='#444';g.beginPath();g.ellipse(21,-1,.5,5.5,0,0,TAU);g.fill()}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>

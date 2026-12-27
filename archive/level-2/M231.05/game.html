@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.05 Review Game: Describe Aircraft Control Surfaces</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.05, describe aircraft control surfaces. Each team flies its yellow crop-dusting plane over its own row of eight prairie fields: every right answer is a control move that carries the plane over the next field and turns it gold, a wrong one throws the plane into a gust, with a fly-it challenge where the team taps the right cockpit control.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm prairie crop-duster pilot who has flown the same fields for years: plain, patient, a little proud of the plane.
+   IDEA: the lesson's day of flying. Each team flies its own plane down its own row of eight fields; every answer is a control move.
+   PICTURE: a big prairie sky over a strip of eight bare brown fields; a right answer flies the plane over the next field and the field turns to gold wheat; a wrong one throws the plane into a gust that rocks it back with GUST; eight gold fields and the plane lands by the barn with HARVEST IN. The challenge has the team tap the cockpit control for each move, six in 20 seconds.
+   COLOUR and TYPE: sky blue, wheat gold, canola yellow, barn red, navy ink, with the lesson's surface colours (rudder red, elevator blue, ailerons green). Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the fields on the right; on a phone they sit between them. */
+:root{--bg:#e6f1f6;--card:#ffffff;--txt:#203a5c;--mute:#5a6670;--red:#b8321e;--gold:#f3c22c;--edge:#203a5c}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8d2dc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#962816}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef3f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fdf0c2}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef3f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fdf0c2}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#249a48;border:1px solid #249a48;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8d2dc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fdf0c2}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#fbe39a}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#249a48}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M231.05 · Review game</p>
+ <h1>Describe Aircraft Control Surfaces</h1>
+ <p>Your team flies a yellow plane over its own row of eight prairie fields. Every answer is a control move: a right one <b>carries you over the next field and turns it gold</b>; a wrong one throws you into a gust. Eight gold fields and you land by the barn. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the engine</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Tail and stabilizers',k:4,questions:[
+  ['You walk to the back of the plane. What is the tail section called?',['The empennage','The fuselage','The cowling'],'The empennage is very often called the tail section.',0,'t1'],
+  ['The tall stabilizer on the tail has another name. What is it?',['The fin','The tailplane','The flap'],'The vertical stabilizer is also called the fin.',0,'t2'],
+  ['The flat stabilizer on the tail has another name. What is it?',['The tailplane','The fin','The aileron'],'The horizontal stabilizer is also called the tailplane.',0,'t3'],
+  ['A gust swings your nose sideways. Which part resists the unwanted yaw?',['The fin (vertical stabilizer)','The flaps','The trim tab'],'Air moving past the fin resists unwanted yaw: directional stability.',0,'t4'],
+  ['A bump tries to pitch your nose up. Which part resists the unwanted pitch?',['The tailplane (horizontal stabilizer)','The rudder','The flaps'],'Air moving past the tailplane resists unwanted pitch and roll.',0,'t5'],
+  ['Why do the stabilizers keep you steady?',['The passing air resists a change of direction','They are heavy','The pilot holds them still'],'Air moving past the flat surfaces resists a change of motion.',0,'t6'],
+  ['Which two moving control surfaces are on the tail?',['The rudder and the elevator','The ailerons and the flaps','The fin and the tailplane'],'The rudder is on the fin; the elevator is on the tailplane.',0,'t7']],
+  task:()=>({q:'You need the nose to go left. Put the chain in order.',order:['Press the left rudder pedal','The rudder moves to the left','The air pushes the tail to the right','The nose yaws to the left'],why:'Left pedal, rudder left, tail right, nose left.'})},
+ {name:'Rudder and elevator',k:4,questions:[
+  ['Where is the rudder?',['Hinged to the back of the fin','On the wing tips','Under the nose'],'The rudder is hinged to the trailing edge of the vertical stabilizer.',0,'r1'],
+  ['You turn the rudder to the right. Which way does the nose go?',['Right: the tail is pushed left','Left: the tail is pushed right','Up'],'Rudder right: the air pushes the tail left and the aircraft yaws right.',0,'r2'],
+  ['You press the right rudder pedal. What does the left pedal do?',['It moves up','It stays still','It goes down too'],'The pedals work together: press the right one and the left one moves up.',0,'r3'],
+  ['The rudder turns the aircraft around which axis?',['The vertical axis (yaw)','The lateral axis (pitch)','The longitudinal axis (roll)'],'The rudder makes yaw around the vertical axis.',0,'r4'],
+  ['A grain elevator is ahead. You pull the control column back. What happens?',['Elevator up, tail down, nose up: you climb','Elevator down, nose down','The aircraft rolls'],'Pulling back raises the elevator; the air pushes the tail down and the nose rises.',0,'e1'],
+  ['Past the elevator, you push the control column forward. What happens?',['Elevator down, tail up, nose down: you descend','Elevator up: you climb','The rudder moves left'],'Pushing forward lowers the elevator; the tail goes up and the nose drops.',0,'e2'],
+  ['Where is the elevator?',['On the trailing edge of the tailplane','On the fin','On the wing near the fuselage'],'The elevator is hinged to the back of the horizontal stabilizer.',0,'e3'],
+  ['The elevator turns the aircraft around which axis?',['The lateral axis (pitch)','The vertical axis (yaw)','The longitudinal axis (roll)'],'The elevator changes pitch around the lateral axis.',0,'e4']],
+  task:()=>({q:'You need to climb. Put the chain in order.',order:['Pull the control column back','The elevator rises','The air pushes the tail down','The nose rises and you climb'],why:'Pull back, elevator up, tail down, nose up.'})},
+ {name:'Wing, trim and balance',k:4,questions:[
+  ['Where are the ailerons?',['Trailing edge, near the wing tips','Trailing edge, near the fuselage','On the tail'],'Ailerons are near the ends of the wings on the trailing edge.',0,'a1'],
+  ['You move the control column to the right. What do the ailerons do?',['Left aileron down, right aileron up','Both go up','Both go down'],'They move in opposite directions: the aircraft rolls right.',0,'a2'],
+  ['You are banked and want to stay there. What do you do?',['Return the control column to centre','Keep the column to the side','Push the column forward'],'Column to centre: the ailerons retract and you stay banked.',0,'a3'],
+  ['The down-going aileron does what to its wing?',['Increases its lift','Decreases its lift','Nothing'],'Down-going aileron: more lift. Up-going aileron: less lift.',0,'a4'],
+  ['A short grass strip is ahead. Which surfaces help you land short?',['The flaps','The trim tabs','The rudder'],'Flaps slow the aircraft and allow shorter, safer landings.',0,'f1'],
+  ['You lower both flaps. What happens?',['More lift, and drag slows you down','You speed up','You roll to one side'],'Flaps create lift and slow the aircraft with form drag and induced drag.',0,'f2'],
+  ['Where are the flaps?',['Trailing edge, near the fuselage','Near the wing tips','On the fin'],'Flaps are nearer the fuselage on the trailing edge.',0,'f3'],
+  ['Long crosswind leg, and your legs are tired holding the rudder. What helps?',['A trim tab','The flaps','The tailplane'],'Trim tabs hold control surfaces in position without constant pressure.',0,'tr1'],
+  ['How does a trim tab hold a control surface in place?',['The wind pushes on the tab','A spring in the cockpit','The pilot\'s knee'],'The wind pushing on the extended tab holds the main surface in position.',0,'tr2'],
+  ['Why are some control surfaces dynamically balanced?',['To make the controls easier to move','To make the aircraft heavier','To slow the aircraft'],'The wind helps push the surface, so the controls feel lighter.',0,'b1'],
+  ['A dynamically balanced surface has a part where?',['In front of its own hinge','Inside the fuselage','On the wing tip'],'Part of the surface sits in front of its hinge to catch the passing air.',0,'b2']],
+  task:()=>({q:'You want to roll right and stay banked. Put it in order.',order:['Move the control column to the right','Left aileron goes down, right aileron goes up','The left wing rises and the right wing drops','Return the column to centre to stay banked'],why:'Column right, ailerons opposite, the aircraft rolls right; centre the column to hold the bank.'})}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each control surface to what it does.',pairs:[['Rudder','Yaw'],['Elevator','Pitch'],['Ailerons','Roll'],['Flaps','Lift and slow down'],['Trim tab','Holds a surface in place']],why:'Rudder yaw, elevator pitch, ailerons roll, flaps lift and slow, trim tabs hold.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['The rudder is hinged to the fin',true],['Pushing the column forward makes you climb',false],['The rudder pedals work together',true],['The elevator controls roll',false],['Pressing the right pedal yaws the nose right',true],['The fin is also called the tailplane',false],['The elevator is on the tailplane',true]],secs:25,why:'Rudder on the fin, pedals together, right pedal nose right; push forward to descend; the elevator controls pitch.'})}];
+/* real-time challenge: fly it with the right cockpit control */
+const MOVES=[['Nose LEFT',0],['Nose RIGHT',1],['CLIMB',2],['DESCEND',3],['Roll LEFT',4],['Roll RIGHT',5]],CTRL=['Left pedal','Right pedal','Pull back','Push forward','Column left','Column right'];
+sections[2].rounds=[{type:'custom',make:()=>{let tm;return{q:'Fly it: tap the cockpit control for each move. Six in 20 seconds.',why:'Pedals for yaw, pull or push for pitch, column left or right for roll.',answer:'Left pedal: nose left. Right pedal: nose right. Pull: climb. Push: descend. Column left or right: roll that way.',stop(){clearInterval(tm)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;font:800 22px Barlow Condensed,sans-serif';const m=document.createElement('p');m.style.cssText='grid-column:1/-1;margin:0;padding:12px;text-align:center;background:#203a5c;color:#f3c22c;font:800 34px Barlow Condensed,sans-serif;letter-spacing:.06em;text-transform:uppercase';
+  let left=20,n=0,fin=0,cur=-1;const head=()=>{t.textContent=n+' / 6  ·  '+left+'s'};const next=()=>{let k;do{k=floor(random()*6)}while(k===cur);cur=k;m.textContent=MOVES[k][0];fx.push({t:T,team:TeamGame.cur,move:k})};
+  const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/6,msg)};
+  const bs=CTRL.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.dataset.n=i+1;b.textContent=c;b.onclick=()=>{if(fin)return;if(i===MOVES[cur][1]){n++;head();if(n>=6)end(true,'six moves flown');else next()}else end(false,MOVES[cur][0].toLowerCase()+' needs: '+CTRL[MOVES[cur][1]].toLowerCase())};return b});
+  head();next();box.replaceChildren(t,m,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'out of time')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' fields',scoreName:'Fields',teamNames:['Yellow plane','Red plane'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* the plane from the side, nose right; s = length in px */
+function plane(x,y,s,a,trim,body){const k=s/44;g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);
+ g.fillStyle=trim;g.beginPath();g.moveTo(-14,-3.5);g.lineTo(-17,-12);g.lineTo(-23.4,-12);g.lineTo(-22,-3);g.fill();
+ g.fillStyle=body;g.beginPath();[[20,-1],[18.4,-4.2],[8,-6.6],[-2,-6.6],[-14,-3.6],[-22,-3.1],[-22,-1.3],[-12,1.4],[4,3],[16,2.2]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill();
+ g.fillStyle='#203a5c';g.fillRect(-21,-2.6,39,1.1);g.fillStyle='#bfe3f2';g.beginPath();g.moveTo(7,-6.1);g.lineTo(0,-6.1);g.lineTo(-1.2,-2.8);g.lineTo(7.6,-2.8);g.fill();
+ g.fillStyle=body;g.fillRect(-4,-9,12.4,2.2);g.fillStyle='#2f6fd0';g.fillRect(-23.5,-2.9,5,1.2);g.strokeStyle='#203a5c';g.lineWidth=.6;g.beginPath();g.moveTo(2,-7);g.lineTo(4.4,1.8);g.moveTo(6,2.6);g.lineTo(8,7);g.stroke();
+ g.fillStyle='#1d1d1d';g.beginPath();g.arc(8,7.4,1.8,0,TAU);g.fill();g.globalAlpha*=.35;g.fillStyle='#444';g.beginPath();g.ellipse(21,-1,.5,5.6,0,0,TAU);g.fill();g.restore()}
+function label(s,x,y,fz,bg,fg,al='center'){g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width;const x0=al==='center'?x-tw/2-8:al==='left'?x:x-tw-16;g.fillStyle=bg;g.fillRect(x0,y-fz*.72,tw+16,fz*1.44);g.fillStyle=fg;g.textAlign='left';g.textBaseline='middle';g.fillText(s,x0+8,y+1)}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#e6f1f6';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i&&e.ok!==undefined).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.8;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],lv=floor(tgt+.001),full=lv>=N,trim=i?'#d8402a':'#203a5c',body=i?'#f7e6c4':'#f3c22c';
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   const sky=g.createLinearGradient(0,y0,0,y0+H);sky.addColorStop(0,i?'#6fa8d8':'#5aa7e0');sky.addColorStop(.7,'#d7ebf2');sky.addColorStop(1,'#f4ecd2');g.fillStyle=sky;g.fillRect(x0,y0,W,H);
+   /* clouds drift */g.fillStyle='rgba(255,255,255,.9)';for(let c=0;c<3;c++){const cx=x0+((c*W*.37+T*12*(1+c*.3))%(W+80))-40,cy=y0+H*(.16+c*.07),r=max(6,H*.05);[[0,0,1],[-r*.9,r*.25,.7],[r,r*.2,.75]].forEach(([dx,dy,k])=>{g.beginPath();g.arc(cx+dx,cy+dy,r*k,0,TAU);g.fill()})}
+   /* hills, then the row of eight fields */const gy=y0+H*.64;g.fillStyle='#a9bf8a';g.beginPath();g.moveTo(x0,gy);for(let s=0;s<=W;s+=8)g.lineTo(x0+s,gy-H*.06-H*.04*sin(s*.02+i*2));g.lineTo(x0+W,gy);g.fill();
+   const fx0=x0+W*.04,fw=(W*.8)/N,barnX=x0+W*.9;g.fillStyle='#8fae4a';g.fillRect(x0,gy,W,H-gy+y0);
+   for(let q=0;q<N;q++){const done=q<lv,grow=done?clamp((P-q)*1.2):0,fxq=fx0+q*fw;g.fillStyle=done?'#e2bd4a':'#8a6a44';g.fillRect(fxq+1,gy+2,fw-2,H*.3);
+    if(done){g.strokeStyle='#b8891e';g.lineWidth=1.2;for(let k=0;k<6;k++){const sx=fxq+fw*(k+.5)/6,sw=sin(T*2+k+q)*2;g.beginPath();g.moveTo(sx,gy+2+H*.28);g.lineTo(sx+sw,gy+2+H*.28-H*.2*grow);g.stroke()}}
+    else{g.strokeStyle='rgba(60,40,20,.35)';g.lineWidth=1;for(let k=1;k<5;k++){g.beginPath();g.moveTo(fxq+2,gy+2+H*.06*k);g.lineTo(fxq+fw-2,gy+2+H*.06*k);g.stroke()}}}
+   /* the barn and the landing strip at the end */const bs=H*.22;g.fillStyle='#b8352a';g.fillRect(barnX-bs*.5,gy-bs*.6,bs,bs*.6);g.fillStyle='#5a2a24';g.beginPath();g.moveTo(barnX-bs*.58,gy-bs*.6);g.lineTo(barnX,gy-bs);g.lineTo(barnX+bs*.58,gy-bs*.6);g.fill();g.fillStyle='#f3ead8';g.fillRect(barnX-bs*.14,gy-bs*.36,bs*.28,bs*.36);
+   /* the plane: over the next field, rocked by a gust when wrong, landing when all eight are gold */const ps=max(50,min(W*.24,H*.7));let px=fx0+fw*(min(P,N-.5)+.5)-ps*.2,py=y0+H*.36+sin(T*1.6+i)*H*.02,pa=sin(T*1.3+i)*.04;
+   if(bad){const k=sin(age*14)*exp(-age*1.6);pa+=k*.3;py+=k*H*.05;px-=ps*.12*sin(age*2)}
+   if(full){const k=clamp((P-N+.4)*2.5);px=mix(px,barnX-ps*.9,k);py=mix(py,gy-ps*.2,k);pa=mix(pa,0,k)}
+   /* spray trail over the field just finished */const ok=f&&f.ok&&age<1.6;if(ok){g.fillStyle='rgba(255,255,255,.6)';for(let k=0;k<10;k++){const u=(k/10+age)%1;g.globalAlpha=(1-u)*.6;g.beginPath();g.arc(px-ps*.45-u*fw,py+ps*.1+u*H*.2,2+u*5,0,TAU);g.fill()}g.globalAlpha=1}
+   plane(px,py,ps,pa,trim,body);
+   const ls=max(12,min(17,H*.07));if(bad)label('GUST',px,py-ps*.42,max(14,H*.08),'#b8321e','#fff');if(full)label('HARVEST IN',x0+W*.45,y0+H*.2,max(15,H*.09),'#203a5c','#f3c22c');
+   g.restore();g.strokeStyle=act?trim:'rgba(32,58,92,.35)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const lab=(n===2?t.name:'Your plane').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=lv+' / '+N+' FIELDS';label(lab,x0+6,y0+6+ls*.72,ls,act?trim:'#203a5c','#fff','left');label(r2,x0+W-6,y0+6+ls*.72,ls,'#203a5c','#f3c22c','right')});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
