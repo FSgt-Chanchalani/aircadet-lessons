@@ -6,7 +6,9 @@ L=json.load(open('/home/claude/aircadet-lessons/lessons.json'));L=L if isinstanc
 les=[l for l in L if l.get('id')==ID][0]
 def clean(h):
   h=re.sub(r'<i>\s*</i>','',h);h=re.sub(r'\s(data-n|style)="[^"]*"','',h);return h.strip()
-def inner_text(h):return re.sub(r'<(?!/?b\b|/?strong\b)[^>]+>','',h).strip()
+def inner_text(h):
+  h=re.sub(r'</b>\s*<br\s*/?>\s*<b>','</b>, <b>',h);h=re.sub(r'<br\s*/?>',' ',h);h=re.sub(r'</b><b>','</b>, <b>',h)
+  return re.sub(r'<(?!/?b\b|/?strong\b)[^>]+>','',h).strip()
 out=[]
 for m in re.finditer(r'<section class="slide[^"]*"([^>]*)>(.*?)</section>',s,re.S):
   attrs,body=m.groups();sid=re.search(r'data-id="([^"]+)"',attrs).group(1);st=re.search(r'data-steps="(\d+)"',attrs)
@@ -22,6 +24,9 @@ for m in re.finditer(r'<section class="slide[^"]*"([^>]*)>(.*?)</section>',s,re.
     qs=re.findall(r'class="q"[^>]*>(.*?)</(?:span|p|div|b)>.*?class="(?:a|ans)"[^>]*data-s="(\d+)"[^>]*>(.*?)</div>',vis,re.S)
     if qs:
       parts.append('<ol class="qc">'+''.join(f'\n<li><span class="q">{inner_text(q)}</span><div class="ans" data-s="{n}"><span>{inner_text(a)}</span></div></li>' for q,n,a in qs)+'</ol>');vis=''
+  for tb in re.findall(r'<table[^>]*>.*?</table>',vis,re.S):
+    rows=re.findall(r'<tr[^>]*>\s*<t[dh][^>]*>(.*?)</t[dh]>\s*<t[dh][^>]*>(.*?)</t[dh]>',tb,re.S)
+    parts.append('<ul class="ls">'+''.join(f'\n<li class="big"><b>{inner_text(a)}</b>: {inner_text(b)}</li>' for a,b in rows)+'</ul>')
   for el in re.finditer(r'<ol class="qc">.*?</ol>|<(ul|ol)[^>]*>(.*?)</\1>|<p class="big"[^>]*>(.*?)</p>|<div class="acts">(.*?)</div></div>',vis,re.S):
     t=el.group(0)
     if t.startswith('<ol class="qc"'):parts.append(clean(t));continue

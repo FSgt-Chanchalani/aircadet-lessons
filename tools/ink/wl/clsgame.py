@@ -104,9 +104,10 @@ for a_,b_ in opt.get('subs',[]):
 for name in opt.get('drop',[]):q=re.sub(r",?\s*\{type:'custom',make:"+name+r"\}","",q)
 init=open('/tmp/gk/d23202.js').read();kk=init.index('const N=8,STEP=100;')
 tail=init[kk:].replace("+' parts',scoreName:'Parts',teamNames:['Red crew','Blue crew'],",f"+' {opt.get('unit','steps')}',scoreName:'{opt.get('unit','steps').title()}',teamNames:{json.dumps(opt.get('names',['Red team','Blue team']))},")
+if opt.get('range'):tail=tail.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}");q="let CUR='';\n"+q
 open(f'/tmp/gk/d{ID}.js','w').write(q+tail)
 kit=open('/tmp/wl/kit_ink.js').read()+open('/tmp/wl/kit_helpers.js').read()
-h=open('/tmp/wl/hlife.js' if opt.get('life') else '/tmp/wl/hclass.js').read().replace("const exp=Math.exp,","const ")
+h=open('/tmp/wl/hrange.js' if opt.get('range') else '/tmp/wl/hlife.js' if opt.get('life') else '/tmp/wl/hclass.js').read().replace("const exp=Math.exp,","const ")
 f=open('/tmp/gk/g10602h.js').read();frame=f[f.index("function bgHall()"):]
 pre="""const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
 const W={T:0,SE:99};const sm=v=>{v=clamp(v);return v*v*(3-2*v)};const GRN2='#2fbf4f';
@@ -124,8 +125,16 @@ function bay(PN,bad,done,age){/* the team's classroom: each right answer brings 
  const P8=[[16,0],[26,1],[36,0],[46,1],[11,0],[21,1],[31,0],[41,1]];P8.forEach(([x,r],i)=>{const on=i<n,y=r?44:44;back(x-(r?0:0),i<4?40:47,.82,{hair:CHR[i%5],skin:CSK[(i+2)%5],long:i%2===1,hand:on&&((floor(W.T*.7)+i)%3===0)?(i%2?1:-1):0})});BX('#b48a5a',-60,44.4,180,2.4,.4);
  if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('z',30+k*2,30-q*6,2+k*.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,24+sin(W.T*3+k),1.4)}
 """
-ex=(ex[:ex.index('function bay(')]+LIFEBAY) if opt.get('life') else ex
-frame=frame.replace("rangeRoom('day',{fl:31,lanes:1});","hall('day');" if opt.get('life') else "room('day',{});")
+RANGEBAY=r'''
+function bay(PN,bad,done,age){/* the team's place at the safety table on the range: each right answer ticks the next point */const n=floor(PN+.001);rangeRoom('day',{fl:38,targets:true,ty:8,mat:false});
+ BX('#f5f7f9',6,-15,36,10,.45);txt(BOARD,24,-12.4,2.2,K);for(let i=0;i<8;i++){const x=10.4+i*3.9,y=-8;BX('#fff',x-1.3,y-1.3,2.6,2.6,.25);if(i<n){O('#2fa24f',x,y,1.1,.25);L('#fff',.4,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ BX('#7a6a54',-6,26,52,2,.4);L(DARK,.8,-2,28,-2,40.4);L(DARK,.8,42,28,42,40.4);rifle(-1,20.4,.9,{catchOn:true,bolt:done?'rear':'fwd',pump:'closed'});
+ {const PT={safety:[16.2,1.45],bolt:[14.8,-1.3],grip:[11.2,2.2],pump:[28,2.2],feed:[18,-.9],butt:[-.2,1.6],trigger:[13.9,2.8],stock:[5,1.4],barrel:[29,0],muzzle:[39.5,0],chamber:[20.6,-.1],front:[38.8,-2.8],rear:[15.8,-3]};const t=PT[CUR];if(t&&!done){const x=-1+t[0]*.9,y=20.4+t[1]*.9,r=2+.3*sin(W.T*4);g.strokeStyle='#ffcf24';g.lineWidth=.7;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.strokeStyle='#14161c';g.lineWidth=.25;g.beginPath();g.arc(x,y,r+.45,0,TAU);g.stroke()}}
+ rso(46,.72,{mouth:bad?'o':done?'grin':'talk',L:[-7,-22]});
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',30+k*3,14-q*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(14+k*8,10+sin(W.T*3+k),1.4)}
+'''
+ex=(ex[:ex.index('function bay(')]+RANGEBAY) if opt.get('range') else (ex[:ex.index('function bay(')]+LIFEBAY) if opt.get('life') else ex
+frame=frame.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}") if opt.get('range') else frame.replace("rangeRoom('day',{fl:31,lanes:1});","hall('day');" if opt.get('life') else "room('day',{});")
 frame=frame.replace("g.fillStyle='#e9e4da';g.fillRect(0,0,w,h);","g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);")
 frame=frame.replace("s2='CHECK AGAIN'","s2="+json.dumps(opt.get('wrongMsg','NOT QUITE'))).replace("s2='PROVED SAFE'","s2="+json.dumps(opt.get('doneMsg','LESSON COMPLETE'))).replace("+' CHECKS'","+' "+opt.get('unit','steps').upper()+"'")
 frame=frame.replace("g.translate(-22,-21);bay(Pp,bad,done,age);","g.translate(-24,-14);bay(Pp,bad,done,age);").replace("const cw=Wd*.64,u=min(cw/50,Hd/30);","const cw=Wd*.64,u=min(cw/52,Hd/56);")
@@ -135,3 +144,5 @@ dd=json.load(open('/tmp/gk/s10602h.json'))
 dd.update(id=opt['id'],title=opt['title'],search=opt['search'],voice=opt['voice'],menu=opt['menu'],start=opt.get('start','Start the lesson'),again=opt.get('again','New class'),bg='#e8e2d4')
 json.dump(dd,open(f'/tmp/gk/s{ID}c.json','w'))
 print(subprocess.run(['python3','/tmp/gk/mkgame.py',gp,f'/tmp/gk/s{ID}c.json',f'/tmp/gk/d{ID}.js',f'/tmp/gk/g{ID}c.js'],capture_output=True,text=True).stdout.strip())
+if opt.get('range'):
+  _s=open(gp).read();_s=_s.replace("show(){fit()}","show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()}");open(gp,'w').write(_s)
