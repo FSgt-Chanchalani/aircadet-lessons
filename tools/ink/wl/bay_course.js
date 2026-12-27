@@ -1,0 +1,4 @@
+function bay(PN,bad,done,age){/* the team's river crossing: each right answer is one more step of the plan, and the team moves across */const n=floor(PN+.001);course();
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ P('#4a9ad0',[[24.6,25],[27,25],[33,40.6],[21,40.6]],.3);for(let k=0;k<4;k++){const yy=27+((T*2+k*3.4)%13);L('rgba(255,255,255,.6)',.25,26-((yy-25)*.2),yy,27-((yy-25)*.2),yy)}for(let i=0;i<8;i++)step(8+i*4.6,18,i+1,i<n);const q=n/8,x=mix(10,40,q);team([x-2,x+2],{s:.34,mouth:bad?'flat':done?'grin':'smile'});if(n>=5)plank(27,39.8,14,0);
+ if(bad)for(let k=0;k<3;k++){const q2=(age*1.4+k/3)%1;al(1-q2,()=>txt('?',30+k*3,26-q2*6,2.4,DARK))}if(done)for(let k=0;k<4;k++)star(10+k*8,10+sin(T*3+k),1.4)}
