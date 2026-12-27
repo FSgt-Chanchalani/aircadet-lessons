@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M231.03 Review Game: Describe the Types of Drag That Act Upon an Aircraft</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M231.03, describe the types of drag that act upon an aircraft. Each team flies its own light-painted aircraft at night: every right answer fixes a source of drag, from retracting the gear to adding winglets, and its drag arrow shrinks; with a hold-and-release Bristol board wing challenge.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm night photographer at the airfield: patient, delighted when the light shows the invisible.
+   IDEA: the lesson's long-exposure night photograph. Each team flies its own aircraft painted in light; every question is a fix that cuts its drag.
+   PICTURE: a navy night sky, runway lights racing below, air streaking past. A right answer fixes the aircraft (retract the gear, fair the strut, wash off mud, clear the ice, add winglets) and its red drag arrow shrinks while the runway lights race faster; a wrong one shakes it with DRAG UP. Eight fixes read CLEAN AND FAST. A challenge has the team raise a Bristol board wing into a fan and let go at a very slight angle.
+   COLOUR and TYPE: navy night, cyan and orange aircraft, red drag, green fixes. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the aircraft on the right; on a phone they sit between them. */
+:root{--bg:#050814;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M231.03 · Review game</p>
+ <h1>Describe the Types of Drag That Act Upon an Aircraft</h1>
+ <p>Your team flies its own aircraft, painted in light. Each question is a fix: a right answer <b>cuts its drag</b> and it flies faster; a wrong one adds drag. Eight fixes make it clean and fast. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Take off</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Fly again</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#050814',ORA='#ffa23a',TEAL='#5fe3ff',RED='#ff4a5e',YEL='#ffe35a',INK='#0b1430';
+const sections=[
+ {name:'Drag',k:4,questions:[
+  ['What is drag?',['The force that opposes forward motion','The force that pulls an aircraft down','The force that moves an aircraft forward'],'Drag is the force that opposes the forward motion of an aircraft.',0,'d1'],
+  ['The two main types of drag are…',['Parasite drag and induced drag','Form drag and lift','Thrust and skin friction'],'The two main types are parasite drag and induced drag.',0,'d2'],
+  ['Why is drag useful?',['It lets the pilot control the aircraft','It makes the aircraft lighter','It adds thrust'],'Control surfaces push on the passing air; without drag an aircraft could not fly in a controlled manner.',0,'d3'],
+  ['In general, drag ___ with speed.',['Increases','Decreases','Stays the same'],'The forms of drag generally increase with speed.',0,'d4'],
+  ['When the pilot uses control surfaces, they produce…',['Form drag and induced drag','Only lift','Only skin friction'],'Control surfaces produce both form drag and induced drag.',0,'d5']]},
+ {name:'Parasite',k:4,questions:[
+  ['Parasite drag is caused by parts that…',['Do not generate lift','Generate lift','Make thrust'],'Parasite drag comes from parts that do not generate lift.',0,'p1'],
+  ['Which part causes parasite drag?',['Landing gear','The wing\u2019s lift','The wingtip vortex'],'The fuselage, landing gear, struts, antennas and wing tip fuel tanks cause parasite drag.',0,'p2'],
+  ['Drag created by the shape of a body is…',['Form drag','Skin friction','Induced drag'],'Form drag: the form or shape of a body resists motion through the air.',0,'p3'],
+  ['Air flowing over a body tends to cling to its surface. This is…',['Skin friction','Form drag','Induced drag'],'Skin friction is air clinging to the surface.',0,'p4'],
+  ['Why were retractable landing gears developed?',['To remove a part that causes parasite drag','To make more lift','To reduce induced drag'],'Removing parts that cause parasite drag reduces it.',0,'p5'],
+  ['Operators reduce skin friction by…',['Removing dust, dirt, mud or ice','Flying faster','Adding winglets'],'Cleaning off dust, dirt, mud or ice cuts skin friction.',0,'p6']]},
+ {name:'Induced',k:4,questions:[
+  ['Induced drag is produced by parts that…',['Are active in producing lift','Do not generate lift','Are openings in the cowling'],'Induced drag comes from parts that produce lift, such as the wings.',0,'i1'],
+  ['Can induced drag ever be eliminated?',['No, it is part of lift','Yes, by cleaning the wing','Yes, by retracting the gear'],'Induced drag results from the wing, so it is part of lift and can never be eliminated.',0,'i2'],
+  ['Angle of attack goes up. Induced drag…',['Goes up','Goes down','Stays the same'],'Induced drag increases as the angle of attack increases.',0,'i3'],
+  ['The best time to minimize induced drag is…',['During the design of the aircraft','Just before takeoff','In the cruise'],'Induced drag can only be reduced during the initial design.',0,'i4'],
+  ['What shows that induced drag exists?',['Wing tip vortices','Mud on the wheels','A spinning propeller'],'Wing tip vortices are testimony to induced drag.',0,'i5'],
+  ['Upswept wing tip winglets reduce…',['Wing tip vortices and induced drag','Skin friction','Weight'],'Winglets reduce wing tip vortices and their induced drag.',0,'i6']]}
+];
+sections[0].rounds=[{type:'match',make:()=>({q:'Match each word to what it means.',pairs:[['Drag','Opposes forward motion'],['Form drag','The shape resists the air'],['Skin friction','Air clings to the surface'],['Induced drag','Made by the parts that make lift'],['Parasite drag','Made by parts that make no lift']].sort(()=>random()-.5).slice(0,4),why:'The drag definitions.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Parasite drag? True or false. Go fast.',items:[['Fuselage',true],['Landing gear',true],['Wing tip vortex',false],['Struts',true],['Antennas',true],['Lift from the wing',false],['Gap between wing and flaps',true]],secs:25,why:'Parasite drag comes from the parts that make no lift, and from openings.'})}];
+/* real-time challenge: the Bristol board wing in front of the fan; hold to raise it, release at a very slight angle */
+sections[2].rounds=[{type:'custom',make:()=>{let raf=0;return{q:'Hold the button to raise the Bristol board wing into the fan. Let go at a very slight angle (the green band), where you feel lift and the pull of induced drag, before form drag pushes hard.',why:'The activity uses only a very slight angle of attack.',answer:'A very slight angle, in the green band.',stop(){cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr';const c=document.createElement('canvas');c.width=480;c.height=240;c.style.cssText='width:300px;height:150px;max-width:100%;justify-self:center;background:#0b1430';const b=document.createElement('button');b.type='button';b.className='piece';b.textContent='Hold to raise the wing';b.style.minHeight='52px';
+  let a=0,hold=0,fin=0;const x=c.getContext('2d'),LO=3,HI=7,MAX=30;
+  function draw(){x.setTransform(1,0,0,1,0,0);x.fillStyle='#0b1430';x.fillRect(0,0,480,240);x.save();x.translate(180,170);
+   /* the angle scale */for(let d=0;d<=MAX;d+=1){const r=-d*PI/180;x.strokeStyle=d>=LO&&d<=HI?'#7dff9a':'rgba(255,255,255,.25)';x.lineWidth=d>=LO&&d<=HI?6:2;x.beginPath();x.moveTo(cos(r)*200,sin(r)*200);x.lineTo(cos(r)*220,sin(r)*220);x.stroke()}
+   /* fan air */x.strokeStyle='rgba(95,227,255,.6)';x.lineWidth=2;for(let i=0;i<6;i++){const k=((performance.now()/600+i/6)%1);x.beginPath();x.moveTo(-170+k*300,-140+i*22);x.lineTo(-140+k*300,-140+i*22);x.stroke()}
+   const r=-a*PI/180;x.rotate(r);x.shadowColor='#ffe35a';x.shadowBlur=14;x.strokeStyle='#ffe35a';x.lineWidth=7;x.beginPath();x.moveTo(-60,0);x.lineTo(160,0);x.stroke();x.restore();
+   x.shadowBlur=0;x.fillStyle='#fff';x.font='800 34px Barlow Condensed,sans-serif';x.textAlign='left';x.fillText(a.toFixed(0)+'\u00b0',16,40);
+   if(a>HI+4){x.fillStyle='#ffa23a';x.fillText('FORM DRAG PUSH',16,226)}}
+  function loop(){if(hold&&!fin){a=min(MAX,a+.32);if(a>=MAX)release()}draw();raf=requestAnimationFrame(loop)}
+  function release(){if(fin||!hold)return;hold=0;fin=1;const ok=a>=LO&&a<=HI,frac=ok?1:max(0,1-(a<LO?LO-a:a-HI)/8);b.disabled=true;b.textContent=a.toFixed(0)+'\u00b0';setTimeout(()=>done(ok,frac,a.toFixed(0)+' degrees'),600)}
+  b.onpointerdown=e=>{e.preventDefault();if(!fin)hold=1};b.onpointerup=release;b.onpointerleave=release;b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!fin){e.preventDefault();hold=1}};b.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release()};
+  box.replaceChildren(c,b);loop()}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' fixes',scoreName:'Fixes',teamNames:['Cyan aircraft','Orange aircraft'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const STARS=Array.from({length:40},()=>[random(),random(),random()]);
+const FIX=['RETRACT GEAR','FAIR THE STRUT','WASH OFF MUD','CLEAR THE ICE','STREAMLINE','SEAL THE GAPS','WINGLETS','CLEAN AIRCRAFT'];
+function gl(c,lw,bl){g.strokeStyle=c;g.lineWidth=lw;g.shadowColor=c;g.shadowBlur=bl}
+function plane(cx,cy,s,c,lv){/* side view in light; lv = how many fixes are done */g.save();g.translate(cx,cy);g.scale(s,s);g.lineCap='round';g.lineJoin='round';const lw=.32;gl(c,lw,10);
+ const P=(a)=>{g.beginPath();g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.stroke()};
+ P([18,0,16,-3,8,-4.6,-2,-4.6,-18,-1.6,-21,-8,-23,-8,-22,-1,-20,1.2,-8,1.8,10,2.6,16,2.2,18,0]);P([7.5,-4.4,10,-1.2,12,-1.2]);P([-5,-5.3,8.5,-5.3,9.5,-4.9,8.5,-4.6,-5,-4.8]);P([-21,-1,-14,-1.2]);
+ g.lineWidth=lv>=2?lw*2.2:lw;P([3,1.8,.5,-4.6]);g.lineWidth=lw;
+ const gd=lv>=1?0:1;if(gd){P([2.5,2.2,4.5,7.2]);P([14,2.4,14,6.6]);g.beginPath();g.arc(4.5,8.6,1.4,0,TAU);g.stroke();g.beginPath();g.arc(14,8,1.1,0,TAU);g.stroke()}
+ if(lv>=7){g.strokeStyle='#7dff9a';g.shadowColor='#7dff9a';P([9.4,-5.1,10.4,-7.6])}
+ const pp=sin(T*40)*4;g.strokeStyle='#fff';g.shadowColor='#fff';P([18.6,-pp,18.6,pp]);g.shadowBlur=0;
+ if(lv<3){g.fillStyle='#a07850';for(let i=0;i<10;i++){const q=STARS[i];g.beginPath();g.arc(-14+q[0]*28,-3+q[1]*5,.45,0,TAU);g.fill()}}
+ if(lv<4){g.fillStyle='rgba(220,240,255,.8)';for(let i=0;i<6;i++){g.beginPath();g.arc(-4+i*2.4,-5.6,.5,0,TAU);g.fill()}}
+ g.restore()}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#050814');bg.addColorStop(1,'#141c3c');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));const f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6;pos[i]+=((bad?max(0,tgt-.5):tgt)-pos[i])*(1-exp(-dt*2.2));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#ffa23a':'#5fe3ff',lv=floor(tgt+.001),full=lv>=N;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();g.fillStyle='#081024';g.fillRect(x0,y0,W,H);
+   for(const s of STARS){g.globalAlpha=.3+.5*s[2];g.fillStyle='#dfe6ff';g.beginPath();g.arc(x0+s[0]*W,y0+s[1]*H*.8,.6+s[2],0,TAU);g.fill()}g.globalAlpha=1;
+   /* runway lights race past faster as drag drops */const sp=40+P*28;for(let k=0;k<14;k++){const xx=x0+W-((T*sp+k*W/14)%W);g.fillStyle='#ffe35a';g.globalAlpha=.7;g.beginPath();g.arc(xx,y0+H*.92,2,0,TAU);g.fill()}g.globalAlpha=1;
+   /* air streaks */g.lineWidth=1.5;for(let k=0;k<10;k++){const q=STARS[k+20],yy=y0+H*(.2+q[1]*.6),xx=x0+W-((T*(sp*2.2)*(.8+q[2]*.4)+q[0]*W)%W);g.strokeStyle='rgba(95,227,255,.4)';g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+W*.05,yy);g.stroke()}
+   const px=x0+W*(.4+P*.02),py=y0+H*.48+sin(T*1.3+i)*H*.02+(bad?sin(age*30)*4*(1-age/1.6):0),s=min(W/72,H/28);
+   /* long-exposure trail */gl(col,2,12);g.beginPath();g.moveTo(px+19*s,py);g.lineTo(x0+W,py+H*.04);g.stroke();g.shadowBlur=0;
+   plane(px,py,s,col,lv);
+   /* drag arrow shrinks with every fix */const dl=W*(.22-.022*P);gl('#ff4a5e',4,12);g.beginPath();g.moveTo(px-24*s,py);g.lineTo(px-24*s-dl,py);g.moveTo(px-24*s-dl+10,py-7);g.lineTo(px-24*s-dl,py);g.lineTo(px-24*s-dl+10,py+7);g.stroke();g.shadowBlur=0;
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';
+   if(f&&f.ok&&age<1.6&&lv>0){g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle='#7dff9a';g.textAlign='center';g.fillText(FIX[min(N,lv)-1],px,py-H*.32);g.globalAlpha=1}
+   if(bad){g.globalAlpha=min(1,(1.6-age)*2);const fz=max(15,H*.1);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText('DRAG UP').width;g.fillStyle='#ff4a5e';g.fillRect(x0+W/2-tw/2-10,y0+H*.2-fz*.7,tw+20,fz*1.4);g.fillStyle='#fff';g.fillText('DRAG UP',x0+W/2,y0+H*.2);g.globalAlpha=1}
+   if(full){const fz=max(15,H*.1),s2='CLEAN AND FAST';g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle='#050814';g.fillRect(x0+W/2-tw/2-10,y0+H*.2-fz*.7,tw+20,fz*1.4);g.fillStyle='#7dff9a';g.fillText(s2,x0+W/2,y0+H*.2)}
+   g.restore();g.strokeStyle=act?col:'rgba(255,255,255,.25)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your aircraft').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=lv+' / '+N+' FIXES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#1a2448';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle=act?'#050814':'#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#1a2448';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#7dff9a';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
