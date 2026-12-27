@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M336.04, explain the effects of humidity and temperature on weather. The squadron classroom: humidity, condensation, deposition and dew point, how air is heated and cooled, and the seven kinds of precipitation drawn on the whiteboard.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet: real cadet life, short and clear.
-   IDEA: the squadron classroom: humidity, temperature and precipitation on the whiteboard.
-   PICTURE: the inked classroom with a whiteboard, desks and a clock, inked cartoon cadets, marker drawings that move on the board.
-   COLOUR and TYPE: wall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the scene right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#e8e2d4;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet keeping the weather log.
+   IDEA: the squadron weather station, close up, through a day and the seasons: dew at dawn, thermals at noon, a hail storm, fog at night and winter snow, with each process happening in the air above the station.
+   PICTURE: an inked Stevenson screen, rain gauge and wind mast in a field; the sky changes from dawn to storm to night to winter; vapour dots, air parcels, clouds and every kind of precipitation.
+   COLOUR and TYPE: sky colours of the time of day, grass green, snow white, vapour blue, heat orange. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the station right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -110,7 +110,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M336.04: the squadron classroom ================= */
+/* ================= EO M336.04: the squadron weather station ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -152,42 +152,124 @@ function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.
 function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
 function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
 function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-/* ---- the world: the squadron classroom: a whiteboard, windows, a bulletin board, cadets at their desks ---- */
-const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'],WALLC='#e8e2d4',WALLC2='#d8d0bf',FLOORC='#b9a98c';
-function room(mood,o={}){/* scene units: board x 6..42, y -15..11; floor from y 30 */const ev=mood==='evening';
- BX(lg(0,-60,0,30,ev?'#4a4458':WALLC,ev?'#3c3848':WALLC2),-60,-60,180,92,0);L(ev?'rgba(255,255,255,.08)':'rgba(90,70,40,.15)',.4,-60,22,120,22);
- /* windows */for(const wx of[-28,-14]){BX(lg(0,-14,0,12,ev?'#f0a46a':'#9fd4f2',ev?'#ffd9a0':'#dff2fb'),wx,-14,11,24,.45);L(ev?'#3a3440':'#8a7d68',.5,wx+5.5,-14,wx+5.5,10);L(ev?'#3a3440':'#8a7d68',.5,wx,-2,wx+11,-2);const cx=wx+((W.T*.8)%14)-2;al(.8,()=>{g.save();g.beginPath();g.rect(wx,-14,11,24);g.clip();O('#fff',cx,-9,1.8,0,.8);g.restore()})}
- /* clock and bulletin board */O('#fff',-9.5,-16.8,1.6,.35);L(K,.3,-9.5,-16.8,-9.5+cos(W.T*.1)*1.1,-16.8+sin(W.T*.1)*1.1);L(K,.35,-9.5,-16.8,-9.5,-17.9);
- if(o.bulletin!==false){BX('#a87a4a',-4,-16,8,12,.4);for(let k=0;k<4;k++)BX(['#fff7a8','#bfe3ff','#ffd1d1','#c9f0c9'][k],-3.2+(k%2)*3.6,-15+floor(k/2)*5.4,3,4,.2)}
- /* whiteboard */BX('#a9b2bc',5,-16,38,28.4,.5);BX(o.screen?'#f4f6f8':'#ffffff',6,-15,36,26.4,.3);BX('#8d97a3',8,11.4,32,1.2,.3);for(let k=0;k<3;k++)BX(MK[k],10+k*3,10.6,2.4,.8,.15);
- if(o.board){g.save();g.beginPath();g.rect(6,-15,36,26.4);g.clip();o.board();g.restore()}
- /* floor */BX(ev?'#5a5048':FLOORC,-60,30,180,20,0);L('rgba(0,0,0,.15)',.3,-60,30,120,30);for(let k=0;k<12;k++)L('rgba(0,0,0,.08)',.3,-60+k*15,30,-70+k*18,50)}
-function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
-function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
-/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
-function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
- if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
- P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
- if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-function desks(list,y=46){/* the back row of desks with cadets */list.forEach(([x,s,o],i)=>back(x,y-4,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}));BX('#b48a5a',-60,y-2.4,180,3,.4)}
-function teacher(x,s=.78,o={}){cad(x,31,s,{mouth:o.mouth||'talk',look:o.look||[-.4,0],pl4:o.pl4!==false,R:o.R,L:o.L,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long})}
-function officer(x,s=.78,o={}){cad(x,31,s,{c:OFF,mouth:o.mouth||'smile',look:o.look||[-.4,0],R:o.R,L:o.L,ph:5,skin:o.skin||CSK[3],hair:o.hair||CHR[1]})}
-function stander(x,s=.7,o={}){cad(x,31,s,{mouth:'smile',look:[0,0],ph:x,skin:CSK[(floor(x)%5+5)%5],hair:CHR[(floor(x*3)%5+5)%5],...o})}
+/* ---- the world: one long cross-section of sky over the land: airfield, fields, a mountain range, a lake, a town ---- */
+const exp=Math.exp,DARK='#2a2f36',GRASS='#8fbf6a',GRASS2='#6fa257',ROCK='#8a8f86',SNOW='#f4f6f8',WATER='#4a9ad0',CLOUD='#ffffff',CSHADE='#c9d3de',WARM='#ff8a3a',COOL='#3a8ad8',HAZE='rgba(230,225,210,.55)';
+const AY=a=>38-a*1.2;/* altitude in thousands of feet to scene y */
+function ground(x){/* terrain height (y of the surface) along the section */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(102,22,30)+m(88,10,10)+m(116,9,12);return y}
+function sky(mood,o={}){const dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,dusk?'#2a2a52':'#3f8fd6',dusk?'#f6a35e':'#cfeafa'),-120,-130,460,172,0);
+ /* the sun */if(!dusk){al(.25,()=>O('#fff6c8',o.sun||-8,-30,9,0));O('#fff3b0',o.sun||-8,-30,4,0)}
+ /* far hills and distant clouds on the horizon */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,33.5-2.2*sin(x*.07)-1.6*sin(x*.023+1));g.lineTo(340,40);g.closePath();g.fillStyle=dusk?'#6a5a7a':'#a9cfc0';g.fill();
+ for(let k=0;k<16;k++){const x=-60+k*26+R(k)*10+((W.T*.3)%26);al(dusk?.35:.6,()=>{O('#fff',x,31.4,1.6,0);O('#fff',x+1.8,30.8,2,0);O('#fff',x+3.6,31.6,1.4,0);BX('#fff',x-1,31.4,6,1.2,0)})}
+ for(let k=0;k<5;k++){const bx=((W.T*2.2+k*9+R(k)*30)%120)-20,by=-4+k*2.6+sin(W.T*2+k)*.5,f=sin(W.T*9+k)*.8;L(K,.3,bx-1.2,by-f,bx,by,bx+1.2,by-f)}
+ /* land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.5)g.lineTo(x,ground(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,10,0,44,dusk?'#5a6a48':'#7fae5e',dusk?'#3f4a34':GRASS2);g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ /* snow on the peak and rock */P(SNOW,[[96,ground(96)],[102,ground(102)],[108,ground(108)],[104,ground(104)+3],[100,ground(100)+3.4]],.3);
+ /* the airfield */BX('#8d939a',2,39.4,40,1.2,.3);for(let k=0;k<6;k++)BX('#fff',5+k*6,39.85,3,.3,0);
+ BX('#b8bec4',-8,33,10,6.6,.4);P('#8d97a3',[[-9,33],[3,33],[-3,30]],.4);BX('#3a4048',-5.4,35,4.8,4.6,.3);
+ /* weather station: hut, mast with anemometer and windsock */BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);L(DARK,.35,46,39.8,46,28);for(let k=0;k<3;k++){const a=W.T*6+k*TAU/3;L(DARK,.25,46,28,46+cos(a)*1.4,28+sin(a)*.4);O(DARK,46+cos(a)*1.4,28+sin(a)*.4,.3,0)}
+ L(DARK,.3,-14,39.8,-14,33);P('#ff7a1a',[[-14,33],[-10.4+sin(W.T*2)*.3,33.6],[-10.4+sin(W.T*2)*.3,34.4],[-14,34.8]],.2);
+ /* trees and fields */for(let k=0;k<14;k++){const x=48+k*2.6+R(k)*1.2;O(GRASS2,x,ground(x)-1.6,1.4,.3);L('#6b4a2a',.4,x,ground(x)-.4,x,ground(x))}
+ for(let k=0;k<5;k++)BX(k%2?'#c9b15a':'#a7c46a',50+k*5,39.3,4.6,.9,.2);
+ /* lake */P(lg(0,38,0,41,'#6ab4e6',WATER),[[126,40],[146,40],[144,41.4],[128,41.4]],.35);for(let k=0;k<4;k++){const x=129+((W.T*1.4+k*4)%14);L('rgba(255,255,255,.7)',.25,x,40.5,x+1.6,40.5)}
+ /* town */for(let k=0;k<9;k++){const x=192+k*3,hh=3+R(k+4)*6;BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],x,40-hh,2.6,hh,.3);for(let r=0;r<floor(hh/1.6);r++)BX('#7fb6dd',x+.6,40-hh+.8+r*1.6,1.4,.7,0)}
+ if(o.scale!==undefined)altScale(o.scale,o.hiBand)}
+function altScale(x,hi){/* an altitude ruler with the height family bands */const B=[[0,6.5,'LOW'],[6.5,23,'MIDDLE'],[16.5,45,'HIGH']];
+ L(DARK,.4,x,AY(0),x,AY(45));[0,6.5,16.5,23,45].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a===0?'0 ft':(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' ft',x-1.4,AY(a),1.25,DARK,'right',700)});
+ if(hi)B.forEach(([a0,a1,n],i)=>{if(hi.includes(n)){al(.22,()=>BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1,AY(a1),3+i*1.2,AY(a0)-AY(a1),0));BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1+i*1.2,AY(a1),1,AY(a0)-AY(a1),0)}})}
+/* ---- clouds ---- */
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function puff(x,y,r){blob([[x,y,r]])}
+function cu(x,base,w,h,ph=0){/* cumulus: flat base, a cauliflower heap of distinct bulges that boil slowly */const C=[],n=max(2,Math.round(h/(w*.36)));
+ for(let j=0;j<n;j++){const f=j/(n-1||1),y=base-(j+.5)*h/(n+.4),rw=w*(1-f*.55),m=max(1,Math.round(rw/(w*.36))+(j===0?1:0)),r=min(rw/(m+.2)*.62,h/n*.85)+w*.03;
+  for(let i=0;i<m;i++){const fx=m>1?x-rw/2+r+i*(rw-2*r)/(m-1):x,bt=sin(W.T*.8+i*1.7+j*2.3+ph)*.35,jx=(R(i*7+j*13+ph*3)-.5)*r*.5,jy=(R(i*11+j*5+ph)-.5)*r*.5;C.push([fx+jx+bt*.3,y+jy,r*(.92+R(i+j*3)*.2)+bt*.25])}}
+ C.push([x+sin(W.T*.5+ph)*.3+(R(ph+9)-.5)*w*.1,base-h+w*.13,w*.15]);blob(C,base)}
+function cb(x,base,top,w=16){/* cumulonimbus: a tower to an anvil, rain below */const C=[];for(let k=0;k<7;k++){const yy=base-w*.26-k*(base-top-6)/7,sw=sin(k*1.7+W.T*.4)*w*.06;C.push([x-w*.17+sw,yy,w*.27],[x+w*.17+sw,yy-1,w*.26])}
+ C.push([x-w*.9,top+2.4,2.4],[x-w*.3,top+2,3.2],[x+w*.4,top+2,3.4],[x+w*1.1,top+2.6,2.6]);blob(C,base,'#9aa6b4');P(CLOUD,[[x-w*1.15,top+1],[x+w*1.3,top+1],[x+w*1.2,top+3.4],[x-w*1.05,top+3.4]],.5);
+ for(let k=0;k<9;k++){const q=(W.T*1.5+k/9)%1;L('rgba(80,110,160,.6)',.3,x-w/2+1+k*w/9,base+.6+q*5,x-w/2+.5+k*w/9,base+1.8+q*5)}}
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+function ci(x,y,w){/* cirrus: thin wispy hooks */for(let k=0;k<5;k++){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.7;g.beginPath();const yy=y+k*1.3,dx=sin(W.T*.3+k)*.4;g.moveTo(x-w/2+dx,yy);g.quadraticCurveTo(x+dx,yy-1.4,x+w/2+dx,yy-2.2+k*.3);g.stroke()}}
+function cc(x,y,w){/* cirrocumulus: rows of tiny puffs */for(let r=0;r<3;r++)for(let k=0;k<w/2;k++)O('#fff',x-w/2+k*2+r*1+sin(W.T*.3)*.3,y+r*1.5,.7,.2)}
+function ac(x,y,w){/* altocumulus: rows of rounded puffs, each a small flat-based cloud */for(let r=0;r<2;r++)for(let k=0;k<w/4.4;k++){const px=x-w/2+k*4.4+r*2.2+sin(W.T*.4+k)*.2,py=y+r*3.4;blob([[px-.9,py-.5,1.2],[px+.7,py-.7,1.3],[px,py-1.5,1.1]],py+.3)}}
+function alst(x0,x1,y){stra(x0,x1,y,2,'#c4ccd6');al(.3,()=>BX('#fff',x0+2,y-.8,x1-x0-4,.4,0))}
+/* ---- air parcels, arrows, a little aircraft ---- */
 function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
-function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
-function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
-function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
-const DECK={"title": {"h": "", "l": [], "qc": false, "s": 0}, "why": {"h": "WHY WEATHER MATTERS", "l": [], "qc": false, "s": 0}, "humid": {"h": "HUMIDITY IS WATER\u2026", "l": [], "qc": false, "s": 0}, "cond": {"h": "CONDENSATION", "l": [], "qc": false, "s": 0}, "subl": {"h": "DEPOSITION", "l": [], "qc": false, "s": 0}, "dew": {"h": "DEW POINT", "l": [], "qc": false, "s": 0}, "rh": {"h": "RELATIVE HUMIDITY", "l": [], "qc": false, "s": 0}, "q1": {"h": "", "l": ["WHAT IS CONDENSATION?A GAS\u2026", "WHAT IS DEW POINT?THE\u2026", "WHAT IS RELATIVE\u2026"], "qc": true, "s": 0}, "below": {"h": "AIR IS HEATED FROM BELOW", "l": [], "qc": false, "s": 0}, "diur": {"h": "DAY WARMS, NIGHT COOLS", "l": [], "qc": false, "s": 0}, "seas": {"h": "EARTH\u2019S TILT MAKES THE\u2026", "l": [], "qc": false, "s": 0}, "conv": {"h": "CONVECTION", "l": [], "qc": false, "s": 0}, "adv": {"h": "ADVECTION", "l": [], "qc": false, "s": 0}, "turb": {"h": "TURBULENCE", "l": [], "qc": false, "s": 0}, "comp": {"h": "COMPRESSION", "l": [], "qc": false, "s": 0}, "lapse": {"h": "HIGHER MEANS COLDER", "l": [], "qc": false, "s": 0}, "rad": {"h": "RADIATION COOLING", "l": [], "qc": false, "s": 0}, "advc": {"h": "ADVECTION COOLING", "l": [], "qc": false, "s": 0}, "adia": {"h": "ADIABATIC PROCESS", "l": [], "qc": false, "s": 0}, "q2": {"h": "", "l": ["HOW IS THE ATMOSPHERE\u2026", "WHAT ARE THE FOUR HEATING\u2026", "WHAT ARE THE THREE COOLING\u2026"], "qc": true, "s": 0}, "bal": {"h": "TEMPERATURE CHANGES\u2026", "l": [], "qc": false, "s": 0}, "cups": {"h": "THE CUP IS THE AIR MASS", "l": [], "qc": false, "s": 0}, "form": {"h": "CLOUDS FORM AT THE DEW\u2026", "l": [], "qc": false, "s": 0}, "rs": {"h": "RAIN OR SNOW?", "l": [], "qc": false, "s": 0}, "q3": {"h": "", "l": ["WHAT HAPPENS AS AIR NEARS ITS\u2026", "WHAT HAPPENS ONCE AIR IS AT\u2026", "HOW CAN IT HAIL IN SUMMER?IT\u2026"], "qc": true, "s": 0}, "driz": {"h": "DRIZZLE", "l": [], "qc": false, "s": 0}, "rain": {"h": "RAIN", "l": [], "qc": false, "s": 0}, "hail": {"h": "HAIL", "l": [], "qc": false, "s": 0}, "pell": {"h": "SNOW PELLETS", "l": [], "qc": false, "s": 0}, "snow": {"h": "SNOW", "l": [], "qc": false, "s": 0}, "prism": {"h": "ICE PRISMS", "l": [], "qc": false, "s": 0}, "ice": {"h": "ICE PELLETS", "l": [], "qc": false, "s": 0}, "q4": {"h": "", "l": ["WHAT ARE THE SEVEN TYPES OF\u2026", "WHAT PROCESS CREATES\u2026", "ICE PELLETS OR FREEZING\u2026"], "qc": true, "s": 0}};
+function parcel(x,y,r,warm,lab){/* a bubble of air with a thermometer */al(.75,()=>O(warm?'rgba(255,150,90,.35)':'rgba(90,150,230,.35)',x,y,r,0));g.setLineDash([.8,.6]);O(null,x,y,r,.3);g.setLineDash([]);BX('#fff',x-.4,y-2,.8,3.4,.15);O(warm?WARM:COOL,x,y+1.6,.7,.15);BX(warm?WARM:COOL,x-.2,y-(warm?1.6:0),.4,warm?3.2:1.6,0);if(lab)txt(lab,x,y-r-1.2,1.3,DARK,'center',700)}
+function plane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#fff',[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P('#fff',[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function station(x){/* the weather station board for checks */BX('#f5f7f9',x-10,16,20,12,.45);txt('QUICK CHECK',x,22,3,K);L(DARK,.5,x-8,28,x-8,39.6);L(DARK,.5,x+8,28,x+8,39.6)}
+const DECK={"title": {"h": "Explain the Effects of Humidity and Temperature on Weather", "k": "EO M336.04 \u00b7 60 min", "t": "Explain the Effects of Humidity and Temperature on Weather EO M336.04 \u00b7 60 min ", "l": [], "qc": false, "s": 0, "i": 0}, "why": {"h": "Why weather matters", "k": "Introduction", "t": "Why weather matters Introduction ", "l": [], "qc": false, "s": 0, "i": 1}, "humid": {"h": "Humidity is water vapour in the air", "k": "Humidity", "t": "Humidity is water vapour in the air Humidity ", "l": [], "qc": false, "s": 0, "i": 2}, "cond": {"h": "Condensation", "k": "Gas to liquid", "t": "Condensation Gas to liquid ", "l": [], "qc": false, "s": 0, "i": 3}, "subl": {"h": "Deposition", "k": "Gas to solid", "t": "Deposition Gas to solid ", "l": [], "qc": false, "s": 0, "i": 4}, "dew": {"h": "Dew point", "k": "Saturation", "t": "Dew point Saturation ", "l": [], "qc": false, "s": 0, "i": 5}, "rh": {"h": "Relative humidity", "k": "How full is the air?", "t": "Relative humidity How full is the air? ", "l": [], "qc": false, "s": 0, "i": 6}, "q1": {"h": "", "k": "", "t": "  GAS WHAT IS DEW POINT?THE\u2026 IN THE AIR", "l": ["GAS", "WHAT IS DEW POINT?THE\u2026", "IN THE AIR"], "qc": true, "s": 0, "i": 7}, "below": {"h": "Air is heated from below", "k": "Temperature: the source", "t": "Air is heated from below Temperature: the source ", "l": [], "qc": false, "s": 0, "i": 8}, "diur": {"h": "Day warms, night cools", "k": "Diurnal variation", "t": "Day warms, night cools Diurnal variation ", "l": [], "qc": false, "s": 0, "i": 9}, "seas": {"h": "Earth\u2019s tilt makes the seasons", "k": "Seasonal variation", "t": "Earth\u2019s tilt makes the seasons Seasonal variation ", "l": [], "qc": false, "s": 0, "i": 10}, "conv": {"h": "Convection", "k": "Heating, 1 of 4", "t": "Convection Heating, 1 of 4 ", "l": [], "qc": false, "s": 0, "i": 11}, "adv": {"h": "Advection", "k": "Heating, 2 of 4", "t": "Advection Heating, 2 of 4 ", "l": [], "qc": false, "s": 0, "i": 12}, "turb": {"h": "Turbulence", "k": "Heating, 3 of 4", "t": "Turbulence Heating, 3 of 4 ", "l": [], "qc": false, "s": 0, "i": 13}, "comp": {"h": "Compression", "k": "Heating, 4 of 4", "t": "Compression Heating, 4 of 4 ", "l": [], "qc": false, "s": 0, "i": 14}, "lapse": {"h": "Higher means colder", "k": "Lapse rate", "t": "Higher means colder Lapse rate ", "l": [], "qc": false, "s": 0, "i": 15}, "rad": {"h": "Radiation cooling", "k": "Cooling, 1 of 3", "t": "Radiation cooling Cooling, 1 of 3 ", "l": [], "qc": false, "s": 0, "i": 16}, "advc": {"h": "Advection cooling", "k": "Cooling, 2 of 3", "t": "Advection cooling Cooling, 2 of 3 ", "l": [], "qc": false, "s": 0, "i": 17}, "adia": {"h": "Adiabatic process", "k": "Cooling, 3 of 3", "t": "Adiabatic process Cooling, 3 of 3 ", "l": [], "qc": false, "s": 0, "i": 18}, "q2": {"h": "", "k": "", "t": "  HOW IS THE ATMOSPHERE\u2026 WHAT ARE THE FOUR HEATING\u2026 WHAT ARE THE THREE\u2026", "l": ["HOW IS THE ATMOSPHERE\u2026", "WHAT ARE THE FOUR HEATING\u2026", "WHAT ARE THE THREE\u2026"], "qc": true, "s": 0, "i": 19}, "bal": {"h": "Temperature changes humidity", "k": "Temperature meets humidity", "t": "Temperature changes humidity Temperature meets humidity ", "l": [], "qc": false, "s": 0, "i": 20}, "cups": {"h": "The cup is the air mass", "k": "Cup activity", "t": "The cup is the air mass Cup activity ", "l": [], "qc": false, "s": 0, "i": 21}, "form": {"h": "Clouds form at the dew point", "k": "Clouds and precipitation", "t": "Clouds form at the dew point Clouds and precipitation ", "l": [], "qc": false, "s": 0, "i": 22}, "rs": {"h": "Rain or snow?", "k": "Solid or liquid?", "t": "Rain or snow? Solid or liquid? ", "l": [], "qc": false, "s": 0, "i": 23}, "q3": {"h": "", "k": "", "t": "  WHAT HAPPENS AS AIR NEARS\u2026 WHAT HAPPENS ONCE AIR IS\u2026 HOW CAN IT HAIL IN\u2026", "l": ["WHAT HAPPENS AS AIR NEARS\u2026", "WHAT HAPPENS ONCE AIR IS\u2026", "HOW CAN IT HAIL IN\u2026"], "qc": true, "s": 0, "i": 24}, "driz": {"h": "Drizzle", "k": "Precipitation, 1 of 7", "t": "Drizzle Precipitation, 1 of 7 ", "l": [], "qc": false, "s": 0, "i": 25}, "rain": {"h": "Rain", "k": "Precipitation, 2 of 7", "t": "Rain Precipitation, 2 of 7 ", "l": [], "qc": false, "s": 0, "i": 26}, "hail": {"h": "Hail", "k": "Precipitation, 3 of 7", "t": "Hail Precipitation, 3 of 7 ", "l": [], "qc": false, "s": 0, "i": 27}, "pell": {"h": "Snow pellets", "k": "Precipitation, 4 of 7", "t": "Snow pellets Precipitation, 4 of 7 ", "l": [], "qc": false, "s": 0, "i": 28}, "snow": {"h": "Snow", "k": "Precipitation, 5 of 7", "t": "Snow Precipitation, 5 of 7 ", "l": [], "qc": false, "s": 0, "i": 29}, "prism": {"h": "Ice prisms", "k": "Precipitation, 6 of 7", "t": "Ice prisms Precipitation, 6 of 7 ", "l": [], "qc": false, "s": 0, "i": 30}, "ice": {"h": "Ice pellets", "k": "Precipitation, 7 of 7", "t": "Ice pellets Precipitation, 7 of 7 ", "l": [], "qc": false, "s": 0, "i": 31}, "q4": {"h": "", "k": "", "t": "  WHAT ARE THE SEVEN TYPES\u2026 WHAT PROCESS CREATES\u2026 BEFORE", "l": ["WHAT ARE THE SEVEN TYPES\u2026", "WHAT PROCESS CREATES\u2026", "BEFORE"], "qc": true, "s": 0, "i": 32}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const FIT={};const MOOD={end:'evening'};const S={};
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ---- the field weather station, close up, through a day and the seasons ---- */
+function rn(i){const x=sin(i*127.1)*43758.5;return x-floor(x)}
+const SKYC={dawn:['#f6b98a','#fde4c8'],day:['#4d9fe0','#d4ecfb'],storm:['#5b6a7c','#a9b4c0'],dusk:['#3a3a6a','#f2a66a'],night:['#0f1a3a','#2a3a64'],winter:['#9fb8cf','#e6eef5']};
+function bg(m='day',o={}){const c=SKYC[m];BX(lg(0,-20,0,40,c[0],c[1]),-120,-60,360,102,0);
+ if((m==='day'||m==='winter')&&!o.nosun)O('#fff3b0',o.sunx??40,o.suny??11,2.6,0);if(m==='dawn')O('#ffd27a',o.sunx??40,30,3,0);if(m==='night'){O('#f4f1e0',20,12,1.8,0);for(let i=0;i<30;i++)O('#fff',8+rn(i)*44,6+rn(i+9)*20,.18,0)}
+ const snow=m==='winter'||o.snow;P(snow?'#eef3f8':'#8fbf6a',[[-120,40],[-120,35],[0,35.6],[30,34.8],[60,35.4],[240,35],[240,70],[-120,70]],0);BX(snow?'#e2eaf2':'#6fa257',-120,40,360,30,0);
+ if(!o.nostation)stationKit(m,snow)}
+function stationKit(m,snow){/* Stevenson screen on legs, rain gauge, wind mast */const x=36;L(DARK,.45,x-2.4,40,x-2.4,33.6);L(DARK,.45,x+2.4,40,x+2.4,33.6);BX('#f7f6f1',x-3.4,27,6.8,6.6,.45);for(let k=0;k<5;k++)L('#bfc4c8',.25,x-3,28.2+k*1.1,x+3,28.2+k*1.1);P('#f7f6f1',[[x-4,27],[x+4,27],[x,25.4]],.4);if(snow)BX('#fff',x-4,26.6,8,.7,0);
+ BX('#c9ced4',22,37,2,3,.35);BX('#5f6873',21.7,36.6,2.6,.6,.25);L(DARK,.4,44,40,44,22);for(let k=0;k<3;k++){const a=T*5+k*TAU/3;L(DARK,.25,44,22,44+cos(a)*1.4,22+sin(a)*.4);O(DARK,44+cos(a)*1.4,22+sin(a)*.4,.3,0)}}
+function lb(t,x,y,c='#14161c'){pill(t,x,y,c,'#fff',1.6)}
+function vap(n=30,x0=12,x1=35,y0=11,y1=23,sp=1){for(let i=0;i<n;i++){const x=x0+((rn(i)*(x1-x0)+T*1.4*sp*(.5+rn(i+3)))%(x1-x0)),y=y0+rn(i+7)*(y1-y0)+sin(T+i)*.6;O('#5aa8e6',x,y,.45,0)}}
+function precip(k,x0=14,x1=46,yt=16,yb=40,n=24){for(let i=0;i<n;i++){const sp={driz:.5,rain:1.3,hail:1.6,pell:1,snow:.25,prism:.08,ice:1.4}[k],q=((T*sp*.5+rn(i))%1),x=x0+rn(i+5)*(x1-x0)+(k==='snow'?sin(T+i)*1.2:0),y=mix(yt,yb,q);
+ if(k==='driz')O('#4a7fb0',x,y,.18,0);else if(k==='rain')L('#3a6fa8',.35,x,y,x-.3,y+1.6);else if(k==='hail'){O('#fff',x,y,.7,.25)}else if(k==='pell'){O('#fff',x,y,.45,.15)}else if(k==='ice'){O('rgba(220,240,255,.9)',x,y,.45,.2)}else if(k==='snow'){g.save();g.translate(x,y);g.rotate(T+i);for(let a=0;a<3;a++){g.rotate(PI/3);L('#fff',.25,-.9,0,.9,0)}g.restore()}else if(k==='prism'){al(.5+.5*sin(T*6+i*3),()=>{L('#fff',.2,x-.8,y,x+.8,y);L('#fff',.2,x,y-.8,x,y+.8)})}}}
+function bounce(k){/* pellets and hail bounce off the ground */for(let i=0;i<8;i++){const q=(T*.9+i/8)%1,x=16+i*3.6,y=40-sin(q*PI)*3*(1-q);O(k==='ice'?'rgba(220,240,255,.9)':'#fff',x,y,k==='hail'?.7:.45,.2)}}
+function hygro(x,y,r,v){O('#fff',x,y,r,.45);for(let i=0;i<=10;i++){const a=PI*.8+i*PI*1.4/10;L(DARK,.25,x+r*.85*cos(a),y+r*.85*sin(a),x+r*.7*cos(a),y+r*.7*sin(a))}const a=PI*.8+v*PI*1.4;L('#d42a20',.45,x,y,x+r*.8*cos(a),y+r*.8*sin(a));O(DARK,x,y,.4,0);txt(Math.round(v*100)+'%',x,y+r*.45,r*.28,DARK)}
+function therm(x,y,v,c='#d42a20'){BX('#fff',x-.8,y-10,1.6,10,.3);O(c,x,y+.6,1.4,.3);BX(c,x-.4,y-1-v,.8,1+v,0)}
+function heat(x0,x1){for(let i=0;i<6;i++){const x=x0+i*(x1-x0)/5,ph=T*2+i;g.strokeStyle='rgba(255,140,60,.7)';g.lineWidth=.35;g.beginPath();for(let s=0;s<=10;s++){const y=38-s*1.4-((T*2)%1.4);s?g.lineTo(x+sin(ph+s*.8)*.6,y):g.moveTo(x+sin(ph)*.6,y)}g.stroke()}}
+function cup(x,y,lev){P('rgba(255,255,255,.6)',[[x-5,y-12],[x+5,y-12],[x+4,y],[x-4,y]],.45);const h=min(12,lev*12);P('rgba(90,168,230,.7)',[[x-4-h/12,y-h],[x+4+h/12,y-h],[x+4,y],[x-4,y]],0);if(lev>1)for(let k=0;k<4;k++){const q=(T*.8+k/4)%1;O('#5aa8e6',x+5+q*1.2,y-12+q*12,.35,0)}}
+const VIEWS={x:()=>{bg();return null}};const ROUTE=[];const ORDER=['x'];
+const S={
+ title:{d(){bg('day');cu(22,14,10,6,1);cad(25.6,40.4,.5,{mouth:'smile',look:[1,-.2],skin:CSK[3],hair:CHR[2],ph:1})}},
+ why:{d(){bg('day');cu(20,16,9,7,1);cu(38,10,8,5,2)}},
+ humid:{d(){bg('day');vap(40);lb('WATER VAPOUR IN THE AIR',28,14,'#1f6fb5')}},
+ cond:{d(){bg('day');const q=(T*.2)%1;for(let i=0;i<30;i++){const a=rn(i)*TAU,r=10*(1-q)+2,x=26+cos(a)*r*1.6,y=18+sin(a)*r*.7;O('#5aa8e6',x,y,.45,0)}if(q>.5)al((q-.5)*2,()=>cu(26,20,9,5,1));lb('GAS TO LIQUID',28,30,'#1f6fb5')}},
+ subl:{d(){bg('winter',{snow:1});const q=(T*.2)%1;for(let i=0;i<10;i++){const x=14+i*3.2,y=34.4-(i%3)*.4;g.save();g.translate(x,y);for(let a=0;a<3;a++){g.rotate(PI/3);L('#fff',.3,-q*1.4,0,q*1.4,0)}g.restore()}vap(16,12,40,14,30);lb('GAS TO SOLID: FROST',28,14,'#1f6fb5')}},
+ dew:{d(){bg('dawn');for(let i=0;i<18;i++){const x=12+i*1.9;L('#4f8a4a',.4,x,40,x+.4,37.4);O('rgba(220,240,255,.95)',x+.4,37.2,.35+.1*sin(T+i),.15)}const q=.5+.5*sin(T*.5);therm(18,30,6-q*2,'#d42a20');therm(22,30,3.6,'#1f6fb5');lb('DEW POINT',20,16)}},
+ rh:{d(){bg('day');hygro(26,22,8,.4+.55*(.5+.5*sin(T*.5)));lb('HOW FULL IS THE AIR?',26,33)}},
+ q1:{d(){bg('day');cu(20,16,9,6,1)}},
+ below:{d(){bg('day',{suny:4});for(let k=0;k<4;k++){const q=(T*.6+k/4)%1;al(1-q,()=>arrowR(40-k*5,6+q*24,38-k*5-q*2,10+q*24,'#ffcf24',.5))}heat(14,30);lb('HEATED FROM BELOW',22,16,'#d42a20')}},
+ diur:{d(){const t=(T*.08)%1,dayp=sin(t*PI);const m=dayp>.2?'day':'night';bg(m,{sunx:mix(12,40,t),suny:32-dayp*20});lb(dayp>.2?'DAY WARMS':'NIGHT COOLS',24,14,dayp>.2?'#d42a20':'#1f6fb5')}},
+ seas:{d(){bg('day',{nostation:1,nosun:1});O('#ffcf24',18,22,3.4,.4);const a=T*.4,x=30+11*cos(a),y=22+4*sin(a);g.save();g.translate(x,y);g.rotate(.41);O('#3a8ad8',0,0,2.6,.4);P('#5fb85a',[[-1,-1.4],[1,-1],[.6,.8],[-1.2,.6]],0);L(DARK,.3,0,-3.6,0,3.6);g.restore();g.setLineDash([.8,.6]);g.strokeStyle='rgba(20,22,28,.4)';g.lineWidth=.25;g.beginPath();g.ellipse(30,22,11,4,0,0,TAU);g.stroke();g.setLineDash([]);lb('THE TILT MAKES THE SEASONS',28,34)}},
+ conv:{d(){bg('day');for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(18+k*6,38-q*20,1.6+q*1.2,1)}cu(24,16,10,6,1);lb('CONVECTION',36,34,'#d42a20')}},
+ adv:{d(){bg('day');for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(10+q*36,28+k*3,2,1)}for(let k=0;k<3;k++)arrowR(14,18+k*2,22,18+k*2,'#5f6873',.4);lb('ADVECTION: CARRIED BY WIND',28,14)}},
+ turb:{d(){bg('day');for(let k=0;k<5;k++){const x=14+k*6,y=33-((k*3)%5);g.strokeStyle='#5f6873';g.lineWidth=.4;g.beginPath();g.arc(x,y,2,T*3+k,T*3+k+4.6);g.stroke()}lb('TURBULENCE MIXES IT',28,20)}},
+ comp:{d(){bg('day');const q=(T*.2)%1;parcel(26,12+q*22,3.4-q*1.4,q>.4);arrowR(32,14,32,30,'#d42a20',.5);lb('SINKING AIR WARMS',28,40.5,'#d42a20')}},
+ lapse:{d(){bg('day');L(DARK,.4,20,38,20,8);for(let i=0;i<6;i++){L(DARK,.3,19,38-i*6,21,38-i*6);lb((15-i*2).toFixed(0)+'°C',26,38-i*6,i<3?'#d42a20':'#1f6fb5')}cad(14,40.4,.4,{mouth:'smile',look:[1,-.6],skin:CSK[1],hair:CHR[3],ph:0})}},
+ rad:{d(){bg('night');for(let k=0;k<5;k++){const q=(T*.4+k/5)%1;al(1-q,()=>{g.strokeStyle='rgba(255,170,100,.7)';g.lineWidth=.35;g.beginPath();for(let s=0;s<=6;s++){const y=38-q*16-s*1.2;s?g.lineTo(14+k*6+sin(s+T)*.5,y):g.moveTo(14+k*6,y)}g.stroke()})}al(.6+.2*sin(T*.5),()=>stra(-20,60,37,2.4,'rgba(230,236,242,.8)'));lb('GROUND COOLS: FOG',28,16,'#1f6fb5')}},
+ advc:{d(){bg('day',{nostation:1});P('#4a9ad0',[[16,36.6],[46,36.6],[48,39.6],[14,39.6]],.25);for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(6+q*30,28+k*2,1.8,1)}al(.7,()=>stra(18,50,34.4,2.6,'rgba(230,236,242,.85)'));lb('WARM AIR OVER COLD WATER',28,16)}},
+ adia:{d(){bg('day');const q=(T*.15)%1;parcel(24,38-q*22,1.6+q*2.4,q<.5);if(q>.7)cu(24,16,9,5,1);lb('RISES, EXPANDS, COOLS',28,40.4,'#1f6fb5')}},
+ q2:{d(){bg('day');heat(14,30)}},
+ bal:{d(){bg('day');for(const [x,warm] of[[18,1],[34,0]]){BX(warm?'rgba(255,150,90,.18)':'rgba(90,150,230,.18)',x-6,14,12,14,.4);for(let i=0;i<16;i++)O('#5aa8e6',x-5+rn(i)*10,15+rn(i+4)*12,.45,0);if(!warm)for(let k=0;k<3;k++){const q=(T*.6+k/3)%1;O('#3a6fa8',x-3+k*3,28+q*8,.45,0)}}lb('WARM: ROOM TO SPARE',18,31,'#d42a20');lb('COLD: FULL',34,31,'#1f6fb5')}},
+ cups:{d(){bg('day',{nostation:1});const lev=.7+.5*(.5+.5*sin(T*.5));cup(28,34,lev);lb('THE CUP IS THE AIR MASS',28,14)}},
+ form:{d(){bg('day');g.setLineDash([1,.7]);L('#1f6fb5',.35,8,18,50,18);g.setLineDash([]);const q=(T*.15)%1;parcel(26,38-q*20,2,1);cu(26,18,10,6,1);lb('DEW POINT',14,16.2,'#1f6fb5')}},
+ rs:{d(){bg('storm');stra(12,52,14,5,'#c4ccd6');g.setLineDash([1,.7]);L('#14161c',.35,8,24,50,24);g.setLineDash([]);precip('snow',14,46,12,24,16);precip('rain',14,46,24,40,18);lb('0°C',12,22.4)}},
+ q3:{d(){bg('day');cu(24,18,10,6,1)}},
+ driz:{d(){bg('storm');stra(12,52,16,5,'#c4ccd6');precip('driz',12,46,14,40,40);lb('DRIZZLE',28,30,'#1f6fb5')}},
+ rain:{d(){bg('storm');stra(12,52,15,5,'#a9b4c0');precip('rain',12,46,13,40,30);lb('RAIN',28,30,'#1f6fb5')}},
+ hail:{d(){bg('storm');cb(28,27,13,8);precip('hail',21,36,28,40,10);bounce('hail');lb('HAIL',16,30,'#14161c')}},
+ pell:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#c4ccd6');precip('pell',12,46,13,40,18);bounce('pell');lb('SNOW PELLETS',28,26)}},
+ snow:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#d4dbe3');precip('snow',12,46,13,40,30);lb('SNOW',28,26,'#1f6fb5')}},
+ prism:{d(){bg('winter',{snow:1});precip('prism',12,46,10,36,40);lb('ICE PRISMS',28,30,'#1f6fb5')}},
+ ice:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#c4ccd6');precip('ice',12,46,13,40,20);bounce('ice');lb('ICE PELLETS',28,26)}},
+ q4:{d(){bg('winter',{snow:1});precip('snow',12,46,10,40,20)}},
+ end:{d(){bg('dusk');cu(22,18,9,5,1)}}
+};
+const FIT={};const MOOD={};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#e8e2d4','#e8e2d4','#d8d0bf'],hill:['#d8d0bf','#d8d0bf'],ground:['#b9a98c','#a99878'],deco:'#e8e2d4'},evening:{sky:['#4a4458','#4a4458','#3c3848'],hill:['#3c3848','#3c3848'],ground:['#5a5048','#4a4038'],deco:'#4a4458',dk:1}},
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
