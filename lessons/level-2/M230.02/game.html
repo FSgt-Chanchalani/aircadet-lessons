@@ -132,7 +132,7 @@ sections[2].rounds=[{type:'custom',make(){const set=shuf([1,1,1,1,0,0,0]).slice(
  {type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['The Lancaster had four engines',true],['Invasion stripes were red and gold',false],['LW170 was a Halifax',true],['The Lancaster helped sink the Tirpitz',true],['Stripes told friendly fighters to shoot',false],['The stripes went on the day before D-Day',true],['The RCAF retired the Lancaster in 1964',true],['The Lancaster was a glider',false]],secs:25,why:'All from the aircraft of D-Day.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' methods',scoreName:'Methods',teamNames:["Red team", "Blue team"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' methods',scoreName:'Methods',teamNames:["Red team", "Blue team"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

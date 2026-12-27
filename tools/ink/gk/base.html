@@ -133,7 +133,7 @@ sections[1].rounds.push({type:'custom',make:()=>{const a=ITEMS.filter(x=>!x[1]).
   const draw=()=>{bs.forEach((b,i)=>{b.textContent=set[i][0]+(st[i]<0?'':st[i]?'  · Complementary':'  · Mandatory');b.dataset.n=st[i]<0?'?':st[i]?'C':'M';b.classList.toggle('in',st[i]>=0);b.style.borderLeft=st[i]<0?'':'6px solid '+(st[i]?TEAL:ORA)});go.disabled=st.some(v=>v<0)};
   go.onclick=()=>{const ok=set.filter((x,i)=>x[1]===st[i]).length;done(ok===6,ok/6,ok+' of 6 docked right')};box.replaceChildren(...bs,go);draw()}}}});
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' modules',scoreName:'Station',teamNames:['Orange station','Teal station'],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' modules',scoreName:'Station',teamNames:['Orange station','Teal station'],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const STARS=Array.from({length:120},()=>[random(),random(),random()]);

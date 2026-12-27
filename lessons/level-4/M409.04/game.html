@@ -126,7 +126,7 @@ sections[1].rounds=[{type:'match',make:()=>({q:'Match each learning target to wh
  {type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['A rubric lists criteria',true],['A checklist can assess a group',true],['Matching is an extended written response',false],['Personal communication means talking with the cadet',true],['Instructions help keep assessments consistent',true],['A skill can be assessed without watching it',false],['Multiple choice is a selected response',true],['The plan says when assessments occur',true]],secs:25,why:'All from the plan, the instructions and the instruments.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' checks',scoreName:'Checks',teamNames:["Red team", "Blue team"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' checks',scoreName:'Checks',teamNames:["Red team", "Blue team"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

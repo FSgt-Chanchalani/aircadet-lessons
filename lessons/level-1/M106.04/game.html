@@ -118,7 +118,7 @@ sections[1].task=()=>({q:'Put these commands in the order you hear them.',order:
 sections[0].task=()=>({q:'Put the start of "Relay, load, commence firing" in order.',order:['Pick up the rifle with the left hand','Safety catch ON','Pump, pause 3 seconds','Pump handle closed','Load the pellet','Close the bolt'],why:'Pick up, safety ON, pump and pause, close the pump, load, close the bolt.'});
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' commands',scoreName:'Commands',teamNames:["Red team", "Blue team"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' commands',scoreName:'Commands',teamNames:["Red team", "Blue team"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

@@ -23,7 +23,7 @@ for m in re.finditer(r'<section class="slide"([^>]*)>(.*?)</section>',s,re.S):
   stp=re.search(r'data-steps="(\d+)"',attrs)
   D[sid]={'h':clean(h2.group(1)) if h2 else '','k':clean(k.group(1)) if k else '','t':(clean(h2.group(1)) if h2 else '')+' '+(clean(k.group(1)) if k else '')+' '+' '.join(lis),'l':lis[:5],'qc':qc,'s':int(stp.group(1)) if stp else 0,'i':len(order)-1}
 js="const DECK="+json.dumps(D)+";\n"+r"""
-function tags(d,st,A){if(!A||d.qc)return;const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
 function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
 function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
 """

@@ -124,7 +124,7 @@ sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[
  live({q:'Keep the class engaged. Tap the principle that fixes each problem before the light runs out.',why:'Pick the principle that fits the problem in front of you.',picks:PR,cards:[['The cadets are not curious.','Interest'],['The cadets do not understand the words you use.','Comprehension'],['Nobody can tell which point matters most.','Emphasis'],['Everyone has been sitting and listening.','Participation'],['Cadets leave feeling they did nothing.','Accomplishment'],['You do not know if they understood.','Confirmation'],['The new material is too hard for them.','Comprehension'],['Your voice never changes.','Emphasis'],['There is nothing for cadets to do.','Participation']]})];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red class", "Blue class"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red class", "Blue class"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

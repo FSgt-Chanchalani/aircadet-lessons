@@ -113,7 +113,7 @@ sections[0].rounds=[{type:'match',make:()=>({q:'Match each responsibility to wha
 sections[1].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Yelling at new recruits earns respect',false],['Respect is earned by showing respect',true],['Being aware of safety hazards is a Level Two responsibility',true],['Short-term goals take more than a year',false],['Attending every parade night for three months is a short-term goal',true],['Getting promoted is a long-term goal',true],['Only officers need to set goals',false]],secs:25,why:'Responsibilities and goal mapping.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

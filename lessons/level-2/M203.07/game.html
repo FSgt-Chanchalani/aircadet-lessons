@@ -112,7 +112,7 @@ sections[1].rounds=[{type:'match',make:()=>({q:'Match what the leader says to th
 sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Integrity only counts when someone is watching',false],['Integrity builds trust',true],['If words and actions differ, the team is inconsistent',true],['Integrity is a one-time act',false],['Fairness and sincerity show integrity',true],['A good image matters more than a solid reputation',false],['Trust builds confidence',true]],secs:25,why:'Personal integrity.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' cadets',scoreName:'Cadets',teamNames:["Red squad", "Blue squad"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};

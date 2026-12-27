@@ -114,7 +114,7 @@ sections[0].rounds=[{type:'match',make:()=>({q:'Match each letter of GRIT to wha
 sections[2].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['Never point rifles at people',true],['Horseplay is fine if the range is quiet',false],['Always point rifles down range',true],['Follow the RSO’s directions at all times',true],['In the briefing, loading is real',false],['A sling is an allowed aid',true],['Skip hand-washing if you wore gloves',false]],secs:25,why:'Range rules and activities.'})}];
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' commands',scoreName:'Commands',teamNames:["Red team", "Blue team"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' commands',scoreName:'Commands',teamNames:["Red team", "Blue team"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(item){CUR=(item&&item.q&&typeof item.q[3]==='string')?item.q[3]:'';fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
