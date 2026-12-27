@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M203.08, participate in team-building activities. A circus big top: two trust games in the ring. The palm-push balance game (pairs squat face to face, palms together, slow-motion pushes, feet move and you lose) and Slice and Dice (two lines make a corridor of arms that ripple up as each cadet walks, runs and sprints through). Horseplay stops the activity.">
 <link rel="stylesheet" href="../../../assets/fonts.css">
 <style>
-/* VOICE: a friendly senior cadet leader: real cadet life, short and clear.
-   IDEA: the squadron drill hall: two trust games in the drill hall: palm push in pairs and slice and dice down a corridor of arms. The rolling whiteboard holds the key words and the cadets act the ideas out.
-   PICTURE: the inked drill hall with high windows, trusses, pennants and honour boards, inked cartoon cadets with expressive faces, speech bubbles, the rolling whiteboard on its stand.
-   COLOUR and TYPE: drill hall cream and wood, uniform blue, marker blue, green and red. Barlow Condensed for labels, Barlow for text.
-   LAYOUT: words left, the hall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
-:root{--bg:#ece4d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+/* VOICE: a friendly senior cadet coaching peers.
+   IDEA: a night under the big top: the ringmaster announces the one safety rule, then the trust games play out in the circus ring: palm push in pairs, and slice and dice through a corridor of arms that rise in a ripple, faster and faster.
+   PICTURE: an inked striped circus tent with string lights and spotlights, a sawdust ring, an audience, inked cartoon cadets in bright shirts, a ringmaster and a rule sign.
+   COLOUR and TYPE: tent red and cream, night purple, sawdust tan, shirts in red, blue, green, gold and purple. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the ring right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
 body.dk{color:var(--inkdk)}
@@ -95,7 +95,7 @@ body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{
 <script src="../../../assets/world.js"></script>
 <script>
 {
-/* ================= EO M203.08: the squadron drill hall ================= */
+/* ================= EO M203.08: the big top ================= */
 const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
 const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
 /* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
@@ -174,31 +174,97 @@ function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair
  if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
  P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
  if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
-const DECK={"title": {"h": "", "l": [], "qc": false, "s": 0}, "why": {"h": "TRUST MAKES TEAMS", "l": ["PRACTISE COMMUNICATION", "BUILD POSITIVE GROUP DYNAMICS"], "qc": false, "s": 0}, "safe": {"h": "ONE RULE", "l": ["THE ACTIVITY WILL BE STOPPED\u2026"], "qc": false, "s": 0}, "pairs": {"h": "PALM PUSH", "l": ["FIND A PARTNER", "SQUAT, FACE EACH OTHER"], "qc": false, "s": 2}, "palms": {"h": "PALMS TOGETHER", "l": ["FINGERS TO THE CEILING", "PUSH OR PULL BACK IN SLOW\u2026"], "qc": false, "s": 2}, "lose": {"h": "FEET MOVE, YOU LOSE", "l": ["MOST GAMES END WITH BOTH\u2026", "CHANGE PARTNERS"], "qc": false, "s": 2}, "q1": {"h": "", "l": ["HOW DO YOU START?SQUAT, FACE\u2026", "HOW DO YOU MOVE?ONLY IN SLOW\u2026", "HOW DO YOU LOSE?YOUR FEET\u2026"], "qc": true, "s": 0}, "lines": {"h": "SLICE AND DICE", "l": ["TWO LINES MAKE A CORRIDOR", "ARMS OUT, OVERLAP A HAND WIDTH"], "qc": false, "s": 2}, "walk": {"h": "WALK THE CORRIDOR", "l": ["FIRST CADET PEELS OFF", "ARMS RISE AND LOWER: A RIPPLE", "JOIN THE END"], "qc": false, "s": 3}, "fast": {"h": "FASTER AND FASTER", "l": ["WALK FAST, RUN, SPRINT", "ARMS CHOP UP AND DOWN"], "qc": false, "s": 2}, "q2": {"h": "", "l": ["HOW DO THE LINES STAND?FACING\u2026", "HOW FAR DO ARMS OVERLAP?ABOUT\u2026", "WHAT STOPS THE\u2026"], "qc": true, "s": 0}, "end": {"h": "", "l": ["TRUST GAMES PRACTISE\u2026", "WHEN A TEAM TRUSTS EACH\u2026", "PROTECT THE TRUST OTHERS GIVE\u2026"], "qc": false, "s": 0}};
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('AIR CADET',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Participate in Team-Building Activities", "k": "EO M203.08 \u00b7 30 min", "t": "Participate in Team-Building Activities EO M203.08 \u00b7 30 min ", "l": [], "qc": false, "s": 0, "i": 0}, "why": {"h": "Trust makes teams", "k": "Why it matters", "t": "Trust makes teams Why it matters PRACTISE COMMUNICATION BUILD POSITIVE GROUP\u2026", "l": ["PRACTISE COMMUNICATION", "BUILD POSITIVE GROUP\u2026"], "qc": false, "s": 0, "i": 1}, "safe": {"h": "One rule", "k": "Safety \u00b7 both games", "t": "One rule Safety \u00b7 both games THE ACTIVITY WILL BE\u2026", "l": ["THE ACTIVITY WILL BE\u2026"], "qc": false, "s": 0, "i": 2}, "pairs": {"h": "Palm push", "k": "Activity 1 \u00b7 10 min", "t": "Palm push Activity 1 \u00b7 10 min PARTNER SQUAT", "l": ["PARTNER", "SQUAT"], "qc": false, "s": 2, "i": 3}, "palms": {"h": "Palms together", "k": "Activity 1 \u00b7 Palm push", "t": "Palms together Activity 1 \u00b7 Palm push CEILING SLOW MOTION", "l": ["CEILING", "SLOW MOTION"], "qc": false, "s": 2, "i": 4}, "lose": {"h": "Feet move, you lose", "k": "Activity 1 \u00b7 Palm push", "t": "Feet move, you lose Activity 1 \u00b7 Palm push BOTH CHANGE PARTNERS", "l": ["BOTH", "CHANGE PARTNERS"], "qc": false, "s": 2, "i": 5}, "q1": {"h": "", "k": "Check \u00b7 Palm push", "t": " Check \u00b7 Palm push SQUAT SLOW MOTION FEET MOVE", "l": ["SQUAT", "SLOW MOTION", "FEET MOVE"], "qc": true, "s": 0, "i": 6}, "lines": {"h": "Slice and dice", "k": "Activity 2 \u00b7 15 min", "t": "Slice and dice Activity 2 \u00b7 15 min CORRIDOR HAND WIDTH", "l": ["CORRIDOR", "HAND WIDTH"], "qc": false, "s": 2, "i": 7}, "walk": {"h": "Walk the corridor", "k": "Activity 2 \u00b7 Slice and dice", "t": "Walk the corridor Activity 2 \u00b7 Slice and dice PEELS OFF RISE END", "l": ["PEELS OFF", "RISE", "END"], "qc": false, "s": 3, "i": 8}, "fast": {"h": "Faster and faster", "k": "Activity 2 \u00b7 More confident", "t": "Faster and faster Activity 2 \u00b7 More confident RUN CHOP", "l": ["RUN", "CHOP"], "qc": false, "s": 2, "i": 9}, "q2": {"h": "", "k": "Check \u00b7 Slice and dice", "t": " Check \u00b7 Slice and dice FACING HAND WIDTH HORSEPLAY", "l": ["FACING", "HAND WIDTH", "HORSEPLAY"], "qc": true, "s": 0, "i": 10}, "end": {"h": "", "k": "", "t": "  COMMUNICATION TRUSTS PROTECT THE TRUST OTHERS\u2026", "l": ["COMMUNICATION", "TRUSTS", "PROTECT THE TRUST OTHERS\u2026"], "qc": false, "s": 0, "i": 11}};
 
-function gen(id){const d=DECK[id]||{h:'',l:[]},st=W.ST;const B=()=>{if(d.qc){btxt('QUICK CHECK',24,-2,4.2,MK[3]);return}btxt(d.h,24,-11,2.8,MK[1]);const n=d.l.length,z=n>4?1.8:2.2,gap=n>4?3.4:4.2;d.l.forEach((t,i)=>{if(d.s&&i>=st)return;tickB(11,-5+i*gap,MK[i%3]);btxt(t,13.6,-5+i*gap,z,i===st-1?MK[1]:MK[3],'left')})};
- if(typeof LIFE!=='undefined'){hall(LIFE.mood||'day');wb(B,10,44);lead(3,.8,{R:[10,-26]});backs([[14,1,{hand:(st%2)?1:0}],[26],[38,1,{hand:st>1&&st%2===0?-1:0}]]);return}
- room('day',{board:B});teacher(4,.76,{R:[9,-24],mouth:'talk'});desks([[14,1,{hand:(st%2)?1:0}],[24],[34,1,{hand:st>1&&st%2===0?-1:0}],[44]])}
-const LIFE={mood:'day'};
-function palms(push){cad(17,40.4,.78,{look:[1,0],mouth:push?'grin':'smile',R:[7.4,-22],L:[6.4,-20],ph:1,skin:CSK[0],hair:CHR[1]});cad(29,40.4,.78,{look:[-1,0],mouth:'smile',L:[-7.4,-22],R:[-6.4,-20],ph:2,skin:CSK[3],hair:CHR[0],long:true})}
-function corridor(q,sp=1){for(let i=0;i<5;i++){const x=8+i*8,a=sin(W.T*2*sp+i)*.6;cad(x,32,.5,{look:[0,1],mouth:'smile',L:[-2,-20+a*8],R:[2,-20-a*8],skin:CSK[i%5],hair:CHR[(i+1)%5],ph:i});cad(x+2,46,.5,{look:[0,-1],mouth:'smile',L:[-2,-20-a*8],R:[2,-20+a*8],skin:CSK[(i+2)%5],hair:CHR[(i+3)%5],ph:i+5})}cad(-4+q*52,40,.56,{walk:W.T*4,look:[1,0],mouth:'o',skin:CSK[4],hair:CHR[4],long:true,ph:9})}
-const S={
- title:{d(){hall('day');palms(0);crew([4,42],.6)}},
- safe:{d(){hall('day');pill('ONE RULE: SAFETY FIRST',24,-9,'#d42a20','#fff',2.6);crew([10,18,26,34,42],.62)}},
- pairs:{d(){hall('day');palms(0);pill('IN PAIRS',23,-9,DARK)}},
- palms:{d(){hall('day');palms(1);pill('PALMS TOGETHER',23,-9,'#1f6fb5')}},
- lose:{d(){hall('day');const q=(W.T%3)/3;cad(17-q*2,40.4,.78,{look:[1,0],mouth:'o',walk:W.T*6,R:[7.4,-22],L:[6.4,-20],ph:1,skin:CSK[0],hair:CHR[1]});cad(29,40.4,.78,{look:[-1,0],mouth:'grin',L:[-7.4,-22],R:[-6.4,-20],ph:2,skin:CSK[3],hair:CHR[0],long:true});pill('FEET MOVE, YOU LOSE',23,-9,'#d42a20')}},
- lines:{d(){hall('day');corridor(0,0);pill('TWO LINES, ARMS OUT',22,-9,DARK)}},
- walk:{d(){hall('day');corridor((W.T%8)/8,.6);pill('WALK THE CORRIDOR',22,-9,'#1f6fb5')}},
- fast:{d(){hall('day');corridor((W.T%4)/4,1.6);pill('FASTER AND FASTER',22,-9,'#1f8a3a')}}
-};
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== a night under the big top: two trust games in the circus ring ===== */
+const GY=40;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.15)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const SH=['#d42a20','#1f6fb5','#2f8a3a','#e2a83a','#7a3fa0','#e2733a'];
+let CURID='title';
+const ORDERS=['title','why','safe','pairs','palms','lose','q1','lines','walk','fast','q2','end'];
+const at=id=>CURID===id,S_=()=>W.ST;
+function tent(){BX('#2a1430',-80,-80,260,200,0);for(let k=0;k<14;k++){P(k%2?'#c0202a':'#f3ecd8',[[30,-30],[-60+k*14,GY+2],[-46+k*14,GY+2]],0)}BX('rgba(20,10,30,.45)',-80,-80,260,200,0);
+ L('#8a6238',1,30,-30,30,GY);for(let k=0;k<20;k++){const a=k/20*PI;O(['#ffcf24','#fff'][k%2],30+cos(a)*50,-10-sin(a)*12+20,.5+.2*sin(T*3+k),0)}
+ for(let k=0;k<3;k++){g.save();g.globalAlpha=.12;g.fillStyle='#fff6c0';g.beginPath();g.moveTo(10+k*20,-30);g.lineTo(18+k*12-8,GY);g.lineTo(18+k*12+8,GY);g.closePath();g.fill();g.restore()}
+ BX('#d8b47a',-80,GY,260,30,0);g.fillStyle='#c99a62';g.strokeStyle=DARK;g.lineWidth=.4;g.beginPath();g.ellipse(30,GY+4,40,6,0,0,TAU);g.fill();g.stroke();g.strokeStyle='#d42a20';g.lineWidth=1.2;g.beginPath();g.ellipse(30,GY+4,41,6.6,0,0,TAU);g.stroke();
+ for(let r=0;r<2;r++)for(let i=0;i<16;i++){const x=-14+i*6+r*3;O('#14161c',x,GY+12+r*4,1.6,0);O(CSK[(i+r)%5],x,GY+10.4+r*4,1.1,0)}}
+function cdt(x,y,k,m='smile',lk=[0,0],s=.34){cad(x,y,s,kc(m,lk,k,{c:SH[k%6]}))}
+function arm(x,y,s,dir,up){const sx=x+dir*s*3.6,sy=y-s*21;const a=-up*1.1;L(CSK[0],s*3,sx,sy,sx+dir*cos(a)*s*14,sy+sin(a)*s*14)}
+function scene(){tent();const s=S_();
+ if(['title','why','end'].includes(CURID)){cad(14,GY,.42,kc('talk',[1,0],1,{c:'#d42a20'}));BX('#14161c',11.8,GY-17,4.4,1,.2);BX('#14161c',12.6,GY-20.6,2.8,3.8,.2);for(let k=0;k<4;k++)cdt(26+k*7,GY,k+1,'grin',[0,0]);if(at('why')){lab('TRUST',30,6,'#d42a20');lab('COMMUNICATION',30,10.4,'#1f6fb5');lab('GROUP DYNAMICS',30,14.8,'#2f8a3a')}if(at('end'))for(let k=0;k<5;k++)star(10+k*10,4+sin(T*3+k),1)}
+ if(at('safe')){cad(30,GY,.46,kc('talk',[0,0],1,{c:'#d42a20'}));BX('#fff',14,2,32,12,.4);BX('#d42a20',14,2,32,3,0);txt('ONE RULE',30,4.2,1.4,'#fff');txt('THE ACTIVITY WILL BE STOPPED',30,8.6,1.05,'#14161c');txt('IF HORSEPLAY OCCURS.',30,11.4,1.05,'#14161c')}
+ if(['pairs','palms','lose','q1'].includes(CURID)){const p=at('lose')&&s>=1?sin(T*2)*.2:0;[[22,1,1],[38,3,-1]].forEach(([x,k,d],i)=>{const lean=(at('palms')&&s>=2?sin(T*1.2+i*PI)*.06:0)+(i?p:-p);g.save();g.translate(x,GY);g.rotate(lean*d);cad(0,0,.4,kc('smile',[d,0],k,{c:SH[k]}));g.restore()});
+  if(!at('pairs')||s>=2){L(CSK[1],.9,25,GY-11,29.6,GY-11.6);L(CSK[3],.9,35,GY-11,30.4,GY-11.6);O('#fff',30,GY-11.6,.7,.2)}
+  if(at('pairs')){if(s>=1)lab('FIND A PARTNER',30,6,'#1d3f7a');if(s>=2)lab('SQUAT, FACE EACH OTHER',30,10.4,'#2f8a3a')}
+  if(at('palms')){if(s>=1){L('#fff',.3,30,GY-13,30,GY-17);P('#fff',[[29.4,GY-17],[30.6,GY-17],[30,GY-18.2]],0);lab('FINGERS TO THE CEILING',30,6,'#1f6fb5')}if(s>=2)lab('SLOW MOTION',30,10.4,'#e2a83a')}
+  if(at('lose')){if(s>=1){O('rgba(212,42,32,.3)',22,GY+1,2.4,0);lab('FEET MOVE, YOU LOSE',30,6,'#d42a20')}if(s>=2){const q=(T*.3)%1;lab('CHANGE PARTNERS',30,10.4,'#2f8a3a')}}}
+ if(['lines','walk','fast','q2'].includes(CURID)){const n=5,walking=at('walk')||at('fast'),speed=at('fast')?(s>=2?.5:.3):.12,q=(T*speed)%1,wx=mix(4,58,q);
+  /* the corridor seen from its end: two lines face each other, the walker comes down the middle */
+  const showArms=!(at('lines')&&s<2),wq=walking?q:-1;const drawWalker=()=>{const d=wq,sc=.2+.22*d;cdt(30,GY-10+12*d,4,'grin',[0,0],sc)};let wd=false;
+  for(let i=0;i<n;i++){const d=i/(n-1);if(walking&&!wd&&wq<d){drawWalker();wd=true}const sc=.2+.22*d,y=GY-10+12*d,off=5+11*d,near=walking?clamp(1-abs(d-wq)*4):0,up=at('fast')&&s>=2?abs(sin(T*8+i)):near;
+   [[30-off,1],[30+off,-1]].forEach(([x,dir],j)=>{cdt(x,y,i+j*3,'smile',[dir,0],sc);if(showArms){const sx=x+dir*sc*3.6,sy=y-sc*21,a=-up*1.2,len=off-sc*2.6+1.2;L(CSK[(i+j)%5],sc*3.2,sx,sy,sx+dir*cos(a)*len,sy+sin(a)*len)}})}
+  if(walking&&!wd)drawWalker();
+  if(at('lines')){if(s>=1)lab('TWO LINES: A CORRIDOR',30,6,'#1d3f7a');if(s>=2)lab('OVERLAP A HAND WIDTH',30,10.4,'#2f8a3a')}
+  if(at('walk')){const W3=['WALK THE CORRIDOR','ARMS RISE AND LOWER','JOIN THE END'];if(s>0)lab(W3[min(s,3)-1],30,6,['#1d3f7a','#e2a83a','#2f8a3a'][min(s,3)-1])}
+  if(at('fast')){if(s>=1)lab('WALK, RUN, SPRINT',30,6,'#d42a20');if(s>=2)lab('ARMS CHOP UP AND DOWN',30,10.4,'#7a3fa0')}}}
+const VIEWS={x:()=>{tent();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};FIT[id]=fitR([4,0,60,GY+6])});
+Object.assign(FIT,{title:fitR([-20,-30,80,GY+20]),end:fitR([-20,-30,80,GY+20]),safe:fitR([8,0,52,GY+4]),pairs:fitR([12,2,48,GY+4]),palms:fitR([12,2,48,GY+4]),lose:fitR([12,2,48,GY+4]),lines:fitR([2,2,64,GY+5]),walk:fitR([2,2,64,GY+5]),fast:fitR([2,2,64,GY+5])});
+const MOOD={};
 
-Object.keys(DECK).forEach(k=>{if(k!=='end'&&!S[k])S[k]={d(){gen(k)}}});if(!S.end)S.end={d(){if(typeof LIFE!=='undefined'){hall('eve');crew([10,18,26,34,42],.7,{mouth:'grin'});return}room('evening',{board(){btxt('THANK YOU',24,-4,5,MK[0])}});desks([])}};
-
-const FIT={};const MOOD={end:'evening'};
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
 Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
 W.init({
- moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'},eve:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},evening:{sky:['#ecd3b2','#ecd3b2','#dcbc98'],hill:['#dcbc98','#dcbc98'],ground:['#c9945e','#a8743f'],deco:'#ecd3b2'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#3a3226','#2c261d'],deco:'#1c2333',dk:1}},
+ moods:{day:{sky:['#16203a','#16203a','#2c3a5a'],hill:['#2a3a40','#2a3a40'],ground:['#1f3030','#1f3030'],deco:'#16203a',dk:1}},
  scenes:S,
  deco(s,k,c){},
  traveller(x,y,s,dir,p){}
