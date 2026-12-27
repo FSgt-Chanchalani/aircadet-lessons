@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M309.04 Review Game: Describe Questioning Techniques</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M309.04, describe questioning techniques. Each team works its own detective corkboard: right answers pin a new clue joined by string, wrong ones stamp DEAD END, and eight clues solve the case.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a sharp, friendly detective sergeant: quick, fair, a little dramatic.
+   IDEA: the lesson's corkboard. Each team works its own case; every question is a clue.
+   PICTURE: a cork board under a desk lamp with eight clue slots in two rows. A right answer pins a new index card, joined to the last by the team's red or blue string, with a magnifying glass drifting over it; a wrong one stamps DEAD END. Eight clues stamp CASE SOLVED.
+   COLOUR and TYPE: cork brown, paper cream, pin red and blue, lamp yellow. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the boards on the right; on a phone the boards sit between them. */
+:root{--bg:#3a2e26;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M309.04 · Review game</p>
+ <h1>Describe Questioning Techniques</h1>
+ <p>Your team works its own case on a detective's corkboard. Each question is a clue: a right answer <b>pins a new clue to the board</b>; a wrong one is a dead end. Eight clues solve the case. Stuck? Pass to the other team.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Open the case</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New case</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#2a2320',ORA='#c8232c',TEAL='#2a5aa8',RED='#c8232c',YEL='#ffd84a',INK='#1d1b24';
+const sections=[
+ {name:'Why ask?',k:4,questions:[
+  ['Which is a purpose of questioning?',['Create and maintain interest','Fill time at the end','Catch cadets out'],'Questions keep cadets mentally alert and involved in the lesson.',0,'p1'],
+  ['Asking at the start of a lesson about last week\u2019s lesson helps you…',['Find out what they already know','Praise the class','End the lesson'],'Questions determine the level of comprehension of previously taught material.',0,'p2'],
+  ['Questions at the end of each TP help you…',['Confirm learning','Start a discussion','Take attendance'],'Confirm learning, especially for knowledge lessons, at the end of each TP and the lesson.',0,'p3'],
+  ['Following an answer with another question helps…',['Guide and provoke thinking','Save time','Stop the discussion'],'Guide and provoke thinking by selecting questions and following answers with other questions.',0,'p4'],
+  ['How can instructors improve their questioning?',['Plan what, when and how to ask','Ask only yes-or-no questions','Never ask questions'],'Carefully plan what questions to ask, and when and how to ask them.',0,'p5'],
+  ['An instructor\u2019s use of questions can be considered…',['An indicator of their overall effectiveness','Unimportant','Only for tests'],'Questions have such an impact on learning that they are an indicator of overall effectiveness.',0,'p6']]},
+ {name:'Good questions',k:4,questions:[
+  ['Which is a quality of a good question?',['Brief and complete','Long and detailed','Tricky'],'Brief, complete and easily understood.',0,'q1'],
+  ['A good question should be…',['A challenge, but not too hard','So hard only one cadet can answer','Easy enough to guess'],'A challenge to apply knowledge, but not so difficult that only a few cadets can answer.',0,'q2'],
+  ['When should you write your questions?',['Ahead of time','During the lesson','Never'],'Questions used during a lesson should be written out ahead of time.',0,'q3'],
+  ['Good questions use…',['Simple language, stated clearly','Long technical words','Several questions at once'],'Stated clearly using simple language.',0,'q4'],
+  ['A good question is relevant because it…',['Reinforces and supports the teaching points','Is about something new','Is funny'],'Relevant to the lesson by reinforcing and supporting the teaching points.',0,'q5'],
+  ['Writing good questions often helps you…',['Phrase good questions instinctively','Skip lesson planning','Avoid cadets\u2019 questions'],'Instructors who keep writing good questions learn to phrase them instinctively.',0,'q6']]},
+ {name:'Types of questions',k:4,questions:[
+  ['"What does being a good cadet mean to you?" opens a discussion. Which type?',['Lead-off','Direct','Relay'],'Lead-off questions begin a lecture or discussion.',0,'t1'],
+  ['Which type does not necessarily need an answer?',['Lead-off','Direct','Evaluative'],'A lead-off question gets cadets thinking; it does not necessarily require a response.',0,'t2'],
+  ['You ask the whole group and don\u2019t say who should answer. Which type?',['Overhead','Direct','Reverse'],'Overhead questions go to the whole group; everyone gets a chance to respond.',0,'t3'],
+  ['"Cadet Reluctant, what do you think?" Which type?',['Direct','Overhead','Lead-off'],'Direct questions name someone to answer; they draw in reluctant cadets.',0,'t4'],
+  ['A cadet asks you a question and you pass it to another cadet. Which type?',['Relay','Lead-off','Follow-up'],'Reverse returns it to the asker; relay passes it to another cadet.',0,'t5'],
+  ['You don\u2019t know the answer. You should…',['Say so and follow up later','Relay it so no one notices','Change the subject'],'Never use reverse or relay as an escape. Admit you don\u2019t know and follow up later.',0,'t6'],
+  ['Questions used during a lesson to keep cadets alert are…',['Participatory','Evaluative','Rhetorical'],'Participatory questions create interest, keep cadets alert and guide thought.',0,'t7'],
+  ['Questions at the end of a TP to confirm learning are…',['Evaluative','Participatory','Lead-off'],'Evaluative questions check retention or confirm comprehension.',0,'t8'],
+  ['A question phrased on the spot to probe an answer is…',['Follow-up','Overhead','Direct'],'Follow-up questions probe an answer or extend a point of discussion.',0,'t9']]}
+];
+sections[2].task=()=>({q:'Put the posing questions sequence in order.',order:['Pose','Pause','Pounce','Ponder','Praise'],why:'Pose, pause, pounce (point), ponder, praise.'});
+sections[0].task=()=>({q:'Order a lesson\u2019s questions from first to last.',order:['Check what they remember from last time','Keep them thinking during the TP','Confirm learning at the end'],why:'Evaluative at the start, participatory during, evaluative at the end.'});
+sections[2].rounds=[{type:'match',make:()=>({q:'Match each type to what it does.',pairs:[['Lead-off','Starts the discussion'],['Overhead','Goes to the whole group'],['Direct','Names one cadet'],['Relay','Passes the question to another cadet']],why:'Five types of questions.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Good question? True or false. Go fast.',items:[['Brief and complete',true],['Uses simple language',true],['So hard only one cadet can answer',false],['Relevant to the lesson',true],['Three questions asked at once',false],['Challenges cadets to apply knowledge',true],['Written out ahead of time',true]],secs:25,why:'The five qualities of a good question.'})}];
+/* real-time challenge: call the next step of the sequence before the clue fades */
+const STEPS=['Pose','Pause','Pounce','Ponder','Praise'];
+sections[2].rounds.push({type:'custom',make:()=>{let at=0,miss=0;return{q:'Interrogation room: tap the next step of the sequence. Five in a row, no slips.',why:'Pose, pause, pounce, ponder, praise.',answer:STEPS.join(', '),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr 1fr';const order=STEPS.map((s,i)=>i).sort(()=>random()-.5);const bs=order.map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=STEPS[i];b.onclick=()=>{if(i===at){b.classList.add('in');b.disabled=true;at++;if(at===5)done(miss===0,miss?max(0,1-miss*.25):1,miss?miss+' slip'+(miss>1?'s':''):'Clean sequence')}else{miss++;b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}};return b});box.replaceChildren(...bs)}}}});
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-40,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' clues',scoreName:'Clues',teamNames:['Red string','Blue string'],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const SPECK=Array.from({length:160},()=>[random(),random(),random()]);
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);
+ g.fillStyle='#2a2320';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc=t.score||0,tgt=min(N,max(0,sc/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.4));const act=n===2&&G.cur===i&&G.phase==='q',P=pos[i],col=i?'#2a5aa8':'#c8232c',done=floor(P+.02),full=floor(tgt+.001)>=N,f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9;
+   const x0=ax+4,y0=ay+rh*i+4,W=aw-8,H=rh-8;g.save();g.beginPath();g.rect(x0,y0,W,H);g.clip();
+   /* the team's corkboard under a lamp */g.fillStyle='#b8875a';g.fillRect(x0,y0,W,H);for(const s of SPECK){g.fillStyle=s[2]>.5?'#a67548':'#c99a6c';g.fillRect(x0+s[0]*W,y0+s[1]*H,2,2)}
+   const lg2=g.createRadialGradient(x0+W*.5+sin(T*.3)*W*.1,y0+H*.4,0,x0+W*.5,y0+H*.4,W*.6);lg2.addColorStop(0,'rgba(255,236,180,.3)');lg2.addColorStop(1,'rgba(255,236,180,0)');g.fillStyle=lg2;g.fillRect(x0,y0,W,H);
+   /* eight clue slots in two rows; red or blue string joins the clues in order */const cw=W*.17,ch=min(H*.3,cw*.72),pt=k=>[x0+W*(.13+(k%4)*.245),y0+H*(.36+floor(k/4)*.38)];
+   g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let k=0;k<min(done,N);k++){const[x,y]=pt(k);const yy=y-ch/2+4;k?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke();
+   for(let k=0;k<N;k++){const[x,y]=pt(k),on=k<done,arr=on&&k===done-1&&f&&f.ok&&age<.8,r=((k*37)%7-3)*.02;g.save();g.translate(x,y-(arr?(1-age/.8)*H*.25:0));g.rotate(r+(arr?(1-age/.8)*.6:0));
+    if(on){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-cw/2+3,-ch/2+4,cw,ch);g.fillStyle='#fbf6ea';g.fillRect(-cw/2,-ch/2,cw,ch);g.strokeStyle='#e06a6a';g.lineWidth=1;g.beginPath();g.moveTo(-cw/2,-ch/2+ch*.22);g.lineTo(cw/2,-ch/2+ch*.22);g.stroke();
+     g.fillStyle='#1d1b24';g.font=`800 ${max(12,ch*.36)}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,ch*.12);g.fillStyle=col;g.beginPath();g.arc(0,-ch/2+4,4,0,TAU);g.fill()}
+    else{g.strokeStyle='rgba(60,40,20,.35)';g.setLineDash([4,4]);g.lineWidth=1.5;g.strokeRect(-cw/2,-ch/2,cw,ch);g.setLineDash([])}g.restore()}
+   /* a magnifying glass drifts over the newest clue */if(done>0&&!full){const[x,y]=pt(min(N-1,done-1)),r=ch*.45;g.strokeStyle='#2a2a30';g.lineWidth=3;g.beginPath();g.arc(x+cw*.35+sin(T*1.3)*4,y+ch*.1,r,0,TAU);g.stroke();g.fillStyle='rgba(200,230,255,.15)';g.fill()}
+   const stamp=(s,c,a)=>{g.save();g.globalAlpha=a;g.translate(x0+W*.5,y0+H*.55);g.rotate(-.12);const fz=max(16,H*.16);g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;const tw=g.measureText(s).width;g.strokeStyle=c;g.lineWidth=3;g.strokeRect(-tw/2-10,-fz*.65,tw+20,fz*1.3);g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,2);g.restore()};
+   if(f&&!f.ok&&age<1.6)stamp('DEAD END','#c8232c',min(1,(1.6-age)*2));
+   if(full)stamp('CASE SOLVED','#1f6a3a',.9);
+   g.restore();g.strokeStyle=act?'#ffd84a':'rgba(0,0,0,.4)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,W-1,H-1);
+   const ls=max(12,min(17,H*.07));g.font=`700 ${ls}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your board').toUpperCase()+(act?'  ·  YOUR TURN':''),r2=min(N,floor(tgt+.001))+' / '+N+' CLUES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:'#2a2320';g.fillRect(x0+6,y0+6,lw+12,ls*1.4);g.fillStyle='#fff';g.fillText(lab,x0+12,y0+6+ls*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle='#2a2320';g.fillRect(x0+W-rw-18,y0+6,rw+12,ls*1.4);g.fillStyle='#ffd84a';g.fillText(r2,x0+W-12,y0+6+ls*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
