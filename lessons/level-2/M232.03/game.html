@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M232.03 Review Game: Explain the Cycles of a Four-Stroke Piston-Powered Engine</title>
+<meta name="claude:search" content="Review game for Air Cadets lesson EO M232.03, explain the cycles of a four-stroke piston-powered engine. Each crew runs its own floatplane engine on the lake: every right answer revs it up and moves the plane toward take-off.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet showing the squadron how an engine works.
+   IDEA: the game: each crew runs its own floatplane engine, one stroke per right answer, in the same world: a floatplane at a northern lake dock with its cowling cut open: the camera flies from the dock into the four-cylinder engine, where each piston, valve, cam and spark plug runs live, in slow motion for each stroke; then the plane takes off, a technician checks the timing, and cadets on the beach act out the engine.
+   PICTURE: inked lake world: dawn sky, mountains, pines, a log cabin, a wooden dock with fuel drums, a white and red floatplane on floats; the cut-open engine bay in navy with cooling fins, a gear train, cams, valves and a propeller.
+   COLOUR and TYPE: lake blue, pine green, dock wood, cowling red; strokes in blue, green, red and yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left over a soft wash, the lake or the engine bay right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e2d4;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">EO M232.03 · Review game</p>
+ <h1>Explain the Cycles of a Four-Stroke Piston-Powered Engine</h1>
+ <p>Your crew runs its own floatplane engine on the lake. A right answer <b>revs it up</b> and moves the plane toward take-off; a wrong one makes it sputter. Reach eight to take off. Stuck? Pass to the other crew.</p>
+ <fieldset><legend class="lab">Teams</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Two teams</span></label></div></fieldset>
+ <fieldset><legend class="lab">Time per question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 seconds</span></label><label><input type="radio" name="tm" value="0"><span>No limit</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Start the engine</button>
+ <small>Tap an answer, or press 1, 2 or 3. Press P to pass.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Next</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Correct by section</h2><div class="res"></div><div id="mw"><h2>Review these</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">New flight</button><button class="alt" id="prac" type="button">Practise missed questions</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#14161c',ORA='#d42a20',TEAL='#1f6fb5',INK='#14161c';
+const sections=[
+ {name:'The four strokes',k:5,questions:[
+  ['The engine starts a new cycle. The intake valve opens and the piston moves down. Which stroke is it?',['Intake','Compression','Exhaust'],'Intake: the intake valve opens and the piston moves down to draw the fuel and air mixture into the cylinder.',0,'i1'],
+  ['Both valves are shut and the piston rises, squeezing the mixture. Which stroke is it?',['Compression','Power','Intake'],'Compression: both valves are closed while the piston moves up to compress the mixture.',0,'c1'],
+  ['The spark plug ignites the gas. It burns, expands and forces the piston down. Which stroke is it?',['Power','Compression','Exhaust'],'Power: both valves stay closed while the burning gas forces the piston down.',0,'p1'],
+  ['The piston rises and pushes burned gases out through the open valve. Which stroke is it?',['Exhaust','Intake','Power'],'Exhaust: the exhaust valve is open and the piston moves up to force the burned gases out.',0,'e1'],
+  ['The power stroke has ended. What must happen before the exhaust stroke?',['The exhaust valve opens','The spark plug fires','The intake valve opens'],'Between the power stroke and the exhaust stroke, the exhaust valve must open.',0,'pe'],
+  ['One full cycle is done. How many turns did the crankshaft make?',['Two complete turns','One turn','Four turns'],'Four strokes, two down and two up: the crankshaft goes through two complete revolutions.',0,'rev'],
+  ['The power stroke sends the energy of the burning fuel to…',['The crankshaft','The camshaft','The intake valve'],'The power stroke transmits the energy of the exploding fuel to the crankshaft, which turns the propeller.',0,'pw']]},
+ {name:'Valves and camshaft',k:3,questions:[
+  ['The valves must open at the right moment. The valve timing is first taken from…',['The crankshaft','The spark plug','The propeller'],'The crankshaft rotates in time with the piston, so the valve timing is taken first from the crankshaft.',0,'vt'],
+  ['What pushes a valve open just the right amount at just the right time?',['A cam on the rotating camshaft','The piston','The spark plug'],'A cam, or lobe, on the rotating camshaft pushes its valve open.',0,'cam'],
+  ['How is the camshaft usually connected to the crankshaft?',['Through gears','Through the propeller','Through the spark plug lead'],'The camshaft is usually connected to the crankshaft through gears.',0,'gear']]},
+ {name:'Spark timing',k:3,questions:[
+  ['The piston is still rising on the compression stroke and the spark comes. Why so early?',['Complete burning of the fuel takes time','It opens the valves','It cools the cylinder'],'Complete burning takes time, so the spark comes while the piston is still rising, before the end of the compression stroke.',0,'early'],
+  ['The spark arrives late, during the power stroke. What comes out of the exhaust?',['Blue smoke from unburned fuel','Clean air only','Nothing at all'],'A late spark leaves no time to burn all the fuel. Unburned fuel is exhausted as blue smoke.',0,'late'],
+  ['A technician tunes up the floatplane engine. How is spark timing measured precisely?',['With electronic tools','By ear','By the colour of the oil'],'The gears give coarse, or rough, timing. A technician measures spark timing with electronic tools.',0,'tool'],
+  ['The engine is running. About how many revolutions per minute does it make?',['Thousands','About ten','About sixty'],'A working engine completes thousands of revolutions per minute.',0,'rpm']]},
+ {name:'All in order',k:4,questions:[
+  ['On which strokes are both valves closed?',['Compression and power','Intake and exhaust','Intake and power'],'Both valves are closed on the compression stroke and on the power stroke.',0,'both'],
+  ['A spark goes off while the intake valve is still open. What happens?',['A backfire: power is lost and a valve is burned','A smooth power stroke','Nothing at all'],'A spark delivered to a charged cylinder when a valve is open results in a backfire. Power is lost and a valve will be burned, or even broken.',0,'bf'],
+  ['In a multi-cylinder engine, when must fuel and air be available?',['For all cylinders, all the time','Only when starting','Only for the first cylinder'],'Fuel and air mixture must be available for all cylinders, all the time.',0,'fuel'],
+  ['During the exhaust stroke, which valve is open?',['The exhaust valve only','The intake valve only','Both valves'],'The exhaust stroke takes place with the exhaust valve open and the intake valve closed.',0,'exv'],
+  ['In the be-the-engine activity, when does the spark plug clap over the piston’s head?',['Just before the piston’s hands are fully raised on compression','When the piston’s hands are all the way down','When a valve has its arms wide'],'The spark plug claps just before the end of the compression stroke, when both valves are closed.',0,'clap']]}
+];
+sections[0].task=()=>({q:'Put the four strokes in order, starting with intake.',order:['Intake','Compression','Power','Exhaust'],why:'Intake, compression, power, exhaust. Then the cycle repeats.'});
+sections[2].task=()=>({q:'Put the spark timing in order.',order:['Piston rises on compression','Spark plug fires','Gas burns and expands','Piston is forced down'],why:'The spark comes while the piston is still rising, so the fuel has time to burn completely.'});
+sections[0].rounds=[{type:'rapid',make:()=>({q:'True or false? Go fast.',items:[['The piston travels two strokes up and two down',true],['The exhaust valve is open during intake',false],['Both valves are closed on compression',true],['The intake stroke pushes burned gas out',false],['The power stroke forces the piston down',true],['The crankshaft turns once per cycle',false],['The cycle turns the propeller',true]],secs:25,why:'The four strokes of the cycle.'})}];
+sections[1].rounds=[{type:'match',make:()=>({q:'Match each engine part to its job.',pairs:[['Crankshaft','Gives the timing first'],['Gears','Connect crankshaft and camshaft'],['Cam','Pushes a valve open'],['Spark plug','Ignites the mixture']],why:'The crankshaft gives the timing; gears turn the camshaft; cams push the valves; the spark plug ignites the gas.'})}];
+sections[3].rounds=[{type:'custom',make:()=>{const k=Math.floor(Math.random()*4),N=['INTAKE','COMPRESSION','POWER','EXHAUST'],need=[[1,0],[0,0],[0,0],[0,1]][k];return{q:'The crankshaft calls '+N[k]+'. Set the valves.',why:'Intake: intake valve open. Compression and power: both closed. Exhaust: exhaust valve open.',answer:'Intake valve '+(need[0]?'OPEN':'CLOSED')+', exhaust valve '+(need[1]?'OPEN':'CLOSED'),stop(){},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=[0,0],L=['Intake valve','Exhaust valve'];const bs=L.map((l,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]^=1;draw()};return b});
+  const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Check';go.style.gridColumn='1 / -1';const draw=()=>bs.forEach((b,i)=>{b.textContent=L[i]+': '+(st[i]?'OPEN':'CLOSED');b.dataset.n=st[i]?'▼':'■'});
+  go.onclick=()=>{const ok=st[0]===need[0]&&st[1]===need[1];done(ok,ok?1:0)};box.replaceChildren(...bs,go);draw()}}}}];
+
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' of '+N+' strokes',scoreName:'Strokes',teamNames:["Red crew", "Blue crew"],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
+const W={T:0,SE:99};const sm=v=>{v=clamp(v);return v*v*(3-2*v)};const GRN2='#2fbf4f';
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ===== EO M232.03: a floatplane at a northern lake dock; its cowling is cut open on a four-cylinder engine ===== */
+const DEFFIT=[1,200,10];
+const WLY=30,NOSE=100,PS=1.3,PLY=32;          /* waterline, plane nose x, plane scale, plane waterline */
+const EX=[190,228,266,304],CYY=34,CR=6,CL=16,GX=342,HUBX=366;   /* cylinders, crankshaft, gear train, propeller hub */
+const PX0=152,PX1=378,PY0=-48,PY1=58;          /* the cut-open cowling panel */
+const SC=['#1f6fb5','#2f8a3a','#d42a20','#e2a83a'],SN=['INTAKE','COMPRESSION','POWER','EXHAUST'],SF=['#fff','#fff','#fff','#14161c'];
+const STL='#9aa3ad',STL2='#7d8792',DK='#2a2f36',BAY='#26314a',COWL='#d42a20',GLS='#bfe0f2',WOOD='#b48a5a',WOOD2='#8a6238';
+let CURID='title';
+const at=(...ids)=>ids.includes(CURID),S_=()=>W.ST;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+const FS=()=>(FIT[CURID]||[1])[0];
+function lab(t,x,y,c='#1d3f7a',z=2.5,fg='#fff'){pill(t,x,y,c,fg,z/FS())}
+function arrow(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3.2,y2-sin(a-.5)*w*3.2],[x2-cos(a+.5)*w*3.2,y2-sin(a+.5)*w*3.2]],.25)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const md=()=>at('title')?'dawn':at('end')?'dusk':'day';
+
+function cloud(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();g.ellipse(0,0,7,2.6,0,0,TAU);g.ellipse(-3.4,-1.6,3.4,2.6,0,0,TAU);g.ellipse(2.2,-2.4,3.8,3,0,0,TAU);g.fillStyle='rgba(255,255,255,.92)';g.fill();g.strokeStyle='rgba(20,22,28,.35)';g.lineWidth=.3;g.stroke();g.restore()}
+function pine(x,y,h,c='#2f6b45'){L('#5a3a22',.5,x,y,x,y-h*.2);for(let k=0;k<3;k++){const yy=y-h*.18-k*h*.26,w=h*(.3-k*.07);P(c,[[x-w,yy],[x+w,yy],[x,yy-h*.42]],.25)}}
+/* ---------- the floatplane (nose to the right, local y 0 = waterline) ---------- */
+function prop(x,y,len,ang,blur){if(blur){al(.35,()=>O('#4d5560',x,y,.9,0,len))}const l=len*cos(ang);L(DK,1.1,x,y-l,x,y+l);O(YEL,x,y-l,.5,0);O(YEL,x,y+l,.5,0)}
+function floatplane(x,y,s,o={}){g.save();g.translate(x,y);g.rotate(o.tilt||0);g.scale(s,s);const sp=o.sp===undefined?3:o.sp;
+ if(o.spray)for(let k=0;k<10;k++){const q=(T*1.6+k/10)%1;al(1-q,()=>O('rgba(255,255,255,.9)',-12-q*30,-1-q*3*sin(k),.8+q*1.8,0))}
+ /* floats and struts */ L(DK,.6,-36,-4.5,-34,-11.4);L(DK,.6,-14,-4.5,-12,-11.2);L(DK,.4,-36,-4.5,-12,-11.2);
+ P('#efe8d6',[[-52,-4.6],[-6,-4.6],[-.5,-3.2],[-3,-1],[-12,.8],[-50,.6],[-53,-2.6]],.5);L('rgba(20,22,28,.4)',.3,-24,-4.4,-24,.7);L('#d42a20',.5,-50,-3.2,-5,-3.4);
+ /* fuselage */ P('#f4f4f4',[[0,-20],[-2,-21.6],[-10,-22],[-14,-25],[-31,-25],[-39,-22],[-62,-19.6],[-64.5,-17],[-62,-15.6],[-38,-12.2],[-10,-11],[-2,-12],[0,-14]],.6);
+ P('#1f6fb5',[[-10,-17.4],[-62.4,-18.2],[-63,-16.6],[-10,-15.6]],0);
+ P(GLS,[[-13.6,-24.3],[-17.4,-24.3],[-17.4,-18.6],[-11,-18.6]],.35);BX(GLS,-29.5,-24.2,10.5,5,.35);L('rgba(20,22,28,.5)',.25,-18.8,-24.4,-18.8,-12);
+ P('#f4f4f4',[[-56,-19.8],[-64,-31.5],[-68.5,-31.5],[-66.5,-18.4]],.5);P('#d42a20',[[-64,-31.5],[-68.5,-31.5],[-68,-27],[-63.2,-27]],.3);P('#f4f4f4',[[-57,-17.6],[-69,-18.4],[-69,-16.6],[-57,-16.4]],.4);
+ RR('#f4f4f4',-35,-27.6,19,2.6,1.2,.5);L('#d42a20',.5,-34,-26.3,-17,-26.3);L(DK,.7,-22,-25.2,-29,-12);
+ /* cowling */ P(COWL,[[0,-20],[-2,-21.6],[-10,-22],[-10,-11],[-2,-12],[0,-14]],.6);for(let k=0;k<3;k++)L('rgba(20,22,28,.45)',.25,-8+k*2,-20.5,-8+k*2,-18.6);
+ if(o.open){P(DK,[[-9,-20.6],[-2.6,-20.4],[-2.6,-12.8],[-9,-12.2]],.35);for(let k=0;k<3;k++)BX(STL,-8.4+k*2,-19.8,1.5,6,.2);O(YEL,-4,-15,.6,.2);P(COWL,[[-9,-20.6],[-2.6,-20.4],[-3.6,-27],[-9.4,-27.4]],.5)}
+ BX(DK,-7,-11.6,2.4,1.6,.3);if(sp>0)for(let k=0;k<4;k++){const q=(T*1.2+k/4)%1;al((1-q)*.7,()=>O('rgba(200,204,210,.8)',-6-q*9,-9.6+q*1.5,.6+q*1.6,0))}
+ P(COWL,[[0,-19.4],[2.8,-17],[0,-14.6]],.4);prop(1.4,-17,11.5,T*sp,sp>4);g.restore()}
+
+/* ---------- the engine, cut open ---------- */
+const modA=a=>((a%(4*PI))+4*PI)%(4*PI);
+function gear(x,y,r,ang,c){g.save();g.translate(x,y);g.rotate(ang);const n=max(8,floor(r*2.2));g.beginPath();for(let k=0;k<n*2;k++){const a=k*PI/n,rr=k%2?r:r+.9;g.lineTo(cos(a)*rr,sin(a)*rr)}g.closePath();ink(c,.35);O('rgba(0,0,0,.18)',0,0,r*.6,0);O(DK,0,0,r*.22,.25);for(let k=0;k<3;k++){const a=k*TAU/3;O('rgba(255,255,255,.25)',cos(a)*r*.45,sin(a)*r*.45,r*.13,0)}g.restore()}
+function lobe(x,y,phi,hot){g.beginPath();for(let k=0;k<=40;k++){const t=k/40*TAU,c=cos(t-phi),rr=2.4+2.6*max(0,(c-.707)/.293);g.lineTo(x+cos(t)*rr,y+sin(t)*rr)}g.closePath();ink(hot?'#ffcf24':'#6d7782',.35);O(DK,x,y,.5,0)}
+const liftOf=phi=>2.6*max(0,(sin(phi)-.707)/.293);
+function cylState(a){a=modA(a);const th=a%TAU,k=floor(a/PI);const pin=CYY-(CR*cos(th)+Math.sqrt(CL*CL-(CR*sin(th))**2));
+ const phI=3*PI/4-a/2,phE=2.25*PI-a/2;return {a,th,k,pin,pT:pin-4.5,phI,phE,li:liftOf(phI),le:liftOf(phE)}}
+function chamber(X,s,o){const top=2,bot=s.pT,h=bot-top,k=s.k,u=(s.a-k*PI)/PI;
+ let fill=['rgba(150,205,240,.55)','rgba(110,180,235,.75)','rgba(255,160,60,.85)','rgba(160,165,175,.6)'][k];
+ if(o.late&&k===3)fill='rgba(120,150,230,.7)';BX(fill,X-8,top,16,h,0);
+ if(k===2||(o.late&&k===3&&u<.4)){const f=o.late&&k===2?clamp((u-.25)*3):1-u*.6;al(f,()=>{g.save();g.beginPath();g.rect(X-8,top,16,h);g.clip();O('rgba(255,236,120,.9)',X-6.6,4.5,4+u*10,0);O('rgba(255,120,40,.6)',X,top+h*.5,4+u*8,0);g.restore()})}
+ const n=k===1?26:18;for(let i=0;i<n;i++){let px=X-7+R(i*3.1)*14,py=top+.8+R(i*7.7)*(h-1.6);
+  if(k===0)py=top+.8+((R(i*7.7)+T*.4)%1)*(h-1.6);if(k===3){px=mix(px,X+5,u*.6);py=mix(py,top+1,u*.5)}
+  const c=k===2?'rgba(255,250,220,.9)':k===3?(o.late?'#2f4fb5':'#6d737c'):(i%2?'#1f6fb5':'#3a9a4a');if(k!==2||u>.7)O(c,px,py,.42,0)}}
+function cylinder(c,a,o={}){const X=EX[c],s=cylState(a),hl=o.hl||'';
+ /* barrel with cooling fins */for(let k=0;k<9;k++)RR(hl==='cyl'?'#ffb4a8':STL,X-13,3.6+k*2.9,26,1.5,.6,.3);BX('#c3cad2',X-10,2,20,28,.5);BX('#3b4350',X-8,2,16,28,.3);
+ chamber(X,s,o);
+ /* piston */RR(hl==='piston'?'#ffcf24':'#d4dae0',X-7.8,s.pT,15.6,9,1,.45);L(DK,.25,X-7.8,s.pT+1.6,X+7.8,s.pT+1.6);L(DK,.25,X-7.8,s.pT+2.8,X+7.8,s.pT+2.8);
+ const cx=X+CR*sin(s.th),cy=CYY-CR*cos(s.th);limb(hl==='rod'?'#ffcf24':'#a7b0ba',2.2,X,s.pin,cx,cy);O(DK,X,s.pin,.7,.2);
+ /* crank throw */g.save();g.translate(X,CYY);g.rotate(s.th);P(hl==='crank'?'#ffcf24':'#69737e',[[-5.4,1.2],[5.4,1.2],[4,7],[-4,7]],.4);RR(hl==='crank'?'#ffcf24':'#7d8792',-2.2,-CR-1.6,4.4,CR+3,1.4,.35);g.restore();O(DK,cx,cy,1,.25);O('#4d5560',X,CYY,1.6,.35);
+ /* head and ports */BX('#7d8792',X-14,-6,28,8,.5);
+ P(s.li>.1?'rgba(150,205,240,.95)':'#3b4350',[[X-7.2,2],[X-1.8,2],[X-10.5,-6],[X-13.5,-6]],.3);P(s.le>.1?(o.late?'#7a94e0':'#a9aeb6'):'#3b4350',[[X+1.8,2],[X+7.2,2],[X+14,-1],[X+14,-4.4]],.3);
+ /* exhaust stub */P(STL2,[[X+14,-4.6],[X+14,-.8],[X+21.4,-8.6],[X+19,-11.6]],.4);O(DK,X+20.2,-10.1,1.2,.3,.8);
+ if(s.le>.1||o.smoke){const bl=o.late;for(let k=0;k<6;k++){const q=(T*1.3+k/6)%1;al((1-q)*.8,()=>O(bl?'rgba(80,120,230,.75)':'rgba(190,195,202,.8)',X+21+q*6,-12-q*12,1+q*2.6,0))}}
+ /* valves: intake left (green), exhaust right (red) */[[X-4.5,s.li,'#3a9a4a','iv'],[X+4.5,s.le,'#b5452f','ev']].forEach(([vx,lf,col,id])=>{const hot=hl===id||(o.burned&&id==='iv');
+  L(hot?'#ffcf24':'#5c6670',.8,vx,.8+lf,vx,-11.4+lf);for(let k=0;k<5;k++)L('#c9a227',.3,vx-1.1,-6.4-k*.8+lf*.4,vx+1.1,-6.8-k*.8+lf*.4);
+  P(o.burned&&id==='iv'?'#2a1a12':hot?'#ffcf24':col,[[vx-3.2,2+lf],[vx+3.2,2+lf],[vx+2,.8+lf],[vx-2,.8+lf]],.35);if(o.burned&&id==='iv'){L('#ff8a3a',.25,vx-1,1.6+lf,vx+.4,2+lf);O('rgba(255,120,40,.5)',vx,1.6+lf,2,0)}});
+ /* cam box with the two lobes */BX('#efe6cf',X-12,-19.4,24,13.4,.45);L('rgba(20,22,28,.15)',.2,X-12,-8,X+12,-8);
+ L(STL2,1.3,X-12,-14,X+12,-14);lobe(X-4.5,-14,s.phI,hl==='cam'&&s.li>.1);lobe(X+4.5,-14,s.phE,hl==='cam'&&s.le>.1);
+ /* intake tube */BX(STL,X-13.5,-22.4,3,16.4,.35);
+ /* spark plug on the side, with its lead */L('#1d1f24',.55,X-16,4.6,X-18.6,8,X-18.6,53);BX('#f2f2f2',X-16.6,3.6,5,2,.25);BX('#5c6670',X-11.6,3.1,2.6,3,.25);L(DK,.3,X-9,4.6,X-7.2,4.6);
+ const sa=o.sparkAt===undefined?TAU-.35:o.sparkAt,da=s.a-sa;if(o.sparks!==false&&da>-0.02&&da<.22){for(let k=0;k<7;k++){const b=k*TAU/7+T*9;L(YEL,.3,X-6.8,4.6,X-6.8+cos(b)*2.2,4.6+sin(b)*1.8)}O('rgba(255,255,200,.9)',X-6.8,4.6,1.2,0)}
+ return s}
+function engine(A,o={}){const o2=o.c||{};
+ /* panel: the cowling cut open */RR(COWL,PX0-4,PY0-4,PX1-PX0+8,PY1-PY0+8,5,1);for(let k=0;k<22;k++){O('#f4f4f4',PX0-2+k*10.8,PY0-2,.35,.15);O('#f4f4f4',PX0-2+k*10.8,PY1+2,.35,.15)}
+ RR(BAY,PX0,PY0,PX1-PX0,PY1-PY0,3,.8);g.save();g.beginPath();g.rect(PX0,PY0,PX1-PX0,PY1-PY0);g.clip();
+ for(let x=PX0+14;x<PX1;x+=18){L('#2f3c5a',1.4,x,PY0,x,PY1);for(let y=PY0+4;y<PY1;y+=6)O('#3c4a6a',x,y,.3,0)}
+ for(let k=0;k<12;k++){RR('#bfe0f2',PX0+20+k*17,PY0+2.2,8,1.6,.8,.25)}
+ for(let k=0;k<14;k++){const q=(T*.06+k/14)%1;al(.4*sin(q*PI),()=>O('#cfe6f7',PX0+12+R(k)*200,PY0+6+q*70,.35,0))}
+ BX('#5c6670',PX0,PY0,7,PY1-PY0,.4);for(let y=PY0+3;y<PY1;y+=5)O('#8d97a3',PX0+3.5,y,.4,.15);
+ /* oil tank, carburettor, fuel line, air scoop */RR('#c9a227',PX0+9,24,15,24,2,.45);txt('OIL',PX0+16.5,36,2.2,'#5a4200');
+ L('#d42a20',.7,PX0+7,-36,PX0+14,-36,PX0+14,-30);BX('#b8c0c9',PX0+9,-30,11,12,.45);BX('#8d97a3',PX0+10.5,-18,8,7,.4);L(DK,.3,PX0+11,-16,PX0+18,-16);
+ if(o.air){for(let k=0;k<5;k++){const q=(T*.9+k/5)%1;arrow(PX0+14.5,-3+q*-2+8*(1-q),PX0+14.5,-9+8*(1-q)-q*2,'rgba(191,224,242,'+(1-q)+')',.4)}}
+ /* crankcase, crankshaft, intake manifold, camshaft, harness */RR('#a7b0ba',176,27,EX[3]+15-176,19.6,4,.5);for(let k=0;k<4;k++)O('#2d333d',EX[k],CYY,9.6,.3);
+ L(STL2,2.6,176,CYY,HUBX,CYY);RR('#8d97a3',PX0+9,-26.6,EX[3]-10-PX0-9,4.6,2,.45);
+ if(o.flow)for(let k=0;k<16;k++){const q=(T*.25+k/16)%1;O(k%2?'#1f6fb5':'#3a9a4a',mix(PX0+14,EX[3]-12,q),-24.3+sin(q*40)*.6,.45,0)}
+ L('#1d1f24',.6,EX[0]-18.6,53,GX-6,53,GX-6,50);
+ const a0=A[0],CA=a0;
+ /* gear train: crank gear r5, idlers, cam gear r10 (half speed), magneto gear */
+ const gh=o.gears;gear(GX,CYY,5,CA,gh?'#ffcf24':'#8d97a3');gear(GX,20,9,-CA*5/9,gh?'#ffe58a':'#7d8792');gear(GX,3.5,7.5,CA*5/7.5,gh?'#ffe58a':'#7d8792');gear(GX,-14,10,-CA/2,gh?'#ffcf24':'#8d97a3');
+ O('#3b4350',GX,44.2,6.2,.4);gear(GX,44,5,-CA,o.mag?'#ffcf24':'#8d97a3');
+ L(STL2,1.3,EX[3]+12,-14,GX,-14);for(let c=0;c<3;c++)L(STL2,1.3,EX[c]+12,-14,EX[c+1]-12,-14);
+ for(let c=0;c<4;c++){cylinder(c,A[c],o2[c]||{})}
+ /* propeller hub */P(COWL,[[HUBX,CYY-4],[HUBX+7,CYY],[HUBX,CYY+4]],.45);prop(HUBX+1,CYY,20,CA,o.fast);
+ g.restore()}
+/* a smooth slow-motion warp: stroke k of the featured cylinder takes 5 of every 7 seconds */
+function warp(k,sp=1){const p=(T*sp/7)%1;return p<5/7?k*PI+PI*sm(p/(5/7)):(k+1)*PI+3*PI*((p-5/7)/(2/7))}
+const ANG=a0=>[0,1,2,3].map(c=>a0+c*PI);
+
+const CK=["INTAKE", "COMPRESSION", "POWER", "EXHAUST", "CAMSHAFT", "SPARK", "ORDER", "TAKE-OFF"];const BOARD="ENGINE RUN-UP";
+function bay(PN,bad,done,age){/* each team runs its own floatplane engine: every right answer speeds the engine up and moves the plane down the lake to take off */const n=floor(PN+.001);
+ BX(lg(0,-20,0,30,'#7fc2ee','#e6f4fb'),-60,-40,140,71,0);for(let k=0;k<4;k++)cloud(((k*29+T*1.2)%90)-20,-26+k*4,.6);
+ g.beginPath();g.moveTo(-60,30);for(let x=-60;x<=80;x+=8)g.lineTo(x,30-6-6*R(x+3));g.lineTo(80,30);g.closePath();ink('#93a7bd',.3);for(let x=-60;x<80;x+=3.4)pine(x,30.4,4+R(x)*3,'#2f6b45');
+ BX(lg(0,30,0,60,'#6bb4e6','#3f8fc8'),-60,30,140,40,0);for(let k=0;k<12;k++){const x=((k*13+T*1.4)%80)-10,y=32+(k%4)*2.4;L('rgba(255,255,255,.55)',.2,x,y,x+2,y)}
+ P('#b48a5a',[[-60,28.6],[8,28.6],[9,30.4],[-60,30.4]],.3);
+ RR('#1d3f7a',6,-13.4,40,5.6,1,.45);txt(BOARD,26,-10.6,2.4,'#fff');for(let i=0;i<8;i++){const x=12+i*4,y=-4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ /* the team's cut-open cylinder runs faster with every right answer */const a=T*(.9+n*.5);g.save();g.translate(12.5,12);g.scale(.36,.36);g.translate(-190,-12);
+ RR('#a7b0ba',176,27,28,19.6,4,.5);O('#2d333d',190,CYY,9.6,.3);L(STL2,1.3,178,-14,202,-14);cylinder(0,a,{smoke:bad,late:bad});g.restore();
+ /* rev counter: thousands of revolutions per minute */const gx=38,gy=10,gr=8.6;O('#f4f4f4',gx,gy,gr,.5);for(let k=0;k<=8;k++){const an=PI*.75+k/8*PI*1.5;L(k>6?'#d42a20':DK,.35,gx+cos(an)*gr*.78,gy+sin(an)*gr*.78,gx+cos(an)*gr*.94,gy+sin(an)*gr*.94)}
+ g.strokeStyle='#2fa24f';g.lineWidth=.9;g.beginPath();g.arc(gx,gy,gr*.62,PI*.75,PI*.75+PI*1.5*min(n,8)/8);g.stroke();const nd=PI*.75+PI*1.5*min(1,(n+(bad?-.4+sin(T*20)*.15:.12*sin(T*6)))/8);L('#d42a20',.6,gx,gy,gx+cos(nd)*gr*.8,gy+sin(nd)*gr*.8);O(DK,gx,gy,.9,.2);txt('RPM',gx,gy+4.2,1.6,DK);txt('×1000',gx,gy+6,1.1,DK);
+ /* the floatplane moves down the lake and lifts off */const lift=done?min(1,age*.35):0,px=mix(21,47,min(n,8)/8)+lift*14;floatplane(px,38.5-lift*14,.3,{sp:2+n,tilt:-lift*.3,spray:n>1&&!done});
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',27+k*3,24-q*6,2.4,DK))}if(done)for(let k=0;k<4;k++)star(12+k*9,24+sin(T*3+k),1.4)}
+function bgHall(){}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);BX(lg(0,-40,0,30,'#7fc2ee','#e6f4fb'),-80,-60,200,92,0);BX('#3f8fc8',-80,30,200,60,0);g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc2=t.score||0,tgt=min(N,max(0,sc2/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',Pp=pos[i],f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6,done=floor(tgt+.001)>=N,col=i===0?RED:BLU;
+   const x0=ax+6,y0=ay+rh*i+6,Wd=aw-12,Hd=rh-12;g.save();g.beginPath();g.roundRect(x0,y0,Wd,Hd,10);g.clip();
+   g.fillStyle='#1d2026';g.fillRect(x0,y0,Wd,Hd);
+   const cw=Wd*.64,u=min(cw/52,Hd/56);g.save();g.beginPath();g.rect(x0,y0,cw,Hd);g.clip();g.translate(x0+cw/2,y0+Hd/2);g.scale(u,u);g.translate(-24,-14);bay(Pp,bad,done,age);g.restore();
+   /* the checklist on the team's kneeboard */const kx=x0+cw+Wd*.02,kw=Wd*.32,ky=y0+Hd*.16,kh=Hd*.8;g.fillStyle='#f5f1e6';g.beginPath();g.roundRect(kx,ky,kw,kh,6);g.fill();g.fillStyle='#8d97a3';g.fillRect(kx+kw/2-14,ky-5,28,9);
+   const lh=kh/(N+.6),fs2=max(9,min(15,lh*.52));g.font=`700 ${fs2}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
+   for(let k=0;k<N;k++){const yy=ky+lh*(k+.8),on=k<floor(Pp+.001);g.strokeStyle=on?GRN2:'#8a8070';g.lineWidth=1.6;g.beginPath();g.arc(kx+12,yy,fs2*.45,0,TAU);g.stroke();if(on){g.beginPath();g.moveTo(kx+12-fs2*.25,yy);g.lineTo(kx+12-fs2*.05,yy+fs2*.22);g.lineTo(kx+12+fs2*.3,yy-fs2*.25);g.stroke()}g.fillStyle=on?'#1f6b2f':'#5a5448';g.fillText(CK[k],kx+12+fs2*.9,yy)}
+   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="ENGINE SPUTTERS";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
+   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="TAKE-OFF";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
+   g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Your team').toUpperCase()+(act?'  ·  YOUR CALL':''),r2=min(N,floor(tgt+.001))+' / '+N+' STROKES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

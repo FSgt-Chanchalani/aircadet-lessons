@@ -1,0 +1,1 @@
+cd /home/claude/aircadet-lessons && python3 /tmp/wl/gen_world.py 23203 level-2/M232.03 /tmp/wl/sw23203.js /tmp/wl/s23203.js >/dev/null && bash /tmp/wl/bworld.sh 23203 level-2/M232.03 "EO M232.03: a floatplane at a northern lake dock, its cowling cut open on a four-cylinder engine" /tmp/wl/hlake23203.js && python3 /tmp/wl/errs.py level-2/M232.03
