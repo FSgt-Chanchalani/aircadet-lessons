@@ -1,0 +1,1 @@
+cd /home/claude/aircadet-lessons && python3 /tmp/wl/gen_world.py 33603 level-3/M336.03 /tmp/wl/sw33603.js /tmp/wl/s33603.js >/dev/null && bash /tmp/wl/bworld.sh 33603 level-3/M336.03 "EO M336.03: a lighthouse on an Atlantic headland and the keeper's weather room" /tmp/wl/hlight33603.js && python3 /tmp/wl/errs.py level-3/M336.03
