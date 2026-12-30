@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M140.01 Lancer une fusée à eau</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M140.01, lancer une fusée à eau. La classe de l’escadron : les trois lois de Newton au tableau blanc, puis le site de lancement, la sécurité et la comparaison de deux lancements de fusée-bouteille.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet running the launch.
+   IDEA: the water-rocket launch site on the squadron field: Newton laws shown with the bottle rocket on its pad, then the site is laid out, the safety briefing given and two launches flown, empty and one-third water.
+   PICTURE: an inked field, a clear bottle rocket with red nose and yellow fins, the launch pad, hose and pump, a spectator line, a rendezvous sign, force arrows, a spray of water.
+   COLOUR and TYPE: field green, sky blue, rocket red and yellow, water blue. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the launch site right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M140.01 · 90 min</p><h1 class="lt">Lancer une fusée à eau</h1><p class="big">Newton, une bouteille et de l’<b>air</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Lancer une fusée à eau.</p><p>À la fin de cette leçon, vous aurez lancé une fusée à eau.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Voyez les lois</h2><p class="big">Regardez les lois <b>voler</b></p></div><aside class="say" hidden><p>Cette leçon vous fera voir les lois du mouvement de Newton, et vous les verrez en action quand vous lancerez une fusée à eau.</p></aside></section>
+<section class="slide" data-id="force"><div class="col"><p class="k">Lois de Newton · 15 min</p><h2>Qu’est-ce qu’une force?</h2><p class="big">Une <b>poussée</b> ou une <b>traction</b></p></div><aside class="say" hidden><p>Les trois lois du mouvement de Newton ont d’abord été rassemblées par Sir Isaac Newton dans Philosophiae Naturalis Principia Mathematica, publié pour la première fois le 5 juillet 1687. Elles forment la base de la mécanique classique et décrivent la relation entre les forces qui agissent sur un corps et son mouvement.</p><p>On peut définir une force comme une poussée ou une traction sur un objet. Démontrez une force en poussant et en tirant un objet (livre, stylo, etc.) en ligne droite sur une surface plane.</p></aside></section>
+<section class="slide" data-id="first" data-steps="3"><div class="col"><p class="k">Lois de Newton</p><h2>Première loi</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Au <b>repos</b>, il y reste</li>
+<li class="big" data-s="2">En mouvement, il <b>continue</b></li>
+<li class="big" data-s="3">C’est l’<b>inertie</b></li></ul></div><aside class="say" hidden><p>La première loi de Newton dit que tout objet reste au repos ou en mouvement uniforme en ligne droite jusqu’à ce qu’une force externe ou interne lui soit appliquée. Montrez un objet mobile au repos : il suit la première loi.</p><p>S’il n’y a aucune force sur un objet, il garde une vitesse constante; si cette vitesse est nulle, il reste au repos. Une vitesse constante n’est possible que dans le vide, comme dans l’espace. Sur Terre, l’air et la gravité créent une résistance ou un frottement qui ralentit l’objet. Un satellite dans l’espace garde sa trajectoire à moins que la gravité d’un objet qu’il croise ne la modifie.</p><p>L’inertie est la résistance de tout objet physique à un changement de son état de mouvement ou de repos. La fusée à eau sur la tour de lancement ne bougera pas, sauf une légère oscillation dans le vent, jusqu’à ce qu’elle soit pressurisée et lancée.</p></aside></section>
+<section class="slide" data-id="second" data-steps="3"><div class="col"><p class="k">Lois de Newton</p><h2>Deuxième loi : F = ma</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Il bouge dans le sens où on le <b>pousse</b></li>
+<li class="big" data-s="2">3 fois la force, <b>3 fois</b> l’accélération</li>
+<li class="big" data-s="3">5 fois la masse, <b>1/5</b> de l’accélération</li></ul></div><aside class="say" hidden><p>La deuxième loi de Newton explique comment un objet change de vitesse quand des forces lui sont appliquées. Si une force est appliquée, l’objet accélère dans le sens de la force.</p><p>L’accélération est directement proportionnelle à la force. Poussez un objet trois fois plus fort et son accélération est trois fois plus grande.</p><p>L’accélération est inversement proportionnelle à la masse. Poussez deux objets également, et celui qui a cinq fois la masse accélère au cinquième du taux. Les forces qui peuvent changer l’état d’un objet comprennent la gravité, la résistance de l’air, le frottement et les forces externes ou internes. La formule est F = ma : la force est égale à la masse multipliée par l’accélération.</p></aside></section>
+<section class="slide" data-id="lighter"><div class="col"><p class="k">Lois de Newton</p><h2>Plus léger, plus rapide</h2><p class="big">Moins de <b>masse</b>, plus de <b>vitesse</b></p></div><aside class="say" hidden><p>Les fusées brûlent une partie de leur propergol pendant le lancement; elles deviennent donc plus légères. Comme la masse diminue et que le moteur produit toujours la même poussée, la fusée accélère.</p></aside></section>
+<section class="slide" data-id="third"><div class="col"><p class="k">Lois de Newton</p><h2>Troisième loi</h2><p class="big">Égale et <b>opposée</b></p></div><aside class="say" hidden><p>La troisième loi de Newton dit que pour chaque action ou force dans la nature, il y a une réaction égale et opposée.</p><p>Un moteur de fusée expulse des gaz ou du propergol par sa tuyère, ce qui pousse la fusée dans le sens opposé. Dans une fusée à eau, l’eau est poussée vers le bas et la fusée est poussée vers le haut.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Première loi?</span><div class="ans" data-s="1"><span>Au repos ou en ligne droite jusqu’à ce qu’une <b>force</b> agisse</span></div></li>
+<li><span class="q">Deuxième loi?</span><div class="ans" data-s="2"><span>Une poussée ou une traction <b>change la vitesse</b></span></div></li>
+<li><span class="q">Troisième loi?</span><div class="ans" data-s="3"><span>Une réaction égale et <b>opposée</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelle est la première loi du mouvement de Newton? Tout objet reste au repos ou en mouvement uniforme en ligne droite jusqu’à ce qu’une force externe ou interne lui soit appliquée.</p><p>Q2. Quelle est la deuxième loi du mouvement de Newton? Elle explique comment un objet change de vitesse quand on le pousse ou qu’on le tire.</p><p>Q3. Quelle est la troisième loi du mouvement de Newton? Pour chaque action ou force dans la nature, il y a une réaction égale et opposée.</p></aside></section>
+<section class="slide" data-id="site" data-steps="4"><div class="col"><p class="k">Lancement · 65 min</p><h2>Le site de lancement</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Zone de <b>10 m sur 20 m</b></li>
+<li class="big" data-s="2">Spectateurs à <b>20 m</b></li>
+<li class="big" data-s="3">Un point de <b>ralliement</b></li>
+<li class="big" data-s="4">Tour du côté <b>au vent</b></li></ul></div><aside class="say" hidden><p>Aménagez le site de lancement comme à l’annexe B, figure 1-B. Il vous faut une zone extérieure de 10 sur 20 mètres (ou une zone intérieure facile à nettoyer, comme le plancher d’un gymnase), un système de lancement, une pompe (une pompe à vélo ou un gonfleur de pneus est idéal), une bouteille de boisson gazeuse de deux litres en bon état, des lunettes de sécurité pour chaque cadet et instructeur, et de l’eau.</p><p>Les spectateurs doivent être placés à au moins 20 m de la tour de lancement. Les gradins d’un terrain de baseball ou de soccer conviennent. La fusée peut atteindre une hauteur de 60 m (200 pieds) à l’apogée et peut voler en sécurité sur un terrain de la taille suggérée.</p><p>Un point de ralliement sûr sera clairement indiqué. En cas d’urgence, le personnel du site de lancement y dirigera tous les cadets et le personnel.</p><p>Tenez compte de la direction du vent en plaçant la tour plus près du côté au vent du terrain.</p></aside></section>
+<section class="slide" data-id="safety" data-steps="4"><div class="col"><p class="k">Lancement</p><h2>Exposé de sécurité</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Mode <b>sécurité</b></li>
+<li class="big" data-s="2"><b>« Attention en haut »</b></li>
+<li class="big" data-s="3">Pas de <b>chahut</b></li>
+<li class="big" data-s="4">Point de <b>ralliement</b></li></ul></div><aside class="say" hidden><p>Faites participer les cadets à un exposé de sécurité avant l’aménagement du site de lancement, qui couvre les points suivants :</p><p>Tous les systèmes de lancement seront placés en mode « sécurité » entre chaque vol.</p><p>Quand une fusée descend de façon incontrôlée, le personnel du site de lancement pointera la fusée du doigt et répétera « attention en haut » jusqu’à ce que la fusée ait atterri.</p><p>Aucun chahut ne sera toléré.</p><p>Un point de ralliement sûr sera clairement indiqué. En cas d’urgence, le personnel du site de lancement y dirigera tous les cadets et le personnel. Suivez les consignes de sécurité des fusées à eau de l’annexe C.</p></aside></section>
+<section class="slide" data-id="launch1" data-steps="2"><div class="col"><p class="k">Lancement</p><h2>Lancement 1 : bouteille vide</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Pressurisez à <b>50 à 60 lb/po²</b></li>
+<li class="big" data-s="2">Comptez à rebours à partir de <b>cinq</b></li></ul></div><aside class="say" hidden><p>Installez la bouteille de boisson gazeuse vide de deux litres sur la tour de lancement. Expliquez que la bouteille démontre la première loi du mouvement de Newton : elle est immobile et la seule force appliquée est la gravité.</p><p>Pressurisez la tour de lancement à 50 à 60 lb/po².</p><p>Faites compter les cadets à rebours à partir de cinq et lancez la bouteille. La force de l’air qui s’échappe pousse la bouteille dans les airs. Première loi : la fusée au repos sur la tour. Deuxième loi : l’air qui s’échappe pousse la bouteille en ligne droite hors de la tour. Troisième loi : la réaction de l’air expulsé éloigne la bouteille de la tour.</p></aside></section>
+<section class="slide" data-id="launch2" data-steps="2"><div class="col"><p class="k">Lancement</p><h2>Lancement 2 : un tiers d’eau</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Remplissez au <b>tiers</b> avec de l’eau</li>
+<li class="big" data-s="2"><b>Même</b> pression, compte à rebours</li></ul></div><aside class="say" hidden><p>Récupérez la bouteille et remplissez-la d’eau au tiers. Replacez la bouteille sur la tour de lancement.</p><p>Pressurisez la tour à la même pression que pour la bouteille vide. Faites compter les cadets à rebours à partir de cinq et lancez la fusée à eau. La masse de l’eau ralentit d’abord la fusée, mais la masse d’eau expulsée pousse la bouteille beaucoup plus haut. À mesure que la bouteille s’allège, elle accélère jusqu’à ce que le propergol et la pression s’épuisent; même une fois l’eau partie, l’air qui reste dans la bouteille continue de donner de la poussée jusqu’à épuisement.</p></aside></section>
+<section class="slide" data-id="compare"><div class="col"><p class="k">Lancement</p><h2>Comparez les lancements</h2><p class="big">Pourquoi l’eau est-elle montée <b>plus haut</b>?</p></div><aside class="say" hidden><p>Faites discuter les cadets de la différence entre les deux lancements. Votre participation à l’activité confirme cette leçon.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#16304a,#f5b82e,#e5483a" data-qs="banner"><ul class="fin-sum"><li>Une force est une <b>poussée</b> ou une <b>traction</b>.</li><li><b>F = ma</b> : plus léger va plus vite.</li><li>L’eau vers le bas, la fusée vers le <b>haut</b>.</li></ul><p class="fin-close">Les lois du mouvement de Newton s’appliquent à tout ce qui nous entoure. En fuséonautique, ces lois régissent tout le profil de vol d’une fusée avant, pendant et après le lancement.</p><p class="fin-note">Fin de la leçon : quelle loi gardait la fusée sur la tour?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M140.01: the water-rocket launch site ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+const DECK={"title": {"h": "Lancer une fusée à eau", "k": "OCOM M140.01 · 90 min", "t": "Lancer une fusée à eau OCOM M140.01 · 90 min NEWTON, UNE BOUTEILLE ET DE L’AIR", "l": ["NEWTON, UNE BOUTEILLE ET DE L’AIR"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Voyez les lois", "k": "Pourquoi c’est important", "t": "Voyez les lois Pourquoi c’est important REGARDEZ LES LOIS VOLER", "l": ["REGARDEZ LES LOIS VOLER"], "qc": false, "s": 0, "i": 1}, "force": {"h": "Qu’est-ce qu’une force?", "k": "Lois de Newton · 15 min", "t": "Qu’est-ce qu’une force? Lois de Newton · 15 min UNE POUSSÉE OU UNE TRACTION", "l": ["UNE POUSSÉE OU UNE TRACTION"], "qc": false, "s": 0, "i": 2}, "first": {"h": "Première loi", "k": "Lois de Newton", "t": "Première loi Lois de Newton REPOS CONTINUE INERTIE", "l": ["REPOS", "CONTINUE", "L’INERTIE"], "qc": false, "s": 3, "i": 3}, "second": {"h": "Second law: F = ma", "k": "Lois de Newton", "t": "Second law: F = ma Newton's laws PUSHED 3X 1/5", "l": ["POUSSE", "3X", "1/5"], "qc": false, "s": 3, "i": 4}, "lighter": {"h": "Plus léger, plus rapide", "k": "Lois de Newton", "t": "Plus léger, plus rapide Lois de Newton MOINS DE MASSE, PLUS DE VITESSE", "l": ["MOINS DE MASSE, PLUS DE VITESSE"], "qc": false, "s": 0, "i": 5}, "third": {"h": "Troisième loi", "k": "Lois de Newton", "t": "Troisième loi Lois de Newton ÉGALE ET OPPOSÉE", "l": ["ÉGALE ET OPPOSÉE"], "qc": false, "s": 0, "i": 6}, "chk1": {"h": "", "k": "Vérifier", "t": " Vérification FORCE CHANGE LA VITESSE OPPOSÉE", "l": ["FORCE", "CHANGE LA VITESSE", "OPPOSÉE"], "qc": true, "s": 3, "i": 7}, "site": {"h": "Le site de lancement", "k": "Lancement · 65 min", "t": "Le site de lancement Lancement · 65 min 10 M SUR 20 M 20 M RALLIEMENT AU VENT", "l": ["10 M SUR 20 M", "20 M", "RALLIEMENT", "AU VENT"], "qc": false, "s": 4, "i": 8}, "safety": {"h": "Exposé de sécurité", "k": "Lancement", "t": "Exposé de sécurité Lancement SÉCURITÉ « ATTENTION EN HAUT » CHAHUT RALLIEMENT", "l": ["SÛR", "« ATTENTION EN HAUT »", "CHAHUT", "RALLIEMENT"], "qc": false, "s": 4, "i": 9}, "launch1": {"h": "Lancement 1 : bouteille vide", "k": "Lancement", "t": "Lancement 1 : bouteille vide Lancement 50 À 60 LB/PO² CINQ", "l": ["50 À 60 LB/PO²", "CINQ"], "qc": false, "s": 2, "i": 10}, "launch2": {"h": "Lancement 2 : un tiers d’eau", "k": "Lancement", "t": "Lancement 2 : un tiers d’eau Lancement TIERS MÊME", "l": ["UN TIERS", "MÊME"], "qc": false, "s": 2, "i": 11}, "compare": {"h": "Comparez les lancements", "k": "Lancement", "t": "Comparez les lancements Lancement POURQUOI L’EAU EST-ELLE MONTÉE PLUS HAUT?", "l": ["POURQUOI L’EAU EST-ELLE MONTÉE PLUS HAUT?"], "qc": false, "s": 0, "i": 12}, "end": {"h": "", "k": "", "t": "  POUSSÉE F = MA HAUT", "l": ["POUSSER", "F = MA", "HAUT"], "qc": false, "s": 0, "i": 13}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+const GY=40.4,PX=30;
+const lb=(t,x,y,c='#14161c')=>pill(t,x,y,c,'#fff',1.6);
+function bottle(x,y,s=1,a=0,water=0,spray=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+ if(spray){for(let k=0;k<10;k++){const q=(T*3+k/10)%1;al(1-q,()=>O('#7fc4f0',(rnd2(k)-.5)*q*3,1+q*8,.5+q*.6,0))}}
+ P('rgba(200,230,245,.85)',[[-1.6,0],[-1.6,-7],[-1,-8.4],[1,-8.4],[1.6,-7],[1.6,0]],.4);if(water)BX('rgba(70,150,220,.7)',-1.5,-7*water,3,7*water,0);
+ P('#d42a20',[[-1.2,-8.4],[0,-11],[1.2,-8.4]],.35);for(const sd of[-1,1])P('#ffcf24',[[sd*1.6,-.4],[sd*3.4,1.4],[sd*3.4,-.4],[sd*1.6,-3]],.3);BX('#5f6873',-.6,0,1.2,.8,.2);g.restore()}
+function rnd2(i){const x=sin(i*91.7)*4375.5;return x-floor(x)}
+function pad(x,hose=1){BX('#5f6873',x-3,GY-1,6,1,.3);L(DARK,.4,x-2.6,GY,x-3.4,GY-.6);L(DARK,.4,x+2.6,GY,x+3.4,GY-.6);if(hose)L('#1f4fa8',.4,x+2,GY-.6,x+12,GY-.2)}
+function pump(x){BX('#1f4fa8',x-.6,GY-5,1.2,5,.3);L(DARK,.5,x,GY-5,x,GY-6.6);L(DARK,.6,x-1.4,GY-6.6,x+1.4,GY-6.6);BX('#1f4fa8',x-2,GY-.6,4,.6,.2);O('#fff',x+1.4,GY-3,.7,.2)}
+function line(x){for(let k=0;k<6;k++){const xx=x-10+k*4;L(DARK,.3,xx,GY,xx,GY-2.6)}L('#ffcf24',.3,x-10,GY-2.4,x+10,GY-2.4)}
+function site(o={}){outdoors(o.mood||'day');pad(PX,!o.nopump);if(!o.nopump)pump(PX+12)}
+function flight(water){const t=(T%6)/6,h=water?(t<.5?t*2:1-(t-.5)*2)*(water?26:12):0;const up=t<.5;bottle(PX,GY-1-h*(water?1:.5)-(t<.5?0:0),.7,up?0:PI*.06,water?max(0,.33-t):0,up&&water&&t<.15)}
+const VIEWS={x:()=>{site();return null}};const ROUTE=[];const ORDER=['x'];
+const S={
+ title:{d(){site();const t=(T%5)/5,h=t<.55?t*40:max(0,(1-t)*48);bottle(PX,GY-1-h,.7,0,0,t<.12);crew([12,17],.42)}},
+ why:{d(){site();bottle(PX,GY-1,.7,0,.33);crew([12,17],.42)}},
+ force:{d(){site();const q=.5+.5*sin(T*1.4);bottle(PX,GY-1,.7,0,.33);arrowR(PX-9+q*2,GY-6,PX-3+q*2,GY-6,'#d42a20',.6);arrowR(PX+9-q*2,GY-12,PX+3-q*2,GY-12,'#1f6fb5',.6);lb('UNE POUSSÉE OU UNE TRACTION',PX,GY+3.6)}},
+ first:{d(){const st=W.ST;site();if(st<=1){bottle(PX,GY-1,.7,0,.33);lb('AU REPOS, IL Y RESTE',PX,GY+3.6)}else{const q=(T*.2)%1;bottle(mix(PX-12,PX+14,q),GY-14,.6,PI/2);lb(st==2?'EN MOUVEMENT, IL CONTINUE':'C’EST L’INERTIE',PX,GY+3.6,'#1f6fb5')}}},
+ second:{d(){const st=W.ST;site({nopump:1});const F=st>=2?3:1,M=st>=3?5:1,acc=F/M,q=((T*.25*acc)%1);bottle(PX-12+q*q*26,GY-1,.7,PI/2,0);arrowR(PX-18,GY-4,PX-18+F*2.4,GY-4,'#d42a20',.6);if(st>=3)lb('5× LA MASSE',PX,GY-12,'#14161c');lb(st<=1?'IL BOUGE DANS LE SENS OÙ ON LE POUSSE':st==2?'3× LA FORCE, 3× L’ACCÉLÉRATION':'1/5 DE L’ACCÉLÉRATION',PX,GY+3.6,'#d42a20')}},
+ lighter:{d(){site();const q=(T*.3)%1;bottle(PX-6,GY-1-q*18,.6,0,0,1);bottle(PX+6,GY-1-q*8,.6,0,.9,1);lb('MOINS DE MASSE, PLUS DE VITESSE',PX,GY+3.6,'#d42a20')}},
+ third:{d(){site();const t=(T%4)/4,h=t*14;bottle(PX,GY-1-h,.7,0,.2,1);arrowR(PX,GY-h-12,PX,GY-h-18,'#d42a20',.6);arrowR(PX,GY-h+2,PX,GY-h+7,'#1f6fb5',.6);lb('ÉGALE ET OPPOSÉE',PX+10,GY-16,'#14161c')}},
+ chk1:{d(){site();bottle(PX,GY-1,.7,0,.33)}},
+ site:{d(){const st=W.ST;site({nopump:1});bottle(PX,GY-1,.6,0,.33);if(st>=1){g.setLineDash([1,.7]);g.strokeStyle='#d42a20';g.lineWidth=.35;g.strokeRect(PX-6,GY-3,12,5);g.setLineDash([])}if(st>=2){L(DARK,.3,19,GY,19,GY-2.6);L(DARK,.3,19,GY+2,19,GY-.6);L('#ffcf24',.35,19,GY-2.4,19,GY+2);crew([13,15.6],.28)}if(st>=3){L(DARK,.4,42,GY,42,GY-7);RR('#2f8a3a',39,GY-10,6,3,.4,.3);txt('PR',42,GY-8.4,1.5,'#fff')}if(st>=4){arrowR(PX+10,16,PX+2,16,'#5f6873',.5);lb('TOUR DU CÔTÉ AU VENT',PX,12.6)}lb(['','10 M SUR 20 M','SPECTATEURS À 20 M','POINT DE RALLIEMENT','VENT'][st]||'LE SITE DE LANCEMENT',PX,GY+4.4)}},
+ safety:{d(){const st=W.ST;site();bottle(PX,GY-1,.6,0,.33);crew([14,18,22],.36,{mouth:st==2?'grin':'flat'});lb(['','MODE SÉCURITÉ','« ATTENTION EN HAUT »','PAS DE CHAHUT','POINT DE RALLIEMENT'][st]||'EXPOSÉ DE SÉCURITÉ',PX,GY+4.4,'#d42a20')}},
+ launch1:{d(){const st=W.ST;site();if(st<=1){bottle(PX,GY-1,.7,0,0);O('#fff',PX+13.4,GY-3,.7,.2);lb('50 À 60 LB/PO²',PX,GY+4.4)}else{const t=(T%5)/5,h=t<.5?t*24:max(0,(1-t)*24);bottle(PX,GY-1-h,.7,0,0,t<.08);lb('5, 4, 3, 2, 1',PX,GY+4.4,'#d42a20')}}},
+ launch2:{d(){const st=W.ST;site();if(st<=1){bottle(PX,GY-1,.7,0,.33);lb('REMPLIE D’EAU AU TIERS',PX,GY+4.4,'#1f6fb5')}else{const t=(T%5)/5,h=t<.5?t*56:max(0,(1-t)*56);bottle(PX,GY-1-h,.7,0,max(0,.33-t),t<.2);lb('MÊME PRESSION, COMPTE À REBOURS',PX,GY+4.4,'#d42a20')}}},
+ compare:{d(){site();const t=(T%5)/5;bottle(PX-6,GY-1-(t<.5?t*24:max(0,(1-t)*24)),.6,0,0);bottle(PX+6,GY-1-(t<.5?t*52:max(0,(1-t)*52)),.6,0,max(0,.33-t),t<.2);lb('VIDE',PX-6,GY+4.4,'#14161c');lb('EAU : PLUS HAUT',PX+7,GY+4.4,'#1f6fb5')}},
+ end:{d(){site({mood:'evening'});const t=(W.E*.2)%1,h=t<.55?t*40:max(0,(1-t)*48);bottle(PX,GY-1-h,.7,0,0,t<.12);crew([12,17],.42)}}
+};
+const FIT={};const MOOD={end:'evening'};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
