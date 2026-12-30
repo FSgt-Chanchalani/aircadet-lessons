@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M106.03 Jeu de révision : Appliquer les techniques de base du tir de précision</title>
+<meta name="claude:search" content="Jeu de révision pour la leçon des cadets de l’Air OCOM M106.03, appliquer les techniques de base du tir de précision. Chaque équipe a une cible en papier sur une plaque graduée; les bonnes réponses placent des tirs au centre, les mauvaises envoient des tirs égarés. En solo ou en deux équipes, avec passe et vol.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a coach on the firing point: short and calm.
+   IDEA: the lesson's motion-study plates become each team's target card. Shoot a tight group.
+   PICTURE: each team has a paper target pinned on a black measured plate; a right answer puts a shot hole in the bull, a wrong answer throws a flyer into the white; the group is measured as it tightens.
+   COLOUR and TYPE: warm card mount, near-black plate, chalk white, range-flag red for hits and the active team, brass for measurements. Barlow Condensed for frame numbers, Barlow for questions.
+   LAYOUT: question and answers on the left; the team plates on the right; on a phone the plates sit between the question and the answers. */
+:root{--panel:#d9d1c0;--inset:#141311;--txt:#f1ece0;--eng:#a69d8d;--ok:#cf2a1f;--amb:#c79a3b;--no:#7d7466;--edge:#4a443c}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:0;background:var(--inset)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#e0392d}.go:disabled{background:#4a443c;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#2b2823;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#2b2823;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid #1d1b18;background:#1d1b18;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#2b2823;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:#fff}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#141311}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#1d1b18}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#2b2823;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#4a443c;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#2b2823}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.credit{position:fixed;right:10px;bottom:8px;z-index:50;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;mix-blend-mode:difference;opacity:.85;pointer-events:none}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">OCOM M106.03 · Jeu de révision</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,52px);line-height:1.05">Appliquer les techniques de base du tir de précision</h1>
+ <p>Chaque bonne réponse place un tir au centre de votre cible. Une mauvaise réponse envoie un tir égaré dans le blanc. Marquez le plus de points et faites le groupement le plus serré. Bloqués? Passez la question à l’autre équipe.</p>
+ <fieldset><legend class="lab">Pas de tir</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Deux équipes</span></label></div></fieldset>
+ <fieldset><legend class="lab">Temps par question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 secondes</span></label><label><input type="radio" name="tm" value="0"><span>Sans limite</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Commencez le tir</button>
+ <small>Touchez une réponse ou appuyez sur 1, 2 ou 3. Appuyez sur P pour passer. Révision en tir à sec seulement.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Suivant</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Bonnes réponses par section</h2><div class="res"></div><div id="mw"><h2>À revoir</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Nouvelles cibles</button><button class="alt" id="prac" type="button">Refaire les questions manquées</button></div></div></div>
+
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,sqrt,hypot}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v));
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const sections=[
+ {name:'Position et tenue',k:6,questions:[
+  ['Quelle est la position de tir la plus stable?',['La position couchée','À genoux','Debout'],'La position couchée est la position de tir la plus stable.',0,'p1'],
+  ['Quel est le premier principe du tir de précision?',['Trouver une position de tir confortable','Pomper deux fois pour plus de puissance','Viser l’anneau extérieur'],'Le premier principe est une position de tir confortable.',0,'p2'],
+  ['En position couchée, où êtes-vous par rapport à la carabine?',['Directement derrière, avec un très léger angle','À côté, à angle droit','Devant elle'],'Couchez-vous à plat, directement derrière la carabine, avec un très léger angle entre votre corps et la carabine.',0,'p3'],
+  ['Dans une position couchée stable, votre colonne est…',['Droite','Courbée vers la gauche','Tordue'],'La colonne doit rester droite.',0,'p4'],
+  ['Votre jambe gauche doit être…',['Parallèle à votre colonne','Croisée sur la jambe droite','Repliée vers la poitrine'],'La jambe gauche doit être parallèle à la colonne.',0,'p5'],
+  ['Dans quelle direction pointe votre pied droit?',['Tourné vers l’extérieur, vers la droite','Vers le haut','Sous la jambe gauche'],'Le pied droit est tourné vers l’extérieur et pointe vers la droite.',0,'p6'],
+  ['Où repose votre main gauche?',['Fermement contre le battant de bretelle, doigts détendus','Serrant fortement le devant','Sur la détente'],'Rest firmly against the sling swivel; fingers relaxed, not gripping the fore end.',0,'h1'],
+  ['Comment votre main droite tient-elle la poignée-pistolet?',['Légèrement, avec une pression constante','Le plus fort possible','Elle n’y touche pas'],'Une prise légère avec une pression constante.',0,'h2'],
+  ['Où est la plaque de couche?',['Fermement dans le creux de l’épaule droite','Sur le dessus de l’épaule','Sous le bras'],'Gardez la plaque de couche fermement dans le creux de l’épaule droite.',0,'h3'],
+  ['Comment sont vos épaules?',['Droites, à angle droit avec la colonne','Roulées vers l’avant','L’une beaucoup plus haute que l’autre'],'Épaules droites, à angle droit avec la colonne.',0,'h4']]},
+ {name:'Visée',k:4,questions:[
+  ['L’alignement des organes de visée aligne quelles trois choses?',['L’œil, la hausse, le guidon','L’œil, la cible, la détente','La culasse, la pompe, le canon'],'L’alignement, c’est l’œil, la hausse et le guidon.',0,'a1'],
+  ['À quelle distance de la hausse est votre œil?',['5 à 15 cm','1 cm','50 cm'],'Placez votre œil à 5 à 15 cm de la hausse.',0,'a2'],
+  ['La lumière autour du tunnel du guidon s’appelle…',['Le cercle blanc','Le centre','L’image de visée'],'La lumière tout autour du tunnel, c’est le « cercle blanc ».',0,'a3'],
+  ['Qu’ajoute-t-on à l’anneau le plus intérieur pour l’image de visée?',["Le centre de la cible",'La hausse','Un deuxième tunnel'],"On ajoute simplement le centre de la cible à l’anneau le plus intérieur.",0,'a4'],
+  ['Quels sont les deux éléments essentiels de la visée?',['Une position confortable et le corps aligné avec la cible','Une détente rapide et une prise ferme','Le pompage et le chargement'],'Adoptez une position confortable et assurez-vous que votre corps est aligné avec la cible.',0,'a5']]},
+ {name:'Charger, tirer, décharger',k:6,questions:[
+  ['Au commandement « Relève, chargez », comment prenez-vous la carabine?',['Avec la main gauche','Avec la main droite sur la détente','Par le canon'],'Prendre la carabine avec la main gauche.',0,'l1'],
+  ['Combien de temps faites-vous une pause, le levier de pompe complètement ouvert?',['3 secondes','10 secondes','Sans pause'],'Faites une pause de trois secondes, le levier de pompe complètement ouvert.',0,'l2'],
+  ['Combien de fois pompez-vous par tir?',['Une fois','Deux fois','Trois fois'],'Jamais plus d’une fois par tir. La carabine est conçue pour un seul coup de pompe.',0,'l3'],
+  ['Quand dégagez-vous le cran de sûreté?',['Quand l’OSCT donne le commandement de tirer','Quand je prends la carabine','Pendant le chargement'],'Seulement quand l’OSCT donne le commandement.',0,'l4'],
+  ['À la fin du tir, que faites-vous?',['Sûreté ENGAGÉE, ouvrir la culasse, ouvrir partiellement le levier de pompe','Laisser la culasse fermée','Donner la carabine à un ami'],'Cran de sûreté ENGAGÉ, ouvrir la culasse, ouvrir partiellement le levier de pompe, puis déposer la carabine.',0,'l5'],
+  ['Déchargement : quand vous poussez la culasse vers l’avant, vous…',['N’insérez pas de plomb','Insérez un plomb','Insérez le chargeur'],'Pousser la culasse vers l’avant : ne pas insérer de plomb.',0,'u1'],
+  ['Déchargement : de combien ouvrez-vous le levier de pompe?',['5 à 8 cm','Complètement','Pas du tout'],'Ouvrir le levier de pompe de 5 à 8 cm.',0,'u2'],
+  ['Déchargement : où tenez-vous la carabine en attendant?',['Sur l’épaule, bouche pointée vers les cibles','Pointée vers le sol derrière moi','Sur mes genoux'],'Placez-la sur l’épaule, bouche pointée vers les cibles, et attendez que l’OSCT donne le feu vert.',0,'u3'],
+  ['L’option 3 de pompage veut dire…',['La pointer dans une direction sûre et demander à un entraîneur de pomper','Pomper deux fois','Ne pas pomper'],'Un entraîneur pompe. À utiliser seulement en dernier recours.',0,'u4']]}
+];
+sections[2].task=()=>({q:'Placez les étapes du chargement dans l’ordre.',order:['Prendre la carabine avec la main gauche','Cran de sûreté ENGAGÉ','Pomper, pause de 3 secondes, puis fermer','Charger (ou simuler) un plomb','Fermer la culasse'],why:'Prendre, sûreté ENGAGÉE, pomper et fermer, charger, fermer la culasse.'});
+sections[1].task=()=>({q:'Placez les étapes du tir dans l’ordre.',order:['Dégager le cran de sûreté au commandement','Viser la cible','Appuyer sur la détente','Sûreté ENGAGÉE, ouvrir la culasse, levier entrouvert','Déposer la carabine'],why:'Safety OFF, aim, squeeze; when done, safety ON, bolt open, pump partly open; lay it down.'});
+const STEP=100;let T=0;const holes=[[],[]],seen=[0,0],fx=[];
+function rnd(seed){const x=sin(seed*127.1+311.7)*43758.5453;return x-floor(x)}
+/*ROUNDS*/
+sections[0].rounds=(sections[0].rounds||[]).concat([{type:'match',make:()=>({q:"Associez chaque partie du corps à la règle de la position couchée.",pairs:[["Colonne", "Droite"], ["Jambe gauche", "Parallèle à la colonne"], ["Pied droit", "Tourné vers la droite"], ["Plaque de couche", "Dans le creux de l’épaule droite"], ["Œil", "À 5 à 15 cm de la hausse"]],why:"Ce sont les règles de la position couchée, de la tenue et de la visée."})}]);
+sections[sections.length-1].rounds=(sections[sections.length-1].rounds||[]).concat([{type:'rapid',make:()=>({q:"Vrai ou faux? Vite!",items:[["Pomper une seule fois par tir", true], ["Pause de 3 secondes, le levier de pompe complètement ouvert", true], ["Dégager la sûreté pendant le chargement", false], ["L’alignement, c’est l’œil, la hausse et le guidon", true], ["Le cercle blanc est la lumière autour du tunnel du guidon", true], ["Serrer fortement le devant avec la main gauche", false], ["Au déchargement, pousser la culasse vers l’avant sans plomb", true], ["Sur l’épaule, la bouche pointe derrière vous", false]],secs:25,why:"Révision en tir à sec du chargement, du tir et du déchargement."})}]);
+sections[sections.length-1].rounds.push({type:'custom',make:()=>{let iv,raf,dead=false;
+ const LOAD=['Prendre la carabine (main gauche)','Cran de sûreté ENGAGÉ','Pomper : tenir 3 secondes','Fermer le levier de pompe','Charger le plomb','Fermer la culasse'];
+ return {q:'En temps réel : « Relève, chargez, commencez le tir. » Chargez dans l’ordre, puis visez et tirez.',why:'Pick up, safety ON, pump and hold 3 seconds, close the pump, load, close the bolt; then safety OFF, aim, squeeze.',answer:'Chargez dans l’ordre, sûreté dégagée, visez, appuyez',
+ stop(){dead=true;clearInterval(iv);cancelAnimationFrame(raf)},
+ mount(box,done){box.style.gridTemplateColumns='1fr 1fr';let step=0,errs=0,phase='load',hold=0,holdT=0;const t0=performance.now(),secs=45;
+  const info=document.createElement('div');info.className='piece';info.style.gridColumn='1 / -1';info.dataset.n='OSCT';
+  const btns=LOAD.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=s;b.dataset.i=i;return b});
+  const order=btns.slice().sort(()=>Math.random()-.5);
+  const flash=m=>{info.textContent=m;info.classList.add('no');setTimeout(()=>info.classList.remove('no'),500)};
+  btns.forEach((b,i)=>{
+   if(i===2){b.onpointerdown=e=>{if(phase!=='load')return;if(step!==2){errs++;flash('Cessez le feu! Mauvais ordre.');return}hold=performance.now();holdT=0};
+    const up=()=>{if(!hold)return;const d=(performance.now()-hold)/1000;hold=0;if(d>=3){b.classList.add('in');b.dataset.n='✓';step=3;info.textContent='Fermez maintenant le levier de pompe.'}else{errs++;flash('Tenez la pompe les 3 secondes complètes.');b.textContent=LOAD[2]}};
+    b.onpointerup=up;b.onpointerleave=up}
+   else b.onclick=()=>{if(phase!=='load')return;if(i!==step){errs++;flash('Cessez le feu! Mauvais ordre.');return}b.classList.add('in');b.dataset.n='✓';step++;info.textContent=step<LOAD.length?'Bien. Étape suivante.':'Chargée. Sûreté dégagée, visez, appuyez.';if(step===LOAD.length)fire()}});
+  const cv=document.createElement('canvas');cv.style.gridColumn='1 / -1';cv.style.width='100%';cv.style.height='190px';cv.style.display='none';cv.style.touchAction='none';
+  const sq=document.createElement('button');sq.type='button';sq.className='check';sq.textContent='Sûreté dégagée';sq.style.gridColumn='1 / -1';sq.style.display='none';
+  let off=false,wx=0,wy=0;
+  function fire(){phase='fire';btns.forEach(b=>b.style.display='none');cv.style.display='block';sq.style.display='';const g=cv.getContext('2d');
+   const draw=t=>{if(dead)return;const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}g.setTransform(d,0,0,d,0,0);
+    g.fillStyle='#e9e6dc';g.fillRect(0,0,W,H);const k=t/1000;wx=Math.sin(k*1.3)*.5+Math.sin(k*2.9)*.35;wy=Math.cos(k*1.7)*.45+Math.sin(k*3.7)*.3;
+    const R=H*.42,cx=W/2,cy=H/2;g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='#f6f3ea';g.fillRect(0,0,W,H);
+    const bx=cx+wx*R*.55,by=cy+wy*R*.55;g.fillStyle='#111';g.beginPath();g.arc(bx,by,R*.26,0,7);g.fill();g.restore();
+    g.lineWidth=R*.13;g.strokeStyle='#222';g.beginPath();g.arc(cx,cy,R*.62,0,7);g.stroke();g.lineWidth=R*.2;g.strokeStyle='#555';g.beginPath();g.arc(cx,cy,R+R*.1,0,7);g.stroke();
+    g.font='700 13px system-ui';g.fillStyle='#111';g.textAlign='left';g.fillText(off?'SÛRETÉ DÉGAGÉE : appuyez quand le centre est au milieu':'La sûreté est ENGAGÉE',8,18);raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw)}
+  sq.onclick=()=>{if(phase!=='fire')return;if(!off){off=true;sq.textContent='Appuyer sur la détente';info.textContent='Visez : centre au milieu du guidon, puis appuyez.';return}
+   phase='done';const dist=Math.hypot(wx,wy)*.55,ring=Math.max(0,Math.min(10,Math.round(10-dist*10)));cancelAnimationFrame(raf);clearInterval(iv);
+   const time=(performance.now()-t0)/1000,frac=Math.max(.1,Math.min(1,ring/10-errs*.1-Math.max(0,time-25)/100));info.textContent='Tir marqué '+ring+'. Mistakes: '+errs+'.';setTimeout(()=>done(ring>=7&&errs<=1,frac,'Tir marqué '+ring+', erreurs '+errs),700)};
+  iv=setInterval(()=>{const left=Math.max(0,secs-(performance.now()-t0)/1000);if(phase==='load')info.textContent=info.classList.contains('no')?info.textContent:Math.ceil(left)+'  s. Étape '+(step+1)+' sur 6 : touchez l’étape suivante'+(step===2?' (appuyez et MAINTENEZ 3 s)':'')+'.';
+   if(left<=0&&phase!=='done'){phase='done';cancelAnimationFrame(raf);clearInterval(iv);done(false,step/12,'Temps écoulé à l’étape '+(step+1)+' sur 6')}},250);
+  box.replaceChildren(info,...order,cv,sq)}}}});
+/*ROUNDS*/
+TeamGame.init({sections,right:STEP,wrong:-30,taskPts:150,unit:n=>max(0,n)+' pts',scoreName:'Pointage',teamNames:['Couloir 1','Couloir 2'],
+ on:{answer(ok,team,gain,item,gave){if(gave)return;const n=holes[team].length+1,a=rnd(n*7+team*31)*TAU,r=ok?rnd(n*13+team)*.38:.62+rnd(n*3+team*5)*.3;holes[team].push({a,r,ok,t:T});fx.push({t:T,team,ok})},show(){fit()},end(){},menu(){holes[0]=[];holes[1]=[]}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+function plate(x,y,ww,hh,team,label,active){g.fillStyle='#141311';g.fillRect(x,y,ww,hh);
+ const st=max(16,min(ww,hh)/10);g.strokeStyle='rgba(241,236,224,.09)';g.lineWidth=1;g.beginPath();for(let gx=x+st;gx<x+ww;gx+=st){g.moveTo(gx,y);g.lineTo(gx,y+hh)}for(let gy=y+st;gy<y+hh;gy+=st){g.moveTo(x,gy);g.lineTo(x+ww,gy)}g.stroke();
+ if(active){g.strokeStyle='#cf2a1f';g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,ww-3,hh-3)}
+ const G=TeamGame,sc=G.teams[team]?.score||0;seen[team]+=(sc-seen[team])*.08;
+ g.font='700 13px "Barlow Condensed",sans-serif';g.textBaseline='top';g.textAlign='left';g.fillStyle=active?'#cf2a1f':'#f1ece0';g.fillText((label+(active?'  ·  au pas de tir':'')).toUpperCase(),x+10,y+8);
+ g.textAlign='right';g.fillStyle='#f1ece0';g.fillText(Math.round(seen[team])+' PTS',x+ww-10,y+8);
+ /* target card */
+ const R=min(ww*.3,(hh-40)*.36),cx=wide?x+ww*.36:x+ww*.3,cy=y+hh/2+8;
+ g.fillStyle='#f1ece0';g.fillRect(cx-R*1.2,cy-R*1.2,R*2.4,R*2.4);
+ for(let i=5;i>=1;i--){g.beginPath();g.arc(cx,cy,R*i/5,0,TAU);g.fillStyle=i<=3?'#141311':'#f1ece0';g.fill();g.strokeStyle=i<=3?'#f1ece0':'#141311';g.lineWidth=1;g.stroke()}
+ const hs=holes[team],f=fx.filter(e=>e.team===team).pop();
+ hs.forEach((p,i)=>{const k=clamp((T-p.t)/.25),hx=cx+cos(p.a)*p.r*R,hy=cy+sin(p.a)*p.r*R,hr=max(3,R*.06);
+  if(k<1){g.beginPath();g.arc(hx,hy,hr*(1+(1-k)*4),0,TAU);g.strokeStyle=p.ok?'rgba(207,42,31,'+(1-k)+')':'rgba(199,154,59,'+(1-k)+')';g.lineWidth=2;g.stroke()}
+  g.beginPath();g.arc(hx,hy,hr,0,TAU);g.fillStyle=p.ok?'#cf2a1f':'#c79a3b';g.fill();g.strokeStyle=p.ok?'#f1ece0':'#141311';g.lineWidth=1.2;g.stroke()});
+ /* readout: hits, flyers, group size */
+ const hits=hs.filter(p=>p.ok),fly=hs.length-hits.length;let grp=0;for(const a of hits)for(const b of hits){const d=hypot(cos(a.a)*a.r-cos(b.a)*b.r,sin(a.a)*a.r-sin(b.a)*b.r);if(d>grp)grp=d}
+ const rx=wide?x+ww*.7:x+ww*.62,fs=max(12,min(22,hh*.07));
+ const rows=[['TOUCHÉS',hits.length],['ÉGARÉS',fly],['GROUPE',hits.length>1?Math.round(grp*45)+' mm':'—']];
+ rows.forEach((r,i)=>{const yy=cy-fs*2.4+i*fs*2.1;g.textAlign='left';g.textBaseline='middle';g.font=`600 ${fs*.6}px "Barlow Condensed",sans-serif`;g.fillStyle='#a69d8d';g.fillText(r[0],rx,yy);g.font=`700 ${fs*1.2}px "Barlow Condensed",sans-serif`;g.fillStyle=i===1&&f&&!f.ok&&T-f.t<1.2?'#c79a3b':'#f1ece0';g.fillText(String(r[1]),rx,yy+fs*.9)});
+ if(f&&T-f.t<1){g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.fillStyle=f.ok?'#cf2a1f':'#c79a3b';g.globalAlpha=1-clamp((T-f.t-.6)/.4);g.fillText(f.ok?'AU CENTRE':'ÉGARÉ',cx,cy+R*1.2+fs*.9);g.globalAlpha=1}}
+function frame(ms){T=ms/1000;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#d9d1c0';g.fillRect(0,0,w,h);
+ const G=TeamGame;
+ if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.04;ah=h*.9}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(80,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,gap=10,ph=(ah-gap*(n-1))/n;G.teams.forEach((t,i)=>plate(ax,ay+i*(ph+gap),aw,min(ph,wide?aw*.75:9999),i,t.name||'Votre couloir',n>1&&G.cur===i&&G.phase==='q'))}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
