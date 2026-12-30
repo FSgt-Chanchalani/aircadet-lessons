@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M432.02 Décrire les systèmes d'hélice</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M432.02, décrire les systèmes d’hélice. La classe de l’escadron : l’hélice comme surface portante en rotation, le couple, le vrillage et le pas, le pas fixe et le pas variable, la mise en drapeau et l’inversion du pas.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet in the hangar: short and clear.
+   IDEA: a maintenance hangar: the light aircraft's propeller spinning, then the blade close up as its pitch changes, feathers and reverses.
+   PICTURE: the inked hangar with steel trusses, hanging lamps and open doors onto the airfield, a big inked light aircraft and moving parts.
+   COLOUR and TYPE: hangar grey and cream, aircraft white with a red stripe, fuel blue, highlight yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the aircraft right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M432.02 · 30 min</p><h1 class="lt">Décrire les systèmes d'hélice</h1><p class="big">Comment une hélice <b>tire</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Décrire les systèmes d’hélice.</p><p>À la fin de cette leçon, vous aurez décrit les systèmes d’hélice.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>L’avenir en vol</h2><p class="big">Les bases de chaque <b>hélice</b></p></div><aside class="say" hidden><p>Une bonne compréhension des systèmes d’hélice vous donne des connaissances pour les tâches d’instruction et fait partie des notions de base dont vous aurez besoin pour votre future formation en aviation.</p></aside></section>
+<section class="slide" data-id="thrust" data-steps="3"><div class="col"><p class="k">Hélices · 10 min</p><h2>Une surface portante en rotation</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Le moteur fait tourner l’<b>hélice</b></li>
+<li class="big" data-s="2">Les pales suivent un <b>tire-bouchon</b></li>
+<li class="big" data-s="3">L’air va vers l’arrière : la <b>traction</b></li></ul></div><aside class="say" hidden><p>L’hélice fournit la traction nécessaire pour tirer, ou dans certains cas pousser, l’avion dans l’air. La puissance du moteur fait tourner l’hélice, qui produit une traction un peu comme une aile produit de la portance.</p><p>L’hélice est une surface portante en rotation conçue pour pousser l’air vers l’arrière pendant qu’elle avance selon une trajectoire en tire-bouchon (hélicoïdale).</p><p>Elle rencontre l’air à un angle d’attaque pendant qu’elle tourne, ce qui produit une traction (portance) et un couple (traînée).</p></aside></section>
+<section class="slide" data-id="torque"><div class="col"><p class="k">Hélices</p><h2>Le couple de l’hélice</h2><p class="big">La traînée sur les pales fait <b>rouler</b> l’aéronef</p></div><aside class="say" hidden><p>Le couple de l’hélice est différent du couple du vilebrequin : le couple de l’hélice est une traînée. C’est la résistance aux pales qui tournent, qui donne à l’aéronef une tendance à rouler dans le sens contraire à la rotation de l’hélice.</p><p>Le couple du vilebrequin est le moment de rotation produit au vilebrequin. Quand l’hélice tourne à un régime constant, le couple de l’hélice et le couple du moteur sont exactement égaux et opposés. Montrez la figure A-1.</p></aside></section>
+<section class="slide" data-id="twist"><div class="col"><p class="k">Hélices</p><h2>Une pale vrillée</h2><p class="big">Le plus grand angle au <b>moyeu</b>, le plus petit au <b>bout</b></p></div><aside class="say" hidden><p>Une hélice typique est vrillée : l’angle et l’épaisseur de la pale diminuent du moyeu jusqu’au bout. Le plus grand angle de calage (pas) est au moyeu et le plus petit pas est au bout. Montrez la figure A-2.</p></aside></section>
+<section class="slide" data-id="speed"><div class="col"><p class="k">Hélices</p><h2>Le bout va le plus loin</h2><p class="big">Même tour, plus de <b>distance</b></p></div><aside class="say" hidden><p>Chaque partie de la pale fait un tour par révolution, mais le bout parcourt la plus grande distance et va le plus vite. C’est pourquoi l’angle doit être plus petit vers le bout. Montrez la figure A-2.</p></aside></section>
+<section class="slide" data-id="forces"><div class="col"><p class="k">Hélices</p><h2>Une traction égale</h2><p class="big">Une traction <b>uniforme</b> le long de la pale</p></div><aside class="say" hidden><p>Grâce à la variation des profils et de l’angle d’attaque, la traction reste uniforme sur la plus grande partie du diamètre de l’hélice. Montrez la figure A-3 : les forces qui agissent sur une pale d’hélice.</p></aside></section>
+<section class="slide" data-id="tp" data-steps="2"><div class="col"><p class="k">Hélices</p><h2>Tracteur ou propulsive</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Tractive</strong>À l’avant, elle tire</li>
+<li class="big" data-s="2"><strong>Propulsive</strong>À l’arrière, elle pousse</li></ul></div><aside class="say" hidden><p>Les hélices tractives sont fixées à l’avant du moteur et tirent l’aéronef par l’avant.</p><p>Les hélices propulsives sont fixées à l’arrière du moteur et poussent l’aéronef par l’arrière.</p></aside></section>
+<section class="slide" data-id="pitch" data-steps="2"><div class="col"><p class="k">Hélices</p><h2>Le pas</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Pas</strong>Distance parcourue en un tour</li>
+<li class="big" data-s="2"><strong>Théorique</strong>Dans un fluide parfait</li>
+<li class="big" data-s="3"><strong>Pratique</strong>Dans l’air réel : moins</li></ul></div><aside class="say" hidden><p>Le pas est la distance en pieds qu’une hélice parcourt vers l’avant en un tour.</p><p>Pas théorique (géométrique) : la distance parcourue vers l’avant en un tour si l’hélice travaillait dans un fluide parfait. Il dépend de l’angle de la pale et du diamètre de l’hélice.</p><p>Pas pratique (effectif) : la distance que l’hélice parcourt dans l’air en un tour. L’avancement est moindre que le pas théorique. (Le guide appelle pas de l’hélice la différence entre les deux; cette différence s’appelle habituellement le recul.)</p></aside></section>
+<section class="slide" data-id="fc" data-steps="2"><div class="col"><p class="k">Hélices</p><h2>Petit pas ou grand pas</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Petit pas</strong>Décollage et montée</li>
+<li class="big" data-s="2"><strong>Grand pas</strong>Croisière rapide et économique</li></ul></div><aside class="say" hidden><p>L’angle de la pale, comme l’angle de calage d’une aile, détermine le pas.</p><p>Une hélice à petit pas a moins de couple (traînée), tourne plus vite et le moteur produit plus de puissance : idéal pour le décollage et la montée.</p><p>Une hélice à grand pas avance davantage à chaque tour; l’aéronef va donc plus vite pour un régime donné : grande vitesse de croisière à bas régime et bonne économie de carburant.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">L’hélice fournit?</span><div class="ans" data-s="1"><span>La <b>traction</b> pour tirer ou pousser</span></div></li>
+<li><span class="q">Le couple de l’hélice?</span><div class="ans" data-s="2"><span>Une traînée qui fait <b>rouler</b> l’aéronef</span></div></li>
+<li><span class="q">Le petit pas est idéal pour?</span><div class="ans" data-s="3"><span>Le <b>décollage</b> et la <b>montée</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Que fournit l’hélice? La traction nécessaire pour tirer, ou dans certains cas pousser, l’avion dans l’air.</p><p>Q2. Qu’est-ce que le couple de l’hélice? La résistance aux pales qui tournent, qui donne à l’aéronef une tendance à rouler dans le sens contraire à la rotation de l’hélice.</p><p>Q3. À quoi sert une hélice à petit pas? Au décollage et à la montée.</p></aside></section>
+<section class="slide" data-id="fixed"><div class="col"><p class="k">Types · 10 min</p><h2>Pas fixe</h2><p class="big">Le fabricant fixe l’<b>angle</b></p></div><aside class="say" hidden><p>Hélice à pas fixe : le pilote ne peut pas régler l’angle de la pale. Elle est utilisée sur la plupart des aéronefs d’entraînement. L’angle de la pale est fixé par le fabricant pour donner le meilleur compromis dans toutes les conditions de vol.</p></aside></section>
+<section class="slide" data-id="vari" data-steps="3"><div class="col"><p class="k">Types</p><h2>Pas variable</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Réglable</strong>Changé au sol</li>
+<li class="big" data-s="2"><strong>Commandable</strong>Le pilote le change en vol</li>
+<li class="big" data-s="3"><strong>Vitesse constante</strong>Garde le régime choisi</li></ul></div><aside class="say" hidden><p>Hélice à pas réglable : l’angle de la pale peut être changé au sol selon les besoins du vol, comme le décollage et la montée.</p><p>Hélice à pas commandable : le pilote peut régler l’angle des pales en vol. Le petit pas au décollage permet au moteur de développer sa puissance maximale; puis le grand pas permet d’accélérer rapidement jusqu’à la vitesse de croisière.</p><p>Hélice à vitesse constante : l’angle des pales se règle automatiquement pour garder un régime constant choisi par le pilote. La manette des gaz commande la puissance du moteur; la commande d’hélice règle le régime de l’hélice et du moteur.</p></aside></section>
+<section class="slide" data-id="mech" data-steps="3"><div class="col"><p class="k">Types</p><h2>Changer le pas</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Mécanique</b></li>
+<li class="big" data-s="2"><b>Hydraulique</b></li>
+<li class="big" data-s="3"><b>Électrique</b></li></ul></div><aside class="say" hidden><p>Le mécanisme de réglage du pas de l’hélice peut être mécanique, hydraulique ou électrique. Mécanique : le pilote utilise une commande au tableau de bord, reliée directement à l’hélice, avec des butées qui limitent l’angle et la course des pales.</p><p>Hydraulique : un vérin hydraulique pousse ou tire sur une came reliée à des engrenages sur la pale. Il peut être du type à contrepoids, où la pression d’huile déplace le vérin qui tourne les pales vers le petit pas, ou du type hydromatique, où le moment de torsion centrifuge tourne les pales vers le petit pas et l’huile à haute pression les amène au grand pas.</p><p>Électrique : un moteur électrique tourne les pales au moyen d’un réducteur et d’engrenages coniques. Des masselottes ouvrent et ferment des circuits qui font tourner le moteur dans un sens ou dans l’autre, vers le petit pas ou le grand pas. Le pilote peut passer du mode manuel au mode automatique.</p></aside></section>
+<section class="slide" data-id="oil" data-steps="2"><div class="col"><p class="k">Types</p><h2>Perte de pression d’huile</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Multimoteur</strong>Se met en drapeau</li>
+<li class="big" data-s="2"><strong>Monomoteur</strong>Passe au petit pas</li></ul></div><aside class="say" hidden><p>Si la pression d’huile est perdue en vol :</p><p>Dans le système à contrepoids utilisé sur les multimoteurs, l’hélice passe automatiquement à un grand pas extrême où les pales sont profilées et cessent de tourner : elle est mise en drapeau.</p><p>Dans le système hydromatique utilisé sur les monomoteurs, l’hélice passe automatiquement au petit pas, pour que le moteur développe le plus de puissance possible et donne les meilleures performances dans les circonstances.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Qui fixe un pas fixe?</span><div class="ans" data-s="1"><span>Le <b>fabricant</b></span></div></li>
+<li><span class="q">Comment le pas est-il réglé?</span><div class="ans" data-s="2"><span>Mécanique, hydraulique, <b>électrique</b></span></div></li>
+<li><span class="q">Perte d’huile, monomoteur?</span><div class="ans" data-s="3"><span>Passe au <b>petit</b> pas</span></div></li></ol></div><aside class="say" hidden><p>Q1. Qui fixe l’angle des pales d’une hélice à pas fixe? Le fabricant.</p><p>Q2. Comment le pas de l’hélice peut-il être réglé? Mécaniquement, hydrauliquement ou électriquement.</p><p>Q3. Qu’arrive-t-il à l’hélice si la pression d’huile est perdue sur un monomoteur? Elle passe automatiquement au petit pas, pour que le moteur développe le plus de puissance possible.</p></aside></section>
+<section class="slide" data-id="feather"><div class="col"><p class="k">Drapeau et inversion · 5 min</p><h2>Mise en drapeau</h2><p class="big">Moteur arrêté : pales <b>de profil</b></p></div><aside class="say" hidden><p>La mise en drapeau est utilisée sur les multimoteurs. Quand un moteur est arrêté, son hélice est mise en drapeau : les pales passent au grand pas extrême et cessent de tourner.</p><p>Cela réduit la traînée sur les pales, les dommages possibles au moteur défectueux et les vibrations excessives.</p></aside></section>
+<section class="slide" data-id="rev"><div class="col"><p class="k">Drapeau et inversion</p><h2>Inversion du pas</h2><p class="big">Un angle <b>négatif</b> l’aide à s’arrêter</p></div><aside class="say" hidden><p>L’inversion du pas de l’hélice est utilisée à basse vitesse pour aider à arrêter un aéronef une fois au sol. L’angle des pales d’une hélice à pas commandable est changé à une valeur négative, et le pas inversé utilise la puissance du moteur pour produire une forte traction négative à basse vitesse.</p><p>Le pilote d’un multimoteur peut réduire le rayon d’un virage en inversant le pas de l’hélice du moteur intérieur.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Mise en drapeau?</span><div class="ans" data-s="1"><span>Grand pas <b>extrême</b>, pales arrêtées</span></div></li>
+<li><span class="q">L’inversion sert à?</span><div class="ans" data-s="2"><span><b>S’arrêter</b> au sol</span></div></li>
+<li><span class="q">Quel angle?</span><div class="ans" data-s="3"><span>Un angle <b>négatif</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la mise en drapeau? Les pales sont placées au grand pas extrême et cessent de tourner.</p><p>Q2. À quoi sert l’inversion du pas de l’hélice? À basse vitesse, pour aider à arrêter un aéronef une fois au sol.</p><p>Q3. Quel angle de pas est utilisé pendant l’inversion du pas? Un angle de pas négatif.</p><p>Fin de la leçon : Qu’est-ce que le pas? La distance en pieds qu’une hélice parcourt vers l’avant en un tour. Nommez deux types d’hélices : à pas fixe et à pas variable. Quel type d’aéronef utilise la mise en drapeau? Les multimoteurs.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#0e2a44,#f3c623,#d23c2a" data-qs="banner"><ul class="fin-sum"><li>Une hélice est une <b>surface portante en rotation</b> : traction et couple.</li><li><b>Petit pas</b> pour le décollage et la montée; <b>grand pas</b> pour la croisière.</li><li>Mettre en <b>drapeau</b> un moteur arrêté; <b>inverser</b> pour s’arrêter.</li></ul><p class="fin-close">Comprendre les hélices est nécessaire pour la future formation en aviation.</p><p class="fin-note">Les hélices font partie de l’évaluation combinée des sujets d’aviation.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M432.02: a maintenance hangar ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: a maintenance hangar ---- */
+const STEEL='#8d97a3',STEEL2='#5f6873',DARK='#2a2f36',ALU='#c9d0d8',ALU2='#a9b2bc',OIL='#c98a1a',FUEL='#e8b23a',AIRB='#6fb6e8',FIRE='#ff9a2e',CREAM='#f3eee2',PLANE='#f2f0ea',STRIPE='#d42a20';
+function hangar(mood){/* scene units, floor at y 40.6: steel trusses, hanging lamps, open doors onto the airfield, tool chests along the wall */
+ const dusk=mood==='dusk';
+ BX(lg(0,-50,0,40,dusk?'#3a3f52':'#e4e7ea',dusk?'#5a5560':'#cfd4d9'),-60,-60,180,101,0);
+ /* corrugated wall */for(let k=0;k<70;k++)L(dusk?'rgba(255,255,255,.04)':'rgba(40,50,60,.07)',.35,-60+k*2.6,-40,-60+k*2.6,39.6);
+ /* open hangar doors: the airfield outside */const dx=24,dw=40;BX(lg(0,-14,0,24,dusk?'#f0a46a':'#9fd4f2',dusk?'#ffd9a0':'#dff2fb'),dx-dw/2,-14,dw,38,0);
+ for(let i=0;i<3;i++){const cx=dx-dw/2+((T*1.2+i*15)%(dw+10))-5;al(.9,()=>{O('#fff',cx,-8+i*3,2.4,0,1.2);O('#fff',cx+2.2,-8.6+i*3,1.8,0,1)})}
+ BX(dusk?'#6f7b5a':'#8fbf6a',dx-dw/2,18,dw,6,0);BX('#9aa0a6',dx-dw/2,21,dw,3,0);for(let k=0;k<8;k++)BX('#fff',dx-dw/2+2+k*5,22.2,2.4,.4,0);
+ /* a plane taking off far away */{const q=(T*.06)%1,px=dx-dw/2+q*(dw+8)-4,py=19-max(0,q-.4)*14;g.save();g.translate(px,py);g.rotate(-max(0,q-.4)*.5);BX('#fff',-2,-.3,4,.6,0);BX('#fff',-.4,-.9,.8,1.8,0);g.restore()}
+ /* windsock */L(DARK,.3,dx+14,18,dx+14,10);P('#ff7a1a',[[dx+14,10],[dx+18+sin(T*2)*.4,10.6],[dx+18+sin(T*2)*.4,11.6],[dx+14,12]],.2);
+ /* door frames and rails */BX(STEEL2,dx-dw/2-3,-16,3,56,.4);BX(STEEL2,dx+dw/2,-16,3,56,.4);BX(STEEL2,-60,-17,180,2,.3);
+ for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx-dw/2-17+k*2.4,-14,2.3,54,0)}for(let k=0;k<6;k++){BX(dusk?'#4a5060':'#b8bfc7',dx+dw/2+3+k*2.4,-14,2.3,54,0)}
+ /* trusses and hanging lamps */for(let i=0;i<10;i++){const x=-40+i*12;L(STEEL2,.4,x,-30,x+6,-22,x+12,-30);L(STEEL2,.25,x+6,-22,x+6,-30)}L(STEEL2,.5,-60,-22,120,-22);L(STEEL2,.5,-60,-30,120,-30);
+ for(let i=0;i<4;i++){const x=-6+i*16,sw=sin(T*.9+i)*.4;L(DARK,.2,x,-22,x+sw,-18);P(DARK,[[x+sw-2,-18],[x+sw+2,-18],[x+sw+1,-17],[x+sw-1,-17]],.2);al(.18,()=>P(dusk?'#ffd28a':'#fffbe8',[[x+sw-1.6,-17],[x+sw+1.6,-17],[x+sw+8,40],[x+sw-8,40]],0))}
+ /* tool chest and drum by the wall, left */RR('#c43a2c',-14,26,9,14,.5,.4);for(let i=0;i<5;i++)L('#7a1f16',.3,-13.4,28.4+i*2.4,-5.6,28.4+i*2.4);RR('#2f6fb5',-3,30,6,10,.6,.4);L('#1b4a80',.3,-3,33,3,33);L('#1b4a80',.3,-3,37,3,37);
+ /* pegboard with tools */RR('#d9c7a3',-14,6,18,14,.4,.3);for(let r=0;r<5;r++)for(let c=0;c<8;c++)O('rgba(90,70,40,.35)',-12.6+c*2.2,7.4+r*2.6,.18,0);L(DARK,.5,-11,9,-11,15);O(DARK,-11,9,1,.2);L(DARK,.5,-7,9,-5,16);L(DARK,.5,-2,9,-2,14);O('#c43a2c',-2,15,1.2,.2);
+ /* floor: polished concrete with a painted safety line */BX(dusk?'#4b4c52':'#9ea4aa',-60,39.6,180,1,0);BX(lg(0,40,0,60,dusk?'#5a5b61':'#b9bec3',dusk?'#45464c':'#9aa0a6'),-60,40.6,180,30,0);L(YEL,.6,-60,45.5,120,45.5);
+ for(let k=0;k<14;k++)O('rgba(255,255,255,.12)',-10+k*5,48+(k%3),2.6,0,.5);O('rgba(60,40,10,.25)',30,44,2.4,0,.6);
+ /* dust in the lamp light */for(let i=0;i<40;i++){const x=-20+((R(i)*80+T*(1+R(i+7))*.7)%80),y=-16+((R(i+3)*56+T*.35*(1+R(i+5)))%56);O(dusk?'rgba(255,220,160,.35)':'rgba(255,255,255,.7)',x,y,.15+R(i+11)*.18,0)}}
+/* ---- engine parts, inked ---- */
+/* one air-cooled cylinder cutaway: crank centre at (x,y), size s; a = crank angle; hi = highlighted part */
+function cylinder(x,y,s,a,o={}){g.save();g.translate(x,y);g.scale(s,s);const r=3.2,Lr=9,hi=o.hi||'',H=k=>hi===k;
+ const pY=-(r*cos(a)+Math.sqrt(Lr*Lr-(r*sin(a))**2)),cx=r*sin(a),cy=-r*cos(a),burn=((a%TAU)+TAU)%TAU;
+ /* crankcase */P(H('crank')?'#ffd6d1':'#c3cad2',[[-8,-3],[8,-3],[9,3],[6,7],[-6,7],[-9,3]],.6);
+ /* barrel with cooling fins */for(let k=0;k<9;k++)RR(H('cyl')?'#ff8a7a':STEEL,-7.6,-24+k*2.2,15.2,1.2,.4,.3);BX(H('cyl')?'#ffd6d1':'#e9edf1',-5,-24,10,21,.5);
+ /* combustion gas */if(o.burn!==false&&burn<1.7)al(.75*(1-burn/1.7),()=>BX(FIRE,-4.6,-23.6,9.2,pY-2.2+23.6,0));
+ /* cylinder head */P(H('head')?'#ff8a7a':'#7d8792',[[-7,-24],[7,-24],[6,-28],[-6,-28]],.5);
+ if(o.valves){const open=k=>max(0,sin(a*.5+k)),vi=open(-.3)*1.4,ve=open(1.9)*1.4;
+  L(H('intake')?RED:GRN,.6,-2.6,-31,-2.6,-24+vi);BX(H('intake')?RED:GRN,-4.4,-24.4+vi,3.6,.8,.25);L(H('exhaust')?RED:'#b5452f',.6,2.6,-31,2.6,-24+ve);BX(H('exhaust')?RED:'#b5452f',.8,-24.4+ve,3.6,.8,.25);
+  O(DARK,-2.6,-31.6,.8,.2);O(DARK,2.6,-31.6,.8,.2)}
+ if(o.plugs){[-5.4,5.4].forEach((px,i)=>{BX(H('plug')?RED:'#f2f2f2',px-.5,-27.6,1,2.6,.25);BX(DARK,px-.6,-28.8,1.2,1.2,.2);if(burn>TAU-.25||burn<.12){for(let k=0;k<5;k++){const b=k*1.3;L(YEL,.25,px*.6,-24.6,px*.6+cos(b)*1.3,-24.6+sin(b)*1.2)}}})}
+ /* piston, rings, gudgeon pin */RR(H('piston')?'#ff8a7a':'#b8c0c9',-4.7,pY-3,9.4,5,.4,.45);L(DARK,.25,-4.7,pY-2,4.7,pY-2);L(DARK,.25,-4.7,pY-1.1,4.7,pY-1.1);
+ /* connecting rod */limb(H('rod')?'#ff8a7a':'#9aa3ad',1.6,0,pY,cx,cy);O(DARK,0,pY,.6,.2);
+ /* crankshaft throw and counterweight */g.save();g.rotate(a);P(H('crank')?RED:'#69737e',[[-3,1],[3,1],[2.2,4.4],[-2.2,4.4]],.4);g.restore();O(H('crank')?RED:'#4d5560',0,0,1.6,.4);O(DARK,cx,cy,.8,.25);
+ g.restore();return{pY:y+pY*s}}
+function plane(x,y,s,o={}){/* a high-wing light aircraft in profile, nose right; o.open shows the engine; o.spin turns the prop */g.save();g.translate(x,y);g.scale(s,s);
+ P(PLANE,[[-26,-4],[-6,-6],[12,-6],[18,-4],[19,0],[12,2],[-6,2],[-26,-1.6]],.6);P(PLANE,[[-26,-4],[-28,-13],[-24,-13],[-19,-4.6]],.5);P(STRIPE,[[-26,-2.8],[12,-3.4],[12,-2.2],[-26,-1.8]],0);
+ P('#bfe0f2',[[0,-5.6],[6,-5.6],[8,-2],[0,-2]],.4);P(PLANE,[[-6,-6.5],[10,-6.5],[10,-7.8],[-6,-7.8]],.5);L(DARK,.4,2,-6,4,2);
+ L(DARK,.6,4,2,3,7);O(DARK,3,7.4,1.6,.3);O('#666',3,7.4,.6,0);L(DARK,.5,-20,-1,-20,3.6);O(DARK,-20,3.9,.8,.25);
+ if(o.open){P('#3a4048',[[12,-5.4],[18.4,-4],[18.6,0],[12,1.6]],.4);for(let k=0;k<3;k++)RR('#9aa3ad',12.6+k*1.9,-4.8,1.5,5.6,.3,.2);P(PLANE,[[12,-6],[17,-9],[19,-8],[14.6,-5.4]],.4)}
+ const sp=o.spin||0;O(DARK,19.6,-2,1,.3);if(sp>.5){al(.35,()=>O('#7d8792',20,-2,.6,0,7))}else{g.save();g.translate(20,-2);g.rotate(T*sp*20);L(DARK,.8,0,-6.5,0,6.5);g.restore()}
+ g.restore()}
+function radialEng(x,y,R0,rot,crank,n=7,c=STEEL){/* front view: cylinders in a circle; rot turns the cylinders, crank turns the hub and prop */
+ for(let k=0;k<n;k++){g.save();g.translate(x,y);g.rotate(rot+k/n*TAU);for(let f=0;f<5;f++)RR(c,-R0*.18,-R0*(.42+f*.12),R0*.36,R0*.07,.2,.25);BX('#7d8792',-R0*.12,-R0*1.06,R0*.24,R0*.12,.25);g.restore()}
+ O('#4d5560',x,y,R0*.4,.5);O(DARK,x,y,R0*.16,.3);g.save();g.translate(x,y);g.rotate(crank);L(DARK,R0*.12,0,-R0*1.4,0,R0*1.4);g.restore()}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function stand(x,y,w){/* a wheeled engine stand */BX('#c43a2c',x-w/2,y,w,1.6,.4);L(DARK,.6,x-w/2+1,y+1.6,x-w/2+1,40);L(DARK,.6,x+w/2-1,y+1.6,x+w/2-1,40);O(DARK,x-w/2+1,40.2,.9,.2);O(DARK,x+w/2-1,40.2,.9,.2);L('#c43a2c',.6,x-w/2+1,36,x+w/2-1,36)}
+function sign(s,x,y,w=22,z=3.6){RR('#fff',x-w/2,y-z*1.3,w,z*2.6,.8,.5);txt(s,x,y,z)}
+
+const DECK={"title": {"h": "Décrire les systèmes d'hélice", "k": "OCOM M432.02 · 30 min", "t": "Décrire les systèmes d’hélice OCOM M432.02 · 30 min COMMENT UNE HÉLICE TIRE", "l": ["COMMENT UNE HÉLICE TIRE"], "qc": false, "s": 0, "i": 0}, "why": {"h": "L’avenir en vol", "k": "Pourquoi c’est important", "t": "L’avenir en vol Pourquoi c’est important LES BASES DE CHAQUE HÉLICE", "l": ["LES BASES DE CHAQUE HÉLICE"], "qc": false, "s": 0, "i": 1}, "thrust": {"h": "Une surface portante en rotation", "k": "Hélices · 10 min", "t": "Une surface portante en rotation Hélices · 10 min HÉLICE TIRE-BOUCHON TRACTION", "l": ["HÉLICE", "TIRE-BOUCHON", "TRACTION"], "qc": false, "s": 3, "i": 2}, "torque": {"h": "Le couple de l’hélice", "k": "Hélices", "t": "Le couple de l’hélice Hélices LA TRAÎNÉE SUR LES PALES…", "l": ["LA TRAÎNÉE SUR LES PALES…"], "qc": false, "s": 0, "i": 3}, "twist": {"h": "Une pale vrillée", "k": "Hélices", "t": "Une pale vrillée Hélices LE PLUS GRAND ANGLE AU…", "l": ["LE PLUS GRAND ANGLE AU…"], "qc": false, "s": 0, "i": 4}, "speed": {"h": "Le bout va le plus loin", "k": "Hélices", "t": "Le bout va le plus loin Hélices MÊME TOUR, PLUS DE DISTANCE", "l": ["MÊME TOUR, PLUS DE DISTANCE"], "qc": false, "s": 0, "i": 5}, "forces": {"h": "Une traction égale", "k": "Hélices", "t": "Une traction égale Hélices UNE TRACTION UNIFORME LE…", "l": ["UNE TRACTION UNIFORME LE…"], "qc": false, "s": 0, "i": 6}, "tp": {"h": "Tracteur ou propulsive", "k": "Hélices", "t": "Tracteur ou propulsive Hélices TRACTIVE PROPULSIVE", "l": ["TRACTIVE", "PROPULSIVE"], "qc": false, "s": 2, "i": 7}, "pitch": {"h": "Le pas", "k": "Hélices", "t": "Le pas Hélices PAS THÉORIQUE PRATIQUE", "l": ["PAS", "THÉORIQUE", "PRATIQUE"], "qc": false, "s": 2, "i": 8}, "fc": {"h": "Petit pas ou grand pas", "k": "Hélices", "t": "Petit pas ou grand pas Hélices PETIT PAS GRAND PAS", "l": ["PETIT PAS", "GRAND PAS"], "qc": false, "s": 2, "i": 9}, "chk1": {"h": "", "k": "Vérifier", "t": " Vérification TRACTION ROULER DÉCOLLAGE", "l": ["TRACTION", "ROULER", "DÉCOLLAGE"], "qc": true, "s": 3, "i": 10}, "fixed": {"h": "Pas fixe", "k": "Types · 10 min", "t": "Pas fixe Types · 10 min LE FABRICANT FIXE L’ANGLE", "l": ["LE FABRICANT FIXE L’ANGLE"], "qc": false, "s": 0, "i": 11}, "vari": {"h": "Pas variable", "k": "Types", "t": "Pas variable Types RÉGLABLE COMMANDABLE VITESSE CONSTANTE", "l": ["RÉGLABLE", "COMMANDABLE", "VITESSE CONSTANTE"], "qc": false, "s": 3, "i": 12}, "mech": {"h": "Changer le pas", "k": "Types", "t": "Changer le pas Types MÉCANIQUE HYDRAULIQUE ÉLECTRIQUE", "l": ["MÉCANIQUE", "HYDRAULIQUE", "ÉLECTRIQUE"], "qc": false, "s": 3, "i": 13}, "oil": {"h": "Perte de pression d’huile", "k": "Types", "t": "Perte de pression d’huile Types MULTIMOTEUR MONOMOTEUR", "l": ["MULTIMOTEUR", "MONOMOTEUR"], "qc": false, "s": 2, "i": 14}, "chk2": {"h": "", "k": "Vérifier", "t": " Vérification FABRICANT ÉLECTRIQUE PETIT", "l": ["FABRICANT", "ÉLECTRIQUE", "PETIT PAS"], "qc": true, "s": 3, "i": 15}, "feather": {"h": "Mise en drapeau", "k": "Drapeau et inversion · 5 min", "t": "Mise en drapeau Drapeau et inversion · 5 min MOTEUR ARRÊTÉ : PALES DE PROFIL", "l": ["MOTEUR ARRÊTÉ : PALES DE PROFIL"], "qc": false, "s": 0, "i": 16}, "rev": {"h": "Inversion du pas", "k": "Drapeau et inversion", "t": "Inversion du pas Drapeau et inversion UN ANGLE NÉGATIF L’AIDE À…", "l": ["UN ANGLE NÉGATIF L’AIDE À…"], "qc": false, "s": 0, "i": 17}, "chk3": {"h": "", "k": "Vérifier", "t": " Vérification EXTRÊME S’ARRÊTER NÉGATIF", "l": ["GRAND PAS", "S’ARRÊTER", "NÉGATIF"], "qc": true, "s": 3, "i": 18}, "end": {"h": "", "k": "", "t": "  SURFACE PORTANTE EN ROTATION PETIT PAS DRAPEAU", "l": ["SURFACE PORTANTE EN ROTATION", "PETIT PAS", "DRAPEAU"], "qc": false, "s": 0, "i": 19}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const PX=18,PY=28,PS=1.3;
+function bladeX(x,y,s,pitch,spin){/* a blade seen end-on: its angle shows the pitch */g.save();g.translate(x,y);g.rotate(-pitch);g.scale(s,s);g.beginPath();g.ellipse(0,0,5,1.2,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.strokeStyle=K;g.lineWidth=.35;g.stroke();g.restore();if(spin){g.setLineDash([.8,.6]);L('#8d97a3',.3,x-8,y,x+8,y);g.setLineDash([])}}
+function bigProp(x,y,s,sp){g.save();g.translate(x,y);g.rotate(T*sp);for(let k=0;k<2;k++){g.rotate(PI);P('#4d5560',[[-.8,0],[.8,0],[1.4,-9*s],[-.4,-9.6*s]],.35);BX('#ffcf24',-.6,-9.6*s,1.6,1.2,0)}O('#9aa3ad',0,0,1.6,.4);g.restore()}
+function shed(){hangar('bay')}
+function panel(t,f){shed();plane(16,32,.9,{spin:1});RR('#fff',18,2,24,20,1,.5);txt(t,30,4.6,1.6,DARK);g.save();g.beginPath();g.rect(18,6,24,16);g.clip();f();g.restore()}
+const DEFFIT=[1.5,24,22];const TAGCOL=[31,4,4.2];
+const VIEWS={
+ plane:()=>{shed();plane(PX,PY,PS,{spin:1});return []},
+ thrust:()=>{shed();plane(PX,PY,PS,{spin:1});arrowR(PX+28,PY-2.6,PX+36,PY-2.6,'#1f8a3a',.8);pill('TRACTION',PX+32,PY-6,'#1f8a3a','#fff',1.7);return []},
+ torque:()=>{shed();plane(PX,PY,PS,{spin:1});g.strokeStyle='#d42a20';g.lineWidth=.6;g.beginPath();g.arc(PX-6,PY-4,6,PI*1.1,PI*1.8);g.stroke();return []},
+ prop:()=>{shed();stand(26,34,14);bigProp(26,22,1.2,1.2);return []},
+ twist:()=>{panel('ANGLE DE PALE, DU MOYEU AU BOUT',()=>{[0,1,2,3].forEach(i=>bladeX(21.5+i*5.6,13,.5,.9-i*.22));txt('MOYEU',21.5,19,1.3,DARK);txt('BOUT',38.3,19,1.3,DARK)});return null},
+ pitch:(d,st)=>{const k=floor(T/2.5)%2;panel('ANGLE DE PALE',()=>{bladeX(30,13,.9,k?.9:.3,1)});pill(k?'GRAND PAS':'PETIT PAS',30,24,k?'#1f6fb5':'#d42a20','#fff',1.8);return null},
+ feather:()=>{panel('ANGLE DE PALE',()=>bladeX(30,13,.9,PI/2-.04,1));pill('EN DRAPEAU',30,24,'#1f6fb5','#fff',1.8);return null},
+ reverse:()=>{panel('ANGLE DE PALE',()=>{bladeX(30,13,.9,-.4,1);arrowR(38,17,32,17,'#d42a20',.6)});pill('INVERSION',30,24,'#d42a20','#fff',1.8);return null}
+};
+const ROUTE=[['feather|drapeau','feather'],['revers|invers','reverse'],['fine|coarse|pitch|variable|fixed|oil|pas|huile','pitch'],['twist|tip|angle|vrill|bout','twist'],['torque|couple','torque'],['thrust|airfoil|traction|portante','thrust'],['tractor|pusher|tracteur|propuls','plane']]; /* French words too, for slides.fr.html */
+const ORDER=['plane','prop','thrust','pitch'];
+const S={title:{d(){VIEWS.plane()}},end:{d(){shed();const q=(W.E*.08)%1;plane(mix(10,40,q),30,1.2,{spin:1})}}};
+const FIT={};const MOOD={end:'day'};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'},bay:{sky:['#e8e2d6','#efe9de','#e8e2d6'],hill:['#d8d1c4','#d8d1c4'],ground:['#b9b0a0','#a89f8f'],deco:'#efe9de'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
