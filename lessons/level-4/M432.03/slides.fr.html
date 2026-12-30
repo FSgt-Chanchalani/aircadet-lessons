@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M432.03 Décrire les instruments moteur</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M432.03, décrire les instruments moteur. Le poste de pilotage d’un avion léger à l’aire de point fixe, moteur en marche : le pare-brise sur la piste avec une hélice qui tourne, le tableau de bord avec des cadrans vivants pour la pression d’huile, la température d’huile, la température des culasses, le tachymètre et la pression d’admission avec des arcs de couleur, un voyant d’alarme, les manettes des gaz, d’hélice et de mélange sous la main du cadet pilote, de la fumée et des étincelles, le givrage du carburateur et une feuille de révision sur une planchette.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flying instructor in the right seat: steady, precise, always scanning the gauges.
+   IDEA: the cockpit of a light aircraft at the run-up area, engine running. The camera moves in on each engine gauge in turn: oil pressure and temperature, cylinder head temperature, the tachometer and the manifold pressure, and the throttle, propeller and mixture levers under the cadet pilot's hand.
+   PICTURE: inked analog gauges with real coloured arcs and live needles, the windshield on the runway with clouds, a departing plane and a windsock, the propeller disc spinning, a warning light that flashes on trouble, small picture cards for smoke, sparks, detonation and carb ice.
+   COLOUR and TYPE: panel greys, glareshield black, gauge green, amber and red, sky blue. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the cockpit right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#2b2f36;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M432.03 · 30 min</p><h1 class="lt">Décrire les instruments moteur</h1><p class="big">Lire les <b>cadrans</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Décrire les instruments moteur.</p><p>À la fin de cette leçon, vous aurez décrit les instruments moteur.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Lire le moteur</h2><p class="big">Les cadrans vous disent comment il <b>se porte</b></p></div><aside class="say" hidden><p>Une bonne compréhension des instruments moteur vous donne des connaissances pour les tâches d’instruction et fait partie des notions de base dont vous aurez besoin pour votre future formation en aviation.</p></aside></section>
+<section class="slide" data-id="oilp" data-steps="2"><div class="col"><p class="k">Huile · 5 min</p><h2>Pression et température d’huile</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Vérifier juste après le <b>démarrage</b></li>
+<li class="big" data-s="2">Elle se stabilise quand l’huile se <b>réchauffe</b></li></ul></div><aside class="say" hidden><p>Montrez la figure A-1. Le manomètre de pression d’huile est l’un des principaux instruments moteur, habituellement à côté des indicateurs de température d’huile et de carburant. Il est gradué en livres par pouce carré (lb/po²) et indique la pression de l’huile fournie par la pompe à huile pour lubrifier le moteur. L’indicateur de température d’huile indique la température de l’huile en degrés Fahrenheit ou Celsius.</p><p>Vérifiez le manomètre de pression d’huile immédiatement après le démarrage du moteur.</p><p>Quand l’huile se réchauffe, la lecture devrait s’ajuster à la pression de fonctionnement; cela peut prendre jusqu’à 15 minutes. Au démarrage, la pression devrait être élevée et la température basse; les deux devraient s’approcher de la normale quand l’huile se réchauffe.</p></aside></section>
+<section class="slide" data-id="oilbad" data-steps="2"><div class="col"><p class="k">Huile</p><h2>Trop élevée, trop basse</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Trop élevée</strong>L’huile brûle : fumée, carbone</li>
+<li class="big" data-s="2"><strong>Trop basse</strong>Métal contre métal</li></ul></div><aside class="say" hidden><p>Si la pression d’huile reste élevée, le moteur n’est pas bien lubrifié.</p><p>Une pression d’huile élevée pousse l’huile dans la chambre de combustion, où elle brûle, ce qui cause un échappement fumeux et une forte calamine sur les têtes de piston, les sièges de soupape, les culasses et plus encore.</p><p>Une basse pression d’huile cause des problèmes plus graves : il n’y a plus de film d’huile entre les surfaces de travail, et le métal qui frotte sur le métal use les paliers principaux.</p></aside></section>
+<section class="slide" data-id="warn" data-steps="2"><div class="col"><p class="k">Huile</p><h2>Signes de problème</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">La pression <b>baisse</b>, la température <b>monte</b></li>
+<li class="big" data-s="2">La température change, la pression <b>non</b></li></ul></div><aside class="say" hidden><p>Signes d’avertissement :</p><p>Une baisse anormale de la pression d’huile avec une hausse de la température d’huile indique un problème.</p><p>Aucun changement de pression d’huile mais un changement de température d’huile avertit d’un frottement excessif ou d’une surcharge du moteur.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Quels deux cadrans?</span><div class="ans" data-s="1"><span><b>Pression</b> d’huile et <b>température</b> d’huile</span></div></li>
+<li><span class="q">Vérifier quand?</span><div class="ans" data-s="2"><span>Juste après le <b>démarrage</b></span></div></li>
+<li><span class="q">Problème?</span><div class="ans" data-s="3"><span>La pression <b>baisse</b>, la température <b>monte</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quels deux cadrans mesurent les propriétés de l’huile moteur? La pression d’huile et la température d’huile.</p><p>Q2. Quand faut-il d’abord vérifier le manomètre de pression d’huile? Immédiatement après le démarrage du moteur.</p><p>Q3. Quels changements indiquent un problème? Une baisse anormale de la pression d’huile et une hausse de la température d’huile.</p></aside></section>
+<section class="slide" data-id="cht" data-steps="4"><div class="col"><p class="k">Culasse · 5 min</p><h2>Température des culasses</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Montre le <b>refroidissement</b></li>
+<li class="big" data-s="2">Très élevée : <b>surcharge</b></li>
+<li class="big" data-s="3"><b>Détonation</b></li>
+<li class="big" data-s="4"><b>Allumage prématuré</b></li></ul></div><aside class="say" hidden><p>Montrez la figure A-2. L’indicateur de température des culasses montre la température d’une ou de toutes les culasses, pour que le pilote voie si le refroidissement du moteur est efficace.</p><p>Des températures de culasse extrêmement élevées sont un signe immédiat de surcharge du moteur, ce qui peut entraîner la détonation, l’allumage prématuré et finalement une panne moteur.</p><p>Détonation : une combustion anormalement rapide parce que le carburant ne peut pas brûler lentement. Elle est dangereuse et coûteuse, et cause de fortes contraintes sur les pièces du moteur et une surchauffe.</p><p>Allumage prématuré : l’allumage trop tôt du mélange par des particules de carbone incandescentes. On le confond parfois avec la détonation, et on le rencontre souvent en démarrant un moteur chaud, ce qui cause un retour de flamme.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Montre le refroidissement?</span><div class="ans" data-s="1"><span>La température des <b>culasses</b></span></div></li>
+<li><span class="q">Température des culasses très élevée?</span><div class="ans" data-s="2"><span><b>Surcharge</b> du moteur</span></div></li>
+<li><span class="q">La surcharge mène à?</span><div class="ans" data-s="3"><span>Détonation, allumage prématuré, <b>panne</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quel cadran montre l’efficacité du système de refroidissement? L’indicateur de température des culasses.</p><p>Q2. Qu’indiquent des températures de culasse extrêmement élevées? Une surcharge immédiate du moteur.</p><p>Q3. Qu’est-ce que la surcharge du moteur peut entraîner? La détonation, l’allumage prématuré et finalement une panne moteur.</p></aside></section>
+<section class="slide" data-id="tach" data-steps="3"><div class="col"><p class="k">Régime · 5 min</p><h2>Tachymètre</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Vert</b> : normal</li>
+<li class="big" data-s="2"><b>Jaune</b> : prudence</li>
+<li class="big" data-s="3"><b>Rouge</b> : maximum</li></ul></div><aside class="say" hidden><p>Montrez la figure A-3. Le tachymètre montre la vitesse de rotation du vilebrequin, en centaines de tours par minute (tr/min), et enregistre les heures du moteur. Les types courants sont mécaniques (y compris centrifuges, ou magnétiques) et électriques (courant continu ou alternatif). Il est marqué d’arcs de couleur pour la bonne plage d’utilisation : vert, la plage normale;</p><p>jaune, la plage de prudence et les problèmes possibles;</p><p>rouge, la limite maximale.</p></aside></section>
+<section class="slide" data-id="props" data-steps="2"><div class="col"><p class="k">Régime</p><h2>Un cadran ou deux</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Pas fixe</strong>Tachymètre seulement</li>
+<li class="big" data-s="2"><strong>Pas commandable ou vitesse constante</strong>Tachymètre + pression d’admission</li></ul></div><aside class="say" hidden><p>La façon de lire la puissance du moteur dépend de l’hélice :</p><p>Un aéronef à hélice à pas fixe n’a qu’un tachymètre pour lire la puissance produite : il indique le régime du moteur et de l’hélice.</p><p>Un aéronef à hélice à pas commandable ou à vitesse constante utilise deux cadrans : le tachymètre montre le régime réglé avec la commande d’hélice, et le manomètre d’admission montre la puissance produite.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Le tachymètre montre?</span><div class="ans" data-s="1"><span>La vitesse du <b>vilebrequin</b></span></div></li>
+<li><span class="q">Marqué comment?</span><div class="ans" data-s="2"><span>Des <b>arcs</b> de couleur</span></div></li>
+<li><span class="q">Les couleurs?</span><div class="ans" data-s="3"><span>Vert, jaune, <b>rouge</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Que montre le tachymètre? La vitesse de rotation du vilebrequin.</p><p>Q2. Comment est-il marqué? Avec des arcs de couleur.</p><p>Q3. Quelles couleurs? Vert (normal), jaune (prudence), rouge (limite maximale).</p></aside></section>
+<section class="slide" data-id="map" data-steps="3"><div class="col"><p class="k">Pression d’admission · 5 min</p><h2>Pression d’admission</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Moteur arrêté : <b>pression de l’air</b></li>
+<li class="big" data-s="2">Une baisse : <b>givrage</b> du carburateur?</li>
+<li class="big" data-s="3">Trop élevée : <b>contraintes</b> et chaleur</li></ul></div><aside class="say" hidden><p>Montrez la figure A-4. Le manomètre d’admission a aussi des arcs de couleur. Il montre, en pouces de mercure, la pression du mélange carburant-air dans le collecteur d’admission entre le carburateur et les cylindres. Avec une hélice à vitesse constante, le régime reste constant; la pression d’admission est donc le seul instrument qui montre les changements de puissance. Quand le moteur ne tourne pas, il indique la pression atmosphérique existante.</p><p>Une baisse de la pression d’admission peut indiquer un givrage du carburateur.</p><p>Une pression d’admission excessive augmente la pression de compression, ce qui impose de fortes contraintes aux pistons et aux cylindres, et produit une température excessive qui peut rayer les pistons, coller les segments et brûler les soupapes.</p></aside></section>
+<section class="slide" data-id="order" data-steps="2"><div class="col"><p class="k">Pression d’admission</p><h2>Changer la puissance dans l’ordre</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Plus de puissance</strong>Le régime d’abord, puis la pression d’admission</li>
+<li class="big" data-s="2"><strong>Moins de puissance</strong>La pression d’admission d’abord, puis le régime</li></ul></div><aside class="say" hidden><p>Avec une hélice à vitesse constante, changez la puissance dans le bon ordre :</p><p>Pour augmenter la puissance, augmentez d’abord le régime, puis la pression d’admission.</p><p>Pour réduire la puissance, réduisez d’abord la pression d’admission, puis le régime.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Il montre?</span><div class="ans" data-s="1"><span>La pression du collecteur d’admission, <b>en po Hg</b></span></div></li>
+<li><span class="q">Une baisse peut vouloir dire?</span><div class="ans" data-s="2"><span>Un <b>givrage</b> du carburateur</span></div></li>
+<li><span class="q">Moteur arrêté?</span><div class="ans" data-s="3"><span>La pression <b>atmosphérique</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’indique le manomètre d’admission? En pouces de mercure, la pression du mélange carburant-air dans le collecteur d’admission entre le carburateur et les cylindres.</p><p>Q2. Que peut indiquer une baisse de la pression d’admission? Un givrage du carburateur.</p><p>Q3. Qu’indique-t-il quand le moteur ne tourne pas? La pression atmosphérique existante.</p></aside></section>
+<section class="slide" data-id="sheet"><div class="col"><p class="k">Activité · 5 min</p><h2>Feuille de révision</h2><p class="big">Révision des <b>moteurs d’aéronef</b></p></div><aside class="say" hidden><p>Distribuez la feuille de révision sur les moteurs d’aéronef (annexe B). Les cadets la remplissent, puis vérifient leurs réponses avec le corrigé (annexe C). Remplir la feuille confirme la leçon; il peut falloir plus de temps.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#10201c,#3dff8a,#ff4d4d" data-qs="banner"><ul class="fin-sum"><li>Pression et température d’<b>huile</b> : vérifier juste après le démarrage.</li><li>La <b>température des culasses</b> montre le refroidissement; très élevée veut dire surcharge.</li><li>Les arcs du <b>tachymètre</b>; la <b>pression d’admission</b> montre la puissance.</li></ul><p class="fin-close">Comprendre les instruments moteur est nécessaire pour la future formation en aviation.</p><p class="fin-note">Les instruments moteur font partie de l’évaluation combinée des sujets d’aviation.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M432.03: the cockpit of a light aircraft at the run-up area, engine running ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the cockpit of a light aircraft at the run-up area, engine running ---- */
+const DARK='#2a2f36',STEEL='#8d97a3';const PANEL='#2b2f36',PANEL2='#23262c',GLARE='#17191d',DIAL='#111317',GRN2='#2fbf4f',AMB='#f2b81c',RD='#e2342a',CRM='#f3f1ea',SKY1='#7fc0ec',SKY2='#d8eefa';
+const GA={tach:[8,24,8.5],mp:[27,24,8.5],op:[41,13,4.3],ot:[41,24,4.3],cht:[41,35,4.3]};
+const ARCS={tach:[[.18,.7,GRN2],[.7,.78,AMB],[.78,.8,RD]],mp:[[.21,.55,GRN2],[.575,.59,RD]],op:[[.35,.7,GRN2],[.2,.35,AMB],[.7,.85,AMB],[.85,.9,RD],[.15,.2,RD]],ot:[[.35,.7,GRN2],[.7,.85,AMB],[.85,.9,RD]],cht:[[.3,.68,GRN2],[.68,.82,AMB],[.82,.86,RD]]};
+const NAME={tach:'TR/MIN ×100',mp:'PRESS. ADM.',op:'PRESS. HUILE',ot:'TEMP. HUILE',cht:'TEMP. CUL.'};
+const ga=v=>-PI*1.25+clamp(v)*PI*1.5;
+function gauge(k,v,o={}){const [x,y,r]=GA[k],hi=o.hi;g.save();
+ if(hi)al(.5+.3*sin(W.T*4),()=>O('rgba(255,210,80,.0)',x,y,r+1.2,0));
+ O('#3a3f47',x,y,r+.9,.5);O(DIAL,x,y,r,.35);if(hi){g.strokeStyle=YEL;g.lineWidth=.55;g.beginPath();g.arc(x,y,r+1.25,0,TAU);g.stroke()}
+ (ARCS[k]||[]).forEach(([a0,a1,c])=>{g.strokeStyle=c;g.lineWidth=r*.13;g.beginPath();g.arc(x,y,r*.82,ga(a0),ga(a1));g.stroke()});
+ const nt=k==='tach'||k==='mp'?8:5;for(let i=0;i<=nt;i++){const a=ga(i/nt);L(CRM,r*.04+.05,x+cos(a)*r*.62,y+sin(a)*r*.62,x+cos(a)*r*.72,y+sin(a)*r*.72);
+  if(k==='tach')txt(String(i*5),x+cos(a)*r*.5,y+sin(a)*r*.5,r*.13,CRM,'center',700);if(k==='mp')txt(String(10+i*3),x+cos(a)*r*.5,y+sin(a)*r*.5,r*.12,CRM,'center',700)}
+ txt(NAME[k],x,y+r*.42,r*(k==='tach'||k==='mp'?.12:.17),CRM,'center',700);if(k==='tach'){RR('#000',x-r*.22,y+r*.58,r*.44,r*.16,.1,.1);txt(String(1240+floor(W.T/60)).padStart(5,'0'),x,y+r*.66,r*.11,CRM,'center',700)}
+ const a=ga(v)+sin(W.T*7+x)*.008*(o.off?0:1);L('#f4f4f4',r*.06+.1,x-cos(a)*r*.12,y-sin(a)*r*.12,x+cos(a)*r*.78,y+sin(a)*r*.78);O('#555b64',x,y,r*.1,.2);
+ g.restore()}
+function screws(x,y,w,h){for(const [a,b] of[[x+.8,y+.8],[x+w-.8,y+.8],[x+.8,y+h-.8],[x+w-.8,y+h-.8]])O('#4a4f58',a,b,.35,.12)}
+function cockpit(mood,o={}){/* scene units: windshield y<6, glareshield 6–8.4, panel below; throttle quadrant bottom middle */
+ const dusk=mood==='dusk',off=o.off;
+ /* outside: the run-up area at the end of the runway */BX(lg(0,-40,0,6,dusk?'#3a3456':SKY1,dusk?'#f2a25e':SKY2),-60,-40,180,46,0);
+ for(let i=0;i<4;i++){const cx=-40+((W.T*1.1+i*30)%120);al(dusk?.5:.9,()=>{O('#fff',cx,-14+i*2.6,3.2,0,1.3);O('#fff',cx+2.6,-14.8+i*2.6,2.4,0,1.1)})}
+ BX(dusk?'#5e6a4a':'#8fbf6a',-60,-2,180,8,0);P(dusk?'#6b6f76':'#9aa0a6',[[8,6],[36,6],[26,-2],[18,-2]],0);for(let k=0;k<5;k++)BX('#fff',21.6,-1.4+k*1.6,.8,.9,0);
+ L(YEL,.35,15,2.4,29,2.4);L(YEL,.35,15,3.2,29,3.2);
+ {const q=(W.T*.05)%1,px=-20+q*90;g.save();g.translate(px,-3.4-max(0,q-.5)*12);BX('#fff',-2,-.3,4,.6,0);BX('#fff',-.4,-.9,.8,1.8,0);g.restore()}
+ /* windsock */L('#666',.25,42,-2,42,-7);P('#ff7a1a',[[42,-7],[45.2+sin(W.T*2)*.3,-6.5],[45.2+sin(W.T*2)*.3,-5.7],[42,-5.4]],.15);
+ /* the cowling and the propeller */P('#e9e6dd',[[4,8],[40,8],[34,3.4],[10,3.4]],.45);L('#d42a20',.6,9,5.4,35,5.4);
+ if(!off){al(.16,()=>O('#6a6f78',22,-4,11,0,10));const a=W.T*40;L('rgba(40,40,45,.6)',1,22-cos(a)*11,-4-sin(a)*.6,22+cos(a)*11,-4+sin(a)*.6)}else{L(DARK,1.1,22-2,-12,22+2,4);O(DARK,22,-4,.9,.3)}O('#d9d9d9',22,-4,1.4,.4);
+ /* window frame */L('#1a1c20',1.4,-6,-40,0,8);L('#1a1c20',1.4,50,-40,44,8);
+ /* glareshield and panel */BX(GLARE,-60,6,180,2.6,.4);BX(PANEL,-60,8.4,180,40,0);for(let k=0;k<8;k++)L('rgba(255,255,255,.03)',.3,-60,10+k*4,120,10+k*4);
+ BX(PANEL2,0,13,35,22.4,.3);screws(0,13,35,22.4);BX(PANEL2,36.2,7.8,9.6,32.6,.3);screws(36.2,7.8,9.6,32.6);
+ /* a row of switches along the bottom */for(let k=0;k<5;k++){BX('#3a3f47',-1+k*2.4,37.2,1.4,2,.15);L('#ccc',.35,-.3+k*2.4,38.2,-.3+k*2.4,36.6)}
+ /* throttle quadrant: throttle (black), propeller (blue), mixture (red) */const lv=o.lev||{};BX('#1e2126',13.4,36.6,13,8,.35);
+ [['thr','#111',16],['prop','#2c62b5',20],['mix','#d42a20',24]].forEach(([n,c,x])=>{const p=lv[n]===undefined?.75:lv[n],ty=42-p*5;BX('#555',x-.25,ty,.5,44-ty,0);O(c,x,ty,1.15,.3);if(o.lab)txt(n==='thr'?'GAZ':n==='prop'?'HÉLICE':'MÉLANGE',x,45.4,.8,CRM,'center',700)});
+ if(o.hand!==false){/* the cadet pilot's hand on the throttle, blue sleeve with the cuff */const p=lv.thr===undefined?.75:lv.thr,ty=42-p*5;P('#3a68a8',[[0,48],[7,48],[14.6,ty+2.2],[13.2,ty-.6]],.4);P('#2f5a94',[[12,ty+2.6],[14.8,ty+1.6],[14.2,ty-1.2],[11.6,ty-.2]],.3);O(CSK[0],16,ty,1.5,.35)}
+ /* gauges */const V=o.v||{};Object.keys(GA).forEach(k=>{const dim=o.dim&&o.dim.includes(k);al(dim?.35:1,()=>gauge(k,V[k]===undefined?{tach:off?0:.42,mp:off?.66:.5,op:off?0:.55,ot:off?.15:.5,cht:off?.12:.48}[k]:V[k],{hi:o.hi===k||(o.hi&&o.hi.includes&&o.hi.includes(k)),off}))});
+ /* annunciator lights */const wl=o.warn;O(wl&&W.T%1<.5?RD:'#4a2020',38,9.8,.6,.2);O('#1f3a22',40,9.8,.6,.2);O('#3a3420',42,9.8,.6,.2)}
+function kneeboard(s,x,y,w=14,h=9){/* a cadet's kneeboard card clipped to the glareshield */RR('#f5f1e6',x-w/2,y-h/2,w,h,.4,.4);BX('#8d97a3',x-2,y-h/2-.8,4,1.6,.3);for(let k=0;k<3;k++)L('rgba(0,0,0,.2)',.25,x-w/2+1.4,y+1+k*1.4,x+w/2-1.4,y+1+k*1.4);txt(s,x,y-1.8,w>13?2.6:2.2,K)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function inset(x,y,w,h,f){/* a small round-cornered picture card */RR('#fff',x-w/2,y-h/2,w,h,.5,.3);g.save();g.beginPath();g.rect(x-w/2+.4,y-h/2+.4,w-.8,h-.8);g.clip();f();g.restore()}
+function cyl(x,y,s,o={}){/* a tiny cylinder cutaway for the insets */g.save();g.translate(x,y);g.scale(s,s);BX('#c3cad2',-3,-4,6,8,.3);BX('#7d8792',-2.6,o.py||1,5.2,2,.25);if(o.fire)al(.7+.3*sin(W.T*20),()=>BX(o.fire,-2.6,-3.6,5.2,(o.py||1)+3.4,0));if(o.glow)for(let k=0;k<3;k++)al(.5+.5*sin(W.T*6+k),()=>O('#ffb030',-1.6+k*1.6,-3,.45,0));BX(DARK,-3.4,-5,6.8,1.1,.25);g.restore()}
+const Z=1.65;const se=()=>W.SE||0;const ease=(a,b,d,o=0)=>mix(a,b,sm(clamp((se()-o)/d)));
+const S={
+ title:{d(){cockpit('day')}},
+ why:{d(){const V={tach:.42+sin(W.T*.7)*.02,mp:.4+sin(W.T*.5)*.02,op:.55,ot:.5,cht:.48};cockpit('day',{v:V});pill('INSTRUMENTS MOTEUR',20,10.9,RED)}},
+ oilp:{d(){const st=W.ST;let V,off=st===0;if(st===0)V={op:0,ot:.12,tach:0};if(st===1)V={op:ease(0,.82,1.2),ot:.15};if(st===2)V={op:ease(.82,.55,4),ot:ease(.15,.5,4)};
+  cockpit('day',{v:V,off,hi:'op ot'});if(st>=1)pill('APRÈS LE DÉMARRAGE',53.4,9.6,st===1?RED:DARK,'#fff',Z);if(st>=2){pill('STABLE À CHAUD',53.4,20.6,RED,'#fff',Z);pill('JUSQU’À 15 MINUTES',53.4,25,DARK,'#fff',Z*.9)}}},
+ oilbad:{d(){const st=W.ST;const V={op:st===1?.88:st===2?.17:.55,ot:.5};cockpit('day',{v:V,hi:'op',warn:st>0});
+  if(st===1){pill('ÉLEVÉE : L’HUILE BRÛLE',53,7.6,RED,'#fff',Z);inset(53,16.6,11,9,()=>{BX('#cfe0ea',47,12,12,10,0);cyl(51,18.4,.9,{fire:'#ff9a2e',py:0});for(let k=0;k<6;k++){const q=(W.T*.8+k/6)%1;al(1-q,()=>O('#6f7378',55+q*2,20-q*7,.6+q*1.2,0))}})}
+  if(st===2){pill('BASSE : MÉTAL SUR MÉTAL',52.6,7.6,RED,'#fff',Z);inset(53,16.6,11,9,()=>{BX('#cfe0ea',47,12,12,10,0);BX('#9aa3ad',48.6,15,8.8,2.2,.25);BX('#7d8792',48.6,18.2,8.8,2.2,.25);for(let k=0;k<7;k++){const q=(W.T*2.2+k/7)%1;al(1-q,()=>O(YEL,50+R(k)*6+q*2,17.6-q*3,.25,0))}})}}},
+ warn:{d(){const st=W.ST;let V={op:.55,ot:.5};if(st===1)V={op:ease(.55,.26,2.5),ot:ease(.5,.8,2.5)};if(st===2)V={op:.55,ot:ease(.5,.8,2.5)};cockpit('day',{v:V,hi:'op ot',warn:st===1&&se()>2});
+  if(st===1){arrowR(47.6,10.4,47.6,15.8,RED,.5);arrowR(47.6,26.6,47.6,21.2,RED,.5);pill('PRESSION EN BAISSE',54.4,13,RED,'#fff',Z);pill('TEMPÉRATURE EN HAUSSE',53,24,RED,'#fff',Z);pill('PROBLÈME',53,30.4,DARK,'#fff',Z)}
+  if(st===2){L(GRN2,.5,46.6,13,49,13);arrowR(47.6,26.6,47.6,21.2,AMB,.5);pill('PRESSION STABLE',54.6,13,DARK,'#fff',Z);pill('TEMP. CHANGE',54.2,24,RED,'#fff',Z);pill('FROTTEMENT OU SURCHARGE',51.6,30.6,RED,'#fff',Z*.9)}}},
+ chk1:{d(){cockpit('day');kneeboard('VÉRIFICATION RAPIDE',39,1.2,14,10)}},
+ cht:{d(){const st=W.ST;const V={cht:st>=2?ease(.48,.85,2):.48};cockpit('day',{v:V,hi:'cht',warn:st>=2});
+  const T1=['','MONTRE LE REFROIDISSEMENT','TRÈS ÉLEVÉE : SURCHARGE','DÉTONATION','ALLUMAGE PRÉMATURÉ'][min(4,st)];if(st>=1)pill(T1,53,30.6,RED,'#fff',Z);
+  if(st===3)inset(53,38.6,11,9,()=>{BX('#cfe0ea',47,34,12,10,0);cyl(53,39.4,.9,{fire:W.T*9%1<.5?'#fff3a0':'#ff7a1a',py:0});for(let k=0;k<4;k++)L(RD,.3,53+cos(k*1.6)*3.4,35.6+sin(k*1.6)*1.4,53+cos(k*1.6)*4.4,35.2+sin(k*1.6)*1.8)});
+  if(st===4)inset(53,38.6,11,9,()=>{BX('#cfe0ea',47,34,12,10,0);cyl(53,39.4,.9,{glow:1,py:1.4});txt('RETOUR DE FLAMME',53,42.6,1,RD)})}},
+ chk2:{d(){cockpit('day');kneeboard('VÉRIFICATION RAPIDE',39,1.2,14,10)}},
+ tach:{d(){const st=W.ST,V={tach:st===1?.44+sin(W.T)*.03:st===2?.74:st===3?.79:.42};cockpit('day',{v:V,hi:'tach',lev:{thr:st===0?.75:st===1?.75:st===2?.9:1}});
+  const TP=[,['VERT : NORMAL',GRN2,'#fff',.44],['JAUNE : PRUDENCE',AMB,K,.74],['ROUGE : MAXIMUM',RD,'#fff',.79]][min(3,st)];if(TP){const an=ga(TP[3]),ex=8+cos(an)*7.6,ey=24+sin(an)*7.6;L(TP[1],.35,8+(ex-8)*.2+ (TP[3]>.6?6:-2),10.9,ex,ey);pill(TP[0],TP[3]>.6?14:6,10.6,TP[1],TP[2],Z)}}},
+ props:{d(){const st=W.ST;cockpit('day',{hi:st===1?'tach':st===2?'tach mp':'',dim:st===1?['mp']:[],lab:1});
+  if(st>=1)pill('PAS FIXE : TACHYMÈTRE SEULEMENT',8,11,st===1?RED:DARK);if(st>=2){pill('VITESSE CONSTANTE : LES DEUX',27,15.2,RED);al(.6+.4*sin(W.T*4),()=>{g.strokeStyle=YEL;g.lineWidth=.4;g.beginPath();g.arc(20,38.2,1.9,0,TAU);g.stroke()})}}},
+ chk3:{d(){cockpit('day');kneeboard('VÉRIFICATION RAPIDE',39,1.2,14,10)}},
+ map:{d(){const st=W.ST;let V={mp:.4},off=st===1;if(st===1)V={mp:.83,tach:0,op:0,ot:.15,cht:.12};if(st===2)V={mp:ease(.4,.28,2.5)};if(st===3)V={mp:ease(.4,.66,2),cht:ease(.48,.72,3)};cockpit('day',{v:V,off,hi:'mp'});
+  if(st===1){pill('MOTEUR ARRÊTÉ : PRESSION DE L’AIR',27,11,RED,'#fff',Z)}
+  if(st===2){pill('UNE BAISSE : GIVRAGE DU CARBURATEUR?',27,11,RED,'#fff',Z);inset(30.6,37,7.4,6.4,()=>{BX('#d8eefa',26,33,9,9,0);for(let k=0;k<6;k++){g.save();g.translate(28.6+(k%3)*2,35.4+floor(k/3)*3);g.rotate(W.T*.5+k);for(let j=0;j<3;j++){g.rotate(PI/3);L('#4a8ec8',.25,-1,0,1,0)}g.restore()}})}
+  if(st===3){pill('TROP ÉLEVÉE : CONTRAINTES ET CHALEUR',27,11,RED,'#fff',Z)}}},
+ order:{d(){const st=W.ST,t=se()%7;let lev={thr:.6,prop:.6,mix:1},V={};
+  if(st===1){const a=sm(clamp(t/1.6)),b=sm(clamp((t-2.4)/1.6));lev={prop:mix(.6,1,a),thr:mix(.6,.95,b),mix:1};V={tach:mix(.42,.62,a),mp:mix(.4,.52,b)}}
+  if(st===2){const a=sm(clamp(t/1.6)),b=sm(clamp((t-2.4)/1.6));lev={thr:mix(.95,.6,a),prop:mix(1,.6,b),mix:1};V={mp:mix(.52,.4,a),tach:mix(.62,.42,b)}}
+  cockpit('day',{v:V,lev,lab:1,hi:st===1?(t<2.4?'tach':'mp'):st===2?(t<2.4?'mp':'tach'):''});
+  if(st===1){pill('PLUS DE PUISSANCE : LE RÉGIME D’ABORD',17.5,10.9,RED);badge(1,8,14.2,t<2.4);badge(2,27,14.2,t>=2.4)}if(st===2){pill('MOINS DE PUISSANCE : LA PRESSION D’ADMISSION D’ABORD',17.5,10.9,RED);badge(1,27,14.2,t<2.4);badge(2,8,14.2,t>=2.4)}}},
+ chk4:{d(){cockpit('day');kneeboard('VÉRIFICATION RAPIDE',39,1.2,14,10)}},
+ sheet:{d(){cockpit('day',{off:1,hand:false});kneeboard('FEUILLE DE RÉVISION',38.5,0,15,11)}},
+ end:{d(){cockpit('dusk',{off:1,hand:false})}}
+};
+function badge(n,x,y,on){O(on?RED:'#4a4f58',x,y,1.3,.3);txt(String(n),x,y+.1,1.6,'#fff')}
+const FIT={oilp:[2.2,44,18],oilbad:[2.2,44,18],warn:[2.2,44,18],cht:[2.2,44,30],tach:[2.0,10,22],map:[2.0,27,22]};const MOOD={end:'dusk'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'ck';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{ck:{sky:['#1d2026','#23262c','#2b2f36'],hill:['#2b2f36','#2b2f36'],ground:['#2b2f36','#23262c'],deco:'#2b2f36',dk:1},dusk:{sky:['#1d2026','#23262c','#2b2f36'],hill:['#2b2f36','#2b2f36'],ground:['#2b2f36','#23262c'],deco:'#2b2f36',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
