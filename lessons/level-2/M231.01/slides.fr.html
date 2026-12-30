@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M231.01 Identifier les quatre forces qui agissent sur un aéronef</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M231.01, identifier les quatre forces qui agissent sur un aéronef. Un site de vol à voile des cadets de l’Air : le poids, la portance, la poussée et la traînée en flèches colorées sur un planeur et un avion léger, le poids vers le centre de la Terre, un avion remorqueur et un lancement au treuil avec une barre d’énergie, des descentes rapides et lentes, la traînée lors d’une marche venteuse, une forme profilée et un parachute, plier et faire voler un planeur en papier, glisser vers l’avant comme un plongeur, l’air ascendant, de grandes ailes et le rapport de plané à l’échelle, le moteur, l’équilibre comme une souque à la corde, quelle force l’emporte, et nommer les quatre forces.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly gliding instructor at the flight line: short, clear, pointing at the sky.
+   IDEA: an Air Cadet gliding site. A glider on tow behind the tow plane, a winch launch, long glides and rising air, then a powered light aircraft. Weight, lift, thrust and drag are arrows that always keep their own colours: weight red, lift green, thrust blue, drag orange.
+   PICTURE: inked glider with long wings and a T-tail, the tow plane and its rope, the winch truck, an energy bar, the field with the runway, hangar, windsock and far hills, drifting clouds, a parachute, a paper glider folded step by step, a thermal of warm rising air, a glide-ratio scale drawn to 30 to 1, a tug of war between cadets, inked cartoon cadets at the flight line for the checks.
+   COLOUR and TYPE: sky blue, grass green, glider white and yellow, force colours red, green, blue and orange. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the field and sky right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#bfe0f6;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M231.01 · 60 min</p><h1 class="lt">Identifier les quatre forces qui agissent sur un aéronef</h1><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>À la fin de cette leçon, vous serez capable d’identifier les quatre forces qui agissent sur un aéronef.</p><p>Chaque force a sa propre flèche et sa propre couleur. Surveillez-les pendant toute la leçon.</p></aside></section>
+<section class="slide" data-id="why" data-steps="2"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Quatre forces, à chaque vol</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Apprenez les <b>quatre forces</b></li>
+<li class="big" data-s="2">Vous saurez alors <b>comment les aéronefs volent</b></li></ul></div><aside class="say" hidden><p>Il est important d’apprendre et d’identifier les quatre forces qui agissent sur un aéronef. Vous comprendrez alors les principes du vol selon lesquels un aéronef fonctionne.</p><p>Les prochaines leçons examinent chaque idée de plus près.</p></aside></section>
+<section class="slide" data-id="weight" data-steps="2"><div class="col"><p class="k">Poids</p><h2>Tout aéronef a un poids</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b class="w">Poids</b> : l’attraction de la <b class="n">gravité</b></li>
+<li class="big" data-s="2">Tout droit vers le bas, vers le <b class="n">centre de la Terre</b></li></ul></div><aside class="say" hidden><p>Tout aéronef a un poids. Il influence la conception et les performances de l’aéronef.</p><p>Le poids est la force qui agit verticalement vers le bas, vers le centre de la Terre. Il résulte de la gravité.</p><p>Regardez les trois aéronefs autour de la Terre. Chaque flèche de poids pointe vers le centre.</p></aside></section>
+<section class="slide" data-id="tow" data-steps="3"><div class="col"><p class="k">Poids</p><h2>En remorquage</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Un <b class="n">avion remorqueur</b> tire le planeur vers le haut</li>
+<li class="big" data-s="2">Plus d’altitude, <b>plus d’énergie</b></li>
+<li class="big" data-s="3">Une autre façon : un <b class="n">treuil</b></li></ul></div><aside class="say" hidden><p>Les planeurs du programme de vol à voile des cadets de l’Air sont remorqués jusqu’à leur altitude déterminée par un avion remorqueur.</p><p>Un aéronef gagne de l’énergie en gagnant de l’altitude. Regardez la barre d’énergie.</p><p>Il y a d’autres façons de prendre de l’altitude, comme utiliser un treuil pour prendre de la vitesse au sol.</p></aside></section>
+<section class="slide" data-id="spend" data-steps="2"><div class="col"><p class="k">Poids</p><h2>Dépenser l’énergie</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b class="w">Vite</b> : une descente rapide</li>
+<li class="big" data-s="2"><b class="l">Lentement</b> : une longue descente</li></ul></div><aside class="say" hidden><p>L’altitude, c’est comme de l’énergie en banque. Le planeur l’a gagnée en remorquage.</p><p>Le planeur peut la dépenser vite dans une descente rapide vers la Terre, ou lentement dans une longue descente.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Qu’est-ce qui donne un poids à un aéronef?</span><div class="ans" data-s="1"><span>La <b class="w">gravité</b></span></div></li><li><span class="q">Dans quelle direction agit le poids?</span><div class="ans" data-s="2"><span>Vers le <b class="n">bas</b>, vers le centre de la Terre</span></div></li><li><span class="q">Comment les planeurs des cadets de l’Air montent-ils?</span><div class="ans" data-s="3"><span>Remorqués par un <b class="n">avion remorqueur</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce qui donne un poids à un aéronef? La gravité.</p><p>Q2. Dans quelle direction agissent le poids et la gravité? Verticalement, vers le bas, vers le centre de la Terre.</p><p>Q3. Comment les planeurs des cadets de l’Air atteignent-ils leur altitude déterminée? Un planeur des cadets de l’Air est remorqué en altitude par un avion remorqueur.</p></aside></section>
+<section class="slide" data-id="drag" data-steps="2"><div class="col"><p class="k">Traînée</p><h2>L’air repousse</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b class="d">Traînée</b> : la <b class="n">résistance</b> de l’air</li>
+<li class="big" data-s="2">Vous la sentez lors d’une <b class="n">marche venteuse</b></li></ul></div><aside class="say" hidden><p>La traînée est la résistance que subit tout objet qui se déplace dans l’air.</p><p>Vous l’avez sentie à vélo, ou simplement en marchant un jour de vent.</p><p>Demandez : quand avez-vous senti l’air vous repousser?</p></aside></section>
+<section class="slide" data-id="cut" data-steps="3"><div class="col"><p class="k">Traînée</p><h2>Réduire la traînée</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Tête baissée : <b>plus vite</b></li>
+<li class="big" data-s="2">Aéronefs rapides : <b>forme profilée</b></li>
+<li class="big" data-s="3">La <b class="d">traînée</b> n’est jamais nulle</li></ul></div><aside class="say" hidden><p>Les cadets évitent la traînée quand ils baissent la tête et les épaules à vélo pour prendre de la vitesse.</p><p>On fait des efforts dans la conception des aéronefs pour réduire la traînée. Plus un aéronef est conçu pour voler vite, plus sa forme sera probablement fine et profilée.</p><p>La conception peut réduire la traînée, mais ne peut pas l’éliminer complètement.</p></aside></section>
+<section class="slide" data-id="use" data-steps="2"><div class="col"><p class="k">Traînée</p><h2>Utiliser la traînée</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Parachute : <b class="n">attraper l’air</b>, tomber lentement</li>
+<li class="big" data-s="2">Aéronef : <b class="n">pousser sur l’air</b> pour contrôler le vol</li></ul></div><aside class="say" hidden><p>Un parachute est conçu pour maximiser la traînée. Il attrape l’air et s’en sert pour ralentir la descente.</p><p>Un aéronef peut utiliser la traînée pour contrôler son vol et manœuvrer en poussant sur l’air qui passe.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Qu’est-ce que la traînée?</span><div class="ans" data-s="1"><span>La <b class="n">résistance</b> de l’air à un objet en mouvement</span></div></li><li><span class="q">Comment un parachute utilise-t-il la traînée?</span><div class="ans" data-s="2"><span>Il <b class="n">attrape l’air</b> pour ralentir la descente</span></div></li><li><span class="q">Comment un aéronef utilise-t-il la traînée?</span><div class="ans" data-s="3"><span>Pour <b class="n">contrôler son vol</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la traînée? La résistance que subit un objet qui se déplace dans l’air.</p><p>Q2. Comment un parachute utilise-t-il la traînée? Il est conçu pour maximiser la traînée en attrapant l’air et en s’en servant pour ralentir la descente.</p><p>Q3. Comment un aéronef utilise-t-il la traînée? Pour contrôler son vol en poussant sur l’air qui passe.</p></aside></section>
+<section class="slide" data-id="fold" data-steps="6"><div class="col"><p class="k">Activité</p><h2>Plier un planeur en papier</h2><ul class="ls" data-steps="6">
+<li class="big" data-s="1">Pliez <b>au centre</b></li>
+<li class="big" data-s="2">Deux coins <b>vers la ligne centrale</b></li>
+<li class="big" data-s="3">Les mêmes coins <b>encore une fois</b></li>
+<li class="big" data-s="4">Pliez l’avion <b>en deux</b></li>
+<li class="big" data-s="5">Pliez <b>une aile</b>, retournez, puis l’<b>autre</b></li>
+<li class="big" data-s="6">Ouvrez-le. Bouts d’aile <b>vers le haut</b></li></ul></div><aside class="say" hidden><p>1. Pliez le papier au centre, dans le sens de la longueur.</p><p>2. Pliez les deux coins du haut vers la ligne centrale.</p><p>3. Pliez les deux coins pliés vers la ligne centrale.</p><p>4. Pliez l’avion en deux.</p><p>5. Pliez une aile vers le bas, retournez l’avion et pliez l’autre aile vers le bas.</p><p>6. Ouvrez l’avion et pliez les bouts d’aile vers le haut.</p></aside></section>
+<section class="slide" data-id="fly" data-steps="3"><div class="col"><p class="k">Activité</p><h2>Faites-le voler</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Lâchez-le <b>doucement</b>, au signal</li>
+<li class="big" data-s="2">Il bouge, donc il <b class="n">continue de bouger</b></li>
+<li class="big" data-s="3">Regardez la <b class="d">traînée</b> le ralentir</li></ul></div><aside class="say" hidden><p>Au signal, les cadets lâchent doucement leurs planeurs et les observent pendant leur descente.</p><p>Sécurité : une supervision adéquate permettra de s’assurer que les cadets lâchent doucement les simples planeurs en papier.</p><p>Présentez la première loi du mouvement de Newton : « un objet en mouvement tend à rester en mouvement ». Demandez comment cela s’applique au planeur.</p><p>Demandez : qu’a fait l’air à votre planeur? C’est la traînée.</p></aside></section>
+<section class="slide" data-id="down" data-steps="2"><div class="col"><p class="k">Poussée</p><h2>Il ne tombe pas tout droit</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Il glisse <b class="t">vers l’avant</b> en descendant</li>
+<li class="big" data-s="2">Comme un <b class="n">plongeur</b> dans l’eau</li></ul></div><aside class="say" hidden><p>Vous l’avez vu avec le planeur en papier. Un planeur avance en descendant, au lieu de tomber tout droit.</p><p>Il le fait en agissant sur l’air d’une façon semblable à un cadet qui plonge dans l’eau.</p></aside></section>
+<section class="slide" data-id="thrust" data-steps="3"><div class="col"><p class="k">Poussée</p><h2>Poussée</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b class="t">Poussée</b> : fait avancer un aéronef <b class="n">vers l’avant</b></li>
+<li class="big" data-s="2">Nez <b class="n">abaissé</b></li>
+<li class="big" data-s="3">Échanger la <b class="w">hauteur</b> contre le <b class="t">mouvement vers l’avant</b></li></ul></div><aside class="say" hidden><p>La poussée est une force qui fait avancer un aéronef.</p><p>Le nez abaissé, le planeur glisse vers l’avant sur l’air en dessous. Il utilise son poids pour pousser sur l’air en dessous.</p><p>Un planeur dépense l’énergie qu’il a gagnée. Il échange la vitesse de descente contre le mouvement vers l’avant.</p></aside></section>
+<section class="slide" data-id="rise" data-steps="3"><div class="col"><p class="k">Poussée</p><h2>L’air ascendant</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Un planeur plane toujours vers le <b class="w">bas</b> dans l’air</li>
+<li class="big" data-s="2">Trouver de l’air qui <b class="l">monte</b></li>
+<li class="big" data-s="3">Gagner de la hauteur, voler <b>plus loin</b></li></ul></div><aside class="say" hidden><p>Un planeur plane toujours vers le bas dans l’air.</p><p>Mais le pilote peut chercher une ascendance atmosphérique. C’est de l’air qui monte. Elle compense le mouvement vers le bas dû à la gravité.</p><p>Le pilote peut alors réellement gagner de l’altitude et voler sur de grandes distances sans avoir besoin d’un autre remorquage.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Après le largage, dans quelle direction un planeur se déplace-t-il toujours dans l’air?</span><div class="ans" data-s="1"><span>Vers le <b class="w">bas</b></span></div></li><li><span class="q">Qu’est-ce qui le fait descendre?</span><div class="ans" data-s="2"><span>Le <b class="w">poids</b>, dû à la gravité</span></div></li><li><span class="q">Qu’est-ce qui le fait avancer?</span><div class="ans" data-s="3"><span>La <b class="t">poussée</b>, en échangeant de la hauteur</span></div></li></ol></div><aside class="say" hidden><p>Q1. Dans quelle direction un planeur se déplace-t-il toujours dans l’air après le largage? Vers le bas, vers le centre de la Terre.</p><p>Q2. Qu’est-ce qui fait descendre le planeur? Le poids, qui résulte de la gravité.</p><p>Q3. Qu’est-ce qui fait avancer le planeur? La poussée, produite en dépensant de l’énergie, échange la vitesse de descente contre le mouvement vers l’avant.</p></aside></section>
+<section class="slide" data-id="wings" data-steps="3"><div class="col"><p class="k">Portance</p><h2>De grandes ailes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b class="n">Très grandes</b> pour sa taille : pas de moteur</li>
+<li class="big" data-s="2">L’air passe <b class="n">au-dessus et en dessous</b></li>
+<li class="big" data-s="3">L’aile produit de la <b class="l">portance</b></li></ul></div><aside class="say" hidden><p>Les ailes d’un planeur s’étendent dans l’air qui passe. Elles sont habituellement très grandes pour la taille de l’aéronef, parce qu’un planeur dépend de ses ailes pour produire de la portance sans l’aide d’un moteur ou d’une hélice.</p><p>Quand l’air passe au-dessus et en dessous de l’aile, l’aile s’en sert pour produire de la portance. Comment cela fonctionne, c’est la prochaine leçon.</p><p>La portance contrebalance le poids de l’aéronef, jusqu’à un certain point. Elle réduit le taux de descente tout en permettant le mouvement vers l’avant.</p></aside></section>
+<section class="slide" data-id="ratio" data-steps="3"><div class="col"><p class="k">Portance</p><h2>Rapport de plané</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b class="t">30 m</b> vers l’avant</li>
+<li class="big" data-s="2"><b class="w">1 m</b> vers le bas</li>
+<li class="big" data-s="3">Aile plus grande, plus de <b class="l">portance</b></li></ul></div><aside class="say" hidden><p>Le but du vol à voile est d’obtenir le plus de distance vers l’avant possible en perdant le moins d’altitude possible.</p><p>La distance parcourue vers l’avant par rapport à l’altitude perdue est le rapport de plané. Ce devrait être un très grand nombre, comme 30 mètres vers l’avant pour chaque mètre de descente.</p><p>La portance améliore le rapport de plané. En général, plus l’aile est grande, plus elle peut produire de portance.</p><p>L’image est à l’échelle : 30 blocs vers l’avant, un bloc vers le bas.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Pourquoi un planeur a-t-il de grandes ailes?</span><div class="ans" data-s="1"><span>Pour produire de la <b class="l">portance</b> <b class="n">sans moteur</b></span></div></li><li><span class="q">De quoi une aile a-t-elle besoin pour produire de la portance?</span><div class="ans" data-s="2"><span>De l’air qui passe <b class="n">au-dessus et en dessous</b></span></div></li><li><span class="q">Qu’est-ce qui vainc le poids?</span><div class="ans" data-s="3"><span>La <b class="l">portance</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Pourquoi un planeur a-t-il de grandes ailes? Un planeur dépend de ses ailes pour produire de la portance sans l’aide d’un moteur.</p><p>Q2. Que faut-il pour qu’une aile d’aéronef produise de la portance? L’air doit passer au-dessus et en dessous de l’aile.</p><p>Q3. Qu’est-ce qui sert à vaincre le poids d’un aéronef? La portance créée par l’aile de l’aéronef.</p></aside></section>
+<section class="slide" data-id="four" data-steps="4"><div class="col"><p class="k">Les quatre forces</p><h2>Un avion à moteur</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Le <b class="w">poids</b> tire vers le bas</li>
+<li class="big" data-s="2">La <b class="l">portance</b> soutient</li>
+<li class="big" data-s="3">La <b class="t">poussée</b> fait avancer</li>
+<li class="big" data-s="4">La <b class="d">traînée</b> retient</li></ul></div><aside class="say" hidden><p>Un avion à moteur subit aussi le poids, la traînée et la portance, comme un planeur. La différence, c’est la poussée.</p><p>Montrez la figure B-1, sur papier ou sur cette diapositive. Elle montre les mêmes quatre flèches.</p></aside></section>
+<section class="slide" data-id="engine" data-steps="4"><div class="col"><p class="k">Les quatre forces</p><h2>Le moteur</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Hélice ou réacteur : sa propre <b class="t">poussée</b></li>
+<li class="big" data-s="2">Le moteur brûle du carburant pour fonctionner</li>
+<li class="big" data-s="3">Le prix : plus de <b class="w">poids</b></li>
+<li class="big" data-s="4">Le prix : plus de <b class="d">traînée</b></li></ul></div><aside class="say" hidden><p>Un planeur ne peut avancer qu’en échangeant l’énergie de sa descente. Un avion à moteur peut produire de la poussée en faisant fonctionner son moteur.</p><p>La poussée vient d’une hélice entraînée ou d’un jet d’échappement à haute vitesse.</p><p>Le moteur ajoute du poids à l’aéronef. L’hélice et le corps du moteur ajoutent tous deux à la traînée.</p><p>Un avion à moteur n’aura donc habituellement pas le rapport de plané élevé d’un planeur.</p></aside></section>
+<section class="slide" data-id="equal" data-steps="3"><div class="col"><p class="k">Les quatre forces</p><h2>L’équilibre</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b class="l">Portance</b> = <b class="w">poids</b></li>
+<li class="big" data-s="2"><b class="t">Poussée</b> = <b class="d">traînée</b></li>
+<li class="big" data-s="3">Vol <b>rectiligne en palier</b></li></ul></div><aside class="say" hidden><p>Un avion à moteur peut atteindre l’équilibre. La portance doit être égale au poids, et la poussée doit être égale à la traînée.</p><p>Les pilotes appellent souvent cela le vol rectiligne en palier.</p><p>Pensez à deux équipes de souque à la corde exactement aussi fortes l’une que l’autre. Personne ne fait bouger la corde.</p></aside></section>
+<section class="slide" data-id="wins" data-steps="4"><div class="col"><p class="k">Les quatre forces</p><h2>Quelle force est la plus grande?</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b class="l">Portance</b> &gt; <b class="w">poids</b> : <b class="n">montée</b></li>
+<li class="big" data-s="2"><b class="w">Poids</b> &gt; <b class="l">portance</b> : <b class="n">descente</b></li>
+<li class="big" data-s="3"><b class="t">Poussée</b> &gt; <b class="d">traînée</b> : <b class="n">accélération</b></li>
+<li class="big" data-s="4"><b class="d">Traînée</b> &gt; <b class="t">poussée</b> : <b class="n">ralentissement</b></li></ul></div><aside class="say" hidden><p>Avant chaque clic, demandez : que va faire l’aéronef?</p><p>Si la portance est plus grande que le poids, l’aéronef montera.</p><p>Si le poids est plus grand que la portance, l’aéronef descendra.</p><p>Si la poussée est plus grande que la traînée, la vitesse de l’aéronef vers l’avant augmentera.</p><p>Si la traînée est plus grande que la poussée, la vitesse de l’aéronef diminuera.</p></aside></section>
+<section class="slide" data-id="chk5" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Qu’est-ce que l’équilibre?</span><div class="ans" data-s="1"><span><b class="l">Portance</b> = <b class="w">poids</b>, <b class="t">poussée</b> = <b class="d">traînée</b></span></div></li><li><span class="q">Qu’est-ce qui fait monter un aéronef?</span><div class="ans" data-s="2"><span>Une <b class="l">portance</b> plus grande que le <b class="w">poids</b></span></div></li><li><span class="q">Quel est un inconvénient d’un moteur?</span><div class="ans" data-s="3"><span>Plus de <b class="w">poids</b> et de <b class="d">traînée</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que l’équilibre d’un aéronef? L’état où la portance est égale au poids et la poussée est égale à la traînée.</p><p>Q2. Que faut-il pour qu’un aéronef monte? La portance doit être plus grande que le poids.</p><p>Q3. Quel est un inconvénient d’avoir un moteur? Un moteur augmente le poids de l’aéronef et augmente souvent sa traînée.</p></aside></section>
+<section class="slide" data-id="chain" data-steps="3"><div class="col"><p class="k">Poussée et portance</p><h2>Du carburant à la portance</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Planeur, sans vent : <b class="n">bientôt de retour</b></li>
+<li class="big" data-s="2">Carburant → <b class="t">poussée</b> → <b class="l">portance</b></li>
+<li class="big" data-s="3">Moteur en marche : <b class="n">la descente attend</b></li></ul></div><aside class="say" hidden><p>Un planeur peut voler même s’il ne produit pas sa propre poussée, et même si son poids est plus grand que sa portance. Mais son vol est limité par les conditions atmosphériques et l’habileté du pilote.</p><p>Un jour sans vent, même le pilote le plus habile reviendra bientôt sur Terre après le largage.</p><p>Avec un avion à moteur, la descente peut être retardée en transformant l’énergie du carburant brûlé en poussée, car la poussée peut ensuite être transformée en portance par les ailes de l’aéronef.</p></aside></section>
+<section class="slide" data-id="chk6" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc"><li><span class="q">Quelles sont les quatre forces?</span><div class="ans" data-s="1"><span><b class="w">Poids</b>, <b class="d">traînée</b>, <b class="t">poussée</b>, <b class="l">portance</b></span></div></li><li><span class="q">Quelle force peut vaincre le poids?</span><div class="ans" data-s="2"><span>La <b class="l">portance</b></span></div></li><li><span class="q">Laquelle peut vaincre le poids et la traînée?</span><div class="ans" data-s="3"><span>La <b class="t">poussée</b> : les ailes la transforment en portance</span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelles sont les quatre forces qui agissent sur un aéronef? Le poids, la traînée, la poussée et la portance.</p><p>Q2. Quelle force peut vaincre le poids? La portance.</p><p>Q3. Quelle force peut vaincre à la fois le poids et la traînée? La poussée, parce que la poussée peut être transformée en portance par les ailes de l’aéronef.</p></aside></section>
+<section class="slide" data-id="name" data-steps="4"><div class="col"><p class="k">Vérification de fin de leçon</p><h2>Nommez les quatre forces</h2><p class="big">Écrivez-les sur <b>votre feuille</b></p><p class="big">Dessinez l’aéronef. Écrivez-les <b>à côté des flèches</b></p><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Haut</li>
+<li class="big" data-s="2">Bas</li>
+<li class="big" data-s="3">Vers l’avant</li>
+<li class="big" data-s="4">Arrière</li></ul></div><aside class="say" hidden><p>Demandez à chaque cadet d’écrire le nom des quatre forces sur le dessin de la feuille de travail. Puis cliquez pour montrer chaque réponse : portance, poids, poussée, traînée.</p><p>Demandez : comment les quatre forces doivent-elles être réparties pour atteindre l’équilibre? La portance doit être égale au poids et la poussée doit être égale à la traînée.</p><p>Demandez : dans quelle direction agissent le poids et la gravité? Verticalement, vers le bas, vers le centre de la Terre.</p><p>Demandez : que faut-il pour qu’une aile d’aéronef produise de la portance? L’air doit passer au-dessus et en dessous de l’aile.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#1a1640,#5a52a0,#ffd24a" data-fx="stars" data-qs="screen"><ul class="fin-sum"><li>Le <b>poids</b> tire vers le bas. La <b>portance</b> des ailes soutient.</li><li>La <b>poussée</b> fait avancer. La <b>traînée</b> retient.</li><li><b>Équilibre</b> : la portance égale le poids et la poussée égale la traînée.</li></ul><p class="fin-close">Les planeurs et les avions à moteur sont faits pour des tâches différentes, mais les mêmes quatre forces agissent sur les deux.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M231.01: an Air Cadet gliding site, the four forces on a glider and a light aircraft ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: an Air Cadet gliding site: the field, the flight line, tow plane, winch and gliders in the sky ---- */
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',WT='#d42a20',LF='#2fa24f',TH='#1f6fb5',DG='#f08a1a',GLY='#f5c518',SKYA='#5aa6e0',SKYB='#d6eefa';
+const FC={weight:WT,lift:LF,thrust:TH,drag:DG};
+function gfield(mood,o={}){/* scene units, ground at y 40.6 unless o.air (sky only) */const dusk=mood==='dusk';
+ BX(lg(0,-80,0,40,dusk?'#2f2d5a':SKYA,dusk?'#f3a160':SKYB),-120,-120,360,170,0);
+ for(let i=0;i<5;i++){const cx=-40+((W.T*1.2+i*28)%150);al(dusk?.5:.95,()=>{O('#fff',cx,-12+i*5,3.4,.0,1.3);O('#fff',cx+3,-12.8+i*5,2.6,0,1.1);O('#fff',cx-2.6,-11.6+i*5,2,0,1)})}
+ if(o.air)return;
+ g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=240;x+=3)g.lineTo(x,34-2.4*sin(x*.06)-1.4*sin(x*.021+1));g.lineTo(240,40);g.closePath();g.fillStyle=dusk?'#5b5a78':'#a3cbb8';g.fill();
+ BX(lg(0,36,0,48,dusk?'#55663f':'#8fbf6a',dusk?'#3e4a2e':'#6fa257'),-120,38.6,360,12,0);L(K,.45,-120,38.6,240,38.6);
+ BX('#cfd9b0',-120,39.8,360,1.4,0);for(let k=0;k<24;k++)BX('#fff',-100+k*14,40.3,6,.3,0);
+ if(o.hangar!==false){BX('#c4ccd4',-14,30,14,8.6,.45);P('#9aa3ad',[[-15,30],[1,30],[-7,26.4]],.45);BX('#3a4048',-11,32.4,8,6.2,.3)}
+ L(DARK,.3,40,38.6,40,31);P('#ff7a1a',[[40,31],[43.4+sin(W.T*2)*.3,31.6],[43.4+sin(W.T*2)*.3,32.4],[40,33]],.2)}
+function farrow(x,y,ang,len,kind,lab,z=1.6){/* a force arrow in its own colour */const c=FC[kind]||kind;g.save();g.translate(x,y);g.rotate(ang);L(c,1.1,0,0,len,0);P(c,[[len+2.2,0],[len-.6,-1.6],[len-.6,1.6]],.25);g.restore();if(lab){const lx=x+cos(ang)*(len+4.6),ly=y+sin(ang)*(len+4.6);pill(lab,lx,ly,c,'#fff',z)}}
+/* the glider, side view, nose right: long thin wings seen edge-on, high T tail; a = pitch (+ nose up) */
+function glider(x,y,s,a=0,o={}){g.save();g.translate(x,y);g.rotate(-a);g.scale(s,s);
+ P(GLY,[[-13,-.6],[-12.6,-5.4],[-10.4,-5.4],[-9.6,-.8]],.35);BX(GLY,-14.6,-5.8,5.6,.8,.3);
+ P('#fbfbf6',[[-13,-.6],[-2,-1.6],[5,-1.8],[9,-.8],[9.6,.4],[5,1.6],[-4,1.2],[-13,.4]],.45);RR('#a9d3ec',2.4,-2.6,5,1.6,.8,.3);L(WT,.5,-12,0,8,0);
+ if(o.spoil)P(DARK,[[-2,-1.6],[0,-3.2],[1,-3],[-.6,-1.6]],.25);
+ BX(o.wing?'#fff59a':'#e9e6dc',-2.6,-1.9,6,.9,.3);O(DARK,1.6,1.9,.6,.2);g.restore()}
+/* the glider seen from the front, its long wings spread */
+function gliderFront(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#e9e6dc',[[-24,-.6],[24,-1.6],[24,-.6],[-24,.4]],.35);O('#fbfbf6',0,0,1.8,.4);O('#a9d3ec',0,-.6,1,.2);P(GLY,[[-.3,-1.8],[.3,-1.8],[.2,-6],[-.2,-6]],.25);L(GLY,.6,-3,-6,3,-6);g.restore()}
+/* the tow plane, nose right */
+function towplane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(-a);g.scale(s,s);P(WT,[[-8,-.6],[-8.6,-3.8],[-6.8,-3.8],[-5.6,-.8]],.3);P('#f2f0ea',[[-8,-.8],[3,-1.6],[6,-.6],[6,.8],[3,1.4],[-8,.4]],.4);RR('#a9d3ec',.6,-2.4,2.6,1.2,.5,.25);BX('#e6e1d6',-2,-2.2,6,.8,.3);
+ BX(DARK,6,-.8,.7,1.6,.2);const pa=W.T*30;L('rgba(40,40,45,.7)',.5,6.8,-3*cos(pa),6.8,3*cos(pa));L(DARK,.3,0,1.2,-.6,3);O(DARK,-.6,3.3,.5,.15);g.restore()}
+function lightplane(x,y,s,a=0){/* a powered light aircraft, nose right */towplane(x,y,s,a)}
+function rope(x1,y1,x2,y2){g.strokeStyle='#5a4a3a';g.lineWidth=.25;g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo((x1+x2)/2,(y1+y2)/2+1.2,x2,y2);g.stroke()}
+function winch(x){/* the winch truck at the far end of the field */BX('#3a5a8a',x-5,33,10,5.4,.4);BX('#2a3f62',x+2,30,4,3.4,.35);O(DARK,x-3,38.6,1.3,.3);O(DARK,x+3,38.6,1.3,.3);O('#9aa3ad',x-2,34.6,1.6,.3)}
+function energyBar(x,y,v,lab='DE L’ÉNERGIE'){BX('#ffffff',x-1.6,y-14,3.2,14,.4);BX(LF,x-1.2,y-.4-13.2*clamp(v),2.4,13.2*clamp(v),0);txt(lab,x,y+1.8,1.2,DARK,'center',700)}
+function chute(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();g.arc(0,-8,7,PI,0);g.closePath();ink('#ff7a1a',.45);for(let k=0;k<4;k++){g.beginPath();g.arc(-5.25+k*3.5,-8,1.75,PI,0);ink(k%2?'#fff':'#ff7a1a',.3)}for(const sx of[-7,-3.5,3.5,7])L(DARK,.2,sx,-8,0,0);cad(0,7,.18,{look:[0,-1],mouth:'o',L:[-6,-30],R:[6,-30]});g.restore()}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function board(s,x,y,w=20,z=3){BX('#f5f7f9',x-w/2,y-z*1.4,w,z*2.8,.45);txt(s,x,y,z,K);L(DARK,.5,x-w/2+2,y+z*1.4,x-w/2+2,38.6);L(DARK,.5,x+w/2-2,y+z*1.4,x+w/2-2,38.6)}
+function crowd(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,38.8,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[1,-.4],...o}))}
+function dpath(pts,c='rgba(40,50,70,.5)'){g.setLineDash([1.2,1]);g.strokeStyle=c;g.lineWidth=.4;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([])}
+function badge(n,x,y,c=WT){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+const se=()=>W.SE||0,cyc=(p)=>(W.T%p)/p;
+function chk(){gfield('day');glider(30,36.4,1,0,{});board('VÉRIFICATION RAPIDE',12,8,20,3);crowd([4,9.6],.62)}
+function four(x,y,s,st,lab=true,eng=false){/* the four force arrows on an aircraft at (x,y) */const show=k=>st===undefined||st>k;
+ if(show(0))farrow(x,y+1.6*s,PI/2,7*s,'weight',lab?'POIDS':'');if(show(1))farrow(x,y-1.6*s,-PI/2,7*s,'lift',lab?'PORTANCE':'');if(show(2))farrow(x+9*s,y,0,6*s,'thrust',lab?'POUSSÉE':'');if(show(3))farrow(x-12*s,y,PI,6*s,'drag',lab?'TRAÎNÉE':'')}
+function paper(x,y,s,stage){/* a sheet folding into a paper glider, seen from above */g.save();g.translate(x,y);g.scale(s,s);const F='#ffffff',E='#e8eef3';
+ if(stage<=1){BX(F,-6,-9,12,18,.4);if(stage===1){g.setLineDash([.6,.5]);L('#8aa',.3,0,-9,0,9);g.setLineDash([])}}
+ if(stage===2){P(F,[[-6,-3],[0,-9],[6,-3],[6,9],[-6,9]],.4);P(E,[[-6,-3],[0,-9],[0,-3]],.3);P(E,[[6,-3],[0,-9],[0,-3]],.3)}
+ if(stage===3){P(F,[[-6,1],[0,-9],[6,1],[6,9],[-6,9]],.4);P(E,[[-6,1],[0,-9],[0,1]],.3);P(E,[[6,1],[0,-9],[0,1]],.3)}
+ if(stage===4){P(F,[[0,-9],[6,1],[6,9],[0,9]],.4);L('#8aa',.3,0,-9,0,9)}
+ if(stage>=5){P(F,[[0,-9],[6,6],[0,9],[-6,6]],.4);P(E,[[0,-9],[1.4,9],[0,9]],.3);L('#8aa',.3,0,-9,0,9)}
+ g.restore()}
+const S={
+ title:{d(){gfield('day');const q=cyc(14),x=-6+q*60,y=30-q*30;towplane(x+14,y-4,1.1,.3);rope(x+5.6,y-1,x+14-8.8,y-3.4);glider(x,y,1.1,.3);crowd([35,40],.56,{look:[-1,-1]})}},
+ why:{d(){const st=W.ST;gfield('day',{air:st>=2});const b=sin(W.T*.8)*.6;glider(22,10+b,1.6,0);if(st>=1)four(22,10+b,1.3);if(st>=2)pill('COMMENT LES AÉRONEFS VOLENT',22,30,DARK)}},
+ weight:{d(){const st=W.ST;if(st<2){gfield('day');glider(22,12,1.6,0);if(st>=1)farrow(22,15,PI/2,10,'weight','POIDS');pill('L’ATTRACTION DE LA GRAVITÉ',22,-8,WT)}
+  else{BX('#0d1530',-60,-60,180,120,0);for(let k=0;k<40;k++)O('#fff',-20+R(k)*70,-20+R(k+9)*60,.2,0);O('#3a7bc8',22,22,15,.5);O('#6fb46a',17,18,4,0,2.6);O('#6fb46a',27,27,3,0,2);
+   [[-PI/2],[PI*.15],[PI*.85]].forEach(([a],i)=>{const r=24,x=22+cos(a)*r,y=22+sin(a)*r;g.save();g.translate(x,y);g.rotate(a+PI/2);towplane(0,0,.5,0);g.restore();arrowR(x-cos(a)*1.4,y-sin(a)*1.4,22+cos(a)*16.6,22+sin(a)*16.6,WT,.6)});
+   O(WT,22,22,.7,.2);pill('VERS LE CENTRE DE LA TERRE',22,-6,WT)}}},
+ tow:{d(){const st=W.ST;gfield('day');const q=min(1,(se()%7)/6);if(st<3){const x=-2+q*38,y=34-q*26;towplane(x+16,y-5,1.1,.3);rope(x+6.6,y-1.2,x+16-8.8,y-4.4);glider(x,y,1.1,.3);energyBar(44,30,st>=2?q:.2,'DE L’ÉNERGIE');if(st>=1)pill('L’AVION REMORQUEUR TIRE LE PLANEUR',16,-10,DARK)}
+  else{winch(40);const x=4+q*24,y=36-q*24;g.strokeStyle='#555';g.lineWidth=.2;g.beginPath();g.moveTo(x+6,y+1);g.lineTo(38,34);g.stroke();glider(x,y,1.1,.55);energyBar(44,22,q,'DE L’ÉNERGIE');pill('UN LANCEMENT AU TREUIL',16,-10,DARK)}}},
+ spend:{d(){const st=W.ST;gfield('day');const q=cyc(6);if(st<=1){const x=6+q*18,y=4+q*30;dpath([[6,4],[24,34]]);glider(x,y,1,-.6);energyBar(44,30,1-q);if(st>=1)pill('VITE : UNE DESCENTE RAPIDE',26,-10,WT)}
+  else{const x=-2+q*44,y=4+q*12;dpath([[-2,4],[42,16]]);glider(x,y,1,-.18);energyBar(44,30,1-q*.6);pill('LENTEMENT : UNE LONGUE DESCENTE',22,-10,LF)}}},
+ chk1:{d(){chk()}},
+ drag:{d(){const st=W.ST;gfield('day');if(st<=1){glider(24,8,1.6,0);if(st>=1)farrow(9,8,PI,8,'drag','TRAÎNÉE');for(let k=0;k<6;k++){const q=(W.T*.9+k/6)%1;L('rgba(255,255,255,.9)',.4,48-q*40,0+k*3.4,45-q*40,0+k*3.4)}}
+  else{for(let k=0;k<8;k++){const q=(W.T*1.4+k/8)%1;L('rgba(120,150,190,.8)',.4,48-q*40,18+k*2.4,44-q*40,18+k*2.4)}cad(18,38.8,.8,{look:[1,0],mouth:'flat',walk:W.T*3,L:[-8,-20],R:[6,-14]});pill('UNE MARCHE VENTEUSE',18,6,DG)}}},
+ cut:{d(){const st=W.ST;gfield('day',{air:1});const fl=(x0,y,w)=>{for(let k=0;k<5;k++){const q=(W.T*.9+k/5)%1;L('rgba(255,255,255,.95)',.4,x0+q*28,y-4+k*2,x0+q*28+2,y-4+k*2)}};
+  if(st<=1){BX('#c4ccd4',6,4,8,10,.45);fl(-6,9,1);farrow(5,9,PI,9,'drag');pill('TÊTE BAISSÉE, MOINS D’AIR DEVANT',22,-10,DARK);P('#f2f0ea',[[22,9],[30,5.6],[40,9],[30,12.4]],.45);farrow(21,9,PI,3,'drag')}
+  if(st>=2){glider(22,10,1.6,0);farrow(6,10,PI,st>=3?3:4,'drag',st>=3?'JAMAIS NULLE':'');pill('UNE FORME PROFILÉE',22,-8,DARK)}}},
+ use:{d(){const st=W.ST;gfield('day');if(st<=1){const y=-6+cyc(9)*30;chute(22,y,1.2);farrow(22,y-14,-PI/2,5,'drag','TRAÎNÉE');pill('ATTRAPER L’AIR, TOMBER LENTEMENT',36,6,DG)}
+  else{glider(22,10,1.6,-.06,{spoil:1});farrow(22,4,-PI*.85,6,'drag','POUSSER SUR L’AIR')}}},
+ chk2:{d(){chk()}},
+ fold:{d(){const st=W.ST;gfield('day');BX('#e6d6b8',-2,10,48,28,.45);const n=max(0,st);for(let i=0;i<=min(n,5);i++){al(i===n?1:.35,()=>paper(4+i*7.6,24,i===n?.8:.5,i))}
+  if(st>=6){g.save();g.translate(36,24);g.rotate(sin(W.T)*.1);paper(0,0,.8,6);g.restore()}if(st>0)badge(st,22,4,TH)}},
+ fly:{d(){const st=W.ST;gfield('day');crowd([6],.8,{look:[1,-.4],R:[8,-28]});if(st>=1){const q=cyc(5),x=13+q*30,y=16+q*q*14;g.save();g.translate(x,y);g.rotate(PI/2+.1);paper(0,0,.35,6);g.restore();if(st>=3)farrow(x-4,y,PI,4,'drag','TRAÎNÉE');if(st>=2)dpath([[13,16],[28,19.5],[43,30]])}}},
+ down:{d(){const st=W.ST;gfield('day');const q=cyc(6);dpath([[2,2],[40,28]]);glider(2+q*38,2+q*26,1,-.6);if(st>=1)pill('IL GLISSE VERS L’AVANT',22,-10,TH);
+  if(st>=2){BX('#4a9ad0',28,34,16,4.6,.4);g.save();g.translate(30+q*8,24+q*10);g.rotate(.9);cad(0,0,.3,{L:[-2,-38],R:[2,-38],mouth:'o'});g.restore();pill('COMME UN PLONGEUR',36,30,TH,'#fff',1.4)}}},
+ thrust:{d(){const st=W.ST;gfield('day',{air:1});const b=sin(W.T)*.4;glider(20,8+b,1.6,-.12);if(st>=1)farrow(34,6.4+b,-.12,7,'thrust','POUSSÉE');if(st>=2)pill('NEZ ABAISSÉ',14,-8,DARK);if(st>=3){energyBar(44,30,.8-cyc(8)*.5,'DE LA HAUTEUR');pill('HAUTEUR CONTRE MOUVEMENT',20,26,TH)}}},
+ rise:{d(){const st=W.ST;gfield('day');if(st<=1){const q=cyc(7);glider(-2+q*48,4+q*12,1,-.12);farrow(22,24,PI/2,5,'weight','BAS')}
+  if(st>=2){for(let k=0;k<5;k++){const q=(W.T*.5+k/5)%1;arrowR(14+k*3,38-q*28,14+k*3,35-q*28,'#ff8a3a',.6)}al(.25,()=>P('#ffb07a',[[10,38],[32,38],[36,-10],[6,-10]],0));const a=W.T*.8,r=8;glider(21+cos(a)*r,20-W.E*.6%20-sin(a)*1.4,.9,0);pill('L’AIR ASCENDANT',21,-12,'#ff8a3a')}
+  if(st>=3)pill('GAGNER DE LA HAUTEUR, VOLER PLUS LOIN',21,30,LF)}},
+ chk3:{d(){chk()}},
+ wings:{d(){const st=W.ST;gfield('day',{air:1});if(st<=1){gliderFront(22,10,.95);pill('TRÈS GRANDES AILES, PAS DE MOTEUR',22,-8,DARK)}
+  if(st>=2){g.save();g.translate(22,12);P('#e9e6dc',[[-14,0],[-11,-2.4],[0,-3],[12,-1],[14,0],[0,1.2],[-11,1.2]],.45);g.restore();for(let k=0;k<8;k++){const q=(W.T*.8+k/8)%1,x=-6+q*56,above=k%2===0,y=12+(above?-5.6:4.2)+(x>8&&x<36?(above?-1.8*sin((x-8)/28*PI):0):0);O('#fff',x,y,.55,.15)}if(st>=3)farrow(22,8,-PI/2,10,'lift','PORTANCE');pill('AIR AU-DESSUS ET EN DESSOUS',22,26,DARK)}}},
+ ratio:{d(){const st=W.ST;gfield('day',{air:1});/* to scale: 30 forward for 1 down */const x0=-2,x1=46,y0=8,dy=(x1-x0)/30;L(DARK,.4,x0,y0,x1,y0);L(DARK,.4,x1,y0,x1,y0+dy);for(let k=0;k<=30;k++)L(DARK,.2,x0+k*(x1-x0)/30,y0-.6,x0+k*(x1-x0)/30,y0+.6);
+  dpath([[x0,y0],[x1,y0+dy]],LF);const q=cyc(8);glider(x0+q*(x1-x0),y0-3+q*dy,.9,-.03);if(st>=1)pill('30 M VERS L’AVANT',22,3,TH);if(st>=2)pill('1 M VERS LE BAS',40,14,WT);if(st>=3){gliderFront(22,26,.6);farrow(22,24,-PI/2,5,'lift','PLUS DE PORTANCE')}}},
+ chk4:{d(){chk()}},
+ four:{d(){const st=W.ST;gfield('day',{air:1});lightplane(22,10,1.7,0);four(22,10,1.3,st)}},
+ engine:{d(){const st=W.ST;gfield('day',{air:1});lightplane(22,10,1.7,0);if(st>=1)farrow(34,10,0,6,'thrust','POUSSÉE');if(st>=2)pill('BRÛLE DU CARBURANT',22,-8,DARK);if(st>=3)farrow(22,13,PI/2,8,'weight','PLUS DE POIDS');if(st>=4)farrow(8,10,PI,7,'drag','PLUS DE TRAÎNÉE')}},
+ equal:{d(){const st=W.ST;gfield('day');lightplane(22,4,1.4,0);if(st>=1){farrow(22,7,PI/2,5,'weight','');farrow(22,1,-PI/2,5,'lift','')}if(st>=2){farrow(32,4,0,5,'thrust','');farrow(10,4,PI,5,'drag','')}
+  if(st>=3)pill('RECTILIGNE EN PALIER',22,-12,DARK);/* tug of war, perfectly matched */L('#8a6a3a',.5,6,30,38,30);crowd([5,10],.55,{look:[-1,0],L:[6,-14],R:[9,-14]});crowd([34,39],.55,{look:[1,0],L:[-9,-14],R:[-6,-14]})}},
+ wins:{d(){const st=W.ST;gfield('day',{air:1});const M=[[.3,'MONTÉE',[[22,13,PI/2,5,'weight'],[22,7,-PI/2,10,'lift']]],[-.3,'DESCENTE',[[22,13,PI/2,10,'weight'],[22,7,-PI/2,5,'lift']]],[0,'ACCÉLÉRATION',[[32,10,0,10,'thrust'],[10,10,PI,4,'drag']]],[0,'RALENTISSEMENT',[[32,10,0,4,'thrust'],[10,10,PI,10,'drag']]]][max(0,min(3,st-1))];
+  if(st>=1){lightplane(22,10,1.5,M[0]);M[2].forEach(a=>farrow(...a));pill(M[1],22,-10,DARK);for(let k=0;k<5;k++){const q=(W.T*(st===3?2:st===4?.5:1)+k/5)%1;L('rgba(255,255,255,.9)',.4,48-q*44,22+k*2,45-q*44,22+k*2)}}else lightplane(22,10,1.5,0)}},
+ chk5:{d(){chk()}},
+ chain:{d(){const st=W.ST;gfield('day');if(st<=1){const q=cyc(7);glider(-2+q*40,6+q*28,1,-.3);pill('SANS VENT : BIENTÔT DE RETOUR',22,-10,DARK)}
+  if(st>=2){[['CARBURANT','#c98a1a'],['POUSSÉE',TH],['PORTANCE',LF]].forEach(([s,c],i)=>{pill(s,6+i*14,-8,c,'#fff',2);if(i<2)arrowR(10.6+i*14,-8,15.4+i*14,-8,DARK,.4)})}if(st>=3){lightplane(10+cyc(8)*30,10,1.1,0);pill('MOTEUR EN MARCHE : LA DESCENTE ATTEND',22,26,TH)}}},
+ chk6:{d(){chk()}},
+ name:{d(){const st=W.ST;gfield('day');BX('#fff',-1,-14,46,40,.45);for(let k=0;k<6;k++)L('#c8d6e4',.2,1,-10+k*6,43,-10+k*6);lightplane(22,6,1.4,0);const D=[['HAUT',[22,-2],-PI/2,LF],['BAS',[22,14],PI/2,WT],['VERS L’AVANT',[36,6],0,TH],['DOS',[8,6],PI,DG]];
+  D.forEach(([s,p,a,c],i)=>{if(st>i){arrowR(p[0],p[1],p[0]+cos(a)*6,p[1]+sin(a)*6,c,.9);txt(s,p[0]+cos(a)*10,p[1]+sin(a)*9,1.8,c,'center',800)}})}},
+ end:{d(){gfield('dusk');glider(10,35.6,1,0,{});glider(28,35.6,1,0,{});crowd([40],.6,{look:[-1,-.3]})}}
+};
+const FIT={};const MOOD={end:'dusk'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#9fcdee','#bfe0f6','#d6eefa'],hill:['#a3cbb8','#a3cbb8'],ground:['#8fbf6a','#6fa257'],deco:'#bfe0f6'},dusk:{sky:['#2f2d5a','#3a3466','#f3a160'],hill:['#5b5a78','#5b5a78'],ground:['#55663f','#3e4a2e'],deco:'#2f2d5a',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
