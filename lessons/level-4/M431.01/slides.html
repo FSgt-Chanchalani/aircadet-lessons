@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-fr="1">
 <head>
 <meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M431.01 Explain Features of Wing Design</title>
 <meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M431.01, explain features of wing design. The squadron classroom: airfoil terms, planform and aspect ratio, high-lift devices, spoilers and speed brakes drawn on the whiteboard.">
@@ -447,7 +448,7 @@ const S={
  slat:{d(){const st=W.ST;bpSheet();bpFlow(CX,CY,.85,{aoa:.3,turb:st>=3?undefined:-4});bpFoil(CX,CY,.85,{aoa:.3,slat:st>=2});lab(st<=1?'EDDIES ON TOP':st==2?'THE SLAT MOVES OUT':'SMOOTH FLOW',CX,CY+13,st<=1?BPR:BPY)}},
  slot:{d(){const st=W.ST;bpSheet();if(st<=2){bpFlow(CX,CY,.85,{aoa:.28});bpFoil(CX,CY,.85,{aoa:.28,slot:1});lab(st<=1?'BUILT IN: DOES NOT MOVE':'SAME EFFECT AS A SLAT',CX,CY+13)}else{bpPlan(CX,CY,.62,'rect');L(BPY,.8,CX+4.6*.62,CY-21*.62,CX+4.6*.62,CY-8*.62);L(BPY,.8,CX+4.6*.62,CY+8*.62,CX+4.6*.62,CY+21*.62);lab('PARTIAL SPAN',CX+10,CY+16)}}},
  flap:{d(){const st=W.ST;bpSheet();if(st<=3){const f=st<=1?.25:st==2?.3:.85;bpFlow(CX,CY,.8,{aoa:.05});bpFoil(CX,CY,.8,{aoa:.05,flap:f});if(st>=1)forceA(CX-2,CY-4,CX-2,CY-(st==3?9:14),'#5fd27a','LIFT');if(st==3)forceA(CX+14,CY+3,CX+21,CY+3,BPR,'DRAG',CX+18,CY+6.4)}else{bpSide(CX,CY+2,.5,.1);bl([[CX-18,CY-12],[CX+18,CY+12]],0,.35,BPY,[1,.7]);lab('SLOWER, STEEPER',CX+6,CY-8)}}},
- types:{d(){const st=W.ST;bpSheet();const T4=[['PLAIN',{flap:.6}],['SPLIT',{}],['SLOTTED',{flap:.5,slot:0}],['FOWLER',{flap:.35}]];T4.forEach(([n,o],i)=>{const x=CX-8+(i%2)*17,y=CY-7+floor(i/2)*15;bpFoil(x,y,.42,o);if(n==='SPLIT')bl(tf([[3,1.6],[12,6],[12.6,5.2],[4,1.2]],x,y,.42),1,.4,BPY);const ok=i>=2;lab(n,x,y+5,(st>=1&&!ok)?BPR:(st>=2&&ok)?'#5fd27a':BPY)})}},
+ types:{d(){const st=W.ST;bpSheet();const T4=[['PLAIN',{flap:.6}],['SPLIT',{}],['SLOTTED',{flap:.5,slot:0}],['FOWLER',{flap:.35}]];T4.forEach(([n,o],i)=>{const x=CX-8+(i%2)*17,y=CY-7+floor(i/2)*15;bpFoil(x,y,.42,o);if(i===1)bl(tf([[3,1.6],[12,6],[12.6,5.2],[4,1.2]],x,y,.42),1,.4,BPY);const ok=i>=2;lab(n,x,y+5,(st>=1&&!ok)?BPR:(st>=2&&ok)?'#5fd27a':BPY)})}},
  chk2:{d(){bpSheet();frontWing({wl:1})}},
  spoil:{d(){const st=W.ST;bpSheet();if(st<=1){bpFlow(CX,CY,.85,{aoa:.05,turb:4});bpFoil(CX,CY,.85,{aoa:.05,spoil:1});lab('LESS LIFT, MORE DRAG',CX,CY+13)}else{const q=(T*.2)%1;bpPlan(CX,CY-8+q*16,.4,'glider');lab('GLIDERS DESCEND FASTER',CX,CY+15)}}},
  roll:{d(){const st=W.ST;bpSheet();frontWing({roll:-.25*min(1,(T%4)/1.6),spoilSide:-1});lab('ONE UP: BANK TO THAT SIDE',CX,CY+13)}},
