@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M309.02 Identifier les méthodes d'instruction</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M309.02, identifier les méthodes d’instruction. La classe de l’escadron : les leçons théoriques et pratiques, quatre postes de travail, six méthodes d’instruction et comment en choisir une.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: an experienced instructor coaching senior cadets.
+   IDEA: a school cut open like a doll house: the camera rides from room to room, and each room lights up as the lesson reaches it, one bright room for each type of lesson and each method of instruction, with the field trip bus outside.
+   PICTURE: an inked doll-house school with a red roof, a clock and a flag, rooms in yellow, sky blue, mint, rose and lilac, inked cartoon cadets and instructors at work, a bus and an aircraft at the airport.
+   COLOUR and TYPE: sky blue, roof red, room pastels, wood floors. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the school right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M309.02 · 60 min</p><h1 class="lt">Identifier les méthodes d'instruction</h1><p class="big">Plusieurs façons d’enseigner. <b>Choisissez la bonne.</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Identifier les méthodes d’instruction.</p><p>À la fin de cette leçon, vous serez capable d’identifier une méthode d’instruction qui convient à un type de leçon et à un sujet donné.</p></aside></section>
+<section class="slide" data-id="why" data-steps="2"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Plus d’une façon</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Il y a <b>beaucoup</b> de méthodes</li>
+<li class="big" data-s="2">La variété garde l’<b>intérêt</b></li></ul></div><aside class="say" hidden><p>Il existe beaucoup de méthodes d’instruction qu’on peut utiliser pour les leçons théoriques et pratiques.</p><p>Varier la méthode est une façon pour les instructeurs de créer de l’intérêt et d’encourager l’apprentissage.</p></aside></section>
+<section class="slide" data-id="types" data-steps="2"><div class="col"><p class="k">Types de leçons</p><h2>Théorique et pratique</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Comment les cadets <b>participent</b></li>
+<li class="big" data-s="2">Comment vous <b>confirmez</b> l’apprentissage</li></ul></div><aside class="say" hidden><p>Les leçons théoriques et les leçons pratiques sont les deux types de leçons. Elles diffèrent surtout de deux façons : la façon dont les cadets participent, et la façon dont l’instructeur confirme l’apprentissage à la fin d’un point d’enseignement ou d’une leçon.</p></aside></section>
+<section class="slide" data-id="know" data-steps="3"><div class="col"><p class="k">Types de leçons</p><h2>Une leçon théorique</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Donne la <b>théorie</b> : les 5 Q</li>
+<li class="big" data-s="2">Les cadets <b>posent</b> des questions et y <b>répondent</b></li>
+<li class="big" data-s="3">Confirmer par des <b>questions</b></li></ul></div><aside class="say" hidden><p>Une leçon théorique présente les aspects théoriques d’un sujet. Elle suit habituellement qui, quoi, où, quand et pourquoi : les 5 Q.</p><p>Les cadets participent en posant des questions, en y répondant et en discutant du contenu de la leçon.</p><p>L’instructeur confirme l’apprentissage en posant des questions ou en dirigeant une activité.</p><p>Les leçons théoriques ne sont pas pratiques, alors il est particulièrement important de les rendre intéressantes.</p></aside></section>
+<section class="slide" data-id="kprep" data-steps="3"><div class="col"><p class="k">Types de leçons</p><h2>Préparer une leçon théorique</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Choisir une <b>méthode</b></li>
+<li class="big" data-s="2"><b>Rechercher</b> et <b>résumer</b></li>
+<li class="big" data-s="3">Préparer des <b>questions</b> et des <b>aides</b></li></ul></div><aside class="say" hidden><p>L’instructeur doit : choisir une méthode d’instruction; faire une recherche approfondie sur l’information de la leçon; résumer l’information; préparer des questions pour encourager la participation de la classe; préparer des questions de confirmation; et préparer des aides didactiques.</p></aside></section>
+<section class="slide" data-id="skill" data-steps="3"><div class="col"><p class="k">Types de leçons</p><h2>Une leçon pratique</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Montrée <b>étape par étape</b></li>
+<li class="big" data-s="2">Les cadets <b>s’exercent</b></li>
+<li class="big" data-s="3">Confirmer en <b>observant</b></li></ul></div><aside class="say" hidden><p>Une leçon pratique démontre l’habileté à apprendre selon une séquence étape par étape.</p><p>Les cadets participent en s’exerçant et en exécutant l’habileté, pendant que l’instructeur observe leur rendement pour confirmer l’apprentissage.</p></aside></section>
+<section class="slide" data-id="sprep" data-steps="4"><div class="col"><p class="k">Types de leçons</p><h2>Préparer une leçon pratique</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">La diviser en <b>étapes</b></li>
+<li class="big" data-s="2">La <b>répéter</b></li>
+<li class="big" data-s="3">S’assurer que tous peuvent <b>voir</b></li>
+<li class="big" data-s="4">Les laisser <b>s’exercer</b></li></ul></div><aside class="say" hidden><p>L’instructeur doit : planifier avec soin; diviser l’habileté en étapes séquentielles; répéter la séquence pour qu’elle soit exacte et claire; préparer un plan de leçon écrit; préparer ou obtenir tout le matériel à l’avance; organiser la classe pour que la démonstration soit visible; permettre aux cadets de s’exercer aux étapes sous supervision; aider ou refaire la démonstration au besoin; et leur permettre de continuer à s’exercer jusqu’à ce que tous aient acquis l’habileté.</p><p>La maîtrise d’une habileté peut demander de la pratique au-delà du temps de classe.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Qu’est-ce qui distingue les deux types?</span><div class="ans" data-s="1"><span>Comment les cadets <b>participent</b>, et comment vous <b>confirmez</b></span></div></li>
+<li><span class="q">Comment confirmez-vous une leçon pratique?</span><div class="ans" data-s="2"><span><b>Observer</b> les cadets exécuter l’habileté</span></div></li>
+<li><span class="q">Pourquoi l’intérêt est-il plus difficile dans une leçon théorique?</span><div class="ans" data-s="3"><span>Elle n’est <b>pas pratique</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelles sont les principales différences entre les leçons théoriques et pratiques? La façon dont les cadets participent pendant la leçon et la façon dont les instructeurs confirment l’apprentissage.</p><p>Q2. Comment les instructeurs confirment-ils l’apprentissage dans une leçon pratique? En observant les cadets exécuter l’habileté.</p><p>Q3. Pourquoi est-il plus difficile de créer et de maintenir l’intérêt dans une leçon théorique? Parce qu’elle n’est pas pratique.</p></aside></section>
+<section class="slide" data-id="stn" data-steps="4"><div class="col"><p class="k">Activité · 25 min</p><h2>Quatre postes de travail</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Description</b></li>
+<li class="big" data-s="2"><b>Préparation</b> avant la leçon</li>
+<li class="big" data-s="3"><b>Applications</b> typiques</li>
+<li class="big" data-s="4"><b>Déroulement</b> de la leçon</li></ul></div><aside class="say" hidden><p>Divisez les cadets en quatre groupes, un à chaque poste de travail identifié. Distribuez les fiches d’information sur les méthodes d’instruction.</p><p>Chaque groupe a un chef, qui nomme un secrétaire et un lecteur.</p><p>Chaque groupe recherche son titre pour chaque méthode et note les points clés sur du papier de tableau à feuilles : 10 minutes. Ensuite, les groupes partagent avec la classe : 10 minutes.</p><p>Utilisez les six diapositives suivantes pendant que les groupes partagent.</p></aside></section>
+<section class="slide" data-id="lec" data-steps="2"><div class="col"><p class="k">Méthode 1</p><h2>Exposé interactif</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Exposé <b>plus</b> activité</li>
+<li class="big" data-s="2">Bon pour les <b>nouveaux sujets</b> et la <b>révision</b></li></ul></div><aside class="say" hidden><p>Une méthode dirigée par l’instructeur qui combine l’exposé et l’interaction, comme des vidéos avec discussion, des jeux, du remue-méninges ou du travail de groupe.</p><p>Utilisez-la pour réviser la matière déjà enseignée, présenter de l’information de base, introduire un nouveau sujet, donner des instructions sur des procédures, illustrer l’application de règles, de principes ou de concepts, et introduire une démonstration, une discussion ou une exécution.</p></aside></section>
+<section class="slide" data-id="demo" data-steps="3"><div class="col"><p class="k">Méthode 2</p><h2>Démonstration et exécution</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Vous le <b>montrez</b></li>
+<li class="big" data-s="2">Ils le <b>font</b></li>
+<li class="big" data-s="3">Vous <b>observez</b></li></ul></div><aside class="say" hidden><p>Les cadets observent l’instructeur qui exécute la tâche, puis la répètent sous supervision.</p><p>L’instructeur confirme l’apprentissage en observant le cadet exécuter l’opération, l’habileté ou le mouvement.</p><p>Utilisez-la pour les opérations pratiques, l’équipement et les procédures de sécurité.</p></aside></section>
+<section class="slide" data-id="icl" data-steps="2"><div class="col"><p class="k">Méthode 3</p><h2>Activité en classe</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Stations</b> et travail de groupe</li>
+<li class="big" data-s="2"><b>Débats</b>, vidéos, remue-méninges</li></ul></div><aside class="say" hidden><p>Les activités en classe comprennent les stations d’apprentissage, les vidéos, le remue-méninges, les débats et le travail de groupe.</p><p>Elles renforcent et mettent en pratique des sujets, ou font vivre aux cadets de nouvelles expériences. Elles devraient faire participer chaque cadet.</p></aside></section>
+<section class="slide" data-id="prac" data-steps="2"><div class="col"><p class="k">Méthode 4</p><h2>Activité pratique</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Fabriquer</b> un produit</li>
+<li class="big" data-s="2"><b>Réaliser</b> un processus</li></ul></div><aside class="say" hidden><p>Dans une activité pratique, les cadets fabriquent un produit, réalisent une application ou démontrent un processus.</p><p>Si on l’utilise pour enseigner une nouvelle matière, combinez-la avec d’autres méthodes pour que les cadets aient les connaissances de base nécessaires.</p></aside></section>
+<section class="slide" data-id="game" data-steps="2"><div class="col"><p class="k">Méthode 5</p><h2>Jeu</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Variété et <b>intérêt</b></li>
+<li class="big" data-s="2">Doit <b>appuyer l’apprentissage</b></li></ul></div><aside class="say" hidden><p>Les jeux créent de la variété et éveillent l’intérêt. Il est essentiel que les jeux appuient l’apprentissage.</p><p>Un bon jeu se joue vite, est facile à organiser, a peu de règles, demande peu d’équipement et fait participer tout le monde.</p></aside></section>
+<section class="slide" data-id="trip" data-steps="2"><div class="col"><p class="k">Méthode 6</p><h2>Sortie éducative</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Le voir dans la <b>vraie vie</b></li>
+<li class="big" data-s="2">Planifier la <b>sortie</b> et le <b>but</b></li></ul></div><aside class="say" hidden><p>Lors d’une sortie éducative, les cadets participent à des opérations réelles qui illustrent ce qui a été discuté ou appris en classe.</p><p>Exemples : des lieux d’intérêt local, le vol en avion ou en planeur, la randonnée et la voile. Planifiez l’objectif, l’horaire, le transport, la supervision et la sécurité.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Les cadets fabriquent un produit. Quelle méthode?</span><div class="ans" data-s="1"><span>Activité <b>pratique</b></span></div></li>
+<li><span class="q">Les cadets visitent un vrai aéroport. Quelle méthode?</span><div class="ans" data-s="2"><span><b>Sortie éducative</b></span></div></li>
+<li><span class="q">Les jeux sont amusants. Que doivent-ils aussi faire?</span><div class="ans" data-s="3"><span><b>Appuyer l’apprentissage</b></span></div></li></ol></div><aside class="say" hidden><p>Quelle méthode est utilisée quand les cadets fabriquent un produit, réalisent une application ou démontrent un processus? L’activité pratique.</p><p>Quelle méthode est utilisée quand les cadets participent à des opérations réelles qui illustrent ce qui a été appris en classe? La sortie éducative.</p><p>Les jeux créent de la variété et éveillent l’intérêt. Il est essentiel qu’ils fassent quoi? Appuyer l’apprentissage.</p></aside></section>
+<section class="slide" data-id="five" data-steps="5"><div class="col"><p class="k">Choisir une méthode</p><h2>Cinq choses à considérer</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1">La <b>matière</b></li>
+<li class="big" data-s="2">Le <b>lieu</b></li>
+<li class="big" data-s="3">Vos <b>ressources</b></li>
+<li class="big" data-s="4">Votre <b>temps</b></li>
+<li class="big" data-s="5">Vos <b>cadets</b></li></ul></div><aside class="say" hidden><p>La méthode d’instruction est déterminée par : la matière de la leçon, l’environnement où l’instruction aura lieu, les ressources dont dispose l’instructeur, le temps dont dispose l’instructeur, et les besoins des cadets.</p><p>Aucune méthode n’est la meilleure pour tous les objectifs. Utiliser une variété de méthodes peut souvent améliorer l’apprentissage.</p></aside></section>
+<section class="slide" data-id="topics" data-steps="1"><div class="col"><p class="k">Activité · 20 min</p><h2>Associer sujet et méthode</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>10 minutes</b>, seul</li>
+<li class="big" data-s="1">Copiez les <b>sujets</b>. Choisissez une méthode pour chacun.</li></ul></div><aside class="say" hidden><p>Donnez à chaque cadet la liste des sujets de leçon. Les cadets travaillent seuls pendant 10 minutes et associent les sujets de leçon aux méthodes.</p><p>Insistez sur le fait que certains sujets peuvent être enseignés avec plus d’une méthode. Les cadets choisissent celle qu’ils jugent la plus appropriée.</p><p>Pas de liste? Utilisez ces sujets : l’histoire de l’escadron; faire un nœud; les parties d’un aéronef; construire un modèle de planeur; les règles du champ de tir à la carabine à air comprimé; comment fonctionne un aéroport; l’alphabet phonétique; des idées pour une collecte de fonds.</p></aside></section>
+<section class="slide" data-id="share" data-steps="3"><div class="col"><p class="k">Activité · partage</p><h2>Dites-nous pourquoi</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Mon <b>sujet</b></li>
+<li class="big" data-s="2">Ma <b>méthode</b></li>
+<li class="big" data-s="3">Ma <b>raison</b></li></ul></div><aside class="say" hidden><p>Les cadets partagent leur travail avec la classe en nommant et en expliquant leur choix de méthode pour un sujet.</p><p>Plus d’une réponse peut être bonne. Demandez la raison : la matière, le lieu, les ressources, le temps ou les besoins des cadets.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Une utilisation de l’exposé interactif?</span><div class="ans" data-s="1"><span><b>Introduire</b> un nouveau sujet</span></div></li>
+<li><span class="q">Nommez deux activités en classe.</span><div class="ans" data-s="2"><span><b>Remue-méninges</b> et <b>débats</b></span></div></li>
+<li><span class="q">Une méthode est-elle toujours la meilleure?</span><div class="ans" data-s="3"><span><b>Non</b>. Utilisez une variété</span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelle est une application de l’exposé interactif? Réviser la matière déjà enseignée, présenter de l’information de base, introduire un nouveau sujet, donner des instructions sur des procédures, illustrer des règles, des principes ou des concepts, ou introduire une démonstration, une discussion ou une exécution.</p><p>Q4. Donnez deux exemples d’activités en classe. Les stations d’apprentissage, les vidéos, le remue-méninges, les débats et le travail de groupe.</p><p>Aucune méthode d’instruction n’est la meilleure pour tous les objectifs. Utiliser une variété de méthodes peut souvent améliorer l’apprentissage.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#14161c,#2b3a55,#f2a900" data-fx="lanterns" data-qs="sign"><ul class="fin-sum"><li>Deux types de leçons : <b>théorique</b> et <b>pratique</b>.</li><li>Six méthodes au choix.</li><li>Choisissez selon la <b>matière, le lieu, les ressources, le temps</b> et les <b>cadets</b>.</li></ul><p class="fin-close">La bonne méthode garde les cadets intéressés et engagés.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M309.02: the doll-house school ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('CADET DE L’AIR',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'Slt':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Identifier les méthodes d'instruction", "k": "OCOM M309.02 · 60 min", "t": "Identifier les méthodes d’instruction OCOM M309.02 · 60 min PLUSIEURS FAÇONS D’ENSEIGNER. CHOISISSEZ…", "l": ["PLUSIEURS FAÇONS…"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Plus d’une façon", "k": "Pourquoi c’est important", "t": "Plus d’une façon Pourquoi c’est important BEAUCOUP INTÉRÊT", "l": ["BEAUCOUP", "INTÉRÊT"], "qc": false, "s": 2, "i": 1}, "types": {"h": "Théorique et pratique", "k": "Types de leçons", "t": "Théorique et pratique Types de leçons PARTICIPENT CONFIRMEZ", "l": ["PARTICIPENT", "CONFIRMER"], "qc": false, "s": 2, "i": 2}, "know": {"h": "Une leçon théorique", "k": "Types de leçons", "t": "Une leçon théorique Types de leçons THÉORIE POSENT QUESTIONS", "l": ["THÉORIE", "DEMANDER", "QUESTIONS"], "qc": false, "s": 3, "i": 3}, "kprep": {"h": "Préparer une leçon théorique", "k": "Types de leçons", "t": "Préparer une leçon théorique Types de leçons MÉTHODE RECHERCHER QUESTIONS", "l": ["MÉTHODE", "RECHERCHER", "QUESTIONS"], "qc": false, "s": 3, "i": 4}, "skill": {"h": "Une leçon pratique", "k": "Types de leçons", "t": "Une leçon pratique Types de leçons ÉTAPE PAR ÉTAPE S’EXERCENT OBSERVANT", "l": ["ÉTAPE PAR ÉTAPE", "S’EXERCER", "OBSERVANT"], "qc": false, "s": 3, "i": 5}, "sprep": {"h": "Préparer une leçon pratique", "k": "Types de leçons", "t": "Préparer une leçon pratique Types de leçons ÉTAPES RÉPÉTER VOIR S’EXERCER", "l": ["ÉTAPES", "RÉPÉTER", "VOIR", "S’EXERCER"], "qc": false, "s": 4, "i": 6}, "chk1": {"h": "", "k": "Vérification rapide", "t": " Vérification PARTICIPENT OBSERVER PAS PRATIQUE", "l": ["PARTICIPENT", "OBSERVER", "PAS PRATIQUE"], "qc": true, "s": 3, "i": 7}, "stn": {"h": "Quatre postes de travail", "k": "Activité · 25 min", "t": "Quatre postes de travail Activité · 25 min DESCRIPTION PRÉPARATION APPLICATIONS DÉROULEMENT", "l": ["DESCRIPTION", "PRÉPARATION", "APPLICATIONS", "DÉROULEMENT"], "qc": false, "s": 4, "i": 8}, "lec": {"h": "Exposé interactif", "k": "Méthode 1", "t": "Exposé interactif Méthode 1 PLUS NOUVEAUX SUJETS", "l": ["PLUS", "NOUVEAUX SUJETS"], "qc": false, "s": 2, "i": 9}, "demo": {"h": "Démonstration et exécution", "k": "Méthode 2", "t": "Démonstration et exécution Méthode 2 MONTREZ FONT OBSERVEZ", "l": ["MONTREZ", "FONT", "OBSERVER"], "qc": false, "s": 3, "i": 10}, "icl": {"h": "Activité en classe", "k": "Méthode 3", "t": "Activité en classe Méthode 3 STATIONS DÉBATS", "l": ["STATIONS", "DÉBATS"], "qc": false, "s": 2, "i": 11}, "prac": {"h": "Activité pratique", "k": "Méthode 4", "t": "Activité pratique Méthode 4 FABRIQUER RÉALISER", "l": ["FABRIQUER", "RÉALISER"], "qc": false, "s": 2, "i": 12}, "game": {"h": "Jeu", "k": "Méthode 5", "t": "Jeu Méthode 5 INTÉRÊT APPUYER L’APPRENTISSAGE", "l": ["INTÉRÊT", "APPUYER L’APPRENTISSAGE"], "qc": false, "s": 2, "i": 13}, "trip": {"h": "Sortie éducative", "k": "Méthode 6", "t": "Sortie éducative Méthode 6 VRAIE VIE SORTIE", "l": ["VRAIE VIE", "SORTIE"], "qc": false, "s": 2, "i": 14}, "chk2": {"h": "", "k": "Vérification rapide", "t": " Vérification PRATIQUE SORTIE ÉDUCATIVE APPUYER L’APPRENTISSAGE", "l": ["PRATIQUE", "SORTIE ÉDUCATIVE", "APPUYER L’APPRENTISSAGE"], "qc": true, "s": 3, "i": 15}, "five": {"h": "Cinq choses à considérer", "k": "Choisir une méthode", "t": "Cinq choses à considérer Choisir une méthode MATIÈRE LIEU RESSOURCES TEMPS CADETS", "l": ["MATIÈRE", "LIEU", "RESSOURCES", "TEMPS", "CADETS"], "qc": false, "s": 5, "i": 16}, "topics": {"h": "Associer sujet et méthode", "k": "Activité · 20 min", "t": "Associer sujet et méthode Activité · 20 min 10 MINUTES SUJETS", "l": ["10 MINUTES", "SUJETS"], "qc": false, "s": 1, "i": 17}, "share": {"h": "Dites-nous pourquoi", "k": "Activité · partage", "t": "Dites-nous pourquoi Activité · partage SUJET MÉTHODE RAISON", "l": ["SUJET", "MÉTHODE", "RAISON"], "qc": false, "s": 3, "i": 18}, "chk3": {"h": "", "k": "Vérification rapide", "t": " Vérification INTRODUIRE REMUE-MÉNINGES NON", "l": ["INTRODUIRE", "REMUE-MÉNINGES", "NON"], "qc": true, "s": 3, "i": 19}, "end": {"h": "", "k": "", "t": "  THÉORIQUE SIX MÉTHODES AU CHOIX MATIÈRE, LIEU…", "l": ["CONNAISSANCES", "SIX MÉTHODES AU CHOIX.", "MATIÈRE, LIEU…"], "qc": false, "s": 0, "i": 20}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== a school cut open like a doll house: one bright room per method ===== */
+const RW=28,RH=20,WL=1.6,FLR=18.6;
+const GRID=[['know','kprep','skill','sprep','music'],['lec','demo','icl','prac','game'],['stn','five','topics','share','lobby']];
+const RC={know:'#cfe3f4',kprep:'#ffe9a8',skill:'#d6f0c8',sprep:'#f6d0c8',music:'#e6d6f4',lec:'#ffe9a8',demo:'#cfe3f4',icl:'#e6d6f4',prac:'#f6d0c8',game:'#d6f0c8',stn:'#d6f0c8',five:'#cfe3f4',topics:'#ffe9a8',share:'#f6d0c8',lobby:'#ece4d3'};
+function rxy(id){for(let r=0;r<3;r++){const c=GRID[r].indexOf(id);if(c>=0)return [WL+c*(RW+WL),WL+r*(RH+WL)]}return [158,44]}
+function fitR([x0,y0,x1,y1],pad=2){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.6);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+const fitRoom=id=>{const [x,y]=rxy(id);return fitR([x,y,x+RW,y+RH],2.4)};
+const BWID=5*(RW+WL)+WL,BHGT=3*(RH+WL)+WL;
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const tch=(x,m='talk',lk=[1,0])=>cad(x,FLR,.34,kc(m,lk,1));const cdt=(x,m='smile',k=2,lk=[-1,0],s=.28)=>cad(x,FLR,s,kc(m,lk,k));
+function desk(x){BX('#a8743f',x-2.4,FLR-4.2,4.8,.8,.25);L('#6a4a2a',.4,x-2,FLR-3.4,x-2,FLR);L('#6a4a2a',.4,x+2,FLR-3.4,x+2,FLR)}
+function wb(x,y,w,h){BX('#fff',x,y,w,h,.3);BX('#9aa4aa',x,y+h,w,.5,.2)}
+function books(x,y,w){BX('#8a6238',x,y,w,.6,.2);for(let i=0;i<w/1.2;i++)BX(['#d42a20','#1f6fb5','#2f8a3a','#ffcf24','#7a3fa0'][i%5],x+i*1.2+.1,y-3+(i%3)*.4,1,3-(i%3)*.4,.15)}
+function rope(x,y,k=0){g.strokeStyle='#c9a46a';g.lineWidth=.45;g.beginPath();g.moveTo(x-2,y);g.bezierCurveTo(x-1,y-2-k,x+1,y+2,x+2,y-.4);g.stroke()}
+const lab=(t,x,y,c='#1d3f7a',sz=.85)=>pill(t,x,y,c,'#fff',sz*1.15);
+const ROOM={
+ know(st){books(1,8,8);books(19,8,8);wb(8.6,2.2,11,6);if(st>=1){['QUI','QUOI','QUAND','OÙ','POURQUOI'].forEach((w,i)=>txt(w,11+((i%3)*3.2),4+floor(i/3)*2.6,.75,'#1d3f7a'))}tch(5);[14,19.6,25].forEach((x,i)=>{desk(x);cdt(x,i===1&&st>=2?'talk':'smile',i+2)});if(st>=2)txt('?',19.6,8.6,1.6,'#d42a20');if(st>=3)lab('QUESTIONS',22,1.6,'#2f8a3a')},
+ kprep(st){BX('#a8743f',8,FLR-6,14,1,.3);L('#6a4a2a',.5,9,FLR-5,9,FLR);L('#6a4a2a',.5,21,FLR-5,21,FLR);L('#5f6873',.4,20,FLR-6,19,FLR-10);O('#ffcf24',18.6,FLR-10.4,1.2,.25);tch(4.4,'smile');
+  if(st>=1)['LECTURE','DÉMO','JEU'].forEach((t,i)=>{g.save();g.translate(11+i*2.6,FLR-8);g.rotate(-.3+i*.3);RR(['#ffe36a','#cfe3f4','#ffc8d0'][i],-1.6,-2.2,3.2,4.4,.2,.2);g.restore()});if(st>=2){books(10,FLR-6.2,5);lab('RECHERCHER',14,3,'#1f6fb5')}if(st>=3){O('#fff',24,7,2.6,.3);txt('?',24,8,2,'#d42a20');lab('AIDES',24,12,'#7a3fa0')}},
+ skill(st){wb(7,2,14,6);['1','2','3'].forEach((n,i)=>{rope(10+i*4,5.6,i);txt(n,8.6+i*4,3.6,.8,'#d42a20')});tch(5,'talk');rope(8.6,FLR-6.4,1);
+  [16,21,26].forEach((x,i)=>{cdt(x,'smile',i+2);if(st>=2)rope(x+1.6,FLR-4.4,i)});if(st>=2)lab('S’EXERCER',21,1.6,'#2f8a3a');if(st>=3){L('rgba(212,42,32,.5)',.3,7,FLR-9,16,FLR-7);lab('OBSERVER',12,10.6,'#d42a20')}},
+ sprep(st){wb(3,2,12,6);if(st>=1)['1','2','3'].forEach((n,i)=>{BX('#fff',4+i*3.8,3,3,3,.2);txt(n,5.5+i*3.8,5.1,1,'#1d3f7a')});tch(8,st>=2?'talk':'smile');if(st>=2)lab('RÉPÉTER',8,10.4,'#1f6fb5');
+  [17,21.6,26].forEach((x,i)=>{cdt(x,'smile',i+2);if(st>=3)L('rgba(47,138,58,.5)',.25,x-1,FLR-7.6,10,FLR-6);if(st>=4)rope(x+1.6,FLR-4.4,i)});if(st>=3)lab('TOUS VOIENT',22,2.6,'#2f8a3a');if(st>=4)lab('S’EXERCER',22,5.6,'#d42a20')},
+ music(){for(let k=0;k<3;k++){O('#d42a20',6+k*7,FLR-2.6,2.4,.3);O('#ffcf24',6+k*7,FLR-2.6,1.2,.2)}BX('#14161c',20,FLR-8,7,8,.3);for(let k=0;k<6;k++)BX('#fff',20.4+k*1.1,FLR-3.2,1,3,.1);const q=(T*.6)%1;al(1-q,()=>txt('♪',14+q*4,8-q*4,1.6,'#7a3fa0'))},
+ lec(st){wb(2,2,10,6);for(let k=0;k<3;k++)L('#9cc8ea',.3,3,4+k*1.4,11,4+k*1.4);tch(6,'talk');[15,20,25].forEach((x,i)=>{desk(x);cdt(x,i===2&&st>=1?'talk':'smile',i+2)});if(st>=1){RR('#ffe36a',14.6,2,6,4,.2,.2);txt('ACTIVITÉ',17.6,4.4,.62,'#14161c')}if(st>=2){lab('NOUVEAU SUJET',23.8,2.6,'#1f6fb5',.72);lab('RÉVISION',24,5.4,'#2f8a3a',.72)}},
+ demo(st){tch(6,st===1?'talk':'smile',[1,0]);cdt(18,st>=2?'talk':'smile',3);BX('#a8743f',9,FLR-6,8,1,.3);L('#6a4a2a',.4,10,FLR-5,10,FLR);L('#6a4a2a',.4,16,FLR-5,16,FLR);rope(12.4,FLR-7,0);
+  if(st>=2)rope(21,FLR-4.6,1);const L3=['VOUS MONTREZ','ILS FONT','VOUS OBSERVEZ'];L3.forEach((t,i)=>{if(st>i)lab(t,6+i*8.6,2.4,['#1f6fb5','#2f8a3a','#d42a20'][i],.75)});cdt(25,'smile',4)},
+ icl(st){[7,20].forEach((x,j)=>{BX('#a8743f',x-4,FLR-4.6,8,.8,.25);BX('#fff',x-3,FLR-5.4,6,.8,.2);for(let k=0;k<3;k++)cdt(x-4+k*4,'smile',j*3+k,[k<1?1:-1,0],.24)});if(st>=1){for(let k=0;k<4;k++)RR(['#ffe36a','#ffc8d0','#c8f0c0','#cfe3f4'][k],2+k*2.6,2,2.2,2.2,.15,.15);lab('TRAVAIL DE GROUPE',6,6.4,'#7a3fa0',.72)}
+  if(st>=2){BX('#14161c',17,1.6,8,5,.3);BX('#9cc8ea',17.6,2.2,6.8,3.8,0);P('#fff',[[20,3],[22,4.1],[20,5.2]],0);lab('DÉBATS, VIDÉOS',21,8.2,'#d42a20',.65)}},
+ prac(st){BX('#a8743f',3,FLR-5,22,1,.3);L('#6a4a2a',.4,4,FLR-4,4,FLR);L('#6a4a2a',.4,24,FLR-4,24,FLR);[7,14,21].forEach((x,i)=>{cdt(x,'smile',i+1,[0,0],.26)});for(let k=0;k<3;k++){const q=st>=1?1:0;al(q,()=>{P('#fff',[[6+k*7,FLR-6.6],[10+k*7,FLR-6],[6+k*7,FLR-5.4]],.2)})}
+  if(st>=1)lab('UN PRODUIT',9,2.4,'#d42a20',.75);if(st>=2){lab('UN PROCESSUS',20,2.4,'#1f6fb5',.75);L('#1f6fb5',.3,15,5,25,5);P('#1f6fb5',[[25,4.4],[26,5],[25,5.6]],0)}},
+ game(st){BX('#e2a83a',0,FLR-1,RW,1,0);g.strokeStyle='#fff';g.lineWidth=.3;g.beginPath();g.arc(14,FLR-.5,4,PI,TAU);g.stroke();BX('#1d3f7a',9,2,10,5,.3);txt('7 : 5',14,5.2,1.3,'#ffcf24');
+  for(let k=0;k<4;k++){const x=4+k*6.6+(k>1?1:0);cdt(x,k%2?'grin':'smile',k+1,[k<2?1:-1,0],.26);O(k<2?'#d42a20':'#1f6fb5',x,FLR-9.6,.6,.15)}if(st>=1)lab('VARIÉTÉ',5,4,'#2f8a3a',.72);if(st>=2)lab('APPUIE L’APPRENTISSAGE',22,8.6,'#d42a20',.65)},
+ stn(st){const L4=['DESCRIPTION','PRÉPARATION','APPLICATIONS','DÉROULEMENT'];L4.forEach((t,i)=>{const x=4+i*6.6,on=st>i||st===0;al(on?1:.3,()=>{BX('#a8743f',x-2.6,FLR-4.4,5.2,.8,.25);cdt(x,'smile',i+1,[0,0],.22);lab(t,x,3+(i%2)*2.6,['#d42a20','#1f6fb5','#2f8a3a','#7a3fa0'][i],.6)})})},
+ five(st){wb(2,2,24,11);const I=[['MATIÈRE',(x,y)=>books(x-2,y+1.4,4)],['LIEU',(x,y)=>{BX('#8a6238',x-1,y-1.6,2,3.2,.2)}],['RESSOURCES',(x,y)=>{BX('#c89a5a',x-1.6,y-1,3.2,2.4,.2)}],['TEMPS',(x,y)=>{O('#fff',x,y,1.5,.25);L(DARK,.2,x,y,x,y-1);L(DARK,.2,x,y,x+.8,y)}],['CADETS',(x,y)=>{O(CSK[1],x-.8,y,.7,.15);O(CSK[3],x+.8,y,.7,.15)}]];
+  I.forEach(([t,f],i)=>{if(st>i){const x=5+i*4.6;f(x,6);txt(t,x,10.6,.55,'#14161c')}});tch(23,'talk',[-1,0])},
+ topics(st){[6,13,20].forEach((x,i)=>{desk(x);cdt(x,'smile',i+1,[0,.5]);BX('#fff',x-1.2,FLR-5,2.4,.8,.15)});O('#fff',25,5,2.6,.3);const a=-PI/2+(T*.4)%TAU;L('#d42a20',.3,25,5,25+cos(a)*2,5+sin(a)*2);txt('10 MIN',25,9.6,.7,'#14161c');if(st>=1){BX('#fff',3,1.6,9,7,.25);for(let k=0;k<4;k++)L('#9cc8ea',.2,4,3+k*1.4,11,3+k*1.4)}},
+ share(st){BX('#8a6238',2,FLR-2,14,2,.3);BX('#a8743f',6,FLR-6.6,3,4.6,.25);cad(9.6,FLR-2,.32,kc(st>=1?'talk':'smile',[1,0],0));[19,23,27].forEach((x,i)=>cdt(x,'smile',i+2,[-1,0],.26));['MON SUJET','MA MÉTHODE','MA RAISON'].forEach((t,i)=>{if(st>i)lab(t,19+(i%2)*4,2.4+i*2.6,['#1f6fb5','#2f8a3a','#d42a20'][i],.7)})},
+ lobby(){BX('#8a6238',10,2,8,FLR-2,.35);BX('#6a4a2a',11,3,6,FLR-3,.25);O('#ffcf24',16,10,.4,.15);BX('#1d3f7a',3,5,5,4,.3);maple(5.5,7,.15);BX('#2f8a3a',21,FLR-4,4,4,.3);O('#3f8a3a',23,FLR-6,2.4,.25)}
+};
+const ORDERS=['title','why','types','know','kprep','skill','sprep','chk1','stn','lec','demo','icl','prac','game','trip','chk2','five','topics','share','chk3','end'];
+const NST={know:3,kprep:3,skill:3,sprep:4,lec:2,demo:3,icl:2,prac:2,game:2,trip:2,stn:4,five:5,topics:1,share:3};
+let CURID='title';
+function stOf(id){const a=ORDERS.indexOf(CURID),b=ORDERS.indexOf(id);if(b<0)return 9;if(a>b||['chk3','end'].includes(CURID))return NST[id]||9;if(a<b)return -1;return W.ST}
+function lit(id){if(['title','why','end'].includes(CURID)||id==='music'||id==='lobby')return 1;const s=stOf(id);return s<0?0:1}
+function bus(x,y){RR('#ffcf24',x,y-6,14,5.2,.8,.4);for(let k=0;k<4;k++)BX('#bfe0f2',x+1.2+k*3,y-5,2.2,1.8,.25);O(DARK,x+3,y-.6,1.1,.3);O(DARK,x+11,y-.6,1.1,.3);txt('CADETS',x+7,y-2,.9,'#14161c')}
+function plane(x,y){P('#fff',[[x-8,y],[x+8,y-.6],[x+9,y+.6],[x-8,y+1.2]],.3);P('#1f6fb5',[[x-1,y],[x+3,y],[x-3,y+5],[x-4.6,y+5]],.3);P('#1f6fb5',[[x-7,y],[x-5,y],[x-7.6,y-3.4]],.3)}
+function school(){BX(lg(0,-60,0,70,'#7fc4f0','#cfeaf9'),-80,-80,330,150,0);for(let k=0;k<5;k++){const x=((k*47+T*1.4)%300)-60;O('#fff',x,-16+k*2,2.6,0);O('#fff',x+3,-17+k*2,2.2,0)}
+ BX('#8cc46a',-80,BHGT,330,60,0);BX('#5f6873',150,BHGT-.2,100,4,0);
+ P('#b0443a',[[-3,0],[BWID+3,0],[BWID/2,-16]],.5);O('#fff',BWID/2,-7,3.2,.4);L(DARK,.3,BWID/2,-7,BWID/2,-9.2);L(DARK,.3,BWID/2,-7,BWID/2+1.6,-7);L('#5f6873',.5,BWID/2+16,-8,BWID/2+16,-20);P('#d42a20',[[BWID/2+16,-20],[BWID/2+22,-19],[BWID/2+16,-17.6]],.2);maple(BWID/2+18.6,-18.8,.12,'#fff');
+ BX('#e9dcc0',0,0,BWID,BHGT,.5);
+ GRID.forEach((row,r)=>row.forEach(id=>{const [x,y]=rxy(id),st=stOf(id);g.save();g.beginPath();g.rect(x,y,RW,RH);g.clip();BX(RC[id],x,y,RW,RH,0);BX('#c9945e',x,y+FLR,RW,RH-FLR,0);g.translate(x,y);ROOM[id](st<0?0:min(st,9));g.restore();
+  if(!lit(id)){BX('rgba(20,26,48,.55)',x,y,RW,RH,0)}else if(id===CURID){const gr=g.createRadialGradient(x+RW/2,y,1,x+RW/2,y,RW*.7);gr.addColorStop(0,'rgba(255,236,160,.35)');gr.addColorStop(1,'rgba(255,236,160,0)');g.fillStyle=gr;g.fillRect(x,y,RW,RH);O('#ffcf24',x+RW/2,y+.8,.8,.2)}
+  g.strokeStyle=DARK;g.lineWidth=.45;g.strokeRect(x,y,RW,RH)}));
+ /* field trip outside */const tx=158,ty=BHGT,tst=stOf('trip');BX('#9aa4aa',tx-4,ty-14,40,14,0);BX('#5f6873',tx-4,ty-1,40,1,0);plane(tx+24,ty-9+sin(T)*.3);bus(tx+(tst>=1?mix(-14,0,sm(clamp(W.E/2))):-14),ty);L('#5f6873',.5,tx+33,ty,tx+33,ty-12);BX('#fff',tx+28,ty-15,10,4,.3);txt('AÉROPORT',tx+33,ty-12.6,.9,'#1d3f7a');
+ if(tst>=1&&CURID==='trip')lab('LE VOIR DANS LA VRAIE VIE',tx+14,ty-22,'#1f6fb5',.9);if(tst>=2&&CURID==='trip'){BX('#fff',tx-2,ty-30,12,7,.3);L('#d42a20',.3,tx,ty-25,tx+4,ty-27,tx+8,ty-25);P('#d42a20',[[tx+8,ty-29],[tx+10,ty-28.4],[tx+8,ty-27.6]],.15);lab('PLANIFIER LE BUT',tx+20,ty-27,'#d42a20',.85)}}
+const VIEWS={x:()=>{school();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;school()}};if(ROOM[id])FIT[id]=fitRoom(id)});
+FIT.trip=fitR([152,BHGT-34,196,BHGT+2]);FIT.title=fitR([-4,-20,BWID+4,BHGT+3]);FIT.why=fitR([-4,-20,BWID+40,BHGT+3]);FIT.end=FIT.title;
+FIT.types=fitR([0,0,BWID/2+16,RH+WL*2]);FIT.chk1=fitR([0,0,4*(RW+WL)+WL,RH+WL*2]);FIT.chk2=fitR([0,RH+WL,BWID,2*(RH+WL)+WL]);FIT.chk3=fitR([0,2*(RH+WL),4*(RW+WL)+WL,BHGT]);
+const MOOD={};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
