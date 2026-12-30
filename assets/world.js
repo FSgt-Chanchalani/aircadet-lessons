@@ -20,7 +20,23 @@ const css=(a,o)=>o===undefined?`rgb(${a[0]|0},${a[1]|0},${a[2]|0})`:`rgba(${a[0]
 const mixc=(a,b,p)=>[mix(a[0],b[0],p),mix(a[1],b[1],p),mix(a[2],b[2],p)];
 Object.assign(W,{rgb,css,mixc});
 let w,h,dpr,base,wide;
-function resize(){dpr=min(devicePixelRatio||1,2);if(innerWidth*innerHeight*dpr*dpr>6e6)dpr=Math.sqrt(6e6/(innerWidth*innerHeight));w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;W.wide=wide;base=wide?min(w*.62/100,h*.84/80):min(w*.98/100,h*.42/80)}
+function resize(){dpr=min(devicePixelRatio||1,2);if(innerWidth*innerHeight*dpr*dpr>6e6)dpr=Math.sqrt(6e6/(innerWidth*innerHeight));w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05;W.wide=wide;base=wide?min(w*.62/100,h*.84/80):min(w*.98/88,h*.5/95);
+ /* phone: the picture fills the top, the words start right under it */
+ PB=wide?0:min(h*.62,h*.055+95*base);document.documentElement.style.setProperty('--sceneb',PB+'px');fitText()}
+/* phone: shrink the words of a slide until they fit the space under the picture */
+let PB=0;
+function fitText(){if(wide)return;const sl=document.querySelector('section.slide.on .col');document.querySelectorAll('section.slide .col').forEach(c=>{if(c!==sl)c.style.removeProperty('--pf')});if(!sl)return;const need=()=>{let m=0;for(const e of sl.children){if(e.offsetParent!==sl)continue;m=Math.max(m,e.offsetTop+e.offsetHeight)}return m};let f=1;sl.style.setProperty('--pf',f);for(let k=0;k<12&&need()>sl.clientHeight+2&&f>.62;k++){f-=.04;sl.style.setProperty('--pf',f.toFixed(2))}}
+W.fitText=fitText;
+{const st=document.createElement('style');st.textContent=`@media (max-aspect-ratio:105/100){
+ section.slide .col{top:calc(var(--sceneb) + 1.5vh)!important;bottom:calc(5.5vh + 14px)!important;height:auto!important;max-height:none!important;left:5vw!important;right:5vw!important;width:auto!important;overflow:hidden!important;justify-content:flex-start!important}
+ section.slide .col h1{font-size:calc(var(--pf,1)*clamp(30px,8.6vw,46px))!important}
+ section.slide .col h2{font-size:calc(var(--pf,1)*clamp(27px,7.8vw,42px))!important}
+ section.slide .col p,section.slide .col li{font-size:calc(var(--pf,1)*clamp(17px,5vw,25px))!important}
+ section.slide .col p.k{font-size:calc(var(--pf,1)*clamp(13px,3.6vw,17px))!important}
+ section.slide .col .qc .q{font-size:calc(var(--pf,1)*clamp(19px,5.4vw,26px))!important}
+ section.slide .col .qc .ans{font-size:calc(var(--pf,1)*clamp(16px,4.6vw,22px))!important}
+ section.slide .col p.s{font-size:calc(var(--pf,1)*clamp(13px,3.6vw,17px))!important}
+}`;document.head.appendChild(st)}
 addEventListener('resize',resize);resize();
 
 /* drawing kit, in scene units; SA is the scene's alpha */
@@ -46,7 +62,7 @@ W.person=(x,y,s,o={})=>{const c=o.c||'#2b4f86',k=s/10,ph=o.walk;g.save();g.trans
  const ar=o.arm||0;W.line(c,k*1.2,k*.8,-k*7.6,k*.8+cos(-PI/2*ar+PI*.42)*k*3.6,-k*7.6+sin(-PI/2*ar+PI*.42)*k*3.6);
  W.dot(o.skin||'#e7b893',0,-k*9.6,k*1.45);if(o.hat!==0){W.box(o.hc||'#1c2c4a',-k*1.6,-k*11.2,k*3.2,k*.9)}g.lineCap='butt';g.restore()};
 
-let O={},ids=[],N=0,L=[],MV=[],moods={},cam=null,from=null,t0=0,cur=-1,step=0,stepT=0,ent=[],dirn=1,last=0;const DUR=RM?1:2100;
+let fitAt=-2,O={},ids=[],N=0,L=[],MV=[],moods={},cam=null,from=null,t0=0,cur=-1,step=0,stepT=0,ent=[],dirn=1,last=0;const DUR=RM?1:2100;
 const GY=28,GAP=240;W.GY=GY;W.GAP=GAP;
 const land=x=>{const d=abs(((x+GAP/2)%GAP+GAP)%GAP-GAP/2),m=smooth(56,100,d);return GY-m*(3+3.5*sin(x*.047)+2.5*sin(x*.019+1))};W.land=land;
 const decoPos=[];
@@ -64,13 +80,14 @@ function frame(ms){const t=ms/1000;T_(t);requestAnimationFrame(frame)}
 function T_(t){const dt=min(.05,max(0,t-last));last=t;W.T=t;
  const D=window.Deck;if(D&&D.i!==cur&&D.i>=0){const nw=D.i;if(cur<0||RM){cam=tgt(nw)}else{from={...cam};t0=t;dirn=nw>cur?1:-1}cur=nw;ent[cur]=t;stepT=t;step=D.step}
  if(D&&D.step!==step){step=D.step;stepT=t}
+ if(!wide&&cur!==fitAt){fitAt=cur;setTimeout(fitText,30);setTimeout(fitText,700)}
  if(cur<0)return;
  const tg=tgt(cur);let tp=1;
  if(from){const p=tp=clamp((t-t0)*1000/DUR),e=ease(p),d=Math.hypot(tg.x-from.x,tg.y-from.y),l0=Math.log(from.z),l1=Math.log(tg.z),lf=Math.log(clamp(150/(d+1),.06,.5)),lo=min(l0,l1);let lz=mix(l0,l1,e);if(lf<lo)lz+=(lf-lo)*sin(PI*e);cam={x:mix(from.x,tg.x,e),y:mix(from.y,tg.y,e),z:Math.exp(lz)};if(p>=1)from=null}else cam=tg;
  const c2=RM||from?cam:{...cam,x:cam.x+sin(t*.23)*.6,y:cam.y+cos(t*.19)*.4};
  const mt=moods[L[cur].m],k=1-Math.exp(-dt*(RM?30:2.4));for(let i=0;i<MV.length;i++)MV[i]+=(mt.v[i]-MV[i])*k;
  document.body.classList.toggle('dk',!!mt.dk);
- const zs=c2.z*base,ox=wide?w*.66:w/2,oy=wide?h*.76-28*zs:h*.4-28*zs;ZS=zs;W.ZS=zs;
+ const zs=c2.z*base,ox=wide?w*.66:w/2-12*zs,oy=wide?h*.76-28*zs:h*.055+44*zs;ZS=zs;W.ZS=zs;
  const X=v=>ox+(v-c2.x)*zs,Y=v=>oy+(v-c2.y)*zs;
  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;SA=1;
  const hz=Y(GY);{const q=g.createLinearGradient(0,0,0,clamp(hz,h*.5,h*1.2));q.addColorStop(0,css(mc(0)));q.addColorStop(.55,css(mc(1)));q.addColorStop(1,css(mc(2)));g.fillStyle=q;g.fillRect(0,0,w,h)}
@@ -85,7 +102,7 @@ function T_(t){const dt=min(.05,max(0,t-last));last=t;W.T=t;
   g.save();g.translate(sx,sy);g.scale(zs,zs);g.globalAlpha=SA;try{s.d()}catch(e){console.error(e)}g.restore();g.globalAlpha=1;g.setLineDash([]);g.lineCap='butt'}
  SA=1;g.globalAlpha=1;
  /* the words sit on a soft wash of the sky's own colour */
- const m=mc(1);if(wide){g.fillStyle=W.lg(0,0,w*.47,0,css(m,.86),css(m,.72),css(m,0));g.fillRect(0,0,w*.47,h)}else{const b=h*.52;g.fillStyle=W.lg(0,b-h*.05,0,b+h*.04,css(m,0),css(m,.97));g.fillRect(0,b-h*.05,w,h*.09+1);g.fillStyle=css(m,.97);g.fillRect(0,b+h*.04,w,h)}
+ const m=mc(1);if(wide){g.fillStyle=W.lg(0,0,w*.47,0,css(m,.86),css(m,.72),css(m,0));g.fillRect(0,0,w*.47,h)}else{const b=PB;g.fillStyle=W.lg(0,b-h*.05,0,b+h*.04,css(m,0),css(m,.97));g.fillRect(0,b-h*.05,w,h*.09+1);g.fillStyle=css(m,.97);g.fillRect(0,b+h*.04,w,h)}
  /* the lesson's traveller leads the way between stops */
  if(from&&!RM&&O.traveller){const p=tp,e=p*p*(3-2*p),s=min(w,h)*.16,x=dirn>0?mix(-s,w+s,e):mix(w+s,-s,e),y=h*(.5-.14*sin(PI*p));g.save();g.globalAlpha=min(1,sin(PI*p)*2);ZS=1;O.traveller(x,y,s,dirn,p);g.restore();g.globalAlpha=1}
 }

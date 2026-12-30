@@ -23,6 +23,10 @@ Lessons share `assets/fonts.css`, `assets/deck.js` (navigation) and `assets/team
 
 ---
 
+## Phones
+
+On a phone held upright, `assets/world.js` puts the picture at the top (centred on the part of the scene that shows on a big screen) and the words right under it, larger, and shrinks the words of a slide only if they do not fit. `assets/teamgame.js` keeps the game's question card clear of the corner buttons. Lessons do not need their own phone layout for this; check with `tools/contact_sheet.py <ID> phone`.
+
 ## English and French
 
 Every lesson is released in English and French together (see AUTOMATION.md, "French version"). Keep drawn labels as plain strings in the code so they can be translated; do not use a label's English text as a test in code (test the index instead). Leave room: French text is often 20% longer.
