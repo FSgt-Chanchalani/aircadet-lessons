@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M436.02 Décrire les masses d'air et les fronts</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M436.02, décrire les masses d’air et les fronts. La classe de l’escadron : les masses d’air, les fronts froids et chauds et leurs symboles dessinés au tableau blanc, puis cinq postes d’apprentissage.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a forecaster flying the route with senior cadets.
+   IDEA: a flight across the weather: the camera travels along one long cross-section from a dry continental air mass over the sea and hills, through a cold front, the warm sector and a warm front with its C-CANS clouds, to an occlusion and an upper front; the forecaster map comes out for air masses and symbols.
+   PICTURE: inked land, sea and hills, cold air tinted blue and warm air orange, front lines in blue, red and purple, cumulonimbus, nimbostratus and cirrus, a small aircraft flying the route.
+   COLOUR and TYPE: sky blue, cold blue, warm orange-red, occluded purple. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the cross-section right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M436.02 · 90 min</p><h1 class="lt">Décrire les masses d'air et les fronts</h1><p class="big">Là où le chaud rencontre le <b>froid</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Décrire les masses d’air et les fronts.</p><p>À la fin de cette leçon, vous devrez être capable de décrire les masses d’air et les fronts.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Un temps qui change</h2><p class="big">Les fronts amènent du <b>changement</b></p></div><aside class="say" hidden><p>Connaître les masses d’air et les fronts vous aide à comprendre les changements des conditions météorologiques, donne des connaissances pour les tâches d’instruction et fait partie des notions de base de la future formation en aviation.</p></aside></section>
+<section class="slide" data-id="three" data-steps="3"><div class="col"><p class="k">Masses d’air · 10 min</p><h2>Le temps dans une masse d’air</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Humidité</b></li>
+<li class="big" data-s="2"><b>Refroidissement</b></li>
+<li class="big" data-s="3"><b>Stabilité</b></li></ul></div><aside class="say" hidden><p>Trois principaux facteurs déterminent le temps dans une masse d’air : sa teneur en humidité,</p><p>le processus de refroidissement,</p><p>et la stabilité de l’air.</p></aside></section>
+<section class="slide" data-id="moist" data-steps="2"><div class="col"><p class="k">Masses d’air</p><h2>Humidité</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Continentale</strong>Sèche, peu de nuages</li>
+<li class="big" data-s="2"><strong>Maritime</strong>Nuages, pluie, brouillard</li></ul></div><aside class="say" hidden><p>Teneur en humidité :</p><p>Les masses d’air continentales sont très sèches et peu de nuages se forment.</p><p>La forte teneur en humidité de l’air maritime peut causer des nuages, des précipitations et du brouillard.</p></aside></section>
+<section class="slide" data-id="cool" data-steps="3"><div class="col"><p class="k">Masses d’air</p><h2>Refroidir jusqu’au point de rosée</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Rayonnement</b> : le sol se refroidit</li>
+<li class="big" data-s="2"><b>Advection</b> : au-dessus d’un sol plus froid</li>
+<li class="big" data-s="3"><b>Soulèvement</b> : l’air monte et se dilate</li></ul></div><aside class="say" hidden><p>Même l’air humide ne forme des nuages que s’il est refroidi jusqu’à son point de rosée. Les processus de refroidissement sont : le contact avec une surface qui se refroidit par rayonnement;</p><p>l’advection au-dessus d’une surface plus froide;</p><p>et la dilatation causée par le soulèvement. Les nuages d’une masse d’air ne sont pas uniformes : ils peuvent se former là où l’air est soulevé le long d’une pente (soulèvement orographique) même si le reste de la masse d’air est dégagé.</p></aside></section>
+<section class="slide" data-id="stab" data-steps="2"><div class="col"><p class="k">Masses d’air</p><h2>Stabilité</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Stable</strong>Stratus, mauvaise visibilité</li>
+<li class="big" data-s="2"><strong>Instable</strong>Cumulus, bonne visibilité</li></ul></div><aside class="say" hidden><p>La stabilité de l’air :</p><p>Dans l’air stable, les stratus et la mauvaise visibilité sont courants.</p><p>Dans l’air instable, les cumulus et la bonne visibilité sont courants.</p></aside></section>
+<section class="slide" data-id="cw" data-steps="2"><div class="col"><p class="k">Masses d’air</p><h2>Froide ou chaude</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Masse d’air froide</strong>Instable, turbulente, averses</li>
+<li class="big" data-s="2"><strong>Masse d’air chaude</strong>Stable, calme, bruine</li></ul></div><aside class="say" hidden><p>Les masses d’air froides et chaudes ont des caractéristiques typiques.</p><p>Masses d’air froides (arctiques et polaires) : instabilité, turbulence, bonne visibilité, nuages cumuliformes, et averses, grêle et orages.</p><p>Masses d’air chaudes (tropicales) : stabilité, air calme, mauvaise visibilité, nuages stratiformes et brouillard, et bruine.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Trois facteurs?</span><div class="ans" data-s="1"><span>Humidité, refroidissement, <b>stabilité</b></span></div></li>
+<li><span class="q">Processus de refroidissement?</span><div class="ans" data-s="2"><span>Rayonnement, advection, <b>soulèvement</b></span></div></li>
+<li><span class="q">Une masse d’air chaude?</span><div class="ans" data-s="3"><span>Stable, calme, mauvaise visibilité, <b>bruine</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quels sont les trois principaux facteurs qui déterminent le temps dans une masse d’air? La teneur en humidité, le processus de refroidissement et la stabilité de l’air.</p><p>Q2. Quels processus de refroidissement contribuent à la condensation et aux nuages? Le contact avec une surface qui se refroidit par rayonnement, l’advection au-dessus d’une surface plus froide, et la dilatation causée par le soulèvement.</p><p>Q3. Quelles sont les caractéristiques d’une masse d’air chaude? La stabilité, l’air calme, la mauvaise visibilité, les nuages stratiformes et le brouillard, et la bruine.</p></aside></section>
+<section class="slide" data-id="demo" data-steps="4"><div class="col"><p class="k">Fronts · 15 min</p><h2>Démonstration</h2><p class="big">De l’<b>eau</b> chaude et froide</p></div><aside class="say" hidden><p>Faites la démonstration (annexe A). Laissez les cadets s’approcher et prédire ce qui arrivera quand la séparation sera enlevée. Remplissez les pots d’eau chaude colorée en rouge et d’eau froide colorée en bleu.</p><p>Fermez le pot d’eau chaude avec une fiche.</p><p>Placez-le sur le pot d’eau froide et demandez à un assistant de retirer la fiche (au-dessus d’un évier).</p><p>En gardant une main sur chaque pot, couchez-les lentement sur le côté et observez : l’eau bleue (plus froide, plus dense) glisse sous l’eau plus chaude, comme le fait l’air. Le bleu représente une masse d’air froide, le rouge une masse d’air chaude; là où elles se rencontrent et se mélangent, c’est un front.</p></aside></section>
+<section class="slide" data-id="front"><div class="col"><p class="k">Fronts</p><h2>Un front</h2><p class="big">La <b>zone de transition</b> entre des masses d’air</p></div><aside class="say" hidden><p>Un front est la zone de transition entre deux masses d’air. L’interaction des masses d’air le long de leurs zones frontales est responsable des changements de temps.</p></aside></section>
+<section class="slide" data-id="mass" data-steps="4"><div class="col"><p class="k">Fronts</p><h2>Masses d’air</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Arctique</b> : froide, sèche</li>
+<li class="big" data-s="2"><b>Continentale</b> : sèche</li>
+<li class="big" data-s="3"><b>Maritime</b> : humide</li>
+<li class="big" data-s="4"><b>Pacifique</b> : chaude, humide</li></ul></div><aside class="say" hidden><p>Montrez l’annexe C. Une masse d’air est une grande partie de la troposphère dont la température et l’humidité sont uniformes à l’horizontale. Elle peut faire des milliers de kilomètres de largeur et prend les propriétés de la surface au-dessus de laquelle elle s’est formée. L’air qui se forme au-dessus de la glace et de la neige de l’Arctique est sec et froid.</p><p>L’air au-dessus d’une grande étendue de terre est sec : l’air continental.</p><p>L’air au-dessus d’une grande étendue d’eau est humide : l’air maritime.</p><p>L’air qui se forme au-dessus du Pacifique Sud est chaud et humide.</p></aside></section>
+<section class="slide" data-id="cold"><div class="col"><p class="k">Fronts</p><h2>Front froid</h2><p class="big">L’air froid <b>glisse sous</b> l’air chaud</p></div><aside class="say" hidden><p>Montrez l’annexe B. La masse d’air froide est plus dense; elle descend donc et glisse sous l’air chaud, qui monte au-dessus de l’air froid. Un front froid est abrupt, et l’ascension rapide de l’air chaud donne une bande étroite de nuages cumuliformes qui deviennent souvent des orages.</p></aside></section>
+<section class="slide" data-id="warm" data-steps="5"><div class="col"><p class="k">Fronts</p><h2>Front chaud</h2><ul class="ls" data-steps="5">
+<li class="big" data-s="1"><b>Ci</b>rrus</li>
+<li class="big" data-s="2"><b>C</b>irrostratus</li>
+<li class="big" data-s="3"><b>A</b>ltostratus</li>
+<li class="big" data-s="4"><b>N</b>imbostratus</li>
+<li class="big" data-s="5"><b>S</b>tratus</li></ul></div><aside class="say" hidden><p>Un front chaud : l’air chaud plus léger monte au-dessus de l’air froid qui recule selon une longue pente douce; ses nuages peuvent donc s’étendre 500 milles marins ou plus en avant. Si l’air chaud est humide et stable, les nuages arrivent dans un ordre : cirrus,</p><p>cirrostratus,</p><p>altostratus,</p><p>nimbostratus,</p><p>et stratus. Retenez-les avec C-CANS.</p></aside></section>
+<section class="slide" data-id="sym" data-steps="4"><div class="col"><p class="k">Fronts</p><h2>Symboles des fronts</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Froid</b> : triangles bleus</li>
+<li class="big" data-s="2"><b>Chaud</b> : demi-cercles rouges</li>
+<li class="big" data-s="3"><b>Quasi stationnaire</b> : les deux, en alternance</li>
+<li class="big" data-s="4"><b>Occlus</b> : violet, les deux</li></ul></div><aside class="say" hidden><p>Distribuez les symboles de carte météo (annexe D); les cadets identifient chaque symbole pendant que vous le présentez. Un front froid : des triangles bleus qui pointent dans le sens de son déplacement.</p><p>Un front chaud : des demi-cercles rouges.</p><p>Un front quasi stationnaire : des triangles bleus et des demi-cercles rouges en alternance, de chaque côté.</p><p>Un front occlus : des triangles et des demi-cercles violets du même côté.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Un front, c’est?</span><div class="ans" data-s="1"><span>La <b>zone de transition</b> entre des masses d’air</span></div></li>
+<li><span class="q">Il cause?</span><div class="ans" data-s="2"><span>Des <b>changements</b> de temps</span></div></li>
+<li><span class="q">Le froid rencontre le chaud?</span><div class="ans" data-s="3"><span>Le froid <b>glisse dessous</b>, le chaud monte</span></div></li></ol></div><aside class="say" hidden><p>Q1. Définissez un front. La zone de transition entre deux masses d’air.</p><p>Q2. Que cause l’interaction des masses d’air le long de leurs zones frontales? Des changements de temps.</p><p>Q3. Qu’arrive-t-il quand une masse d’air froide et une masse d’air chaude se rencontrent? L’air froid est plus dense et descend, en glissant sous l’air chaud; l’air chaud monte au-dessus de l’air froid.</p></aside></section>
+<section class="slide" data-id="stations"><div class="col"><p class="k">Activité · 55 min</p><h2>Cinq postes d’apprentissage</h2><p class="big">Neuf minutes à chaque <b>poste</b></p></div><aside class="say" hidden><p>Installez cinq postes d’apprentissage (annexes E à I) : front froid, front chaud, front quasi stationnaire, fronts occlus et fronts en altitude. Donnez à chaque cadet les cinq feuilles de travail (annexe J), un stylo ou un crayon, et des crayons de couleur ou des marqueurs.</p><p>Des groupes de deux ou trois commencent à un poste et remplissent la feuille de travail de ce poste; quand un poste a plus d’un schéma, ils peuvent choisir lequel dessiner. Après neuf minutes, faites une rotation jusqu’à ce que chaque groupe ait fait les cinq. Puis revoyez les feuilles de travail en classe. La participation confirme le point d’enseignement.</p></aside></section>
+<section class="slide" data-id="occl"><div class="col"><p class="k">Postes</p><h2>Front occlus</h2><p class="big">Le coin d’air chaud en altitude : le <b>trowal</b></p></div><aside class="say" hidden><p>Poste H : le front froid rattrape le front chaud et soulève l’air chaud du sol, ce qui forme un front occlus. De l’air frais qui avance sur de l’air froid, c’est une occlusion chaude; de l’air froid qui avance sur de l’air frais, c’est une occlusion froide. Dans les deux cas, trois masses d’air sont présentes, et le coin d’air chaud au-dessus de l’air plus froid est le trowal. Les deux amènent des nuages bas et une pluie continue, un peu comme un front chaud.</p></aside></section>
+<section class="slide" data-id="upper"><div class="col"><p class="k">Postes</p><h2>Fronts en altitude</h2><p class="big">Des fronts qui <b>passent au-dessus</b> de l’air froid</p></div><aside class="say" hidden><p>Poste I : un front en altitude passe au-dessus d’une mince couche d’air froid qui repose sur le sol; le changement de masse d’air peut donc ne pas se faire sentir à la surface. En hiver, la pluie de l’air plus chaud tombe à travers la couche froide de surface, ce qui cause de la pluie verglaçante et du givrage.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="bubbles" data-pal="#122436,#f7a29a,#9cc0f5" data-qs="banner"><ul class="fin-sum"><li>Une masse d’air : <b>humidité</b>, <b>refroidissement</b> et <b>stabilité</b>.</li><li>Un <b>front</b> est là où deux masses d’air se rencontrent.</li><li>Les fronts froids glissent dessous; les fronts chauds sont en pente douce : <b>C-CANS</b>.</li></ul><p class="fin-close">Il y a deux types de base de temps : celui des masses d’air et celui des fronts. Les connaître est essentiel pour prévoir les changements de temps.</p><p class="fin-note">Fin de la leçon : les caractéristiques d’une masse d’air froide, C-CANS et le trowal.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M436.02: a flight across the weather ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: one long cross-section of sky over the land: airfield, fields, a mountain range, a lake, a town ---- */
+const exp=Math.exp,DARK='#2a2f36',GRASS='#8fbf6a',GRASS2='#6fa257',ROCK='#8a8f86',SNOW='#f4f6f8',WATER='#4a9ad0',CLOUD='#ffffff',CSHADE='#c9d3de',WARM='#ff8a3a',COOL='#3a8ad8',HAZE='rgba(230,225,210,.55)';
+const AY=a=>38-a*1.2;/* altitude in thousands of feet to scene y */
+function ground(x){/* terrain height (y of the surface) along the section */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(102,22,30)+m(88,10,10)+m(116,9,12);return y}
+function sky(mood,o={}){const dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,dusk?'#2a2a52':'#3f8fd6',dusk?'#f6a35e':'#cfeafa'),-120,-130,460,172,0);
+ /* the sun */if(!dusk){al(.25,()=>O('#fff6c8',o.sun||-8,-30,9,0));O('#fff3b0',o.sun||-8,-30,4,0)}
+ /* far hills and distant clouds on the horizon */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,33.5-2.2*sin(x*.07)-1.6*sin(x*.023+1));g.lineTo(340,40);g.closePath();g.fillStyle=dusk?'#6a5a7a':'#a9cfc0';g.fill();
+ for(let k=0;k<16;k++){const x=-60+k*26+R(k)*10+((W.T*.3)%26);al(dusk?.35:.6,()=>{O('#fff',x,31.4,1.6,0);O('#fff',x+1.8,30.8,2,0);O('#fff',x+3.6,31.6,1.4,0);BX('#fff',x-1,31.4,6,1.2,0)})}
+ for(let k=0;k<5;k++){const bx=((W.T*2.2+k*9+R(k)*30)%120)-20,by=-4+k*2.6+sin(W.T*2+k)*.5,f=sin(W.T*9+k)*.8;L(K,.3,bx-1.2,by-f,bx,by,bx+1.2,by-f)}
+ /* land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.5)g.lineTo(x,ground(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,10,0,44,dusk?'#5a6a48':'#7fae5e',dusk?'#3f4a34':GRASS2);g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ /* snow on the peak and rock */P(SNOW,[[96,ground(96)],[102,ground(102)],[108,ground(108)],[104,ground(104)+3],[100,ground(100)+3.4]],.3);
+ /* the airfield */BX('#8d939a',2,39.4,40,1.2,.3);for(let k=0;k<6;k++)BX('#fff',5+k*6,39.85,3,.3,0);
+ BX('#b8bec4',-8,33,10,6.6,.4);P('#8d97a3',[[-9,33],[3,33],[-3,30]],.4);BX('#3a4048',-5.4,35,4.8,4.6,.3);
+ /* weather station: hut, mast with anemometer and windsock */BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);L(DARK,.35,46,39.8,46,28);for(let k=0;k<3;k++){const a=W.T*6+k*TAU/3;L(DARK,.25,46,28,46+cos(a)*1.4,28+sin(a)*.4);O(DARK,46+cos(a)*1.4,28+sin(a)*.4,.3,0)}
+ L(DARK,.3,-14,39.8,-14,33);P('#ff7a1a',[[-14,33],[-10.4+sin(W.T*2)*.3,33.6],[-10.4+sin(W.T*2)*.3,34.4],[-14,34.8]],.2);
+ /* trees and fields */for(let k=0;k<14;k++){const x=48+k*2.6+R(k)*1.2;O(GRASS2,x,ground(x)-1.6,1.4,.3);L('#6b4a2a',.4,x,ground(x)-.4,x,ground(x))}
+ for(let k=0;k<5;k++)BX(k%2?'#c9b15a':'#a7c46a',50+k*5,39.3,4.6,.9,.2);
+ /* lake */P(lg(0,38,0,41,'#6ab4e6',WATER),[[126,40],[146,40],[144,41.4],[128,41.4]],.35);for(let k=0;k<4;k++){const x=129+((W.T*1.4+k*4)%14);L('rgba(255,255,255,.7)',.25,x,40.5,x+1.6,40.5)}
+ /* town */for(let k=0;k<9;k++){const x=192+k*3,hh=3+R(k+4)*6;BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],x,40-hh,2.6,hh,.3);for(let r=0;r<floor(hh/1.6);r++)BX('#7fb6dd',x+.6,40-hh+.8+r*1.6,1.4,.7,0)}
+ if(o.scale!==undefined)altScale(o.scale,o.hiBand)}
+function altScale(x,hi){/* an altitude ruler with the height family bands */const B=[[0,6.5,'BAS'],[6.5,23,'MILIEU'],[16.5,45,'HAUT']];
+ L(DARK,.4,x,AY(0),x,AY(45));[0,6.5,16.5,23,45].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a===0?'0 pi':(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' pi',x-1.4,AY(a),1.25,DARK,'right',700)});
+ if(hi)B.forEach(([a0,a1,n],i)=>{if(hi.includes(n)){al(.22,()=>BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1,AY(a1),3+i*1.2,AY(a0)-AY(a1),0));BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1+i*1.2,AY(a1),1,AY(a0)-AY(a1),0)}})}
+/* ---- clouds ---- */
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function puff(x,y,r){blob([[x,y,r]])}
+function cu(x,base,w,h,ph=0){/* cumulus: flat base, a cauliflower heap of distinct bulges that boil slowly */const C=[],n=max(2,Math.round(h/(w*.36)));
+ for(let j=0;j<n;j++){const f=j/(n-1||1),y=base-(j+.5)*h/(n+.4),rw=w*(1-f*.55),m=max(1,Math.round(rw/(w*.36))+(j===0?1:0)),r=min(rw/(m+.2)*.62,h/n*.85)+w*.03;
+  for(let i=0;i<m;i++){const fx=m>1?x-rw/2+r+i*(rw-2*r)/(m-1):x,bt=sin(W.T*.8+i*1.7+j*2.3+ph)*.35,jx=(R(i*7+j*13+ph*3)-.5)*r*.5,jy=(R(i*11+j*5+ph)-.5)*r*.5;C.push([fx+jx+bt*.3,y+jy,r*(.92+R(i+j*3)*.2)+bt*.25])}}
+ C.push([x+sin(W.T*.5+ph)*.3+(R(ph+9)-.5)*w*.1,base-h+w*.13,w*.15]);blob(C,base)}
+function cb(x,base,top,w=16){/* cumulonimbus: a tower to an anvil, rain below */const C=[];for(let k=0;k<7;k++){const yy=base-w*.26-k*(base-top-6)/7,sw=sin(k*1.7+W.T*.4)*w*.06;C.push([x-w*.17+sw,yy,w*.27],[x+w*.17+sw,yy-1,w*.26])}
+ C.push([x-w*.9,top+2.4,2.4],[x-w*.3,top+2,3.2],[x+w*.4,top+2,3.4],[x+w*1.1,top+2.6,2.6]);blob(C,base,'#9aa6b4');P(CLOUD,[[x-w*1.15,top+1],[x+w*1.3,top+1],[x+w*1.2,top+3.4],[x-w*1.05,top+3.4]],.5);
+ for(let k=0;k<9;k++){const q=(W.T*1.5+k/9)%1;L('rgba(80,110,160,.6)',.3,x-w/2+1+k*w/9,base+.6+q*5,x-w/2+.5+k*w/9,base+1.8+q*5)}}
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+function ci(x,y,w){/* cirrus: thin wispy hooks */for(let k=0;k<5;k++){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.7;g.beginPath();const yy=y+k*1.3,dx=sin(W.T*.3+k)*.4;g.moveTo(x-w/2+dx,yy);g.quadraticCurveTo(x+dx,yy-1.4,x+w/2+dx,yy-2.2+k*.3);g.stroke()}}
+function cc(x,y,w){/* cirrocumulus: rows of tiny puffs */for(let r=0;r<3;r++)for(let k=0;k<w/2;k++)O('#fff',x-w/2+k*2+r*1+sin(W.T*.3)*.3,y+r*1.5,.7,.2)}
+function ac(x,y,w){/* altocumulus: rows of rounded puffs, each a small flat-based cloud */for(let r=0;r<2;r++)for(let k=0;k<w/4.4;k++){const px=x-w/2+k*4.4+r*2.2+sin(W.T*.4+k)*.2,py=y+r*3.4;blob([[px-.9,py-.5,1.2],[px+.7,py-.7,1.3],[px,py-1.5,1.1]],py+.3)}}
+function alst(x0,x1,y){stra(x0,x1,y,2,'#c4ccd6');al(.3,()=>BX('#fff',x0+2,y-.8,x1-x0-4,.4,0))}
+/* ---- air parcels, arrows, a little aircraft ---- */
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function parcel(x,y,r,warm,lab){/* a bubble of air with a thermometer */al(.75,()=>O(warm?'rgba(255,150,90,.35)':'rgba(90,150,230,.35)',x,y,r,0));g.setLineDash([.8,.6]);O(null,x,y,r,.3);g.setLineDash([]);BX('#fff',x-.4,y-2,.8,3.4,.15);O(warm?WARM:COOL,x,y+1.6,.7,.15);BX(warm?WARM:COOL,x-.2,y-(warm?1.6:0),.4,warm?3.2:1.6,0);if(lab)txt(lab,x,y-r-1.2,1.3,DARK,'center',700)}
+function plane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#fff',[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P('#fff',[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function station(x){/* the weather station board for checks */BX('#f5f7f9',x-10,16,20,12,.45);txt('VÉRIFICATION RAPIDE',x,22,3,K);L(DARK,.5,x-8,28,x-8,39.6);L(DARK,.5,x+8,28,x+8,39.6)}
+const DECK={"title": {"h": "Décrire les masses d'air et les fronts", "k": "OCOM M436.02 · 90 min", "t": "Décrire les masses d’air et les fronts OCOM M436.02 · 90 min LÀ OÙ LE CHAUD RENCONTRE LE FROID", "l": ["LÀ OÙ LE CHAUD RENCONTRE LE FROID"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Un temps qui change", "k": "Pourquoi c’est important", "t": "Un temps qui change Pourquoi c’est important LES FRONTS AMÈNENT DU CHANGEMENT", "l": ["LES FRONTS AMÈNENT DU CHANGEMENT"], "qc": false, "s": 0, "i": 1}, "three": {"h": "Le temps dans une masse d’air", "k": "Masses d’air · 10 min", "t": "Le temps dans une masse d’air Masses d’air · 10 min HUMIDITÉ REFROIDISSEMENT STABILITÉ", "l": ["HUMIDITÉ", "REFROIDISSEMENT", "STABILITÉ"], "qc": false, "s": 3, "i": 2}, "moist": {"h": "Humidité", "k": "Masses d’air", "t": "Humidité Masses d’air CONTINENTALE MARITIME", "l": ["CONTINENTALE", "MARITIME"], "qc": false, "s": 2, "i": 3}, "cool": {"h": "Refroidir jusqu’au point de rosée", "k": "Masses d’air", "t": "Refroidir jusqu’au point de rosée Masses d’air RAYONNEMENT ADVECTION SOULÈVEMENT", "l": ["LE RAYONNEMENT", "ADVECTION", "LE SOULÈVEMENT"], "qc": false, "s": 3, "i": 4}, "stab": {"h": "Stabilité", "k": "Masses d’air", "t": "Stabilité Masses d’air STABLE INSTABLE", "l": ["STABLE", "INSTABLE"], "qc": false, "s": 2, "i": 5}, "cw": {"h": "Froide ou chaude", "k": "Masses d’air", "t": "Froide ou chaude Masses d’air MASSE D’AIR FROIDE MASSE D’AIR CHAUDE", "l": ["MASSE D’AIR FROIDE", "MASSE D’AIR CHAUDE"], "qc": false, "s": 2, "i": 6}, "chk1": {"h": "", "k": "Vérifier", "t": " Vérification STABILITÉ SOULÈVEMENT BRUINE", "l": ["STABILITÉ", "LE SOULÈVEMENT", "BRUINE"], "qc": true, "s": 3, "i": 7}, "demo": {"h": "Démonstration", "k": "Fronts · 15 min", "t": "Démonstration Fronts · 15 min DE L’EAU CHAUDE ET FROIDE", "l": ["DE L’EAU CHAUDE ET FROIDE"], "qc": false, "s": 4, "i": 8}, "front": {"h": "Un front", "k": "Fronts", "t": "Un front Fronts LA ZONE DE TRANSITION…", "l": ["LA ZONE DE…"], "qc": false, "s": 0, "i": 9}, "mass": {"h": "Masses d’air", "k": "Fronts", "t": "Masses d’air Fronts ARCTIQUE CONTINENTALE MARITIME PACIFIQUE", "l": ["ARCTIQUE", "CONTINENTALE", "MARITIME", "PACIFIQUE"], "qc": false, "s": 4, "i": 10}, "cold": {"h": "Front froid", "k": "Fronts", "t": "Front froid Fronts L’AIR FROID GLISSE SOUS…", "l": ["L’AIR FROID GLISSE SOUS…"], "qc": false, "s": 0, "i": 11}, "warm": {"h": "Front chaud", "k": "Fronts", "t": "Front chaud Fronts CI C A N S", "l": ["CI", "C", "A", "N", "S"], "qc": false, "s": 5, "i": 12}, "sym": {"h": "Symboles des fronts", "k": "Fronts", "t": "Symboles des fronts Fronts FROID CHAUD QUASI STATIONNAIRE OCCLUS", "l": ["FROID", "CHAUD", "QUASI-STAT.", "OCCLUS"], "qc": false, "s": 4, "i": 13}, "chk2": {"h": "", "k": "Vérifier", "t": " Vérification ZONE DE TRANSITION CHANGEMENTS GLISSE DESSOUS", "l": ["ZONE DE TRANSITION", "CHANGEMENTS", "GLISSE DESSOUS"], "qc": true, "s": 3, "i": 14}, "stations": {"h": "Cinq postes d’apprentissage", "k": "Activité · 55 min", "t": "Cinq postes d’apprentissage Activité · 55 min NEUF MINUTES À CHAQUE…", "l": ["NEUF MINUTES À CHAQUE…"], "qc": false, "s": 0, "i": 15}, "occl": {"h": "Front occlus", "k": "Postes", "t": "Front occlus Postes LE COIN D’AIR CHAUD EN…", "l": ["LE COIN D’AIR CHAUD EN…"], "qc": false, "s": 0, "i": 16}, "upper": {"h": "Fronts en altitude", "k": "Postes", "t": "Fronts en altitude Postes DES FRONTS QUI PASSENT…", "l": ["DES FRONTS QUI PASSENT…"], "qc": false, "s": 0, "i": 17}, "end": {"h": "", "k": "", "t": "  HUMIDITÉ FRONT C-CANS", "l": ["HUMIDITÉ", "FRONT", "C-CANS"], "qc": false, "s": 0, "i": 18}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ---- a long cross-section of the weather, flown from west to east: air masses, a cold front, the warm sector, a warm front, an occlusion, an upper front ---- */
+function rn(i){const x=sin(i*127.1)*43758.5;return x-floor(x)}
+const CA='rgba(70,130,220,.22)',WA='rgba(255,150,60,.26)';
+function surf(x){return x>=50&&x<=92?40:40-(x>96&&x<124?9*Math.pow(sin((x-96)/28*PI),2):0)}
+function frontLine(pts,kind){g.strokeStyle=kind==='cold'?'#1f5fd0':kind==='warm'?'#d42a20':'#8a3fc0';g.lineWidth=.8;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+function xworld(){BX(lg(0,-10,0,40,'#5aa8e6','#d6eefb'),-60,-60,520,102,0);
+ /* the ground: continental land, the sea, hills, land */g.beginPath();g.moveTo(-60,60);for(let x=-60;x<=460;x+=1)g.lineTo(x,surf(x));g.lineTo(460,60);g.closePath();g.fillStyle='#9fbf7a';g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ BX('#c9b37a',-60,40,110,20,0);P(lg(0,40,0,46,'#5aa8e6','#2f7fc0'),[[50,40],[92,40],[92,60],[50,60]],0);for(let k=0;k<6;k++){const x=52+((T*1.2+k*7)%38);L('rgba(255,255,255,.7)',.25,x,41,x+2,41)}
+ /* continental air: dry, a few small clouds */cu(18,16,6,3,1);cu(36,12,5,2.6,2);
+ /* maritime air: low cloud and fog over the sea */stra(52,90,34,3,'#dde3ea');al(.5,()=>stra(52,90,38.6,1.6,'rgba(240,244,248,.9)'));
+ /* stable layer and unstable cumulus */stra(124,140,26,2.4,'#d4dbe3');stra(126,142,22,1.8,'#dde3ea');cu(144,24,8,10,3);cu(153,22,6,8,4);
+ /* COLD FRONT at x 172: cold air undercuts steeply from the west */P(CA,[[100,40.2],[172,40.2],[168,32],[163,22],[160,14],[140,19],[120,25],[100,29]],0);P(WA,[[172,40.2],[212,40.2],[290,6],[160,6],[160,14],[163,22],[168,32]],0);frontLine([[172,40],[168,32],[163,22],[160,14]],'cold');cb(178,30,12,9);
+ /* WARM FRONT at x 212: warm air slides gently up over the cold air ahead */P(CA,[[212,40.2],[300,40.2],[300,6],[290,6]],0);frontLine([[212,40],[290,6]],'warm');stra(212,226,36.6,2.6,'#c4ccd6');stra(214,234,28,8,'#a9b4c0');alst(236,252,22);stra(254,270,14.6,1.2,'rgba(255,255,255,.85)');ci(282,9,10);
+ /* OCCLUSION at x 330: the warm air is lifted off the ground: a trowal aloft */P(CA,[[300,40.2],[360,40.2],[360,26],[300,26]],0);P(WA,[[318,26],[334,10],[350,26]],0);frontLine([[318,26],[334,10],[350,26]],'occ');frontLine([[334,26],[338,40]],'occ');stra(320,348,30,3,'#c4ccd6');
+ /* UPPER FRONT at x 380: a front riding over a dome of cold air */P(CA,[[362,40.2],[402,40.2],[398,30],[382,27],[366,30]],0);frontLine([[370,22],[396,10]],'warm');ac(388,16,12);
+ /* towns along the way */for(const tx of[8,140,205,310,412])for(let k=0;k<4;k++)BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],tx+k*1.6,surf(tx)-2-k%2,1.3,2+k%2,.2)}
+function flyer(cx,y=19){plane(cx+4+sin(T*.6)*1.4,y+sin(T*.8)*.6,.9,0)}
+function lb(t,x,y,c='#14161c'){pill(t,x,y,c,'#fff',1.6)}
+function tank(st){/* the warm and cold water demonstration */const x=28,y=28,Lx=x-13.4,R=x+13.4,C=x,Tp=y-9.4,B=y+9.4,M=y;BX('rgba(255,255,255,.85)',x-14,y-10,28,20,.4);const q=st>=3?min(1,(T%6)/3):0,e=4*q*(1-q);
+ P('rgba(70,130,220,.75)',[[Lx,B],[Lx,mix(Tp,M,q)],[mix(C,R,q)-e*6,mix(Tp,M,q)],[mix(C,R,q),B]],0);P('rgba(255,120,60,.6)',[[mix(C,Lx,q)+e*6,mix(B,M,q)],[mix(C,Lx,q),Tp],[R,Tp],[R,mix(B,M,q)]],0);
+ if(st<3)BX('#5f6873',x-.6,y-10.4,1.2,20.4,.3);lb(st>=4?'LE FROID GLISSE DESSOUS':'FROID',x-7,y+13,'#1f5fd0');lb(st>=4?'LE CHAUD MONTE':'CHAUD',x+7,y+13,'#d42a20')}
+function mapCard(cx,f){/* a forecaster's weather map */const x=cx,y=27;BX('#f4f1e6',x-17,y-15,34,30,.45);P('#cfe3c0',[[x-14,y-10],[x-4,y-13],[x+8,y-11],[x+13,y-4],[x+12,y+8],[x+2,y+12],[x-9,y+10],[x-14,y+2]],.35);f(x,y)}
+function symLine(x0,y0,x1,y1,kind){const c=kind==='cold'?'#1f5fd0':kind==='warm'?'#d42a20':'#8a3fc0';L(kind==='stat'?'#1f5fd0':c,.6,x0,y0,x1,y1);const n=4,a=atan2(y1-y0,x1-x0);for(let i=0;i<n;i++){const f=(i+.5)/n,px=mix(x0,x1,f),py=mix(y0,y1,f);
+ const k=kind==='stat'?(i%2?'warm':'cold'):kind==='occ'?(i%2?'warm':'cold'):kind,cc=kind==='occ'?'#8a3fc0':k==='cold'?'#1f5fd0':'#d42a20',sd=kind==='stat'&&k==='warm'?1:-1;
+ if(k==='cold')P(cc,[[px-cos(a)*.9,py-sin(a)*.9],[px+cos(a)*.9,py+sin(a)*.9],[px+sin(a)*1.4*-sd*-1,py-cos(a)*1.4*-sd*-1]].map(([u,v])=>[u,v]),0);else{g.fillStyle=cc;g.beginPath();g.arc(px,py,.9,a+(sd<0?PI:0),a+(sd<0?TAU:PI));g.fill()}}}
+const VIEWS={x:()=>{xworld();return null}};const ROUTE=[];const ORDER=['x'];
+const FIT={title:[2,28,31],why:[2,62,31],three:[2,28,31],moist:[2,52,31],cool:[2,102,31],stab:[2,142,31],cw:[2,142,31],chk1:[2,52,31],demo:[2,28,31],front:[2,214,31],mass:[2,214,31],cold:[2,174,31],warm:[2,250,28],sym:[2,250,28],chk2:[2,214,31],stations:[2,250,28],occl:[2,334,31],upper:[2,384,31],end:[2,412,31]};
+const S={
+ title:{d(){xworld();flyer(28)}},
+ why:{d(){xworld();flyer(62);lb('LES FRONTS AMÈNENT DU CHANGEMENT',62,10)}},
+ three:{d(){const st=W.ST;xworld();flyer(28,24);if(st>=1)lb('HUMIDITÉ',22,10,'#1f6fb5');if(st>=2)lb('REFROIDISSEMENT',34,10,'#1f5fd0');if(st>=3)lb('STABILITÉ',28,30,'#2f8a3a')}},
+ moist:{d(){const st=W.ST;xworld();flyer(52,22);lb('CONTINENTALE : SÈCHE',40,10,'#b8860b');if(st>=2)lb('MARITIME : HUMIDE',64,10,'#1f6fb5')}},
+ cool:{d(){const st=W.ST;xworld();if(st>=1){for(let k=0;k<4;k++){const q=(T*.4+k/4)%1;al(1-q,()=>L('rgba(255,170,100,.8)',.35,86+k*2,40-q*8,86.6+k*2,38-q*8))}lb('LE RAYONNEMENT',88,26,'#d42a20')}if(st>=2){const q=(T*.15)%1;parcel(84+q*12,33,1.6,1);lb('ADVECTION',98,20,'#1f5fd0')}if(st>=3){const q=(T*.15)%1;parcel(100+q*10,36-q*12,1.6+q,q<.5);lb('LE SOULÈVEMENT',114,18,'#2f8a3a')}}},
+ stab:{d(){const st=W.ST;xworld();lb('STABLE : STRATUS',132,14,'#5f6873');if(st>=2)lb('INSTABLE : CUMULUS',154,8,'#1f6fb5')}},
+ cw:{d(){const st=W.ST;xworld();lb('FROIDE : AVERSES, AIR AGITÉ',150,8,'#1f5fd0');if(st>=2)lb('CHAUDE : AIR CALME, BRUINE',132,32,'#d42a20')}},
+ chk1:{d(){xworld();flyer(52,22)}},
+ demo:{d(){xworld();tank(W.ST)}},
+ front:{d(){xworld();flyer(192,30);lb('ZONE DE TRANSITION',214,10,'#8a3fc0')}},
+ mass:{d(){const st=W.ST;xworld();mapCard(214,(x,y)=>{if(st>=1){lb('ARCTIQUE',x,y-11,'#1f5fd0');arrowR(x,y-9,x,y-5,'#1f5fd0',.5)}if(st>=2)lb('CONTINENTALE',x+2,y,'#b8860b');if(st>=3){lb('MARITIME',x+10,y+9,'#1f6fb5');arrowR(x+12,y+7,x+9,y+4,'#1f6fb5',.5)}if(st>=4){lb('PACIFIQUE',x-10,y+6,'#d42a20');arrowR(x-12,y+4,x-8,y+2,'#d42a20',.5)}})}},
+ cold:{d(){xworld();flyer(146,33);lb('LE FROID GLISSE SOUS LE CHAUD',166,36,'#1f5fd0')}},
+ warm:{d(){const st=W.ST;xworld();const C=[['CIRRUS',282,6],['CIRROSTRATUS',262,12],['ALTOSTRATUS',244,19],['NIMBOSTRATUS',230,25.4],['STRATUS',226,34]];C.forEach(([n,x,y],i)=>{if(st>i)lb(n,x>264?262:x,y,i==3?'#5f6873':'#1f6fb5')})}},
+ sym:{d(){const st=W.ST;xworld();mapCard(250,(x,y)=>{const R=[['cold','FROID'],['warm','CHAUD'],['stat','QUASI-STAT.'],['occ','OCCLUS']];R.forEach(([k,n],i)=>{if(st>i){symLine(x-12,y-9+i*6,x+2,y-9+i*6,k);txt(n,x+8,y-9+i*6,1.4,'#14161c')}})})}},
+ chk2:{d(){xworld();flyer(192,30)}},
+ stations:{d(){xworld();for(let i=0;i<5;i++){const x=236+i*7;L(DARK,.4,x,40,x,33);RR('#1d3f7a',x-1.8,31,3.6,2.6,.4,.3);txt(String(i+1),x,32.4,1.6,'#fff')}lb('NEUF MINUTES CHACUN',250,24)}},
+ occl:{d(){xworld();flyer(312,34);lb('TROWAL',334,7,'#8a3fc0')}},
+ upper:{d(){xworld();flyer(384,30);lb('AU-DESSUS DE L’AIR FROID',384,6,'#d42a20')}},
+ end:{d(){xworld();flyer(412,16)}}
+};
+const MOOD={};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
