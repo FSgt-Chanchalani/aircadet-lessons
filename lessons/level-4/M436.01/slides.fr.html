@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M436.01 Expliquer les vents</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M436.01, expliquer les vents. Un vol vers l’ouest depuis un aérodrome des Prairies jusque dans les Rocheuses et jusqu’au courant-jet : le frottement qui ralentit le vent et le fait traverser les isobares, la couche de frottement et les vents à 3 000 pi sur une carte météo, les vents catabatiques et anabatiques, les ondes orographiques avec les nuages en chapeau, lenticulaires et rotors, les rabattants, la turbulence, le cisaillement du vent, le givrage et l’erreur d’altimètre, les rafales et les grains avec une manche à air et un tracé de la vitesse du vent, le ruban du courant-jet et son noyau, le courant-jet des latitudes moyennes au-dessus du Canada et des États-Unis, les routes vers l’est et vers l’ouest, et la turbulence en air clair.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flight instructor planning a cross-country flight: what the wind will do near the ground, in the mountains and far above.
+   IDEA: one long journey. From a prairie airfield with its windsock, west into the Rockies (katabatic and anabatic winds, mountain waves with cap, lenticular and rotor clouds and their dangers), back to the airfield for gusts and squalls, then up to the jet stream with an airliner riding it or avoiding it.
+   PICTURE: inked prairie, forested foothills and two snow-capped ridges, blue streamlines bending over the ridge into lee waves, warm orange and cold blue slope winds, a windsock that streams and flaps, a wind-speed trace, weather-map insets with isobars, a white ribbon of jet stream with a red core, an altitude ruler.
+   COLOUR and TYPE: sky blue, forest green, snow white, wind blue, warm orange, cold blue, accent red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the landscape right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#c6e4f8;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M436.01 · 30 min</p><h1 class="lt">Expliquer les vents</h1><p class="big">Le vent près du <b>sol</b> et <b>très haut</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Expliquer les vents.</p><p>À la fin de cette leçon, vous aurez expliqué les vents.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Le vent à chaque vol</h2><p class="big">Les pilotes surveillent la <b>direction</b> et la <b>vitesse</b> du vent</p><p class="big">Surtout au <b>décollage</b> et à l’<b>atterrissage</b></p></div><aside class="say" hidden><p>Le vent est un facteur important de la planification du vol et de la façon dont un aéronef vole.</p><p>Les pilotes doivent toujours connaître la direction et la vitesse du vent pendant toutes les parties du vol, surtout près du sol au décollage et à l’atterrissage.</p><p>Connaître les vents fait partie des notions de base dont vous aurez besoin pour votre future formation en aviation, et pour les tâches d’instruction à l’escadron.</p></aside></section>
+
+<section class="slide" data-id="fric" data-steps="2"><div class="col"><p class="k">Vents de surface · 13 min</p><h2>Le frottement près du sol</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Le vent <b>ralentit</b></li>
+<li class="big" data-s="2">Il <b>traverse</b> les isobares</li></ul></div><aside class="say" hidden><p>Montrez les figures A-1 et A-2 plus loin dans cette section. Le frottement de surface joue un rôle important dans la vitesse et la direction des vents de surface.</p><p>Le frottement entre l’air et le sol ralentit l’air. La vitesse du vent est plus basse que celle à laquelle on s’attendrait selon le gradient de pression.</p><p>Le frottement change aussi la direction. Le vent souffle en traversant les isobares (les lignes d’égale pression sur une carte météo) : vers le centre d’une dépression, et en s’éloignant du centre d’un anticyclone.</p></aside></section>
+<section class="slide" data-id="alt" data-steps="2"><div class="col"><p class="k">Vents de surface</p><h2>Au-dessus du frottement</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Frottement : quelques <b>milliers de pieds</b></li>
+<li class="big" data-s="2">À <b>3 000 pi</b> : le vent suit les isobares</li></ul></div><aside class="say" hidden><p>L’effet du frottement de surface ne dépasse habituellement pas quelques milliers de pieds d’altitude.</p><p>À 3 000 pieds au-dessus du sol, le vent souffle parallèlement aux isobares, à une vitesse qui correspond au gradient de pression.</p><p>Les collines et les vallées déforment beaucoup l’écoulement de l’air. Les vents catabatiques, les vents anabatiques et les ondes orographiques sont des exemples de vents en région montagneuse.</p></aside></section>
+<section class="slide" data-id="kata" data-steps="2"><div class="col"><p class="k">Collines et vallées</p><h2>Vent catabatique</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">La nuit : les pentes se <b>refroidissent</b>, l’air <b>descend</b></li>
+<li class="big" data-s="2">Neige et glace : le <b>jour</b> aussi</li></ul></div><aside class="say" hidden><p>Montrez la figure A-1. La nuit, les flancs des collines se refroidissent par rayonnement. L’air en contact avec eux devient plus froid et plus dense, et descend la pente jusque dans la vallée.</p><p>Un vent catabatique est un vent descendant qui coule des hauteurs le long des pentes jusqu’aux vallées en bas.</p><p>Si les pentes sont couvertes de glace et de neige, le vent catabatique peut aussi amener de l’air froid et dense dans les vallées plus chaudes pendant le jour.</p></aside></section>
+<section class="slide" data-id="ana" data-steps="2"><div class="col"><p class="k">Collines et vallées</p><h2>Vent anabatique</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Le jour : les pentes ensoleillées se <b>réchauffent</b></li>
+<li class="big" data-s="2">L’air chaud et plus léger <b>monte</b></li></ul></div><aside class="say" hidden><p>Montrez la figure A-2. Le vent anabatique se produit le jour, quand les pentes des collines qui ne sont pas couvertes de neige se réchauffent.</p><p>L’air en contact avec les pentes devient plus chaud et moins dense; il monte donc la pente.</p></aside></section>
+<section class="slide" data-id="wave" data-steps="2"><div class="col"><p class="k">Collines et vallées</p><h2>Ondes orographiques</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Monte la pente, <b>descend</b> de l’autre côté</li>
+<li class="big" data-s="2">Le pire : vent fort à <b>angle droit</b>, air instable</li></ul></div><aside class="say" hidden><p>Montrez la figure A-3. L’air qui traverse une chaîne de montagnes monte habituellement la pente en douceur.</p><p>Une fois au sommet, il se déverse de l’autre côté avec une grande force, en rebondissant de haut en bas et en formant des tourbillons et de la turbulence. Il forme aussi de puissantes ondes verticales qui peuvent s’étendre loin sous le vent de la chaîne. C’est une onde orographique.</p><p>Les ondes orographiques les plus fortes viennent d’un fort écoulement d’air qui souffle à angle droit de la chaîne de montagnes dans de l’air très instable.</p></aside></section>
+<section class="slide" data-id="clouds" data-steps="3"><div class="col"><p class="k">Ondes orographiques</p><h2>Des nuages d’avertissement</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Un nuage en <b>chapeau</b> sur la crête</li>
+<li class="big" data-s="2"><b>Lenticulaires</b> : en forme de lentille, dans les crêtes</li>
+<li class="big" data-s="3">Des nuages <b>rotors</b> dans les tourbillons</li></ul></div><aside class="say" hidden><p>Si l’air contient beaucoup d’humidité, des nuages à la forme très nette se forment. Ils avertissent les pilotes.</p><p>Le soulèvement orographique fait former un nuage en chapeau le long du sommet de la crête.</p><p>Les nuages lenticulaires (en forme de lentille) se forment en altitude dans les crêtes des ondes, en bandes qui peuvent monter bien au-dessus de 40 000 pieds.</p><p>Les nuages rotors ressemblent à une longue ligne de stratocumulus. Ils se forment dans les tourbillons qui roulent en aval.</p></aside></section>
+<section class="slide" data-id="dang1" data-steps="3"><div class="col"><p class="k">Ondes orographiques</p><h2>Les dangers des ondes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Rabattants</b> : 2 000 pi par minute</li>
+<li class="big" data-s="2">Forte <b>turbulence</b></li>
+<li class="big" data-s="3">Fort <b>cisaillement du vent</b></li></ul></div><aside class="say" hidden><p>Les ondes orographiques peuvent causer beaucoup de dangers pour les aéronefs :</p><p>des rabattants courants de 2 000 pieds par minute le long de la pente descendante;</p><p>une turbulence extrêmement forte dans la couche d’air entre le sol et le sommet des nuages rotors;</p><p>un fort cisaillement du vent, parce que la vitesse du vent change entre les crêtes et les creux des ondes.</p></aside></section>
+<section class="slide" data-id="dang2" data-steps="2"><div class="col"><p class="k">Ondes orographiques</p><h2>D’autres dangers des ondes</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Fort <b>givrage</b></li>
+<li class="big" data-s="2">Altimètre trop haut de plus de <b>3 000 pi</b></li></ul></div><aside class="say" hidden><p>Un fort givrage, parce que de grosses gouttelettes surfondues sont maintenues en l’air par les forts courants verticaux.</p><p>Une erreur d’altimètre de plus de 3 000 pieds vers le haut, parce que la vitesse du vent augmente et que la pression diminue.</p></aside></section>
+<section class="slide" data-id="gust" data-steps="3"><div class="col"><p class="k">Vents de surface</p><h2>Rafales</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Un changement de vitesse rapide et <b>irrégulier</b></li>
+<li class="big" data-s="2">Causées par le <b>frottement</b> et le <b>réchauffement inégal</b></li>
+<li class="big" data-s="3">Rafales de plus de <b>10 nd</b> : le vol à voile <b>s’arrête</b></li></ul></div><aside class="say" hidden><p>Une rafale est un changement rapide et irrégulier de la vitesse du vent. Elle peut s’accompagner d’un changement rapide de la direction du vent.</p><p>Les rafales sont causées par la turbulence mécanique due au frottement entre l’air et le sol, et par le réchauffement inégal de la surface de la Terre, surtout les chauds après-midi d’été.</p><p>Les rafales sont un danger pour les planeurs parce qu’ils sont légers et ont une vitesse de décrochage assez basse. Le programme de vol à voile des cadets de l’Air fixe un écart maximal de rafale de 10 nœuds (12 mi/h). Tout écart de rafale au-delà de cette limite fait arrêter immédiatement les activités de vol à voile.</p></aside></section>
+<section class="slide" data-id="squall" data-steps="2"><div class="col"><p class="k">Vents de surface</p><h2>Grains</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Un vent plus fort qui <b>dure plus longtemps</b> qu’une rafale</li>
+<li class="big" data-s="2">Causés par un <b>front froid</b> ou un <b>orage</b></li></ul></div><aside class="say" hidden><p>Un grain est une augmentation soudaine de la force du vent qui dure plus longtemps qu’une rafale. Comme une rafale, il peut s’accompagner d’un changement rapide de la direction du vent.</p><p>Les grains peuvent être causés par un front froid qui avance vite ou par le passage d’un orage.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Expliquez le vent anabatique.</span><div class="ans" data-s="1"><span>Le jour, pentes chaudes : l’air <b>monte</b></span></div></li>
+<li><span class="q">Les nuages des ondes orographiques?</span><div class="ans" data-s="2"><span>En <b>chapeau</b>, <b>lenticulaires</b> et <b>rotors</b></span></div></li>
+<li><span class="q">Qu’est-ce qui cause les rafales?</span><div class="ans" data-s="3"><span>Le <b>frottement</b> avec le sol, le <b>réchauffement inégal</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Expliquez le vent anabatique. Il se produit le jour quand les pentes des collines non couvertes de neige se réchauffent. L’air en contact avec elles devient plus chaud et moins dense; il monte donc la pente.</p><p>Q2. Quels types de nuages sont causés par les ondes orographiques? Les nuages en chapeau, les nuages lenticulaires et les nuages rotors.</p><p>Q3. Qu’est-ce qui cause les rafales? La turbulence mécanique due au frottement entre l’air et le sol, et le réchauffement inégal de la surface de la Terre.</p></aside></section>
+
+<section class="slide" data-id="jet" data-steps="3"><div class="col"><p class="k">Courants-jets · 8 min</p><h2>Courants-jets</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Des bandes étroites de vents <b>très rapides</b></li>
+<li class="big" data-s="2"><b>20 000 à 40 000 pi</b>, d’ouest en <b>est</b></li>
+<li class="big" data-s="3">Noyau : <b>100 à 150 nd</b>, jusqu’à 250</li></ul></div><aside class="say" hidden><p>Montrez la figure A-4. Les courants-jets sont des bandes étroites de vents très rapides haut dans l’atmosphère, à des altitudes de 20 000 à 40 000 pieds ou plus.</p><p>Ils soufflent d’ouest en est. Ils ont habituellement 300 milles marins de largeur et 3 000 à 7 000 pieds d’épaisseur.</p><p>Les vents dans le noyau central sont habituellement entre 100 et 150 nœuds, mais ils peuvent atteindre 250 nœuds.</p></aside></section>
+<section class="slide" data-id="jets" data-steps="2"><div class="col"><p class="k">Courants-jets</p><h2>Le courant-jet des latitudes moyennes</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Au nord, au Canada : plus <b>doux</b> au sud</li>
+<li class="big" data-s="2">Au sud, aux États-Unis : <b>froid</b> au nord</li></ul></div><aside class="say" hidden><p>Montrez la figure A-5. L’hémisphère Nord a deux courants-jets : le courant-jet des latitudes moyennes (polaire), qui touche habituellement la météo en Amérique du Nord, en Europe et en Asie, et le courant-jet subtropical.</p><p>Quand le courant-jet des latitudes moyennes est plus au nord, au Canada, le temps au sud de celui-ci a tendance à être doux, ou du moins moins froid.</p><p>Quand il descend loin au sud aux États-Unis, surtout en hiver, un temps très froid et souvent rigoureux règne au sol du côté nord.</p></aside></section>
+<section class="slide" data-id="route" data-steps="2"><div class="col"><p class="k">Courants-jets</p><h2>Planifier la route</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Vers l’est : profiter du <b>vent arrière</b></li>
+<li class="big" data-s="2">Vers l’ouest : l’<b>éviter</b></li></ul></div><aside class="say" hidden><p>Savoir où se trouve le courant-jet est important pour planifier de longs vols à haute altitude.</p><p>Sur un vol vers l’est, un pilote voudrait profiter de l’excellent vent arrière que donne le courant-jet.</p><p>Sur un vol vers l’ouest, il voudrait éviter ces vents.</p></aside></section>
+<section class="slide" data-id="cat" data-steps="3"><div class="col"><p class="k">Courants-jets</p><h2>Turbulence en air clair</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Des secousses dans un ciel <b>sans nuages</b></li>
+<li class="big" data-s="2">Au-dessus de <b>15 000 pi</b>, pire près de 30 000</li>
+<li class="big" data-s="3">Plus probable juste <b>au-dessus du noyau</b></li></ul></div><aside class="say" hidden><p>La turbulence en air clair (CAT) est une condition agitée et turbulente dans un ciel sans nuages.</p><p>Elle se produit à haute altitude, habituellement au-dessus de 15 000 pieds, et elle est plus forte près de 30 000 pieds.</p><p>L’endroit où l’on doit le plus s’attendre à la CAT est juste au-dessus du noyau central d’un courant-jet. La CAT est presque impossible à prévoir et peut être assez forte pour être un danger pour les avions modernes à haute performance; les pilotes doivent donc savoir où elle est le plus probable.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Que sont les courants-jets?</span><div class="ans" data-s="1"><span>Des bandes étroites de vents <b>très rapides</b>, 20 000 à 40 000 pi</span></div></li>
+<li><span class="q">Dans quel sens soufflent-ils?</span><div class="ans" data-s="2"><span>D’<b>ouest</b> en <b>est</b></span></div></li>
+<li><span class="q">Où la CAT est-elle le plus probable?</span><div class="ans" data-s="3"><span>Juste <b>au-dessus du noyau</b> d’un courant-jet</span></div></li></ol></div><aside class="say" hidden><p>Q1. Que sont les courants-jets? Des bandes étroites de vents très rapides haut dans l’atmosphère, à des altitudes de 20 000 à 40 000 pieds ou plus.</p><p>Q2. Dans quel sens soufflent les courants-jets? D’ouest en est.</p><p>Q3. Où la turbulence en air clair est-elle le plus susceptible de se produire? Juste au-dessus du noyau central d’un courant-jet.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#1b2142,#2f5d8a,#e0583a" data-fx="leaves" data-qs="sign"><ul class="fin-sum"><li>Le <b>frottement</b> ralentit le vent de surface et le fait traverser les isobares.</li><li>Le <b>catabatique</b> descend, l’<b>anabatique</b> monte; les ondes orographiques amènent des nuages en chapeau, lenticulaires et rotors.</li><li>Les <b>courants-jets</b> soufflent d’ouest en est à 20 000–40 000 pi; la CAT est juste au-dessus du noyau.</li></ul><p class="fin-close">Les pilotes surveillent la direction et la vitesse du vent à chaque vol.</p><p class="fin-note">Les vents font partie de l’évaluation combinée des sujets d’aviation.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M436.01: a flight west from a prairie airfield into the Rockies, and the jet stream above ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+const exp=Math.exp,DARK='#2a2f36',CLOUD='#ffffff',CSHADE='#c9d3de';
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+/* ---- the world: a flight west from a prairie airfield into the Rockies, and the jet stream far above ---- */
+const MTN='#7d8a7a',MTN2='#5f6d5e',SNOWC='#f4f6f8',WINDC='#1f6fb5',WARMC='#ff8a3a',COLDC='#3a8ad8';
+function terrain(x){/* surface y along the route: prairie, foothills, two big ridges */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(72,14,6)+m(100,20,32)+m(140,18,26)+m(168,12,14);return y}
+function land(mood,o={}){const night=mood==='night',dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,night?'#0d1430':dusk?'#2f2d5a':'#4a96dc',night?'#2a3560':dusk?'#f3a160':'#d3ecfa'),-120,-130,460,172,0);
+ if(night){O('#fff7d8',30,-14,3,.3);for(let k=0;k<40;k++)O('#fff',-20+R(k)*220,-30+R(k+3)*40,.18,0)}else if(!dusk){al(.25,()=>O('#fff6c8',-6,-20,8,0));O('#fff3b0',-6,-20,3.4,0)}
+ if(!night&&o.clouds!==false)for(let i=0;i<5;i++){const cx=-40+((W.T*1.1+i*40)%240);al(.85,()=>{O('#fff',cx,-10+i*3,3.2,0,1.2);O('#fff',cx+2.6,-10.6+i*3,2.4,0,1)})}
+ /* far range */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,30-6*abs(sin(x*.05))-3*abs(sin(x*.13+1)));g.lineTo(340,40);g.closePath();g.fillStyle=night?'#2a3350':dusk?'#6a5a7a':'#a9c3d6';g.fill();
+ /* the route's land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.2)g.lineTo(x,terrain(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,4,0,44,night?'#3a4a3a':MTN,night?'#26332a':'#6fa257');g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ for(const [c,w] of[[100,7],[140,6]]){g.beginPath();for(let x=c-w;x<=c+w;x+=.8)g.lineTo(x,terrain(x));for(let x=c+w;x>=c-w;x-=.8)g.lineTo(x,terrain(x)+3.4*(1-abs(x-c)/w));g.closePath();g.fillStyle=SNOWC;g.fill()}
+ for(let k=0;k<30;k++){const x=50+k*6.4+R(k)*3,y=terrain(x);if(y>24){O(night?'#22301f':'#3f6f3a',x,y-1.8,1.3,.25,2);L('#5a3a1a',.4,x,y-.2,x,y)}}
+ /* prairie airfield */BX('#8d939a',-6,39.4,42,1.2,.3);for(let k=0;k<6;k++)BX('#fff',-3+k*6,39.85,3,.3,0);BX('#c4ccd4',-14,33,9,6.6,.4);P('#8d97a3',[[-15,33],[-4,33],[-9.5,30]],.4);
+ BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);
+ if(o.sock!==false)sock(46,o.sock||1)}
+function sock(x,str=1,gust=0){/* the windsock: streams out with the wind speed */L(K,.35,x,39.8,x,30.6);const flap=sin(W.T*(6+gust*8))*.5*(1+gust),len=6*clamp(str,.2,1);P('#ff7a1a',[[x,30.6],[x+len,31.4+(1-str)*3+flap],[x+len,32.4+(1-str)*3+flap],[x,33.2]],.25);for(let k=1;k<3;k++){const t=k/3;BX('#fff',x+len*t-.3,30.6+(31.4+(1-str)*3+flap-30.6)*t,.6,2.6-(.8*t),0)}}
+function wind(x,y,len,ang=0,c=WINDC,w=.7){g.save();g.translate(x,y);g.rotate(ang);L(c,w,0,0,len,0);P(c,[[len+w*2.6,0],[len-w,-w*2],[len-w,w*2]],0);g.restore()}
+function flow(y,x0,x1,sp=1,c='rgba(255,255,255,.9)'){for(let k=0;k<6;k++){const q=(W.T*.5*sp+k/6)%1,x=x0+q*(x1-x0);L(c,.45,x,y,x+2.4,y)}}
+function mapPanel(x,y,w,h,f,lab){/* a weather-map inset: isobars and wind */BX('#f5f2e8',x-w/2,y-h/2,w,h,.45);g.save();g.beginPath();g.rect(x-w/2,y-h/2,w,h);g.clip();g.translate(x,y);f(w,h);g.restore();if(lab)txt(lab,x,y-h/2-1.6,1.3,DARK,'center',700)}
+function isobars(w,h){for(let k=-2;k<=2;k++){g.strokeStyle='rgba(60,70,90,.6)';g.lineWidth=.3;g.beginPath();for(let i=0;i<=20;i++){const xx=-w/2+i*w/20,yy=k*h*.18+sin(i*.3)*1.2;i?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}txt('L',0,h*.42,2.2,'#d42a20');txt('H',0,-h*.42,2.2,WINDC)}
+function plane(x,y,s,a=0,c='#fff'){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P(c,[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P(c,[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function airliner(x,y,s,dir=1){g.save();g.translate(x,y);g.scale(s*dir,s);P('#f4f4f4',[[-9,-.8],[7,-.9],[9.6,0],[7,.9],[-9,.8]],.35);P('#1f6fb5',[[-8.4,-.7],[-10.6,-4],[-9,-4],[-6.6,-.8]],.3);P('#e0e0e0',[[-2,.2],[3,.2],[-.6,3],[-2.6,3]],.3);for(let k=0;k<7;k++)O('#7fb6dd',-5+k*1.8,-.3,.25,0);g.restore()}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function board(s,x,y,w=20,z=3){BX('#f5f7f9',x-w/2,y-z*1.4,w,z*2.8,.45);txt(s,x,y,z,K);L(DARK,.5,x-w/2+2,y+z*1.4,x-w/2+2,39.6);L(DARK,.5,x+w/2-2,y+z*1.4,x+w/2-2,39.6)}
+function crowd(xs,s=.62,o={}){xs.forEach((x,i)=>cad(x,39.8,s,{mouth:'smile',ph:i,skin:CSK[(i+2)%5],hair:CHR[(i+1)%5],long:i%2===0,look:[1,-.4],...o}))}
+const se=()=>W.SE||0,cyc=p=>(W.T%p)/p,GOOD='#2fa24f';
+const AY=a=>38-a*1.2;
+function hi(o={}){/* high altitude: deep sky, the land far below, an altitude ruler */BX(lg(0,-40,0,40,'#1d4f9a','#bfe2f8'),-120,-130,460,172,0);g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,36-3*abs(sin(x*.07))-2*abs(sin(x*.19)));g.lineTo(340,48);g.lineTo(-120,48);g.closePath();g.fillStyle='#8aa38a';g.fill();g.strokeStyle=K;g.lineWidth=.35;g.stroke();
+ const x=45;L(DARK,.4,x,AY(0),x,AY(45));[0,15,20,30,40].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a?(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' pi':'0 pi',x-1.4,AY(a),1.2,a>=20?'#fff':DARK,'right',700)})}
+function jetband(core=1){/* a ribbon of fast wind, west to east */al(.28,()=>{g.beginPath();g.moveTo(-10,AY(40));for(let x=-10;x<=50;x+=2)g.lineTo(x,AY(40)+sin(x*.08)*1.2);for(let x=50;x>=-10;x-=2)g.lineTo(x,AY(20)+sin(x*.08)*1.2);g.closePath();g.fillStyle='#ffffff';g.fill()});
+ for(let r=0;r<5;r++){const y=AY(22+r*4),sp=r===2?2.4:r===1||r===3?1.6:1;for(let k=0;k<6;k++){const q=(W.T*.35*sp+k/6+r*.13)%1;wind(-8+q*52,y+sin((q*52)*.08)*1.2,2+sp*1.4,0,r===2&&core?'#d42a20':'#1f6fb5',.5)}}}
+function ridgeFlow(sp=1,wave=1){/* streamlines over the ridge at x 100 and the lee waves */for(let r=0;r<4;r++){const y0=6+r*4.6;g.strokeStyle='rgba(31,111,181,.65)';g.lineWidth=.4;g.beginPath();for(let x=70;x<=150;x+=1){const d=x-100,bump=-(1-r*.22)*14*exp(-d*d/180),lee=x>104?wave*(1-r*.15)*3.4*sin((x-104)*.32)*exp(-(x-104)*.012):0;const y=y0+bump+lee;x===70?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();const q=(W.T*.3*sp+r*.2)%1,x=70+q*80,d=x-100,y=y0-(1-r*.22)*14*exp(-d*d/180)+(x>104?wave*(1-r*.15)*3.4*sin((x-104)*.32)*exp(-(x-104)*.012):0);O(WINDC,x,y,.5,0)}}
+function chk(){land('day');board('VÉRIFICATION RAPIDE',16,14,20,3);crowd([4,9.6])}
+const S={
+ title:{d(){land('day');const q=cyc(10);plane(-2+q*44,36-max(0,q-.3)*30,.9,-max(0,q-.3)*.25);flow(20,-6,46,1)}},
+ why:{d(){land('day',{sock:1});const q=cyc(9);plane(44-q*44,10+q*26,.9,PI*0+.0);wind(14,22,8,0,WINDC,.8);pill('DIRECTION',10,16,WINDC);pill('VITESSE',22,16,WINDC);pill('DÉCOLLAGE ET ATTERRISSAGE',22,4,DARK)}},
+ fric:{d(){const st=W.ST;land('day');for(let k=0;k<6;k++){const y=36-k*5,len=2+k*1.6;wind(4,y,len,0,WINDC,.6)}if(st>=1)pill('RALENTIT PRÈS DU SOL',12,4,WINDC);
+  if(st>=2)mapPanel(34,8,20,18,(w,h)=>{isobars(w,h);wind(-6,-1.4,8,.0,'rgba(31,111,181,.4)',.5);wind(-6,1.2,7,.35,'#d42a20',.6)},'TRAVERSE LES ISOBARES')}},
+ alt:{d(){const st=W.ST;land('day');al(.18,()=>BX('#ff8a3a',-60,AY(2.2),180,40-AY(2.2),0));txt('COUCHE DE FROTTEMENT',8,AY(2.2)+2,1.5,'#b05a20','left',700);for(let k=0;k<6;k++){const y=36-k*5,len=2+min(k,3)*2.2;wind(4,y,len,0,WINDC,.6)}
+  if(st>=1)pill('QUELQUES MILLIERS DE PIEDS',26,AY(2.2)-2.4,'#b05a20');if(st>=2)mapPanel(34,4,20,14,(w,h)=>{isobars(w,h);wind(-6,-.2,9,0,WINDC,.6)},'3 000 PI : LE LONG DES ISOBARES')}},
+ kata:{d(){const st=W.ST;land(st===2?'day':'night',{sock:false});for(let k=0;k<5;k++){const q=(W.T*.4+k/5)%1,x=106+q*12;arrowR(x,terrain(x)-2,x+2,terrain(x+2)-1.6,COLDC,.6);const x2=134-q*12;arrowR(x2,terrain(x2)-2,x2-2,terrain(x2-2)-1.6,COLDC,.6)}
+  al(.35,()=>{g.beginPath();g.moveTo(108,terrain(108));for(let x=108;x<=132;x+=1)g.lineTo(x,min(terrain(x),36));g.lineTo(132,terrain(132));g.closePath();g.fillStyle=COLDC;g.fill()});pill(st===2?'NEIGE ET GLACE : LE JOUR AUSSI':'LA NUIT : LES PENTES SE REFROIDISSENT, L’AIR DESCEND',120,-8,COLDC)}},
+ ana:{d(){land('day',{sock:false});for(let k=0;k<5;k++){const q=(W.T*.4+k/5)%1,x=118-q*14;arrowR(x,terrain(x)-2,x-2,terrain(x-2)-2.4,WARMC,.6);const x2=122+q*14;arrowR(x2,terrain(x2)-2,x2+2,terrain(x2+2)-2.4,WARMC,.6)}al(.5,()=>O('#fff3b0',96,-14,4,0));pill('LE JOUR : L’AIR CHAUD MONTE',120,-8,WARMC)}},
+ wave:{d(){const st=W.ST;land('day',{sock:false,clouds:false});ridgeFlow(st>=2?1.8:1,1);wind(72,0,8,0,WINDC,.9);if(st>=1)pill('MONTE, PUIS DESCEND DE L’AUTRE CÔTÉ',110,-12,WINDC);if(st>=2)pill('VENT FORT À ANGLE DROIT',96,30,DARK)}},
+ clouds:{d(){const st=W.ST;land('day',{sock:false,clouds:false});ridgeFlow(1,1);if(st>=1){stra(92,108,-6,3,'#f4f6f8');pill('UN NUAGE EN CHAPEAU',100,-12,DARK)}
+  if(st>=2){[[114,-14],[134,-12]].forEach(([x,y])=>{P('#fff',[[x-6,y],[x,y-1.6],[x+6,y],[x,y+1.2]],.4)});pill('LENTICULAIRE',124,-19,DARK)}if(st>=3){[116,126,136].forEach(x=>{O('#e0e6ec',x,14,2.2,.35,1.4);O('#e0e6ec',x+1.6,13.4,1.6,.35,1.2)});for(let k=0;k<3;k++){g.save();g.translate(118+k*9,22);g.rotate(-W.T*2);g.strokeStyle=WINDC;g.lineWidth=.4;g.beginPath();g.arc(0,0,2,0,PI*1.5);g.stroke();g.restore()}pill('ROTOR',126,30,DARK)}}},
+ dang1:{d(){const st=W.ST;land('day',{sock:false,clouds:false});ridgeFlow(1.4,1.2);const q=cyc(5);if(st>=1){plane(112+q*6,4+q*12,.9,.5);arrowR(114,6,114,16,'#d42a20',.8);pill('RABATTANTS : 2 000 PI/MIN',112,-12,'#d42a20')}
+  if(st>=2){const b=sin(W.T*11)*1.4;plane(134,14+b,.8,b*.1);pill('FORTE TURBULENCE',134,24,DARK)}if(st>=3)pill('FORT CISAILLEMENT DU VENT',126,-4,DARK)}},
+ dang2:{d(){const st=W.ST;land('day',{sock:false});ridgeFlow(1,1);if(st>=1){g.save();g.translate(110,0);P('#e6e1d6',[[-10,0],[-8,-1.6],[6,-1.6],[10,0],[6,1.2],[-8,1.2]],.4);for(let k=0;k<6;k++)P('#cfeefc',[[-9+k*3,-1.6],[-8+k*3,-3],[-7+k*3,-1.6]],.25);g.restore();pill('FORT GIVRAGE',110,-8,COLDC)}
+  if(st>=2){O('#1b1f25',134,10,6,.5);O('#f5f5f5',134,10,5,.2);for(let k=0;k<10;k++){const a=-PI/2+k*TAU/10;txt(String(k),134+cos(a)*3.8,10+sin(a)*3.8,1.1,K)}const a=-PI/2+(W.T*.2%1)*TAU;L(K,.4,134,10,134+cos(a)*3.4,10+sin(a)*3.4);pill('INDIQUE PLUS DE 3 000 PI DE TROP',134,20,'#d42a20')}}},
+ gust:{d(){const st=W.ST;land('day',{sock:false});sock(30,.5+.5*abs(sin(W.T*2.6)*sin(W.T*1.1)),1);/* a wind-speed trace */BX('#f5f7f9',-1,-12,26,14,.4);g.strokeStyle=WINDC;g.lineWidth=.4;g.beginPath();for(let i=0;i<=50;i++){const t=i/50,v=.4+.25*sin(t*9+W.T)+.25*sin(t*23+W.T*2)*sin(t*5);i?g.lineTo(.4+t*24,-.6-v*10):g.moveTo(.4,-.6-v*10)}g.stroke();txt('VITESSE DU VENT',12,-10.4,1.2,DARK,'center',700);
+  if(st>=1)pill('CHANGEMENT RAPIDE ET IRRÉGULIER',12,6,WINDC);if(st>=2)pill('FROTTEMENT ET RÉCHAUFFEMENT INÉGAL',12,10,DARK);if(st>=3){g.save();g.translate(16,36.6);g.scale(.8,.8);P('#fbfbf6',[[-10,-.4],[8,-1.4],[9,.2],[-10,.4]],.35);P('#f5c518',[[-10,-.4],[-10,-4],[-8.4,-4],[-7.6,-.6]],.3);g.restore();pill('PLUS DE 10 ND : LE VOL À VOILE S’ARRÊTE',16,28,'#d42a20')}}},
+ squall:{d(){const st=W.ST;land('day',{sock:false});sock(30,1,.3);for(let k=0;k<8;k++){const q=(W.T*1.6+k/8)%1;L('rgba(31,111,181,.6)',.5,46-q*50,10+k*3,43-q*50,10+k*3)}if(st>=2){cb2()};pill('PLUS FORT, ET DURE PLUS LONGTEMPS',16,-10,WINDC);if(st>=2)pill('FRONT FROID OU ORAGE',30,2,DARK)}},
+ chk1:{d(){chk()}},
+ jet:{d(){const st=W.ST;hi();if(st>=1)jetband(st>=3);if(st>=2){pill('20 000 À 40 000 PI',14,AY(42),'#1f6fb5');pill('OUEST',-1,AY(30),DARK,'#fff',1.4);pill('EST',40,AY(30)+5,DARK,'#fff',1.4)}if(st>=3)pill('NOYAU 100 À 150 ND',20,AY(16),'#d42a20');airliner(14,AY(10),.6)}},
+ jets:{d(){const st=W.ST;hi();mapPanel(20,10,40,34,(w,h)=>{BX('#cfe3d0',-w/2,-h/2,w,h,0);g.strokeStyle='#8a6a3a';g.lineWidth=.4;g.setLineDash([.8,.6]);g.beginPath();g.moveTo(-w/2,0);g.lineTo(w/2,1);g.stroke();g.setLineDash([]);txt('CANADA',0,-h*.3,2,DARK);txt('ÉTATS-UNIS',0,h*.3,2,DARK);
+   const yy=st>=2?6:-6;g.strokeStyle='#d42a20';g.lineWidth=1;g.beginPath();for(let i=0;i<=20;i++){const x=-w/2+i*w/20,y=yy+sin(i*.5+W.T*.3)*4;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();arrowR(w/2-4,yy+sin(10+W.T*.3)*4,w/2-1,yy+sin(10+W.T*.3)*4,'#d42a20',.8);
+   if(st===1)txt('PLUS DOUX AU SUD',0,yy+8,1.8,'#b05a20');if(st===2)txt('FROID AU NORD',0,yy-8,1.8,COLDC)},'LE COURANT-JET DES LATITUDES MOYENNES')}},
+ route:{d(){const st=W.ST;hi();jetband(0);if(st<=1){const q=cyc(6);airliner(-6+q*52,AY(30),.6,1);pill('VERS L’EST : PROFITER DU VENT ARRIÈRE',20,AY(44),GOOD)}else{const q=cyc(9);airliner(46-q*52,AY(14),.6,-1);pill('VERS L’OUEST : L’ÉVITER',20,AY(44),'#d42a20')}}},
+ cat:{d(){const st=W.ST;hi();jetband(1);const b=st>=1?sin(W.T*12)*1:0;airliner(18,AY(st>=3?36:30)+b,.6,1);if(st>=1)pill('DES SECOUSSES DANS UN CIEL SANS NUAGES',18,AY(44),DARK);if(st>=2){g.setLineDash([1,.8]);L('#ff8a3a',.4,-10,AY(15),44,AY(15));g.setLineDash([]);pill('AU-DESSUS DE 15 000 PI',8,AY(15)+2.4,'#ff8a3a')}if(st>=3)pill('JUSTE AU-DESSUS DU NOYAU',34,AY(38)+.4,'#d42a20')}},
+ chk2:{d(){chk()}},
+ end:{d(){land('dusk',{sock:.3});plane(20,36.2,.9,0)}}
+};
+function cb2(){/* a dark storm cloud rolling in */for(let k=0;k<6;k++)O('#5a6476',30+k*4,-4+sin(k)*1.4,4,.35,2.4);BX('#5a6476',28,-4,24,4,0);for(let k=0;k<8;k++){const q=(W.T*1.5+k/8)%1;L('rgba(80,110,160,.6)',.3,30+k*2.6,0+q*8,29.4+k*2.6,1.4+q*8)}}
+const FIT={kata:[1.38,120,18],ana:[1.38,120,18],wave:[1.1,112,12],clouds:[1.1,120,10],dang1:[1.2,122,10],dang2:[1.2,122,10]};const MOOD={kata:'night',end:'dusk'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#a9d3f2','#c6e4f8','#d3ecfa'],hill:['#a9c3d6','#a9c3d6'],ground:['#7d8a7a','#6fa257'],deco:'#c6e4f8'},night:{sky:['#0d1430','#1a2448','#2a3560'],hill:['#2a3350','#2a3350'],ground:['#3a4a3a','#26332a'],deco:'#0d1430',dk:1},dusk:{sky:['#2f2d5a','#3a3466','#f3a160'],hill:['#6a5a7a','#6a5a7a'],ground:['#4a5a3a','#3a4a2e'],deco:'#2f2d5a',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
