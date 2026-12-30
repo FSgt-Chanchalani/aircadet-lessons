@@ -22,6 +22,8 @@ def table(id_):
         line = line.rstrip('\n')
         if not line or line.startswith('#') or '\t' not in line: continue
         n, t = line.split('\t', 1)
+        if n.startswith('@'):  # override a shared (common.tsv) translation for this lesson only
+            d[n[1:]] = t; continue
         if n not in src: raise SystemExit(f'{id_}: line {n} is not in the source list')
         d[src[n]] = src[n] if t == '=' else t
     missing = [n for n in src if src[n] not in d]
