@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M232.03 Expliquer les cycles d'un moteur à pistons à quatre temps</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M232.03, expliquer les cycles d’un moteur à pistons à quatre temps. Un hydravion au quai d’un lac du Nord, capot ouvert en écorché : les temps d’admission, de compression, de puissance et d’échappement, l’arbre à cames et les soupapes, l’avance à l’allumage, les opérations du moteur dans l’ordre et une activité « soyez le moteur » sur la plage.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet showing the squadron how an engine works.
+   IDEA: a floatplane at a northern lake dock with its cowling cut open: the camera flies from the dock into the four-cylinder engine, where each piston, valve, cam and spark plug runs live, in slow motion for each stroke; then the plane takes off, a technician checks the timing, and cadets on the beach act out the engine.
+   PICTURE: inked lake world: dawn sky, mountains, pines, a log cabin, a wooden dock with fuel drums, a white and red floatplane on floats; the cut-open engine bay in navy with cooling fins, a gear train, cams, valves and a propeller.
+   COLOUR and TYPE: lake blue, pine green, dock wood, cowling red; strokes in blue, green, red and yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left over a soft wash, the lake or the engine bay right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M232.03 · 60 min</p><h1 class="lt">Expliquer les cycles d'un moteur à pistons à quatre temps</h1><p class="big">Quatre temps font tourner l’<b>hélice</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Expliquer les cycles d’un moteur à pistons à quatre temps.</p><p>Aujourd’hui, nous regardons à l’intérieur du moteur de cet hydravion et suivons les quatre temps qui font tourner son hélice.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>La puissance pour l’hélice</h2><p class="big">Savoir comment le <b>moteur</b> fait avancer un aéronef</p></div><aside class="say" hidden><p>Apprendre les cycles d’un moteur à pistons à quatre temps vous aide à comprendre le processus selon lequel un aéronef fonctionne.</p><p>Les pièces du moteur travaillent ensemble selon un cycle pour faire tourner l’hélice de l’aéronef.</p></aside></section>
+<section class="slide" data-id="cyc" data-steps="4"><div class="col"><p class="k">Partie 1 · Les quatre temps · 13 min</p><h2>Quatre temps, un cycle</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Admission</b> : carburant et air entrent</li>
+<li class="big" data-s="2"><b>Compression</b> : comprimer</li>
+<li class="big" data-s="3"><b>Puissance</b> : brûler et pousser</li>
+<li class="big" data-s="4"><b>Échappement</b> : les gaz sortent</li></ul></div><aside class="say" hidden><p>Dans la plupart des moteurs d’aéronef, le cycle a quatre étapes distinctes appelées temps.</p><p>Le temps d’admission aspire le carburant et l’air dans le cylindre.</p><p>Le temps de compression force le carburant et l’air dans la chambre de combustion.</p><p>Le temps de puissance transmet l’énergie du carburant qui explose au vilebrequin.</p><p>Le temps d’échappement vide le cylindre des gaz d’échappement et le prépare pour le prochain temps d’admission.</p></aside></section>
+<section class="slide" data-id="updown" data-steps="2"><div class="col"><p class="k">Partie 1 · Les quatre temps</p><h2>Deux vers le bas, deux vers le haut</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Quatre temps</b> : deux vers le bas, deux vers le haut</li>
+<li class="big" data-s="2">Vilebrequin : <b>deux tours</b> par cycle</li></ul></div><aside class="say" hidden><p>Le piston fait quatre courses, deux vers le haut et deux vers le bas, pour compléter un cycle.</p><p>Pendant cette opération, le vilebrequin fait deux tours complets.</p></aside></section>
+<section class="slide" data-id="intake" data-steps="2"><div class="col"><p class="k">Partie 1 · Temps 1</p><h2>Le temps d’admission</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Soupape d’admission</b> ouverte, soupape d’échappement fermée</li>
+<li class="big" data-s="2">Le piston <b>descend</b> et aspire le mélange</li></ul></div><aside class="say" hidden><p>Montrez la figure A-1.</p><p>Pendant le premier temps, l’admission, la soupape d’admission s’ouvre pour laisser entrer le mélange d’essence et d’air dans le cylindre.</p><p>Le piston descend pour aspirer le mélange dans le cylindre. La soupape d’échappement est fermée pendant ce temps.</p></aside></section>
+<section class="slide" data-id="comp" data-steps="2"><div class="col"><p class="k">Partie 1 · Temps 2</p><h2>Le temps de compression</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Les deux soupapes</b> fermées</li>
+<li class="big" data-s="2">Le piston <b>monte</b> et comprime le mélange</li></ul></div><aside class="say" hidden><p>Montrez la figure A-2.</p><p>Pendant le deuxième temps, la compression, les deux soupapes sont fermées pendant que le piston monte pour comprimer le mélange.</p></aside></section>
+<section class="slide" data-id="power" data-steps="3"><div class="col"><p class="k">Partie 1 · Temps 3</p><h2>Le temps de puissance</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Les deux soupapes restent <b>fermées</b></li>
+<li class="big" data-s="2">La <b>bougie</b> allume le gaz</li>
+<li class="big" data-s="3">Il brûle, prend de l’expansion, pousse le piston <b>vers le bas</b></li></ul></div><aside class="say" hidden><p>Montrez la figure A-3.</p><p>Pendant le troisième temps, la puissance, les deux soupapes restent fermées pendant que la bougie allume le gaz, qui brûle, prend de l’expansion et pousse de nouveau le piston vers le bas.</p></aside></section>
+<section class="slide" data-id="exh" data-steps="2"><div class="col"><p class="k">Partie 1 · Temps 4</p><h2>Le temps d’échappement</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Soupape d’échappement</b> ouverte, soupape d’admission fermée</li>
+<li class="big" data-s="2">Le piston <b>monte</b> et pousse les gaz brûlés dehors</li></ul></div><aside class="say" hidden><p>Montrez la figure A-4.</p><p>Pendant le quatrième temps, l’échappement, la soupape d’échappement est ouverte pour laisser sortir les gaz brûlés pendant que la soupape d’admission est fermée.</p><p>Le piston remonte pour pousser les gaz brûlés dehors par la soupape d’échappement ouverte.</p></aside></section>
+<section class="slide" data-id="rep" data-steps="2"><div class="col"><p class="k">Partie 1 · Le cycle</p><h2>Encore et encore</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Se répète des <b>milliers</b> de fois par minute</li>
+<li class="big" data-s="2">Le vilebrequin fait tourner l’<b>hélice</b></li></ul></div><aside class="say" hidden><p>Montrez la figure A-5.</p><p>Après le temps d’échappement, tout le processus se répète des milliers de fois par minute, ce qui fait tourner l’hélice de l’aéronef par le vilebrequin.</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Vérification · Partie 1</p><ol class="qc">
+<li><span class="q">Entre les temps de puissance et d’échappement?</span><div class="ans" data-s="1"><span>La <b>soupape d’échappement</b> doit s’ouvrir.</span></div></li>
+<li><span class="q">Avant le temps de puissance?</span><div class="ans" data-s="2"><span>Carburant et air admis, <b>soupapes fermées</b>, l’<b>étincelle</b> allume.</span></div></li>
+<li><span class="q">Tours du vilebrequin en quatre temps?</span><div class="ans" data-s="3"><span><b>Deux</b> tours complets.</span></div></li></ol></div><aside class="say" hidden><p>Que doit-il se passer entre le temps de puissance et le temps d’échappement? La soupape d’échappement doit s’ouvrir.</p><p>Que doit-il se passer avant que le temps de puissance puisse avoir lieu? Le carburant et l’air doivent être admis, toutes les soupapes doivent se fermer et la bougie doit allumer le mélange.</p><p>Combien de tours complets du vilebrequin y a-t-il en quatre temps? Deux (deux vers le bas et deux vers le haut).</p></aside></section>
+<section class="slide" data-id="cam" data-steps="3"><div class="col"><p class="k">Partie 2 · Soupapes et arbre à cames · 5 min</p><h2>L’arbre à cames ouvre les soupapes</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">La synchronisation part du <b>vilebrequin</b></li>
+<li class="big" data-s="2">Des <b>engrenages</b> font tourner l’arbre à cames</li>
+<li class="big" data-s="3">Des <b>cames</b> ouvrent chaque soupape au bon moment</li></ul></div><aside class="say" hidden><p>Montrez la figure A-6.</p><p>Le vilebrequin tourne au rythme du piston; sa rotation sert donc à dire aux soupapes quand s’ouvrir.</p><p>Le vilebrequin fait tourner un arbre secondaire, l’arbre à cames, qui a des bossages, ou cames, en relief sur sa surface. L’arbre à cames est habituellement relié au vilebrequin par des engrenages.</p><p>La forme de chaque came ouvre sa soupape juste assez, au bon moment.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Vérification · Partie 2</p><ol class="qc">
+<li><span class="q">D’où vient d’abord la synchronisation des soupapes?</span><div class="ans" data-s="1"><span>Du <b>vilebrequin</b>.</span></div></li>
+<li><span class="q">Qu’est-ce qui ouvre la soupape?</span><div class="ans" data-s="2"><span>Une <b>came</b> sur l’arbre à cames qui tourne.</span></div></li>
+<li><span class="q">Comment la synchronisation arrive-t-elle à la came?</span><div class="ans" data-s="3"><span>L’arbre à cames est habituellement relié au vilebrequin par des <b>engrenages</b>.</span></div></li></ol></div><aside class="say" hidden><p>De quelle composante du moteur vient d’abord la synchronisation des soupapes? Du vilebrequin.</p><p>Qu’est-ce qui ouvre la soupape juste assez, au bon moment? Une came sur un arbre à cames qui tourne.</p><p>Comment l’information de synchronisation passe-t-elle habituellement du vilebrequin à la came? L’arbre à cames est habituellement relié au vilebrequin par des engrenages.</p></aside></section>
+<section class="slide" data-id="spark" data-steps="2"><div class="col"><p class="k">Partie 3 · Avance à l’allumage · 8 min</p><h2>L’étincelle avant le haut</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Une combustion complète prend du <b>temps</b></li>
+<li class="big" data-s="2">Étincelle pendant que le piston <b>monte</b> encore</li></ul></div><aside class="say" hidden><p>Une combustion efficace et complète prend du temps, et le moteur fait des milliers de tours par minute; le temps est donc court.</p><p>Chaque bougie de chaque cylindre doit recevoir son signal électrique pendant que le piston monte, avant la fin du temps de compression.</p></aside></section>
+<section class="slide" data-id="late" data-steps="2"><div class="col"><p class="k">Partie 3 · Avance à l’allumage</p><h2>Une étincelle tardive gaspille du carburant</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Étincelle pendant le temps de puissance : carburant <b>pas entièrement brûlé</b></li>
+<li class="big" data-s="2">Le carburant non brûlé sort en <b>fumée bleue</b></li></ul></div><aside class="say" hidden><p>Si l’étincelle arrive pendant le temps de puissance, il n’y a pas assez de temps pour brûler complètement le carburant, et le carburant non brûlé est rejeté à l’échappement.</p><p>Cela gaspille du carburant et ajoute à la pollution sous forme de fumée bleue. La synchronisation du signal électrique de la bougie doit être exacte.</p></aside></section>
+<section class="slide" data-id="tune" data-steps="2"><div class="col"><p class="k">Partie 3 · Avance à l’allumage</p><h2>La synchronisation vient du vilebrequin</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Des <b>engrenages</b> donnent une synchronisation approximative</li>
+<li class="big" data-s="2">Un technicien la vérifie avec des <b>outils électroniques</b></li></ul></div><aside class="say" hidden><p>La synchronisation de la distribution des étincelles vient aussi du vilebrequin, par un système d’engrenages qui donne une synchronisation approximative.</p><p>Le besoin de précision est si grand qu’un technicien mesure habituellement l’avance à l’allumage avec des outils électroniques lors des mises au point du moteur.</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Vérification · Partie 3</p><ol class="qc">
+<li><span class="q">Pourquoi l’étincelle arrive-t-elle tôt?</span><div class="ans" data-s="1"><span>La combustion complète du carburant prend du <b>temps</b>.</span></div></li>
+<li><span class="q">L’avance à l’allumage vient de?</span><div class="ans" data-s="2"><span>Du <b>vilebrequin</b>.</span></div></li>
+<li><span class="q">Tours par minute?</span><div class="ans" data-s="3"><span>Des <b>milliers</b>.</span></div></li></ol></div><aside class="say" hidden><p>Pourquoi l’étincelle est-elle envoyée au cylindre tôt, pendant le temps de compression? Parce que la combustion complète du carburant prend du temps.</p><p>D’où vient la synchronisation de l’étincelle? Du vilebrequin.</p><p>Combien de tours par minute un moteur en marche fait-il? Des milliers.</p></aside></section>
+<section class="slide" data-id="back" data-steps="2"><div class="col"><p class="k">Partie 4 · Tout dans l’ordre · 8 min</p><h2>Étincelle seulement quand les deux soupapes sont fermées</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Étincelle avec une soupape ouverte : <b>retour de flamme</b></li>
+<li class="big" data-s="2">Perte de puissance; une soupape est <b>brûlée</b> ou brisée</li></ul></div><aside class="say" hidden><p>Les opérations du moteur doivent se dérouler précisément dans l’ordre, et souvent plusieurs doivent se faire en même temps.</p><p>L’étincelle doit être envoyée pendant que les deux soupapes sont fermées. Une étincelle envoyée dans un cylindre chargé quand une soupape est ouverte cause un retour de flamme.</p><p>Il y a perte de puissance et une soupape sera brûlée, ou peut-être même brisée.</p></aside></section>
+<section class="slide" data-id="table" data-steps="4"><div class="col"><p class="k">Partie 4 · Tout dans l’ordre</p><h2>Quelles soupapes sont ouvertes?</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Admission : soupape d’<b>admission</b> ouverte</li>
+<li class="big" data-s="2">Compression : <b>les deux fermées</b></li>
+<li class="big" data-s="3">Puissance : <b>les deux fermées</b></li>
+<li class="big" data-s="4">Échappement : soupape d’<b>échappement</b> ouverte</li></ul></div><aside class="say" hidden><p>Montrez la figure A-5. Dans un moteur à plusieurs cylindres, le carburant et l’air doivent être disponibles pour tous les cylindres, en tout temps.</p><p>Admission : soupape d’admission ouverte, soupape d’échappement fermée. Compression : les deux soupapes fermées.</p><p>L’étincelle vient juste avant que le piston termine le temps de compression, avec les deux soupapes fermées. Puissance : les deux soupapes fermées.</p><p>Échappement : soupape d’échappement ouverte, soupape d’admission fermée. L’arbre à cames ouvre et ferme chaque soupape aux bons moments. Puis distribuez la figure B-1 : les cadets écrivent le nom des temps.</p></aside></section>
+<section class="slide" data-id="q4"><div class="col"><p class="k">Vérification · Partie 4</p><ol class="qc">
+<li><span class="q">Quels temps ont les deux soupapes fermées?</span><div class="ans" data-s="1"><span><b>Compression</b> et <b>puissance</b>.</span></div></li>
+<li><span class="q">Quels temps ont une soupape ouverte?</span><div class="ans" data-s="2"><span>L’admission (soupape d’admission) et l’échappement (soupape d’échappement).</span></div></li>
+<li><span class="q">Qu’est-ce qui cause un retour de flamme?</span><div class="ans" data-s="3"><span>Une étincelle quand une <b>soupape est ouverte</b>.</span></div></li></ol></div><aside class="say" hidden><p>Pendant quels temps les deux soupapes sont-elles fermées? Pendant le temps de compression et le temps de puissance.</p><p>Pendant quels temps une soupape est-elle ouverte? Pendant le temps d’admission, la soupape d’admission est ouverte; pendant le temps d’échappement, la soupape d’échappement est ouverte.</p><p>Qu’est-ce qui cause un retour de flamme dans un moteur? Une étincelle envoyée dans un cylindre chargé quand une soupape est ouverte.</p></aside></section>
+<section class="slide" data-id="act" data-steps="6"><div class="col"><p class="k">Partie 5 · Activité · 15 min</p><h2>Soyez le moteur</h2><p class="big">Équipes de <b>six</b></p><p class="big">Un cadet pour chaque <b>pièce</b></p></div><aside class="say" hidden><p>Formez des équipes de six cadets : un cadet joue le piston, un le vilebrequin, un la soupape d’admission, un la soupape d’échappement, un l’arbre à cames et un la bougie.</p><p>Cinq cadets forment un cercle debout autour du piston assis.</p></aside></section>
+<section class="slide" data-id="rules" data-steps="4"><div class="col"><p class="k">Partie 5 · Activité</p><h2>Faites tourner le cycle</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Le vilebrequin annonce chaque <b>temps</b></li>
+<li class="big" data-s="2">Le piston baisse et lève <b>les deux mains</b></li>
+<li class="big" data-s="3">L’arbre à cames pointe; cette soupape ouvre les <b>bras grands</b></li>
+<li class="big" data-s="4">La bougie <b>tape des mains</b> avant le haut</li></ul></div><aside class="say" hidden><p>Pendant que le vilebrequin annonce les temps dans l’ordre (admission, compression, puissance et échappement), le piston baisse et lève les deux mains en conséquence.</p><p>L’arbre à cames pointe chaque soupape pendant qu’elle est censée être ouverte. Chaque soupape ouvre grand les bras quand elle est ouverte et garde les bras le long du corps quand elle est fermée.</p><p>La bougie tape des mains au-dessus de la tête du piston juste avant la fin du temps de compression (avant que les mains du piston soient complètement levées), quand les deux soupapes sont fermées.</p><p>Toute la séquence est répétée le plus vite possible jusqu’à ce qu’une erreur soit faite.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-pal="#1d2a48,#3a4870,#ffcf24" data-fx="sparks" data-qs="cloud"><ul class="fin-sum"><li>Quatre temps : <b>admission</b>, <b>compression</b>, <b>puissance</b>, <b>échappement</b>.</li><li>L’<b>arbre à cames</b> ouvre chaque soupape au bon moment.</li><li>L’étincelle vient juste avant le haut, avec <b>les deux soupapes fermées</b>.</li></ul><p class="fin-close">Vous trouverez ce moteur au terrain d’aviation, et dans les tondeuses, les voitures et les bateaux.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M232.03: a floatplane at a northern lake dock, its cowling cut open on a four-cylinder engine ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* the world for EO M232.03 is drawn in the scenes file */
+const DECK={"title": {"h": "Expliquer les cycles d'un moteur à pistons à quatre temps", "k": "OCOM M232.03 · 60 min", "t": "Expliquer les cycles d’un moteur à pistons à quatre temps OCOM M232.03 · 60 min QUATRE TEMPS FONT TOURNER…", "l": ["QUATRE TEMPS FONT…"], "qc": false, "s": 0, "i": 0}, "why": {"h": "La puissance pour l’hélice", "k": "Pourquoi c’est important", "t": "La puissance pour l’hélice Pourquoi c’est important SAVOIR COMMENT LE MOTEUR…", "l": ["SAVOIR COMMENT LE MOTEUR…"], "qc": false, "s": 0, "i": 1}, "cyc": {"h": "Quatre temps, un cycle", "k": "Partie 1 · Les quatre temps · 13 min", "t": "Quatre temps, un cycle Partie 1 · Les quatre temps · 13 min ADMISSION COMPRESSION PUISSANCE ÉCHAPPEMENT", "l": ["ADMISSION", "COMPRESSION", "PUISSANCE", "ÉCHAPPEMENT"], "qc": false, "s": 4, "i": 2}, "updown": {"h": "Deux vers le bas, deux vers le haut", "k": "Partie 1 · Les quatre temps", "t": "Deux vers le bas, deux vers le haut Partie 1 · Les quatre temps QUATRE TEMPS DEUX TOURS", "l": ["QUATRE TEMPS", "DEUX TOURS"], "qc": false, "s": 2, "i": 3}, "intake": {"h": "Le temps d’admission", "k": "Partie 1 · Temps 1", "t": "Le temps d’admission Partie 1 · Temps 1 SOUPAPE D’ADMISSION DESCEND", "l": ["SOUPAPE D’ADMISSION", "BAS"], "qc": false, "s": 2, "i": 4}, "comp": {"h": "Le temps de compression", "k": "Partie 1 · Temps 2", "t": "Le temps de compression Partie 1 · Temps 2 LES DEUX SOUPAPES MONTE", "l": ["LES DEUX SOUPAPES", "HAUT"], "qc": false, "s": 2, "i": 5}, "power": {"h": "Le temps de puissance", "k": "Partie 1 · Temps 3", "t": "Le temps de puissance Partie 1 · Temps 3 FERMÉES BOUGIE VERS LE BAS", "l": ["FERMÉES", "BOUGIE", "BAS"], "qc": false, "s": 3, "i": 6}, "exh": {"h": "Le temps d’échappement", "k": "Partie 1 · Temps 4", "t": "Le temps d’échappement Partie 1 · Temps 4 SOUPAPE D’ÉCHAPPEMENT MONTE", "l": ["SOUPAPE D’ÉCHAPPEMENT", "HAUT"], "qc": false, "s": 2, "i": 7}, "rep": {"h": "Encore et encore", "k": "Partie 1 · Le cycle", "t": "Encore et encore Partie 1 · Le cycle MILLIERS HÉLICE", "l": ["DES MILLIERS", "HÉLICE"], "qc": false, "s": 2, "i": 8}, "q1": {"h": "", "k": "Vérification · Partie 1", "t": " Vérification · Partie 1 SOUPAPE D’ÉCHAPPEMENT SOUPAPES FERMÉES DEUX", "l": ["SOUPAPE D’ÉCHAPPEMENT", "SOUPAPES FERMÉES", "DEUX"], "qc": true, "s": 0, "i": 9}, "cam": {"h": "L’arbre à cames ouvre les soupapes", "k": "Partie 2 · Soupapes et arbre à cames · 5 min", "t": "L’arbre à cames ouvre les soupapes Partie 2 · Soupapes et arbre à cames · 5 min VILEBREQUIN ENGRENAGES CAMES", "l": ["VILEBREQUIN", "ENGRENAGES", "CAMES"], "qc": false, "s": 3, "i": 10}, "q2": {"h": "", "k": "Vérification · Partie 2", "t": " Vérification · Partie 2 VILEBREQUIN CAME ENGRENAGES", "l": ["VILEBREQUIN", "CAME", "ENGRENAGES"], "qc": true, "s": 0, "i": 11}, "spark": {"h": "L’étincelle avant le haut", "k": "Partie 3 · Avance à l’allumage · 8 min", "t": "L’étincelle avant le haut Partie 3 · Avance à l’allumage · 8 min TEMPS MONTE", "l": ["TEMPS", "MONTE"], "qc": false, "s": 2, "i": 12}, "late": {"h": "Une étincelle tardive gaspille du carburant", "k": "Partie 3 · Avance à l’allumage", "t": "Une étincelle tardive gaspille du carburant Partie 3 · Avance à l’allumage PAS ENTIÈREMENT BRÛLÉ FUMÉE BLEUE", "l": ["PAS ENTIÈREMENT BRÛLÉ", "FUMÉE BLEUE"], "qc": false, "s": 2, "i": 13}, "tune": {"h": "La synchronisation vient du vilebrequin", "k": "Partie 3 · Avance à l’allumage", "t": "La synchronisation vient du vilebrequin Partie 3 · Avance à l’allumage ENGRENAGES OUTILS ÉLECTRONIQUES", "l": ["ENGRENAGES", "OUTILS ÉLECTRONIQUES"], "qc": false, "s": 2, "i": 14}, "q3": {"h": "", "k": "Vérification · Partie 3", "t": " Vérification · Partie 3 TEMPS VILEBREQUIN MILLIERS", "l": ["TEMPS", "VILEBREQUIN", "DES MILLIERS"], "qc": true, "s": 0, "i": 15}, "back": {"h": "Étincelle seulement quand les deux soupapes sont fermées", "k": "Partie 4 · Tout dans l’ordre · 8 min", "t": "Étincelle seulement quand les deux soupapes sont fermées Partie 4 · Tout dans l’ordre · 8 min RETOUR DE FLAMME BRÛLÉE", "l": ["RETOUR DE FLAMME", "BRÛLÉE"], "qc": false, "s": 2, "i": 16}, "table": {"h": "Quelles soupapes sont ouvertes?", "k": "Partie 4 · Tout dans l’ordre", "t": "Quelles soupapes sont ouvertes? Partie 4 · Tout dans l’ordre ADMISSION LES DEUX FERMÉES LES DEUX FERMÉES ÉCHAPPEMENT", "l": ["ADMISSION", "LES DEUX FERMÉES", "LES DEUX FERMÉES", "ÉCHAPPEMENT"], "qc": false, "s": 4, "i": 17}, "q4": {"h": "", "k": "Vérification · Partie 4", "t": " Vérification · Partie 4 COMPRESSION QUELS TEMPS ONT UNE… SOUPAPE EST OUVERTE", "l": ["COMPRESSION", "QUELS TEMPS ONT UNE…", "SOUPAPE EST OUVERTE"], "qc": true, "s": 0, "i": 18}, "act": {"h": "Soyez le moteur", "k": "Partie 5 · Activité · 15 min", "t": "Soyez le moteur Partie 5 · Activité · 15 min ÉQUIPES DE SIX UN CADET POUR CHAQUE PIÈCE", "l": ["ÉQUIPES DE SIX", "UN CADET POUR CHAQUE PIÈCE"], "qc": false, "s": 6, "i": 19}, "rules": {"h": "Faites tourner le cycle", "k": "Partie 5 · Activité", "t": "Faites tourner le cycle Partie 5 · Activité TEMPS LES DEUX MAINS BRAS GRANDS TAPE DES MAINS", "l": ["TEMPS", "LES DEUX MAINS", "BRAS GRANDS", "TAPE DES MAINS"], "qc": false, "s": 4, "i": 20}, "end": {"h": "", "k": "", "t": "  ADMISSION ARBRE À CAMES LES DEUX SOUPAPES FERMÉES", "l": ["ADMISSION", "ARBRE À CAMES", "LES DEUX SOUPAPES FERMÉES"], "qc": false, "s": 0, "i": 21}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+/* ===== EO M232.03: a floatplane at a northern lake dock; its cowling is cut open on a four-cylinder engine ===== */
+const DEFFIT=[1,200,10];
+const WLY=30,NOSE=100,PS=1.3,PLY=32;          /* waterline, plane nose x, plane scale, plane waterline */
+const EX=[190,228,266,304],CYY=34,CR=6,CL=16,GX=342,HUBX=366;   /* cylinders, crankshaft, gear train, propeller hub */
+const PX0=152,PX1=378,PY0=-48,PY1=58;          /* the cut-open cowling panel */
+const SC=['#1f6fb5','#2f8a3a','#d42a20','#e2a83a'],SN=['ADMISSION','COMPRESSION','PUISSANCE','ÉCHAPPEMENT'],SF=['#fff','#fff','#fff','#14161c'];
+const STL='#9aa3ad',STL2='#7d8792',DK='#2a2f36',BAY='#26314a',COWL='#d42a20',GLS='#bfe0f2',WOOD='#b48a5a',WOOD2='#8a6238';
+let CURID='title';
+const at=(...ids)=>ids.includes(CURID),S_=()=>W.ST;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+const FS=()=>(FIT[CURID]||[1])[0];
+function lab(t,x,y,c='#1d3f7a',z=2.5,fg='#fff'){pill(t,x,y,c,fg,z/FS())}
+function arrow(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3.2,y2-sin(a-.5)*w*3.2],[x2-cos(a+.5)*w*3.2,y2-sin(a+.5)*w*3.2]],.25)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const md=()=>at('title')?'dawn':at('end')?'dusk':'day';
+
+/* ---------- the lake ---------- */
+function cloud(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();g.ellipse(0,0,7,2.6,0,0,TAU);g.ellipse(-3.4,-1.6,3.4,2.6,0,0,TAU);g.ellipse(2.2,-2.4,3.8,3,0,0,TAU);g.fillStyle='rgba(255,255,255,.92)';g.fill();g.strokeStyle='rgba(20,22,28,.35)';g.lineWidth=.3;g.stroke();g.restore()}
+function pine(x,y,h,c='#2f6b45'){L('#5a3a22',.5,x,y,x,y-h*.2);for(let k=0;k<3;k++){const yy=y-h*.18-k*h*.26,w=h*(.3-k*.07);P(c,[[x-w,yy],[x+w,yy],[x,yy-h*.42]],.25)}}
+function ridge(y0,amp,c,seed,snow){g.beginPath();g.moveTo(-220,y0);for(let x=-220;x<=520;x+=14){const h=amp*(.45+.55*R(seed+floor((x+220)/14)));g.lineTo(x,y0-h)}g.lineTo(520,y0);g.closePath();ink(c,.35);
+ if(snow)for(let x=-220;x<=520;x+=14){const h=amp*(.45+.55*R(seed+floor((x+220)/14)));if(h>amp*.82)P('#f4f7fa',[[x-2.4,y0-h+3],[x,y0-h],[x+2.4,y0-h+3]],.2)}}
+function lake(){const m=md(),dw=m==='dawn',dk=m==='dusk';
+ const sky=dw?['#f3b98c','#f9dcb8','#d7ecf6']:dk?['#2c3a64','#b8708a','#f2b37a']:['#7fc2ee','#bfe3f8','#e6f4fb'];
+ BX(lg(0,-80,0,26,...sky),-320,-160,960,192,0);
+ /* sun or moon */ if(dw){O('rgba(255,236,170,.5)',-6,10,12,0);O('#ffd36b',-6,10,6.5,.4)}else if(dk){O('rgba(255,190,120,.45)',70,14,13,0);O('#ffb35a',70,14,7,.4)}else{O('rgba(255,250,210,.6)',-60,-48,10,0);O('#ffe58a',-60,-48,5.5,.4)}
+ for(let k=0;k<12;k++){const sp=.9+(k%3)*.35,x=((k*71+T*sp)%740)-220,y=-58+(k%5)*7;cloud(x,y,.9+(k%4)*.25)}
+ ridge(24,30,dk?'#4c5478':'#93a7bd',3,1);ridge(26,18,dk?'#3c4566':'#7d94aa',17,0);
+ for(let x=-220;x<520;x+=5.5)pine(x+R(x)*2,30.4,6+R(x+5)*5,dk?'#24423a':'#2f6b45');
+ const wt=dk?['#5a5f8a','#2f3a5c']:dw?['#9cc8e0','#5a9cc8']:['#6bb4e6','#3f8fc8'];BX(lg(0,30,0,90,...wt),-320,30,960,120,0);
+ for(let k=0;k<70;k++){const x=((k*37+T*1.2*(1+k%2))%740)-220,y=31.5+(k%9)*3.4;L('rgba(255,255,255,.55)',.25,x,y,x+2.6+(k%3),y)}
+ /* gulls */ for(let k=0;k<5;k++){const x=((k*97+T*4)%600)-160,y=-34+(k%3)*6+sin(T*2+k)*1.2,f=sin(T*6+k)*.9;L(DK,.3,x-2,y-f,x,y,x+2,y-f)}
+ /* the beach */ P('#e8d3a0',[[-320,30.5],[-44,30.5],[-30,150],[-320,150]],.4);for(let k=0;k<40;k++)O('#d2b981',-210+R(k)*168,34+R(k+9)*24,.35,0);
+ for(let k=0;k<9;k++)pine(-206+k*18+R(k)*6,31,12+R(k+3)*6,dk?'#24423a':'#2c6040');
+ cabin(-98,31.2);if(at('end'))mower(-62,40);
+ dock()}
+function cabin(x,y){/* the squadron's lakeside cabin: log walls, a porch and a smoking chimney */
+ BX('#9a6a3e',x,y-15,32,15,.45);for(let k=0;k<6;k++)L('#7a5030',.3,x,y-2.5*k-1.2,x+32,y-2.5*k-1.2);P('#5a3a28',[[x-3,y-15],[x+16,y-25],[x+35,y-15]],.45);
+ BX('#7a5030',x+24,y-27,3.5,7,.35);for(let k=0;k<4;k++){const q=(T*.25+k/4)%1;al(1-q,()=>O('rgba(230,232,236,.8)',x+25.7+q*5,y-29-q*10,1+q*2.2,0))}
+ BX(GLS,x+4,y-11,6,5,.35);L(DK,.25,x+7,y-11,x+7,y-6);BX(GLS,x+21,y-11,6,5,.35);BX('#5a3a22',x+13,y-11,5,11,.35);O(YEL,x+17,y-5,.35,0)}
+function mower(x,y){/* a push lawn mower: another four-stroke engine */BX('#2f8a3a',x-4,y-3,8,3,.35);O(DK,x-3,y,1.2,.3);O(DK,x+3,y,1.2,.3);BX('#d42a20',x-1.6,y-5,3.2,2,.3);L(DK,.45,x-3,y-3,x-7,y-10);L(DK,.6,x-8,y-10.5,x-6,y-9.5)}
+function dock(){P(WOOD,[[-40,26],[126,26],[128,29],[-42,29]],.45);for(let k=0;k<34;k++){const x=-38+k*4.8;L('rgba(60,35,15,.45)',.2,x,26,x+.4,29)}
+ for(let k=0;k<12;k++){const x=-38+k*15;BX(WOOD2,x,29,1.8,7,.3)}
+ /* fuel drums, rope, life ring */ for(let k=0;k<2;k++){const x=-32+k*6;BX('#d42a20',x,19.5,5,6.5,.4);L('#8a1810',.3,x,21.6,x+5,21.6);L('#8a1810',.3,x,23.8,x+5,23.8)}
+ O('#fff',-14,24,2.6,.4);O(WOOD,-14,24,1.3,.3);for(let k=0;k<4;k++){g.save();g.translate(-14,24);g.rotate(k*PI/2+.4);BX('#d42a20',1.4,-.5,1.2,1,0);g.restore()}
+}
+function loon(x,y){P(DK,[[x-3,y],[x+2.4,y],[x+3.4,y-1.4],[x-1,y-1.6]],.25);O(DK,x+3.2,y-2.4,1,.2);P(DK,[[x+4,y-2.6],[x+5.6,y-2.2],[x+4,y-2]],0);for(let k=0;k<4;k++)O('#fff',x-1.6+k*1.1,y-.9,.22,0);L('rgba(255,255,255,.6)',.25,x-5,y+.6,x+4,y+.6)}
+
+/* ---------- the floatplane (nose to the right, local y 0 = waterline) ---------- */
+function prop(x,y,len,ang,blur){if(blur){al(.35,()=>O('#4d5560',x,y,.9,0,len))}const l=len*cos(ang);L(DK,1.1,x,y-l,x,y+l);O(YEL,x,y-l,.5,0);O(YEL,x,y+l,.5,0)}
+function floatplane(x,y,s,o={}){g.save();g.translate(x,y);g.rotate(o.tilt||0);g.scale(s,s);const sp=o.sp===undefined?3:o.sp;
+ if(o.spray)for(let k=0;k<10;k++){const q=(T*1.6+k/10)%1;al(1-q,()=>O('rgba(255,255,255,.9)',-12-q*30,-1-q*3*sin(k),.8+q*1.8,0))}
+ /* floats and struts */ L(DK,.6,-36,-4.5,-34,-11.4);L(DK,.6,-14,-4.5,-12,-11.2);L(DK,.4,-36,-4.5,-12,-11.2);
+ P('#efe8d6',[[-52,-4.6],[-6,-4.6],[-.5,-3.2],[-3,-1],[-12,.8],[-50,.6],[-53,-2.6]],.5);L('rgba(20,22,28,.4)',.3,-24,-4.4,-24,.7);L('#d42a20',.5,-50,-3.2,-5,-3.4);
+ /* fuselage */ P('#f4f4f4',[[0,-20],[-2,-21.6],[-10,-22],[-14,-25],[-31,-25],[-39,-22],[-62,-19.6],[-64.5,-17],[-62,-15.6],[-38,-12.2],[-10,-11],[-2,-12],[0,-14]],.6);
+ P('#1f6fb5',[[-10,-17.4],[-62.4,-18.2],[-63,-16.6],[-10,-15.6]],0);
+ P(GLS,[[-13.6,-24.3],[-17.4,-24.3],[-17.4,-18.6],[-11,-18.6]],.35);BX(GLS,-29.5,-24.2,10.5,5,.35);L('rgba(20,22,28,.5)',.25,-18.8,-24.4,-18.8,-12);
+ P('#f4f4f4',[[-56,-19.8],[-64,-31.5],[-68.5,-31.5],[-66.5,-18.4]],.5);P('#d42a20',[[-64,-31.5],[-68.5,-31.5],[-68,-27],[-63.2,-27]],.3);P('#f4f4f4',[[-57,-17.6],[-69,-18.4],[-69,-16.6],[-57,-16.4]],.4);
+ RR('#f4f4f4',-35,-27.6,19,2.6,1.2,.5);L('#d42a20',.5,-34,-26.3,-17,-26.3);L(DK,.7,-22,-25.2,-29,-12);
+ /* cowling */ P(COWL,[[0,-20],[-2,-21.6],[-10,-22],[-10,-11],[-2,-12],[0,-14]],.6);for(let k=0;k<3;k++)L('rgba(20,22,28,.45)',.25,-8+k*2,-20.5,-8+k*2,-18.6);
+ if(o.open){P(DK,[[-9,-20.6],[-2.6,-20.4],[-2.6,-12.8],[-9,-12.2]],.35);for(let k=0;k<3;k++)BX(STL,-8.4+k*2,-19.8,1.5,6,.2);O(YEL,-4,-15,.6,.2);P(COWL,[[-9,-20.6],[-2.6,-20.4],[-3.6,-27],[-9.4,-27.4]],.5)}
+ BX(DK,-7,-11.6,2.4,1.6,.3);if(sp>0)for(let k=0;k<4;k++){const q=(T*1.2+k/4)%1;al((1-q)*.7,()=>O('rgba(200,204,210,.8)',-6-q*9,-9.6+q*1.5,.6+q*1.6,0))}
+ P(COWL,[[0,-19.4],[2.8,-17],[0,-14.6]],.4);prop(1.4,-17,11.5,T*sp,sp>4);g.restore()}
+
+/* ---------- the engine, cut open ---------- */
+const modA=a=>((a%(4*PI))+4*PI)%(4*PI);
+function gear(x,y,r,ang,c){g.save();g.translate(x,y);g.rotate(ang);const n=max(8,floor(r*2.2));g.beginPath();for(let k=0;k<n*2;k++){const a=k*PI/n,rr=k%2?r:r+.9;g.lineTo(cos(a)*rr,sin(a)*rr)}g.closePath();ink(c,.35);O('rgba(0,0,0,.18)',0,0,r*.6,0);O(DK,0,0,r*.22,.25);for(let k=0;k<3;k++){const a=k*TAU/3;O('rgba(255,255,255,.25)',cos(a)*r*.45,sin(a)*r*.45,r*.13,0)}g.restore()}
+function lobe(x,y,phi,hot){g.beginPath();for(let k=0;k<=40;k++){const t=k/40*TAU,c=cos(t-phi),rr=2.4+2.6*max(0,(c-.707)/.293);g.lineTo(x+cos(t)*rr,y+sin(t)*rr)}g.closePath();ink(hot?'#ffcf24':'#6d7782',.35);O(DK,x,y,.5,0)}
+const liftOf=phi=>2.6*max(0,(sin(phi)-.707)/.293);
+function cylState(a){a=modA(a);const th=a%TAU,k=floor(a/PI);const pin=CYY-(CR*cos(th)+Math.sqrt(CL*CL-(CR*sin(th))**2));
+ const phI=3*PI/4-a/2,phE=2.25*PI-a/2;return {a,th,k,pin,pT:pin-4.5,phI,phE,li:liftOf(phI),le:liftOf(phE)}}
+function chamber(X,s,o){const top=2,bot=s.pT,h=bot-top,k=s.k,u=(s.a-k*PI)/PI;
+ let fill=['rgba(150,205,240,.55)','rgba(110,180,235,.75)','rgba(255,160,60,.85)','rgba(160,165,175,.6)'][k];
+ if(o.late&&k===3)fill='rgba(120,150,230,.7)';BX(fill,X-8,top,16,h,0);
+ if(k===2||(o.late&&k===3&&u<.4)){const f=o.late&&k===2?clamp((u-.25)*3):1-u*.6;al(f,()=>{g.save();g.beginPath();g.rect(X-8,top,16,h);g.clip();O('rgba(255,236,120,.9)',X-6.6,4.5,4+u*10,0);O('rgba(255,120,40,.6)',X,top+h*.5,4+u*8,0);g.restore()})}
+ const n=k===1?26:18;for(let i=0;i<n;i++){let px=X-7+R(i*3.1)*14,py=top+.8+R(i*7.7)*(h-1.6);
+  if(k===0)py=top+.8+((R(i*7.7)+T*.4)%1)*(h-1.6);if(k===3){px=mix(px,X+5,u*.6);py=mix(py,top+1,u*.5)}
+  const c=k===2?'rgba(255,250,220,.9)':k===3?(o.late?'#2f4fb5':'#6d737c'):(i%2?'#1f6fb5':'#3a9a4a');if(k!==2||u>.7)O(c,px,py,.42,0)}}
+function cylinder(c,a,o={}){const X=EX[c],s=cylState(a),hl=o.hl||'';
+ /* barrel with cooling fins */for(let k=0;k<9;k++)RR(hl==='cyl'?'#ffb4a8':STL,X-13,3.6+k*2.9,26,1.5,.6,.3);BX('#c3cad2',X-10,2,20,28,.5);BX('#3b4350',X-8,2,16,28,.3);
+ chamber(X,s,o);
+ /* piston */RR(hl==='piston'?'#ffcf24':'#d4dae0',X-7.8,s.pT,15.6,9,1,.45);L(DK,.25,X-7.8,s.pT+1.6,X+7.8,s.pT+1.6);L(DK,.25,X-7.8,s.pT+2.8,X+7.8,s.pT+2.8);
+ const cx=X+CR*sin(s.th),cy=CYY-CR*cos(s.th);limb(hl==='rod'?'#ffcf24':'#a7b0ba',2.2,X,s.pin,cx,cy);O(DK,X,s.pin,.7,.2);
+ /* crank throw */g.save();g.translate(X,CYY);g.rotate(s.th);P(hl==='crank'?'#ffcf24':'#69737e',[[-5.4,1.2],[5.4,1.2],[4,7],[-4,7]],.4);RR(hl==='crank'?'#ffcf24':'#7d8792',-2.2,-CR-1.6,4.4,CR+3,1.4,.35);g.restore();O(DK,cx,cy,1,.25);O('#4d5560',X,CYY,1.6,.35);
+ /* head and ports */BX('#7d8792',X-14,-6,28,8,.5);
+ P(s.li>.1?'rgba(150,205,240,.95)':'#3b4350',[[X-7.2,2],[X-1.8,2],[X-10.5,-6],[X-13.5,-6]],.3);P(s.le>.1?(o.late?'#7a94e0':'#a9aeb6'):'#3b4350',[[X+1.8,2],[X+7.2,2],[X+14,-1],[X+14,-4.4]],.3);
+ /* exhaust stub */P(STL2,[[X+14,-4.6],[X+14,-.8],[X+21.4,-8.6],[X+19,-11.6]],.4);O(DK,X+20.2,-10.1,1.2,.3,.8);
+ if(s.le>.1||o.smoke){const bl=o.late;for(let k=0;k<6;k++){const q=(T*1.3+k/6)%1;al((1-q)*.8,()=>O(bl?'rgba(80,120,230,.75)':'rgba(190,195,202,.8)',X+21+q*6,-12-q*12,1+q*2.6,0))}}
+ /* valves: intake left (green), exhaust right (red) */[[X-4.5,s.li,'#3a9a4a','iv'],[X+4.5,s.le,'#b5452f','ev']].forEach(([vx,lf,col,id])=>{const hot=hl===id||(o.burned&&id==='iv');
+  L(hot?'#ffcf24':'#5c6670',.8,vx,.8+lf,vx,-11.4+lf);for(let k=0;k<5;k++)L('#c9a227',.3,vx-1.1,-6.4-k*.8+lf*.4,vx+1.1,-6.8-k*.8+lf*.4);
+  P(o.burned&&id==='iv'?'#2a1a12':hot?'#ffcf24':col,[[vx-3.2,2+lf],[vx+3.2,2+lf],[vx+2,.8+lf],[vx-2,.8+lf]],.35);if(o.burned&&id==='iv'){L('#ff8a3a',.25,vx-1,1.6+lf,vx+.4,2+lf);O('rgba(255,120,40,.5)',vx,1.6+lf,2,0)}});
+ /* cam box with the two lobes */BX('#efe6cf',X-12,-19.4,24,13.4,.45);L('rgba(20,22,28,.15)',.2,X-12,-8,X+12,-8);
+ L(STL2,1.3,X-12,-14,X+12,-14);lobe(X-4.5,-14,s.phI,hl==='cam'&&s.li>.1);lobe(X+4.5,-14,s.phE,hl==='cam'&&s.le>.1);
+ /* intake tube */BX(STL,X-13.5,-22.4,3,16.4,.35);
+ /* spark plug on the side, with its lead */L('#1d1f24',.55,X-16,4.6,X-18.6,8,X-18.6,53);BX('#f2f2f2',X-16.6,3.6,5,2,.25);BX('#5c6670',X-11.6,3.1,2.6,3,.25);L(DK,.3,X-9,4.6,X-7.2,4.6);
+ const sa=o.sparkAt===undefined?TAU-.35:o.sparkAt,da=s.a-sa;if(o.sparks!==false&&da>-0.02&&da<.22){for(let k=0;k<7;k++){const b=k*TAU/7+T*9;L(YEL,.3,X-6.8,4.6,X-6.8+cos(b)*2.2,4.6+sin(b)*1.8)}O('rgba(255,255,200,.9)',X-6.8,4.6,1.2,0)}
+ return s}
+function engine(A,o={}){const o2=o.c||{};
+ /* panel: the cowling cut open */RR(COWL,PX0-4,PY0-4,PX1-PX0+8,PY1-PY0+8,5,1);for(let k=0;k<22;k++){O('#f4f4f4',PX0-2+k*10.8,PY0-2,.35,.15);O('#f4f4f4',PX0-2+k*10.8,PY1+2,.35,.15)}
+ RR(BAY,PX0,PY0,PX1-PX0,PY1-PY0,3,.8);g.save();g.beginPath();g.rect(PX0,PY0,PX1-PX0,PY1-PY0);g.clip();
+ for(let x=PX0+14;x<PX1;x+=18){L('#2f3c5a',1.4,x,PY0,x,PY1);for(let y=PY0+4;y<PY1;y+=6)O('#3c4a6a',x,y,.3,0)}
+ for(let k=0;k<12;k++){RR('#bfe0f2',PX0+20+k*17,PY0+2.2,8,1.6,.8,.25)}
+ for(let k=0;k<14;k++){const q=(T*.06+k/14)%1;al(.4*sin(q*PI),()=>O('#cfe6f7',PX0+12+R(k)*200,PY0+6+q*70,.35,0))}
+ BX('#5c6670',PX0,PY0,7,PY1-PY0,.4);for(let y=PY0+3;y<PY1;y+=5)O('#8d97a3',PX0+3.5,y,.4,.15);
+ /* oil tank, carburettor, fuel line, air scoop */RR('#c9a227',PX0+9,24,15,24,2,.45);txt('HUILE',PX0+16.5,36,2.2,'#5a4200');
+ L('#d42a20',.7,PX0+7,-36,PX0+14,-36,PX0+14,-30);BX('#b8c0c9',PX0+9,-30,11,12,.45);BX('#8d97a3',PX0+10.5,-18,8,7,.4);L(DK,.3,PX0+11,-16,PX0+18,-16);
+ if(o.air){for(let k=0;k<5;k++){const q=(T*.9+k/5)%1;arrow(PX0+14.5,-3+q*-2+8*(1-q),PX0+14.5,-9+8*(1-q)-q*2,'rgba(191,224,242,'+(1-q)+')',.4)}}
+ /* crankcase, crankshaft, intake manifold, camshaft, harness */RR('#a7b0ba',176,27,EX[3]+15-176,19.6,4,.5);for(let k=0;k<4;k++)O('#2d333d',EX[k],CYY,9.6,.3);
+ L(STL2,2.6,176,CYY,HUBX,CYY);RR('#8d97a3',PX0+9,-26.6,EX[3]-10-PX0-9,4.6,2,.45);
+ if(o.flow)for(let k=0;k<16;k++){const q=(T*.25+k/16)%1;O(k%2?'#1f6fb5':'#3a9a4a',mix(PX0+14,EX[3]-12,q),-24.3+sin(q*40)*.6,.45,0)}
+ L('#1d1f24',.6,EX[0]-18.6,53,GX-6,53,GX-6,50);
+ const a0=A[0],CA=a0;
+ /* gear train: crank gear r5, idlers, cam gear r10 (half speed), magneto gear */
+ const gh=o.gears;gear(GX,CYY,5,CA,gh?'#ffcf24':'#8d97a3');gear(GX,20,9,-CA*5/9,gh?'#ffe58a':'#7d8792');gear(GX,3.5,7.5,CA*5/7.5,gh?'#ffe58a':'#7d8792');gear(GX,-14,10,-CA/2,gh?'#ffcf24':'#8d97a3');
+ O('#3b4350',GX,44.2,6.2,.4);gear(GX,44,5,-CA,o.mag?'#ffcf24':'#8d97a3');
+ L(STL2,1.3,EX[3]+12,-14,GX,-14);for(let c=0;c<3;c++)L(STL2,1.3,EX[c]+12,-14,EX[c+1]-12,-14);
+ for(let c=0;c<4;c++){cylinder(c,A[c],o2[c]||{})}
+ /* propeller hub */P(COWL,[[HUBX,CYY-4],[HUBX+7,CYY],[HUBX,CYY+4]],.45);prop(HUBX+1,CYY,20,CA,o.fast);
+ g.restore()}
+/* a smooth slow-motion warp: stroke k of the featured cylinder takes 5 of every 7 seconds */
+function warp(k,sp=1){const p=(T*sp/7)%1;return p<5/7?k*PI+PI*sm(p/(5/7)):(k+1)*PI+3*PI*((p-5/7)/(2/7))}
+const ANG=a0=>[0,1,2,3].map(c=>a0+c*PI);
+
+/* ---------- people ---------- */
+function seated(x,y,s,o){/* a cadet sitting on an upturned crate, no cap */BX(WOOD,x-6*s,y-6*s,12*s,6*s,.4);L(WOOD2,.3,x-6*s,y-3*s,x+6*s,y-3*s);
+ g.save();g.beginPath();g.rect(x-30,y-80,60,80-6*s-.2);g.clip();cad(x,y-6*s+13*s,s,o);g.restore();
+ const lg_='#26406e';limb(lg_,3.4*s,x-2.2*s,y-6.4*s,x-4.6*s,y-3.6*s,x-4.6*s,y-.4);limb(lg_,3.4*s,x+2.2*s,y-6.4*s,x+4.6*s,y-3.6*s,x+4.6*s,y-.4);O(K,x-5.2*s,y-.3,2.2*s,0,1.1*s);O(K,x+5.2*s,y-.3,2.2*s,0,1.1*s)}
+function team(st,run){/* six cadets on the beach act out the engine */
+ const ph=run?floor(T*.9)%4:-1;const k=ph;
+ const cr=-132,iv=-114,pi=-96,sk=-81,ev=-64,cm=-45,fy=50,by=42;
+ const open=(who)=>run&&((who==='iv'&&k===0)||(who==='ev'&&k===3));
+ const up=run?(k===0||k===2?((T*.9)%1):1-((T*.9)%1)):0;const ph2=run?(T*.9)%1:0;
+ const hy=-14-up*30;
+ /* back row: the two valves */
+ cad(iv,by,.72,kc(open('iv')?'grin':'smile',[.6,0],2,{L:open('iv')?[-15,-27]:undefined,R:open('iv')?[15,-27]:undefined}));
+ cad(ev,by,.72,kc(open('ev')?'grin':'smile',[-.6,0],4,{L:open('ev')?[-15,-27]:undefined,R:open('ev')?[15,-27]:undefined,long:true}));
+ /* front row */
+ cad(cr,fy,.82,kc(run?'talk':'smile',[1,0],1,{R:run?[10,-30]:undefined}));
+ seated(pi,fy,.82,kc('smile',[0,-.4],3,{L:[-6.4,hy],R:[6.4,hy],long:true}));
+ const clap=run&&k===1&&ph2>.7&&ph2<.95;cad(sk,fy,.82,kc(clap?'grin':'smile',[-1,-.4],0,{L:clap?[-17,-38]:[-9,-30],R:clap?[-15.5,-39]:[6.4,-11.6]}));
+ const tgt=k===0?[-9,-38]:k===3?[-6,-40]:undefined;cad(cm,fy,.82,kc('smile',[-1,0],2,{L:run&&tgt?tgt:undefined}));
+ if(clap){for(let j=0;j<6;j++){const b=j*TAU/6+T*8;L(YEL,.4,sk-13.4,fy-31.6,sk-13.4+cos(b)*2.8,fy-31.6+sin(b)*2.8)}}
+ return {cr,iv,pi,sk,ev,cm,fy,by,k}}
+
+/* ---------- the scenes ---------- */
+function wedge(){const ny0=PLY-22*PS,ny1=PLY-11*PS,nx=NOSE-6*PS;g.save();g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.moveTo(nx,ny0);g.lineTo(PX0-4,PY0-4);g.lineTo(PX0-4,PY1+4);g.lineTo(nx,ny1);g.closePath();g.fill();g.setLineDash([1.2,1]);L('rgba(20,22,28,.55)',.35,nx,ny0,PX0-4,PY0-4);L('rgba(20,22,28,.55)',.35,nx,ny1,PX0-4,PY1+4);g.setLineDash([]);g.restore()}
+function scene(){const s=S_();lake();
+ const flying=at('why','rep');
+ if(!flying){floatplane(NOSE,PLY,PS,{open:at('tune','q3'),sp:at('title','end')?1.2:at('tune','q3','q4')?6:0});if(!at('tune','q3'))wedge()}
+ loon(132+sin(T*.15)*8,44);
+ /* --- the engine panel: which slow-motion stroke? --- */
+ let A=ANG(T*1.5),o={c:{}},feat=-1,fk=-1;
+ const F={intake:[0,0],comp:[1,1],power:[3,2],exh:[2,3]};
+ if(F[CURID]){[feat,fk]=F[CURID];const a=warp(fk,.8);A=ANG(a-feat*PI)}
+ if(at('cyc')){if(s>0){fk=s-1;feat=0;A=ANG(warp(fk,.8))}else A=ANG(T*1.2)}
+ if(at('updown'))A=ANG(T*1.1);
+ if(at('cam','q2'))A=ANG(T*1.1);
+ if(at('table')){A=ANG(warp(0,.8))}
+ if(at('spark')){const p=(T*.12)%1,a=1.35*PI+p*1.05*PI;A=ANG(a-PI);feat=1}
+ if(at('late')){const a=warp(2,.55)+PI*0;A=ANG(a-2*PI);o.c[2]={late:true,sparkAt:2*PI+.7,smoke:false}}
+ if(at('back')){feat=1;if(s>=1){const p=(T*.3)%1,a=.15*PI+p*.75*PI;A=ANG(a-PI);o.c[1]={sparkAt:.45*PI,burned:s>=2}}else A=ANG(T*1.1)}
+ if(at('intake'))o.air=true,o.flow=true;if(at('cam')){o.gears=s>=1;for(let c=0;c<4;c++)o.c[c]={hl:s>=3?'cam':''}}
+ if(at('tune')||at('q3'))o.mag=true;if(at('rep','q1'))o.fast=false;
+ if(at('updown')&&s>=2)o.c[2]={hl:'crank'};
+ engine(A,o);
+ const X0=EX[0];
+ /* --- labels per slide --- */
+ if(at('cyc')){const st=cylState(A[0]);lab(SN[st.k],X0,-37,SC[st.k],3.2,SF[st.k]);if(s===0)lab('UN CYCLE = QUATRE TEMPS',X0+10,52.6,'#1d3f7a',2.2)}
+ if(F[CURID]){const X=EX[feat],st=cylState(A[feat]),on=st.k===fk;lab(SN[fk]+' TEMPS',X,-37,on?SC[fk]:'#8d97a3',3.2,on?SF[fk]:'#fff');
+  if(on&&s>=1){if(fk===0)lab('SOUPAPE D’ADMISSION OUVERTE',X-12,-31.4,'#3a9a4a',2.3);if(fk===3)lab('SOUPAPE D’ÉCHAPPEMENT OUVERTE',X+8,-31.4,'#b5452f',2.3);if(fk===1||fk===2)lab('LES DEUX SOUPAPES FERMÉES',X,-31.4,'#1d3f7a',2.3)}
+  if(on&&s>=2){const dn=fk===0||fk===2;const y0=dn?st.pT-5:st.pT-1,y1=dn?st.pT-1:st.pT-5;if(fk!==2||s>=3)arrow(X+5.6,y0,X+5.6,y1,'#ffcf24',.7);
+   if(fk===2&&s>=2&&s<3)lab('ÉTINCELLE',X-14,10.4,'#d42a20',2.2)}
+  if(fk===2&&s>=3)lab('LE GAZ PREND DE L’EXPANSION',X,52.6,'#d42a20',2.2)}
+ if(at('updown')){const st=cylState(A[2]);const X=EX[2],dn=st.k%2===0;arrow(X+5.6,dn?st.pT-5:st.pT-1,X+5.6,dn?st.pT-1:st.pT-5,'#ffcf24',.7);lab(dn?'BAS':'HAUT',X-19.6,14,'#1d3f7a',2.4);
+  if(s>=1)lab('TEMPS '+(st.k+1)+' SUR 4',X,-1.6,SC[st.k],2.4,SF[st.k]);
+  if(s>=2){const turn=st.a<TAU?1:2;lab('TOUR DE VILEBREQUIN '+turn+' SUR 2',X+10,52.6,'#d42a20',2.2);const sw=(st.a%TAU);g.strokeStyle='#ffcf24';g.lineWidth=.6;g.beginPath();g.arc(X,CYY,9.2,-PI/2,-PI/2+sw);g.stroke()}}
+ if(at('cam')){if(s>=1)lab('VILEBREQUIN',GX-14,48.6,'#1d3f7a',2.2);if(s>=2)lab('ENGRENAGES',GX-15,12,'#d42a20',2.2);if(s>=2)lab('ARBRE À CAMES',GX,-30.6,'#2f8a3a',2.2);if(s>=3)lab('LA CAME POUSSE LA SOUPAPE',EX[3]-4,-31.4,'#1f6fb5',2.1);if(s<1)lab('MÉCANISME DES SOUPAPES',GX-10,-31.4,'#1d3f7a',2.2)}
+ if(at('spark')){const X1=EX[1],st=cylState(A[1]);const rising=st.k===1;lab(rising?'COMPRESSION : LE PISTON MONTE':'TEMPS DE PUISSANCE',X1,-37,rising?'#2f8a3a':'#d42a20',2.8);if(s>=1)lab('LA COMBUSTION PREND DU TEMPS',X1+2,-31.4,'#1d3f7a',2.2);if(s>=2&&st.a>TAU-.4&&st.a<TAU+.25)lab('ÉTINCELLE',X1-14,10.4,'#d42a20',2.2)}
+ if(at('late')){const X=EX[2],st=cylState(A[2]);lab(st.k===2&&st.a<2*PI+1.2?'ÉTINCELLE TARDIVE':st.k===2?'PAS ENTIÈREMENT BRÛLÉ':SN[st.k],X,-37,st.k===2?'#d42a20':'#8d97a3',3);if(s>=2&&st.k===3)lab('FUMÉE BLEUE',X+30,-25,'#2f4fb5',2.4)}
+ if(at('back')&&s>=1){const X=EX[1],st=cylState(A[1]);const bang=st.a>.45*PI&&st.a<.7*PI;lab('SOUPAPE D’ADMISSION OUVERTE',X-10,-37,'#3a9a4a',2.4);
+  if(bang){for(let j=0;j<10;j++){const b=j*TAU/10;L(j%2?'#ffcf24':'#d42a20',.7,X-12,-27,X-12+cos(b)*6,-27+sin(b)*5)}O('rgba(255,160,60,.6)',X-12,-25,5,0);lab('RETOUR DE FLAMME',X-12,-31,'#d42a20',2.8)}
+  if(s>=2)lab('SOUPAPE BRÛLÉE',X+16,-31,'#2a1a12',2.2)}
+ if(at('table')){for(let c=0;c<4;c++){const X=EX[c],st=cylState(A[c]),on=st.k===c&&s>c;al(on||s<=c?1:.55,()=>lab(SN[c],X+2,-37,SC[c],2.8,SF[c]));
+   if(s>c){const t=c===0?'ADM. OUVERTE':c===3?'ÉCH. OUVERTE':'LES DEUX FERMÉES';lab(t,X+2,52.6,c===0?'#3a9a4a':c===3?'#b5452f':'#1d3f7a',2.6)}}}
+ if(at('q1'))lab('QUATRE CYLINDRES, QUATRE TEMPS',265,-37,'#1d3f7a',2.6);
+ if(at('q2')){lab('ARBRE À CAMES ET ENGRENAGES',300,-37,'#2f8a3a',2.6)}
+ /* --- lake scenes --- */
+ if(at('why')){const p=(T*.07)%1,x=30+p*150,lift=max(0,p-.55),y=58-lift*90,tl=-lift*.5;floatplane(x,y,1.05,{sp:8,spray:lift<.08,tilt:tl});lab('LE MOTEUR FAIT TOURNER L’HÉLICE',70,-30,'#1d3f7a',2.6)}
+ if(at('rep')){const x=20+sin(T*.3)*6,y=-12+cos(T*.25)*3;floatplane(x,y,1.1,{sp:9,tilt:-.14});if(s>=1)lab('DES MILLIERS DE FOIS PAR MINUTE',22,-46,'#1d3f7a',2.4);if(s>=2)lab('LE VILEBREQUIN FAIT TOURNER L’HÉLICE',24,12,'#d42a20',2.4)}
+ if(at('tune','q3')){const tx=117,ty=26;const fl=(T*3)%1<.18;cad(tx,ty,.62,kc('smile',[-1,0],1,{R:[-11,-24],L:[-9,-20],c:'#1d3f7a',hold(){}}));
+  /* timing light and meter */g.save();g.translate(tx-7.4,ty-16);BX('#2a2f36',-3.6,-1.4,5,2.8,.3);BX('#ffcf24',-4.4,-1,1,2,.2);g.restore();
+  if(fl){g.save();g.fillStyle='rgba(255,240,150,.45)';g.beginPath();g.moveTo(tx-12,ty-16);g.lineTo(NOSE-7*PS,PLY-19*PS);g.lineTo(NOSE-7*PS,PLY-13*PS);g.closePath();g.fill();g.restore()}
+  RR('#2a2f36',tx+2,ty-12,7,5,.6,.3);BX('#9fe0a0',tx+3,ty-11,5,3,.2);L('#1f5a2a',.25,tx+3.4,ty-9.4,tx+4.6,ty-10.4,tx+5.6,ty-9,tx+7.4,ty-10.2);
+  if(at('tune')){if(s>=1)lab('ENGRENAGES : SYNCHRONISATION APPROXIMATIVE',NOSE-8,-10,'#d42a20',2.3);if(s>=2)lab('OUTILS ÉLECTRONIQUES',tx+2,-14,'#1d3f7a',2.3)}}
+ if(at('act','rules')){const P6=team(s,at('rules'));
+  if(at('act')){const R6=[['VILEBREQUIN',P6.cr,P6.fy],['SOUPAPE D’ADMISSION',P6.iv,P6.by],['PISTON',P6.pi,P6.fy],['BOUGIE',P6.sk,P6.fy],['SOUPAPE D’ÉCHAPPEMENT',P6.ev,P6.by],['ARBRE À CAMES',P6.cm,P6.fy]];
+   R6.forEach(([t,x,y],i)=>{if(s>i){lab(t,x,y+3,['#1d3f7a','#3a9a4a','#1f6fb5','#d42a20','#b5452f','#2f8a3a'][i],2.3)}})}
+  else{const k=P6.k;bubble(SN[k]+'!',P6.cr+6,P6.fy-41.5,2.3/FS());if(s>=4)lab('PLUS VITE, JUSQU’À UNE ERREUR',-88,-6,'#d42a20',2.3)}}
+ if(at('end')){const bx=-24+sin(T*.6)*.4;/* a moored boat */P('#f4f4f4',[[bx-10,35],[bx+8,35],[bx+5,39],[bx-8,39]],.4);L('#1f6fb5',.5,bx-9,36.4,bx+7,36.4);BX('#d42a20',bx-9.6,33,2,3,.3);L(DK,.3,bx-8.6,33,bx-8.6,31.2);
+  /* a car on the shore road */const cx_=-150+((T*3)%60);BX('#1f6fb5',cx_-5,26.6,10,2.8,.35);P('#1f6fb5',[[cx_-3,26.6],[cx_-1.6,24.6],[cx_+2.4,24.6],[cx_+3.6,26.6]],.35);O(DK,cx_-3,29.4,.9,.25);O(DK,cx_+3,29.4,.9,.25)}
+}
+function frost(){const f=FIT[CURID];if(g.canvas.width<g.canvas.height)return;if(!f||!at('cyc','updown','intake','comp','power','exh','cam','spark','late','back'))return;const [k,cx,cy]=f,X=v=>cx+(v-12)/k,Y=v=>cy+(v-8)/k;
+ g.fillStyle=lg(X(-40),0,X(-22),0,'rgba(232,245,252,.9)','rgba(232,245,252,0)');g.fillRect(X(-140),Y(-90),X(-22)-X(-140),Y(90)-Y(-90))}
+const VIEWS={x:()=>{scene();frost();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const ORDERS=['title','why','cyc','updown','intake','comp','power','exh','rep','q1','cam','q2','spark','late','tune','q3','back','table','q4','act','rules','end'];
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene();frost()}}});
+const FIT={title:fitR([-12,-30,114,44]),why:fitR([-10,-40,130,62]),cyc:fitR([158,-40,222,56]),updown:fitR([236,-40,296,56]),intake:fitR([156,-42,214,56]),comp:fitR([200,-42,258,56]),
+ power:fitR([284,-42,378,58]),exh:fitR([236,-42,300,56]),rep:fitR([-24,-50,76,18]),q1:fitR([148,-52,382,62]),cam:fitR([286,-36,360,58]),q2:fitR([148,-52,382,62]),
+ spark:fitR([198,-40,258,52]),late:fitR([240,-42,306,56]),tune:fitR([66,-22,128,34]),q3:fitR([14,-30,132,40]),back:fitR([200,-42,256,56]),table:fitR([160,-42,330,58]),
+ q4:fitR([-22,-30,122,46]),act:fitR([-140,4,-36,57]),rules:fitR([-140,0,-36,57]),end:fitR([-112,-34,128,52])};
+const MOOD={title:'eve',end:'evening'};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
