@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-fr="1">
 <head>
 <meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EO M431.02 Review Game: Describe Flight Instruments</title>
 <meta name="claude:search" content="Review game for Air Cadets lesson EO M431.02, flight instruments. In the cockpit: every right answer brings the next flight instrument to life.">
@@ -447,7 +448,7 @@ function cockpitBG(mood='day',s){s=s||state();const ev=mood==='evening';g.save()
 function pitotTube(x,y,s,heat){g.save();g.translate(x,y);g.scale(s,s);BX('#9aa3ad',-1,-4,2,4,.3);RR(heat?'#ff7a3a':'#c9ced4',-1,-5,9,2,.6,.35);O('#14161c',8,-4,.5,0);g.restore()}
 function gyroRotor(x,y,r,tilt=0,spin=1,frame=0){g.save();g.translate(x,y);g.rotate(frame);g.strokeStyle='#5f6873';g.lineWidth=.6;g.beginPath();g.arc(0,0,r*1.3,0,TAU);g.stroke();L('#5f6873',.6,-r*1.3,0,r*1.3,0);g.restore();g.save();g.translate(x,y);g.rotate(tilt);
  g.beginPath();g.ellipse(0,0,r,r*.32,0,0,TAU);g.fillStyle='#c9a548';g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();for(let k=0;k<6;k++){const a=T*8*spin+k*TAU/6;O('#7a5a20',r*.8*cos(a),r*.26*sin(a),.3,0)}L(DARK,.6,0,-r*1.1,0,r*1.1);g.restore()}
-const CK=["PITOT STATIC", "ASI", "ALTIMETER", "VSI", "GYROSCOPE", "HEADING", "ATTITUDE", "TURN"];const BOARD="PANEL";
+const CK=["PITOT STATIC", "AIRSPEED", "ALTIMETER", "VERT. SPEED", "GYROSCOPE", "HEADING", "ATTITUDE", "TURN"];const BOARD="PANEL";
 function bay(PN,bad,done,age){/* the team's panel: each right answer brings the next instrument to life */const n=floor(PN+.001);const s=done?state():{bank:0,pitch:0,spd:0,alt:0,vs:0,hdg:0,turn:0,ball:0};cockpitBG('day',s);
  RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
  const live=floor(n*6/8),S2=state();SIX.forEach((k,i)=>{const x=15+(i%3)*9,y=25+floor(i/3)*8.4;const on=i<live||done;al(on?1:.35,()=>INST[k](x,y,3.8,on?S2:{bank:0,pitch:0,spd:0,alt:0,vs:0,hdg:0,turn:0,ball:0},{}))});
