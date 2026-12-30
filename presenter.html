@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presenter view</title>
+<meta name="title-fr" content="Vue présentateur">
+<script src="assets/lang.js"></script>
 <style>
 :root{--bg:#000;--ink:#fff;--ink-2:#9a9a9a;--rule:#2a2a2a;--hot:#ff4d3d;--ok:#5fd38a;--fast:#4da3ff;--font:"Helvetica Neue",Helvetica,Arial,"Roboto",system-ui,sans-serif}
 *{box-sizing:border-box;border-radius:0}
@@ -75,37 +77,39 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);min-h
 <body>
 <div class="app">
 <header>
- <h1 id="t"><small>Presenter view</small>Loading</h1>
+ <h1 id="t" data-fr="&lt;small&gt;Vue présentateur&lt;/small&gt;Chargement"><small>Presenter view</small>Loading</h1>
  <span class="clock" id="clock"></span><span class="clock">Powered by FSgt Chanchalani</span>
- <div class="timer"><b id="el">0:00</b><div class="paceh" aria-live="polite"><b id="ps">Not started</b><small id="pn">Press Start when you begin</small></div><button type="button" id="go">Start</button><button type="button" id="reset">Reset</button></div>
+ <div class="timer"><b id="el">0:00</b><div class="paceh" aria-live="polite"><b id="ps" data-fr="Pas commencé">Not started</b><small id="pn" data-fr="Appuyez sur Démarrer quand vous commencez">Press Start when you begin</small></div><button type="button" id="go" data-fr="Démarrer">Start</button><button type="button" id="reset" data-fr="Remettre à zéro">Reset</button></div>
 </header>
 <main>
  <section class="now">
-  <div class="lab"><span>Now showing</span><b id="pos"></b></div>
+  <div class="lab"><span data-fr="À l’écran">Now showing</span><b id="pos"></b></div>
   <div class="screen" id="sNow"><iframe id="fNow" title="Current slide" tabindex="-1"></iframe><div class="cover" title="Next"></div></div>
   <div class="ctrl">
-   <button type="button" class="big" id="back">‹ Back</button><button type="button" class="big main" id="next">Next ›</button>
-   <button type="button" id="open">Open the slides window</button>
+   <button type="button" class="big" id="back" data-fr="‹ Retour">‹ Back</button><button type="button" class="big main" id="next" data-fr="Suivant ›">Next ›</button>
+   <button type="button" id="open" data-fr="Ouvrir la fenêtre des diapositives">Open the slides window</button>
    <span class="live" id="live"><i></i><span>Slides window not open</span></span>
-   <p class="hint">Drag the slides window to the projector and press F for full screen. Arrow keys, space and most clickers work here.</p>
+   <p class="hint" data-fr="Faites glisser la fenêtre des diapositives vers le projecteur et appuyez sur F pour le plein écran. Les flèches, la barre d’espace et la plupart des télécommandes fonctionnent ici.">Drag the slides window to the projector and press F for full screen. Arrow keys, space and most clickers work here.</p>
   </div>
  </section>
  <aside class="side">
-  <div class="nextbox"><div class="lab"><span>Next</span><b id="npos"></b></div><div class="screen" id="sNext"><iframe id="fNext" title="Next slide" tabindex="-1"></iframe><div class="endcard">End of the slideshow</div></div></div>
-  <div class="notes" id="notes"><p class="empty">Loading the lesson plan</p></div>
+  <div class="nextbox"><div class="lab"><span data-fr="Suivante">Next</span><b id="npos"></b></div><div class="screen" id="sNext"><iframe id="fNext" title="Next slide" tabindex="-1"></iframe><div class="endcard" data-fr="Fin du diaporama">End of the slideshow</div></div></div>
+  <div class="notes" id="notes"><p class="empty" data-fr="Chargement du plan de leçon">Loading the lesson plan</p></div>
  </aside>
 </main>
 </div>
+<script>ACLApply()</script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const U=new URLSearchParams(location.search),ID=U.get('id')||'',miss=(U.get('miss')||'').split(',').filter(Boolean);
 const clock=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');/* minutes as h:mm, for plan times */
 const stopwatch=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=String(sec%60).padStart(2,'0');return h?h+':'+String(mm).padStart(2,'0')+':'+ss:mm+':'+ss};
-let L;try{const j=await (await fetch('lessons.json',{cache:'no-cache'})).json();L=(j.lessons||j).find(l=>l.id===ID)}catch(e){}
-if(!L||L.status!=='ready'){$('#t').innerHTML='<small>Presenter view</small>This lesson is not ready yet';return}
-document.title='Presenter: EO '+L.id+' '+L.title;$('#t').innerHTML=`<small>Presenter view · EO ${esc(L.id)}</small>${esc(L.title)}`;
-let P={parts:[]};try{P=await (await fetch(L.path+'/plan.json',{cache:'no-cache'})).json()}catch(e){}
+let LS;try{const j=await (await fetch('lessons.json',{cache:'no-cache'})).json();LS=(j.lessons||j).find(l=>l.id===ID)}catch(e){}
+if(!LS||LS.status!=='ready'){$('#t').innerHTML=L('<small>Presenter view</small>This lesson is not ready yet','<small>Vue présentateur</small>Cette leçon n’est pas encore prête');return}
+const FX=ACL_FR&&LS.fr?'.fr':'',TT=L(LS.title,LS.title_fr);
+document.title=L('Presenter: EO ','Présentateur : OCOM ')+LS.id+' '+TT;$('#t').innerHTML=`<small>${L('Presenter view · EO','Vue présentateur · OCOM')} ${esc(LS.id)}</small>${esc(TT)}`;
+let P={parts:[]};try{P=await (await fetch(LS.path+'/plan'+FX+'.json',{cache:'no-cache'})).json()}catch(e){}
 /* the plan, adapted for what the instructor has (same rule as the lesson page) */
 const parts=(P.parts||[]).map(x=>x.needs&&x.needs.some(n=>miss.includes(n))&&x.alt?{...x,...x.alt,adapted:true,points:x.alt.points||x.points}:x);
 let t=0;parts.forEach(x=>{x.a=t;t+=x.minutes;x.b=t});const total=t||+P.minutes||0;
@@ -115,12 +119,12 @@ parts.forEach(x=>x.sl=range(x.slides));
 const partFor=n=>{const own=parts.find(x=>x.sl.includes(n));if(own)return own;let best=null,bn=-1;parts.forEach(x=>x.sl.forEach(k=>{if(k<=n&&k>bn){bn=k;best=x}}));return best||parts.find(x=>x.sl.length)||parts[0]};
 /* slides: two previews that follow along, and the projector window */
 const q='?pv=1'+(miss.length?'&miss='+encodeURIComponent(miss.join(',')):'');
-const fNow=$('#fNow'),fNext=$('#fNext');fNow.src=L.path+'/slides.html'+q;fNext.src=L.path+'/slides.html'+q;
+const fNow=$('#fNow'),fNext=$('#fNext');fNow.src=LS.path+'/slides'+FX+'.html'+q;fNext.src=LS.path+'/slides'+FX+'.html'+q;
 const fit=()=>document.querySelectorAll('.screen').forEach(s=>{const f=s.querySelector('iframe');f.style.transform=`scale(${s.clientWidth/1280})`});addEventListener('resize',fit);fit();
 const ready=f=>new Promise(ok=>{const c=()=>{try{const D=f.contentWindow.Deck;if(D&&D.n)return ok(D)}catch(e){}setTimeout(c,100)};c()});
 let t0=null,acc=0,DN=null,DX=null,W=null;const mats=P.materials||[];const elapsed=()=>acc+(t0?(Date.now()-t0)/1000:0);
-function start(){if(t0){acc+=(Date.now()-t0)/1000;t0=null;$('#go').textContent='Resume'}else{t0=Date.now();$('#go').textContent='Pause'}tick()}
-$('#go').onclick=start;$('#reset').onclick=()=>{t0=null;acc=0;$('#go').textContent='Start';tick()};
+function start(){if(t0){acc+=(Date.now()-t0)/1000;t0=null;$('#go').textContent=L('Resume','Reprendre')}else{t0=Date.now();$('#go').textContent=L('Pause','Pause')}tick()}
+$('#go').onclick=start;$('#reset').onclick=()=>{t0=null;acc=0;$('#go').textContent=L('Start','Démarrer');tick()};
 let cur={i:0,s:0},liveT=0;
 /* When each slide should be on screen: a part's minutes are shared by its slides (a slide with more clicks gets more),
    and a part with no slides (a review game, an activity) adds its minutes to the slide shown just before it. */
@@ -132,16 +136,16 @@ function timeline(){const n=DN.n;W=[];let host=-1;const lead=[];
  for(let i=0;i<n;i++)if(!W[i])W[i]=i?{a:W[i-1].b,b:W[i-1].b}:{a:0,b:0};
  lead.forEach(x=>{x.host=0;W[0].a=0;(W[0].before=W[0].before||[]).push(x)});tick()}
 /* On time, ahead or behind, from where this slide should be in the plan. Green is on time, blue is too fast, red is behind. */
-function paceNow(e){const m=e/60;if(!t0&&!acc)return{s:'Not started',n:'Press Start when you begin',c:''};
+function paceNow(e){const m=e/60;if(!t0&&!acc)return{s:L('Not started','Pas commencé'),n:L('Press Start when you begin','Appuyez sur Démarrer quand vous commencez'),c:''};
  let w=W&&W[cur.i];if(!w){const x=partFor(cur.i+1);w=x?{a:x.a,b:x.b}:{a:0,b:total}}
- const last=DN&&cur.i>=DN.n-1;let s='On time',c='ok';
- if(last&&m>total+1){s=`Over time by ${Math.round(m-total)} min`;c='late'}
- else if(m>w.b+1){s=`Behind by ${Math.round(m-w.b)} min`;c='late'}else if(m<w.a-1){s=`Too fast: ahead by ${Math.round(w.a-m)} min`;c='fast'}
- const left=w.b*60-e,what=w.extra?'this slide and the '+w.extra.map(x=>x.name.toLowerCase()).join(' and '):'this slide';
- let nt=left>=0?`${stopwatch(left)} left for ${what}`:`${stopwatch(-left)} over on ${what}`;if(last&&m<=total)nt=`${stopwatch(total*60-e)} left in the lesson`;
- return{s,n:nt+(t0?'':' · paused'),c}}
+ const last=DN&&cur.i>=DN.n-1;let s=L('On time','À l’heure'),c='ok';
+ if(last&&m>total+1){s=L(`Over time by ${Math.round(m-total)} min`,`Dépassement de ${Math.round(m-total)} min`);c='late'}
+ else if(m>w.b+1){s=L(`Behind by ${Math.round(m-w.b)} min`,`En retard de ${Math.round(m-w.b)} min`);c='late'}else if(m<w.a-1){s=L(`Too fast: ahead by ${Math.round(w.a-m)} min`,`Trop vite : en avance de ${Math.round(w.a-m)} min`);c='fast'}
+ const left=w.b*60-e,what=w.extra?L('this slide and the ','cette diapositive et : ')+w.extra.map(x=>x.name.toLowerCase()).join(L(' and ',' et ')):L('this slide','cette diapositive');
+ let nt=left>=0?L(`${stopwatch(left)} left for ${what}`,`${stopwatch(left)} restantes pour ${what}`):L(`${stopwatch(-left)} over on ${what}`,`${stopwatch(-left)} de trop pour ${what}`);if(last&&m<=total)nt=L(`${stopwatch(total*60-e)} left in the lesson`,`${stopwatch(total*60-e)} restantes dans la leçon`);
+ return{s,n:nt+(t0?'':L(' · paused',' · en pause')),c}}
 /* What to do on this slide: the plan's own cues first, then the part's Do list on its first slide, then a prompt from what is on the slide. */
-const slideOf=d=>{const m=String(d).match(/\bslides?\s+(\d+)/i);return m?+m[1]:null};
+const slideOf=d=>{const m=String(d).match(/\b(?:slides?|diapositives?)\s+(\d+)/i);return m?+m[1]:null};
 const askQ=d=>/\bask\b.*\bquestions?\b|\b(check|quick.check|confirmation) questions?\b/i.test(d);
 function doNow(){if(!DN)return '';const n=cur.i+1,x=partFor(n),out=[],add=d=>{d=String(d).trim();if(d&&!out.includes(d))out.push(d)};
  let S=[];try{S=[...fNow.contentDocument.querySelectorAll('section.slide')]}catch(e){}
@@ -149,43 +153,43 @@ function doNow(){if(!DN)return '';const n=cur.i+1,x=partFor(n),out=[],add=d=>{d=
  const ex=x&&x.cues&&x.cues[n];[].concat(ex||[]).forEach(add);
  parts.forEach(p=>[].concat(p.do||[]).forEach(d=>{if(slideOf(d)===n)add(d)}));
  if(x&&x.sl.length&&Math.min(...x.sl)===n){const dos=[].concat(x.do||[]);
-  if(!dos.some(d=>/hand out|give out|pass out|distribut/i.test(d)))(x.needs||[]).map(id=>mats.find(m=>m.id===id)).filter(m=>m&&m.file).forEach(m=>add(`Hand out the ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}.`));
+  if(!dos.some(d=>/hand out|give out|pass out|distribut/i.test(d)))(x.needs||[]).map(id=>mats.find(m=>m.id===id)).filter(m=>m&&m.file).forEach(m=>add(L(`Hand out the ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}.`,`Distribuez : ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}.`)));
   dos.forEach(d=>{if(slideOf(d)===null&&!(partQ&&askQ(d)))add(d)})}
  else if(x)[].concat(x.do||[]).forEach(d=>{if(slideOf(d)===null&&/\b(per|each|every) slide\b/i.test(d))add(d)});
  if(x&&hasQ(n))[].concat(x.do||[]).forEach(d=>{if(slideOf(d)===null&&askQ(d))add(d)});
  if(!ex){const st=DN.steps(cur.i),qs=sec?sec.querySelectorAll('.q').length:0,hp=sec&&sec.querySelector('aside.say p'),hd=hp&&hp.textContent.trim().length<=60&&!/[.!]$/.test(hp.textContent.trim())?hp.textContent.trim():'';
-  if(sec&&sec.dataset.id==='end')add('Go over the three summary points. Cadets can scan the code on the screen to play the review game on their phones.');
-  else if(qs&&out.some(d=>/\b(ask|question)/i.test(d))&&st)add(`Click to show each answer after cadets reply.`);
-  else if(qs&&st)add(qs>1?`Ask the ${qs} questions one at a time. Let cadets answer, then click to show each answer.`:'Ask the question. Let cadets answer, then click to show the answer.');
-  else if(qs)add(qs>1?'Ask the questions and let cadets answer.':'Ask the question and let cadets answer.');
-  else if(st)add((hd?`Teach “${hd}”: click`:'Click')+` to bring in each point (${st} click${st>1?'s':''}) as you explain it.`);
-  else if(!out.length){add(hd?`Teach “${hd}” in your own words, using the lines under Say, then click Next.`:'Teach this slide in your own words, using the lines under Say, then click Next.')}}
+  if(sec&&sec.dataset.id==='end')add(L('Go over the three summary points. Cadets can scan the code on the screen to play the review game on their phones.','Passez en revue les trois points du résumé. Les cadets peuvent balayer le code à l’écran pour jouer au jeu de révision sur leur téléphone.'));
+  else if(qs&&out.some(d=>/\b(ask|question)/i.test(d))&&st)add(L(`Click to show each answer after cadets reply.`,`Cliquez pour afficher chaque réponse après celle des cadets.`));
+  else if(qs&&st)add(qs>1?L(`Ask the ${qs} questions one at a time. Let cadets answer, then click to show each answer.`,`Posez les ${qs} questions une à la fois. Laissez les cadets répondre, puis cliquez pour afficher chaque réponse.`):L('Ask the question. Let cadets answer, then click to show the answer.','Posez la question. Laissez les cadets répondre, puis cliquez pour afficher la réponse.'));
+  else if(qs)add(qs>1?L('Ask the questions and let cadets answer.','Posez les questions et laissez les cadets répondre.'):L('Ask the question and let cadets answer.','Posez la question et laissez les cadets répondre.'));
+  else if(st)add(ACL_FR?(hd?`Enseignez « ${hd} » : cliquez`:'Cliquez')+` pour faire apparaître chaque point (${st} clic${st>1?'s':''}) en l’expliquant.`:(hd?`Teach “${hd}”: click`:'Click')+` to bring in each point (${st} click${st>1?'s':''}) as you explain it.`);
+  else if(!out.length){add(ACL_FR?(hd?`Enseignez « ${hd} » dans vos mots, à l’aide des lignes sous Dire, puis cliquez sur Suivant.`:'Enseignez cette diapositive dans vos mots, à l’aide des lignes sous Dire, puis cliquez sur Suivant.'):hd?`Teach “${hd}” in your own words, using the lines under Say, then click Next.`:'Teach this slide in your own words, using the lines under Say, then click Next.')}}
  const w=W&&W[cur.i],bits=[];
  (w&&w.before||[]).forEach(p=>bits.push(p));(w&&w.extra||[]).forEach(p=>bits.push(p));
- const after=bits.map(p=>`<div class="after"><p>${w.before&&w.before.includes(p)?'Before this slide':'When this slide is done'}: <b>${esc(p.name)}</b>, ${p.minutes} min</p>${[].concat(p.do||[]).length?'<ul>'+[].concat(p.do).map(d=>`<li>${esc(d)}</li>`).join('')+'</ul>':''}${/game/i.test(p.name)?`<a class="b" href="${esc(L.path)}/game.html" target="acl-game-${esc(L.id)}">Open the review game</a>`:''}</div>`).join('');
- return `<div class="donow"><h3>Do now</h3><ul>${out.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${after}</div>`}
+ const after=bits.map(p=>`<div class="after"><p>${w.before&&w.before.includes(p)?L('Before this slide','Avant cette diapositive'):L('When this slide is done','Quand cette diapositive est terminée')}: <b>${esc(p.name)}</b>, ${p.minutes} min</p>${[].concat(p.do||[]).length?'<ul>'+[].concat(p.do).map(d=>`<li>${esc(d)}</li>`).join('')+'</ul>':''}${/game|jeu/i.test(p.name)?`<a class="b" href="${esc(LS.path)}/game${FX}.html" target="acl-game-${esc(LS.id)}">${L('Open the review game','Ouvrir le jeu de révision')}</a>`:''}</div>`).join('');
+ return `<div class="donow"><h3>${L('Do now','À faire maintenant')}</h3><ul>${out.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${after}</div>`}
 function tick(){const e=elapsed(),m=e/60;$('#el').textContent=stopwatch(e);$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  const x=partFor(cur.i+1),pace=$('#pace'),mk=$('#mk');if(mk&&total)mk.style.left=Math.min(100,m/total*100)+'%';
  const P_=paceNow(e);$('#el').className=P_.c;$('#ps').className=P_.c;$('#ps').textContent=P_.s;$('#pn').textContent=P_.n;
- if(pace&&x)pace.innerHTML=`<span>Lesson ${stopwatch(e)} of ${stopwatch(total*60)}</span><b class="${P_.c}">${esc(P_.s)}</b>`;
- const on=Date.now()-liveT<4000;$('#live').classList.toggle('on',on);$('#live span').textContent=on?'Slides window in step':'Slides window not open'}
+ if(pace&&x)pace.innerHTML=`<span>${L('Lesson','Leçon')} ${stopwatch(e)} ${L('of','sur')} ${stopwatch(total*60)}</span><b class="${P_.c}">${esc(P_.s)}</b>`;
+ const on=Date.now()-liveT<4000;$('#live').classList.toggle('on',on);$('#live span').textContent=on?L('Slides window in step','Fenêtre des diapositives synchronisée'):L('Slides window not open','Fenêtre des diapositives non ouverte')}
 setInterval(tick,500);tick();
 DN=await ready(fNow);DX=await ready(fNext);timeline();
 const ch=new BroadcastChannel('acl-present-'+ID);cur={i:DN.i,s:DN.step};
 function show(){DN.go(cur.i,cur.s);const last=cur.i>=DN.n-1;$('#sNext').classList.toggle('end',last);if(!last)DX.go(cur.i+1,0);
- const st=DN.steps(cur.i);$('#pos').textContent=`Slide ${cur.i+1} of ${DN.n}`+(st?` · step ${cur.s} of ${st}`:'');$('#npos').textContent=last?'':`Slide ${cur.i+2}`;notes()}
+ const st=DN.steps(cur.i);$('#pos').textContent=L(`Slide ${cur.i+1} of ${DN.n}`,`Diapositive ${cur.i+1} sur ${DN.n}`)+(st?L(` · step ${cur.s} of ${st}`,` · étape ${cur.s} sur ${st}`):'');$('#npos').textContent=last?'':L(`Slide ${cur.i+2}`,`Diapositive ${cur.i+2}`);notes()}
 function send(){ch.postMessage({t:'go',i:cur.i,s:cur.s})}
 function move(d){if(!t0&&!acc)start();d>0?DN.next():DN.prev();cur={i:DN.i,s:DN.step};show();send()}
 /* what to say on the current slide: the full text kept in the slide's <aside class="say"> */
 function slideSay(){try{const sec=fNow.contentDocument.querySelectorAll('section.slide')[cur.i],a=sec&&sec.querySelector('aside.say');if(!a)return '';const ps=[...a.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);
- return ps.length?`<div class="onslide"><h3>Say on this slide</h3><p class="t">${esc(ps[0])}</p>${ps.length>1?'<ul>'+ps.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}</div>`:''}catch(e){return ''}}
-function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML=doNow()+slideSay()||'<p class="empty">No plan notes for this slide.</p>';return}
+ return ps.length?`<div class="onslide"><h3>${L('Say on this slide','À dire sur cette diapositive')}</h3><p class="t">${esc(ps[0])}</p>${ps.length>1?'<ul>'+ps.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}</div>`:''}catch(e){return ''}}
+function notes(){const x=partFor(cur.i+1);if(!x){$('#notes').innerHTML=doNow()+slideSay()||`<p class="empty">${L('No plan notes for this slide.','Aucune note du plan pour cette diapositive.')}</p>`;return}
  const k=parts.indexOf(x)+1,list=(a,c='')=>a&&a.length?'<ul>'+(typeof a==='string'?[a]:a).map(v=>`<li class="${c}">${esc(v)}</li>`).join('')+'</ul>':'';
- $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div>${doNow()}${slideSay()}<h2>${esc(x.name)}${x.adapted?'<span class="tag">Adapted</span>':''}</h2><p class="plan">Part ${k} of ${parts.length} · planned ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?' · slides '+esc(x.slides):''}</p>`+
-  (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?'<h3>Do in this part</h3>'+list(x.do):'')+(x.points&&x.points.length?'<h3>Teach</h3>'+list(x.points):'')+(x.say&&x.say.length?'<h3>Say</h3>'+list(x.say,'say'):'');
+ $('#notes').innerHTML=`<div class="pace" id="pace"></div><div class="track" id="track"></div>${doNow()}${slideSay()}<h2>${esc(x.name)}${x.adapted?`<span class="tag">${L('Adapted','Adaptée')}</span>`:''}</h2><p class="plan">${L('Part','Partie')} ${k} ${L('of','sur')} ${parts.length} · ${L('planned','prévue')} ${clock(x.a)}–${clock(x.b)} · ${x.minutes} min${x.slides?L(' · slides ',' · diapositives ')+esc(x.slides):''}</p>`+
+  (x.adapted&&x.note?`<p class="note">${esc(x.note)}</p>`:'')+(x.do&&x.do.length?`<h3>${L('Do in this part','À faire dans cette partie')}</h3>`+list(x.do):'')+(x.points&&x.points.length?`<h3>${L('Teach','Enseigner')}</h3>`+list(x.points):'')+(x.say&&x.say.length?`<h3>${L('Say','Dire')}</h3>`+list(x.say,'say'):'');
  $('#track').innerHTML=parts.map(p=>`<span class="${p===x?'cur':''}" style="left:${p.a/total*100}%;width:calc(${p.minutes/total*100}% - 2px)"></span>`).join('')+'<em id="mk"></em>';tick()}
 $('#next').onclick=()=>move(1);$('#back').onclick=()=>move(-1);$('#sNow .cover').onclick=()=>move(1);
-$('#open').onclick=()=>{const w=window.open(L.path+'/slides.html'+(miss.length?'?miss='+encodeURIComponent(miss.join(',')):'')+'#s'+(cur.i+1)+(cur.s?'-'+cur.s:''),'acl-show-'+ID,'popup,width=1280,height=720');if(w)w.focus()};
+$('#open').onclick=()=>{const w=window.open(LS.path+'/slides'+FX+'.html'+(miss.length?'?miss='+encodeURIComponent(miss.join(',')):'')+'#s'+(cur.i+1)+(cur.s?'-'+cur.s:''),'acl-show-'+ID,'popup,width=1280,height=720');if(w)w.focus()};
 ch.onmessage=e=>{const d=e.data||{};liveT=Date.now();if(d.t==='at'&&(d.i!==cur.i||d.s!==cur.s)){cur={i:d.i,s:d.s};show()}if(d.t==='open')send()};
 setInterval(()=>ch.postMessage({t:'hello'}),2000);ch.postMessage({t:'hello'});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(e.target.closest('button')&&(k===' '||k==='Enter'))return;

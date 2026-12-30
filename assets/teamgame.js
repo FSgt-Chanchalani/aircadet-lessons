@@ -18,6 +18,7 @@
      on: {show(item, team), answer(ok, team, gain, item, gave), pass(from, to), end(teams), menu()}
    })
    Read TeamGame.teams [{name, score, ok, n}], .cur (team on turn), .item, .phase ('menu'|'q'|'fb'|'end'), .left, .limit, .steal. */
+const _t=(en,fr)=>document.documentElement.lang==='fr'?fr:en;
 (function () {
   const G = window.TeamGame = { teams: [], cur: 0, item: null, phase: 'menu', left: 0, limit: 0, steal: null };
   const $ = s => document.querySelector(s), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
@@ -41,7 +42,7 @@
     if (!(window._acl && window._acl())) return;
     npl = list ? 1 : +document.querySelector('[name=pl]:checked').value; G.limit = +document.querySelector('[name=tm]:checked').value;
     items = list || build(); ix = 0;
-    G.teams = Array.from({ length: npl }, (_, i) => ({ name: npl > 1 ? (C.teamNames || ['Team 1', 'Team 2'])[i] : (C.scoreName || 'Score'), score: C.start || 0, ok: 0, n: 0 }));
+    G.teams = Array.from({ length: npl }, (_, i) => ({ name: npl > 1 ? (C.teamNames || [_t('Team 1','Équipe 1'), _t('Team 2','Équipe 2')])[i] : (C.scoreName || _t('Score','Pointage')), score: C.start || 0, ok: 0, n: 0 }));
     $('#menu').hidden = true; $('#end').hidden = true; $('#play').hidden = false;
     const sc = $('#scores'); if (sc) sc.replaceChildren(...G.teams.map(t => { const d = document.createElement('div'); d.className = 'team'; d.innerHTML = '<span class="nm"></span> <b class="pts"></b>'; d.querySelector('.nm').textContent = t.name; t.el = d; return d }));
     show();
@@ -53,13 +54,13 @@
     if (G.item.d && G.item.d.stop) try { G.item.d.stop() } catch (e) {}
     const it = G.item, t = who(), rnd = it.round !== undefined, task = !!it.task || rnd; if (it.task && st === null) it.d = C.sections[it.l].task(); if (rnd) { const R = C.sections[it.l].rounds[it.round]; it.type = R.type; it.d = R.make() }
     $('#qb h2').textContent = task ? it.d.q : it.q[0];
-    const w = $('#qb .who'); if (w) { w.textContent = [npl > 1 ? t.name : '', G.steal !== null ? 'Steal: right scores, wrong costs nothing' : '', rnd ? ({ match: 'Match up', rapid: 'Rapid fire', custom: 'Challenge' }[it.type] || 'Task') : task ? 'Task' : ''].filter(Boolean).join(' · '); w.hidden = !w.textContent }
-    const pb = $('#pass'); pb.hidden = false; pb.disabled = false; pb.textContent = npl > 1 && G.steal === null ? 'Pass to ' + G.teams[(ix + 1) % npl].name : 'Show answer';
+    const w = $('#qb .who'); if (w) { w.textContent = [npl > 1 ? t.name : '', G.steal !== null ? _t('Steal: right scores, wrong costs nothing','Vol : une bonne réponse marque, une mauvaise ne coûte rien') : '', rnd ? ({ match: _t('Match up','Associer'), rapid: _t('Rapid fire','Tir rapide'), custom: _t('Challenge','Défi') }[it.type] || _t('Task','Tâche')) : task ? _t('Task','Tâche') : ''].filter(Boolean).join(' · '); w.hidden = !w.textContent }
+    const pb = $('#pass'); pb.hidden = false; pb.disabled = false; pb.textContent = npl > 1 && G.steal === null ? _t('Pass to ','Passer à ') + G.teams[(ix + 1) % npl].name : _t('Show answer','Afficher la réponse');
     const tm = $('#tm'); if (tm) tm.hidden = rnd ? it.type !== 'rapid' : (task || !G.limit);
     const o = $('#opts'), k = $('#task'); o.hidden = task; k.hidden = !task;
     k.style.gridTemplateColumns = '';
     if (rnd) { round(it, k) } else if (task) {
-      const chk = document.createElement('button'); chk.type = 'button'; chk.className = 'check'; chk.textContent = 'Check';
+      const chk = document.createElement('button'); chk.type = 'button'; chk.className = 'check'; chk.textContent = _t('Check','Vérifier');
       const btns = sh(it.d.order.map((s, i) => i)).map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'piece'; b.textContent = it.d.order[i]; b.dataset.i = i;
         b.onclick = () => { if (G.phase !== 'q') return; const p = seq.indexOf(i); p < 0 ? seq.push(i) : seq.splice(p, 1); draw() }; return b });
       const draw = () => { btns.forEach(b => { const p = seq.indexOf(+b.dataset.i); b.dataset.n = p < 0 ? '' : p + 1; b.classList.toggle('in', p >= 0) }); chk.disabled = seq.length < btns.length };
@@ -78,14 +79,14 @@
       k.style.gridTemplateColumns = '1fr 1fr';
       const lb = L.map(i => { const b = mkBtn('piece mL', d.pairs[i][0]); b.dataset.n = String.fromCharCode(65 + i); b.onclick = () => { if (G.phase !== 'q') return; sel = i; draw() }; return b });
       const rb = R.map(i => { const b = mkBtn('piece mR', d.pairs[i][1]); b.dataset.i = i; b.onclick = () => { if (G.phase !== 'q' || sel === null) return; Object.keys(pick).forEach(x => { if (pick[x] === sel) delete pick[x] }); pick[i] = sel; sel = null; draw() }; return b });
-      const chk = mkBtn('check', 'Check'); chk.style.gridColumn = '1 / -1';
+      const chk = mkBtn('check', _t('Check','Vérifier')); chk.style.gridColumn = '1 / -1';
       const draw = () => { lb.forEach((b, i) => b.classList.toggle('in', i === sel || Object.values(pick).includes(i))); rb.forEach(b => { const v = pick[b.dataset.i]; b.dataset.n = v === undefined ? '' : String.fromCharCode(65 + v); b.classList.toggle('in', v !== undefined) }); chk.disabled = Object.keys(pick).length < L.length };
       chk.onclick = () => { const right = L.filter(i => pick[i] === i).length; answer(right === L.length, false, null, right / L.length) };
       const rows = []; for (let i = 0; i < L.length; i++) rows.push(lb[i], rb[i]); k.replaceChildren(...rows, chk); draw();
     } else if (it.type === 'rapid') {
       const list = sh(d.items), secs = d.secs || 25; let n = 0, good = 0, t0 = performance.now();
       const st = document.createElement('div'); st.className = 'piece rapid'; st.style.gridColumn = '1 / -1'; st.style.minHeight = '84px'; st.style.fontSize = '1.15em';
-      const tb = mkBtn('opt', 'True'), fb = mkBtn('opt', 'False'); tb.dataset.n = 'T'; fb.dataset.n = 'F'; k.style.gridTemplateColumns = '1fr 1fr';
+      const tb = mkBtn('opt', _t('True','Vrai')), fb = mkBtn('opt', _t('False','Faux')); tb.dataset.n = 'T'; fb.dataset.n = 'F'; k.style.gridTemplateColumns = '1fr 1fr';
       const score = document.createElement('div'); score.className = 'piece'; score.style.gridColumn = '1 / -1'; score.dataset.n = '✓';
       const nxt = () => { if (n >= list.length) return end(); st.textContent = list[n][0]; st.dataset.n = n + 1; score.textContent = good + ' right so far'; };
       const pickA = v => { if (G.phase !== 'q') return; const ok = list[n][1] === v; if (ok) good++; const b = v ? tb : fb; b.classList.add(ok ? 'ok' : 'no'); setTimeout(() => b.classList.remove('ok', 'no'), 250); n++; nxt() };
@@ -106,10 +107,10 @@
     $('#pass').hidden = true; document.querySelectorAll('#opts .opt').forEach((b, i) => { b.disabled = true; if (opts[i] === 0) b.classList.add('ok'); else if (b === btn) b.classList.add('no') });
     document.querySelectorAll('#task button').forEach(b => b.disabled = true);
     const f = $('#fb'); f.classList.toggle('bad', !ok);
-    f.querySelector('h2').textContent = gave ? 'Answer shown' : (!ok && t.score > a0) ? 'Partly right, +' + fmt(t.score - a0) : ok ? (G.steal !== null ? 'Stolen! +' : 'Correct, +') + fmt(t.score - a0) : (t.score !== a0 ? 'Not quite, −' + fmt(a0 - t.score) : 'Not quite, nothing lost');
-    const right = rnd ? (it.type === 'match' ? it.d.pairs.map(p => p[0] + ' = ' + p[1]).join('; ') : it.type === 'rapid' ? (it.d._res ? 'You got ' + it.d._res + '. ' : '') + it.d.answerText : ((it.d._msg ? it.d._msg + '. ' : '') + (it.d.answer || ''))) : task ? it.d.order.join(' → ') : it.q[1][0];
-    f.querySelector('p').textContent = (ok && !(rnd && it.type === 'rapid') ? '' : (rnd ? '' : 'Answer: ') + right + (right ? '. ' : '')) + (task ? (it.d.why || '') : it.q[2]);
-    f.querySelector('button').textContent = ix + 1 < items.length ? 'Next' : 'See results';
+    f.querySelector('h2').textContent = gave ? _t('Answer shown','Réponse affichée') : (!ok && t.score > a0) ? _t('Partly right, +','En partie juste, +') + fmt(t.score - a0) : ok ? (G.steal !== null ? _t('Stolen! +','Volé! +') : _t('Correct, +','Bonne réponse, +')) + fmt(t.score - a0) : (t.score !== a0 ? _t('Not quite, −','Pas tout à fait, −') + fmt(a0 - t.score) : _t('Not quite, nothing lost','Pas tout à fait, rien de perdu'));
+    const right = rnd ? (it.type === 'match' ? it.d.pairs.map(p => p[0] + ' = ' + p[1]).join('; ') : it.type === 'rapid' ? (it.d._res ? _t('You got ','Vous avez eu ') + it.d._res + '. ' : '') + it.d.answerText : ((it.d._msg ? it.d._msg + '. ' : '') + (it.d.answer || ''))) : task ? it.d.order.join(' → ') : it.q[1][0];
+    f.querySelector('p').textContent = (ok && !(rnd && it.type === 'rapid') ? '' : (rnd ? '' : _t('Answer: ','Réponse : ')) + right + (right ? '. ' : '')) + (task ? (it.d.why || '') : it.q[2]);
+    f.querySelector('button').textContent = ix + 1 < items.length ? _t('Next','Suivant') : _t('See results','Voir les résultats');
     f.hidden = false; scores(); on('answer', ok, G.cur, t.score - a0, it, !!gave); f.querySelector('button').focus({ preventScroll: true });
   }
   function pass() { if (G.phase !== 'q') return; if (npl > 1 && G.steal === null) { const to = (ix + 1) % npl; on('pass', G.cur, to); show(to) } else answer(false, true) }
@@ -117,7 +118,7 @@
   function finish() {
     G.phase = 'end'; $('#fb').hidden = true; $('#play').hidden = true; const e = $('#end'); e.hidden = false; e.scrollTop = 0;
     const [a, b] = G.teams, ok = items.filter(i => i.res).length;
-    e.querySelector('h1').textContent = npl > 1 ? (a.score === b.score ? 'A tie at ' + fmt(a.score) : (a.score > b.score ? a.name : b.name) + ' wins') : (C.scoreName || 'Score') + ': ' + fmt(a.score);
+    e.querySelector('h1').textContent = npl > 1 ? (a.score === b.score ? _t('A tie at ','Égalité à ') + fmt(a.score) : (a.score > b.score ? a.name : b.name) + _t(' wins',' gagne')) : (C.scoreName || _t('Score','Pointage')) + ': ' + fmt(a.score);
     $('#sum').textContent = npl > 1 ? G.teams.map(t => `${t.name}: ${fmt(t.score)}, ${t.ok} of ${t.n} correct`).join('. ') + '.' : `${ok} of ${items.length} correct.`;
     $('#end .res').replaceChildren(...C.sections.map((s, l) => { const its = items.filter(i => i.l === l); if (!its.length) return ''; const k = its.filter(i => i.res).length, d = document.createElement('div'); d.innerHTML = '<span></span><i><b></b></i><span></span>'; d.children[0].textContent = s.name; d.querySelector('b').style.width = k / its.length * 100 + '%'; d.children[2].textContent = k + '/' + its.length; return d }).filter(Boolean));
     const miss = items.filter(i => !i.res); $('#mw').hidden = $('#prac').hidden = !miss.length;

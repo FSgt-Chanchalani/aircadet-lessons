@@ -18,7 +18,7 @@
     frame=d.createElement('iframe');frame.src=location.href;frame.title='Air Cadet Lessons';
     frame.setAttribute('allow','fullscreen');frame.setAttribute('allowfullscreen','');
     frame.style.cssText='border:0;width:100%;height:100%;display:block';
-    var back=d.createElement('button');back.type='button';back.textContent='\u2190 Back';back.setAttribute('aria-label','Back to the previous page');
+    var back=d.createElement('button');back.type='button';var F_=window.ACL_FR;back.textContent=F_?'\u2190 Retour':'\u2190 Back';back.setAttribute('aria-label',F_?'Retour à la page précédente':'Back to the previous page');
     back.style.cssText='position:absolute;left:10px;top:10px;z-index:2;display:none;font:400 13px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:6px 12px;border:0;background:rgba(17,17,17,.72);color:#fff;cursor:pointer';
     back.onclick=function(){try{frame.contentWindow.history.back()}catch(e){}};
     frame.onload=function(){try{d.title=frame.contentDocument.title;var p=frame.contentWindow.location.pathname;back.style.display=/\/lessons\/.+\.(html|pdf)$/.test(p)?'block':'none'}catch(e){back.style.display='block'}};
@@ -39,7 +39,7 @@
     var top=d.querySelector('header.top');if(!top||top.querySelector('.fsb'))return;
     var b=d.createElement('button');b.type='button';b.className='fsb';
     function on(){return framed||!!fsEl(d)}
-    function label(){var o=on();b.textContent=o?'Exit full screen':'Full screen';b.setAttribute('aria-pressed',o?'true':'false')}
+    function label(){var o=on();var F_=window.ACL_FR;b.textContent=o?(F_?'Quitter le plein écran':'Exit full screen'):(F_?'Plein écran':'Full screen');b.setAttribute('aria-pressed',o?'true':'false')}
     b.onclick=function(){
       if(framed){try{exitFs(w.top.document)}catch(e){}return}
       if(fsEl(d))exitFs(d);else open();
