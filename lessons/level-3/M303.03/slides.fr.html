@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M303.03 S'exercer à l'autoévaluation</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M303.03, pratiquer l’autoévaluation. La classe de l’escadron : la réflexion et l’autoévaluation, trouver son point de départ avec des grilles, la rétroaction, l’aide et les objectifs.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm senior cadet after an expedition.
+   IDEA: a quiet lake below the mountains after an expedition: a cadet sits on a rock with a journal, looks at the reflection in the water, marks the two rubrics, and sets new goals on the peaks across the lake.
+   PICTURE: inked mountains mirrored in a lake, a cadet with a journal on a rock, rubric cards with green ticks, a trailhead sign, goal flags on two peaks, a circle of cadets by the water.
+   COLOUR and TYPE: sky and lake blue, mountain grey, grass green, ticks green. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the lake right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M303.03 · 30 min</p><h1 class="lt">S'exercer à l'autoévaluation</h1><p class="big">Pratiquer l’autoévaluation</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>S'exercer à l'autoévaluation</p><p>Pratiquer l’autoévaluation : se faire une image claire de soi.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Voir où progresser</h2><p class="big">L’autoévaluation vous montre quoi améliorer</p><p class="big"><b>Évaluation au service de l’apprentissage</b></p></div><aside class="say" hidden=""><p>Voir où progresser</p><p>L’autoévaluation vous montre quoi améliorer.</p><p>C’est une pierre angulaire de l’évaluation au service de l’apprentissage, et elle vérifie que les objectifs sont atteints.</p></aside></section>
+<section class="slide" data-id="reflect"><div class="col"><p class="k">Partie 1 · Deux mots</p><h2>Réflexion</h2><p class="big">Elle peut porter sur n’importe quoi</p></div><aside class="say" hidden=""><p>Réflexion</p><p>Une considération longue et attentive.</p><p>Elle peut porter sur n’importe quoi. Elle vient habituellement juste après une action.</p></aside></section>
+<section class="slide" data-id="assess"><div class="col"><p class="k">Partie 1 · Deux mots</p><h2>Autoévaluation</h2></div><aside class="say" hidden=""><p>Autoévaluation</p><p>S’évaluer soi-même : ses actions, ses attitudes ou son rendement.</p></aside></section>
+<section class="slide" data-id="first" data-steps="2"><div class="col"><p class="k">Partie 1 · L’ordre</p><h2>Développer, puis juger</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Réfléchissez d’abord à vous-même</li>
+<li class="big" data-s="2">Puis faites l’autoévaluation</li></ul></div><aside class="say" hidden=""><p>Développer, puis juger</p><p>Réfléchissez d’abord à vous-même.</p><p>Puis faites l’autoévaluation.</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Vérification · Partie 1</p><ol class="qc">
+<li><span class="q">Qu’est-ce que la réflexion?</span><div class="ans" data-s="1"><span>Une <b>considération</b> longue et attentive.</span></div></li>
+<li><span class="q">Qu’est-ce que l’autoévaluation?</span><div class="ans" data-s="2"><span>S’évaluer <b>soi-même</b> : ses actions, ses attitudes ou son rendement.</span></div></li>
+<li><span class="q">Quand devez-vous réfléchir à vous-même?</span><div class="ans" data-s="3"><span><b>Avant</b> l’autoévaluation.</span></div></li></ol></div><aside class="say" hidden=""><p>Qu’est-ce que la réflexion?</p><p>Une considération longue et attentive.</p><p>Qu’est-ce que l’autoévaluation?</p><p>S’évaluer soi-même : ses actions, ses attitudes ou son rendement.</p><p>Quand devez-vous réfléchir à vous-même?</p><p>Avant l’autoévaluation.</p></aside></section>
+<section class="slide" data-id="base"><div class="col"><p class="k">Partie 2 · Activité</p><h2>Trouvez votre point de départ</h2><p class="big">Un point de départ, c’est là où vous êtes maintenant</p><p class="big"><b>Qualités de base en leadership</b>, <b>dynamique d’équipe positive</b></p></div><aside class="say" hidden=""><p>Trouvez votre point de départ</p><p>Un point de départ, c’est là où vous êtes maintenant.</p><p>Aujourd’hui : vos qualités de base en leadership et votre dynamique d’équipe positive.</p></aside></section>
+<section class="slide" data-id="rubrics" data-steps="3"><div class="col"><p class="k">Partie 2 · Comment</p><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Les trois dernières années</li>
+<li class="big" data-s="2">Deux grilles</li>
+<li class="big" data-s="3">Vous avez 8 minutes</li></ul></div><aside class="say" hidden=""><p>Repensez à vos trois dernières années chez les cadets.</p><p>Deux grilles. Réfléchissez à chaque catégorie avant de la noter.</p><p>Vous avez 8 minutes.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Vérification · Partie 2</p><ol class="qc">
+<li><span class="q">Sur quoi portent les deux grilles?</span><div class="ans" data-s="1"><span>Les <b>qualités de base en leadership</b> et la <b>dynamique d’équipe positive</b>.</span></div></li>
+<li><span class="q">À quoi repensez-vous d’abord?</span><div class="ans" data-s="2"><span>À vos <b>trois dernières années</b> dans le programme.</span></div></li>
+<li><span class="q">Qu’est-ce que cela vous donne?</span><div class="ans" data-s="3"><span>Un <b>point de départ</b> : là où vous êtes maintenant.</span></div></li></ol></div><aside class="say" hidden=""><p>Sur quoi portent les deux grilles?</p><p>Les qualités de base en leadership et la dynamique d’équipe positive.</p><p>À quoi repensez-vous d’abord?</p><p>Vos trois dernières années dans le programme.</p><p>Qu’est-ce que cela vous donne?</p><p>Un point de départ : là où vous êtes maintenant.</p></aside></section>
+<section class="slide" data-id="fb"><div class="col"><p class="k">Partie 3 · Après l’évaluation</p><h2>La rétroaction : un deuxième regard</h2><p class="big">La rétroaction, ce sont des conseils des autres</p><p class="big">Elle vous donne des idées pour vous améliorer</p></div><aside class="say" hidden=""><p>La rétroaction : un deuxième regard</p><p>La rétroaction, ce sont des conseils des autres.</p><p>Elle vous donne des idées pour vous améliorer.</p></aside></section>
+<section class="slide" data-id="help"><div class="col"><p class="k">Partie 3 · Après l’évaluation</p><h2>L’aide : une deuxième paire de mains</h2><p class="big">L’aide, c’est la collaboration</p><p class="big">Elle vous aide à vous améliorer</p></div><aside class="say" hidden=""><p>L’aide : une deuxième paire de mains</p><p>L’aide, c’est la collaboration : y travailler ensemble.</p><p>Elle vous aide à vous améliorer.</p></aside></section>
+<section class="slide" data-id="goals" data-steps="2"><div class="col"><p class="k">Partie 3 · Vos objectifs</p><h2>Les deux genres d’objectifs</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Personnel : par exemple, un meilleur temps au PACER</li>
+<li class="big" data-s="2">Professionnel : par exemple, devenir un meilleur instructeur</li></ul></div><aside class="say" hidden=""><p>Les deux genres d’objectifs</p><p>Personnel : par exemple, un meilleur temps au PACER.</p><p>Professionnel : par exemple, devenir un meilleur instructeur.</p></aside></section>
+<section class="slide" data-id="talk" data-steps="5"><div class="col"><p class="k">Partie 3 · Discussion en cercle</p><ul class="ls" data-steps="5">
+<li class="big" data-s="1">Devriez-vous demander de la rétroaction</li>
+<li class="big" data-s="2">Quand est-il bon de demander de la rétroaction?</li>
+<li class="big" data-s="3">Devriez-vous demander de l’aide? Pourquoi?</li>
+<li class="big" data-s="4">Quand? À quoi cela pourrait-il ressembler?</li>
+<li class="big" data-s="5">En quoi l’aide diffère-t-elle de la rétroaction?</li></ul></div><aside class="say" hidden=""><p>Devriez-vous demander de la rétroaction après une autoévaluation? Pourquoi?</p><p>Quand est-il bon de demander de la rétroaction?</p><p>Devriez-vous demander de l’aide? Pourquoi?</p><p>Quand? À quoi cela pourrait-il ressembler?</p><p>En quoi l’aide diffère-t-elle de la rétroaction?</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Vérification · Partie 3</p><ol class="qc">
+<li><span class="q">La rétroaction prend la forme de…</span><div class="ans" data-s="1"><span><b>Conseils</b> qui vous donnent des idées.</span></div></li>
+<li><span class="q">L’aide prend la forme de…</span><div class="ans" data-s="2"><span><b>Collaboration</b> : travailler ensemble.</span></div></li>
+<li><span class="q">Qu’est-ce que les deux vous aident à atteindre?</span><div class="ans" data-s="3"><span>Vos objectifs <b>personnels</b> et <b>professionnels</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>La rétroaction prend la forme de…</p><p>Conseils qui vous donnent des idées.</p><p>L’aide prend la forme de…</p><p>Collaboration : travailler ensemble.</p><p>Qu’est-ce que les deux vous aident à atteindre?</p><p>Vos objectifs personnels et professionnels.</p></aside></section>
+<section class="slide" data-id="end" data-x="6.3"><div class="fin" data-fx="sparks" data-pal="#2a0e0e,#5a1e1e,#ff6a5a" data-qs="note"><ul class="fin-sum"><li><b>Réfléchissez</b> à la façon dont vous vous débrouillez.</li><li>Évaluez-vous honnêtement avec les grilles.</li><li>Utilisez-la pour fixer et atteindre vos <b>objectifs</b>.</li></ul><p class="fin-close">Rapportez vos grilles à la maison et gardez-les en lieu sûr : vous suivrez vos progrès avec elles.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M303.03: by the lake after an expedition ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- the leadership field at the training centre: a river crossing, planks and barrels, trails, tents and a campfire ---- */
+function river(x0=24,x1=36,y=40.4){P('#4a9ad0',[[x0,y-.2],[x1,y-.2],[x1+2,y+8],[x0-2,y+8]],.35);for(let k=0;k<5;k++){const xx=x0+((T*1.2+k*3)%(x1-x0));L('rgba(255,255,255,.6)',.25,xx,y+2+k,xx+1.6,y+2+k)}}
+function plank(x,y,len=10,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#c9a06a',-len/2,-.6,len,1.2,.35);for(let k=1;k<3;k++)L('rgba(90,60,30,.4)',.15,-len/2+k*len/3,-.6,-len/2+k*len/3,.6);g.restore()}
+function barrel(x,y=40.4){BX('#5f6873',x-1.6,y-4,3.2,4,.35);L('#3a4048',.3,x-1.6,y-2.6,x+1.6,y-2.6);L('#3a4048',.3,x-1.6,y-1.2,x+1.6,y-1.2)}
+function card(x,y,lines,c='#fff'){RR(c,x-6,y-4,12,8,.6,.4);lines.forEach((t,i)=>txt(t,x,y-2+i*2,1.15,'#14161c'))}
+function team(xs,o={}){xs.forEach((x,i)=>cad(x,40.4,o.s||.4,{mouth:o.mouth||'smile',look:o.look||[0,0],skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,ph:i,walk:o.walk?T*4:undefined,R:o.R&&i===0?o.R:undefined}))}
+function leader(x,o={}){cad(x,40.4,o.s||.44,{mouth:o.mouth||'talk',look:o.look||[1,0],skin:CSK[2],hair:CHR[1],ph:9,R:o.R});BX('#d42a20',x-1.8*((o.s||.44)/.44),40.4-(o.s||.44)*24,3.6*((o.s||.44)/.44),.9,0)}
+function step(x,y,n,on,lab){O(on?'#ffcf24':'#c9ced4',x,y,1.6,.35);txt(String(n),x,y+.1,1.4,'#14161c');if(lab&&on)pill(lab,x,y-3,'#14161c','#fff',1.2)}
+function bigTent(x,s=1,up=1){g.save();g.translate(x,40.4);g.scale(s,s*up);P('#3f7a4a',[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);g.restore();L(DARK,.3,x,40.4-7*s*up,x,40.4-8.4*s*up)}
+function sketch(x,y,f){RR('#fff',x-6,y-4.4,12,8.8,.6,.4);g.save();g.beginPath();g.rect(x-6,y-4.4,12,8.8);g.clip();f(x,y);g.restore()}
+function mountain(cx,base,w,h,c='#8a9aa8'){P(c,[[cx-w/2,base],[cx-w*.1,base-h],[cx+w*.05,base-h*.92],[cx+w/2,base]],.45);P('#f4f6f8',[[cx-w*.18,base-h*.72],[cx-w*.1,base-h],[cx+w*.05,base-h*.92],[cx+w*.12,base-h*.74],[cx,base-h*.8]],.3)}
+function trailPts(){return [[14,40],[34,37],[18,33.4],[36,29.6],[22,25.8],[30,21.6]]}
+function trail(lit){const P2=trailPts();g.strokeStyle='#d8c48a';g.lineWidth=1.4;g.beginPath();P2.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([.8,.6]);g.strokeStyle='#8a6a3a';g.lineWidth=.3;g.beginPath();P2.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([])}
+function flagAt(x,y,c,lab){L(DARK,.4,x,y,x,y-5);P(c,[[x,y-5],[x+3.4,y-4.2],[x,y-3.4]],.25);if(lab)txt(lab,x+1.4,y-4.2,1.1,'#fff')}
+function hiker(x,y,s=.3,o={}){cad(x,y,s,{mouth:o.mouth||'smile',look:o.look||[1,0],skin:CSK[o.sk??2],hair:CHR[o.h??1],long:o.long,ph:o.ph||0,walk:o.walk?T*4:undefined});BX('#c8302a',x-1.6*s/.3,y-s*26,3.2*s/.3,4*s/.3*.8,.2)}
+const DECK={"title": {"h": "S'exercer à l'autoévaluation", "k": "OCOM M303.03 · 30 min", "t": "Pratiquer l’autoévaluation OCOM M303.03 · 30 min PRATIQUER L’AUTOÉVALUATION", "l": ["PRATIQUER L’AUTOÉVALUATION"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Voir où progresser", "k": "Pourquoi c’est important", "t": "Voir où progresser Pourquoi c’est important L’AUTOÉVALUATION VOUS… ÉVALUATION AU SERVICE DE L’APPRENTISSAGE", "l": ["L’AUTOÉVALUATION VOUS…", "ÉVALUATION AU SERVICE DE L’APPRENTISSAGE"], "qc": false, "s": 0, "i": 1}, "reflect": {"h": "Réflexion", "k": "Partie 1 · Deux mots", "t": "Réflexion Partie 1 · Deux mots ELLE PEUT PORTER SUR N’IMPORTE QUOI", "l": ["ELLE PEUT PORTER SUR N’IMPORTE QUOI"], "qc": false, "s": 0, "i": 2}, "assess": {"h": "Autoévaluation", "k": "Partie 1 · Deux mots", "t": "Autoévaluation Partie 1 · Deux mots ", "l": [], "qc": false, "s": 0, "i": 3}, "first": {"h": "Développer, puis juger", "k": "Partie 1 · L’ordre", "t": "Développer, puis juger Partie 1 · L’ordre RÉFLÉCHISSEZ D’ABORD À… PUIS FAITES L’…", "l": ["RÉFLÉCHISSEZ D’ABORD À VOUS-MÊME", "PUIS FAITES…"], "qc": false, "s": 2, "i": 4}, "q1": {"h": "", "k": "Vérification · Partie 1", "t": " Vérification · Partie 1 CONSIDÉRATION SOI-MÊME AVANT", "l": ["CONSIDÉRATION", "SOI-MÊME", "AVANT"], "qc": true, "s": 0, "i": 5}, "base": {"h": "Trouvez votre point de départ", "k": "Partie 2 · Activité", "t": "Trouvez votre point de départ Partie 2 · Activité UN POINT DE DÉPART, C’EST… QUALITÉS DE BASE…", "l": ["UN POINT DE DÉPART, C’EST…", "QUALITÉS DE BASE…"], "qc": false, "s": 0, "i": 6}, "rubrics": {"h": "", "k": "Partie 2 · Comment", "t": " Partie 2 · Comment LES TROIS DERNIÈRES ANNÉES DEUX GRILLES VOUS AVEZ 8 MINUTES", "l": ["LES TROIS DERNIÈRES ANNÉES", "DEUX GRILLES", "VOUS AVEZ 8 MINUTES"], "qc": false, "s": 3, "i": 7}, "q2": {"h": "", "k": "Vérification · Partie 2", "t": " Vérification · Partie 2 QUALITÉS DE BASE EN LEADERSHIP TROIS DERNIÈRES ANNÉES POINT DE DÉPART", "l": ["QUALITÉS DE BASE EN LEADERSHIP", "LES TROIS DERNIÈRES ANNÉES", "POINT DE DÉPART"], "qc": true, "s": 0, "i": 8}, "fb": {"h": "La rétroaction : un deuxième regard", "k": "Partie 3 · Après l’évaluation", "t": "La rétroaction : un deuxième regard Partie 3 · Après l’évaluation LA RÉTROACTION, CE SONT… ELLE VOUS DONNE DES…", "l": ["LA RÉTROACTION, CE SONT…", "ELLE VOUS DONNE DES…"], "qc": false, "s": 0, "i": 9}, "help": {"h": "L’aide : une deuxième paire de mains", "k": "Partie 3 · Après l’évaluation", "t": "L’aide : une deuxième paire de mains Partie 3 · Après l’évaluation L’AIDE, C’EST… ELLE VOUS AIDE À VOUS AMÉLIORER", "l": ["L’AIDE, C’EST…", "ELLE VOUS AIDE À VOUS AMÉLIORER"], "qc": false, "s": 0, "i": 10}, "goals": {"h": "Les deux genres d’objectifs", "k": "Partie 3 · Vos objectifs", "t": "Les deux genres d’objectifs Partie 3 · Vos objectifs PERSONNEL : PAR EXEMPLE… PROFESSIONNEL : PAR…", "l": ["PERSONNEL : PAR EXEMPLE,…", "PROFESSIONNEL :…"], "qc": false, "s": 2, "i": 11}, "talk": {"h": "", "k": "Partie 3 · Discussion en cercle", "t": " Partie 3 · Discussion en cercle DEVRIEZ-VOUS DEMANDER… QUAND EST-IL BON DE… DEVRIEZ-VOUS DEMANDER… QUAND? À QUOI CELA… EN QUOI L’AIDE…", "l": ["DEVRIEZ-VOUS DEMANDER DE LA RÉTROACTION", "QUAND EST-IL BON DE…", "DEVRIEZ-VOUS…", "QUAND? À QUOI CELA…", "EN QUOI L’AIDE…"], "qc": false, "s": 5, "i": 12}, "q3": {"h": "", "k": "Vérification · Partie 3", "t": " Vérification · Partie 3 CONSEILS COLLABORATION PERSONNELS", "l": ["CONSEILS", "COLLABORATION", "PERSONNELS"], "qc": true, "s": 0, "i": 13}, "end": {"h": "", "k": "", "t": "  RÉFLÉCHISSEZ ÉVALUEZ-VOUS HONNÊTEMENT… OBJECTIFS", "l": ["RÉFLÉCHIR", "ÉVALUEZ-VOUS HONNÊTEMENT…", "OBJECTIFS"], "qc": false, "s": 0, "i": 14}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+const lb=(t,x,y,c='#14161c')=>pill(t,x,y,c,'#fff',1.4);
+function lake(m='day'){const ev=m==='evening';BX(lg(0,-20,0,30,ev?'#f2b880':'#7fc4f0',ev?'#f7d9a8':'#d6eefb'),-80,-60,240,92,0);mountain(22,30,24,14,'#8a9aa8');mountain(40,30,20,11,'#7d8d9c');
+ BX(lg(0,30,0,40,ev?'#e8a070':'#5aa8e6','#3f8fc8'),-80,30,240,11,0);g.save();g.beginPath();g.rect(-80,30,240,11);g.clip();g.translate(0,60);g.scale(1,-1);g.globalAlpha=.35;mountain(22,30,24,14,'#8a9aa8');mountain(40,30,20,11,'#7d8d9c');g.restore();for(let k=0;k<8;k++){const x=((k*9+T*1.5)%60)-5,y=31+(k%5)*2;L('rgba(255,255,255,.6)',.25,x,y,x+3,y)}
+ P('#7fae5e',[[-80,40.4],[160,40.4],[160,70],[-80,70]],0);P('#8a8f86',[[8,40.4],[11,37],[17,36.4],[20,40.4]],.4)}
+function sitter(o={}){cad(14,38.2,.34,{mouth:o.mouth||'smile',look:o.look||[1,.2],skin:CSK[2],hair:CHR[1],ph:0,R:[6,-14],L:[-2,-14]});RR('#fff',13.6,33.4,3.2,2.2,.3,.25);if(o.ticks)for(let k=0;k<3;k++){L('#2fa24f',.25,14.2,33.9+k*.6,14.5,34.2+k*.6);L('#2fa24f',.25,14.5,34.2+k*.6,15.2,33.6+k*.6)}}
+function rubric(x,y,t1,t2,ticks){RR('#fff',x-6,y-5,12,10,.6,.4);txt(t1,x,y-3.4,1,'#1d3f7a');txt(t2,x,y-2,1,'#1d3f7a');for(let k=0;k<4;k++){L('rgba(20,22,28,.3)',.2,x-5,y+k*1.6,x+5,y+k*1.6);for(let c=0;c<4;c++)BX(k<ticks&&c===(k+1)%4?'#2fa24f':'#fff',x-4+c*2.6,y+k*1.6-.5,1,1,.15)}}
+const VIEWS={x:()=>{lake();return null}};const ROUTE=[];const ORDER=['x'];
+const S={
+ title:{d(){lake();sitter()}},
+ why:{d(){lake();sitter({ticks:1});lb('VOIR OÙ PROGRESSER',32,16,'#2f8a3a')}},
+ reflect:{d(){lake();sitter({look:[1,.6]});lb('RÉFLEXION',32,34,'#1f6fb5')}},
+ assess:{d(){lake();sitter({ticks:1,look:[0,1]});rubric(34,22,'AUTO-','ÉVALUATION',3)}},
+ first:{d(){const st=W.ST;lake();sitter({ticks:st>=2,look:st>=2?[0,1]:[1,.6]});lb(st>=2?'ENSUITE : S’AUTOÉVALUER':'D’ABORD : RÉFLÉCHIR',32,18,st>=2?'#2f8a3a':'#1f6fb5')}},
+ q1:{d(){lake();sitter()}},
+ base:{d(){lake();L('#8a6a3a',.6,30,40.4,30,32);RR('#2f8a3a',26,28,8,4,.5,.35);txt('VOUS ÊTES ICI',30,30,1.1,'#fff');sitter()}},
+ rubrics:{d(){const st=W.ST;lake();sitter({ticks:1,look:[0,1]});rubric(28,22,'BASE','LEADERSHIP',st>=2?4:1);rubric(41,22,'ÉQUIPE','DYNAMIQUE',st>=2?3:0);if(st>=3){O('#fff',22,13.6,2,.3);L(DARK,.3,22,13.6,22,12);txt('8 MIN',22,17,1.1,'#14161c')}}},
+ q2:{d(){lake();rubric(28,22,'BASE','LEADERSHIP',4);rubric(41,22,'ÉQUIPE','DYNAMIQUE',3)}},
+ fb:{d(){lake();sitter({ticks:1});cad(24,40.4,.34,{mouth:'talk',look:[-1,0],skin:CSK[4],hair:CHR[3],ph:1,R:[7,-22]});lb('UN DEUXIÈME REGARD',30,16,'#1f6fb5')}},
+ help:{d(){lake();P('#8a8f86',[[26,40.4],[28,33],[36,32],[38,40.4]],.4);cad(32,32.6,.3,{mouth:'grin',look:[-1,0],skin:CSK[4],hair:CHR[3],ph:1,L:[-6,-8]});cad(26,40.4,.3,{mouth:'smile',look:[1,-.5],skin:CSK[2],hair:CHR[1],ph:0,R:[6,-14]});lb('UNE DEUXIÈME PAIRE DE MAINS',30,16,'#2f8a3a')}},
+ goals:{d(){const st=W.ST;lake();flagAt(21,17,'#d42a20');if(st>=2)flagAt(39.6,20,'#1f6fb5');lb('PERSONNEL : PACER',18,24,'#d42a20');if(st>=2)lb('PROFESSIONNEL : INSTRUCTION',38,26,'#1f6fb5');sitter()}},
+ talk:{d(){lake();for(let i=0;i<5;i++){const a=i*TAU/5+PI/2,x=28+cos(a)*9,y=33+sin(a)*2.4;cad(x,y+7,.28,{mouth:i===floor(T/2)%5?'talk':'smile',look:[-cos(a)*.6,0],skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1,ph:i})}}},
+ q3:{d(){lake();sitter()}},
+ end:{d(){lake('evening');sitter({mouth:'grin'})}}
+};
+const FIT={};const MOOD={end:'evening'};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
