@@ -150,6 +150,7 @@ def shown(t):
     """Does a script string look like words shown to people?"""
     if not LETTERS.search(t): return False
     if t.strip() in ('', 'Powered by FSgt Chanchalani'): return False
+    if re.fullmatch(r'\s+[A-Za-z][a-z]*( [a-z]+)?\s*|\s*[a-z]+( [a-z]+)?\s+', t) and not CODEY.search(t.strip() + ' x'): return True
     if CODEY.search(t): return False
     if re.fullmatch(r'[a-z]+( [a-z]+)*', t.strip()) and len(t.split()) == 1: return False
     if re.search(r'Barlow|sans-serif|serif|monospace|system-ui', t): return False

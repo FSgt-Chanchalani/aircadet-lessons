@@ -67,7 +67,11 @@ if __name__ == '__main__':
         return core in ups
     todo = [t for t in out if t not in C and t not in A and not re.fullmatch(r'EO \S+( · .*)?', t) and not derivable(t)]
     os.makedirs(os.path.join(FR, 'src'), exist_ok=True)
-    with open(os.path.join(FR, 'src', id_ + '.txt'), 'w', encoding='utf-8') as f:
+    sp = os.path.join(FR, 'src', id_ + '.txt')
+    if os.path.exists(sp):  # keep the old numbers (a translation may exist); new strings go at the end
+        old = [l.rstrip('\n').split('\t', 1)[1] for l in open(sp, encoding='utf-8') if '\t' in l]
+        todo = old + [t for t in todo if t not in old]
+    with open(sp, 'w', encoding='utf-8') as f:
         for i, t in enumerate(todo, 1):
             f.write(f'{i}\t{t}\n')
     print(f'{id_}: {len(todo)} strings to translate ({len(out)} found)')
