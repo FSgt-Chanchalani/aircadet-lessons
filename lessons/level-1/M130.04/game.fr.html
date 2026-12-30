@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M130.04 Jeu de révision : Regarder un épisode de l’histoire de l’ARC</title>
+<meta name="claude:search" content="Jeu de révision pour la leçon des cadets de l’Air OCOM M130.04, un segment de On Canadian Wings. Soirée cinéma à l’escadron : chaque bonne réponse remplit le siège suivant.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet hosting movie night.
+   IDEA: each team's movie night: every right answer fills one more seat as the episodes play on the screen, from biplanes to jets.
+   PICTURE: an inked dark hall, a projector beam, a screen with aircraft, rows of cadets seen from behind, a board of ticks.
+   COLOUR and TYPE: hall night blue, screen white, beam warm. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left, the two screenings on the right; on a phone they sit between them. */
+:root{--bg:#e8e2d4;--card:#ffffff;--txt:#1c2a3a;--mute:#5a6280;--red:#d6501a;--gold:#ffd23a;--edge:#1c2a3a}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0;text-wrap:balance}
+.box{background:var(--card);border-top:6px solid var(--gold);box-shadow:0 0 0 1px #c8cedc}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.go{background:var(--red);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#b03c1c}.go:disabled{background:#d8dce6;color:var(--mute)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{background:#eef1f7}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(620px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(28px,4.2vw,48px);line-height:1.05}#menu p{margin:.6em 0 1.2em;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e6eaf2;border:1px solid var(--edge)}
+.seg input:checked+span{background:#fff1c4}.seg input:checked+span::before{background:var(--red);border-color:var(--red)}
+#menu small{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:16px 22px 20px}
+#qb h2{font-size:clamp(23px,min(2.6vw,4.6vh),40px);line-height:1.08}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#tm{height:5px;background:#e6eaf2;margin-top:12px}#tm b{display:block;height:100%;background:var(--gold);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{background:#eef1f7}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 64px;background:var(--card);font-size:clamp(17px,min(1.7vw,3vh),24px);border-left:8px solid var(--gold)}
+.opt::before{content:attr(data-n);position:absolute;left:18px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){background-color:#fff1c4}
+.opt.ok{background-color:#e3f2d8;color:#1f5a2a}.opt.ok::before{background:#2e7d3a;border:1px solid #2e7d3a;color:#fff}
+.opt.no{background-color:#f8d8d4}.opt.no::before{background:var(--red);border:1px solid var(--red);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;background:var(--card);border:1px solid #c8cedc}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;border:1px dashed var(--mute);color:var(--mute);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{background:#fff1c4}#task .piece.in::before{background:var(--gold);border:1px solid var(--gold);color:var(--txt)}
+#task .piece.up{background:#ffe9a8}#task .piece.run{outline:3px solid var(--red);outline-offset:-3px}
+#task .check{margin-top:8px;justify-self:start;background:var(--red);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#d8dce6;color:var(--mute)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-top-color:#2e7d3a}
+#fb.bad{border-top-color:var(--red)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--mute)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}#sum{color:var(--mute)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e6eaf2}.res i b{display:block;height:100%;background:var(--red)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">OCOM M130.04 · Jeu de révision</p>
+ <h1>Regarder un épisode de l’histoire de l’ARC</h1>
+ <p>Votre équipe remplit la salle pour la soirée cinéma. Une bonne réponse <b>remplit le siège suivant</b>. Remplissez les huit. Bloqués? Passez à l’autre équipe.</p>
+ <fieldset><legend class="lab">Équipes</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Deux équipes</span></label></div></fieldset>
+ <fieldset><legend class="lab">Temps par question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 secondes</span></label><label><input type="radio" name="tm" value="0"><span>Sans limite</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">On éteint les lumières</button>
+ <small>Touchez une réponse ou appuyez sur 1, 2 ou 3. Appuyez sur P pour passer.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Suivant</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Bonnes réponses par section</h2><div class="res"></div><div id="mw"><h2>À revoir</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Nouvelle projection</button><button class="alt" id="prac" type="button">Refaire les questions manquées</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const {sin,cos,PI,min,max,floor,abs,random,exp}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p;
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const NAVY='#14161c',ORA='#d42a20',TEAL='#1f6fb5',INK='#14161c';
+const CL=[["Le premier vol","Des élèves-pilotes filent dans leurs biplans"],['La guerre aérienne','Combat contre les zeppelins allemands'],['Force aérienne nationale','L’ARC voit le jour, le 1er avril 1924'],['Aérodrome','Plus de 150 000 membres d’équipage formés'],['Quelques-uns des rares','Les succès de Buzz Beurling pendant la guerre'],['Bombes sur l’Europe','Le 6e Groupe de bombardement est formé'],['Jets dorés','Les Golden Hawks éblouissent les foules'],['Transition','L’Avro Arrow est annulé'],['Il y aura des ailes','Opérations de l’OTAN et de l’ONU dans le monde']];
+const next=()=>{let k;do{k=floor(random()*CL.length)}while(used.includes(k));used.push(k);cur=k;clue.textContent='INDICE : '+CL[k][1]};
+const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/4,msg)};
+const sections=[
+ {name:'Les premières années',k:4,questions:[
+  ['Les lumières baissent sur « Le premier vol au Canada ». À la fin, les premiers équipages du Canada partent…',['À la guerre','Sur la Lune','À un spectacle aérien'],'Les vols hésitants des machines volantes sèment les graines de l’aviation militaire, et les premiers équipages du Canada partent à la guerre.',0,'ff1'],
+  ['À l’écran, trois fondateurs de l’Aerial Experiment Association. Qui sont-ils?',['Alexander Graham Bell, J.A.D. McCurdy, Casey Baldwin','Billy Bishop, Billy Barker, Raymond Collishaw','Buzz Beurling, Johnnie Johnson, D.E. Hornell'],'Bell, McCurdy et Casey Baldwin étaient des membres fondateurs de l’Aerial Experiment Association.',0,'ff2'],
+  ['Leur premier aéronef traverse l’écran. Comment s’appelle-t-il?',['Le Silver Dart','L’Avro Arrow','Le Tiger Moth'],'L’Aerial Experiment Association a d’abord utilisé le Silver Dart.',0,'ff3'],
+  ['Combien de personnes faisaient partie du corps d’aviation canadien?',['Trois','Trois cents','Trente mille'],'Le corps d’aviation canadien comptait trois personnes.',0,'ff4'],
+  ['« La guerre aérienne » : quels trois as canadiens deviennent célèbres?',['Billy Bishop, Raymond Collishaw, Billy Barker','Ian Bazalgette, Andrew Mynarski, Johnny Fauquier','Alexander Graham Bell, J.A.D. McCurdy, Casey Baldwin'],'Les majors Billy Bishop, Raymond Collishaw et Billy Barker.',0,'aw1'],
+  ['Pendant la Première Guerre mondiale, les équipages canadiens combattent…',['Les zeppelins, les hydravions et les sous-marins','Les avions Sabre','Les Avro Arrow'],'Ils ont servi dans des escadrons de chasse à Dunkerque et combattu les zeppelins, les hydravions et les sous-marins allemands.',0,'aw2'],
+  ['Combien de zeppelins ont été détruits pendant la Première Guerre mondiale, et combien par des Canadiens?',['12, dont 6 par des Canadiens','100, dont 1 par des Canadiens','3, tous par des Canadiens'],'12 zeppelins ont été détruits, dont 6 par des Canadiens.',0,'aw3'],
+  ['Billy Bishop a été l’un des premiers as canadiens. Combien de victoires confirmées a-t-il eues?',['72','7','720'],'72 victoires confirmées, et il a reçu la Croix de Victoria.',0,'aw4'],
+  ['L’ARC voit le jour sans grande cérémonie. Quand?',['Le 1er avril 1924','Le 1er juillet 1867','Le 1er avril 1968'],'L’ARC a vu le jour le 1er avril 1924.',0,'na1'],
+  ['Où était le plus grand camp de formation des pilotes?',['Borden (Ontario)','Halifax (Nouvelle-Écosse)','Saint-Hubert (Québec)'],'Le plus grand camp de formation des pilotes était à Borden (Ontario).',0,'na2'],
+  ['En 1937, l’ARC a reçu un mandat très précis. Lequel?',['Défendre l’espace aérien canadien','Construire des chasseurs à réaction','Faire des spectacles aériens'],'Son mandat était de défendre l’espace aérien canadien.',0,'na3'],
+  ['Entre les deux guerres, quelles tâches faisait l’aviation militaire?',['Cartographie, patrouilles des glaces et lutte contre les feux de forêt','Seulement des spectacles aériens','Combat au-dessus de la Corée'],'Cartographie, évacuations médicales, patrouilles des glaces, surveillance et lutte contre les feux de forêt.',0,'na4']]},
+ {name:'La Seconde Guerre mondiale',k:4,questions:[
+  ['Les écoles de l’ARC au Canada ont formé plus de combien de membres d’équipage aérien et au sol du Commonwealth?',['150,000','1,500','15 millions'],'Plus de 150 000 membres d’équipage aérien et au sol du Commonwealth.',0,'ad1'],
+  ['Au début de la Seconde Guerre mondiale, quel était le rôle du Canada?',['Un immense centre de formation des pilotes du Commonwealth','Construire l’Avro Arrow','Voler au-dessus de la Corée'],'Le Canada était un immense centre de formation des pilotes pour les pays du Commonwealth.',0,'ad2'],
+  ['Une rangée de biplans d’entraînement à l’écran. La plupart des pilotes se sont entraînés sur le…',['Tiger Moth','CF-18 Hornet','Vampire'],'La plupart des pilotes ont été formés sur le Tiger Moth.',0,'ad3'],
+  ['Combien de sous-marins l’ARC a-t-elle coulés?',['27','2','270'],'L’ARC a coulé vingt-sept sous-marins.',0,'ad4'],
+  ['Combien d’escadrons étaient d’abord basés à Halifax?',['Cinq','Cinquante','Un'],'Cinq escadrons étaient d’abord basés à Halifax.',0,'ad5'],
+  ['Dans quelle bataille les escadrons canadiens livrent-ils des combats soutenus?',['La bataille d’Angleterre','La guerre du Golfe','La guerre de Corée'],'« L’aérodrome de la démocratie » : des escadrons canadiens combattent pendant la bataille d’Angleterre.',0,'ad6'],
+  ['Qui était l’as des as canadiens pendant la Seconde Guerre mondiale?',['Buzz Beurling','Billy Bishop','Johnny Fauquier'],'F/L Buzz Beurling.',0,'sf1'],
+  ['Quel escadron canadien a vaincu le plus d’avions ennemis en 1944?',['Le 418e Escadron, avec 103 victoires','Le 405e Escadron, avec 12 victoires','Le 6e Escadron, avec 1 000 victoires'],'Le 418e Escadron, avec 103 victoires confirmées.',0,'sf2'],
+  ['Quel célèbre groupe de bombardement est formé dans « Bombes sur l’Europe »?',['Le 6e Groupe de bombardement','Les Golden Hawks','Les Blue Devils'],'Le célèbre 6e Groupe de bombardement.',0,'be1'],
+  ['Quels deux aviateurs ont chacun reçu la Croix de Victoria dans « Bombes sur l’Europe »?',['Ian Bazalgette et Andrew Mynarski','Buzz Beurling et Johnnie Johnson','Casey Baldwin et J.A.D. McCurdy'],'Le commandant d’aviation Ian Bazalgette et le Pilot Officer Andrew Mynarski.',0,'be2'],
+  ['Quel a été le premier escadron de bombardement canadien?',['Le 405e Escadron, formé en avril 1941','Le 418e Escadron, formé en 1944','Le 1er Escadron, formé en 1907'],'Le 405e Escadron a été formé en avril 1941.',0,'be3'],
+  ['Quels bombardiers les Canadiens utilisaient-ils?',['Wellington, Halifax et Lancaster','Sabre, Vampire et Voodoo','Tiger Moth et Silver Dart'],'Wellington, Halifax, Lancaster, Liberator et Mosquito.',0,'be4']]},
+ {name:'Les jets et aujourd’hui',k:4,questions:[
+  ['Quatre jets dorés font une boucle à l’écran. Les Golden Hawks volaient sur le…',['F-86 Sabre','Tiger Moth','CF-18 Hornet'],'Les Golden Hawks volaient sur des F-86 Sabre, les Spitfire de l’ère des jets.',0,'gj1'],
+  ['Dans « L’ère rapide des jets dorés », les équipages canadiens combattent au-dessus…',['De la Corée','De Dunkerque','D’Haïti'],'Les équipages canadiens combattent de nouveau, au-dessus de la Corée.',0,'gj2'],
+  ['En 1948, le Canada a acquis de nombreux aéronefs. Lesquels, et combien?',['85 Vampire','85 Avro Arrow','5 Sabre'],'Quatre-vingt-cinq Vampire.',0,'gj3'],
+  ['La première équipe de démonstration de l’aviation militaire était…',['Les Blue Devils : des Vampire à Saint-Hubert','Les Golden Hawks : des Tiger Moth à Borden','Le 6e Groupe : des Lancaster à Halifax'],'Les Blue Devils volaient sur des Vampire à Saint-Hubert (Québec).',0,'gj4'],
+  ['Le Canada a construit son propre aéronef entièrement canadien. Son nom?',['CF-100 Canuck','Tiger Moth','Mustang'],'Le CF-100 Canuck.',0,'gj5'],
+  ['Un jet blanc à aile delta traverse l’écran, puis disparaît. Qu’est-ce que c’est?',['L’Avro Arrow','Le Silver Dart','Le Tiger Moth'],'L’Avro Arrow : un chasseur supersonique. Le projet a été annulé et tous les dessins et prototypes détruits.',0,'tt1'],
+  ['Après l’annulation de l’Arrow, quel aéronef le Canada a-t-il acheté?',['F-101 Voodoo','Wellington','Silver Dart'],'Le Canada a acheté le F-101 Voodoo.',0,'tt2'],
+  ['Quel événement majeur a eu lieu en 1968?',['L’unification des trois armées','La naissance de l’ARC','L’arrivée du premier CF-18'],'L’unification des trois armées des Forces canadiennes.',0,'tt3'],
+  ['« Il y aura des ailes » : la force aérienne du Canada appuie…',['Les opérations de l’OTAN et de l’ONU, et l’aide humanitaire','Seulement des spectacles aériens au pays','Seulement la formation à Borden'],'Les opérations de l’OTAN et de l’ONU dans les Balkans, au Moyen-Orient, en Afrique, en Amérique centrale et en Haïti, et l’aide humanitaire dans le monde entier.',0,'sw1'],
+  ['Quand le premier CF-18 est-il arrivé au Canada?',['1981','1924','1948'],'Le premier CF-18 (CF-188 Hornet) est arrivé en 1981.',0,'sw2'],
+  ['Combien de CF-18 canadiens ont servi pendant la guerre du Golfe?',['24','2','240'],'Vingt-quatre CF-18.',0,'sw3'],
+  ['En quelle année le groupe du commandement aérien a-t-il été formé?',['1975','1909','1937'],'Le groupe du commandement aérien a été formé en 1975.',0,'sw4']]}
+];
+sections[0].task=()=>({q:'Faites défiler les bobines dans l’ordre, de la plus ancienne à la plus récente.',order:['Premiers vols hésitants des machines volantes','Des as combattent pendant la Première Guerre mondiale','L’ARC voit le jour : 1er avril 1924','Mandat de l’ARC : défendre l’espace aérien canadien (1937)'],why:'Premiers vols, as de la Première Guerre mondiale, l’ARC en 1924, puis son mandat de 1937.'});
+sections[1].task=()=>({q:'Préparez la projection : placez les étapes dans l’ordre.',order:['Disposer la salle pour que tous voient et entendent','Présenter l’épisode','Montrer l’épisode au complet','Répondre aux questions'],why:'La salle d’abord, puis la présentation, l’épisode au complet, puis les questions.'});
+sections[2].task=()=>({q:'Placez ces années dans l’ordre, de la plus ancienne à la plus récente.',order:['1948 : le Canada acquiert 85 Vampire','1968 : les trois armées sont unifiées','1975 : le groupe du commandement aérien est formé','1981 : le premier CF-18 arrive'],why:'1948, 1968, 1975, 1981.'});
+sections[0].rounds=[{type:'match',make:()=>({q:'Associez chaque épisode à ce qui s’y passe.',pairs:[["Le premier vol au Canada",'Des élèves-pilotes filent en biplan'],['La guerre aérienne','Les zeppelins, les hydravions et les sous-marins'],['La naissance d’une force aérienne nationale','L’ARC commence, le 1er avril 1924'],['L’aérodrome de la démocratie','150 000 membres d’équipage formés'],['Bombes sur l’Europe','Le 6e Groupe de bombardement']],why:'Biplans, puis zeppelins, puis 1924, puis le plan de formation, puis l’offensive de bombardement.'})}];
+sections[1].rounds=[{type:'rapid',make:()=>({q:'Vrai ou faux? Vite!',items:[['Les écoles de l’ARC ont formé plus de 150 000 membres d’équipage du Commonwealth',true],['La plupart des pilotes de la Seconde Guerre mondiale se sont entraînés sur le CF-18',false],['L’ARC a coulé 27 sous-marins',true],['Buzz Beurling était l’as des as canadiens pendant la Seconde Guerre mondiale',true],['Le 6e Groupe de bombardement volait sur des Sabre',false],['Andrew Mynarski a reçu la Croix de Victoria',true],['Des escadrons canadiens ont combattu pendant la bataille d’Angleterre',true],['Le 405e Escadron était une équipe de chasse de l’ère des jets',false]],secs:25,why:'150,000 trained, mostly on Tiger Moths; 27 U-boats; Beurling the top ace; No. 6 Bomber Group; 405 Sqn was the first bomber squadron.'})}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Associez chaque aéronef à son histoire.',pairs:[['Tiger Moth','La plupart des pilotes de la Seconde Guerre mondiale s’y sont entraînés'],['F-86 Sabre','Piloté par les Golden Hawks'],['Avro Arrow','Chasseur supersonique, annulé'],['Vampire','Piloté par les Blue Devils'],['CF-18 Hornet','Arrivé en 1981']],why:'Le Tiger Moth pour l’entraînement, des Sabre pour les Golden Hawks, l’Arrow annulé, les Blue Devils sur Vampire, le CF-18 en 1981.'})},
+ {type:'custom',make:()=>{let tm;return{q:'Cabine de projection : chargez la bobine qui correspond à chaque indice. Quatre bobines en 25 secondes.',why:'Chaque épisode a sa propre histoire : lisez l’indice et trouvez sa bobine.',answer:'Biplans et premiers équipages : Le premier vol. Zeppelins : La guerre aérienne. 1924 : Force aérienne nationale. 150 000 formés : L’aérodrome de la démocratie. Beurling : Quelques-uns des rares. Groupe de bombardement : Bombes sur l’Europe. Golden Hawks : Jets dorés. Avro Arrow : Une période de transition. OTAN et ONU : Il y aura des ailes.',stop(){clearInterval(tm)},
+  mount(box,done){const CL=[["Le premier vol","Des élèves-pilotes filent dans leurs biplans"],['La guerre aérienne','Combat contre les zeppelins allemands'],['Force aérienne nationale','L’ARC voit le jour, le 1er avril 1924'],['Aérodrome','Plus de 150 000 membres d’équipage formés'],['Quelques-uns des rares','Les succès de Buzz Beurling pendant la guerre'],['Bombes sur l’Europe','Le 6e Groupe de bombardement est formé'],['Jets dorés','Les Golden Hawks éblouissent les foules'],['Transition','L’Avro Arrow est annulé'],['Il y aura des ailes','Opérations de l’OTAN et de l’ONU dans le monde']];
+   box.style.gridTemplateColumns='1fr 1fr 1fr';const t=document.createElement('p');t.style.cssText='grid-column:1/-1;margin:0;text-align:center;font:700 19px "Barlow Condensed",sans-serif;color:#fff7e2';
+   const clue=document.createElement('div');clue.className='piece';clue.style.cssText='grid-column:1/-1;text-align:center;padding:12px 14px;font:700 clamp(18px,2.2vw,26px) "Barlow Condensed",sans-serif;background:#17122e;color:#ffc247';
+   let left=25,n=0,fin=0,cur=-1;const used=[];
+   const next=()=>{let k;do{k=floor(random()*CL.length)}while(used.includes(k));used.push(k);cur=k;clue.textContent='INDICE : '+CL[k][1]};
+   const head=()=>{t.textContent=n+' / 4 bobines  ·  '+left+'s'};
+   const end=(ok,msg)=>{if(fin)return;fin=1;clearInterval(tm);done(ok,ok?1:n/4,msg)};
+   const bs=CL.map(([s],i)=>{const b=document.createElement('button');b.type='button';b.className='piece';b.style.cssText='min-height:44px;padding:8px 8px 8px 40px;font-size:15px';b.dataset.n=i+1;b.textContent=s;
+    b.onclick=()=>{if(fin)return;if(i===cur){n++;reel.push(T);head();b.disabled=true;b.classList.add('in');if(n>=4)end(true,'quatre bobines chargées');else next()}else end(false,'cet indice était «'+CL[cur][0]+'"')};return b});
+   head();next();box.replaceChildren(t,clue,...bs);tm=setInterval(()=>{left--;head();if(left<=0)end(false,'temps écoulé')},1000)}}}}];
+window.ACL_SECTIONS=sections;
+const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' sur '+N+' sièges',scoreName:'Sièges',teamNames:["Équipe rouge", "Équipe bleue"],
+ on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
+const W={T:0,SE:99};const sm=v=>{v=clamp(v);return v*v*(3-2*v)};const GRN2='#2fbf4f';
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- inked side views of real aircraft types, nose to the right, local y 0 = the ground ---- */
+const GREY='#9aa3ad',GREY2='#7d8792',CAMO='#5c6a4c',CAMO2='#46543a',SARY='#ffcf24',SARR='#d42a20',CADY='#ffcf24',CADB='#1f4fa8',GLASS='#bfe0f2';
+function AC(x,y,s,fn,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);fn();g.restore()}
+function blur(x,y,rx,ry){g.save();g.globalAlpha=.45;g.beginPath();g.ellipse(x,y,rx*1.4,ry,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const q=sin(T*30);L('#3a4048',.35,x,y-ry*q,x,y+ry*q)}
+function wheel(x,y=-1.1,r=1.1){O('#22262c',x,y,r,.3);O('#9aa3ad',x,y,r*.4,0)}
+function strut(x,y1,y2=-1.1){L(DARK,.45,x,y1,x,y2)}
+function rotor(x,y,R){g.save();g.globalAlpha=.25;g.beginPath();g.ellipse(x,y,R,.55,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const c=cos(T*14);L('#2a2f36',.45,x-R*c,y,x+R*c,y)}
+/* airliner / transport family */
+function liner(o={}){const b=o.body||'#f2f2f2',t=o.tail||b,h=o.fat?1.5:1,top=-6-2*h,bot=-6+2*h;
+ if(o.wing==='low')P(o.wingc||GREY2,[[-5,bot-.6],[5,bot-.6],[-1,bot+1.4],[-8,bot+1.4]],.35);
+ P(b,[[-20,-6-1.4*h],[-14,top],[14,top],[18,top+.8*h],[21,-6],[18.6,bot-.5],[12,bot],[-12,bot],[-20,-6+.6*h]],.45);
+ if(o.belly)P(o.belly,[[-12,bot-.9],[12,bot-.9],[18.6,bot-.5],[12,bot],[-12,bot]],0);
+ if(o.stripe)BX(o.stripe,-17,-6.2,34,.7,0);
+ if(o.win)for(let k=0;k<12;k++)O('#3b4a5a',-11+k*2,-6.9,.35,0);
+ P('#3b4a5a',[[16.4,top+.7],[18.6,top+1.3],[19.4,-6.4],[16.8,-6.4]],.2);
+ if(o.boom){const c=o.boomOn?(sin(T*6)>0?'#ffcf24':b):b;P(c,[[-20,-6.6],[-26,-6.2],[-26,-5.6],[-20,-5.4]],.35)}
+ P(t,[[-14,top],[-20.4,top-8],[-17,top-8],[-9,top]],.45);
+ if(o.ttail)RR(t,-22,top-8.6,7,1.2,.4,.35);else P(t,[[-17,-6.6],[-22,-7.2],[-21,-5.8],[-15,-5.6]],.35);
+ if(o.wing==='high')P(o.wingc||GREY2,[[-4,top+.2],[7,top+.2],[3,top-1.2],[-6,top-1.2]],.35);
+ const ne=o.eng||0;for(let k=0;k<(ne>2?2:1);k++){const ex=2-k*5.4,ey=o.wing==='high'?top+.8:bot+.6;
+  if(o.prop){RR(o.wingc||GREY2,ex,ey-.9,5.2,1.8,.7,.35);blur(ex+5.6,ey,.4,3.2)}else RR(o.engc||'#d8dce0',ex,ey-1,6,2.2,1,.35)}
+ if(!o.fly){strut(-2,bot);strut(15,bot);wheel(-2);wheel(-.2);wheel(15)}}
+function herc(){/* CC-130 Hercules: chunky high-wing body, four turboprops, upswept tail, tall fin */
+ P(GREY,[[-5,-10.4],[-14,-21],[-18.4,-21],[-19.6,-9]],.45);P(GREY,[[-15,-9.4],[-22.4,-10],[-22,-8.6],[-13,-8.4]],.35);
+ P(GREY,[[-20,-9],[-12,-10.6],[13,-10.6],[17,-9.8],[19.6,-7.6],[18.8,-5],[15,-3.6],[-6,-3.6],[-14,-6.6],[-20,-8.2]],.45);
+ P('#3b4a5a',[[14.8,-10],[17.4,-9.4],[18.6,-7.8],[15.2,-7.8]],.2);RR(GREY2,-4,-5.4,10,2,1,.35);
+ for(const [ex,ey] of [[-1,-10.6],[5,-10]]){RR(GREY2,ex,ey-.4,6.4,2.4,1,.35);blur(ex+7,ey+.8,.55,3.8)}
+ RR(GREY2,-4,-12,15,1.4,.6,.4);strut(14,-3.8);wheel(-1);wheel(3.4);wheel(14)}
+function globemaster(){liner({body:GREY2,tail:GREY2,wing:'high',ttail:1,eng:4,fat:1,engc:'#6b747e'})}
+function polaris(){liner({body:'#f2f2f2',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#3a4a5a'})}
+function b737(){liner({body:'#f4f4f4',tail:'#2aa59a',belly:'#2aa59a',wing:'low',eng:2,win:1})}
+function a320(){liner({body:'#f4f4f4',tail:'#1d1f24',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#d42a20'})}
+function aurora(on){liner({body:GREY,wing:'low',eng:4,prop:1,boom:1,boomOn:on})}
+/* light aircraft family */
+function light(o={}){const b=o.body||'#f4f4f4',w=o.wingc||b;
+ if(o.hull){P(o.belly||SARR,[[-9,-3.4],[6,-3.4],[10,-2],[7,-.4],[-6,-1.6]],.4)}
+ P(b,[[-10,-4.4],[-4,-4.8],[2,-5.6],[6.6,-5.2],[9,-4],[9,-2.4],[6,-1.8],[-4,-2.8],[-10,-3.8]],.45);
+ if(o.stripe)P(o.stripe,[[-10,-4],[9,-3.3],[9,-2.7],[-10,-3.6]],0);
+ BX(GLASS,1.4,-5,4.4,1.6,.25);if(o.rear)BX(GLASS,-2.4,-4.8,2.6,1.4,.25);
+ P(o.tail||b,[[-10,-4.4],[-12,-9],[-9.6,-9],[-6.4,-4.6]],.4);P(o.tail||b,[[-9,-4.2],[-12.6,-4.6],[-12.6,-3.6],[-9,-3.6]],.3);
+ if(o.wing==='low')RR(w,-1,-2.8,9,1.1,.5,.3);else{RR(w,-1.6,-6.8,10,1.2,.5,.35);L(DARK,.35,4.6,-5.6,2.6,-2.8)}
+ if(o.twin){RR(w,3,-6.6,4.4,1.6,.7,.3);blur(7.8,-5.8,.35,2.6)}else{O('#d8dce0',9.3,-3.2,.8,.3);blur(9.8,-3.2,.35,3.4)}
+ if(o.fly)return;if(o.hull){O(DARK,8,-.9,.3,0);return}
+ if(o.tdrag){strut(5,-2,-1);wheel(5,-1);wheel(-9.6,-.5,.5);L(DARK,.3,-9.6,-.5,-10,-3.8)}else{strut(6,-2);strut(0,-2.4);wheel(6,-.9,.9);wheel(0,-.9,.9)}}
+function cessna172(){light({body:'#f4f4f4',stripe:'#d42a20',tail:'#f4f4f4'})}
+function piper(){light({wing:'low',body:'#f4f4f4',stripe:'#1f4fa8'})}
+function twinotter(){light({body:GREY,twin:1})}
+function waterbomber(){light({body:SARY,belly:SARR,hull:1,twin:1,tail:SARY})}
+function scout(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1})}
+function birddog(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1,rear:1})}
+function c182(){light({body:CADY,stripe:CADB,tail:CADB})}
+function glider233(fly){/* two-seat training glider: long thin high wing */P(CADY,[[-13,-3.6],[-4,-4.2],[3,-5],[7,-4.2],[8.4,-3],[6,-2],[-4,-2.4],[-13,-3.2]],.4);BX(GLASS,1.6,-4.8,4,1.4,.25);
+ P(CADB,[[-13,-3.6],[-14.6,-8.4],[-12.6,-8.4],[-10,-3.8]],.4);RR(CADY,-4,-6.4,15,1,.5,.35);L(DARK,.3,3,-5.4,1.6,-3);P(CADB,[[-4,-6.4],[2,-6.4],[2,-5.4],[-4,-5.4]],0);if(!fly){wheel(2,-.9,.9);L(DARK,.3,2,-1.6,2,-2.2);O(DARK,11,-5.6,.3,0)}}
+/* jets */
+function hornet(){P(GREY2,[[-6,-2.6],[4,-2.6],[-2,-.8],[-9,-.8]],.3);P(GREY,[[-14,-3.6],[-6,-4],[6,-4.4],[16,-2.8],[6,-1.8],[-14,-2]],.45);O(GLASS,7,-4.4,1.6,.25);BX(GREY,5,-4.4,4,.6,0);
+ P(GREY2,[[-10,-3.8],[-14,-9],[-12,-9],[-7,-3.8]],.35);P(GREY,[[-12,-3.8],[-16,-9.6],[-14,-9.6],[-9,-3.8]],.4);strut(10,-2);strut(-4,-1.8);wheel(10,-.9,.9);wheel(-4,-.9,.9)}
+function tutor(){P('#f4f4f4',[[-11,-3.4],[-4,-4],[5,-4.4],[11,-2.8],[5,-1.8],[-11,-2.2]],.45);P('#d42a20',[[-11,-3],[11,-2.9],[11,-2.6],[-11,-2.5]],0);O(GLASS,4,-4.4,1.8,.25);BX('#f4f4f4',2.4,-4.4,4,.6,0);
+ P('#d42a20',[[-9,-3.6],[-11.6,-8.4],[-9.4,-8.4],[-6,-3.8]],.4);RR('#d42a20',-13,-9,6,1,.4,.3);RR('#1f4fa8',-3,-2.6,8,1,.4,.3);strut(7,-2);strut(-3,-2);wheel(7,-.9,.9);wheel(-3,-.9,.9)}
+function harvard2(){P('#f4f4f4',[[-10,-3.4],[-4,-4],[5,-4.6],[9,-3.8],[10,-2.4],[5,-1.8],[-10,-2.2]],.45);P('#1f4fa8',[[-10,-2.8],[10,-2.8],[10,-2.4],[5,-1.8],[-10,-2.2]],0);P(GLASS,[[-1,-4.2],[0,-5.8],[5,-5.6],[6,-4.6]],.3);L(DARK,.3,2.4,-5.7,2.4,-4.4);
+ P('#1f4fa8',[[-8,-3.6],[-11,-8.6],[-9,-8.6],[-5,-3.8]],.4);RR('#f4f4f4',-2,-2.4,9,1,.4,.3);O('#d8dce0',10.4,-3,.8,.3);blur(10.8,-3,.35,3.4);strut(6,-2);strut(-1,-2);wheel(6,-.9,.9);wheel(-1,-.9,.9)}
+/* helicopters */
+function heli(o={}){const b=o.body||CAMO;
+ P(b,[[-5,-5.6],[-17,-5.4],[-17,-4.6],[-5,-3.4]],.4);P(o.fin||b,[[-15.6,-5.2],[-18,-8.6],[-16.4,-8.6],[-14.6,-5.2]],.35);g.save();g.globalAlpha=.3;O('#4d5560',-17.2,-6.4,2,0);g.restore();
+ P(b,[[-5,-7],[3,-7.4],[7,-6],[8.6,-3.6],[7,-2],[-5,-2.4]],.45);P(GLASS,[[4,-6.6],[6.8,-5.8],[8,-3.8],[5,-3.8]],.25);BX(GLASS,-2,-5.6,3,2,.25);
+ if(o.band)BX(o.band,-5,-4.6,12.4,.9,0);BX(b,-1.6,-8.4,4.6,1.4,.35);L(DARK,.5,.6,-8.4,.6,-9.6);rotor(.6,-9.8,14);
+ if(o.wheels){strut(5,-2);strut(-3,-2.2);wheel(5,-.9,.9);wheel(-3,-.9,.9)}else{L(DARK,.6,-5,-.4,7,-.4);L(DARK,.35,-3,-.4,-3,-2.4);L(DARK,.35,4,-.4,4,-2)}}
+function griffon(){heli({body:CAMO})}
+function cyclone(){heli({body:GREY,wheels:1})}
+function cormorant(){heli({body:SARY,fin:SARR,band:SARR,wheels:1})}
+function chinook(){P(CAMO,[[-15,-6.6],[10,-7],[13.6,-4.6],[12,-1.8],[-15,-1.8]],.45);P(GLASS,[[9.6,-6.6],[12.6,-5],[12.6,-4],[9.6,-4]],.25);for(let k=0;k<5;k++)BX(GLASS,-8+k*3.4,-5.6,1.6,1.4,.2);
+ P(CAMO2,[[-15,-6.6],[-15,-11],[-11,-11],[-9,-6.8]],.4);BX(CAMO2,6,-8.6,4,1.8,.35);rotor(-13,-11.6,11);rotor(8,-9.2,11);strut(8,-1.8);strut(-11,-1.8);wheel(8,-.9,.9);wheel(-11,-.9,.9);wheel(-8.4,-.9,.9)}
+const TYPES={herc,globemaster,polaris,b737,a320,aurora,cessna172,piper,twinotter,waterbomber,scout,birddog,c182,glider233,hornet,tutor,harvard2,griffon,cyclone,cormorant,chinook};
+const WIDE={herc:43,globemaster:42,polaris:42,b737:42,a320:42,aurora:48,chinook:30,griffon:34,cyclone:34,cormorant:34,hornet:32,tutor:25,harvard2:22,glider233:26,cessna172:22,piper:22,twinotter:22,waterbomber:22,scout:22,birddog:22,c182:22};
+function park(k,x,y,w,a){/* draw type k centred at x on ground y, about w scene units long */const s=w/(WIDE[k]||30);AC(x,y,s,()=>TYPES[k](a))}
+function apron(mood='day'){outdoors(mood);BX('#a3a8ad',-80,29,220,22,0);BX('#b4b9be',-80,29,220,1.2,0);for(let k=0;k<14;k++)BX('#ffcf24',-60+k*10,37.2,5,.5,0);
+ /* crowd line at the back of the apron */L('#d8dce0',.35,-80,29,140,29);for(let k=0;k<20;k++){L(DARK,.3,-60+k*7,29,-60+k*7,26.6)}L('#e8eaec',.4,-80,26.8,140,26.8)}
+function flyby(k,y,sp,w,ph=0){const q=((T*sp+ph)%1);park(k,mix(6,80,q),y+5,w);return q}
+/* ---- warbirds and wartime scenes: inked side views, nose to the right, local y 0 = the ground ---- */
+const OD='#5c6a3c',DE='#7a6a48',SKYG='#b9c4b0',RAFB='#1f4fa8',RAFR='#c8302a';
+function WB(x,y,s,fn,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);fn();g.restore()}
+function roundel(x,y,r){O(RAFB,x,y,r,.2);O('#fff',x,y,r*.66,0);O(RAFR,x,y,r*.36,0)}
+function prop2(x,y,r){g.save();g.globalAlpha=.4;g.beginPath();g.ellipse(x,y,.5,r,0,0,TAU);g.fillStyle='#3a4048';g.fill();g.restore();const q=sin(T*30);L('#2a2f36',.4,x,y-r*q,x,y+r*q)}
+function camo(pts,c1,c2){P(c1,pts,.45);g.save();g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();for(let k=0;k<5;k++)O(c2,-12+k*6,-4+(k%2)*2,2.4,0);g.restore();P(null,pts,.45)}
+function biplane(o={}){const c=o.c||'#c8b58a',n=o.wings||2,gap=2.6;
+ P(c,[[-11,-3.4],[-9,-6.6],[-7.6,-6.6],[-6.4,-3.6]],.4);P(c,[[-12,-2.6],[-7,-2.6],[-7,-1.8],[-12,-1.8]],.35);
+ P(c,[[-11,-3],[-2,-4.2],[5,-4.4],[7,-3.6],[7,-1],[5,-.4],[-2,-.8],[-11,-2.2]],.45);O('#3a3a3a',7.4,-2.4,1.8,.35);prop2(8.4,-2.4,4);
+ for(let i=0;i<n;i++){const wy=-5.2-i*gap+(n===3?1.2:0);RR(c,-2,wy-.5,9,1,.4,.35)}L(DARK,.3,0,-5,0,-5.2-(n-1)*gap);L(DARK,.3,5,-5,5,-5.2-(n-1)*gap);
+ O('#2a2f36',-.4,-4.6,.8,0);if(o.seats===2)O('#2a2f36',-5,-4,.8,0);if(o.roundel)roundel(-6,-2.6,1);L(DARK,.4,2,-.6,3,1.6);L(DARK,.4,5,-.6,4,1.6);O('#22262c',3.4,1.8,1,.3);L(DARK,.35,-11,-2,-12,0)}
+function fighter(o={}){const c=o.c||OD;const body=[[-14,-3],[-8,-3.6],[2,-4.2],[8,-4],[12,-3],[13,-1.6],[12,-.4],[4,0],[-8,-1],[-14,-2]];
+ if(o.hump)body.splice(3,0,[5,-4.8]);camo(body,c,o.c2||DE);if(o.shark){P('#fff',[[12.4,-1.2],[13,-1.6],[11,-.4]],.2);P('#d42a20',[[11,-1.3],[12.6,-1.1],[11.4,-.6]],0);O('#fff',11.2,-2.4,.4,.15)}
+ P(o.c||OD,[[-14,-3],[-16,-7.6],[-14,-7.6],[-11,-3.4]],.4);P(c,[[-11,-2.4],[-16.4,-2.6],[-16.4,-1.8],[-11,-1.6]],.3);
+ P('#9fc4dc',[[1,-4],[2.4,-5.4],[5.6,-5.2],[6.6,-4]],.3);
+ if(o.ellip){g.save();g.beginPath();g.ellipse(2,-.9,6.6,.9,0,0,TAU);g.fillStyle=c;g.fill();g.strokeStyle=K;g.lineWidth=.35;g.stroke();g.restore()}else RR(c,-3,-1.4,10,1.1,.4,.35);
+ if(o.stripes){for(let k=0;k<5;k++)BX(k%2?'#14161c':'#fff',-10.4+k*1.1,-3.3,1.1,2.4,0);for(let k=0;k<5;k++)BX(k%2?'#14161c':'#fff',-1+k*1.6,-1.3,1.6,.9,0)}
+ if(o.roundel!==false)roundel(-6.4,-2.2,1.2);O('#5f6873',13.4,-2,.9,.3);prop2(14,-2,4.2);if(!o.fly){L(DARK,.4,4,0,4.6,2.4);O('#22262c',4.6,2.6,1,.3);L(DARK,.3,-13,-1.6,-13.4,0)}}
+function bomber(o={}){const c=o.c||'#3a3a36',c2=o.c2||OD;const deep=o.lib?1.6:1;
+ for(const sd of[0,1])P(sd?c2:c,[[-17.6+sd*.6,-4*deep],[-19+sd*.6,-11],[-16.6+sd*.6,-11],[-15.6+sd*.6,-4*deep]],.4);RR(c,-20,-5*deep,6,1.2,.4,.3);
+ P(c2,[[-18,-3.6*deep],[-8,-4.4*deep],[10,-4.6*deep],[16,-3.6*deep],[18,-1.6],[16,.2],[8,.8],[-10,0],[-18,-2]],.45);if(c!==c2)P(c,[[-18,-1.8],[-10,.2],[8,.8],[16,.2],[18,-1.4],[-18,-1.4]],0);
+ P('#9fc4dc',[[o.lanc?6:8,-4.6*deep],[o.lanc?7:9,-6],[13,-5.6],[14.6,-4.2*deep]],.3);if(o.lanc)O('#9fc4dc',17,-2.2,1.2,.3);
+ const wy=o.lib?-4.6*deep:-1.8;RR(c2,-5,wy-.6,14,1.4,.5,.35);for(let k=0;k<2;k++){const ex=3+k*5.4;RR(c2,ex,wy+.2,5,1.8,.7,.3);prop2(ex+5.4,wy+1.1,3)}
+ if(o.roundel!==false)roundel(-8,-1.8,1.3);if(!o.fly){L(DARK,.5,5,.6,5.6,4);O('#22262c',5.6,4.3,1.3,.35);O('#22262c',-16,-.6,.7,.3)}}
+const WW={tri:()=>biplane({wings:3,c:'#26282c',roundel:1}),bris:()=>biplane({wings:2,seats:2,c:'#b9a374',roundel:1}),lib:()=>bomber({lib:1,c:'#c9ced4',c2:'#6f7a64'}),kit:()=>fighter({shark:1,c:'#7a6a48',c2:'#5c6a3c'}),
+ hur:()=>fighter({hump:1}),spit:()=>fighter({ellip:1}),spit9:()=>fighter({ellip:1,stripes:1}),hali:()=>bomber({c:'#22252a',c2:'#4a4f3c'}),lanc:()=>bomber({lanc:1,c:'#1c1e22',c2:'#4f5640'})};
+const WWW={tri:20,bris:20,lib:40,kit:30,hur:30,spit:30,spit9:30,hali:40,lanc:40};
+function war(k,x,y,w,a=0,fly){WB(x,y,w/WWW[k],()=>{const f=WW[k];f()},a)}
+/* scenes */
+function field1918(mood='day'){outdoors(mood);for(let k=0;k<2;k++){const x=42+k*7;P('#d8cfb4',[[x-3,40.4],[x,34],[x+3,40.4]],.4);L(DARK,.3,x,34,x,33)}windsock(8,40.4)}
+function ocean(mood='day'){const ev=mood==='evening';BX(lg(0,-30,0,30,ev?'#e8a070':'#7fa8c8',ev?'#f6d2a4':'#d4e2ea'),-80,-60,240,92,0);BX(lg(0,30,0,52,'#3f6f95','#2a4f70'),-80,30,240,30,0);for(let k=0;k<20;k++){const x=((k*13+T*2)%120)-40,y=31+((k*7)%14);L('rgba(255,255,255,.5)',.25,x,y,x+2,y)}}
+function ship(x,y,s,kind='cargo'){g.save();g.translate(x,y);g.scale(s,s);const bob=sin(T*1.2+x)*.3;g.translate(0,bob);
+ if(kind==='cargo'){P('#4a4f56',[[-10,-2],[10,-2],[8,1],[-8,1]],.4);BX('#c9ced4',-4,-5,6,3,.35);L(DARK,.5,6,-2,6,-7);L(DARK,.5,-7,-2,-7,-6);BX('#2a2f36',-1,-7,1.6,2,.2)}
+ else if(kind==='corvette'){P('#7d8792',[[-8,-1.6],[9,-1.6],[7,.8],[-7,.8]],.4);BX('#9aa3ad',-2,-4,4,2.4,.35);L(DARK,.4,1,-4,1,-7)}else if(kind==='lc'){P('#6f7a64',[[-4,-1.6],[4,-1.6],[3.6,.6],[-3.6,.6]],.35);BX('#5c6a3c',-4,-2.6,1,1,.2)}
+ g.restore();for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>L('rgba(255,255,255,.7)',.3,x-10*s-q*6,y+1*s,x-9*s-q*6,y+1*s))}}
+function uboat(x,y){const r=sin(T*.7)*.5;P('#3a4048',[[x-7,y+r],[x+7,y+r],[x+6,y+1+r],[x-6,y+1+r]],.35);BX('#3a4048',x-1,y-1.6+r,2.4,1.6,.3);L(DARK,.3,x,y-1.6+r,x,y-3+r)}
+function england(mood='day'){outdoors(mood);for(let k=0;k<10;k++)P(['#a7c46a','#c9b15a','#8fbf6a'][k%3],[[-20+k*8,24],[-12+k*8,24],[-10+k*8,26],[-18+k*8,26]],.2)}
+function contrail(x0,y0,x1,y1){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.8;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+x1)/2,y0-6,x1,y1);g.stroke()}
+function cenotaph(x,y=40.4,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d8d4c8',-6,-2,12,2,.4);BX('#e4e0d4',-3,-18,6,16,.4);P('#e4e0d4',[[-3.6,-18],[3.6,-18],[2.6,-20],[-2.6,-20]],.4);
+ for(let k=0;k<3;k++)L('#b8b4a8',.25,-2.2,-15+k*4,2.2,-15+k*4);g.restore()}
+function wreath(x,y,r=1.6){g.strokeStyle='#3f7a4a';g.lineWidth=r*.5;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();for(let k=0;k<6;k++){const a=k*TAU/6;O('#d42a20',x+r*cos(a),y+r*sin(a),r*.24,0)}}
+function poppy(x,y,r=1){for(let k=0;k<4;k++){const a=k*PI/2+.4;O('#d42a20',x+r*.45*cos(a),y+r*.45*sin(a),r*.6,0)}O('#14161c',x,y,r*.3,0)}
+function beach(mood='day'){ocean(mood);P('#d8c48a',[[20,32],[80,30],[80,52],[30,52]],.4);for(let k=0;k<4;k++)BX('#b8a46a',34+k*10,33,4,1,.2)}
+function across(k,y,w,sp=4,ph=0,a=0){const x=10+((T*sp+ph)%46);al(max(0,min(1,(x-10)/5,(56-x)/5)),()=>war(k,x,y,w,a,1))}
+function theatre(dark=1){BX(lg(0,-20,0,40,dark?'#1c2333':'#ece4d3',dark?'#283044':'#ddd2bd'),-80,-60,240,101,0);BX(dark?'#2c261d':'#c9945e',-80,40.6,240,30,0);
+ BX('#14161c',13,11,32,19,.4);BX('#f4f2ea',14,12,30,17,0);L('#5f6873',.6,29,30,29,40.6);/* projector beam */if(dark)al(.12+.03*sin(T*7),()=>P('#fff6d8',[[14,12],[44,12],[44,29],[14,29],[29,52]],0))}
+function screen(f){g.save();g.beginPath();g.rect(14,12,30,17);g.clip();f();g.restore()}
+function rows(){for(let r=0;r<2;r++)for(let i=0;i<6;i++){const x=12+i*6.4+r*3.2,y=46+r*3;back(x,y,.5,{skin:CSK[(i+r)%5],hair:CHR[(i+2*r)%5],long:(i+r)%2===1})}}
+function sky1(){BX(lg(0,12,0,29,'#8fb4d0','#d8e6ee'),14,12,30,17,0)}
+function film(kind){screen(()=>{sky1();const q=(T*.08)%1;if(kind==='early')war('bris',mix(12,48,q),20,8,0,1);else if(kind==='war'){war('lanc',mix(10,50,q),18,12,0,1);war('spit',mix(16,52,q),25,7,0,1)}else if(kind==='jets'){for(let k=0;k<4;k++)park('tutor',mix(12,50,q)+k*1.6,17+k*2.2,6)}else{war('tri',mix(12,48,q),20,7,0,1)}
+ for(let k=0;k<6;k++){const x=(k*7+T*40)%30+14;al(.25,()=>L('#fff',.15,x,12,x,29))}})}
+const CK=["PREMIER VOL", "À LA GUERRE", "ARC 1924", "INSTRUCTION", "JETS", "OTAN", "ONU", "AUJOURD’HUI"];const BOARD="SOIRÉE CINÉMA";
+function bay(PN,bad,done,age){/* the team's movie night: each right answer fills one more seat */const n=floor(PN+.001);theatre(1);
+ RR('#1d3f7a',11,-14,34,9,1,.45);txt(BOARD,28,-11.6,1.8,'#fff');for(let i=0;i<8;i++){const x=14.6+i*3.9,y=-7.4;BX('#fff',x-1.2,y-1.2,2.4,2.4,.25);if(i<n){O('#2fa24f',x,y,1,.2);L('#fff',.35,x-.5,y,x-.1,y+.4,x+.6,y-.4)}}
+ film(['early','early','war','war','war','jets','jets','jets','jets'][min(n,8)]);for(let i=0;i<8;i++){const x=10+(i%4)*7+(i>=4?3.4:0),y=i<4?37:40,on=i<n;al(on?1:.18,()=>back(x,y,.36,{skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1}))}
+ if(bad)for(let k=0;k<3;k++){const q=(age*1.4+k/3)%1;al(1-q,()=>txt('?',40+k*2,10-q*6,2.4,'#fff'))}if(done)for(let k=0;k<4;k++)star(16+k*8,6+sin(T*3+k),1.2)}
+function bgHall(){}
+function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#ece4d3';g.fillRect(0,0,w,h);{const sc=max(w/96,h/62);g.save();g.translate(w*.5,h*.6);g.scale(sc,sc);g.translate(-22,-10);theatre(1);g.restore();g.fillStyle='rgba(30,36,44,.45)';g.fillRect(0,0,w,h)}bgHall();
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  const n=G.teams.length,rh=ah/n;
+  G.teams.forEach((t,i)=>{const sc2=t.score||0,tgt=min(N,max(0,sc2/STEP));pos[i]+=(tgt-pos[i])*(1-exp(-dt*1.8));const act=n===2&&G.cur===i&&G.phase==='q',Pp=pos[i],f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6,done=floor(tgt+.001)>=N,col=i===0?RED:BLU;
+   const x0=ax+6,y0=ay+rh*i+6,Wd=aw-12,Hd=rh-12;g.save();g.beginPath();g.roundRect(x0,y0,Wd,Hd,10);g.clip();
+   g.fillStyle='#1d2026';g.fillRect(x0,y0,Wd,Hd);
+   const cw=Wd*.64,u=min(cw/52,Hd/56);g.save();g.beginPath();g.rect(x0,y0,cw,Hd);g.clip();g.translate(x0+cw/2,y0+Hd/2);g.scale(u,u);g.translate(-24,-14);bay(Pp,bad,done,age);g.restore();
+   /* the checklist on the team's kneeboard */const kx=x0+cw+Wd*.02,kw=Wd*.32,ky=y0+Hd*.16,kh=Hd*.8;g.fillStyle='#f5f1e6';g.beginPath();g.roundRect(kx,ky,kw,kh,6);g.fill();g.fillStyle='#8d97a3';g.fillRect(kx+kw/2-14,ky-5,28,9);
+   const lh=kh/(N+.6),fs2=max(9,min(15,lh*.52));g.font=`700 ${fs2}px "Barlow Condensed",sans-serif`;g.textBaseline='middle';g.textAlign='left';
+   for(let k=0;k<N;k++){const yy=ky+lh*(k+.8),on=k<floor(Pp+.001);g.strokeStyle=on?GRN2:'#8a8070';g.lineWidth=1.6;g.beginPath();g.arc(kx+12,yy,fs2*.45,0,TAU);g.stroke();if(on){g.beginPath();g.moveTo(kx+12-fs2*.25,yy);g.lineTo(kx+12-fs2*.05,yy+fs2*.22);g.lineTo(kx+12+fs2*.3,yy-fs2*.25);g.stroke()}g.fillStyle=on?'#1f6b2f':'#5a5448';g.fillText(CK[k],kx+12+fs2*.9,yy)}
+   if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="MANQUÉ";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
+   if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="SALLE COMBLE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
+   g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Votre équipe').toUpperCase()+(act?'  ·  À VOUS':''),r2=min(N,floor(tgt+.001))+' / '+N+' SIÈGES';
+   g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
+   g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
