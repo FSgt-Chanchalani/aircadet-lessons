@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews – Air Cadet Lessons</title>
+<meta name="description" content="What instructors and cadets say about Air Cadet Lessons, and a form to leave your own review.">
+<meta name="title-fr" content="Avis – Leçons des cadets de l'Air">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/lang.js"></script>
+<script src="assets/fs.js" defer></script>
+<!-- Cloudflare Web Analytics: visit counts, no cookies -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b95332df2514a24bf3e6bb19b8157aa"}'></script>
+<style>
+.rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding:48px 0 28px;border-bottom:1px solid var(--rule)}
+.rv-head h1{font-size:clamp(40px,7vw,88px);line-height:.95;letter-spacing:-.03em;font-weight:700;margin:0}
+.rv-head p{margin:14px 0 0;color:var(--ink-2);max-width:56ch}
+.rv-score{text-align:right;min-width:9ch}
+.rv-score b{display:block;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.03em}
+.rv-score span{font-size:13px;color:var(--ink-2)}
+.rv-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:48px;padding:32px 0 64px}
+.rv-list{list-style:none;margin:0;padding:0}
+.rv-list li{padding:22px 0;border-bottom:1px solid var(--rule)}
+.rv-list li:first-child{padding-top:0}
+.stars{font-size:18px;letter-spacing:3px;line-height:1}
+.stars i{font-style:normal;color:var(--ink-3)}
+.rv-list q{display:block;quotes:none;margin:10px 0 8px;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-who{font-size:13px;color:var(--ink-2)}
+.rv-who b{color:var(--ink);font-weight:500}
+.rv-empty{color:var(--ink-2)}
+form.rv{border:1px solid #000;padding:24px;align-self:start;position:sticky;top:20px}
+form.rv h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+form.rv .hint{margin:0 0 18px;font-size:13px;color:var(--ink-2)}
+form.rv label,form.rv legend{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+form.rv fieldset{border:0;margin:0 0 16px;padding:0}
+form.rv input[type=text],form.rv textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--ink-3);background:#fff;margin:0 0 16px}
+form.rv input[type=text]:focus,form.rv textarea:focus{border-color:#000;outline:none;box-shadow:0 0 0 1px #000}
+form.rv textarea{min-height:120px;resize:vertical}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+form.rv .pick label{font-size:34px;line-height:1;margin:0;cursor:pointer;color:var(--ink-3);padding:0 2px}
+form.rv .pick input:checked~label,form.rv .pick label:hover,form.rv .pick label:hover~label{color:#000}
+.pick input:focus-visible+label{outline:1.5px solid #000;outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.rv button{appearance:none;width:100%;padding:13px 16px;border:1px solid #000;background:#000;color:#fff;font-weight:500;cursor:pointer}
+form.rv button:hover{background:#fff;color:#000}
+form.rv button[disabled]{opacity:.5;cursor:default}
+.msg{margin:14px 0 0;font-size:14px;min-height:1.5em}
+.msg.ok{padding:12px 14px;background:var(--wash)}
+.count{float:right;font-weight:400;color:var(--ink-3)}
+@media (max-width:820px){.rv-grid{grid-template-columns:1fr}.rv-head{grid-template-columns:1fr}.rv-score{text-align:left}form.rv{position:static}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><a class="brand" href="./" data-fr="Leçons des cadets de l'Air">Air Cadet Lessons</a><nav><a href="lessons.html" data-fr="Leçons">Lessons</a></nav></header>
+<section class="rv-head">
+ <div>
+  <h1 data-fr="Avis">Reviews</h1>
+  <p data-fr="Ce que les instructeurs et les cadets pensent du site. Chaque avis est lu avant d'être affiché.">What instructors and cadets think of the site. Every review is read before it goes up.</p>
+ </div>
+ <div class="rv-score" id="score" hidden><b id="avg">–</b><span id="avgl"></span></div>
+</section>
+<div class="rv-grid">
+ <section aria-label="Reviews" data-fr-label="Avis">
+  <ul class="rv-list" id="list"><li class="rv-empty" data-fr="Chargement des avis">Loading reviews</li></ul>
+ </section>
+ <form class="rv" id="f" novalidate>
+  <h2 data-fr="Laisser un avis">Leave a review</h2>
+  <p class="hint" data-fr="Votre avis sera affiché sur cette page avec votre nom et votre escadron une fois approuvé. N'écrivez pas de courriel ni de numéro de téléphone.">Once approved, your review shows on this page with your name and squadron. Don't include an email address or phone number.</p>
+  <fieldset>
+   <legend data-fr="Votre note">Your rating</legend>
+   <div class="pick">
+    <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5">★</label>
+    <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4">★</label>
+    <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3">★</label>
+    <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2">★</label>
+    <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1">★</label>
+   </div>
+  </fieldset>
+  <label for="c"><span data-fr="Votre commentaire">Your comment</span> <span class="count" id="cc">0 / 600</span></label>
+  <textarea id="c" maxlength="600" required></textarea>
+  <label for="nm" data-fr="Nom (par exemple : Sgt J. Tremblay)">Name (for example: Sgt J. Smith)</label>
+  <input type="text" id="nm" maxlength="60" autocomplete="off" required>
+  <label for="sq" data-fr="Escadron (par exemple : 123 Escadron)">Squadron (for example: 123 Squadron)</label>
+  <input type="text" id="sq" maxlength="80" autocomplete="off" required>
+  <div class="hp" aria-hidden="true"><label for="w">Website</label><input type="text" id="w" tabindex="-1" autocomplete="off"></div>
+  <button type="submit" id="go" data-fr="Envoyer l'avis">Send review</button>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ </form>
+</div>
+<footer class="page sp-foot" style="padding-left:0;padding-right:0">Powered by FSgt Chanchalani</footer>
+</div>
+<script>
+{
+const API='https://aircadet-reviews.lakshchan32.workers.dev/reviews';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+const day=s=>{try{return new Date(s.replace(' ','T')+'Z').toLocaleDateString(ACL_FR?'fr-CA':'en-CA',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}};
+function load(){
+ fetch(API,{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  if(!d.count){$('list').innerHTML='<li class="rv-empty">'+L('No reviews yet. Be the first.','Aucun avis pour l\u2019instant. Soyez le premier.')+'</li>';return}
+  $('score').hidden=false;$('avg').textContent=ACL_FR?String(d.average).replace('.',','):d.average;
+  $('avgl').textContent=L('out of 5 · '+d.count+(d.count===1?' review':' reviews'),'sur 5 · '+d.count+' avis');
+  $('list').innerHTML=d.reviews.map(x=>'<li><div class="stars" aria-label="'+x.stars+' / 5">'+stars(x.stars)+'</div><q>'+esc(x.comment)+'</q><div class="rv-who"><b>'+esc(x.name)+'</b> · '+esc(x.squadron)+' · '+day(x.created)+'</div></li>').join('');
+ }).catch(()=>{$('list').innerHTML='<li class="rv-empty">'+L('Reviews could not load. Try again later.','Les avis n\u2019ont pas pu être chargés. Réessayez plus tard.')+'</li>'});
+}
+$('c').addEventListener('input',()=>{$('cc').textContent=$('c').value.length+' / 600'});
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();const m=$('msg');m.className='msg';
+ const s=(document.querySelector('input[name=stars]:checked')||{}).value,c=$('c').value.trim(),n=$('nm').value.trim(),q=$('sq').value.trim();
+ if(!s){m.textContent=L('Choose a rating from 1 to 5 stars.','Choisissez une note de 1 à 5 étoiles.');return}
+ if(c.length<3){m.textContent=L('Write a short comment.','Écrivez un court commentaire.');$('c').focus();return}
+ if(!n){m.textContent=L('Add your name.','Ajoutez votre nom.');$('nm').focus();return}
+ if(!q){m.textContent=L('Add your squadron.','Ajoutez votre escadron.');$('sq').focus();return}
+ $('go').disabled=true;m.textContent=L('Sending…','Envoi…');
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stars:+s,comment:c,name:n,squadron:q,website:$('w').value,lang:ACL_FR?'fr':'en'})})
+ .then(r=>r.json().then(j=>({r,j}))).then(({r,j})=>{
+  if(r.ok){$('f').reset();$('cc').textContent='0 / 600';m.className='msg ok';m.textContent=L('Thank you. Your review was sent and will show here once it is approved.','Merci. Votre avis a été envoyé et sera affiché ici une fois approuvé.')}
+  else if(r.status===429)m.textContent=L('You have sent several reviews today. Try again tomorrow.','Vous avez envoyé plusieurs avis aujourd\u2019hui. Réessayez demain.');
+  else m.textContent=L('Check that every field is filled in, then send again.','Vérifiez que chaque champ est rempli, puis envoyez de nouveau.');
+ }).catch(()=>{m.textContent=L('The review could not be sent. Check your connection and try again.','L\u2019avis n\u2019a pas pu être envoyé. Vérifiez votre connexion et réessayez.')})
+ .finally(()=>{$('go').disabled=false});
+});
+load();
+}
+</script>
+</body>
+</html>
