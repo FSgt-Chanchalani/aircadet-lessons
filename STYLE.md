@@ -23,6 +23,10 @@ Lessons share `assets/fonts.css`, `assets/deck.js` (navigation) and `assets/team
 
 ---
 
+## English and French
+
+Every lesson is released in English and French together (see AUTOMATION.md, "French version"). Keep drawn labels as plain strings in the code so they can be translated; do not use a label's English text as a test in code (test the index instead). Leave room: French text is often 20% longer.
+
 ## 1. Content: get it right first
 
 - **Teach only what the official guide says.** The guide text for each EO is in `source/<level>/<ID>.txt`. Every fact, number, step and answer comes from there.

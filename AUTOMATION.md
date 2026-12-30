@@ -28,7 +28,8 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
    5. Write `<path>/plan.json` following `STYLE.md` section 3. Minutes must add up exactly. Slide numbers must match.
    6. Run `python3 tools/check.py <ID>`. Fix every problem and run it again until it says PASS. Also run `python3 tools/contact_sheet.py <ID>` and `python3 tools/contact_sheet.py <ID> phone`. Look at those sheets and the screenshots in `/tmp/check/<ID>/` with the Read tool and fix overlaps, cut-off text and unreadable labels.
    7. In `lessons.json`, set that entry's `status` to `"ready"`, `review` to `true`, and `theme` to a one-line description of the world you used (e.g. "top-down river trip; canoe race game"), and set the top-level `updated` to today's date (YYYY-MM-DD). If the lesson is about summer training (CSTC/CTC courses or the glider and power pilot scholarships), also make sure the entry has `"dated": "summer"`: the lesson page then shows a notice that the content may be out of date.
-   8. Commit just that lesson: `git add <path> lessons.json && git commit -m "Add <ID> <title>"`, then push (see below). Pushing after each lesson means a later problem never loses earlier work.
+   8. **Make the French version (required: every lesson is released in English and French together).** Follow "French version" below. Do not commit the lesson until its French files exist and `sheet.py` shows no errors.
+   9. Commit just that lesson: `git add <path> lessons.json tools/fr && git commit -m "Add <ID> <title> (English and French)"`, then push (see below). Pushing after each lesson means a later problem never loses earlier work.
 3. **If a lesson fails** and you cannot fix it after two honest tries, leave its status as `todo`, add `"note": "<what went wrong>"` to its entry, commit that, and move on to the next one.
 4. **Finish** with a short report: which lessons were published (EO and title), any that failed and why, and how many mandatory lessons remain.
 
@@ -50,3 +51,21 @@ assets/kit.js, and the encoded block between the /*KIT*/ markers in assets/deck.
 ## Materials
 Every plan.json has a `materials` list: `[{"name": "...", "qty": "One per cadet", "file": "materials/<Name>.pdf", "note": "..."}]` (`qty`, `file`, `note` optional).
 If the guide has something to print or show (an Attachment or handout), extract those pages from official-guide.pdf into `lessons/<level>/<ID>/materials/` with qpdf (`qpdf official-guide.pdf --pages official-guide.pdf 7-8 -- "materials/<Name>.pdf"`), skip blank pages, and list it with `file`. Never extract anything from a QSP; if the guide says a sheet comes from the QSP, list it with a note to get it from the Training Officer.
+
+## French version
+
+Every lesson is published in English and French at the same time. The site's EN/FR switch (assets/lang.js) sends French readers to `slides.fr.html`, `game.fr.html` and `plan.fr.json`, so a lesson without them falls back to English.
+
+1. `python3 tools/fr/extract.py <ID>` writes `tools/fr/src/<ID>.txt`: every English string of the slides, game and plan, one per line, numbered.
+2. Write `/tmp/fr/<ID>.fr`: the French for each line, in the same order, one line each (exactly as many lines as the src file). Write `=` to keep a line in English (names, web titles, "Powered by FSgt Chanchalani", which always stays in English). Keep the `<b>`, `<strong>` and `<i>` tags. For a long lesson write it in two parts and join them with `cat`.
+3. `python3 tools/fr/num.py <ID>` writes `tools/fr/tr/<ID>.tsv`. It stops with COUNT MISMATCH if the line counts differ.
+4. If a shared glossary word (tools/fr/common.tsv) is wrong for this lesson, append `@English<TAB>French` lines to `tools/fr/tr/<ID>.tsv` after num.py.
+5. `python3 tools/fr/apply.py <ID>` writes the French files, sets `"fr": true` in lessons.json, and points materials to `materials/fr/` when they exist.
+6. `python3 tools/fr/sheet.py <ID>` renders every French slide and the game to `/tmp/fr/<ID>.jpg` and lists JS errors. Look at the picture: fix English labels left in drawings and text that overflows (shorter French, or an @ override).
+7. Handouts: `python3 tools/fr/pdf_fr.py extract <ID>` writes `tools/fr/pdfsrc/<ID>.txt`; write `/tmp/fr/p_<ID>.fr` (one line per line; `~` drops lines the script handles itself, such as A-CR-CCP numbers, "Attachment X to EO" and page footers; `=` keeps English); `python3 tools/fr/numpdf.py <ID>`; `python3 tools/fr/pdf_fr.py apply <ID>`; then run apply.py again. French handouts are marked as unofficial translations; the guide button keeps linking to the English official guide.
+
+French rules:
+- Use the official Canadian Cadet terms: OCOM (EO), OREN (PO), PE (TP), CR (PC), NQP (QSP), CIEC (CSTC), Slt (2LT), officier d'instruction (Training Officer), aides à l'instruction / aides didactiques / aides à l'apprentissage. Check common.tsv and earlier lessons in tools/fr/tr/ for the terms already used, and stay consistent.
+- Safety steps are translated faithfully, never shortened or reworded.
+- Canadian French typography: comma decimals (29,92), a space before the colon, guillemets « », pi for feet.
+- Super simple language, as in English.
