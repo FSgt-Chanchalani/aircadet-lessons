@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M336.04 Expliquer les effets de l'humidité et de la température sur le temps</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M336.04, expliquer les effets de l’humidité et de la température sur la météo. La classe de l’escadron : l’humidité, la condensation, la déposition et le point de rosée, comment l’air est réchauffé et refroidi, et les sept sortes de précipitations dessinées au tableau blanc.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet keeping the weather log.
+   IDEA: the squadron weather station, close up, through a day and the seasons: dew at dawn, thermals at noon, a hail storm, fog at night and winter snow, with each process happening in the air above the station.
+   PICTURE: an inked Stevenson screen, rain gauge and wind mast in a field; the sky changes from dawn to storm to night to winter; vapour dots, air parcels, clouds and every kind of precipitation.
+   COLOUR and TYPE: sky colours of the time of day, grass green, snow white, vapour blue, heat orange. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the station right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M336.04 · 60 min</p><h1 class="lt">Expliquer les effets de l'humidité et de la température sur le temps</h1><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Expliquer les effets de l'humidité et de la température sur le temps</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Introduction</p><h2>Pourquoi la météo compte</h2></div><aside class="say" hidden=""><p>Pourquoi la météo compte</p><p>Elle influence le vol, les exercices en campagne et ce que vous portez.</p></aside></section>
+<section class="slide" data-id="humid"><div class="col"><p class="k">Humidité</p><h2>L’humidité est la vapeur d’eau dans l’air</h2></div><aside class="say" hidden=""><p>L’humidité est la vapeur d’eau dans l’air</p><p>Elle s’évapore de l’eau en dessous. Plus il y a d’eau, plus il y a de vapeur.</p></aside></section>
+<section class="slide" data-id="cond"><div class="col"><p class="k">Du gaz au liquide</p><h2>Condensation</h2></div><aside class="say" hidden=""><p>Condensation</p><p>Refroidissez la vapeur et elle se resserre en eau liquide.</p></aside></section>
+<section class="slide" data-id="subl"><div class="col"><p class="k">Du gaz au solide</p><h2>Déposition</h2></div><aside class="say" hidden=""><p>Déposition</p><p>La vapeur gèle directement en glace. Elle ne devient jamais liquide.</p><p>L’inverse, la glace qui passe directement à la vapeur, est la sublimation.</p></aside></section>
+<section class="slide" data-id="dew"><div class="col"><p class="k">Saturation</p><h2>Point de rosée</h2></div><aside class="say" hidden=""><p>Point de rosée</p><p>Refroidissez l’air jusqu’à cette température et il devient saturé : plein d’eau.</p></aside></section>
+<section class="slide" data-id="rh"><div class="col"><p class="k">À quel point l’air est-il plein?</p><h2>Humidité relative</h2></div><aside class="say" hidden=""><p>Humidité relative</p><p>L’eau dans l’air, comparée à ce qu’il pourrait contenir.</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><ol class="qc">
+<li><span class="q">Qu’est-ce que la condensation?</span><div class="ans" data-s="1"><span>Un <b>gaz</b> qui devient plus dense et se change en liquide.</span></div></li>
+<li><span class="q">Qu’est-ce que le point de rosée?</span><div class="ans" data-s="2"><span>La température à laquelle l’air doit se refroidir, à pression constante, pour devenir saturé.</span></div></li>
+<li><span class="q">Qu’est-ce que l’humidité relative?</span><div class="ans" data-s="3"><span>L’eau <b>dans l’air</b> comparée à ce qu’il contiendrait s’il était saturé.</span></div></li></ol></div><aside class="say" hidden=""><p>Qu’est-ce que la condensation?</p><p>Qu’est-ce que le point de rosée?</p><p>Qu’est-ce que l’humidité relative?</p></aside></section>
+<section class="slide" data-id="below"><div class="col"><p class="k">Température : la source</p><h2>L’air est réchauffé par le bas</h2></div><aside class="say" hidden=""><p>L’air est réchauffé par le bas</p><p>Le soleil réchauffe le sol. Le sol réchauffe l’air.</p></aside></section>
+<section class="slide" data-id="diur"><div class="col"><p class="k">Variation diurne</p><h2>Le jour réchauffe, la nuit refroidit</h2></div><aside class="say" hidden=""><p>Le jour réchauffe, la nuit refroidit</p><p>Le jour, il entre plus de chaleur qu’il n’en sort. La nuit, elle ne fait que sortir.</p></aside></section>
+<section class="slide" data-id="seas"><div class="col"><p class="k">Variation saisonnière</p><h2>L’inclinaison de la Terre fait les saisons</h2></div><aside class="say" hidden=""><p>L’inclinaison de la Terre fait les saisons</p><p>Inclinée vers le soleil : l’été. Inclinée à l’opposé : l’hiver.</p></aside></section>
+<section class="slide" data-id="conv"><div class="col"><p class="k">Réchauffement, 1 de 4</p><h2>Convection</h2></div><aside class="say" hidden=""><p>Convection</p><p>L’air chaud monte. L’air frais glisse en dessous.</p></aside></section>
+<section class="slide" data-id="adv"><div class="col"><p class="k">Réchauffement, 2 de 4</p><h2>Advection</h2></div><aside class="say" hidden=""><p>Advection</p><p>L’air frais se déplace à l’horizontale au-dessus d’un sol chaud et se réchauffe.</p></aside></section>
+<section class="slide" data-id="turb"><div class="col"><p class="k">Réchauffement, 3 de 4</p><h2>Turbulence</h2></div><aside class="say" hidden=""><p>Turbulence</p><p>Un terrain accidenté brasse l’air et mélange la chaleur vers le haut.</p></aside></section>
+<section class="slide" data-id="comp"><div class="col"><p class="k">Réchauffement, 4 de 4</p><h2>Compression</h2></div><aside class="say" hidden=""><p>Compression</p><p>L’air qui descend le long d’une montagne est comprimé, et cela le réchauffe.</p><p>Aussi appelée subsidence</p></aside></section>
+<section class="slide" data-id="lapse"><div class="col"><p class="k">Gradient thermique vertical</p><h2>Plus haut, plus froid</h2></div><aside class="say" hidden=""><p>Plus haut, plus froid</p><p>Le gradient thermique vertical est la vitesse à laquelle la température change quand on monte.</p><p>Seulement un repère. L’air réel varie.</p></aside></section>
+<section class="slide" data-id="rad"><div class="col"><p class="k">Refroidissement, 1 de 3</p><h2>Refroidissement par rayonnement</h2></div><aside class="say" hidden=""><p>Refroidissement par rayonnement</p><p>La nuit, le sol perd sa chaleur et refroidit l’air à son contact.</p></aside></section>
+<section class="slide" data-id="advc"><div class="col"><p class="k">Refroidissement, 2 de 3</p><h2>Refroidissement par advection</h2></div><aside class="say" hidden=""><p>Refroidissement par advection</p><p>L’air chaud se déplace au-dessus d’une région froide et se refroidit.</p></aside></section>
+<section class="slide" data-id="adia"><div class="col"><p class="k">Refroidissement, 3 de 3</p><h2>Processus adiabatique</h2></div><aside class="say" hidden=""><p>Processus adiabatique</p><p>L’air qui monte prend de l’expansion. L’air qui prend de l’expansion refroidit.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><ol class="qc">
+<li><span class="q">Comment l’atmosphère est-elle réchauffée?</span><div class="ans" data-s="1"><span>Par le bas, pas par le haut.</span></div></li>
+<li><span class="q">Quels sont les quatre processus de réchauffement?</span><div class="ans" data-s="2"><span>La convection, l’advection, la turbulence, la compression.</span></div></li>
+<li><span class="q">Quels sont les trois processus de refroidissement?</span><div class="ans" data-s="3"><span>Le refroidissement par rayonnement, le refroidissement par advection, le processus adiabatique.</span></div></li></ol></div><aside class="say" hidden=""><p>Comment l’atmosphère est-elle réchauffée?</p><p>Quels sont les quatre processus de réchauffement?</p><p>Quels sont les trois processus de refroidissement?</p></aside></section>
+<section class="slide" data-id="bal"><div class="col"><p class="k">La température rencontre l’humidité</p><h2>La température change l’humidité</h2></div><aside class="say" hidden=""><p>La température change l’humidité</p><p>Réchauffez l’air : l’humidité relative baisse.</p><p>Refroidissez l’air : l’humidité relative monte.</p></aside></section>
+<section class="slide" data-id="cups"><div class="col"><p class="k">Activité des verres</p><h2>Le verre est la masse d’air</h2></div><aside class="say" hidden=""><p>Le verre est la masse d’air</p><p>Remplissez le petit verre aux trois quarts. C’est 75 % d’humidité relative.</p><p>Réchauffez-le : versez-le dans le grand verre. À quel point est-il plein maintenant?</p><p>Environ 38 %. La même eau, plus de place.</p><p>L’évaporation ajoute de l’eau. Remplissez le grand verre à 80 %.</p><p>Refroidissez-le : versez-le de nouveau. Ce qui déborde, ce sont les précipitations.</p></aside></section>
+<section class="slide" data-id="form"><div class="col"><p class="k">Nuages et précipitations</p><h2>Les nuages se forment au point de rosée</h2></div><aside class="say" hidden=""><p>Les nuages se forment au point de rosée</p><p>À 100 %, toute eau ou tout refroidissement de plus tombe en précipitations.</p></aside></section>
+<section class="slide" data-id="rs"><div class="col"><p class="k">Solide ou liquide?</p><h2>Pluie ou neige?</h2></div><aside class="say" hidden=""><p>Pluie ou neige?</p><p>De l’air au-dessus du point de congélation donne de la pluie. Sous le point de congélation, de la neige.</p><p>Il fait plus froid en altitude, alors même l’été peut apporter de la grêle.</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><ol class="qc">
+<li><span class="q">Qu’arrive-t-il quand l’air approche de son point de rosée?</span><div class="ans" data-s="1"><span>Il devient plus saturé, et des nuages peuvent se former.</span></div></li>
+<li><span class="q">Qu’arrive-t-il une fois que l’air est à 100 % d’humidité?</span><div class="ans" data-s="2"><span>Toute eau ajoutée ou toute baisse de température cause des précipitations.</span></div></li>
+<li><span class="q">Comment peut-il grêler l’été?</span><div class="ans" data-s="3"><span>Il fait plus froid en altitude, alors l’eau peut y geler.</span></div></li></ol></div><aside class="say" hidden=""><p>Qu’arrive-t-il quand l’air approche de son point de rosée?</p><p>Qu’arrive-t-il une fois que l’air est à 100 % d’humidité?</p><p>Comment peut-il grêler l’été?</p></aside></section>
+<section class="slide" data-id="driz"><div class="col"><p class="k">Précipitations, 1 de 7</p><h2>Bruine</h2></div><aside class="say" hidden=""><p>Bruine</p><p>De minuscules gouttes qui semblent flotter.</p><p>La bruine verglaçante gèle quand elle touche quelque chose.</p></aside></section>
+<section class="slide" data-id="rain"><div class="col"><p class="k">Précipitations, 2 de 7</p><h2>Pluie</h2></div><aside class="say" hidden=""><p>Pluie</p><p>De grosses gouttes d’eau liquide.</p></aside></section>
+<section class="slide" data-id="hail"><div class="col"><p class="k">Précipitations, 3 de 7</p><h2>Grêle</h2></div><aside class="say" hidden=""><p>Grêle</p><p>De forts courants ascendants la relancent vers le haut jusqu’à ce qu’elle soit trop lourde.</p><p>Un grêlon mesurait 47,6 cm de tour et pesait presque 1 kg.</p></aside></section>
+<section class="slide" data-id="pell"><div class="col"><p class="k">Précipitations, 4 de 7</p><h2>Neige roulée</h2></div><aside class="say" hidden=""><p>Neige roulée</p><p>Des boules de neige molles, sans coquille dure.</p></aside></section>
+<section class="slide" data-id="snow"><div class="col"><p class="k">Précipitations, 5 de 7</p><h2>Neige</h2></div><aside class="say" hidden=""><p>Neige</p><p>Des cristaux de glace agglomérés en flocons, formés par déposition.</p></aside></section>
+<section class="slide" data-id="prism"><div class="col"><p class="k">Précipitations, 6 de 7</p><h2>Prismes de glace</h2></div><aside class="say" hidden=""><p>Prismes de glace</p><p>De minuscules aiguilles de glace dans de l’air très froid et stable. Pas besoin de nuage.</p></aside></section>
+<section class="slide" data-id="ice"><div class="col"><p class="k">Précipitations, 7 de 7</p><h2>Granules de glace</h2></div><aside class="say" hidden=""><p>Granules de glace</p><p>Des gouttes de pluie qui gèlent avant de toucher le sol, puis rebondissent.</p><p>La pluie verglaçante gèle après avoir touché le sol.</p></aside></section>
+<section class="slide" data-id="q4"><div class="col"><ol class="qc">
+<li><span class="q">Quels sont les sept types de précipitations?</span><div class="ans" data-s="1"><span>La bruine, la pluie, la grêle, la neige roulée, la neige, les prismes de glace, les granules de glace.</span></div></li>
+<li><span class="q">Quel processus crée la neige?</span><div class="ans" data-s="2"><span>La déposition.</span></div></li>
+<li><span class="q">Granules de glace ou pluie verglaçante?</span><div class="ans" data-s="3"><span>Les granules de glace gèlent <b>avant</b> le contact. La pluie verglaçante gèle <b>après</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>Quels sont les sept types de précipitations?</p><p>Quel processus crée la neige?</p><p>Granules de glace ou pluie verglaçante?</p></aside></section>
+<section class="slide mid hero" data-id="end"><div class="fin" data-fx="rain" data-pal="#0f2740,#1f5a8a,#ffc94d" data-qs="cloud"><ul class="fin-sum"><li>L’air est <b>réchauffé par le bas</b>.</li><li>L’air refroidi jusqu’à son <b>point de rosée</b> devient saturé.</li><li>L’air saturé forme des <b>nuages et des précipitations</b>.</li></ul><p class="fin-close">La chaleur et l’eau dans l’air font la météo.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M336.04: the squadron weather station ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: one long cross-section of sky over the land: airfield, fields, a mountain range, a lake, a town ---- */
+const exp=Math.exp,DARK='#2a2f36',GRASS='#8fbf6a',GRASS2='#6fa257',ROCK='#8a8f86',SNOW='#f4f6f8',WATER='#4a9ad0',CLOUD='#ffffff',CSHADE='#c9d3de',WARM='#ff8a3a',COOL='#3a8ad8',HAZE='rgba(230,225,210,.55)';
+const AY=a=>38-a*1.2;/* altitude in thousands of feet to scene y */
+function ground(x){/* terrain height (y of the surface) along the section */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(102,22,30)+m(88,10,10)+m(116,9,12);return y}
+function sky(mood,o={}){const dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,dusk?'#2a2a52':'#3f8fd6',dusk?'#f6a35e':'#cfeafa'),-120,-130,460,172,0);
+ /* the sun */if(!dusk){al(.25,()=>O('#fff6c8',o.sun||-8,-30,9,0));O('#fff3b0',o.sun||-8,-30,4,0)}
+ /* far hills and distant clouds on the horizon */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,33.5-2.2*sin(x*.07)-1.6*sin(x*.023+1));g.lineTo(340,40);g.closePath();g.fillStyle=dusk?'#6a5a7a':'#a9cfc0';g.fill();
+ for(let k=0;k<16;k++){const x=-60+k*26+R(k)*10+((W.T*.3)%26);al(dusk?.35:.6,()=>{O('#fff',x,31.4,1.6,0);O('#fff',x+1.8,30.8,2,0);O('#fff',x+3.6,31.6,1.4,0);BX('#fff',x-1,31.4,6,1.2,0)})}
+ for(let k=0;k<5;k++){const bx=((W.T*2.2+k*9+R(k)*30)%120)-20,by=-4+k*2.6+sin(W.T*2+k)*.5,f=sin(W.T*9+k)*.8;L(K,.3,bx-1.2,by-f,bx,by,bx+1.2,by-f)}
+ /* land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.5)g.lineTo(x,ground(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,10,0,44,dusk?'#5a6a48':'#7fae5e',dusk?'#3f4a34':GRASS2);g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ /* snow on the peak and rock */P(SNOW,[[96,ground(96)],[102,ground(102)],[108,ground(108)],[104,ground(104)+3],[100,ground(100)+3.4]],.3);
+ /* the airfield */BX('#8d939a',2,39.4,40,1.2,.3);for(let k=0;k<6;k++)BX('#fff',5+k*6,39.85,3,.3,0);
+ BX('#b8bec4',-8,33,10,6.6,.4);P('#8d97a3',[[-9,33],[3,33],[-3,30]],.4);BX('#3a4048',-5.4,35,4.8,4.6,.3);
+ /* weather station: hut, mast with anemometer and windsock */BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);L(DARK,.35,46,39.8,46,28);for(let k=0;k<3;k++){const a=W.T*6+k*TAU/3;L(DARK,.25,46,28,46+cos(a)*1.4,28+sin(a)*.4);O(DARK,46+cos(a)*1.4,28+sin(a)*.4,.3,0)}
+ L(DARK,.3,-14,39.8,-14,33);P('#ff7a1a',[[-14,33],[-10.4+sin(W.T*2)*.3,33.6],[-10.4+sin(W.T*2)*.3,34.4],[-14,34.8]],.2);
+ /* trees and fields */for(let k=0;k<14;k++){const x=48+k*2.6+R(k)*1.2;O(GRASS2,x,ground(x)-1.6,1.4,.3);L('#6b4a2a',.4,x,ground(x)-.4,x,ground(x))}
+ for(let k=0;k<5;k++)BX(k%2?'#c9b15a':'#a7c46a',50+k*5,39.3,4.6,.9,.2);
+ /* lake */P(lg(0,38,0,41,'#6ab4e6',WATER),[[126,40],[146,40],[144,41.4],[128,41.4]],.35);for(let k=0;k<4;k++){const x=129+((W.T*1.4+k*4)%14);L('rgba(255,255,255,.7)',.25,x,40.5,x+1.6,40.5)}
+ /* town */for(let k=0;k<9;k++){const x=192+k*3,hh=3+R(k+4)*6;BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],x,40-hh,2.6,hh,.3);for(let r=0;r<floor(hh/1.6);r++)BX('#7fb6dd',x+.6,40-hh+.8+r*1.6,1.4,.7,0)}
+ if(o.scale!==undefined)altScale(o.scale,o.hiBand)}
+function altScale(x,hi){/* an altitude ruler with the height family bands */const B=[[0,6.5,'BAS'],[6.5,23,'MILIEU'],[16.5,45,'HAUT']];
+ L(DARK,.4,x,AY(0),x,AY(45));[0,6.5,16.5,23,45].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a===0?'0 pi':(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' pi',x-1.4,AY(a),1.25,DARK,'right',700)});
+ if(hi)B.forEach(([a0,a1,n],i)=>{if(hi.includes(n)){al(.22,()=>BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1,AY(a1),3+i*1.2,AY(a0)-AY(a1),0));BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1+i*1.2,AY(a1),1,AY(a0)-AY(a1),0)}})}
+/* ---- clouds ---- */
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function puff(x,y,r){blob([[x,y,r]])}
+function cu(x,base,w,h,ph=0){/* cumulus: flat base, a cauliflower heap of distinct bulges that boil slowly */const C=[],n=max(2,Math.round(h/(w*.36)));
+ for(let j=0;j<n;j++){const f=j/(n-1||1),y=base-(j+.5)*h/(n+.4),rw=w*(1-f*.55),m=max(1,Math.round(rw/(w*.36))+(j===0?1:0)),r=min(rw/(m+.2)*.62,h/n*.85)+w*.03;
+  for(let i=0;i<m;i++){const fx=m>1?x-rw/2+r+i*(rw-2*r)/(m-1):x,bt=sin(W.T*.8+i*1.7+j*2.3+ph)*.35,jx=(R(i*7+j*13+ph*3)-.5)*r*.5,jy=(R(i*11+j*5+ph)-.5)*r*.5;C.push([fx+jx+bt*.3,y+jy,r*(.92+R(i+j*3)*.2)+bt*.25])}}
+ C.push([x+sin(W.T*.5+ph)*.3+(R(ph+9)-.5)*w*.1,base-h+w*.13,w*.15]);blob(C,base)}
+function cb(x,base,top,w=16){/* cumulonimbus: a tower to an anvil, rain below */const C=[];for(let k=0;k<7;k++){const yy=base-w*.26-k*(base-top-6)/7,sw=sin(k*1.7+W.T*.4)*w*.06;C.push([x-w*.17+sw,yy,w*.27],[x+w*.17+sw,yy-1,w*.26])}
+ C.push([x-w*.9,top+2.4,2.4],[x-w*.3,top+2,3.2],[x+w*.4,top+2,3.4],[x+w*1.1,top+2.6,2.6]);blob(C,base,'#9aa6b4');P(CLOUD,[[x-w*1.15,top+1],[x+w*1.3,top+1],[x+w*1.2,top+3.4],[x-w*1.05,top+3.4]],.5);
+ for(let k=0;k<9;k++){const q=(W.T*1.5+k/9)%1;L('rgba(80,110,160,.6)',.3,x-w/2+1+k*w/9,base+.6+q*5,x-w/2+.5+k*w/9,base+1.8+q*5)}}
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+function ci(x,y,w){/* cirrus: thin wispy hooks */for(let k=0;k<5;k++){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.7;g.beginPath();const yy=y+k*1.3,dx=sin(W.T*.3+k)*.4;g.moveTo(x-w/2+dx,yy);g.quadraticCurveTo(x+dx,yy-1.4,x+w/2+dx,yy-2.2+k*.3);g.stroke()}}
+function cc(x,y,w){/* cirrocumulus: rows of tiny puffs */for(let r=0;r<3;r++)for(let k=0;k<w/2;k++)O('#fff',x-w/2+k*2+r*1+sin(W.T*.3)*.3,y+r*1.5,.7,.2)}
+function ac(x,y,w){/* altocumulus: rows of rounded puffs, each a small flat-based cloud */for(let r=0;r<2;r++)for(let k=0;k<w/4.4;k++){const px=x-w/2+k*4.4+r*2.2+sin(W.T*.4+k)*.2,py=y+r*3.4;blob([[px-.9,py-.5,1.2],[px+.7,py-.7,1.3],[px,py-1.5,1.1]],py+.3)}}
+function alst(x0,x1,y){stra(x0,x1,y,2,'#c4ccd6');al(.3,()=>BX('#fff',x0+2,y-.8,x1-x0-4,.4,0))}
+/* ---- air parcels, arrows, a little aircraft ---- */
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function parcel(x,y,r,warm,lab){/* a bubble of air with a thermometer */al(.75,()=>O(warm?'rgba(255,150,90,.35)':'rgba(90,150,230,.35)',x,y,r,0));g.setLineDash([.8,.6]);O(null,x,y,r,.3);g.setLineDash([]);BX('#fff',x-.4,y-2,.8,3.4,.15);O(warm?WARM:COOL,x,y+1.6,.7,.15);BX(warm?WARM:COOL,x-.2,y-(warm?1.6:0),.4,warm?3.2:1.6,0);if(lab)txt(lab,x,y-r-1.2,1.3,DARK,'center',700)}
+function plane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#fff',[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P('#fff',[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function station(x){/* the weather station board for checks */BX('#f5f7f9',x-10,16,20,12,.45);txt('VÉRIFICATION RAPIDE',x,22,3,K);L(DARK,.5,x-8,28,x-8,39.6);L(DARK,.5,x+8,28,x+8,39.6)}
+const DECK={"title": {"h": "Expliquer les effets de l'humidité et de la température sur le temps", "k": "OCOM M336.04 · 60 min", "t": "Expliquer les effets de l’humidité et de la température sur la météo OCOM M336.04 · 60 min ", "l": [], "qc": false, "s": 0, "i": 0}, "why": {"h": "Pourquoi la météo compte", "k": "Introduction", "t": "Pourquoi la météo compte Introduction ", "l": [], "qc": false, "s": 0, "i": 1}, "humid": {"h": "L’humidité est la vapeur d’eau dans l’air", "k": "Humidité", "t": "L’humidité est la vapeur d’eau dans l’air Humidité ", "l": [], "qc": false, "s": 0, "i": 2}, "cond": {"h": "Condensation", "k": "Du gaz au liquide", "t": "Condensation Du gaz au liquide ", "l": [], "qc": false, "s": 0, "i": 3}, "subl": {"h": "Déposition", "k": "Du gaz au solide", "t": "Déposition Du gaz au solide ", "l": [], "qc": false, "s": 0, "i": 4}, "dew": {"h": "Point de rosée", "k": "Saturation", "t": "Point de rosée Saturation ", "l": [], "qc": false, "s": 0, "i": 5}, "rh": {"h": "Humidité relative", "k": "À quel point l’air est-il plein?", "t": "Humidité relative À quel point l’air est-il plein? ", "l": [], "qc": false, "s": 0, "i": 6}, "q1": {"h": "", "k": "", "t": "  GAZ QU’EST-CE QUE LE POINT DE ROSÉE?LA… DANS L’AIR", "l": ["GAZ", "QU’EST-CE QUE LE POINT DE ROSÉE?LA…", "DANS L’AIR"], "qc": true, "s": 0, "i": 7}, "below": {"h": "L’air est réchauffé par le bas", "k": "Température : la source", "t": "L’air est réchauffé par le bas Température : la source ", "l": [], "qc": false, "s": 0, "i": 8}, "diur": {"h": "Le jour réchauffe, la nuit refroidit", "k": "Variation diurne", "t": "Le jour réchauffe, la nuit refroidit Variation diurne ", "l": [], "qc": false, "s": 0, "i": 9}, "seas": {"h": "L’inclinaison de la Terre fait les saisons", "k": "Variation saisonnière", "t": "L’inclinaison de la Terre fait les saisons Variation saisonnière ", "l": [], "qc": false, "s": 0, "i": 10}, "conv": {"h": "Convection", "k": "Réchauffement, 1 de 4", "t": "Convection Réchauffement, 1 de 4 ", "l": [], "qc": false, "s": 0, "i": 11}, "adv": {"h": "Advection", "k": "Réchauffement, 2 de 4", "t": "Advection Réchauffement, 2 de 4 ", "l": [], "qc": false, "s": 0, "i": 12}, "turb": {"h": "Turbulence", "k": "Réchauffement, 3 de 4", "t": "Turbulence Réchauffement, 3 de 4 ", "l": [], "qc": false, "s": 0, "i": 13}, "comp": {"h": "Compression", "k": "Réchauffement, 4 de 4", "t": "Compression Réchauffement, 4 de 4 ", "l": [], "qc": false, "s": 0, "i": 14}, "lapse": {"h": "Plus haut, plus froid", "k": "Gradient thermique vertical", "t": "Plus haut, plus froid Gradient thermique vertical ", "l": [], "qc": false, "s": 0, "i": 15}, "rad": {"h": "Refroidissement par rayonnement", "k": "Refroidissement, 1 de 3", "t": "Refroidissement par rayonnement Refroidissement, 1 de 3 ", "l": [], "qc": false, "s": 0, "i": 16}, "advc": {"h": "Refroidissement par advection", "k": "Refroidissement, 2 de 3", "t": "Refroidissement par advection Refroidissement, 2 de 3 ", "l": [], "qc": false, "s": 0, "i": 17}, "adia": {"h": "Processus adiabatique", "k": "Refroidissement, 3 de 3", "t": "Processus adiabatique Refroidissement, 3 de 3 ", "l": [], "qc": false, "s": 0, "i": 18}, "q2": {"h": "", "k": "", "t": "  COMMENT L’ATMOSPHÈRE EST-ELLE… QUELS SONT LES QUATRE PROCESSUS… QUELS SONT LES TROIS…", "l": ["COMMENT L’ATMOSPHÈRE…", "QUELS SONT LES QUATRE…", "QUELS SONT LES…"], "qc": true, "s": 0, "i": 19}, "bal": {"h": "La température change l’humidité", "k": "La température rencontre l’humidité", "t": "La température change l’humidité La température rencontre l’humidité ", "l": [], "qc": false, "s": 0, "i": 20}, "cups": {"h": "Le verre est la masse d’air", "k": "Activité des verres", "t": "Le verre est la masse d’air Activité des verres ", "l": [], "qc": false, "s": 0, "i": 21}, "form": {"h": "Les nuages se forment au point de rosée", "k": "Nuages et précipitations", "t": "Les nuages se forment au point de rosée Nuages et précipitations ", "l": [], "qc": false, "s": 0, "i": 22}, "rs": {"h": "Pluie ou neige?", "k": "Solide ou liquide?", "t": "Pluie ou neige? Solide ou liquide? ", "l": [], "qc": false, "s": 0, "i": 23}, "q3": {"h": "", "k": "", "t": "  QU’ARRIVE-T-IL QUAND L’AIR APPROCHE… QU’ARRIVE-T-IL UNE FOIS QUE L’AIR… COMMENT PEUT-IL GRÊLER…", "l": ["QU’ARRIVE-T-IL QUAND L’AIR…", "QU’ARRIVE-T-IL UNE FOIS…", "COMMENT PEUT-IL…"], "qc": true, "s": 0, "i": 24}, "driz": {"h": "Bruine", "k": "Précipitations, 1 de 7", "t": "Bruine Précipitations, 1 de 7 ", "l": [], "qc": false, "s": 0, "i": 25}, "rain": {"h": "Pluie", "k": "Précipitations, 2 de 7", "t": "Pluie Précipitations, 2 de 7 ", "l": [], "qc": false, "s": 0, "i": 26}, "hail": {"h": "Grêle", "k": "Précipitations, 3 de 7", "t": "Grêle Précipitations, 3 de 7 ", "l": [], "qc": false, "s": 0, "i": 27}, "pell": {"h": "Neige roulée", "k": "Précipitations, 4 de 7", "t": "Neige roulée Précipitations, 4 de 7 ", "l": [], "qc": false, "s": 0, "i": 28}, "snow": {"h": "Neige", "k": "Précipitations, 5 de 7", "t": "Neige Précipitations, 5 de 7 ", "l": [], "qc": false, "s": 0, "i": 29}, "prism": {"h": "Prismes de glace", "k": "Précipitations, 6 de 7", "t": "Prismes de glace Précipitations, 6 de 7 ", "l": [], "qc": false, "s": 0, "i": 30}, "ice": {"h": "Granules de glace", "k": "Précipitations, 7 de 7", "t": "Granules de glace Précipitations, 7 de 7 ", "l": [], "qc": false, "s": 0, "i": 31}, "q4": {"h": "", "k": "", "t": "  QUELS SONT LES SEPT TYPES… QUEL PROCESSUS CRÉE… AVANT", "l": ["QUELS SONT LES SEPT TYPES…", "QUEL PROCESSUS CRÉE LA…", "AVANT"], "qc": true, "s": 0, "i": 32}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ---- the field weather station, close up, through a day and the seasons ---- */
+function rn(i){const x=sin(i*127.1)*43758.5;return x-floor(x)}
+const SKYC={dawn:['#f6b98a','#fde4c8'],day:['#4d9fe0','#d4ecfb'],storm:['#5b6a7c','#a9b4c0'],dusk:['#3a3a6a','#f2a66a'],night:['#0f1a3a','#2a3a64'],winter:['#9fb8cf','#e6eef5']};
+function bg(m='day',o={}){const c=SKYC[m];BX(lg(0,-20,0,40,c[0],c[1]),-120,-60,360,102,0);
+ if((m==='day'||m==='winter')&&!o.nosun)O('#fff3b0',o.sunx??40,o.suny??11,2.6,0);if(m==='dawn')O('#ffd27a',o.sunx??40,30,3,0);if(m==='night'){O('#f4f1e0',20,12,1.8,0);for(let i=0;i<30;i++)O('#fff',8+rn(i)*44,6+rn(i+9)*20,.18,0)}
+ const snow=m==='winter'||o.snow;P(snow?'#eef3f8':'#8fbf6a',[[-120,40],[-120,35],[0,35.6],[30,34.8],[60,35.4],[240,35],[240,70],[-120,70]],0);BX(snow?'#e2eaf2':'#6fa257',-120,40,360,30,0);
+ if(!o.nostation)stationKit(m,snow)}
+function stationKit(m,snow){/* Stevenson screen on legs, rain gauge, wind mast */const x=36;L(DARK,.45,x-2.4,40,x-2.4,33.6);L(DARK,.45,x+2.4,40,x+2.4,33.6);BX('#f7f6f1',x-3.4,27,6.8,6.6,.45);for(let k=0;k<5;k++)L('#bfc4c8',.25,x-3,28.2+k*1.1,x+3,28.2+k*1.1);P('#f7f6f1',[[x-4,27],[x+4,27],[x,25.4]],.4);if(snow)BX('#fff',x-4,26.6,8,.7,0);
+ BX('#c9ced4',22,37,2,3,.35);BX('#5f6873',21.7,36.6,2.6,.6,.25);L(DARK,.4,44,40,44,22);for(let k=0;k<3;k++){const a=T*5+k*TAU/3;L(DARK,.25,44,22,44+cos(a)*1.4,22+sin(a)*.4);O(DARK,44+cos(a)*1.4,22+sin(a)*.4,.3,0)}}
+function lb(t,x,y,c='#14161c'){pill(t,x,y,c,'#fff',1.6)}
+function vap(n=30,x0=12,x1=35,y0=11,y1=23,sp=1){for(let i=0;i<n;i++){const x=x0+((rn(i)*(x1-x0)+T*1.4*sp*(.5+rn(i+3)))%(x1-x0)),y=y0+rn(i+7)*(y1-y0)+sin(T+i)*.6;O('#5aa8e6',x,y,.45,0)}}
+function precip(k,x0=14,x1=46,yt=16,yb=40,n=24){for(let i=0;i<n;i++){const sp={driz:.5,rain:1.3,hail:1.6,pell:1,snow:.25,prism:.08,ice:1.4}[k],q=((T*sp*.5+rn(i))%1),x=x0+rn(i+5)*(x1-x0)+(k==='snow'?sin(T+i)*1.2:0),y=mix(yt,yb,q);
+ if(k==='driz')O('#4a7fb0',x,y,.18,0);else if(k==='rain')L('#3a6fa8',.35,x,y,x-.3,y+1.6);else if(k==='hail'){O('#fff',x,y,.7,.25)}else if(k==='pell'){O('#fff',x,y,.45,.15)}else if(k==='ice'){O('rgba(220,240,255,.9)',x,y,.45,.2)}else if(k==='snow'){g.save();g.translate(x,y);g.rotate(T+i);for(let a=0;a<3;a++){g.rotate(PI/3);L('#fff',.25,-.9,0,.9,0)}g.restore()}else if(k==='prism'){al(.5+.5*sin(T*6+i*3),()=>{L('#fff',.2,x-.8,y,x+.8,y);L('#fff',.2,x,y-.8,x,y+.8)})}}}
+function bounce(k){/* pellets and hail bounce off the ground */for(let i=0;i<8;i++){const q=(T*.9+i/8)%1,x=16+i*3.6,y=40-sin(q*PI)*3*(1-q);O(k==='ice'?'rgba(220,240,255,.9)':'#fff',x,y,k==='hail'?.7:.45,.2)}}
+function hygro(x,y,r,v){O('#fff',x,y,r,.45);for(let i=0;i<=10;i++){const a=PI*.8+i*PI*1.4/10;L(DARK,.25,x+r*.85*cos(a),y+r*.85*sin(a),x+r*.7*cos(a),y+r*.7*sin(a))}const a=PI*.8+v*PI*1.4;L('#d42a20',.45,x,y,x+r*.8*cos(a),y+r*.8*sin(a));O(DARK,x,y,.4,0);txt(Math.round(v*100)+'%',x,y+r*.45,r*.28,DARK)}
+function therm(x,y,v,c='#d42a20'){BX('#fff',x-.8,y-10,1.6,10,.3);O(c,x,y+.6,1.4,.3);BX(c,x-.4,y-1-v,.8,1+v,0)}
+function heat(x0,x1){for(let i=0;i<6;i++){const x=x0+i*(x1-x0)/5,ph=T*2+i;g.strokeStyle='rgba(255,140,60,.7)';g.lineWidth=.35;g.beginPath();for(let s=0;s<=10;s++){const y=38-s*1.4-((T*2)%1.4);s?g.lineTo(x+sin(ph+s*.8)*.6,y):g.moveTo(x+sin(ph)*.6,y)}g.stroke()}}
+function cup(x,y,lev){P('rgba(255,255,255,.6)',[[x-5,y-12],[x+5,y-12],[x+4,y],[x-4,y]],.45);const h=min(12,lev*12);P('rgba(90,168,230,.7)',[[x-4-h/12,y-h],[x+4+h/12,y-h],[x+4,y],[x-4,y]],0);if(lev>1)for(let k=0;k<4;k++){const q=(T*.8+k/4)%1;O('#5aa8e6',x+5+q*1.2,y-12+q*12,.35,0)}}
+const VIEWS={x:()=>{bg();return null}};const ROUTE=[];const ORDER=['x'];
+const S={
+ title:{d(){bg('day');cu(22,14,10,6,1);cad(25.6,40.4,.5,{mouth:'smile',look:[1,-.2],skin:CSK[3],hair:CHR[2],ph:1})}},
+ why:{d(){bg('day');cu(20,16,9,7,1);cu(38,10,8,5,2)}},
+ humid:{d(){bg('day');vap(40);lb('LA VAPEUR D’EAU DANS L’AIR',28,14,'#1f6fb5')}},
+ cond:{d(){bg('day');const q=(T*.2)%1;for(let i=0;i<30;i++){const a=rn(i)*TAU,r=10*(1-q)+2,x=26+cos(a)*r*1.6,y=18+sin(a)*r*.7;O('#5aa8e6',x,y,.45,0)}if(q>.5)al((q-.5)*2,()=>cu(26,20,9,5,1));lb('DU GAZ AU LIQUIDE',28,30,'#1f6fb5')}},
+ subl:{d(){bg('winter',{snow:1});const q=(T*.2)%1;for(let i=0;i<10;i++){const x=14+i*3.2,y=34.4-(i%3)*.4;g.save();g.translate(x,y);for(let a=0;a<3;a++){g.rotate(PI/3);L('#fff',.3,-q*1.4,0,q*1.4,0)}g.restore()}vap(16,12,40,14,30);lb('DU GAZ AU SOLIDE : GIVRE',28,14,'#1f6fb5')}},
+ dew:{d(){bg('dawn');for(let i=0;i<18;i++){const x=12+i*1.9;L('#4f8a4a',.4,x,40,x+.4,37.4);O('rgba(220,240,255,.95)',x+.4,37.2,.35+.1*sin(T+i),.15)}const q=.5+.5*sin(T*.5);therm(18,30,6-q*2,'#d42a20');therm(22,30,3.6,'#1f6fb5');lb('POINT DE ROSÉE',20,16)}},
+ rh:{d(){bg('day');hygro(26,22,8,.4+.55*(.5+.5*sin(T*.5)));lb('À QUEL POINT L’AIR EST-IL PLEIN?',26,33)}},
+ q1:{d(){bg('day');cu(20,16,9,6,1)}},
+ below:{d(){bg('day',{suny:4});for(let k=0;k<4;k++){const q=(T*.6+k/4)%1;al(1-q,()=>arrowR(40-k*5,6+q*24,38-k*5-q*2,10+q*24,'#ffcf24',.5))}heat(14,30);lb('RÉCHAUFFÉ PAR LE BAS',22,16,'#d42a20')}},
+ diur:{d(){const t=(T*.08)%1,dayp=sin(t*PI);const m=dayp>.2?'day':'night';bg(m,{sunx:mix(12,40,t),suny:32-dayp*20});lb(dayp>.2?'LE JOUR RÉCHAUFFE':'LA NUIT REFROIDIT',24,14,dayp>.2?'#d42a20':'#1f6fb5')}},
+ seas:{d(){bg('day',{nostation:1,nosun:1});O('#ffcf24',18,22,3.4,.4);const a=T*.4,x=30+11*cos(a),y=22+4*sin(a);g.save();g.translate(x,y);g.rotate(.41);O('#3a8ad8',0,0,2.6,.4);P('#5fb85a',[[-1,-1.4],[1,-1],[.6,.8],[-1.2,.6]],0);L(DARK,.3,0,-3.6,0,3.6);g.restore();g.setLineDash([.8,.6]);g.strokeStyle='rgba(20,22,28,.4)';g.lineWidth=.25;g.beginPath();g.ellipse(30,22,11,4,0,0,TAU);g.stroke();g.setLineDash([]);lb('L’INCLINAISON FAIT LES SAISONS',28,34)}},
+ conv:{d(){bg('day');for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(18+k*6,38-q*20,1.6+q*1.2,1)}cu(24,16,10,6,1);lb('CONVECTION',36,34,'#d42a20')}},
+ adv:{d(){bg('day');for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(10+q*36,28+k*3,2,1)}for(let k=0;k<3;k++)arrowR(14,18+k*2,22,18+k*2,'#5f6873',.4);lb('ADVECTION : TRANSPORTÉE PAR LE VENT',28,14)}},
+ turb:{d(){bg('day');for(let k=0;k<5;k++){const x=14+k*6,y=33-((k*3)%5);g.strokeStyle='#5f6873';g.lineWidth=.4;g.beginPath();g.arc(x,y,2,T*3+k,T*3+k+4.6);g.stroke()}lb('LA TURBULENCE LA MÉLANGE',28,20)}},
+ comp:{d(){bg('day');const q=(T*.2)%1;parcel(26,12+q*22,3.4-q*1.4,q>.4);arrowR(32,14,32,30,'#d42a20',.5);lb('L’AIR QUI DESCEND SE RÉCHAUFFE',28,40.5,'#d42a20')}},
+ lapse:{d(){bg('day');L(DARK,.4,20,38,20,8);for(let i=0;i<6;i++){L(DARK,.3,19,38-i*6,21,38-i*6);lb((15-i*2).toFixed(0)+'°C',26,38-i*6,i<3?'#d42a20':'#1f6fb5')}cad(14,40.4,.4,{mouth:'smile',look:[1,-.6],skin:CSK[1],hair:CHR[3],ph:0})}},
+ rad:{d(){bg('night');for(let k=0;k<5;k++){const q=(T*.4+k/5)%1;al(1-q,()=>{g.strokeStyle='rgba(255,170,100,.7)';g.lineWidth=.35;g.beginPath();for(let s=0;s<=6;s++){const y=38-q*16-s*1.2;s?g.lineTo(14+k*6+sin(s+T)*.5,y):g.moveTo(14+k*6,y)}g.stroke()})}al(.6+.2*sin(T*.5),()=>stra(-20,60,37,2.4,'rgba(230,236,242,.8)'));lb('LE SOL REFROIDIT : BROUILLARD',28,16,'#1f6fb5')}},
+ advc:{d(){bg('day',{nostation:1});P('#4a9ad0',[[16,36.6],[46,36.6],[48,39.6],[14,39.6]],.25);for(let k=0;k<3;k++){const q=(T*.15+k/3)%1;parcel(6+q*30,28+k*2,1.8,1)}al(.7,()=>stra(18,50,34.4,2.6,'rgba(230,236,242,.85)'));lb('AIR CHAUD SUR EAU FROIDE',28,16)}},
+ adia:{d(){bg('day');const q=(T*.15)%1;parcel(24,38-q*22,1.6+q*2.4,q<.5);if(q>.7)cu(24,16,9,5,1);lb('MONTE, PREND DE L’EXPANSION, REFROIDIT',28,40.4,'#1f6fb5')}},
+ q2:{d(){bg('day');heat(14,30)}},
+ bal:{d(){bg('day');for(const [x,warm] of[[18,1],[34,0]]){BX(warm?'rgba(255,150,90,.18)':'rgba(90,150,230,.18)',x-6,14,12,14,.4);for(let i=0;i<16;i++)O('#5aa8e6',x-5+rn(i)*10,15+rn(i+4)*12,.45,0);if(!warm)for(let k=0;k<3;k++){const q=(T*.6+k/3)%1;O('#3a6fa8',x-3+k*3,28+q*8,.45,0)}}lb('CHAUD : DE LA PLACE EN TROP',18,31,'#d42a20');lb('FROID : PLEIN',34,31,'#1f6fb5')}},
+ cups:{d(){bg('day',{nostation:1});const lev=.7+.5*(.5+.5*sin(T*.5));cup(28,34,lev);lb('LE VERRE EST LA MASSE D’AIR',28,14)}},
+ form:{d(){bg('day');g.setLineDash([1,.7]);L('#1f6fb5',.35,8,18,50,18);g.setLineDash([]);const q=(T*.15)%1;parcel(26,38-q*20,2,1);cu(26,18,10,6,1);lb('POINT DE ROSÉE',14,16.2,'#1f6fb5')}},
+ rs:{d(){bg('storm');stra(12,52,14,5,'#c4ccd6');g.setLineDash([1,.7]);L('#14161c',.35,8,24,50,24);g.setLineDash([]);precip('snow',14,46,12,24,16);precip('rain',14,46,24,40,18);lb('0°C',12,22.4)}},
+ q3:{d(){bg('day');cu(24,18,10,6,1)}},
+ driz:{d(){bg('storm');stra(12,52,16,5,'#c4ccd6');precip('driz',12,46,14,40,40);lb('BRUINE',28,30,'#1f6fb5')}},
+ rain:{d(){bg('storm');stra(12,52,15,5,'#a9b4c0');precip('rain',12,46,13,40,30);lb('PLUIE',28,30,'#1f6fb5')}},
+ hail:{d(){bg('storm');cb(28,27,13,8);precip('hail',21,36,28,40,10);bounce('hail');lb('GRÊLE',16,30,'#14161c')}},
+ pell:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#c4ccd6');precip('pell',12,46,13,40,18);bounce('pell');lb('NEIGE ROULÉE',28,26)}},
+ snow:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#d4dbe3');precip('snow',12,46,13,40,30);lb('NEIGE',28,26,'#1f6fb5')}},
+ prism:{d(){bg('winter',{snow:1});precip('prism',12,46,10,36,40);lb('PRISMES DE GLACE',28,30,'#1f6fb5')}},
+ ice:{d(){bg('winter',{snow:1,nosun:1});stra(12,52,15,5,'#c4ccd6');precip('ice',12,46,13,40,20);bounce('ice');lb('GRANULES DE GLACE',28,26)}},
+ q4:{d(){bg('winter',{snow:1});precip('snow',12,46,10,40,20)}},
+ end:{d(){bg('dusk');cu(22,18,9,5,1)}}
+};
+const FIT={};const MOOD={};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
