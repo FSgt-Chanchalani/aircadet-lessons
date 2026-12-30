@@ -151,6 +151,7 @@ def shown(t):
     if not LETTERS.search(t): return False
     if t.strip() in ('', 'Powered by FSgt Chanchalani'): return False
     if re.fullmatch(r'\s+[A-Za-z][a-z]*( [a-z]+)?\s*|\s*[a-z]+( [a-z]+)?\s+', t) and not CODEY.search(t.strip() + ' x'): return True
+    if re.fullmatch(r"[A-ZÀ-Ý0-9 ,.!?'’:;&=+\-–/()…“”«»]+", t.strip()) and re.search(r'[A-Z]{2}', t) and not re.fullmatch(r'[A-Z0-9_]+', t.strip()): return True
     if CODEY.search(t): return False
     if re.fullmatch(r'[a-z]+( [a-z]+)*', t.strip()) and len(t.split()) == 1: return False
     if re.search(r'Barlow|sans-serif|serif|monospace|system-ui', t): return False
