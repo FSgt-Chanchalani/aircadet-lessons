@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M232.01 Identifier les types de moteurs d'aéronef</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M232.01, identifier les types de moteurs d’aéronef. La salle des moteurs d’un musée de l’aviation lors d’une visite de l’escadron : une fusée, un moteur à pistons en étoile et des écorchés de réacteurs sur des socles, un avion d’entraînement Harvard, une exposition des quatre forces, une hélice et un réacteur qui déplacent l’air, une flèche de feu chinoise ancienne et un diorama spatial, le Wright Flyer de 1903, un statoréacteur et une turbine à gaz avec son démarreur, le turboréacteur, le turbopropulseur, le turbomoteur et le turboréacteur à double flux, la rouille, la combustion et l’explosion dans des vitrines, et un mur d’aéronefs de l’ARC.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly museum guide on a squadron visit: curious, clear, proud of how far engines have come.
+   IDEA: the engine hall of an aviation museum. The cadets walk past real exhibits: a rocket, a radial and jet cutaways, a four-forces display, a propeller and a jet moving air, an ancient fire arrow and a space diorama, the 1903 Wright Flyer, a ramjet and a gas turbine with its starter cart, the four gas turbine types, rust, fire and an explosion in glass cases, and a wall of today's RCAF aircraft.
+   PICTURE: inked exhibits on dark plinths with brass placards, red rope barriers, tall windows with drifting clouds and slanting light, dust in the light, a yellow Harvard hanging from the roof beams, inked cartoon cadets with no caps indoors.
+   COLOUR and TYPE: warm museum stone, dark plinths, brass, flame orange, air blue, Harvard yellow, accent red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the hall right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e8e1d3;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M232.01 · 30 min</p><h1 class="lt">Identifier les types de moteurs d'aéronef</h1><p class="big">Fusées, réacteurs et <b>pistons</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Identifier les types de moteurs d’aéronef.</p><p>À la fin de cette leçon, vous devrez identifier les types de moteurs d’aéronef.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Un système clé</h2><p class="big">Les moteurs propulsent l’<b>aéronef</b></p></div><aside class="say" hidden><p>Les moteurs sont un des systèmes clés d’un aéronef à moteur. Apprendre les types de moteurs d’aéronef vous aide à comprendre plus tard d’autres aspects de l’aviation qui s’y rattachent.</p></aside></section>
+<section class="slide" data-id="need"><div class="col"><p class="k">Propulsion · 10 min</p><h2>Pourquoi un moteur?</h2><p class="big">La poussée vainc la <b>traînée</b></p></div><aside class="say" hidden><p>Un aéronef à moteur a besoin d’un moyen de propulsion pour vaincre la traînée et permettre aux ailes de produire assez de portance pour vaincre le poids.</p></aside></section>
+<section class="slide" data-id="mass" data-steps="2"><div class="col"><p class="k">Propulsion</p><h2>Accélérer l’air</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Hélice</strong>Beaucoup d’air, un peu plus vite</li>
+<li class="big" data-s="2"><strong>Réacteur</strong>Moins d’air, beaucoup plus vite</li></ul></div><aside class="say" hidden><p>L’hélice et le moteur à réaction produisent la poussée de la même façon : en accélérant une masse d’air.</p><p>L’hélice agit sur une grande masse d’air, en lui donnant une accélération relativement faible.</p><p>Le moteur à réaction donne une plus grande accélération à une masse d’air plus petite.</p></aside></section>
+<section class="slide" data-id="three" data-steps="3"><div class="col"><p class="k">Propulsion</p><h2>Trois types de moteurs</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Fusée</b></li>
+<li class="big" data-s="2">Réacteur à <b>turbine à gaz</b></li>
+<li class="big" data-s="3">Moteur à <b>pistons</b></li></ul></div><aside class="say" hidden><p>Les types de moteurs les plus courants utilisés pour la propulsion aérienne fonctionnent par combustion interne. Ils comprennent :</p><p>les moteurs-fusées,</p><p>les moteurs à réaction à turbine à gaz,</p><p>et les moteurs alternatifs à pistons.</p></aside></section>
+<section class="slide" data-id="rocket" data-steps="2"><div class="col"><p class="k">Propulsion</p><h2>Fusées</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Les <b>premiers</b> moteurs</li>
+<li class="big" data-s="2">Elles fonctionnent dans l’<b>espace</b></li>
+<li class="big" data-s="3">Égale et <b>opposée</b></li></ul></div><aside class="say" hidden><p>Montrez les figures A-1 et A-2. Les premiers moteurs de véhicules étaient des moteurs-fusées, utilisés pour propulser les flèches de feu de la Chine ancienne. Les fusées servent encore aujourd’hui à bien des choses, dont l’exploration spatiale.</p><p>Autonomes avec leur propre comburant, les fusées peuvent fonctionner dans le vide, comme l’espace.</p><p>Tous les systèmes de propulsion sont réactifs : ils utilisent la réaction égale et opposée prévue par la troisième loi du mouvement de Newton.</p></aside></section>
+<section class="slide" data-id="piston"><div class="col"><p class="k">Propulsion</p><h2>Moteurs à pistons</h2><p class="big">Le moteur le plus <b>courant</b></p></div><aside class="say" hidden><p>Montrez les figures A-3 et A-4. Les moteurs à combustion interne à pistons ont été mis au point à la fin du dix-neuvième siècle; les frères Wright ont conçu leur Flyer de 1903 avec un moteur à pistons à quatre cylindres.</p><p>Les moteurs à pistons sont le moteur de véhicule le plus courant de tous, et celui que les cadets du niveau deux étudient le plus en détail. On les trouve dans les aéronefs, les voitures, les bateaux et les tondeuses.</p></aside></section>
+<section class="slide" data-id="turbine" data-steps="3"><div class="col"><p class="k">Propulsion</p><h2>Du statoréacteur au réacteur</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Statoréacteur</b> : il faut d’abord de la vitesse</li>
+<li class="big" data-s="2">Ajouter un <b>compresseur</b> et une turbine</li>
+<li class="big" data-s="3">Il faut quand même un <b>démarreur</b></li></ul></div><aside class="say" hidden><p>Montrez les figures A-5 et A-6, en montrant le trajet de l’air et l’endroit de la combustion. Les moteurs à réaction à turbine à gaz améliorent les simples statoréacteurs. Un statoréacteur est un moteur semblable à une fusée qui brûle du carburant avec l’oxygène de l’air.</p><p>Un statoréacteur a besoin d’une grande vitesse pour fonctionner; il doit donc être lancé à partir d’un véhicule rapide; les missiles lancés en vol sont une des rares utilisations.</p><p>Une turbine transforme l’énergie d’un gaz en mouvement en mouvement de rotation, comme un moulin à vent. Ajouter une turbine permet à un compresseur de produire de l’air à haute pression, pour que le moteur puisse démarrer à l’arrêt.</p><p>Tant que la turbine et le compresseur ne tournent pas et ne fournissent pas d’air à haute pression, le moteur ne peut pas démarrer; les moteurs à réaction à turbine à gaz ont donc besoin d’un démarreur.</p></aside></section>
+<section class="slide" data-id="family" data-steps="4"><div class="col"><p class="k">Propulsion</p><h2>La famille des réacteurs</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><strong>Turboréacteur</strong>Poussée, pas d’arbre de sortie</li>
+<li class="big" data-s="2"><strong>Turbopropulseur</strong>Poussée et une hélice</li>
+<li class="big" data-s="3"><strong>Turbomoteur</strong>Entraîne un rotor</li>
+<li class="big" data-s="4"><strong>Turboréacteur à double flux</strong>Une soufflante avec de l’air de dérivation</li></ul></div><aside class="say" hidden><p>Montrez les figures A-7 et A-8, le Tutor. Un réacteur à turbine à gaz qui produit de la poussée sans arbre de sortie rotatif est un turboréacteur.</p><p>Montrez les figures A-9 et A-10, le Hercules. Celui qui produit de la poussée et entraîne aussi une hélice est un turbopropulseur.</p><p>Montrez les figures A-11 et A-12, le Griffon. Celui qui entraîne le rotor d’un hélicoptère est habituellement un turbomoteur; son arbre de sortie est séparé de l’arbre de la turbine du compresseur, donc le régime du moteur n’est pas lié à celui du rotor.</p><p>Montrez les figures A-5 et A-6, le Polaris, en montrant la soufflante. Le turboréacteur à double flux, un hybride du turboréacteur et du turbopropulseur, est le plus courant : sa soufflante produit de la poussée avec l’air de dérivation; l’aéronef va donc plus vite que ne le permettent les hélices, plus silencieusement et en utilisant efficacement le carburant, ce qui convient à l’aviation commerciale.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Le premier moteur?</span><div class="ans" data-s="1"><span>La <b>fusée</b></span></div></li>
+<li><span class="q">Pourquoi la combustion interne?</span><div class="ans" data-s="2"><span>Des gaz chauds dans un <b>contenant fermé</b></span></div></li>
+<li><span class="q">Pourquoi un démarreur?</span><div class="ans" data-s="3"><span>Pas encore d’<b>air</b> à haute pression</span></div></li></ol></div><aside class="say" hidden><p>Q1. Quel type de moteur a été utilisé le premier pour la propulsion? La fusée.</p><p>Q2. Pourquoi les moteurs-fusées, à turbine à gaz et à pistons sont-ils tous des moteurs à combustion interne? Ils utilisent tous la combustion interne pour capter l’énergie de gaz chauds en expansion dans un contenant fermé.</p><p>Q3. Pourquoi un moteur à réaction à turbine à gaz a-t-il besoin d’un démarreur? Tant que la turbine et le compresseur ne tournent pas, il n’y a pas d’air à haute pression pour faire fonctionner le moteur.</p></aside></section>
+<section class="slide" data-id="burn" data-steps="3"><div class="col"><p class="k">Combustion · 5 min</p><h2>La vitesse de la combustion</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Rouille</strong>Lente</li>
+<li class="big" data-s="2"><strong>Combustion</strong>Plus rapide</li>
+<li class="big" data-s="3"><strong>Explosion</strong>Très rapide</li></ul></div><aside class="say" hidden><p>Montrez la figure B-1. Quand un carburant s’oxyde, il dégage de la chaleur, et la chaleur fait prendre de l’expansion aux gaz. Une oxydation très lente s’appelle habituellement oxydation, ou rouille.</p><p>Une oxydation plus rapide s’appelle combustion.</p><p>Une oxydation très rapide est une explosion. Dans tous ces cas, le carburant se combine chimiquement à l’oxygène; la différence est la vitesse.</p></aside></section>
+<section class="slide" data-id="closed" data-steps="2"><div class="col"><p class="k">Combustion</p><h2>La mettre au travail</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Des gaz chauds dans un contenant <b>fermé</b></li>
+<li class="big" data-s="2">Un <b>arbre</b> tourne</li>
+<li class="big" data-s="3">La fusée est la plus <b>directe</b></li></ul></div><aside class="say" hidden><p>Montrez les figures B-2 et B-3. Capter les gaz chauds en expansion dans un contenant bien fermé, comme la chambre de combustion d’un moteur à pistons ou la chambre de combustion d’une turbine à gaz, met leur énergie au service d’un travail utile. C’est pourquoi tous ces moteurs sont des moteurs à combustion interne.</p><p>La façon la plus courante de transmettre la puissance est de faire tourner un arbre, comme un arbre de turbine ou un vilebrequin, qui peut faire tourner une hélice, la roue d’un compresseur ou les roues d’une voiture.</p><p>Une fusée utilise les gaz en expansion le plus directement, en les éjectant pour obtenir la réaction égale et opposée. Les moteurs à turbine à gaz et à pistons les utilisent indirectement, par des mécanismes en mouvement.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Pourquoi les gaz prennent-ils de l’expansion?</span><div class="ans" data-s="1"><span>La <b>chaleur</b> de la combustion</span></div></li>
+<li><span class="q">Brûler ou exploser?</span><div class="ans" data-s="2"><span>La <b>vitesse</b> de l’oxydation</span></div></li>
+<li><span class="q">La plus directe?</span><div class="ans" data-s="3"><span>La <b>fusée</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce qui fait prendre de l’expansion aux gaz qui brûlent? La chaleur de la combustion.</p><p>Q2. Quelle est la différence entre brûler et exploser? La vitesse de l’oxydation.</p><p>Q3. Quel type de moteur utilise le plus directement l’énergie des gaz en expansion? La fusée.</p></aside></section>
+<section class="slide" data-id="oxy" data-steps="3"><div class="col"><p class="k">Oxygène · 5 min</p><h2>D’où vient l’oxygène</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Fusée</strong>Elle transporte le sien</li>
+<li class="big" data-s="2"><strong>Réacteur</strong>De l’air, comprimé</li>
+<li class="big" data-s="3"><strong>Pistons</strong>Carburant et air dans les cylindres</li></ul></div><aside class="say" hidden><p>La fusée transporte son propre carburant et son oxygène et les combine dans un contenant fermé; elle doit donc partir avec assez d’oxygène pour toute la mission. Les gaz s’échappent par une tuyère, poussant la fusée dans l’autre direction.</p><p>Un moteur à réaction utilise l’air, qui est surtout de l’azote et seulement environ 20 pour cent d’oxygène; l’air doit donc être comprimé avant la combustion. Une soufflante de compresseur aspire l’air, le carburant est mélangé à l’air sous pression et brûlé dans la chambre de combustion, et les gaz s’échappent par une tuyère. Une turbine utilise une partie des gaz chauds pour faire tourner un arbre qui entraîne le compresseur.</p><p>Dans un moteur à pistons à quatre temps, l’air est mélangé à du carburant pulvérisé et aspiré ou injecté dans les cylindres, où il entraîne les pistons selon un cycle d’admission, de compression, de puissance et d’échappement (OCOM M232.03).</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">L’oxygène d’une fusée dans l’espace?</span><div class="ans" data-s="1"><span>Elle <b>transporte</b> le sien</span></div></li>
+<li><span class="q">Qu’est-ce qui fait tourner la turbine?</span><div class="ans" data-s="2"><span>Les gaz chauds de la <b>chambre de combustion</b></span></div></li>
+<li><span class="q">L’oxygène d’un réacteur?</span><div class="ans" data-s="3"><span>L’<b>air</b> qui entre</span></div></li></ol></div><aside class="say" hidden><p>Q1. Où une fusée trouve-t-elle l’oxygène pour brûler son carburant dans l’espace? Elle transporte son propre oxygène en plus de son carburant.</p><p>Q2. Qu’est-ce qui fait tourner la turbine d’un moteur à turbine à gaz? Une partie des gaz chauds en expansion venant de la chambre de combustion.</p><p>Q3. Où un moteur à réaction trouve-t-il son oxygène? Dans l’air qui entre à l’avant du moteur.</p></aside></section>
+<section class="slide" data-id="ident" data-steps="5"><div class="col"><p class="k">Aéronefs · 5 min</p><h2>Nommez l’aéronef</h2><p class="big">Quel <b>moteur</b>, et pourquoi?</p></div><aside class="say" hidden><p>Montrez l’annexe A. Pour chaque image, demandez aux cadets de nommer l’aéronef, puis donnez son moteur et discutez : CC-130 Hercules, quatre turbopropulseurs. Les aéronefs à turbopropulseurs sont plus lents et ont un rayon d’action plus court, donc « tactiques », et peuvent utiliser des terrains courts et accidentés; les avions à réaction sont « stratégiques ».</p><p>CC-150 Polaris, deux turboréacteurs à double flux : transport stratégique à long rayon d’action d’au plus 194 passagers ou 32 000 kg de fret.</p><p>Harvard T-6J, un moteur à pistons en étoile à neuf cylindres : un avion d’entraînement de l’ARC des années 1950 à l’école des instructeurs de vol; ses instructeurs ont formé l’équipe de démonstration Goldilocks.</p><p>CT-114 Tutor, un turboréacteur : l’avion des Snowbirds, un avion d’entraînement à réaction construit au Canada au milieu des années 1960.</p><p>CH-146 Griffon, un turbomoteur : l’hélicoptère de transport tactique utilitaire du Canada, utilisé pour le transport aérien, la liaison, la surveillance, l’évacuation sanitaire, la recherche et le sauvetage et l’aide au pays. La participation confirme le point d’enseignement.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="sparks" data-pal="#2a1c14,#f2b81c,#d7312a" data-qs="banner"><ul class="fin-sum"><li>Les moteurs donnent la <b>poussée</b> pour vaincre la traînée.</li><li><b>Fusée</b>, <b>turbine à gaz</b> et <b>pistons</b> : tous à combustion interne.</li><li>Turboréacteur, turbopropulseur, turbomoteur, <b>double flux</b>.</li></ul><p class="fin-close">Les moteurs d’aéronef sont un sujet vaste et en constante évolution, à mesure que de nouvelles solutions repoussent les limites des performances.</p><p class="fin-note">Fin de la leçon : pourquoi sont-ils tous des moteurs à combustion interne?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M232.01: the engine hall of an aviation museum, on a squadron visit ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: the engine hall of an aviation museum, on a cadet squadron visit ---- */
+const STEEL='#8d97a3',STEEL2='#5f6873',DARK='#2a2f36',ALU='#c9d0d8',FIRE='#ff9a2e',FLAME='#ffd24a',AIRB='#6fb6e8',OXY='#3a9fd8',FUEL='#e8b23a',WALL='#e8e1d3',WALL2='#d6cdbb',PLINTH='#3b3f48',CASE='rgba(200,230,245,.25)',BRASS='#c9a548';
+function hall(mood,o={}){/* scene units, floor at y 40.6: tall windows with light shafts, steel roof beams, a trainer hanging from the roof, a polished floor with reflections, rope barriers */
+ const dusk=mood==='dusk';
+ BX(lg(0,-60,0,40,dusk?'#3d3a4a':WALL,dusk?'#5b5160':WALL2),-60,-60,180,101,0);
+ /* wall panels */for(let k=0;k<12;k++)L(dusk?'rgba(255,255,255,.05)':'rgba(90,70,40,.08)',.4,-60+k*15,-30,-60+k*15,36);L(dusk?'rgba(255,255,255,.06)':'rgba(90,70,40,.1)',.5,-60,28,120,28);
+ /* tall windows */for(const wx of[-30,-2,52]){BX(lg(0,-26,0,20,dusk?'#e98d5a':'#a9d8f2',dusk?'#ffd08a':'#e6f5fc'),wx,-26,14,44,.5);L(dusk?'#2c2a36':'#6d6658',.5,wx+7,-26,wx+7,18);L(dusk?'#2c2a36':'#6d6658',.5,wx,-4,wx+14,-4);
+  for(let i=0;i<2;i++){const cx=wx+((T*.8+i*9)%20)-3;al(.85,()=>{g.save();g.beginPath();g.rect(wx,-26,14,44);g.clip();O('#fff',cx,-18+i*7,2,0,.9);O('#fff',cx+1.8,-18.5+i*7,1.4,0,.8);g.restore()})}
+  al(dusk?.1:.16,()=>P(dusk?'#ffc070':'#fffbe8',[[wx,-26],[wx+14,-26],[wx+30,40.6],[wx+12,40.6]],0))}
+ /* hanging fabric banners between the windows */for(const bx of[18,44]){const sw=sin(T*.7+bx)*.25;P(dusk?'#5a3a44':'#c9b9a0',[[bx-3,-22],[bx+3,-22],[bx+3+sw,6],[bx+sw,4.6],[bx-3+sw,6]],0);O(dusk?'#6a4a54':'#bba98e',bx+sw*.5,-12,1.8,0);for(let k=0;k<7;k++){g.save();g.translate(bx+sw*.5,-12);g.rotate(k/7*TAU+T*.2);BX(dusk?'#6a4a54':'#bba98e',-.3,-3.4,.6,1.8,0);g.restore()}}
+ /* roof beams */L(STEEL2,.6,-60,-27,120,-27);for(let i=0;i<14;i++){const x=-60+i*13;L(STEEL2,.35,x,-27,x+6.5,-22,x+13,-27)}L(STEEL2,.5,-60,-22,120,-22);
+ /* floor */BX(dusk?'#57505a':'#c9bfac',-60,40.6,180,8,0);for(let k=0;k<20;k++)L(dusk?'rgba(255,255,255,.05)':'rgba(80,60,30,.12)',.25,-60+k*10,40.6,-80+k*12,48);
+ al(.18,()=>BX('#fff',-60,40.8,180,.6,0));
+ /* dust in the light */for(let k=0;k<26;k++){const x=-20+R(k)*70,y=-20+((R(k+40)*60+T*(.6+R(k+9)))%60);al(.35+.3*sin(T+k),()=>O(dusk?'#ffe0b0':'#fff',x,y,.18+R(k+3)*.14,0))}
+ if(o.hang){/* a yellow Harvard trainer hanging from the roof on two cables */const sw=sin(T*.5)*.6,hx=o.hang[0]+sw,hy=o.hang[1];L(DARK,.15,hx-3,-22,hx-3,hy-1.2);L(DARK,.15,hx+3,-22,hx+3,hy-1.2);harvard(hx,hy,.42,1)}
+ if(o.rope)o.rope.forEach(([a,b])=>rope(a,b))}
+function rope(a,b){/* brass stanchions and a red rope */for(let x=a;x<=b+.01;x+=(b-a)/max(1,Math.round((b-a)/9))){BX(BRASS,x-.25,37,.5,3.6,.2);O(BRASS,x,40.4,1,0,.3);O(BRASS,x,36.8,.5,.2)}
+ const n=max(1,Math.round((b-a)/9)),d=(b-a)/n;for(let i=0;i<n;i++){g.strokeStyle='#a8231c';g.lineWidth=.45;g.beginPath();g.moveTo(a+i*d,37.2);g.quadraticCurveTo(a+i*d+d/2,38.8+sin(T+i)*.1,a+(i+1)*d,37.2);g.stroke()}}
+function plinth(x,w,h=3.2,lab){/* a dark display plinth, its brass placard on the front */BX(PLINTH,x-w/2,40.6-h,w,h,.5);BX('#4a4f5a',x-w/2-.4,40.6-h-.6,w+.8,.8,.4);if(lab){RR(BRASS,x-lab.length*.42-1,40.6-h*.55-1,lab.length*.84+2,2,.3,.25);txt(lab,x,40.6-h*.55,1.35,'#2a2210')}}
+function placard(s,x,y,c=K){pill(s,x,y,c,'#fff',2)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sign(s,x,y,w=22,z=3.6){RR('#fff',x-w/2,y-z*1.3,w,z*2.6,.8,.5);txt(s,x,y,z)}
+function quiz(x){/* the museum's quiz kiosk: a white board on two legs */L(DARK,.6,x-6,40.4,x-6,10);L(DARK,.6,x+6,40.4,x+6,10);sign('VÉRIFICATION RAPIDE',x,4,19,3.4);BX('#e6dfd0',x-7,9.4,14,1.2,.35)}
+/* ---- exhibits ---- */
+function flame(x,y,len,w,ang=0){/* a flickering jet of flame pointing along ang */g.save();g.translate(x,y);g.rotate(ang);const f=1+sin(T*31)*.08+sin(T*17)*.06,l=len*f;
+ P(FIRE,[[0,-w],[l*.55,-w*.7],[l,0],[l*.55,w*.7],[0,w]],0);P(FLAME,[[0,-w*.55],[l*.4,-w*.4],[l*.7,0],[l*.4,w*.4],[0,w*.55]],0);P('#fff6d0',[[0,-w*.25],[l*.3,0],[0,w*.25]],0);g.restore()}
+function rocket(x,y,s,o={}){/* standing rocket, nose up, base at (x,y) */g.save();g.translate(x,y);g.scale(s,s);
+ if(o.fire){flame(0,0,10,2.2,PI/2);for(let k=0;k<6;k++){const q=(T*1.6+k/6)%1;al(.5*(1-q),()=>O('#d8d2c8',(R(k)-.5)*q*12,2+q*3,1.5+q*3,0,1+q*1.6))}}
+ P(RED,[[-2.4,-3],[-5,1],[-2.4,0]],.45);P(RED,[[2.4,-3],[5,1],[2.4,0]],.45);
+ if(o.cut){BX('#fff',-2.4,-22,4.8,22,.55);BX(FUEL,-1.8,-12,3.6,10,.3);BX(OXY,-1.8,-20,3.6,7,.3);txt('CARBURANT',0,-7,1.1,K);txt('OXYGÈNE',0,-16.5,.95,'#fff')}else{BX('#fff',-2.4,-22,4.8,22,.55);L(RED,1.2,-2.4,-9,2.4,-9);O(AIRB,0,-16,1.1,.35)}
+ P(RED,[[-2.4,-22],[2.4,-22],[0,-28]],.55);BX(DARK,-1.6,-.2,3.2,1.2,.35);g.restore()}
+function fireArrow(x,y,s,lit=1){/* an ancient Chinese fire arrow: a bamboo shaft with a gunpowder tube tied on */g.save();g.translate(x,y);g.scale(s,s);L('#8a6a3a',.6,-10,0,10,0);P('#cfd6dc',[[10,-.9],[12.6,0],[10,.9]],.3);
+ for(const d of[-1,1])P('#e6e0cc',[[-10,0],[-12,d*1.5],[-8,d*.2]],.25);BX('#b5452f',-3,-.4-1.4,6,1.6,.35);L(K,.2,-1.4,-1.8,-1.4,-.2);L(K,.2,1.4,-1.8,1.4,-.2);
+ if(lit){flame(-3,-1,5,.8,PI);for(let k=0;k<5;k++){const q=(T*2+k/5)%1;O(`rgba(200,195,185,${.5*(1-q)})`,-8-q*9,-1-q*1.5,.6+q*1.4,0)}}g.restore()}
+function radialEng(x,y,R0,rot,crank,n=9,c=STEEL){/* front view: cylinders in a circle; crank turns the hub and prop */
+ for(let k=0;k<n;k++){g.save();g.translate(x,y);g.rotate(rot+k/n*TAU);for(let f=0;f<5;f++)RR(c,-R0*.18,-R0*(.42+f*.12),R0*.36,R0*.07,.2,.25);BX('#7d8792',-R0*.12,-R0*1.06,R0*.24,R0*.12,.25);g.restore()}
+ O('#4d5560',x,y,R0*.4,.5);O(DARK,x,y,R0*.16,.3);g.save();g.translate(x,y);g.rotate(crank);L(DARK,R0*.12,0,-R0*1.4,0,R0*1.4);g.restore()}
+function inline4(x,y,s,a){/* the Wright brothers' four-cylinder engine, upright, on its crankcase: pistons pump in turn */g.save();g.translate(x,y);g.scale(s,s);P('#9aa3ad',[[-9,0],[9,0],[8,4],[-8,4]],.5);
+ for(let k=0;k<4;k++){const cx=-6+k*4,py=sin(a+[0,PI,PI,0][k])*1.2;BX('#c3cad2',cx-1.7,-10,3.4,10,.4);al(.9,()=>BX('#7d8792',cx-1.2,-6+py,2.4,2,.25));O(DARK,cx,-10.6,.6,.2)}BX('#7d8792',-9,-11.6,18,1.4,.35);g.restore()}
+function prop(x,y,len,a,c=DARK){/* a propeller seen side-on: a blade that grows and shrinks as it turns */const q=cos(a);P(c,[[x-.5,y],[x+.5,y],[x+.3,y-len*q],[x-.3,y-len*q]],.25);P(c,[[x-.5,y],[x+.5,y],[x+.3,y+len*q],[x-.3,y+len*q]],.25);al(.18,()=>O(c,x,y,.6,0,len));O(DARK,x,y,.7,.2)}
+function jet(x,y,s,o={}){/* a gas turbine, side cutaway, flow left to right. o.kind: jet | prop | shaft | fan | ram. o.hi highlights a part */
+ const k=o.kind||'jet',sp=o.off?0:1,tt=T*sp;g.save();g.translate(x,y);g.scale(s,s);
+ if(k==='fan'){RR('#d9dde2',-14,-7,15,14,2,.5)}
+ /* casing: lower half solid, upper half cut away to show the inside */P('#b4bcc5',[[-11,0],[-11,4.4],[2,4.6],[7,3.6],[12,2.4],[12,0]],.5);P('#eef1f4',[[-11,0],[-11,-4.4],[2,-4.6],[7,-3.6],[12,-2.4],[12,0]],.5);
+ if(k!=='ram'){/* compressor stages */for(let i=0;i<6;i++){const cx=-9+i*1.6,hh=4-i*.25,ph=(tt*9+i)%1;BX(o.hi==='comp'?'#6fa8dc':'#8d97a3',cx-.35,-hh,.7,hh*2,.2);L('rgba(255,255,255,.7)',.25,cx-.3,-hh+ph*hh*2,cx+.3,-hh+ph*hh*2)}
+  /* turbine */for(let i=0;i<3;i++){const cx=4+i*1.4,hh=3.4-i*.2,ph=(tt*9+i*.3)%1;BX(o.hi==='turb'?'#e08a3a':'#6d7681',cx-.35,-hh,.7,hh*2,.2);L('rgba(255,255,255,.7)',.25,cx-.3,-hh+ph*hh*2,cx+.3,-hh+ph*hh*2)}
+  L(DARK,.6,-10,0,7,0)}
+ /* combustor */const cx0=k==='ram'?-3:-.6,cx1=k==='ram'?6:3.2;BX('#5a5f68',cx0,-3,cx1-cx0,6,.35);if(sp)al(o.hi==='comb'||k!=='off'?1:.6,()=>{flame(cx0+.3,-1.4,cx1-cx0-.4,1,0);flame(cx0+.3,1.4,cx1-cx0-.4,1,0)});
+ /* air in, exhaust out */if(sp){for(let i=0;i<8;i++){const q=(tt*.9+i/8)%1;O(AIRB,-15+q*5,(R(i)-.5)*6,.35,0)}for(let i=0;i<8;i++){const q=(tt*1.6+i/8)%1;al(1-q,()=>O(FIRE,12+q*8,(R(i+5)-.5)*3*(1+q),.4+q*.4,0))}}
+ if(k==='prop'){L(DARK,.6,-14,0,-10,0);BX('#7d8792',-13,-1.6,2.2,3.2,.3);prop(-14.2,0,7,tt*14)}
+ if(k==='shaft'){L(DARK,.6,7,0,13,0);BX('#7d8792',12,-1.8,2.6,3.6,.3);L(DARK,.6,13.3,-1.8,13.3,-9);const rw=cos(tt*12)*9;L(DARK,.9,13.3-rw,-9.4,13.3+rw,-9.4);al(.15,()=>O(DARK,13.3,-9.4,9,0,.7))}
+ if(k==='fan'){for(let i=0;i<7;i++){const q=(tt*1.1+i/7)%1;O(AIRB,-16+q*18,-5.6+R(i)*1.2,.35,0);O(AIRB,-16+q*18,5.6-R(i+2)*1.2,.35,0)}L(DARK,.5,-14,-7,1,-7);L(DARK,.5,-14,7,1,7);
+  const ph=tt*12;for(let b=0;b<5;b++){const yy=-6.4+((b/5+ph*.05)%1)*12.8;L('#4d5560',.9,-12.6,yy,-12,yy)}BX('#4d5560',-12.8,-6.6,1.2,13.2,.3)}
+ if(k==='ram'){P('#eef1f4',[[-11,-4.4],[-6,-2.4],[-11,-2.4]],.3);P('#b4bcc5',[[-11,4.4],[-6,2.4],[-11,2.4]],.3)}
+ g.restore()}
+/* ---- aircraft, side views ---- */
+function harvard(x,y,s,run=1){/* the Harvard: yellow trainer, one radial piston engine */g.save();g.translate(x,y);g.scale(s,s);P('#f5c518',[[-14,-1],[10,-2.2],[12,-1],[12,2],[-12,1.4],[-16,.4]],.5);P('#f5c518',[[-15,-.6],[-18,-5],[-15.6,-5],[-12,-.8]],.45);
+ RR('#c7e3f2',-2,-4.6,8,2.8,1,.4);P('#e8b40f',[[-6,1],[8,1],[7,2.6],[-5,2.6]],.4);BX(DARK,12,-2.6,1.6,5,.35);prop(14,0,5,run?T*20:0.6);L(DARK,.5,1,2,0,5);O(DARK,0,5.4,1,.3);txt('',0,0,1);g.restore()}
+function herc(x,y,s){/* CC-130 Hercules: high wing, four turboprops */g.save();g.translate(x,y);g.scale(s,s);P('#9aa3ad',[[-20,-2],[14,-2.4],[18,0],[16,3],[-14,3],[-20,1]],.5);P('#9aa3ad',[[-17,-2],[-22,-9],[-19,-9],[-13,-2.2]],.45);
+ BX('#7d8792',-6,-3.6,14,1.4,.4);for(const ex of[-1,4]){BX('#6d7681',ex-1,-4,5,2,.3);prop(ex-1.4,-3,3.4,T*22+ex)}RR('#c7e3f2',13,-1.6,3,1.4,.4,.3);O(DARK,-4,3.6,1,.3);O(DARK,6,3.6,1,.3);g.restore()}
+function polaris(x,y,s){/* CC-150 Polaris: an airliner shape, two turbofans under the wings */g.save();g.translate(x,y);g.scale(s,s);P('#f2f2f2',[[-20,-1.8],[15,-1.8],[19,0],[15,1.8],[-18,1.8],[-21,0]],.5);P('#f2f2f2',[[-18,-1.4],[-22,-9],[-19.4,-9],[-14,-1.6]],.45);
+ BX('#d42a20',-21,-1,40,.5,0);for(let i=0;i<9;i++)O('#7fb6dd',-12+i*2.8,-.6,.35,0);P('#cfd4d9',[[-6,1],[6,1],[2,3.2],[-4,3.2]],.4);RR('#9aa3ad',-2,3,6,2.4,1,.35);O(DARK,1,4.2,.5,0);g.restore()}
+function tutor(x,y,s){/* CT-114 Tutor in Snowbirds colours: small jet trainer, one turbojet */g.save();g.translate(x,y);g.scale(s,s);P('#fff',[[-12,-1],[8,-1.6],[12,0],[8,1.6],[-12,1]],.5);P('#d42a20',[[-11,-1],[-14,-6],[-12,-6],[-8,-1]],.45);
+ P('#d42a20',[[-3,.6],[6,.6],[3,2.6],[-2,2.6]],.4);RR('#7fb6dd',3,-3,5,1.8,.8,.35);L('#d42a20',.6,-12,.2,8,.2);g.restore()}
+function griffon(x,y,s){/* CH-146 Griffon helicopter: one turboshaft drives the rotor */g.save();g.translate(x,y);g.scale(s,s);P('#5c6a4c',[[-4,-4],[7,-4],[10,0],[8,3],[-4,3],[-6,0]],.5);P('#5c6a4c',[[-6,-1],[-18,-.6],[-18,.6],[-5,1.4]],.4);
+ RR('#a7c9de',5,-3.4,4,3,1,.35);BX(DARK,0,-6,4,2,.35);L(DARK,.5,2,-6,2,-7.4);const rw=cos(T*14)*13;L(DARK,.8,2-rw,-7.6,2+rw,-7.6);const tw=cos(T*20)*2.4;L(DARK,.5,-18,-tw,-18,tw);L(DARK,.5,-4,3.6,9,3.6);g.restore()}
+function aircard(x,y,w,h,d,lab,on){/* a framed photograph on the museum wall */RR(on?'#fff':'#f3efe6',x-w/2,y-h/2,w,h,.6,.5);g.save();g.beginPath();g.rect(x-w/2+.8,y-h/2+.8,w-1.6,h-1.6);g.clip();BX('#cfe8f6',x-w/2,y-h/2,w,h,0);d();g.restore();if(lab)pill(lab,x,y+h/2+1.6,on?RED:DARK,'#fff',1.7)}
+const ROPE=[[-1,46]];
+function launch(x){/* a small launch stand: legs, a blast plate and a flame trench */BX('#4a4f5a',x-6,39,12,1.6,.4);BX('#1c1e22',x-2,39,4,1.6,0);L(DARK,.7,x-5,39,x-2.6,33.6);L(DARK,.7,x+5,39,x+2.6,33.6);L(DARK,.4,x-3.8,36.4,x+3.8,36.4)}
+function visitors(list){/* cadets on the squadron visit: [x,s,{opts}] */list.forEach(([x,s,o],i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+1)%5],long:i%2===1,look:[o&&o.lk!==undefined?o.lk:1,-.4],...(o||{})}))}
+function stand2(x,y0,w){/* a low steel stand from y0 down to the floor */L(DARK,.6,x-w/2,y0,x-w/2,40.4);L(DARK,.6,x+w/2,y0,x+w/2,40.4);L(DARK,.5,x-w/2,y0,x+w/2,y0);O(DARK,x-w/2,40.4,.7,.2);O(DARK,x+w/2,40.4,.7,.2)}
+function dim(on,f){al(on?1:.32,f)}
+const S={
+ title:{d(){hall('day',{hang:[31,-14]});plinth(5,10,3.4,'FUSÉE');rocket(5,37.2,1.25);
+  stand2(21,22,9);BX('#5f6873',19.6,12,2.8,10,.4);BX('#7d8792',16.5,21,9,1.6,.4);radialEng(21,10.6,9,0,W.T*6);plinth(21,14,1.2,'');
+  plinth(38,17,3.4,'RÉACTEUR');stand2(38,32,9);jet(38,27.6,.85);rope(-1,46)}},
+ why:{d(){hall('day');/* a Harvard on the hall floor, its engine turning the prop; two cadets look on */
+  /* the Harvard mounted in a climb on a museum pedestal */BX('#5f6873',17.6,20,3.6,18.6,.45);plinth(19.4,14,2.2,'HARVARD');g.save();g.translate(20,16+sin(W.T*.6)*.3);g.rotate(-.14);harvard(0,0,1.4,1);g.restore();
+  visitors([[44.8,.66,{lk:-1,brow:'up'}]]);pill('UN SYSTÈME CLÉ : LE MOTEUR',24,-6,RED);L(RED,.3,30,-4.4,37,6)}},
+ need:{d(){hall('day');/* the museum's four-forces display: a model on a pole */const b=sin(W.T*.8)*.4,yy=12+b;stand2(20,yy+4,6);plinth(20,13,1.2);harvard(20,yy,1.05,1);
+  const th=7+sin(W.T*1.6)*1.2;arrowR(38,yy,38+th,yy,RED,1.3);arrowR(1.5,yy,-2.2,yy,'#7a7468',1.3);arrowR(17,yy-5,17,yy-16,BLU,1.3);arrowR(23,yy+5,23,yy+12,DARK,1.3);
+  pill('POUSSÉE',42,yy-5,RED);pill('TRAÎNÉE',1.5,yy-5,'#7a7468');pill('PORTANCE',24,yy-14,BLU);pill('POIDS',30,yy+10,DARK)}},
+ mass:{d(){hall('day');const st=W.ST;/* a propeller on a test pylon blowing a wide slow river of air; a jet blowing a thin fast stream */
+  dim(st!==2,()=>{BX(PLINTH,1.4,4,3.4,36.6,.4);BX('#7d8792',1,1,4.6,4.8,.4);prop(6.2,3.4,13,W.T*16);for(let i=0;i<44;i++){const q=(W.T*.16+R(i))%1;O(AIRB,8+q*38,-9+R(i+50)*25,.5,0)}
+   if(st>=1)pill('BEAUCOUP D’AIR, UN PEU PLUS VITE',26,-12,BLU)});
+  dim(st!==1,()=>{stand2(15,33.6,9);plinth(15,13,1.2);jet(15,29.8,.85);for(let i=0;i<16;i++){const q=(W.T*1.6+R(i+3))%1;L(RED,.5,26+q*20,29.8+(R(i+9)-.5)*2,28.5+q*20,29.8+(R(i+9)-.5)*2)}
+   if(st>=2)pill('MOINS D’AIR, BEAUCOUP PLUS VITE',35,23,RED)})}},
+ three:{d(){hall('day');const st=W.ST;
+  dim(st===0||st>=1,()=>{launch(5);rocket(5,33.4,1.1,{fire:st===1});if(st>=1)pill('FUSÉE',5,-1.6,st===1?RED:DARK)});
+  dim(st===0||st>=2,()=>{plinth(22,16,1.2);stand2(22,32,9);jet(22,27.8,.8,{off:st!==2});if(st>=2)pill('TURBINE À GAZ',22,19.6,st===2?RED:DARK)});
+  dim(st===0||st>=3,()=>{plinth(39,16,3.4);inline4(39,33.2,.82,W.T*(st===3?9:2));if(st>=3)pill('PISTON',39,20.4,st===3?RED:DARK)});rope(-1,46)}},
+ rocket:{d(){hall('day');const st=W.ST;
+  /* a glass case: the fire arrow */plinth(9.5,20,3.4);BX(CASE,0,12,19,25.2,.45);L('rgba(255,255,255,.7)',.3,2,15,5,12.4);BX('#3b3f48',3,29,13,1,.3);L(DARK,.4,5,29,5,26.6);L(DARK,.4,14,29,14,26.6);fireArrow(9.5,25.6,.72,st>=1);if(st>=1)pill('FLÈCHE DE FEU CHINOISE ANCIENNE',9.5,8,st===1?RED:DARK);
+  /* the space diorama */BX('#101830',24,-15,24,55.6,.5);for(let k=0;k<34;k++)al(.4+.5*abs(sin(W.T+k)),()=>O('#fff',25+R(k)*22,-14+R(k+30)*50,.24,0));O('#3a7bc8',36,48,15,.4);O('#6fb46a',31,40,3.4,0,1.4);
+  const ry=st>=2?20-((W.T*1.4)%2)*.2:22;rocket(35,ry+10,.95,{fire:st>=2});if(st>=2)pill('FONCTIONNE DANS L’ESPACE',35,-10,st===2?RED:DARK);
+  if(st>=3){arrowR(43,8,43,-3,GRN,.9);arrowR(43,24,43,33,RED,.9);txt('RÉACTION',43,-5,1.6,'#fff');txt('ACTION',43,35.4,1.6,'#fff')}}},
+ piston:{d(){hall('day');/* the 1903 Wright Flyer, a replica on the hall floor */const wy=-2,ly=14;
+  L(DARK,.4,4,ly+1.2,4,39.2);L(DARK,.4,40,ly+1.2,40,39.2);L('#8a6a3a',.7,0,39.2,44,39.2);
+  BX('#efe6cf',4,wy,40,1.4,.45);BX('#efe6cf',4,ly,40,1.4,.45);for(let k=0;k<6;k++)L(DARK,.3,6+k*7,wy+1.4,6+k*7,ly);L(DARK,.2,6,wy+1.4,13,ly);L(DARK,.2,13,wy+1.4,6,ly);L(DARK,.2,34,wy+1.4,41,ly);L(DARK,.2,41,wy+1.4,34,ly);
+  /* front elevator on booms, rudder behind */L(DARK,.3,4,ly,-1,7);L(DARK,.3,4,wy+1,-1,6);BX('#efe6cf',-2.6,6,6,.9,.3);
+  inline4(22,ly,.72,W.T*9);prop(44,7,6.4,W.T*18,'#8a6a3a');L(DARK,.25,25,ly-3,44,7);
+  visitors([[2.6,.5,{lk:1}],[7.4,.47,{lk:1}],[42.5,.52,{lk:-1,c:OFF,L:[-10,-25]}]]);pill('WRIGHT FLYER DE 1903',24,-7,DARK);pill('MOTEUR À PISTONS À QUATRE CYLINDRES',24,22.4,RED);L(RED,.3,24,20.8,24,ly+1.6)}},
+ turbine:{d(){hall('day');const st=W.ST;
+  /* top: a ramjet on its display arm; fire only while it is moving fast (speed lines) */L(DARK,.6,22,-22,22,4.6);jet(22,10,1.1,{kind:'ram',hi:'comb'});for(let k=0;k<6;k++){const q=(W.T*2+k/6)%1;L('rgba(60,70,80,.5)',.3,-2+q*6,4+k*2.4,2+q*6,4+k*2.4)}
+  if(st>=1)pill('STATORÉACTEUR : IL FAUT DE LA VITESSE',36,1.4,st===1?RED:DARK);
+  /* bottom: a gas turbine with compressor and turbine; a starter cart beside it */const on=st!==2||W.E>.6;stand2(24,35.4,9);if(st>=2){jet(24,30,1.1,{hi:'comp',off:st<2});pill('COMPRESSEUR',13.4,21.4,BLU);pill('TURBINE',30,21.4,'#c06a1a')}else al(.3,()=>jet(24,30,1.1,{off:1}));
+  if(st>=3){RR('#e0b422',-1,31,8,7.4,.6,.45);BX(DARK,.4,32.6,5,2,.3);O(DARK,1,39.4,1.1,.3);O(DARK,6,39.4,1.1,.3);L(DARK,.6,7,34,10.6,30.6);pill('DÉMARREUR',3,27.6,RED)}}},
+ family:{d(){hall('day');const st=W.ST;BX('#6a6052',-6,5.2,56,1.6,.4);
+  const E=[[10,-.6,'jet','TURBORÉACTEUR'],[35,-.6,'prop','TURBOPROPULSEUR'],[10,28,'shaft','TURBOMOTEUR'],[36,28,'fan','TURBORÉACTEUR À DOUBLE FLUX']];
+  E.forEach(([x,y,kd,lab],i)=>{const on=st===0||st===i+1;dim(on||st>i+1,()=>{if(y<10){L(DARK,.5,x-3,y+3.4,x-3,5.2);L(DARK,.5,x+3,y+3.4,x+3,5.2)}else stand2(x,y+3.4,8);jet(x,y,.78,{kind:kd,off:!on&&st>0});
+   if(st>i)pill(lab,x,y<10?9.6:37.6,st===i+1?RED:DARK)})})}},
+ chk1:{d(){hall('day',{hang:[14,-14.6]});plinth(4,10,3.4);rocket(4,37.2,1.2);quiz(38);visitors([[15.6,.72,{lk:1}],[22.8,.66,{lk:1}],[30,.74,{lk:1,c:OFF,R:[7,-30]}]])}},
+ burn:{d(){hall('day');const st=W.ST;const C=[[6,'ROUILLE','LENT'],[22,'COMBUSTION','PLUS VITE'],[38,'EXPLOSION','TRÈS RAPIDE']];
+  C.forEach(([x,lab,sp],i)=>{plinth(x,15,3.4,lab);BX(CASE,x-7,13,14,24.2,.45);L('rgba(255,255,255,.7)',.3,x-5.6,16,x-3,13.4);
+   g.save();g.beginPath();g.rect(x-7,13,14,24.2);g.clip();
+   if(i===0){BX('#8d97a3',x-5,22,10,14,.4);for(let k=0;k<4;k++)O(DARK,x-3.4+(k%2)*6.8,23.6+floor(k/2)*10.8,.5,.2);for(let k=0;k<22;k++){const r=.5+.7*R(k)*(1+.25*sin(W.T*.3+k));O(k%3?'#a5532a':'#c4703a',x-4.4+R(k+7)*8.8,22.6+R(k+19)*12.8,r,0)}}
+   if(i===1){BX('#6b4a2a',x-4,34.6,8,1.8,.3);L('#6b4a2a',1,x-3.6,34.4,x+3.4,33);flame(x,34,10+sin(W.T*7)*1.4,2.6,-PI/2);for(let k=0;k<6;k++){const q=(W.T*.9+k/6)%1;al(1-q,()=>O(FIRE,x+(R(k)-.5)*4,31-q*14,.3,0))}}
+   if(i===2){const q=(W.T*.7)%1;BX('#5a5f68',x-1.4,31,2.8,5.6,.3);L(DARK,.3,x,31,x-1,29);if(q<.35){const r=q/.35;al(1-r,()=>{O(FLAME,x,29,3+r*12,0);O(FIRE,x,29,1.4+r*8,0);O('#fff',x,29,r*4,0)})}}
+   g.restore();if(st>i)pill(sp,x,9.6,st===i+1?RED:DARK)});rope(-1,46)}},
+ closed:{d(){hall('day');const st=W.ST,a=W.T*3.6;/* a cutaway demonstrator: hot gas pushes a piston, the crank turns a shaft, the shaft turns a propeller */
+  g.save();g.translate(11,40);g.scale(1.15,1.15);g.translate(-11,-40);const cx=10,cy=24,r=3,ln=9,px=cx+0,py=cy-(r*cos(a)+Math.sqrt(ln*ln-(r*sin(a))**2)),kx=cx+r*sin(a),ky=cy-r*cos(a);
+  BX('#e9edf1',cx-4.4,-2,8.8,py+1.8,.5);al(.75+.25*sin(a*2),()=>BX(FIRE,cx-3.6,-1.4,7.2,py-1+.4+1.4,0));BX('#b8c0c9',cx-4,py-1,8,4,.45);BX('#e9edf1',cx-4.4,py+3,0,0,0);
+  L(DARK,.5,cx-4.4,-2,cx-4.4,py+5);L(DARK,.5,cx+4.4,-2,cx+4.4,py+5);BX(DARK,cx-4.8,-3,9.6,1.2,.4);limb('#9aa3ad',1.4,px,py+2,kx,ky);O('#4d5560',cx,cy,1.4,.4);
+  if(st>=2){L(DARK,.9,cx,cy,29,cy);prop(30,cy,10,a*1.2)}else{L(DARK,.9,cx,cy,16,cy)}
+  plinth(cx,12,1.6);stand2(cx,cy+2,6);g.restore();if(st>=1){pill('GAZ CHAUD, ENFERMÉ',27,-4,st===1?RED:DARK);L(st===1?RED:DARK,.3,21,-4,16.4,-2)}
+  if(st>=2)pill('UN ARBRE TOURNE',21,26,st===2?RED:DARK);if(st>=3){plinth(43,8,3.4);rocket(43,37.2,.72,{fire:1});pill('LA PLUS DIRECTE',42,12,RED)}}},
+ chk2:{d(){hall('day',{hang:[14,-14.6]});plinth(5,14,3.4);BX(CASE,-2,15,14,22.2,.45);flame(5,35,9+sin(W.T*7),2.2,-PI/2);BX('#6b4a2a',1.6,35,6.8,1.6,.3);quiz(38);visitors([[17.6,.72,{lk:1}],[24.6,.66,{lk:1}],[31.4,.72,{lk:1}]])}},
+ oxy:{d(){hall('day');const st=W.ST;
+  dim(st===0||st===1,()=>{launch(5);rocket(5,33.4,1.1,{fire:1,cut:1});if(st>=1)pill('TRANSPORTE LE SIEN',5.5,-1.6,st===1?RED:DARK)});
+  dim(st===0||st===2,()=>{plinth(23,16,1.2);stand2(23,31.4,9);jet(23,27,.82);if(st>=2)pill('DE L’AIR, COMPRIMÉ',23,19,RED)});
+  dim(st===0||st===3,()=>{plinth(40,15,3.4);inline4(40,33.2,.75,W.T*9);for(let k=0;k<10;k++){const q=(W.T*.8+k/10)%1;O(k%2?AIRB:FUEL,30+q*6,17+R(k)*3+q*5,.4,0)}if(st>=3)pill('CARBURANT ET AIR',40,14,RED)});rope(-1,46)}},
+ chk3:{d(){hall('day',{hang:[14,-14.6]});plinth(9,18,1.2);stand2(9,30.6,9);jet(9,26,.85);quiz(38);visitors([[22.5,.72,{lk:1}],[30,.66,{lk:1}]])}},
+ ident:{d(){hall('day');const st=W.ST;/* the museum's wall of today's RCAF aircraft */
+  const A=[[5.5,-5,'CC-130 HERCULES','4 TURBOPROPULSEURS',()=>herc(5.5,-4.4,.36)],[22,-5,'CC-150 POLARIS','2 DOUBLE FLUX',()=>polaris(22,-5,.36)],[38.5,-5,'HARVARD','PISTONS EN ÉTOILE',()=>harvard(39,-5,.42)],[13.8,13,'CT-114 TUTOR','TURBORÉACTEUR',()=>tutor(13.8,13,.58)],[30.2,13,'CH-146 GRIFFON','TURBOMOTEUR',()=>griffon(31,13.8,.5)]];
+  A.forEach(([x,y,nm,en,d],i)=>{aircard(x,y,15.6,11,d,st>i?en:'?',st===i+1);txt(nm,x,y-6.9,1.45,K,'center',700)});
+  visitors([[-.4,.56,{lk:1,brow:'up'}],[4.6,.52,{lk:1}],[41,.56,{lk:-1}],[45.6,.52,{lk:-1}]])}},
+ end:{d(){hall('dusk',{hang:[30,-14.6]});plinth(5,10,3.4);rocket(5,37.2,1.2);plinth(22,16,1.2);stand2(22,31.4,9);jet(22,27,.82,{off:1});
+  const q=(W.E*.04)%1;visitors([[37.6+q*2,.68,{walk:W.T*5,lk:1}],[43.4+q*2,.62,{walk:W.T*5+1,lk:1}]]);rope(-1,46)}}
+};
+const FIT={};const MOOD={end:'dusk'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'hall';S[k].d=function(){g=W.g;T=W.T;g.save();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);d0.call(this);g.restore()}});
+W.init({
+ moods:{hall:{sky:['#e8e1d3','#e8e1d3','#d6cdbb'],hill:['#d6cdbb','#d6cdbb'],ground:['#c9bfac','#b8ad98'],deco:'#e8e1d3'},dusk:{sky:['#3a3f52','#3a3f52','#5a5560'],hill:['#5a5560','#5a5560'],ground:['#5a5b61','#45464c'],deco:'#3a3f52',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
