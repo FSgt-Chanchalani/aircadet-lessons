@@ -126,7 +126,7 @@ sections[2].rounds=[];sections[2].rounds.push({type:'custom',make:()=>{const set
  mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const show=()=>{const p=set[at];const h=document.createElement('p');h.style.cssText='grid-column:1/-1;margin:0;font:800 20px Barlow Condensed,sans-serif';h.textContent='Aile '+(at+1)+' sur 4';const bs=[0,1].map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p[i];b.onclick=()=>{if(i===p[2])ok++;at++;if(at>=set.length)done(ok===set.length,ok/set.length,ok+' sur '+set.length+' justes');else show()};return b});box.replaceChildren(h,...bs)};show()}}}});
 window.ACL_SECTIONS=sections;
 const N=8,STEP=100;let T=0,lt=0;const fx=[],pos=[0,0];
-TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' sur '+N+' étapes',scoreName:'Jambes',teamNames:["Équipe rouge", "Équipe bleue"],
+TeamGame.init({sections,right:STEP,wrong:0,taskPts:150,unit:n=>min(N,max(0,floor(n/STEP)))+' sur '+N+' étapes',scoreName:'Étapes',teamNames:["Équipe rouge", "Équipe bleue"],
  on:{answer(ok,team,gain,item,gave){if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0}}});
 function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
 const {atan2,hypot}=Math,lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
@@ -394,7 +394,7 @@ function frame(ms){const now=ms/1000,dt=min(.05,lt?now-lt:.016);lt=now;T=now;W.T
    if(bad){const fz=max(14,min(Hd*.09,Wd*.035)),s2="EN DESCENTE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.globalAlpha=min(1,(1.6-age)*2);g.fillStyle=K;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84);g.globalAlpha=1}
    if(done){const fz=max(14,min(Hd*.09,Wd*.035)),s2="À L’ALTITUDE DE CROISIÈRE";g.font=`800 ${fz}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(s2).width;g.fillStyle=col;g.fillRect(x0+Wd*.32-tw/2-12,y0+Hd*.84-fz*.7,tw+24,fz*1.4);g.fillStyle='#fff';g.fillText(s2,x0+Wd*.32,y0+Hd*.84)}
    g.restore();g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.beginPath();g.roundRect(x0+.5,y0+.5,Wd-1,Hd-1,10);g.stroke();
-   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Votre équipe').toUpperCase()+(act?'  ·  À VOUS':''),r2=min(N,floor(tgt+.001))+' / '+N+' JAMBES';
+   const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(n===2?t.name:'Votre équipe').toUpperCase()+(act?'  ·  À VOUS':''),r2=min(N,floor(tgt+.001))+' / '+N+' ÉTAPES';
    g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
    g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=YEL;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)});}
  requestAnimationFrame(frame)}
