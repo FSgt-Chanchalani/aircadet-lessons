@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M303.04 Communiquer en tant que chef d'équipe</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M303.04, communiquer en tant que chef d’équipe. La salle d’exercice de l’escadron : la communication verbale et non verbale, entendre par rapport à l’écoute active, le processus de communication, les obstacles, et une activité dos à dos.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet coaching peers.
+   IDEA: a notebook of paper planes: across the ruled pages, a sender throws a paper-plane message to a receiver; it flies true when the receiver listens actively, wobbles through poor listening habits, distractions, scribbles of stress and a wall of barriers, and comes back as a response.
+   PICTURE: an inked spiral notebook on a wooden desk, ruled blue lines and red margins, inked cartoon cadets drawn on the pages, white and coloured paper planes with dotted flight paths, icons for heart, mind, ears and eyes.
+   COLOUR and TYPE: paper cream, rule blue, margin red, desk wood. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the notebook right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M303.04 · 60 min</p><h1 class="lt">Communiquer en tant que chef d'équipe</h1><p class="big"><b>Vous</b>, <b>équipe</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden=""><p>Communiquer en tant que chef d'équipe</p><p>Comment un message va de vous à votre équipe, et ce qui lui fait obstacle.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Les idées doivent circuler</h2><p class="big">Elle fait tomber les barrières entre les gens</p></div><aside class="say" hidden=""><p>Les idées doivent circuler</p><p>La communication permet aux idées de circuler de vous vers les autres, et inversement.</p><p>Elle fait tomber les barrières entre les gens.</p></aside></section>
+<section class="slide" data-id="vn" data-steps="3"><div class="col"><p class="k">Partie 1 · Verbale et non verbale</p><h2>Un émetteur et un récepteur</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Verbale</strong></li>
+<li class="big" data-s="2"><strong>Non verbale</strong></li>
+<li class="big" data-s="3"><strong>Écrite</strong></li></ul></div><aside class="say" hidden=""><p>Un émetteur et un récepteur</p><p>Verbale Parler : conversations, réunions, discours.</p><p>Non verbale Langage corporel et gestes : des raccourcis que les deux personnes connaissent.</p><p>Écrite Notes de service et courriels : accessibles et habituellement permanents.</p><p>Demandez : des exemples de langage corporel et de gestes?</p></aside></section>
+<section class="slide" data-id="q1"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Toute forme de communication doit avoir?</span><div class="ans" data-s="1"><span>Un <b>émetteur</b> et un <b>récepteur</b>.</span></div></li>
+<li><span class="q">Quand utilise-t-on la communication verbale?</span><div class="ans" data-s="2"><span>Conversations, réunions, entrevues, discours.</span></div></li>
+<li><span class="q">Trois types de communication non verbale?</span><div class="ans" data-s="3"><span>Langage corporel, gestes, <b>écrit</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>Toute forme de communication doit avoir?</p><p>Un émetteur et un récepteur.</p><p>Quand utilise-t-on la communication verbale?</p><p>Conversations, réunions, entrevues, discours.</p><p>Trois types de communication non verbale?</p><p>Langage corporel, gestes, écrit.</p></aside></section>
+<section class="slide" data-id="hl" data-steps="2"><div class="col"><p class="k">Partie 2 · Entendre et écouter</p><h2>Entendre, ce n’est pas écouter</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Entendre</strong></li>
+<li class="big" data-s="2"><strong>Écouter</strong></li></ul></div><aside class="say" hidden=""><p>Entendre, ce n’est pas écouter</p><p>Demandez d’abord : y a-t-il une différence?</p><p>Entendre Se produit tout seul, qu’on le veuille ou non.</p><p>Écouter Un effort : on porte attention à la personne qui parle.</p></aside></section>
+<section class="slide" data-id="act" data-steps="4"><div class="col"><p class="k">Partie 2 · Écoute active</p><h2>Écoutez activement</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Répétez-le</li>
+<li class="big" data-s="2">Concentrez-vous. Ne parlez pas de vous</li>
+<li class="big" data-s="3">Demandez quand vous ne comprenez pas</li>
+<li class="big" data-s="4">Soutenez ses sentiments. Laissez des silences</li></ul></div><aside class="say" hidden=""><p>Écoutez activement</p><p>Répétez-le dans vos mots.</p><p>Concentrez-vous. Ne parlez pas de vous.</p><p>Demandez quand vous ne comprenez pas.</p><p>Soutenez ses sentiments. Laissez des silences.</p><p>Retenez votre jugement : c’est une marque de respect.</p></aside></section>
+<section class="slide" data-id="poor" data-steps="4"><div class="col"><p class="k">Partie 2 · Mauvaises habitudes d’écoute</p><h2>Mauvaises habitudes d’écoute</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Préparer sa réponse pendant que l’autre parle</li>
+<li class="big" data-s="2">Laisser son esprit vagabonder</li>
+<li class="big" data-s="3">Interrompre, ou finir ses phrases</li>
+<li class="big" data-s="4">Tirer des conclusions hâtives</li></ul></div><aside class="say" hidden=""><p>Mauvaises habitudes d’écoute</p><p>Préparer sa réponse pendant que l’autre parle.</p><p>Laisser son esprit vagabonder.</p><p>Interrompre, ou finir ses phrases.</p><p>Tirer des conclusions hâtives.</p></aside></section>
+<section class="slide" data-id="ting" data-steps="4"><div class="col"><p class="k">Partie 2 · Écouter avec tout son être</p><h2>Le cœur, l’esprit, les oreilles, les yeux</h2><p class="big"><b>Cœur</b>, <b>esprit</b>, <b>oreilles</b>, <b>yeux</b></p></div><aside class="say" hidden=""><p>Le cœur, l’esprit, les oreilles, les yeux</p><p>Le caractère chinois pour « écouter » est composé de quatre parties : le cœur, l’esprit, les oreilles et les yeux.</p><p>Engagez-vous physiquement, mentalement et verbalement. Prenez des notes. Posez des questions après.</p></aside></section>
+<section class="slide" data-id="q2"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Que veut dire « écouter »?</span><div class="ans" data-s="1"><span>Faire un <b>effort</b> pour entendre; porter attention.</span></div></li>
+<li><span class="q">Quelques mauvaises habitudes d’écoute?</span><div class="ans" data-s="2"><span>Préparer une réponse, esprit qui vagabonde, interrompre, conclusions hâtives…</span></div></li>
+<li><span class="q">Comment ceux qui écoutent devraient-ils s’engager?</span><div class="ans" data-s="3"><span><b>Physiquement</b>, <b>mentalement</b> et <b>verbalement</b>.</span></div></li></ol></div><aside class="say" hidden=""><p>Que veut dire « écouter »?</p><p>Faire un effort pour entendre; porter attention.</p><p>Quelques mauvaises habitudes d’écoute?</p><p>Préparer une réponse, esprit qui vagabonde, interrompre, conclusions hâtives…</p><p>Comment ceux qui écoutent devraient-ils s’engager?</p><p>Physiquement, mentalement et verbalement.</p></aside></section>
+<section class="slide" data-id="proc" data-steps="3"><div class="col"><p class="k">Partie 3 · Le processus</p><h2>Le processus de communication</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Recevoir</strong></li>
+<li class="big" data-s="2"><strong>Interpréter</strong></li>
+<li class="big" data-s="3"><strong>Répondre</strong></li></ul></div><aside class="say" hidden=""><p>Le processus de communication</p><p>Recevoir Écoutez. Notez les messages importants. Demandez si vous n’êtes pas sûr.</p><p>Interpréter Vous le lisez selon vos propres définitions.</p><p>Répondre Montrez qu’il est arrivé, à l’émetteur ou à d’autres.</p></aside></section>
+<section class="slide" data-id="q3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Qu’est-ce qui vient après la réception?</span><div class="ans" data-s="1"><span><b>L’interprétation.</b></span></div></li>
+<li><span class="q">Un message vous laisse perplexe. Que faites-vous?</span><div class="ans" data-s="2"><span><b>Je pose des questions.</b></span></div></li>
+<li><span class="q">Qui peut recevoir la réponse?</span><div class="ans" data-s="3"><span>L’émetteur</span></div></li></ol></div><aside class="say" hidden=""><p>Qu’est-ce qui vient après la réception?</p><p>L’interprétation.</p><p>Un message vous laisse perplexe. Que faites-vous?</p><p>Je pose des questions.</p><p>Qui peut recevoir la réponse?</p><p>L’émetteur, ou une autre personne ou un groupe qui y donne suite.</p></aside></section>
+<section class="slide" data-id="bar"><div class="col"><p class="k">Partie 4 · Obstacles</p><h2>Les obstacles à la communication</h2><p class="big"><b>Réel</b>, <b>reçu</b></p></div><aside class="say" hidden=""><p>Les obstacles à la communication</p><p>Le vrai message est celui que les autres reçoivent, pas celui que vous vouliez dire.</p><p>Les obstacles peuvent causer de la confusion, du ressentiment, du repli et moins de résolution de problèmes.</p></aside></section>
+<section class="slide" data-id="intra" data-steps="3"><div class="col"><p class="k">Obstacles · 1 · Intrapersonnels</p><h2>À l’intérieur de la personne</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Le stress et les émotions fortes</li>
+<li class="big" data-s="2">La mauvaise interprétation et la mauvaise écoute</li>
+<li class="big" data-s="3">L’étroitesse d’esprit et les préjugés</li></ul></div><aside class="say" hidden=""><p>À l’intérieur de la personne</p><p>Le stress et les émotions fortes.</p><p>La mauvaise interprétation et la mauvaise écoute.</p><p>L’étroitesse d’esprit et les préjugés.</p></aside></section>
+<section class="slide" data-id="dist" data-steps="2"><div class="col"><p class="k">Obstacles · 2 · Distraction</p><h2>Bruit et distraction</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Visuelle</strong></li>
+<li class="big" data-s="2"><strong>Auditive</strong></li></ul></div><aside class="say" hidden=""><p>Bruit et distraction</p><p>Visuelle Quelque chose du coin de l’œil.</p><p>Auditive Du bruit. Arrêtez, attendez, puis recommencez.</p></aside></section>
+<section class="slide" data-id="deliv" data-steps="3"><div class="col"><p class="k">Obstacles · 3 · Transmission</p><h2>Comment le message est envoyé</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Langage</strong></li>
+<li class="big" data-s="2"><strong>Messages contradictoires</strong></li>
+<li class="big" data-s="3"><strong>Surcharge</strong></li></ul></div><aside class="say" hidden=""><p>Comment le message est envoyé</p><p>Langage Gardez des mots simples.</p><p>Messages contradictoires Les mots, le ton et le corps disent des choses différentes.</p><p>Surcharge Envoyez seulement ce qu’ils ont besoin de savoir.</p></aside></section>
+<section class="slide" data-id="puz" data-steps="3"><div class="col"><p class="k">Partie 5 · Activité</p><h2>Dos à dos</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Tour 1 : seul A parle</li>
+<li class="big" data-s="2">Tour 2</li>
+<li class="big" data-s="3">Tour 3 : les deux parlent librement</li></ul></div><aside class="say" hidden=""><p>Dos à dos</p><p>Paires, dos à dos. A a le modèle. B a les pièces. 3 minutes par tour.</p><p>Tour 1 : seul A parle.</p><p>Tour 2 : B pose des questions; A répond seulement oui ou non.</p><p>Tour 3 : les deux parlent librement.</p></aside></section>
+<section class="slide" data-id="deb"><div class="col"><p class="k">Compte rendu</p><h2>Qu’est-ce qui a fait obstacle?</h2><ul class="ls">
+<li class="big">Pourquoi était-ce frustrant?</li>
+<li class="big">Quels obstacles avez-vous dû surmonter?</li>
+<li class="big">Quand vous a-t-il manqué des pièces dans la vraie vie?</li>
+<li class="big">Comment une équipe peut-elle mieux transmettre l’information?</li></ul></div><aside class="say" hidden=""><p>Qu’est-ce qui a fait obstacle?</p><p>Pourquoi était-ce frustrant?</p><p>Quels obstacles avez-vous dû surmonter?</p><p>Quand vous a-t-il manqué des pièces dans la vraie vie?</p><p>Comment une équipe peut-elle mieux transmettre l’information?</p></aside></section>
+<section class="slide" data-id="end" data-st="9"><div class="fin" data-fx="planes" data-pal="#2a2a2a,#4a4a52,#ffd36b" data-qs="note"><ul class="fin-sum"><li>Communiquez <b>clairement</b> en tant que chef d’équipe.</li><li>Informez, écoutez, vérifiez la compréhension.</li><li>Vos habiletés grandissent avec l’<b>expérience</b>.</li></ul><p class="fin-close">Saisissez toutes les occasions de communiquer avec les autres.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M303.04: the paper plane notebook ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- uniform and rank close-ups ---- */
+const GOLDB='#e0b84a',NAVYB='#1d2a44';
+function wedgeOn(x,y,s){const hx=x,hy=y-33.4*s,r=5.6*s;g.save();g.translate(hx-r*.3,hy-r*.75);g.rotate(-.12);P('#1d3f7a',[[-r*1.05,r*.2],[r*1.0,r*.25],[r*.75,-r*.55],[-r*.9,-r*.45]],.35*s*2);O('#ffcf24',-r*.55,-r*.05,r*.12,0);O('#ffcf24',-r*.25,-r*.05,r*.12,0);g.restore()}
+function chev(x,y,w,n,c=GOLDB){for(let i=0;i<n;i++){const yy=y+i*w*.42;P(c,[[x-w,yy-w*.25],[x,yy+w*.35],[x+w,yy-w*.25],[x+w,yy],[x,yy+w*.6],[x-w,yy]],.25)}}
+function crownS(x,y,s){P(GOLDB,[[x-2*s,y],[x-2*s,y-1.6*s],[x-1.1*s,y-.8*s],[x,y-2*s],[x+1.1*s,y-.8*s],[x+2*s,y-1.6*s],[x+2*s,y]],.25);BX('#d42a20',x-2*s,y-.3*s,4*s,.6*s,0)}
+function propB(x,y,s){g.save();g.translate(x,y);g.rotate(T*.0);for(let k=0;k<2;k++){g.rotate(PI);P(GOLDB,[[-.5*s,0],[.5*s,0],[.9*s,-3.6*s],[-.3*s,-3.9*s]],.25)}O(GOLDB,0,0,.8*s,.25);g.restore()}
+function wreathS(x,y,s){for(const sd of[-1,1]){g.strokeStyle='#5f8a3a';g.lineWidth=.8*s;g.beginPath();g.arc(x,y,2.6*s,sd<0?PI*.55:PI*.05,sd<0?PI*.95:PI*.45);g.stroke()}}
+function sleeve(x,y,R,kind){O('#3a68a8',x,y,R,.5);g.save();g.globalAlpha=.15;for(let k=0;k<6;k++)L('#000',.2,x-R,y-R+k*R/3,x+R,y-R+k*R/3+R*.4);g.restore();const s=R/7;
+ if(kind==='LAC')propB(x,y+R*.15,s*1.6);if(kind==='CPL')chev(x,y-R*.2,R*.55,2);if(kind==='FCPL'){crownS(x,y-R*.35,s*1.3);chev(x,y,R*.5,2)}if(kind==='SGT')chev(x,y-R*.35,R*.55,3);if(kind==='FSGT'){crownS(x,y-R*.45,s*1.2);chev(x,y-R*.1,R*.48,3)}
+ if(kind==='WO2'){wreathS(x,y,s*1.6);crownS(x,y+R*.1,s*1.3)}if(kind==='WO1'){P(GOLDB,[[x-R*.35,y-R*.3],[x+R*.35,y-R*.3],[x+R*.35,y+R*.1],[x,y+R*.45],[x-R*.35,y+R*.1]],.3);crownS(x,y-R*.4,s*1.1);maple(x,y,s*.25)}
+ if(kind==='AC'){txt('CADET DE L’AIR',x,y,R*.16,'#fff')}}
+function slipon(x,y,s,kind){/* an officer's slip-on: navy with gold braid */g.save();g.translate(x,y);g.scale(s,s);RR(NAVYB,-3,-8,6,16,1.4,.4);O(GOLDB,0,-6.2,.6,0);
+ const B={OCDT:[.3],'2LT':[.6],LT:[1],CAPT:[1,1],MAJ:[1,.5,1],LCOL:[1,1,1],COL:[1,1,1,1]}[kind];if(B){let yy=6;for(const w of B){BX(GOLDB,-3,yy-w,6,w,0);yy-=w+.9}}
+ const ML={BGEN:1,MGEN:2,LGEN:3,GEN:4}[kind];if(ML){for(let i=0;i<ML;i++)maple(0,4.4-i*3,.22)}g.restore()}
+function bootC(x,y,s,shine=0){g.save();g.translate(x,y);g.scale(s,s);P('#14161c',[[-5,-8],[1,-8],[2,-4],[7,-2],[8,0],[-5,0]],.4);BX('#2a2f36',-5.4,-.6,13.6,1,.3);for(let k=0;k<4;k++)L('#3a4048',.25,-1,-7+k*1.5,1.6,-7+k*1.5);if(shine)al(shine,()=>{O('#fff',4,-2,.9,0);O('rgba(255,255,255,.6)',-2,-4.6,.6,0)});g.restore()}
+function hallBG(){BX(lg(0,0,0,40,'#ece4d3','#ddd2bd'),-80,-60,240,101,0);for(let r=0;r<12;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=12+r*2.4;BX('rgba(120,90,50,.07)',x,y,4.3,2.15,0)}
+ for(let i=0;i<4;i++){const x=22+i*12;RR('#8c8170',x-.5,14.6,7,7,.6,0);RR('#bfe0f2',x,15,6,6.2,.5,.35);L('#8c8170',.3,x+3,15,x+3,21.2)}L('#6d6658',.35,20,13.4,140,13.4);for(let k=0;k<18;k++){const x=21+k*3.8,sw=sin(T*1.5+k*.7)*.4;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,13.6],[x+2.6,13.6],[x+1.3+sw,15.8]],.2)}
+ BX('rgba(29,63,122,.85)',-60,27,200,1.6,0);BX('#7a5a3c',-60,39.6,200,1,0);BX(lg(0,40,0,60,'#c9945e','#a8743f'),-60,40.6,200,30,0);L('#ffcf24',.35,-60,45,140,45)}
+const DECK={"title": {"h": "Communiquer en tant que chef d'équipe", "k": "OCOM M303.04 · 60 min", "t": "Communiquer en tant que chef d’équipe OCOM M303.04 · 60 min VOUS, ÉQUIPE", "l": ["VOUS, ÉQUIPE"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Les idées doivent circuler", "k": "Pourquoi c’est important", "t": "Les idées doivent circuler Pourquoi c’est important ELLE FAIT TOMBER LES…", "l": ["ELLE FAIT TOMBER LES…"], "qc": false, "s": 0, "i": 1}, "vn": {"h": "Un émetteur et un récepteur", "k": "Partie 1 · Verbale et non verbale", "t": "Un émetteur et un récepteur Partie 1 · Verbale et non verbale VERBALE NON VERBALE ÉCRITE", "l": ["VERBALE", "NON VERBALE", "ÉCRITE"], "qc": false, "s": 3, "i": 2}, "q1": {"h": "", "k": "Vérifier", "t": " Vérification ÉMETTEUR QUAND UTILISE-T-ON… ÉCRIT", "l": ["ÉMETTEUR", "QUAND…", "ÉCRITE"], "qc": true, "s": 0, "i": 3}, "hl": {"h": "Entendre, ce n’est pas écouter", "k": "Partie 2 · Entendre et écouter", "t": "Entendre, ce n’est pas écouter Partie 2 · Entendre et écouter ENTENDRE ÉCOUTER", "l": ["ENTENDRE", "ÉCOUTER"], "qc": false, "s": 2, "i": 4}, "act": {"h": "Écoutez activement", "k": "Partie 2 · Écoute active", "t": "Écoutez activement Partie 2 · Écoute active RÉPÉTEZ-LE CONCENTREZ-VOUS. NE PARLEZ… DEMANDEZ QUAND VOUS NE… SOUTENEZ SES SENTIMENTS.…", "l": ["RÉPÉTEZ-LE", "CONCENTREZ-VOUS. NE…", "DEMANDEZ QUAND VOUS…", "SOUTENEZ SES SENTIMENTS.…"], "qc": false, "s": 4, "i": 5}, "poor": {"h": "Mauvaises habitudes d’écoute", "k": "Partie 2 · Mauvaises habitudes d’écoute", "t": "Mauvaises habitudes d’écoute Partie 2 · Mauvaises habitudes d’écoute PRÉPARER SA RÉPONSE… LAISSER SON ESPRIT… INTERROMPRE, OU FINIR… TIRER DES CONCLUSIONS HÂTIVES", "l": ["PRÉPARER SA RÉPONSE PENDANT…", "LAISSER SON ESPRIT VAGABONDER", "INTERROMPRE, OU…", "TIRER DES CONCLUSIONS HÂTIVES"], "qc": false, "s": 4, "i": 6}, "ting": {"h": "Le cœur, l’esprit, les oreilles, les yeux", "k": "Partie 2 · Écouter avec tout son être", "t": "Le cœur, l’esprit, les oreilles, les yeux Partie 2 · Écouter avec tout son être CŒUR, ESPRIT, OREILLES, YEUX", "l": ["LE CŒUR, L’ESPRIT, LES OREILLES, LES YEUX"], "qc": false, "s": 4, "i": 7}, "q2": {"h": "", "k": "Vérifier", "t": " Vérification EFFORT QUELQUES MAUVAISES… PHYSIQUEMENT", "l": ["EFFORT", "QUELQUES MAUVAISES…", "PHYSIQUEMENT"], "qc": true, "s": 0, "i": 8}, "proc": {"h": "Le processus de communication", "k": "Partie 3 · Le processus", "t": "Le processus de communication Partie 3 · Le processus RECEVOIR INTERPRÉTER RÉPONDRE", "l": ["RECEVOIR", "INTERPRÉTER", "RÉPONDRE"], "qc": false, "s": 3, "i": 9}, "q3": {"h": "", "k": "Vérifier", "t": " Vérification L’INTERPRÉTATION. JE POSE DES QUESTIONS. QUI PEUT RECEVOIR LA…", "l": ["L’INTERPRÉTATION.", "JE POSE DES QUESTIONS.", "QUI PEUT…"], "qc": true, "s": 0, "i": 10}, "bar": {"h": "Les obstacles à la communication", "k": "Partie 4 · Obstacles", "t": "Les obstacles à la communication Partie 4 · Obstacles RÉEL, REÇU", "l": ["RÉEL, REÇU"], "qc": false, "s": 0, "i": 11}, "intra": {"h": "À l’intérieur de la personne", "k": "Obstacles · 1 · Intrapersonnels", "t": "À l’intérieur de la personne Obstacles · 1 · Intrapersonnels LE STRESS ET LES ÉMOTIONS… LA MAUVAISE INTERPRÉTATION… L’ÉTROITESSE D’ESPRIT ET…", "l": ["LE STRESS ET LES ÉMOTIONS FORTES", "LA MAUVAISE…", "L’ÉTROITESSE D’ESPRIT…"], "qc": false, "s": 3, "i": 12}, "dist": {"h": "Bruit et distraction", "k": "Obstacles · 2 · Distraction", "t": "Bruit et distraction Obstacles · 2 · Distraction VISUELLE AUDITIVE", "l": ["VISUEL", "AUDITIVE"], "qc": false, "s": 2, "i": 13}, "deliv": {"h": "Comment le message est envoyé", "k": "Obstacles · 3 · Transmission", "t": "Comment le message est envoyé Obstacles · 3 · Transmission LANGAGE MESSAGES CONTRADICTOIRES SURCHARGE", "l": ["LANGAGE", "MESSAGES CONTRADICTOIRES", "SURCHARGE"], "qc": false, "s": 3, "i": 14}, "puz": {"h": "Dos à dos", "k": "Partie 5 · Activité", "t": "Dos à dos Partie 5 · Activité TOUR 1 : SEUL A PARLE TOUR 2 TOUR 3 : LES DEUX PARLENT LIBREMENT", "l": ["TOUR 1 : SEUL A PARLE", "TOUR 2", "TOUR 3 : LES DEUX PARLENT LIBREMENT"], "qc": false, "s": 3, "i": 15}, "deb": {"h": "Qu’est-ce qui a fait obstacle?", "k": "Compte rendu", "t": "Qu’est-ce qui a fait obstacle? Compte rendu POURQUOI ÉTAIT-CE… QUELS OBSTACLES AVEZ-VOUS… QUAND VOUS A-T-IL MANQUÉ… COMMENT UNE ÉQUIPE PEUT…", "l": ["POURQUOI ÉTAIT-CE FRUSTRANT?", "QUELS OBSTACLES…", "QUAND VOUS A-T-IL…", "COMMENT UNE ÉQUIPE…"], "qc": false, "s": 0, "i": 16}, "end": {"h": "", "k": "", "t": "  CLAIREMENT INFORMEZ, ÉCOUTEZ… EXPÉRIENCE", "l": ["CLAIREMENT", "INFORMEZ, ÉCOUTEZ,…", "EXPÉRIENCE"], "qc": false, "s": 0, "i": 17}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ===== a notebook of paper planes: messages fly from sender to receiver across the pages ===== */
+const SW=40,FL=34;
+const RS=['why','vn','hl','act','poor','ting','proc','bar','intra','dist','deliv','puz'];
+const rx=id=>RS.indexOf(id)*SW;
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.2){pill(t,x,y,c,'#fff',sz*1.3)}
+const kc=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+const P5=['#d42a20','#1f6fb5','#2f8a3a','#e2a83a','#7a3fa0'];
+let CURID='title';
+const ORDERS=['title','why','vn','q1','hl','act','poor','ting','q2','proc','q3','bar','intra','dist','deliv','puz','deb','end'];
+const at=id=>CURID===id,S_=()=>W.ST;
+function notebook(){BX('#7a5530',-80,-80,RS.length*SW+160,200,0);for(let k=0;k<30;k++)L('rgba(40,20,5,.2)',.3,-80,-70+k*8,RS.length*SW+80,-66+k*8);
+ BX('rgba(0,0,0,.25)',-3,-6,RS.length*SW+6,50,0);BX('#fbf8ea',-4,-8,RS.length*SW+6,50,.4);for(let k=0;k<14;k++)L('rgba(31,111,181,.22)',.15,-4,-2+k*3,RS.length*SW+2,-2+k*3);for(let p=0;p<RS.length;p+=2){L('rgba(212,42,32,.4)',.2,p*SW+3,-8,p*SW+3,42);L('rgba(0,0,0,.12)',.4,(p+2)*SW-.5,-8,(p+2)*SW-.5,42)}
+ for(let k=0;k<RS.length*5;k++){O('#7a5530',-2+k*8,-6,.7,0);g.strokeStyle='#9aa4aa';g.lineWidth=.4;g.beginPath();g.arc(-2+k*8,-7.4,1.2,PI*1.2,PI*1.9+PI*.9);g.stroke()}}
+function plane(x,y,a=0,c='#fff',s=1){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P(c,[[3,0],[-3,-1.6],[-2,0]],.3);P('#e9e4da',[[3,0],[-3,1.4],[-2,0]],.3);g.restore()}
+function fly(x0,x1,y,p,arc=4,o={}){const x=mix(x0,x1,p),yy=y-sin(p*PI)*arc+(o.wob?sin(T*8)*1:0);plane(x,yy,(o.wob?sin(T*8)*.3:0)+(x1<x0?PI:0),o.c||'#fff');L('rgba(31,111,181,.35)',.2,x0,y,x,yy)}
+const person=(x,m,lk,k,c)=>cad(x,FL,.38,kc(m,lk,k,{c:c||'#1d3f7a'}));
+function scene(){notebook();const s=S_(),X=rx(CURID),q=(T*.25)%1;
+ if(['title','end'].includes(CURID)){for(let k=0;k<4;k++)fly(10+k*30,40+k*30,10+k*4,(q+k*.25)%1,5)}
+ if(at('why')){person(X+8,'talk',[1,0],1);person(X+32,'smile',[-1,0],3,'#2f8a3a');fly(X+11,X+29,FL-10,q,5);lab('LES IDÉES DOIVENT CIRCULER',X+20,4,'#1d3f7a');lab('FAIT TOMBER LES BARRIÈRES',X+20,8.6,'#2f8a3a',.95)}
+ if(at('vn')||at('q1')){const X2=rx('vn');person(X2+6,'talk',[1,0],1);person(X2+34,'smile',[-1,0],3,'#2f8a3a');lab('ÉMETTEUR',X2+6,FL+3,'#d42a20',.85);lab('RÉCEPTEUR',X2+34,FL+3,'#2f8a3a',.85);
+  const T3=['VERBALE','NON VERBALE','ÉCRITE'];T3.forEach((t,i)=>{if(at('q1')||s>i){fly(X2+9,X2+31,6+i*7,(q+i*.33)%1,2,{c:['#fff','#ffe36a','#cfe3f4'][i]});lab(t,X2+20,2+i*7,P5[i],.85)}})}
+ if(at('hl')){person(X+8,'talk',[1,0],1);person(X+32,s>=2?'smile':'flat',[-1,s>=2?0:.8],3,'#2f8a3a');fly(X+11,X+29,FL-10,q,4);if(s>=1){for(let k=0;k<3;k++){g.strokeStyle='rgba(31,111,181,.5)';g.lineWidth=.3;g.beginPath();g.arc(X+30,FL-12,2+k*1.4,PI*.7,PI*1.3);g.stroke()}lab('ENTENDRE : LE SON ARRIVE',X+20,4,'#1f6fb5',.9)}if(s>=2)lab('ÉCOUTER : PORTER ATTENTION',X+20,8.6,'#2f8a3a',.9)}
+ if(at('act')){person(X+8,'talk',[1,0],1);person(X+32,'smile',[-1,0],3,'#2f8a3a');fly(X+11,X+29,FL-10,q,4);const A=['RÉPÉTEZ-LE','CONCENTREZ-VOUS','DEMANDER','SOUTENIR LES SENTIMENTS'];A.forEach((t,i)=>{if(s>i)lab(t,X+20,2+i*4.4,P5[i],.85)})}
+ if(at('poor')){person(X+8,'talk',[1,0],1);person(X+32,'flat',[0,-.8],3,'#2f8a3a');fly(X+11,X+22,FL-10,(q*.6)%1,4,{wob:1});const A=['PRÉPARER UNE RÉPONSE','ESPRIT QUI VAGABONDE','INTERROMPRE','TIRER DES CONCLUSIONS HÂTIVES'];A.forEach((t,i)=>{if(s>i)lab(t,X+20,2+i*4.4,'#d42a20',.85)});if(s>=2){O('#fff',X+36,FL-16,2.4,.3);txt('🍕',X+36,FL-15.4,1,'#14161c')}}
+ if(at('ting')){const H=[['CŒUR',(x,y)=>{O('#e85a9a',x-.7,y,1,.2);O('#e85a9a',x+.7,y,1,.2);P('#e85a9a',[[x-1.6,y+.3],[x+1.6,y+.3],[x,y+2]],.2)}],['ESPRIT',(x,y)=>{O('#c0a0f0',x,y,1.8,.25)}],['OREILLES',(x,y)=>{g.strokeStyle=DARK;g.lineWidth=.3;g.beginPath();g.arc(x,y,1.6,PI*.6,PI*1.9);g.stroke()}],['YEUX',(x,y)=>{g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,2,1.1,0,0,TAU);g.fill();g.stroke();O(DARK,x,y,.5,0)}]];person(X+20,'smile',[0,0],3,'#2f8a3a');H.forEach(([t,f],i)=>{if(s>i){const x=X+6+(i%2)*28,y=8+floor(i/2)*12;f(x,y);lab(t,x,y+4.4,P5[i],.85);L('rgba(31,111,181,.3)',.2,x,y,X+20,FL-8)}})}
+ if(at('proc')||at('q3')){const X2=rx('proc');person(X2+6,'talk',[1,0],1);person(X2+34,s>=3||at('q3')?'talk':'smile',[-1,0],3,'#2f8a3a');const R=['RECEVOIR','INTERPRÉTER','RÉPONDRE'];R.forEach((t,i)=>{if(at('q3')||s>i)lab(t,X2+20,3+i*4.6,P5[i],.9)});fly(X2+9,X2+31,FL-10,q,4);if(s>=2||at('q3')){O('#fff',X2+36,FL-17,2.4,.3);txt('?',X2+36,FL-16.2,1.6,'#1d3f7a')}if(s>=3||at('q3'))fly(X2+31,X2+9,FL-14,(q+.5)%1,3,{c:'#ffe36a'})}
+ if(at('bar')){person(X+8,'talk',[1,0],1);person(X+32,'smile',[-1,0],3,'#2f8a3a');BX('#9aa4aa',X+18,8,3,FL-8,.3);for(let k=0;k<6;k++)L('#7a8288',.2,X+18,10+k*4,X+21,12+k*4);fly(X+11,X+18,FL-12,clamp(q*1.4),4);lab('RÉEL',X+14,4,'#d42a20');lab('PERÇU',X+28,4,'#7a3fa0')}
+ if(at('intra')){person(X+8,'talk',[1,0],1);person(X+32,'flat',[-1,0],3,'#2f8a3a');const I=['STRESS, ÉMOTION','MAUVAISE INTERPRÉTATION','L’ÉTROITESSE D’ESPRIT'];I.forEach((t,i)=>{if(s>i){for(let k=0;k<6;k++)L('#14161c',.15,X+30+sin(k*2.3+i)*3,FL-18-i*3+cos(k*1.7)*1.4,X+30+sin(k*2.3+i+1)*3,FL-18-i*3+cos(k*1.7+1)*1.4);lab(t,X+18,4+i*4.4,P5[i],.85)}});fly(X+11,X+26,FL-10,q,4)}
+ if(at('dist')){person(X+8,'talk',[1,0],1);person(X+32,'flat',[0,0],3,'#2f8a3a');if(s>=1){for(let k=0;k<4;k++)star(X+18+k*3,12+sin(T*3+k)*2,.7);lab('VISUEL',X+20,4,'#e2a83a')}if(s>=2){for(let k=0;k<4;k++){const q2=(T+k/4)%1;al(1-q2,()=>txt('♪',X+22+q2*4,24-q2*8,1.2,'#7a3fa0'))}lab('AUDITIVE',X+20,8.6,'#7a3fa0')}fly(X+11,X+29,FL-10,q,4,{wob:s>=1})}
+ if(at('deliv')){person(X+8,'talk',[1,0],1);person(X+32,'flat',[-1,0],3,'#2f8a3a');if(s>=1)lab('LANGAGE',X+20,4,'#d42a20');if(s>=2)lab('MESSAGES CONTRADICTOIRES',X+20,8.4,'#1f6fb5');if(s>=3){for(let k=0;k<6;k++)plane(X+20+sin(T*2+k)*6,18+cos(T*2+k*1.3)*4,k,'#fff',.8);lab('SURCHARGE',X+20,12.8,'#e2a83a')}else fly(X+11,X+29,FL-10,q,4)}
+ if(at('puz')||at('deb')){const X2=rx('puz');cad(X2+16,FL,.38,kc(s>=2||at('deb')?'talk':'talk',[-1,0],1,{c:'#1d3f7a'}));cad(X2+24,FL,.38,kc(s>=3||at('deb')?'talk':'flat',[1,0],3,{c:'#2f8a3a'}));for(let k=0;k<4;k++)BX(['#ffcf24','#cfe3f4','#c8f0c0','#ffc8d0'][k],X2+28+(k%2)*3,FL-12+floor(k/2)*3,2.6,2.6,.2);BX('#fff',X2+4,FL-14,6,8,.25);
+  const R=['TOUR 1 : SEUL A PARLE','TOUR 2','TOUR 3 : LES DEUX PARLENT'];if(at('puz')&&s>0)lab(R[min(s,3)-1],X2+20,4,P5[min(s,3)-1]);if(at('deb'))lab('QU’EST-CE QUI A FAIT OBSTACLE?',X2+20,4,'#1d3f7a')}}
+const VIEWS={x:()=>{notebook();return null}};const ROUTE=[];const ORDER=['x'];
+const S={};const FIT={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};if(RS.includes(id))FIT[id]=fitR([rx(id),-2,rx(id)+SW,FL+5])});
+Object.assign(FIT,{title:fitR([-6,-10,124,44]),q1:FIT.vn,q2:fitR([rx('hl'),-4,rx('ting')+SW,FL+5]),q3:FIT.proc,deb:FIT.puz,end:fitR([-6,-10,RS.length*SW+4,44])});
+const MOOD={};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#ece4d3','#ece4d3','#ddd2bd'],hill:['#ddd2bd','#ddd2bd'],ground:['#c9945e','#a8743f'],deco:'#ece4d3'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
