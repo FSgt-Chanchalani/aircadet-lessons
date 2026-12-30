@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M336.01 Décrire les propriétés de l'atmosphère</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M336.01, décrire les propriétés de l’atmosphère. La classe de l’escadron : la composition de l’air, les quatre couches de l’atmosphère dessinées au tableau blanc, l’atmosphère type de l’OACI et trois propriétés de l’air.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly senior cadet launching a weather balloon with the class.
+   IDEA: a weather balloon ride up through the atmosphere: the camera rises with the balloon from the launch field through cloud, the jet stream, the ozone glow, meteors and the aurora, then the balloon bursts and parachutes home.
+   PICTURE: one tall inked column of sky darkening to space, cumulus and cirrus, a swelling balloon and its box, a jar of air molecules, parcels of air, a thermometer and barometer.
+   COLOUR and TYPE: sky blue deepening to night, ozone orange, aurora green. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the column right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M336.01 · 30 min</p><h1 class="lt">Décrire les propriétés de l'atmosphère</h1><p class="big">À travers l’<b>atmosphère</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Décrire les propriétés de l’atmosphère.</p><p>À la fin de cette leçon, vous aurez décrit les propriétés de l’atmosphère.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>D’où vient la météo</h2><p class="big">Connaître l’air, comprendre la <b>météo</b></p></div><aside class="say" hidden><p>Décrire les propriétés de l’atmosphère vous aide à comprendre comment les conditions météorologiques se forment.</p></aside></section>
+<section class="slide" data-id="mix" data-steps="3"><div class="col"><p class="k">Composition · 5 min</p><h2>La composition de l’air</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Azote</strong> : 78 %</li>
+<li class="big" data-s="2"><strong>Oxygène</strong> : 21 %</li>
+<li class="big" data-s="3"><strong>Autres gaz</strong> : Environ 1 %</li></ul></div><aside class="say" hidden><p>L’atmosphère est un mélange de gaz invisibles, avec de petites particules de poussière et de débris dans les couches inférieures. Jusqu’à 250 000 pieds au-dessus du niveau de la mer, elle est surtout formée d’azote, d’oxygène, d’argon, de dioxyde de carbone, d’hydrogène, de vapeur d’eau et de plusieurs autres gaz. L’azote est le plus abondant, à 78 pour cent.</p><p>L’oxygène vient au deuxième rang, à 21 pour cent.</p><p>Le reste des gaz forme environ 1 pour cent.</p></aside></section>
+<section class="slide" data-id="water"><div class="col"><p class="k">Composition</p><h2>Vapeur d’eau</h2><p class="big">Le gaz le plus important pour la <b>météo</b></p></div><aside class="say" hidden><p>La vapeur d’eau se trouve seulement dans les couches inférieures de l’atmosphère, et sa quantité n’est jamais constante. Du point de vue de la météo, c’est le gaz le plus important : elle peut passer de l’état gazeux à des gouttelettes d’eau ou à des cristaux de glace, et elle est responsable de la formation des nuages.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Azote?</span><div class="ans" data-s="1"><span><b>78</b> pour cent</span></div></li>
+<li><span class="q">Oxygène?</span><div class="ans" data-s="2"><span><b>21</b> pour cent</span></div></li>
+<li><span class="q">Le plus important pour la météo?</span><div class="ans" data-s="3"><span>La <b>vapeur d’eau</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelle part de l’atmosphère est formée d’azote? 78 pour cent.</p><p>Q2. Quelle part est formée d’oxygène? 21 pour cent.</p><p>Q3. Du point de vue de la météo, quel gaz est le plus important? La vapeur d’eau.</p></aside></section>
+<section class="slide" data-id="layers" data-steps="5"><div class="col"><p class="k">Couches · 10 min</p><h2>Quatre couches</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1"><b>Troposphère</b></li>
+<li class="big" data-s="2"><b>Stratosphère</b></li>
+<li class="big" data-s="3"><b>Mésosphère</b></li>
+<li class="big" data-s="4"><b>Thermosphère</b></li></ul></div><aside class="say" hidden><p>Montrez la figure 13-1-1. L’atmosphère est divisée en quatre couches distinctes. Faites une démonstration avec une balle de tennis (ou un petit globe) et des bols de plastique transparent : placez la balle sur une table et posez un bol par-dessus à mesure que vous présentez chaque couche. La troposphère,</p><p>la stratosphère,</p><p>la mésosphère,</p><p>et la thermosphère.</p><p>L’exosphère n’est pas vraiment une couche de l’atmosphère : ce sont les premiers vestiges de l’espace.</p></aside></section>
+<section class="slide" data-id="tropo" data-steps="3"><div class="col"><p class="k">Couches</p><h2>Troposphère</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">La plus grande partie de la <b>météo</b> se passe ici</li>
+<li class="big" data-s="2">Plus froid en montant, jusqu’à <b>-56 °C</b></li>
+<li class="big" data-s="3">Le <b>courant-jet</b> est près du sommet</li></ul></div><aside class="say" hidden><p>La troposphère est la couche la plus basse, du sol jusqu’à des hauteurs variables. La pression, la densité et la température diminuent toutes avec l’altitude; la température descend jusqu’à -56 degrés Celsius.</p><p>La plus grande partie de la météo se produit ici à cause de la vapeur d’eau et des forts courants verticaux causés par le rayonnement terrestre. Ce rayonnement fait que la troposphère s’étend à des hauteurs variables : il y a plus de rayonnement à l’équateur qu’aux pôles.</p><p>Le courant-jet se trouve dans la haute troposphère. Le sommet de la troposphère est la tropopause, la limite avec la stratosphère.</p></aside></section>
+<section class="slide" data-id="strato" data-steps="2"><div class="col"><p class="k">Couches</p><h2>Stratosphère</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">La couche d’<b>ozone</b></li>
+<li class="big" data-s="2">Plus chaud en montant, jusqu’à <b>0 °C</b></li></ul></div><aside class="say" hidden><p>La stratosphère s’étend sur 50 000 pieds au-dessus de la tropopause. La pression continue de diminuer. La plus grande partie de la couche d’ozone se trouve ici; elle empêche le rayonnement solaire le plus nocif d’atteindre la surface de la Terre;</p><p>cette absorption explique pourquoi la température monte graduellement jusqu’à 0 degré Celsius. Le sommet de la stratosphère est la stratopause, la limite avec la mésosphère.</p></aside></section>
+<section class="slide" data-id="meso" data-steps="2"><div class="col"><p class="k">Couches</p><h2>Mésosphère</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Les <b>météores</b> brûlent</li>
+<li class="big" data-s="2">Jusqu’à <b>-100 °C</b></li></ul></div><aside class="say" hidden><p>Dans la mésosphère, la température diminue de nouveau. Les météorites brûlent habituellement dans cette couche.</p><p>La température atteint un minimum de -100 degrés Celsius à environ 275 000 pieds. Le sommet de la mésosphère est la mésopause, la limite avec la thermosphère.</p></aside></section>
+<section class="slide" data-id="thermo"><div class="col"><p class="k">Couches</p><h2>Thermosphère</h2><p class="big">La première couche que frappe le <b>soleil</b></p></div><aside class="say" hidden><p>La thermosphère est la plus haute des quatre couches; son nom vient de ses températures intenses. C’est la première couche touchée par le rayonnement solaire, et les rares molécules d’oxygène qui s’y trouvent en absorbent beaucoup. La température varie selon l’activité solaire.</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Quatre couches?</span><div class="ans" data-s="1"><span>Tropo, strato, méso, <b>thermo</b></span></div></li>
+<li><span class="q">La plus grande partie de la météo?</span><div class="ans" data-s="2"><span>La <b>troposphère</b></span></div></li>
+<li><span class="q">Couche d’ozone?</span><div class="ans" data-s="3"><span>La <b>stratosphère</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Nommez les quatre couches de l’atmosphère. La troposphère, la stratosphère, la mésosphère et la thermosphère.</p><p>Q2. Dans quelle couche se produit la plus grande partie de la météo? La troposphère.</p><p>Q3. Dans quelle couche se trouve la couche d’ozone? La stratosphère.</p></aside></section>
+<section class="slide" data-id="isa" data-steps="4"><div class="col"><p class="k">Atmosphère type · 5 min</p><h2>Atmosphère type de l’OACI</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Air parfaitement <b>sec</b></li>
+<li class="big" data-s="2"><b>29,92</b> po Hg au niveau de la mer</li>
+<li class="big" data-s="3"><b>15 °C</b> au niveau de la mer</li>
+<li class="big" data-s="4"><b>-1,98 °C</b> par 1 000 pi</li></ul></div><aside class="say" hidden><p>La façon dont la température, la pression et la densité diminuent avec l’altitude n’est pas constante; elle varie selon les conditions locales, alors l’aviation a besoin d’une norme internationale. Différentes régions ont différentes normes. La norme de l’OACI pour l’Amérique du Nord est fondée sur les moyennes d’été et d’hiver à 40 degrés de latitude nord, et suppose : que l’air est un gaz parfaitement sec;</p><p>une pression moyenne au niveau de la mer de 29,92 pouces de mercure;</p><p>une température moyenne au niveau de la mer de 15 degrés Celsius;</p><p>et une baisse de température de 1,98 degré Celsius par 1 000 pieds.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Pourquoi une norme?</span><div class="ans" data-s="1"><span>L’air réel <b>varie</b></span></div></li>
+<li><span class="q">Fondée sur?</span><div class="ans" data-s="2"><span>Les moyennes à <b>40° nord</b></span></div></li>
+<li><span class="q">Quatre hypothèses?</span><div class="ans" data-s="3"><span>Sec, 29,92, 15 °C, <b>1,98 °C</b>/1 000 pi</span></div></li></ol></div><aside class="say" hidden><p>Q1. Pourquoi y a-t-il une atmosphère type internationale? La baisse de température, de pression et de densité avec l’altitude n’est pas constante, mais varie selon les conditions locales.</p><p>Q2. Sur quoi est fondée l’atmosphère type de l’OACI pour l’Amérique du Nord? Sur les moyennes d’été et d’hiver à 40 degrés de latitude nord.</p><p>Q3. Quelles sont ses quatre hypothèses? Un air parfaitement sec; une pression moyenne au niveau de la mer de 29,92 pouces de mercure; une température moyenne au niveau de la mer de 15 degrés Celsius; une température qui baisse de 1,98 degré Celsius par 1 000 pieds.</p></aside></section>
+<section class="slide" data-id="props" data-steps="3"><div class="col"><p class="k">Propriétés · 5 min</p><h2>Trois propriétés</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Mobilité</strong> : L’air se déplace</li>
+<li class="big" data-s="2"><strong>Expansion</strong> : Monte, prend de l’expansion, refroidit</li>
+<li class="big" data-s="3"><strong>Compression</strong> : Descend, se contracte, se réchauffe</li></ul></div><aside class="say" hidden><p>Les propriétés de l’atmosphère rendent la météo possible. Mobilité : l’air peut se déplacer d’un endroit à l’autre; c’est pourquoi une masse d’air qui se forme au-dessus de l’Arctique peut toucher des endroits plus au sud.</p><p>Capacité d’expansion, la plus importante : l’air qui monte rencontre une pression plus basse, alors il prend de l’expansion et refroidit. Le refroidissement peut suffire pour causer la condensation, les nuages et les précipitations.</p><p>Capacité de compression, l’inverse : l’air refroidi et plus dense descend, son volume diminue et sa température augmente.</p></aside></section>
+<section class="slide" data-id="factors"><div class="col"><p class="k">Propriétés</p><h2>Ce qui les influence</h2><p class="big">Température, densité, <b>pression</b></p></div><aside class="say" hidden><p>Trois facteurs influencent ces propriétés : la température, la densité et la pression. La température change la densité de l’air, ce qui fait bouger l’air verticalement, en expansion et en compression. Ce mouvement vertical crée des différences de pression, alors l’air se déplace horizontalement à la surface pour combler les écarts : la mobilité.</p></aside></section>
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Trois propriétés?</span><div class="ans" data-s="1"><span>Mobilité, expansion, <b>compression</b></span></div></li>
+<li><span class="q">La plus importante?</span><div class="ans" data-s="2"><span>La capacité d’<b>expansion</b></span></div></li>
+<li><span class="q">Trois facteurs?</span><div class="ans" data-s="3"><span>Température, densité, <b>pression</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelles sont les trois propriétés de l’atmosphère? La mobilité, la capacité d’expansion et la capacité de compression.</p><p>Q2. Laquelle est la plus importante? La capacité d’expansion.</p><p>Q3. Quels trois facteurs les influencent? La température, la densité et la pression.</p><p>Fin de la leçon : nommez les quatre couches; pourquoi y a-t-il une atmosphère type internationale; quelle propriété est la plus importante?</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="stars" data-pal="#04050d,#7cc4f2,#ff8a3d" data-qs="banner"><ul class="fin-sum"><li>L’air : <b>78 %</b> d’azote, <b>21 %</b> d’oxygène; la vapeur d’eau fait la météo.</li><li>Troposphère, stratosphère, mésosphère, <b>thermosphère</b>.</li><li>La mobilité, la compression et, surtout, l’<b>expansion</b>.</li></ul><p class="fin-close">Comprendre pourquoi la météo se produit vous permet de prévoir les conditions de vol, de la planification d’un vol jusqu’à décider de prendre un parapluie.</p><p class="fin-note">L’atmosphère fait partie de l’évaluation combinée des sujets d’aviation.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M336.01: a weather balloon ride ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- the world: one long cross-section of sky over the land: airfield, fields, a mountain range, a lake, a town ---- */
+const exp=Math.exp,DARK='#2a2f36',GRASS='#8fbf6a',GRASS2='#6fa257',ROCK='#8a8f86',SNOW='#f4f6f8',WATER='#4a9ad0',CLOUD='#ffffff',CSHADE='#c9d3de',WARM='#ff8a3a',COOL='#3a8ad8',HAZE='rgba(230,225,210,.55)';
+const AY=a=>38-a*1.2;/* altitude in thousands of feet to scene y */
+function ground(x){/* terrain height (y of the surface) along the section */let y=40;const m=(c,w,h)=>{const d=(x-c)/w;return d*d<1?h*(1-d*d)*(1-d*d):0};y-=m(102,22,30)+m(88,10,10)+m(116,9,12);return y}
+function sky(mood,o={}){const dusk=mood==='dusk';
+ BX(lg(0,-130,0,40,dusk?'#2a2a52':'#3f8fd6',dusk?'#f6a35e':'#cfeafa'),-120,-130,460,172,0);
+ /* the sun */if(!dusk){al(.25,()=>O('#fff6c8',o.sun||-8,-30,9,0));O('#fff3b0',o.sun||-8,-30,4,0)}
+ /* far hills and distant clouds on the horizon */g.beginPath();g.moveTo(-120,40);for(let x=-120;x<=340;x+=3)g.lineTo(x,33.5-2.2*sin(x*.07)-1.6*sin(x*.023+1));g.lineTo(340,40);g.closePath();g.fillStyle=dusk?'#6a5a7a':'#a9cfc0';g.fill();
+ for(let k=0;k<16;k++){const x=-60+k*26+R(k)*10+((W.T*.3)%26);al(dusk?.35:.6,()=>{O('#fff',x,31.4,1.6,0);O('#fff',x+1.8,30.8,2,0);O('#fff',x+3.6,31.6,1.4,0);BX('#fff',x-1,31.4,6,1.2,0)})}
+ for(let k=0;k<5;k++){const bx=((W.T*2.2+k*9+R(k)*30)%120)-20,by=-4+k*2.6+sin(W.T*2+k)*.5,f=sin(W.T*9+k)*.8;L(K,.3,bx-1.2,by-f,bx,by,bx+1.2,by-f)}
+ /* land */g.beginPath();g.moveTo(-120,48);for(let x=-120;x<=340;x+=1.5)g.lineTo(x,ground(x));g.lineTo(340,48);g.closePath();g.fillStyle=lg(0,10,0,44,dusk?'#5a6a48':'#7fae5e',dusk?'#3f4a34':GRASS2);g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();
+ /* snow on the peak and rock */P(SNOW,[[96,ground(96)],[102,ground(102)],[108,ground(108)],[104,ground(104)+3],[100,ground(100)+3.4]],.3);
+ /* the airfield */BX('#8d939a',2,39.4,40,1.2,.3);for(let k=0;k<6;k++)BX('#fff',5+k*6,39.85,3,.3,0);
+ BX('#b8bec4',-8,33,10,6.6,.4);P('#8d97a3',[[-9,33],[3,33],[-3,30]],.4);BX('#3a4048',-5.4,35,4.8,4.6,.3);
+ /* weather station: hut, mast with anemometer and windsock */BX('#f2f0ea',38,35,6,4.8,.4);P('#d42a20',[[37.4,35],[44.6,35],[41,32.6]],.35);L(DARK,.35,46,39.8,46,28);for(let k=0;k<3;k++){const a=W.T*6+k*TAU/3;L(DARK,.25,46,28,46+cos(a)*1.4,28+sin(a)*.4);O(DARK,46+cos(a)*1.4,28+sin(a)*.4,.3,0)}
+ L(DARK,.3,-14,39.8,-14,33);P('#ff7a1a',[[-14,33],[-10.4+sin(W.T*2)*.3,33.6],[-10.4+sin(W.T*2)*.3,34.4],[-14,34.8]],.2);
+ /* trees and fields */for(let k=0;k<14;k++){const x=48+k*2.6+R(k)*1.2;O(GRASS2,x,ground(x)-1.6,1.4,.3);L('#6b4a2a',.4,x,ground(x)-.4,x,ground(x))}
+ for(let k=0;k<5;k++)BX(k%2?'#c9b15a':'#a7c46a',50+k*5,39.3,4.6,.9,.2);
+ /* lake */P(lg(0,38,0,41,'#6ab4e6',WATER),[[126,40],[146,40],[144,41.4],[128,41.4]],.35);for(let k=0;k<4;k++){const x=129+((W.T*1.4+k*4)%14);L('rgba(255,255,255,.7)',.25,x,40.5,x+1.6,40.5)}
+ /* town */for(let k=0;k<9;k++){const x=192+k*3,hh=3+R(k+4)*6;BX(['#d8d2c4','#c4ccd4','#e0c9a6'][k%3],x,40-hh,2.6,hh,.3);for(let r=0;r<floor(hh/1.6);r++)BX('#7fb6dd',x+.6,40-hh+.8+r*1.6,1.4,.7,0)}
+ if(o.scale!==undefined)altScale(o.scale,o.hiBand)}
+function altScale(x,hi){/* an altitude ruler with the height family bands */const B=[[0,6.5,'BAS'],[6.5,23,'MILIEU'],[16.5,45,'HAUT']];
+ L(DARK,.4,x,AY(0),x,AY(45));[0,6.5,16.5,23,45].forEach(a=>{L(DARK,.3,x-.8,AY(a),x+.8,AY(a));txt(a===0?'0 pi':(a*1000).toLocaleString('en-CA').replace(/,/g,' ')+' pi',x-1.4,AY(a),1.25,DARK,'right',700)});
+ if(hi)B.forEach(([a0,a1,n],i)=>{if(hi.includes(n)){al(.22,()=>BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1,AY(a1),3+i*1.2,AY(a0)-AY(a1),0));BX(['#2fa24f','#1f6fb5','#9a4ad8'][i],x+1+i*1.2,AY(a1),1,AY(a0)-AY(a1),0)}})}
+/* ---- clouds ---- */
+function blob(C,base,shade=CSHADE){/* a cloud as one inked shape: outline pass, then fill pass, flat base, shaded underside */
+ g.save();if(base!==undefined){g.beginPath();g.rect(-500,-500,1200,base+500);g.clip()}
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=K;g.lineWidth=.9;g.stroke()});
+ C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=CLOUD;g.fill()});
+ if(base!==undefined)C.forEach(([x,y,r],i)=>{if(y<base-r*1.1&&i%2===0){g.beginPath();g.arc(x,y,r*.8,PI*.55,PI*.95);g.strokeStyle='rgba(120,140,165,.55)';g.lineWidth=.45;g.stroke()}});
+ if(base!==undefined){const hh=max(...C.map(c=>base-(c[1]-c[2])));g.beginPath();g.rect(-500,base-hh*.22,1200,hh);g.clip();C.forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r-.45,0,TAU);g.fillStyle=shade;g.fill()})}
+ g.restore();if(base!==undefined){const xs=C.filter(c=>c[1]+c[2]>base).map(c=>[c[0]-sqrt(max(0,c[2]*c[2]-(base-c[1])**2)),c[0]+sqrt(max(0,c[2]*c[2]-(base-c[1])**2))]);if(xs.length)L(K,.9,min(...xs.map(v=>v[0])),base,max(...xs.map(v=>v[1])),base)}}
+const sqrt=Math.sqrt;
+function puff(x,y,r){blob([[x,y,r]])}
+function cu(x,base,w,h,ph=0){/* cumulus: flat base, a cauliflower heap of distinct bulges that boil slowly */const C=[],n=max(2,Math.round(h/(w*.36)));
+ for(let j=0;j<n;j++){const f=j/(n-1||1),y=base-(j+.5)*h/(n+.4),rw=w*(1-f*.55),m=max(1,Math.round(rw/(w*.36))+(j===0?1:0)),r=min(rw/(m+.2)*.62,h/n*.85)+w*.03;
+  for(let i=0;i<m;i++){const fx=m>1?x-rw/2+r+i*(rw-2*r)/(m-1):x,bt=sin(W.T*.8+i*1.7+j*2.3+ph)*.35,jx=(R(i*7+j*13+ph*3)-.5)*r*.5,jy=(R(i*11+j*5+ph)-.5)*r*.5;C.push([fx+jx+bt*.3,y+jy,r*(.92+R(i+j*3)*.2)+bt*.25])}}
+ C.push([x+sin(W.T*.5+ph)*.3+(R(ph+9)-.5)*w*.1,base-h+w*.13,w*.15]);blob(C,base)}
+function cb(x,base,top,w=16){/* cumulonimbus: a tower to an anvil, rain below */const C=[];for(let k=0;k<7;k++){const yy=base-w*.26-k*(base-top-6)/7,sw=sin(k*1.7+W.T*.4)*w*.06;C.push([x-w*.17+sw,yy,w*.27],[x+w*.17+sw,yy-1,w*.26])}
+ C.push([x-w*.9,top+2.4,2.4],[x-w*.3,top+2,3.2],[x+w*.4,top+2,3.4],[x+w*1.1,top+2.6,2.6]);blob(C,base,'#9aa6b4');P(CLOUD,[[x-w*1.15,top+1],[x+w*1.3,top+1],[x+w*1.2,top+3.4],[x-w*1.05,top+3.4]],.5);
+ for(let k=0;k<9;k++){const q=(W.T*1.5+k/9)%1;L('rgba(80,110,160,.6)',.3,x-w/2+1+k*w/9,base+.6+q*5,x-w/2+.5+k*w/9,base+1.8+q*5)}}
+function stra(x0,x1,y,th=2.4,c='#dde3ea'){/* stratus: a flat grey layer with a soft lumpy top */g.beginPath();g.moveTo(x0,y+th/2);for(let x=x0;x<=x1;x+=1)g.lineTo(x,y-th/2+sin(x*.6+W.T*.6)*.25);g.lineTo(x1,y+th/2);g.closePath();ink(c,.35)}
+function ci(x,y,w){/* cirrus: thin wispy hooks */for(let k=0;k<5;k++){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.7;g.beginPath();const yy=y+k*1.3,dx=sin(W.T*.3+k)*.4;g.moveTo(x-w/2+dx,yy);g.quadraticCurveTo(x+dx,yy-1.4,x+w/2+dx,yy-2.2+k*.3);g.stroke()}}
+function cc(x,y,w){/* cirrocumulus: rows of tiny puffs */for(let r=0;r<3;r++)for(let k=0;k<w/2;k++)O('#fff',x-w/2+k*2+r*1+sin(W.T*.3)*.3,y+r*1.5,.7,.2)}
+function ac(x,y,w){/* altocumulus: rows of rounded puffs, each a small flat-based cloud */for(let r=0;r<2;r++)for(let k=0;k<w/4.4;k++){const px=x-w/2+k*4.4+r*2.2+sin(W.T*.4+k)*.2,py=y+r*3.4;blob([[px-.9,py-.5,1.2],[px+.7,py-.7,1.3],[px,py-1.5,1.1]],py+.3)}}
+function alst(x0,x1,y){stra(x0,x1,y,2,'#c4ccd6');al(.3,()=>BX('#fff',x0+2,y-.8,x1-x0-4,.4,0))}
+/* ---- air parcels, arrows, a little aircraft ---- */
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function parcel(x,y,r,warm,lab){/* a bubble of air with a thermometer */al(.75,()=>O(warm?'rgba(255,150,90,.35)':'rgba(90,150,230,.35)',x,y,r,0));g.setLineDash([.8,.6]);O(null,x,y,r,.3);g.setLineDash([]);BX('#fff',x-.4,y-2,.8,3.4,.15);O(warm?WARM:COOL,x,y+1.6,.7,.15);BX(warm?WARM:COOL,x-.2,y-(warm?1.6:0),.4,warm?3.2:1.6,0);if(lab)txt(lab,x,y-r-1.2,1.3,DARK,'center',700)}
+function plane(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#fff',[[-5,-.5],[4,-.6],[5.4,0],[4,.6],[-5,.5]],.3);P('#d42a20',[[-4.6,-.4],[-5.8,-2.4],[-4.8,-2.4],[-3.6,-.5]],.25);P('#fff',[[-1,0],[1.2,0],[.2,1.6],[-.6,1.6]],.25);RR('#7fb6dd',1.4,-1.1,2,.7,.3,.15);g.restore()}
+function station(x){/* the weather station board for checks */BX('#f5f7f9',x-10,16,20,12,.45);txt('VÉRIFICATION RAPIDE',x,22,3,K);L(DARK,.5,x-8,28,x-8,39.6);L(DARK,.5,x+8,28,x+8,39.6)}
+const DECK={"title": {"h": "Décrire les propriétés de l'atmosphère", "k": "OCOM M336.01 · 30 min", "t": "Décrire les propriétés de l’atmosphère OCOM M336.01 · 30 min À TRAVERS L’ATMOSPHÈRE", "l": ["À TRAVERS L’ATMOSPHÈRE"], "qc": false, "s": 0, "i": 0}, "why": {"h": "D’où vient la météo", "k": "Pourquoi c’est important", "t": "D’où vient la météo Pourquoi c’est important CONNAÎTRE L’AIR, COMPRENDRE…", "l": ["CONNAÎTRE L’AIR,…"], "qc": false, "s": 0, "i": 1}, "mix": {"h": "La composition de l’air", "k": "Composition · 5 min", "t": "La composition de l’air Composition · 5 min AZOTE OXYGÈNE AUTRES GAZ", "l": ["L’AZOTE", "OXYGÈNE", "AUTRES GAZ"], "qc": false, "s": 3, "i": 2}, "water": {"h": "Vapeur d’eau", "k": "Composition", "t": "Vapeur d’eau Composition LE GAZ LE PLUS IMPORTANT…", "l": ["LE GAZ LE PLUS IMPORTANT…"], "qc": false, "s": 0, "i": 3}, "chk1": {"h": "", "k": "Vérifier", "t": " Vérification 78 21 VAPEUR D’EAU", "l": ["78", "21", "VAPEUR D’EAU"], "qc": true, "s": 3, "i": 4}, "layers": {"h": "Quatre couches", "k": "Couches · 10 min", "t": "Quatre couches Couches · 10 min TROPOSPHÈRE STRATOSPHÈRE MÉSOSPHÈRE THERMOSPHÈRE", "l": ["TROPOSPHÈRE", "STRATOSPHÈRE", "MÉSOSPHÈRE", "THERMOSPHÈRE"], "qc": false, "s": 5, "i": 5}, "tropo": {"h": "Troposphère", "k": "Couches", "t": "Troposphère Couches MÉTÉO -56 °C COURANT-JET", "l": ["MÉTÉO", "-56\u00b0C", "LE COURANT-JET"], "qc": false, "s": 3, "i": 6}, "strato": {"h": "Stratosphère", "k": "Couches", "t": "Stratosphère Couches OZONE 0 °C", "l": ["OZONE", "0\u00b0C"], "qc": false, "s": 2, "i": 7}, "meso": {"h": "Mésosphère", "k": "Couches", "t": "Mésosphère Couches MÉTÉORES -100 °C", "l": ["MÉTÉORES", "-100\u00b0C"], "qc": false, "s": 2, "i": 8}, "thermo": {"h": "Thermosphère", "k": "Couches", "t": "Thermosphère Couches LA PREMIÈRE COUCHE QUE FRAPPE LE SOLEIL…", "l": ["LA PREMIÈRE COUCHE QUE…"], "qc": false, "s": 0, "i": 9}, "chk2": {"h": "", "k": "Vérifier", "t": " Vérification THERMO TROPOSPHÈRE STRATOSPHÈRE", "l": ["THERMO", "TROPOSPHÈRE", "STRATOSPHÈRE"], "qc": true, "s": 3, "i": 10}, "isa": {"h": "Atmosphère type de l’OACI", "k": "Atmosphère type · 5 min", "t": "Atmosphère type de l’OACI Atmosphère type · 5 min SEC 29,92 15 °C -1,98 °C", "l": ["SEC", "29.92", "15\u00b0C", "-1.98\u00b0C"], "qc": false, "s": 4, "i": 11}, "chk3": {"h": "", "k": "Vérifier", "t": " Vérification VARIE 40° NORD 1,98 °C", "l": ["VARIE", "40° NORD", "1.98\u00b0C"], "qc": true, "s": 3, "i": 12}, "props": {"h": "Trois propriétés", "k": "Propriétés · 5 min", "t": "Trois propriétés Propriétés · 5 min MOBILITÉ EXPANSION COMPRESSION", "l": ["LA MOBILITÉ", "EXPANSION", "COMPRESSION"], "qc": false, "s": 3, "i": 13}, "factors": {"h": "Ce qui les influence", "k": "Propriétés", "t": "Ce qui les influence Propriétés TEMPÉRATURE, DENSITÉ…", "l": ["TEMPÉRATURE, DENSITÉ,…"], "qc": false, "s": 0, "i": 14}, "chk4": {"h": "", "k": "Vérifier", "t": " Vérification COMPRESSION EXPANSION PRESSION", "l": ["COMPRESSION", "EXPANSION", "PRESSION"], "qc": true, "s": 3, "i": 15}, "end": {"h": "", "k": "", "t": "  78 % THERMOSPHÈRE EXPANSION", "l": ["78%", "THERMOSPHÈRE", "EXPANSION"], "qc": false, "s": 0, "i": 16}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[2.0,28,31];const TAGCOL=[31,12,4.2];
+/* ---- the atmosphere column: ground at y 40, troposphere to -20, stratosphere to -80, mesosphere to -140, thermosphere above ---- */
+const LY={tropo:[40,-20],strato:[-20,-80],meso:[-80,-140],thermo:[-140,-230]};
+function rnd(i){const x=sin(i*127.1)*43758.5;return x-floor(x)}
+function column(o={}){BX(lg(0,40,0,-20,'#d6eefb','#5aa8e6'),-200,-20,500,62,0);BX(lg(0,-20,0,-80,'#5aa8e6','#2a5fae'),-200,-80.2,500,60.4,0);BX(lg(0,-80,0,-140,'#2a5fae','#141f55'),-200,-140.2,500,60.4,0);BX(lg(0,-140,0,-230,'#141f55','#03040c'),-200,-260,500,120.2,0);
+ for(let i=0;i<120;i++){const y=-90-rnd(i)*160,x=-60+rnd(i+300)*160;al(min(1,(-90-y)/60)*(.5+.5*sin(T*2+i)),()=>O('#fff',x,y,.25+rnd(i+7)*.25,0))}
+ /* ozone glow */al(.35+.1*sin(T),()=>BX(lg(0,-56,0,-40,'rgba(255,170,90,0)','rgba(255,170,90,.55)'),-200,-56,500,8,0));al(.35+.1*sin(T),()=>BX(lg(0,-48,0,-40,'rgba(255,170,90,.55)','rgba(255,170,90,0)'),-200,-48,500,8,0));
+ /* aurora: waving curtains of light */for(let x=-10;x<64;x+=.7){const w=sin(x*.21+T*.7)*3+sin(x*.07-T*.4)*4,h=10+6*(.5+.5*sin(x*.13+T*.9)),y0=-158+w;g.strokeStyle=lg(0,y0,0,y0-h,'rgba(120,255,170,.55)','rgba(120,255,170,0)');g.lineWidth=.8;g.beginPath();g.moveTo(x,y0);g.lineTo(x+1,y0-h);g.stroke()}
+ /* meteors */for(let k=0;k<3;k++){const q=(T*.25+k*.37)%1,x=60-q*70+k*9,y=-128+q*28+k*3;al(1-q,()=>{L('#ffe0a0',.6,x,y,x+5,y-2);O('#fff',x,y,.5,0)})}
+ /* satellite */const sx=30+((T*3)%40);BX('#c9ced4',sx-1,-206,2,2,.2);BX('#3a6fc0',sx-5,-205.6,3.6,1.2,.15);BX('#3a6fc0',sx+1.4,-205.6,3.6,1.2,.15);
+ /* jet stream */for(let k=0;k<5;k++){const q=(T*.6+k/5)%1;al(.8,()=>arrowR(-20+q*80,-16+sin(k)*1.2,-14+q*80,-16+sin(k)*1.2,'rgba(255,255,255,.9)',.5))}
+ /* weather in the troposphere */cu(15,12,8,5,1);cu(44,-4,8,6,2);ci(30,-8,10);ci(12,-12,8);
+ /* boundaries */[-20,-80,-140].forEach(y=>{g.setLineDash([2,1.4]);L('rgba(255,255,255,.55)',.3,-200,y,300,y);g.setLineDash([])});
+ /* the ground: hills and the launch field */P(GRASS,[[-200,40],[-200,34],[-40,33],[0,35],[20,34.6],[60,33],[300,34],[300,70],[-200,70]],0);BX(GRASS2,-200,40,500,30,0)}
+function sonde(y){/* a weather balloon: it swells as the air thins */const r=2+max(0,(40-y))/45,x=33+sin(T*.6)*.6;L('#2a2f36',.2,x,y+r,x,y+r+5);BX('#f2ede2',x-.8,y+r+5,1.6,1.4,.2);g.save();g.beginPath();g.ellipse(x,y,r,r*1.12,0,0,TAU);g.fillStyle='#f8f8f8';g.fill();g.strokeStyle='#2a2f36';g.lineWidth=.3;g.stroke();g.restore();O('#fff',x-r*.35,y-r*.4,r*.2,0)}
+function lp(t,x,y,c,z,tc='#fff'){pill(t,x,y,c,tc,z)}
+function jar(st){/* a sample of air: 78 nitrogen, 21 oxygen, 1 other */O('rgba(255,255,255,.75)',28,22,10.4,.4);for(let i=0;i<100;i++){const a=rnd(i)*TAU,r=sqrt(rnd(i+50))*9.4,x=28+r*cos(a+T*.05*(1+rnd(i+9))),y=22+r*sin(a+T*.05*(1+rnd(i+9)));const c=i<78?'#3a6fc0':i<99?'#d42a20':'#ffcf24';al(st===0||(st>=1&&i<78)||(st>=2&&i<99)||st>=3?1:.15,()=>O(c,x,y,.55,0))}}
+function thermo(x,y,v,lab){BX('#fff',x-.8,y-10,1.6,10,.3);O('#d42a20',x,y+.6,1.4,.3);BX('#d42a20',x-.4,y-1-v*.3,.8,1+v*.3,0);if(lab)lp(lab,x,y+4,'#d42a20',1.5)}
+function baro(x,y,lab){O('#fff',x,y,4.4,.4);for(let i=0;i<=10;i++){const a=PI*.8+i*PI*1.4/10;L('#2a2f36',.25,x+3.8*cos(a),y+3.8*sin(a),x+3.2*cos(a),y+3.2*sin(a))}L('#d42a20',.4,x,y,x+3*cos(-PI/2),y+3*sin(-PI/2));O('#2a2f36',x,y,.4,0);if(lab)lp(lab,x,y+6.4,'#1f6fb5',1.5)}
+function launch(){for(const [x,i] of[[14,0],[22,1]])cad(x,40.4,.5,{mouth:'grin',look:[.6,-.8],skin:CSK[i+2],hair:CHR[i+1],long:i===1,ph:i})}
+const VIEWS={x:()=>{column();return null}};const ROUTE=[];const ORDER=['x'];
+const FIT={title:[2.0,28,31],why:[2.0,28,24],mix:[2.0,28,24],water:[2.0,28,24],chk1:[2.0,28,24],layers:[.34,28,-84],tropo:[1.0,28,-2],strato:[1.2,28,-52],meso:[1.2,28,-112],thermo:[1.2,28,-176],chk2:[.34,28,-84],isa:[2.0,28,31],chk3:[2.0,28,31],props:[1.6,28,20],factors:[1.6,28,20],chk4:[1.6,28,20],end:[1.0,28,-60]};
+const S={
+ title:{d(){column();sonde(26);launch()}},
+ why:{d(){column();sonde(16)}},
+ mix:{d(){column();jar(W.ST);const st=W.ST;if(st>=1)lp('AZOTE 78 %',28,35.2,'#3a6fc0',1.6);if(st>=2)lp('OXYGÈNE 21 %',41,30,'#d42a20',1.6);if(st>=3)lp('AUTRES 1 %',40,14,'#b8860b',1.6)}},
+ water:{d(){column();for(let k=0;k<14;k++){const q=(T*.2+k/14)%1;al(1-q*.5,()=>O('#7fc4f0',16+k*2+sin(k)*1,38-q*18,.5,0))}lp('VAPEUR D’EAU',28,36,'#1f6fb5',1.6)}},
+ chk1:{d(){column();jar(3)}},
+ layers:{d(){const st=W.ST;column();sonde(-60);const N=[['TROPOSPHÈRE',10],['STRATOSPHÈRE',-50],['MÉSOSPHÈRE',-110],['THERMOSPHÈRE',-180]];N.forEach(([n,y],i)=>{if(st>i)lp(n,40,y,'#14161c',8)})}},
+ tropo:{d(){const st=W.ST;column();sonde(2);if(st>=1)lp('LA PLUS GRANDE PARTIE DE LA MÉTÉO',22,26,'#1f6fb5',3);if(st>=2)lp('JUSQU’À −56 °C',44,-14,'#14161c',3);if(st>=3)lp('LE COURANT-JET',30,-22,'#d42a20',3)}},
+ strato:{d(){const st=W.ST;column();sonde(-36);lp('LA COUCHE D’OZONE',22,-48,'#c46a1a',2.6);if(st>=2)lp('PLUS CHAUD, JUSQU’À 0 °C',38,-66,'#14161c',2.6)}},
+ meso:{d(){const st=W.ST;column();lp('LES MÉTÉORES BRÛLENT',26,-122,'#b8860b',2.6);if(st>=2)lp('JUSQU’À −100 °C',36,-96,'#14161c',2.6)}},
+ thermo:{d(){column();lp('LE SOLEIL LA FRAPPE EN PREMIER',26,-160,'#2f8a3a',2.6);O('#fff3b0',46,-196,3,0)}},
+ chk2:{d(){column();sonde(-60)}},
+ isa:{d(){const st=W.ST;column();if(st>=2)baro(36,24,'29,92 po Hg');if(st>=3)thermo(20,28,15,'15°C');if(st>=4){for(let i=0;i<4;i++)lp((15-i*2).toFixed(0)+'°C',44,36-i*6,'#14161c',1.3)}if(st>=1)lp('PARFAITEMENT SEC',28,12.4,'#b8860b',1.6)}},
+ chk3:{d(){column();baro(36,24);thermo(20,28,15)}},
+ props:{d(){const st=W.ST;column();if(st<=1){const q=(T*.15)%1;parcel(mix(14,42,q),24,3,1)}else if(st==2){const q=(T*.2)%1;parcel(26,36-q*24,2+q*2.6,q<.5);lp('MONTE, PREND DE L’EXPANSION, REFROIDIT',28,40,'#1f6fb5',1.6)}else{const q=(T*.2)%1;parcel(26,12+q*24,4.6-q*2.6,q>.5);lp('DESCEND, SE CONTRACTE, SE RÉCHAUFFE',28,40,'#d42a20',1.6)}}},
+ factors:{d(){column();thermo(18,30,10,'TEMPÉRATURE');for(let i=0;i<24;i++)O('#3a6fc0',25+rnd(i)*6,22+rnd(i+40)*8,.4,0);lp('DENSITÉ',28,34,'#3a6fc0',1.5);baro(38,26,'PRESSION')}},
+ chk4:{d(){column();const q=(T*.2)%1;parcel(26,36-q*24,2+q*2.6,q<.5)}},
+ end:{d(){column();const q=(W.E*.08)%1;if(q<.5)sonde(-20-q*80);else{for(let k=0;k<6;k++){const a=k*TAU/6;O('#f8f8f8',33+cos(a)*(q-.5)*20,-60+sin(a)*(q-.5)*20,.6,0)}const py=-60+(q-.5)*60;P('#d42a20',[[30,py-3],[36,py-3],[33,py-5]],.3);L('#2a2f36',.2,30,py-3,33,py);L('#2a2f36',.2,36,py-3,33,py);BX('#f2ede2',32.2,py,1.6,1.4,.2)}}}
+};
+const MOOD={end:'day'};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#6fb8ea','#d6eefb','#6fb8ea'],hill:['#a9c98e','#a9c98e'],ground:['#8cc46a','#74ad55'],deco:'#d6eefb'},evening:{sky:['#f2b880','#f7dcae','#f2b880'],hill:['#c9a77a','#c9a77a'],ground:['#8cc46a','#74ad55'],deco:'#f7dcae'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
