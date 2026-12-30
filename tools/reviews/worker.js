@@ -2,7 +2,7 @@
 // and the secret ADMIN_KEY. New reviews wait as "pending" until approved on /admin.
 //   GET  /reviews              approved reviews and the average
 //   POST /reviews              {stars, comment, name, squadron, lang, website(honeypot)} -> pending
-//   GET  /admin                the approval page (key in the URL after #)
+//   GET  /admin                the approval page (asks for the password)
 //   GET  /admin/list           all reviews            (header X-Key)
 //   POST /admin/set            {id, status: approved|hidden|delete}  (header X-Key)
 const ORIGINS = ['https://fsgt-chanchalani.github.io'];
@@ -15,6 +15,17 @@ const json = (req, data, status = 200) => new Response(JSON.stringify(data), { s
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\s+\n/g, '\n').trim().slice(0, n);
 async function hash(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
 const okKey = (req, env) => { const k = req.headers.get('X-Key') || ''; return env.ADMIN_KEY && k.length === env.ADMIN_KEY.length && k === env.ADMIN_KEY; };
+// Password check with a lockout: 10 wrong passwords from one address in an hour blocks it for that hour.
+async function admin(req, env) {
+  const ip = await hash('fail' + (req.headers.get('CF-Connecting-IP') || ''));
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fails (ip TEXT, t TEXT)").run();
+  const f = await env.DB.prepare("SELECT COUNT(*) AS n FROM fails WHERE ip=? AND t > datetime('now','-1 hour')").bind(ip).first();
+  if (f && f.n >= 10) return 'locked';
+  if (okKey(req, env)) return 'ok';
+  await env.DB.prepare("INSERT INTO fails (ip, t) VALUES (?, datetime('now'))").bind(ip).run();
+  await env.DB.prepare("DELETE FROM fails WHERE t < datetime('now','-1 day')").run();
+  return 'bad';
+}
 
 export default {
   async fetch(req, env) {
@@ -41,12 +52,12 @@ export default {
     }
     if (p === '/admin' && req.method === 'GET') return new Response(ADMIN, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });
     if (p === '/admin/list' && req.method === 'GET') {
-      if (!okKey(req, env)) return json(req, { error: 'key' }, 401);
+      const a = await admin(req, env); if (a !== 'ok') return json(req, { error: a }, a === 'locked' ? 429 : 401);
       const r = await env.DB.prepare("SELECT id, stars, comment, name, squadron, lang, status, created FROM reviews ORDER BY (status='pending') DESC, created DESC LIMIT 500").all();
       return json(req, { reviews: r.results || [] });
     }
     if (p === '/admin/set' && req.method === 'POST') {
-      if (!okKey(req, env)) return json(req, { error: 'key' }, 401);
+      const a = await admin(req, env); if (a !== 'ok') return json(req, { error: a }, a === 'locked' ? 429 : 401);
       const b = await req.json().catch(() => ({})), id = Number(b.id);
       if (!id) return json(req, { error: 'id' }, 400);
       if (b.status === 'delete') await env.DB.prepare('DELETE FROM reviews WHERE id=?').bind(id).run();
@@ -64,11 +75,17 @@ const ADMIN = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta 
 .m{color:#5b6475;font-size:14px}.b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}button{font:inherit;padding:8px 14px;border:2px solid #1d2433;border-radius:4px;background:#fff;cursor:pointer}
 button.ok{background:#1f7a4d;color:#fff;border-color:#1f7a4d}button.no{background:#d1462f;color:#fff;border-color:#d1462f}.tag{font-size:12px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:#eee}
 .pending .tag{background:#d1462f;color:#fff}.approved .tag{background:#1f7a4d;color:#fff}p.c{white-space:pre-wrap;margin:8px 0}</style></head>
-<body><main><h1>Site reviews</h1><p class="m" id="sum">Loading…</p><div id="list"></div></main>
+<body><main><h1>Site reviews</h1>
+<form id="lg"><label for="pw">Password</label><br><input type="password" id="pw" autocomplete="current-password" style="font:inherit;padding:8px 10px;border:2px solid #1d2433;border-radius:4px;margin:6px 8px 0 0"><button class="ok">Open</button><p class="m" id="lm"></p></form>
+<p class="m" id="sum" hidden></p><div id="list"></div></main>
 <script>
-const K=location.hash.slice(1);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function load(){if(!K){sum.textContent='This link is missing its key.';return}
- const r=await fetch('/admin/list',{headers:{'X-Key':K}});if(!r.ok){sum.textContent='Wrong key.';return}
+history.replaceState(null,'',location.pathname);
+let K=sessionStorage.getItem('acl-k')||'';const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+lg.onsubmit=e=>{e.preventDefault();K=pw.value;load()};
+async function load(){if(!K)return;
+ const r=await fetch('/admin/list',{headers:{'X-Key':K}});
+ if(!r.ok){K='';sessionStorage.removeItem('acl-k');lg.hidden=false;lm.textContent=r.status===429?'Too many wrong passwords. Try again in an hour.':'Wrong password.';return}
+ sessionStorage.setItem('acl-k',K);lg.hidden=true;sum.hidden=false;
  const d=await r.json(),p=d.reviews.filter(x=>x.status==='pending').length;
  sum.textContent=p+' waiting for approval · '+d.reviews.filter(x=>x.status==='approved').length+' showing on the site';
  list.innerHTML=d.reviews.map(x=>'<div class="r '+x.status+'"><span class="tag">'+(x.status==='pending'?'Waiting':x.status==='approved'?'Showing':'Hidden')+'</span> <span class="st">'+'★'.repeat(x.stars)+'☆'.repeat(5-x.stars)+'</span><p class="c">'+esc(x.comment)+'</p><div class="m">'+esc(x.name)+' · '+esc(x.squadron)+' · '+x.created.slice(0,16)+' UTC'+(x.lang==='fr'?' · FR':'')+'</div><div class="b">'
