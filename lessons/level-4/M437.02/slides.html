@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-fr="1">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EO M437.02 Describe the Magnetic Compass</title>
+<meta name="claude:search" content="Animated presentation for Air Cadets lesson EO M437.02, describe the magnetic compass. A bush flight north across Canada: a ski-plane on the compass rose at a northern airfield, the cockpit compass cut open, the Earth as a giant magnet, true and magnetic north in the High Arctic, isogonic lines on the chart, deviation and swinging the compass, magnetic dip, northerly turning error and acceleration errors.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flight instructor talking to senior cadets before a bush flight north.
+   IDEA: a bush flight north across Canada: one stop of the journey per idea, from the compass rose painted on a northern airfield apron, the cockpit compass and its cut-open bowl, to the Earth seen as a giant magnet, true and magnetic north in the High Arctic, isogonic lines on the chart, deviation and the compass swing, dip, turning and speed errors, and a ski landing under the aurora.
+   PICTURE: inked panels: an airfield with spruce trees and a red bush plane, the cockpit compass with its card and lubber line, a brass bowl cut open, the Earth with its lines of force, a polar chart, a kneeboard, a correction card, the plane turning over the tundra.
+   COLOUR and TYPE: sky blue, spruce green, brass, bush-plane red, magenta chart lines and night navy with aurora green. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the journey right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">EO M437.02 · 30 min</p><h1>Describe the Magnetic Compass</h1><p class="big">A <b>vital instrument</b> for navigation.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Describe the Magnetic Compass.</p><p>By the end of this lesson you will be expected to describe the magnetic compass.</p></aside></section>
+
+<section class="slide" data-id="why"><div class="col"><p class="k">Why it matters</p><h2>The compass guides the flight</h2><p class="big">A <b>vital instrument</b> for navigation</p><p class="big">The <b>reference</b> for the heading indicator</p></div><aside class="say" hidden><p>The compass is a vital instrument used for navigation.</p><p>The compass is often used as a reference for other instruments used in direction finding, such as the heading indicator.</p><p>You can apply this knowledge in a flight simulator and on a demonstration flight.</p></aside></section>
+
+<section class="slide" data-id="earth" data-steps="3"><div class="col"><p class="k">Part 1 · 4 min · The Earth's magnetism</p><h2>The Earth is a giant magnet</h2><ul class="ls">
+<li class="big" data-s="1">A <b>north</b> and a <b>south</b> pole</li>
+<li class="big" data-s="2">Molten iron makes <b>lines of force</b></li>
+<li class="big" data-s="3">The needle points to <b>magnetic north</b></li></ul></div><aside class="say" hidden><p>The Earth is a giant magnet that has a north and south pole.</p><p>There are lines of force generated by currents of molten iron that flow within the Earth. The lines of force flow between the poles, creating a magnetic field that surrounds the Earth.</p><p>The compass needle is affected by the lines of force, causing the magnetic needle to point to magnetic north.</p></aside></section>
+
+<section class="slide" data-id="rose" data-steps="3"><div class="col"><p class="k">Part 1 · The compass rose</p><h2>Points of a compass rose</h2><ul class="ls">
+<li class="big" data-s="1">Cardinal: <b>N, E, S, W</b></li>
+<li class="big" data-s="2">Inter-cardinal: <b>NE, SE, SW, NW</b></li>
+<li class="big" data-s="3">Degrees: N <b>0</b>, E <b>90</b>, S <b>180</b>, W <b>270</b></li></ul></div><aside class="say" hidden><p>Show the slide of Figure A-1, Points on a Compass Rose.</p><p>The main cardinal points are north, south, east, and west.</p><p>The inter-cardinal points are northeast, southeast, southwest, and northwest.</p><p>Going clockwise from north: north is 0 degrees, east is 90, south is 180 and west is 270. Northeast is 45 degrees.</p></aside></section>
+
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">Where does the magnetic needle point?</span><div class="ans" data-s="1"><span><b>Magnetic north</b></span></div></li>
+<li><span class="q">A bearing of 270 degrees is…?</span><div class="ans" data-s="2"><span><b>West</b></span></div></li>
+<li><span class="q">Flying northeast: your heading?</span><div class="ans" data-s="3"><span><b>45</b> degrees</span></div></li></ol></div><aside class="say" hidden><p>Q1. Where does the magnetic needle point? Magnetic north.</p><p>Q2. What cardinal point does a bearing of 270 degrees represent? West.</p><p>Q3. What is your heading (in degrees) if you are flying northeast? 45 degrees.</p></aside></section>
+
+<section class="slide" data-id="lubber" data-steps="3"><div class="col"><p class="k">Part 2 · 4 min · Main parts</p><h2>Read it at the lubber line</h2><ul class="ls">
+<li class="big" data-s="1"><b>Lubber line</b>: the way the airplane is heading</li>
+<li class="big" data-s="2"><b>Compass card</b>: holds the numbers</li>
+<li class="big" data-s="3">Read through a <b>window</b></li></ul></div><aside class="say" hidden><p>Show the slide of Figure A-2, Lubber Line. Point out the parts using the examples of magnetic compasses.</p><p>Lubber line. The lubber line is a painted white line that indicates the direction the airplane is heading. It is in line with or parallel to the longitudinal axis of the airplane. It is at this location that the compass card is read.</p><p>Compass card. The compass card contains the numbers. It is attached to the pivot and moves within the compass bowl. The compass card is read at the lubber line through a window.</p></aside></section>
+
+<section class="slide" data-id="bowl" data-steps="3"><div class="col"><p class="k">Part 2 · Main parts</p><h2>Inside the compass</h2><ul class="ls">
+<li class="big" data-s="1"><b>Bowl</b>: brass, non-magnetic</li>
+<li class="big" data-s="2"><b>Pivot</b>: the card rotates freely</li>
+<li class="big" data-s="3"><b>Magnetic needle</b>: always magnetic north</li></ul></div><aside class="say" hidden><p>Compass bowl. The compass bowl encompasses the entire compass assembly, including the liquid. The compass bowl is made of brass which is a non-magnetic material.</p><p>Pivot. The pivot allows the compass card to rotate freely.</p><p>Magnetic needle. The magnetic needle always points to magnetic north.</p></aside></section>
+
+<section class="slide" data-id="liquid" data-steps="4"><div class="col"><p class="k">Part 2 · Main parts</p><h2>The liquid in the bowl</h2><ul class="ls">
+<li class="big" data-s="1">Lubricates the <b>pivot</b></li>
+<li class="big" data-s="2">Lightens the <b>card and magnets</b></li>
+<li class="big" data-s="3">Limits movement in <b>turbulence</b></li>
+<li class="big" data-s="4"><b>Alcohol</b> or <b>white kerosene</b></li></ul></div><aside class="say" hidden><p>Liquid. The compass bowl is filled with liquid to lubricate the pivot, reduce the weight of the compass card and magnets, and limit movement that may be caused by turbulence.</p><p>The liquid is either alcohol or white kerosene because they are transparent and have a low freezing point and a high boiling point.</p></aside></section>
+
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What does the lubber line show?</span><div class="ans" data-s="1"><span>The way the airplane is <b>heading</b></span></div></li>
+<li><span class="q">Which part has the numbers?</span><div class="ans" data-s="2"><span>The <b>compass card</b></span></div></li>
+<li><span class="q">Which liquids fill the bowl?</span><div class="ans" data-s="3"><span><b>Alcohol</b> or <b>white kerosene</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. What does the lubber line indicate? The direction the airplane is heading.</p><p>Q2. What part of the compass contains the numbers that are read? The compass card.</p><p>Q3. What liquids are used in the compass bowl? Alcohol or white kerosene.</p></aside></section>
+
+<section class="slide" data-id="poles" data-steps="3"><div class="col"><p class="k">Part 3 · 4 min · Variation</p><h2>Two different norths</h2><ul class="ls">
+<li class="big" data-s="1"><b>True north</b>: the geographic pole</li>
+<li class="big" data-s="2"><b>Magnetic north</b>: somewhere else</li>
+<li class="big" data-s="3">Magnetic north <b>keeps moving</b>, very slowly</li></ul></div><aside class="say" hidden><p>Show the slide of Figure A-3, Location of the Magnetic North Pole.</p><p>True north and magnetic north do not have the same location. The two poles can be located far apart because magnetic north is continuously moving at a very slow rate.</p><p>This is a significant concern for navigation because geographical coordinates are based on true or geographic north whereas a magnetic compass points to magnetic north.</p></aside></section>
+
+<section class="slide" data-id="variation" data-steps="3"><div class="col"><p class="k">Part 3 · Variation</p><h2>Variation</h2><ul class="ls">
+<li class="big" data-s="1">The <b>angle</b> between true and magnetic north</li>
+<li class="big" data-s="2">Also called <b>magnetic declination</b></li>
+<li class="big" data-s="3">Used in <b>flight planning</b></li></ul></div><aside class="say" hidden><p>Variation. Variation is the angle between true north and magnetic north. It is also known as magnetic declination.</p><p>This angle is taken into consideration during flight planning.</p></aside></section>
+
+<section class="slide" data-id="lines" data-steps="2"><div class="col"><p class="k">Part 3 · Variation</p><h2>Lines on the chart</h2><ul class="ls">
+<li class="big" data-s="1"><b>Agonic</b> lines: zero variation</li>
+<li class="big" data-s="2"><b>Isogonic</b> lines: equal variation</li></ul></div><aside class="say" hidden><p>Agonic lines. Agonic lines join places of zero magnetic variation. This is to say that both the true north and magnetic north lie in a straight line relative to these places.</p><p>Isogonic lines. Isogonic lines join places of equal magnetic variation. If an observer were to move along this invisible line, the angle between true and magnetic north would remain the same.</p><p>Aeronautical navigation charts use true north and display variation information.</p></aside></section>
+
+<section class="slide" data-id="rhyme" data-steps="2"><div class="col"><p class="k">Part 3 · Variation</p><h2>True heading to magnetic</h2><ul class="ls">
+<li class="big" data-s="1">Variation West, Magnetic Best: <b>add</b></li>
+<li class="big" data-s="2">Variation East, Magnetic Least: <b>subtract</b></li></ul></div><aside class="say" hidden><p>Pilots must convert the true headings to magnetic headings in order to navigate using the charts and magnetic compass.</p><p>The rhymes help pilots remember how to apply variation to true headings: "Variation West, Magnetic Best", and "Variation East, Magnetic Least".</p><p>In other words, ADD westerly variation to a true heading to calculate the magnetic heading. SUBTRACT easterly variation from a true heading to calculate the magnetic heading.</p><p>Example: true heading 120 degrees, variation 8 degrees west: magnetic heading 128 degrees. True heading 270 degrees, variation 2 degrees east: magnetic heading 268 degrees.</p></aside></section>
+
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">What is variation?</span><div class="ans" data-s="1"><span>The <b>angle</b> between true and magnetic north</span></div></li>
+<li><span class="q">What are isogonic lines?</span><div class="ans" data-s="2"><span>Lines joining <b>equal variation</b></span></div></li>
+<li><span class="q">How do you get the magnetic heading?</span><div class="ans" data-s="3"><span>True heading: <b>add</b> west, <b>subtract</b> east</span></div></li></ol></div><aside class="say" hidden><p>Q1. What is variation? The angle between true north and magnetic north.</p><p>Q2. What are isogonic lines? Isogonic lines join places of equal magnetic variation.</p><p>Q3. How is a magnetic heading calculated? By adding westerly variation (subtracting easterly variation) to (from) the true heading.</p></aside></section>
+
+<section class="slide" data-id="deviation" data-steps="3"><div class="col"><p class="k">Part 4 · 9 min · Compass errors</p><h2>Deviation</h2><ul class="ls">
+<li class="big" data-s="1"><b>Metal</b> and <b>electrical equipment</b> pull the needle</li>
+<li class="big" data-s="2">It points to <b>compass north</b></li>
+<li class="big" data-s="3">Deviation: the angle from <b>magnetic</b> to <b>compass</b> north</li></ul></div><aside class="say" hidden><p>The magnetic compass is affected by anything metal that is in close proximity to it. When mounted in an aircraft, it is affected by the surrounding metal in the aircraft's frame and engine, as well as electrical equipment.</p><p>The compass does not point to magnetic north, but is deflected slightly. The direction that the magnetic needle will point when affected by the running engine and working electrical equipment is unique to the aircraft. It is referred to as compass north.</p><p>The angle between magnetic north and compass north is deviation.</p><p>Demonstrate deviation by placing a compass near a laptop computer or other electrical device.</p></aside></section>
+
+<section class="slide" data-id="swing" data-steps="3"><div class="col"><p class="k">Part 4 · Compass errors</p><h2>Swinging the compass</h2><ul class="ls">
+<li class="big" data-s="1">Line up on a <b>known magnetic heading</b></li>
+<li class="big" data-s="2"><b>Engine running</b>, electrics on: read and compare</li>
+<li class="big" data-s="3">Many headings: a <b>correction card</b></li></ul></div><aside class="say" hidden><p>Since deviation cannot be eliminated, the amount of deviation on a given heading is determined so that a pilot can compensate for this compass error. This occurs by swinging the compass.</p><p>The aircraft is lined up on a known magnetic heading with its engine running and all electrical equipment working. The direction is read from the compass and compared to the known magnetic heading.</p><p>After this is taken on many headings, a compass correction card is prepared and placed in the aircraft.</p></aside></section>
+
+<section class="slide" data-id="card" data-steps="2"><div class="col"><p class="k">Part 4 · Compass errors</p><h2>The compass correction card</h2><ul class="ls">
+<li class="big" data-s="1">Magnetic heading <b>plus or minus</b> deviation</li>
+<li class="big" data-s="2">In between? <b>Interpolate</b> from the two nearest</li></ul></div><aside class="say" hidden><p>Show the slide of Figure A-4, Compass Correction Card.</p><p>Deviation must be added to or subtracted from the magnetic heading to calculate the compass heading. On this card, for a magnetic heading of 90 degrees, steer 88 degrees.</p><p>When the magnetic heading is between the headings listed on the compass correction card, interpolate (estimate) the amount of deviation by using the two nearest magnetic headings that are listed.</p></aside></section>
+
+<section class="slide" data-id="dip" data-steps="3"><div class="col"><p class="k">Part 4 · Compass errors</p><h2>Magnetic dip</h2><ul class="ls">
+<li class="big" data-s="1">Lines of force: <b>level</b> at the equator, <b>down</b> at the poles</li>
+<li class="big" data-s="2">The north end of the needle <b>dips</b></li>
+<li class="big" data-s="3">Worse near the <b>poles</b>; reduced, not removed</li></ul></div><aside class="say" hidden><p>The magnetic lines of force of the Earth's magnetic field are horizontal at the equator, but bend down into the poles.</p><p>This causes the north-seeking end of the needle to dip towards the ground. This error is more pronounced the closer the compass is to the poles.</p><p>Magnetic dip can be reduced, but not eliminated, by the design of the compass.</p></aside></section>
+
+<section class="slide" data-id="turn" data-steps="3"><div class="col"><p class="k">Part 4 · Compass errors</p><h2>Northerly turning error</h2><ul class="ls">
+<li class="big" data-s="1">Turns from <b>north</b>: the compass <b>lags</b></li>
+<li class="big" data-s="2">Turns from <b>south</b>: the compass <b>leads</b></li>
+<li class="big" data-s="3">Most over the <b>poles</b>, least at the equator</li></ul></div><aside class="say" hidden><p>During a turn, centripetal and centrifugal forces combine with the inertial influence of the liquid in the compass bowl to affect the movement of the compass needle. This error is most apparent on north and south headings.</p><p>On turns from north, northerly turning error causes the compass to lag. On turns from south, northerly turning error causes the compass to lead.</p><p>The amount of the error is greatest over the poles and the least over the equator.</p></aside></section>
+
+<section class="slide" data-id="accel" data-steps="3"><div class="col"><p class="k">Part 4 · Compass errors</p><h2>Acceleration and deceleration</h2><ul class="ls">
+<li class="big" data-s="1">East or west: speed up, it shows a turn <b>north</b></li>
+<li class="big" data-s="2">Slow down: it shows a turn <b>south</b></li>
+<li class="big" data-s="3">Steady speed: it reads <b>correctly</b> again</li></ul></div><aside class="say" hidden><p>Acceleration or deceleration of the aircraft affects the magnetic compass and the inertia causes a turning moment when the aircraft is on an east or west heading.</p><p>Show the slide of Figure A-5, Acceleration and Deceleration Errors.</p><p>On east and west headings, acceleration causes the compass to register a turn toward north, and deceleration causes the compass to register a turn toward south.</p><p>Once the airspeed has stabilized, the compass will again read correctly.</p></aside></section>
+
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Quick check</p><ol class="qc">
+<li><span class="q">The correction card corrects for…?</span><div class="ans" data-s="1"><span><b>Deviation</b></span></div></li>
+<li><span class="q">A turn from north makes the compass…?</span><div class="ans" data-s="2"><span><b>Lag</b></span></div></li>
+<li><span class="q">Speed changes show a turn on which headings?</span><div class="ans" data-s="3"><span><b>East</b> and <b>west</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. For what does a compass card indicate corrections? Deviation.</p><p>Q2. What does a turn from the north cause a compass to do? Lag.</p><p>Q3. On what headings do acceleration and deceleration cause the compass to register a turn? East and west.</p><p>Hand out the Magnetic Headings Worksheet as homework.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#14213a,#2f8a7a,#ffcf24" data-fx="stars" data-qs="sign"><ul class="fin-sum"><li>The Earth is a magnet; the needle seeks <b>magnetic north</b>.</li><li>Variation: true to magnetic. Deviation: magnetic to <b>compass</b>.</li><li>Dip, turning and speed changes cause <b>compass errors</b>.</li></ul><p class="fin-close">A compass is useful in the air, on the ground and on the water.</p><p class="fin-note">Homework: the Magnetic Headings Worksheet; review it with the answer key.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M437.02: a bush flight north across Canada, one stop per idea about the magnetic compass ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CADET TRAINING CENTRE',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- inked side views of real aircraft types, nose to the right, local y 0 = the ground ---- */
+const GREY='#9aa3ad',GREY2='#7d8792',CAMO='#5c6a4c',CAMO2='#46543a',SARY='#ffcf24',SARR='#d42a20',CADY='#ffcf24',CADB='#1f4fa8',GLASS='#bfe0f2';
+function AC(x,y,s,fn,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);fn();g.restore()}
+function blur(x,y,rx,ry){g.save();g.globalAlpha=.45;g.beginPath();g.ellipse(x,y,rx*1.4,ry,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const q=sin(T*30);L('#3a4048',.35,x,y-ry*q,x,y+ry*q)}
+function wheel(x,y=-1.1,r=1.1){O('#22262c',x,y,r,.3);O('#9aa3ad',x,y,r*.4,0)}
+function strut(x,y1,y2=-1.1){L(DARK,.45,x,y1,x,y2)}
+function rotor(x,y,R){g.save();g.globalAlpha=.25;g.beginPath();g.ellipse(x,y,R,.55,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const c=cos(T*14);L('#2a2f36',.45,x-R*c,y,x+R*c,y)}
+/* airliner / transport family */
+function liner(o={}){const b=o.body||'#f2f2f2',t=o.tail||b,h=o.fat?1.5:1,top=-6-2*h,bot=-6+2*h;
+ if(o.wing==='low')P(o.wingc||GREY2,[[-5,bot-.6],[5,bot-.6],[-1,bot+1.4],[-8,bot+1.4]],.35);
+ P(b,[[-20,-6-1.4*h],[-14,top],[14,top],[18,top+.8*h],[21,-6],[18.6,bot-.5],[12,bot],[-12,bot],[-20,-6+.6*h]],.45);
+ if(o.belly)P(o.belly,[[-12,bot-.9],[12,bot-.9],[18.6,bot-.5],[12,bot],[-12,bot]],0);
+ if(o.stripe)BX(o.stripe,-17,-6.2,34,.7,0);
+ if(o.win)for(let k=0;k<12;k++)O('#3b4a5a',-11+k*2,-6.9,.35,0);
+ P('#3b4a5a',[[16.4,top+.7],[18.6,top+1.3],[19.4,-6.4],[16.8,-6.4]],.2);
+ if(o.boom){const c=o.boomOn?(sin(T*6)>0?'#ffcf24':b):b;P(c,[[-20,-6.6],[-26,-6.2],[-26,-5.6],[-20,-5.4]],.35)}
+ P(t,[[-14,top],[-20.4,top-8],[-17,top-8],[-9,top]],.45);
+ if(o.ttail)RR(t,-22,top-8.6,7,1.2,.4,.35);else P(t,[[-17,-6.6],[-22,-7.2],[-21,-5.8],[-15,-5.6]],.35);
+ if(o.wing==='high')P(o.wingc||GREY2,[[-4,top+.2],[7,top+.2],[3,top-1.2],[-6,top-1.2]],.35);
+ const ne=o.eng||0;for(let k=0;k<(ne>2?2:1);k++){const ex=2-k*5.4,ey=o.wing==='high'?top+.8:bot+.6;
+  if(o.prop){RR(o.wingc||GREY2,ex,ey-.9,5.2,1.8,.7,.35);blur(ex+5.6,ey,.4,3.2)}else RR(o.engc||'#d8dce0',ex,ey-1,6,2.2,1,.35)}
+ if(!o.fly){strut(-2,bot);strut(15,bot);wheel(-2);wheel(-.2);wheel(15)}}
+function herc(){/* CC-130 Hercules: chunky high-wing body, four turboprops, upswept tail, tall fin */
+ P(GREY,[[-5,-10.4],[-14,-21],[-18.4,-21],[-19.6,-9]],.45);P(GREY,[[-15,-9.4],[-22.4,-10],[-22,-8.6],[-13,-8.4]],.35);
+ P(GREY,[[-20,-9],[-12,-10.6],[13,-10.6],[17,-9.8],[19.6,-7.6],[18.8,-5],[15,-3.6],[-6,-3.6],[-14,-6.6],[-20,-8.2]],.45);
+ P('#3b4a5a',[[14.8,-10],[17.4,-9.4],[18.6,-7.8],[15.2,-7.8]],.2);RR(GREY2,-4,-5.4,10,2,1,.35);
+ for(const [ex,ey] of [[-1,-10.6],[5,-10]]){RR(GREY2,ex,ey-.4,6.4,2.4,1,.35);blur(ex+7,ey+.8,.55,3.8)}
+ RR(GREY2,-4,-12,15,1.4,.6,.4);strut(14,-3.8);wheel(-1);wheel(3.4);wheel(14)}
+function globemaster(){liner({body:GREY2,tail:GREY2,wing:'high',ttail:1,eng:4,fat:1,engc:'#6b747e'})}
+function polaris(){liner({body:'#f2f2f2',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#3a4a5a'})}
+function b737(){liner({body:'#f4f4f4',tail:'#2aa59a',belly:'#2aa59a',wing:'low',eng:2,win:1})}
+function a320(){liner({body:'#f4f4f4',tail:'#1d1f24',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#d42a20'})}
+function aurora(on){liner({body:GREY,wing:'low',eng:4,prop:1,boom:1,boomOn:on})}
+/* light aircraft family */
+function light(o={}){const b=o.body||'#f4f4f4',w=o.wingc||b;
+ if(o.hull){P(o.belly||SARR,[[-9,-3.4],[6,-3.4],[10,-2],[7,-.4],[-6,-1.6]],.4)}
+ P(b,[[-10,-4.4],[-4,-4.8],[2,-5.6],[6.6,-5.2],[9,-4],[9,-2.4],[6,-1.8],[-4,-2.8],[-10,-3.8]],.45);
+ if(o.stripe)P(o.stripe,[[-10,-4],[9,-3.3],[9,-2.7],[-10,-3.6]],0);
+ BX(GLASS,1.4,-5,4.4,1.6,.25);if(o.rear)BX(GLASS,-2.4,-4.8,2.6,1.4,.25);
+ P(o.tail||b,[[-10,-4.4],[-12,-9],[-9.6,-9],[-6.4,-4.6]],.4);P(o.tail||b,[[-9,-4.2],[-12.6,-4.6],[-12.6,-3.6],[-9,-3.6]],.3);
+ if(o.wing==='low')RR(w,-1,-2.8,9,1.1,.5,.3);else{RR(w,-1.6,-6.8,10,1.2,.5,.35);L(DARK,.35,4.6,-5.6,2.6,-2.8)}
+ if(o.twin){RR(w,3,-6.6,4.4,1.6,.7,.3);blur(7.8,-5.8,.35,2.6)}else{O('#d8dce0',9.3,-3.2,.8,.3);blur(9.8,-3.2,.35,3.4)}
+ if(o.fly)return;if(o.hull){O(DARK,8,-.9,.3,0);return}
+ if(o.tdrag){strut(5,-2,-1);wheel(5,-1);wheel(-9.6,-.5,.5);L(DARK,.3,-9.6,-.5,-10,-3.8)}else{strut(6,-2);strut(0,-2.4);wheel(6,-.9,.9);wheel(0,-.9,.9)}}
+function cessna172(){light({body:'#f4f4f4',stripe:'#d42a20',tail:'#f4f4f4'})}
+function piper(){light({wing:'low',body:'#f4f4f4',stripe:'#1f4fa8'})}
+function twinotter(){light({body:GREY,twin:1})}
+function waterbomber(){light({body:SARY,belly:SARR,hull:1,twin:1,tail:SARY})}
+function scout(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1})}
+function birddog(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1,rear:1})}
+function c182(){light({body:CADY,stripe:CADB,tail:CADB})}
+function glider233(fly){/* two-seat training glider: long thin high wing */P(CADY,[[-13,-3.6],[-4,-4.2],[3,-5],[7,-4.2],[8.4,-3],[6,-2],[-4,-2.4],[-13,-3.2]],.4);BX(GLASS,1.6,-4.8,4,1.4,.25);
+ P(CADB,[[-13,-3.6],[-14.6,-8.4],[-12.6,-8.4],[-10,-3.8]],.4);RR(CADY,-4,-6.4,15,1,.5,.35);L(DARK,.3,3,-5.4,1.6,-3);P(CADB,[[-4,-6.4],[2,-6.4],[2,-5.4],[-4,-5.4]],0);if(!fly){wheel(2,-.9,.9);L(DARK,.3,2,-1.6,2,-2.2);O(DARK,11,-5.6,.3,0)}}
+/* jets */
+function hornet(){P(GREY2,[[-6,-2.6],[4,-2.6],[-2,-.8],[-9,-.8]],.3);P(GREY,[[-14,-3.6],[-6,-4],[6,-4.4],[16,-2.8],[6,-1.8],[-14,-2]],.45);O(GLASS,7,-4.4,1.6,.25);BX(GREY,5,-4.4,4,.6,0);
+ P(GREY2,[[-10,-3.8],[-14,-9],[-12,-9],[-7,-3.8]],.35);P(GREY,[[-12,-3.8],[-16,-9.6],[-14,-9.6],[-9,-3.8]],.4);strut(10,-2);strut(-4,-1.8);wheel(10,-.9,.9);wheel(-4,-.9,.9)}
+function tutor(){P('#f4f4f4',[[-11,-3.4],[-4,-4],[5,-4.4],[11,-2.8],[5,-1.8],[-11,-2.2]],.45);P('#d42a20',[[-11,-3],[11,-2.9],[11,-2.6],[-11,-2.5]],0);O(GLASS,4,-4.4,1.8,.25);BX('#f4f4f4',2.4,-4.4,4,.6,0);
+ P('#d42a20',[[-9,-3.6],[-11.6,-8.4],[-9.4,-8.4],[-6,-3.8]],.4);RR('#d42a20',-13,-9,6,1,.4,.3);RR('#1f4fa8',-3,-2.6,8,1,.4,.3);strut(7,-2);strut(-3,-2);wheel(7,-.9,.9);wheel(-3,-.9,.9)}
+function harvard2(){P('#f4f4f4',[[-10,-3.4],[-4,-4],[5,-4.6],[9,-3.8],[10,-2.4],[5,-1.8],[-10,-2.2]],.45);P('#1f4fa8',[[-10,-2.8],[10,-2.8],[10,-2.4],[5,-1.8],[-10,-2.2]],0);P(GLASS,[[-1,-4.2],[0,-5.8],[5,-5.6],[6,-4.6]],.3);L(DARK,.3,2.4,-5.7,2.4,-4.4);
+ P('#1f4fa8',[[-8,-3.6],[-11,-8.6],[-9,-8.6],[-5,-3.8]],.4);RR('#f4f4f4',-2,-2.4,9,1,.4,.3);O('#d8dce0',10.4,-3,.8,.3);blur(10.8,-3,.35,3.4);strut(6,-2);strut(-1,-2);wheel(6,-.9,.9);wheel(-1,-.9,.9)}
+/* helicopters */
+function heli(o={}){const b=o.body||CAMO;
+ P(b,[[-5,-5.6],[-17,-5.4],[-17,-4.6],[-5,-3.4]],.4);P(o.fin||b,[[-15.6,-5.2],[-18,-8.6],[-16.4,-8.6],[-14.6,-5.2]],.35);g.save();g.globalAlpha=.3;O('#4d5560',-17.2,-6.4,2,0);g.restore();
+ P(b,[[-5,-7],[3,-7.4],[7,-6],[8.6,-3.6],[7,-2],[-5,-2.4]],.45);P(GLASS,[[4,-6.6],[6.8,-5.8],[8,-3.8],[5,-3.8]],.25);BX(GLASS,-2,-5.6,3,2,.25);
+ if(o.band)BX(o.band,-5,-4.6,12.4,.9,0);BX(b,-1.6,-8.4,4.6,1.4,.35);L(DARK,.5,.6,-8.4,.6,-9.6);rotor(.6,-9.8,14);
+ if(o.wheels){strut(5,-2);strut(-3,-2.2);wheel(5,-.9,.9);wheel(-3,-.9,.9)}else{L(DARK,.6,-5,-.4,7,-.4);L(DARK,.35,-3,-.4,-3,-2.4);L(DARK,.35,4,-.4,4,-2)}}
+function griffon(){heli({body:CAMO})}
+function cyclone(){heli({body:GREY,wheels:1})}
+function cormorant(){heli({body:SARY,fin:SARR,band:SARR,wheels:1})}
+function chinook(){P(CAMO,[[-15,-6.6],[10,-7],[13.6,-4.6],[12,-1.8],[-15,-1.8]],.45);P(GLASS,[[9.6,-6.6],[12.6,-5],[12.6,-4],[9.6,-4]],.25);for(let k=0;k<5;k++)BX(GLASS,-8+k*3.4,-5.6,1.6,1.4,.2);
+ P(CAMO2,[[-15,-6.6],[-15,-11],[-11,-11],[-9,-6.8]],.4);BX(CAMO2,6,-8.6,4,1.8,.35);rotor(-13,-11.6,11);rotor(8,-9.2,11);strut(8,-1.8);strut(-11,-1.8);wheel(8,-.9,.9);wheel(-11,-.9,.9);wheel(-8.4,-.9,.9)}
+const TYPES={herc,globemaster,polaris,b737,a320,aurora,cessna172,piper,twinotter,waterbomber,scout,birddog,c182,glider233,hornet,tutor,harvard2,griffon,cyclone,cormorant,chinook};
+const WIDE={herc:43,globemaster:42,polaris:42,b737:42,a320:42,aurora:48,chinook:30,griffon:34,cyclone:34,cormorant:34,hornet:32,tutor:25,harvard2:22,glider233:26,cessna172:22,piper:22,twinotter:22,waterbomber:22,scout:22,birddog:22,c182:22};
+function park(k,x,y,w,a){/* draw type k centred at x on ground y, about w scene units long */const s=w/(WIDE[k]||30);AC(x,y,s,()=>TYPES[k](a))}
+function apron(mood='day'){outdoors(mood);BX('#a3a8ad',-80,29,220,22,0);BX('#b4b9be',-80,29,220,1.2,0);for(let k=0;k<14;k++)BX('#ffcf24',-60+k*10,37.2,5,.5,0);
+ /* crowd line at the back of the apron */L('#d8dce0',.35,-80,29,140,29);for(let k=0;k<20;k++){L(DARK,.3,-60+k*7,29,-60+k*7,26.6)}L('#e8eaec',.4,-80,26.8,140,26.8)}
+function flyby(k,y,sp,w,ph=0){const q=((T*sp+ph)%1);park(k,mix(6,80,q),y+5,w);return q}
+/* ---- aerodynamics world: big inked light aircraft (side, top, front) with moving control surfaces, an airfoil with live airflow, open sky ---- */
+const AW='#f4f4f4',AR='#d42a20',HI='#ffcf24',FLOW='#1f6fb5';
+function skyBG(mood='day',flow=1,ground=1){const ev=mood==='evening';BX(lg(0,-30,0,60,ev?'#f2b880':'#6fb8ea',ev?'#f7dcae':'#d6eefb'),-80,-60,240,130,0);
+ if(!ev)O('#fff3b0',44,-6,3,0);for(let k=0;k<7;k++){const x=(((k*31-T*6*flow)%140)+140)%140-40,y=4+((k*13)%34);al(.95,()=>{O('#fff',x,y,2.6,0);O('#fff',x+2.8,y-.9,2.2,0);O('#fff',x+5.2,y,1.9,0);BX('#fff',x-2,y,9.4,1.8,0)})}
+ if(ground){P(ev?'#c9a77a':'#a9c98e',[[-80,52],[-20,50],[40,51],[160,49],[160,70],[-80,70]],0);for(let k=0;k<12;k++){const x=(((k*17-T*2*flow)%200)+200)%200-60;BX('#8fb877',x,51,6,.8,0)}}}
+function speedLines(n=6,y0=14,dy=6,sp=1){for(let i=0;i<n;i++){const q=((T*1.2*sp+i*.37)%1);al(.5,()=>L('#fff',.35,60-q*90,y0+i*dy,52-q*90,y0+i*dy))}}
+function rot(px,py,a,fn){g.save();g.translate(px,py);g.rotate(a);fn();g.restore()}
+function HC(o,k,c){if(o.cols&&o.cols[k])return o.cols[k];return (o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k))))?(sin(T*5)>-.3?HI:c):c}
+/* side view, nose right, local ground y 5.6. o: elev (+ up), flap (+ down), trim, rud (swing shading), hi, spin */
+function bigSide(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(-a);g.scale(s,s);const e=o.elev||0,f=o.flap||0;
+ P(HC(o,'fin',AW),[[-15,-3],[-20,-3],[-22.6,-11],[-19.8,-11]],.4);
+ const rw=1-.55*abs(sin(o.rud||0));P(HC(o,'rud',AR),[[-22.6,-11],[-22.6-2.2*rw,-10.8],[-20-3*rw,-1.4],[-20,-3]],.4);
+ if(o.rud)al(.7,()=>txt(o.rud>0?'▸':'◂',-23,-6.4,1.6,DARK));
+ P(AW,[[-20,-2.6],[-12,-3.4],[0,-4.6],[5,-5.8],[11,-5.6],[16,-3.6],[19,-1.4],[19,1],[14,2.4],[0,2.4],[-12,.6],[-20,-.4]],.45);
+ P(AR,[[-20,-1.4],[19,-.2],[19,.6],[-20,-.8]],0);P(GLASS,[[4.6,-5.2],[10.6,-5.2],[13.4,-3.4],[4.6,-3.4]],.3);L(DARK,.3,8,-5.2,8,-3.4);
+ P(HC(o,'stab',AW),[[-14,-1.4],[-20.4,-1.8],[-20.4,-.6],[-14,-.4]],.35);
+ rot(-20.4,-1.2,e,()=>{P(HC(o,'elev',AR),[[0,-.6],[-3.6,-.2],[-3.6,.2],[0,.6]],.35);if(o.trim!==undefined)rot(-3.4,0,o.trim,()=>P(HC(o,'trim',HI),[[0,-.25],[-1.4,0],[0,.25]],.25))});
+ if(o.bal)P(HC(o,'bal',AR),[[-20.4,-1.8],[-19.4,-2.2],[-19.4,-.2],[-20.4,-.6]],.3);
+ P(HC(o,'wing',AW),[[-2,-6.4],[8,-6.4],[8.8,-5.6],[8,-5],[-2,-5.2]],.4);rot(-2,-5.8,-f,()=>P(HC(o,'flap',AW),[[0,-.55],[-3.4,-.1],[-3.4,.2],[0,.6]],.35));
+ L(DARK,.4,4,-5.2,1.6,1.8);if(o.gear!==0){strut(4,2.4,4.4);wheel(4,4.4,1.3);strut(15,2.2,4.6);wheel(15,4.6,1)}
+ O('#d8dce0',19.6,-.2,1,.35);if(o.spin!==0)blur(20.2,-.2,.5,5.4);else L(DARK,.6,20.2,-5,20.2,4.6);g.restore()}
+/* top view, nose right. o: ailL/ailR (+ = trailing edge down: darker), flap, elev, rud (rad), hi, sw (sweep), plan: 'rect'|'taper'|'ellipse'|'delta', wl winglets, fence */
+function bigTop(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);const sh=v=>v>0?'#b9c0c8':v<0?'#ffffff':AW;
+ const pl=o.plan||'rect';let W2;
+ if(pl==='taper')W2=[[-2,-22],[3,-22],[7,-3],[7,3],[3,22],[-2,22]];else if(pl==='ellipse'){W2=[];for(let i=0;i<=24;i++){const t=PI*i/24,yy=-22*cos(t),c=sin(t);W2.push([2.5+4.5*c,yy])}for(let i=24;i>=0;i--){const t=PI*i/24;W2.push([2.5-4.5*sin(t),-22*cos(t)])}}else if(pl==='delta')W2=[[-12,-18],[-8,-18],[9,-2],[9,2],[-8,18],[-12,18]];else if(pl==='sweep')W2=[[-10,-22],[-6,-22],[7,-2.6],[7,2.6],[-6,22],[-10,22]];else W2=[[-2,-22],[6,-22],[7,-3],[7,3],[6,22],[-2,22]];
+ P(HC(o,'wing',AW),W2,.45);
+ if(pl==='rect'||pl==='taper'){for(const sd of[-1,1]){const v=sd<0?o.ailL:o.ailR;P(HC(o,'ail',sh(v||0)),[[-2,sd*12],[.8,sd*12],[.8,sd*21.4],[-2,sd*21.4]],.35);P(HC(o,'flap',o.flap?'#b9c0c8':AW),[[-2,sd*3],[.8,sd*3],[.8,sd*11],[-2,sd*11]],.35);
+  if(v)al(.8,()=>txt(v>0?'DOWN':'UP',-.6,sd*16.6,1.1,DARK))}}
+ if(o.wl)for(const sd of[-1,1])BX(AR,-2,sd*22-(sd<0?1:0),8,1,.3);if(o.fence)for(const sd of[-1,1])L(DARK,.5,-2.6,sd*9,7.6,sd*9);
+ P(AW,[[-22,0],[-16,-1.2],[2,-2.6],[12,-2.4],[18,-1.4],[19.6,0],[18,1.4],[12,2.4],[2,2.6],[-16,1.2]],.45);P(GLASS,[[6,-1.8],[12,-1.8],[13.4,0],[12,1.8],[6,1.8]],.3);
+ P(HC(o,'stab',AW),[[-15,-7.6],[-19.4,-7.6],[-19.4,7.6],[-15,7.6]],.4);P(HC(o,'elev',sh(o.elev?-o.elev:0)),[[-19.4,-7.4],[-21.6,-7],[-21.6,7],[-19.4,7.4]],.35);
+ L(HC(o,'fin',DARK),.9,-14,0,-20,0);rot(-20,0,o.rud||0,()=>L(HC(o,'rud',AR),1,0,0,-3.4,0));
+ O('#d8dce0',19.8,0,.9,.3);if(o.spin!==0){g.save();g.globalAlpha=.4;g.beginPath();g.ellipse(20.6,0,.6,5.6,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore()}g.restore()}
+/* front view: roll angle a (+ right wing down from the pilot's seat). o.ail: aileron split */
+function bigFront(x,y,s,a=0,o={}){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+ P(HC(o,'fin',AW),[[-.6,-3],[.6,-3],[.4,-11],[-.4,-11]],.35);P(AW,[[-7,-3.2],[7,-3.2],[7,-2.2],[-7,-2.2]],.35);
+ for(const sd of[-1,1]){P(HC(o,'wing',AW),[[sd*2,-5.6],[sd*22,-6.4],[sd*22,-5.2],[sd*2,-4.8]],.4);if(o.ail){const up=(sd>0)===(o.ail>0);P(HC(o,'ail',AR),[[sd*13,-5.8],[sd*21,-6.2],[sd*21,up?-8:-3.8],[sd*13,up?-7.4:-4]],.3)}}
+ L(DARK,.4,-5,-5,-2.4,1.8);L(DARK,.4,5,-5,2.4,1.8);O(AW,0,-1.6,3.4,.45);O(GLASS,0,-3,1.6,.25);
+ g.save();g.globalAlpha=.3;O('#4d5560',0,-.6,6,0);g.restore();const pa=T*30;L(DARK,.5,-6*cos(pa),-.6-6*sin(pa),6*cos(pa),-.6+6*sin(pa));O('#d8dce0',0,-.6,.9,.3);
+ strut(-3,1.6,4.4);strut(3,1.6,4.4);wheel(-3.4,4.4,1.1);wheel(3.4,4.4,1.1);g.restore()}
+/* airfoil section, chord 30, leading edge left (air comes from the left). o: aoa, sym, flap, slat, slot, spoiler, stall, thick */
+function foilPts(o){const t=o.thick||.13,c=o.sym?0:.05,up=[],lo=[];for(let i=0;i<=30;i++){const xx=i/30,yt=5*t*(.2969*Math.sqrt(xx)-.126*xx-.3516*xx*xx+.2843*xx*xx*xx-.1036*Math.pow(xx,4)),yc=c*4*xx*(1-xx);up.push([-15+30*xx,-(yc+yt)*30]);lo.push([-15+30*xx,-(yc-yt)*30])}return up.concat(lo.reverse())}
+function airfoil(x,y,s,o={}){const a=o.aoa||0;
+ /* the air: streamlines, faster dots above */
+ for(let i=-3;i<=3;i++){if(!i)continue;const y0=i*3.2,pts=[];const SP=o.span||32;for(let k=0;k<=40;k++){const xx=-SP+k*SP/20;let dy=0;const near=exp(-((xx/14)*(xx/14)));dy=(i<0?-1:1)*near*(3.2/(abs(i)+.6))*(o.sym&&!a?1:i<0?1.25:.7);if(xx>14)dy+=(xx-14)*a*.55*(o.stall&&i<0?0:1);const yy=y0+dy-(xx<14?xx*0:0)+xx*(-a*.0);pts.push([x+xx*s,y+(yy+xx*a*.12)*s])}
+  g.strokeStyle=i<0?'rgba(31,111,181,.55)':'rgba(31,111,181,.35)';g.lineWidth=.3;g.beginPath();pts.forEach(([px,py],k)=>k?g.lineTo(px,py):g.moveTo(px,py));g.stroke();
+  const n=i<0?6:4,sp=i<0?1.6:1;for(let m=0;m<n;m++){const q=((T*.22*sp+m/n)%1),idx=q*40,k0=floor(idx),f=idx-k0;if(k0<40){const [x1,y1]=pts[k0],[x2,y2]=pts[k0+1];O(FLOW,mix(x1,x2,f),mix(y1,y2,f),.38*s,0)}}}
+ if(o.stall)for(let k=0;k<4;k++){const q=(T*.3+k/4)%1,cx=x+(2+q*22)*s,cy=y+(-4-q*3)*s;g.strokeStyle='rgba(212,42,32,.7)';g.lineWidth=.35;g.beginPath();g.arc(cx,cy,1.6*s,T*5+k,T*5+k+4.4);g.stroke()}
+ g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P(HC(o,'foil','#e9edf1'),foilPts(o),.5);
+ if(o.flap)rot(9,0,o.flap,()=>P(HC(o,'flap',AR),[[0,-1],[6.6,0],[0,1]],.4));
+ if(o.slat)P(HC(o,'slat',AR),[[-16.6,-1.4],[-14.8,-2.8],[-12,-3],[-14.6,-1.8],[-15.6,.4]],.35);
+ if(o.slot){g.strokeStyle='#cfeaf9';g.lineWidth=.6;g.beginPath();g.moveTo(-13.6,1.4);g.quadraticCurveTo(-12.6,-1,-11,-3.2);g.stroke()}
+ if(o.spoiler)rot(1,-2.9,-.6,()=>P(HC(o,'spoiler',AR),[[0,-.3],[7,-.3],[7,.3],[0,.3]],.3));
+ g.restore()}
+function vortex(x,y,r,dir=1){for(let k=0;k<3;k++){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.35;g.beginPath();const ph=T*4*dir+k*2.1;for(let u=0;u<=20;u++){const t=u/20,rr=r*(.3+t),an=ph+t*5;const px=x-t*8,py=y+rr*sin(an)*.45;u?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}}
+function axisLine(x1,y1,x2,y2,c,lab,lx,ly){g.setLineDash([1,.6]);L(c,.45,x1,y1,x2,y2);g.setLineDash([]);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
+function curl(x,y,r,a0,a1,c){g.strokeStyle=c;g.lineWidth=.6;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();const ex=x+r*cos(a1),ey=y+r*sin(a1),tx=-sin(a1),ty=cos(a1);P(c,[[ex+tx*1.4,ey+ty*1.4],[ex-ty*.8,ey+tx*.8],[ex+ty*.8,ey-tx*.8]],0)}
+function forceA(x1,y1,x2,y2,c,lab,lx,ly){arrowR(x1,y1,x2,y2,c,.8);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
+function birdApron(){BX('#a3a8ad',-80,-60,240,130,0);for(let k=0;k<12;k++)BX('#ffcf24',-60+k*12,45,6,.6,0);L('#ffcf24',.6,-80,9,160,9);for(let k=0;k<20;k++)BX('#9aa0a6',-70+k*9,-60,.3,130,0)}
+function pedals(x,y,s,push){/* rudder pedals seen from the pilot's seat */g.save();g.translate(x,y);g.scale(s,s);BX('#3b3f48',-12,4,24,3,.4);for(const sd of[-1,1]){const dn=push===sd?1.6:0;L(DARK,.8,sd*5,4,sd*5,-2+dn);RR(push===sd?HI:'#5f6873',sd*5-2.6,-4+dn,5.2,3,.6,.4);txt(sd<0?'LEFT':'RIGHT',sd*5,9,1.6,DARK)}g.restore()}
+function stick(x,y,s,dx,dy){/* control column: dx side, dy back (+) */g.save();g.translate(x,y);g.scale(s,s);RR('#3b3f48',-5,6,10,2.4,.6,.4);L(DARK,1.2,0,6,dx*3,-6+dy*2.4);RR('#14161c',dx*3-3,-7+dy*2.4,6,1.6,.6,.3);g.restore()}
+function fan(x,y,s,on=1){g.save();g.translate(x,y);g.scale(s,s);RR('#5f6873',-1,4,2,8,.4,.35);RR('#3b3f48',-5,11.4,10,2,.6,.35);g.strokeStyle=DARK;g.lineWidth=.45;g.beginPath();g.arc(0,0,5.4,0,TAU);g.stroke();
+ for(let k=0;k<3;k++){const a=T*(on?14:0)+k*TAU/3;P('#a9d3ec',[[0,0],[4.6*cos(a-.3),4.6*sin(a-.3)],[4.6*cos(a+.3),4.6*sin(a+.3)]],.3)}O('#5f6873',0,0,1,.3);g.restore()}
+function balloon(x,y,c){g.save();g.beginPath();g.ellipse(x,y,3.2,4,0,0,TAU);g.fillStyle=c;g.fill();g.strokeStyle=K;g.lineWidth=.4;g.stroke();g.restore();O('#fff',x-1.2,y-1.6,.6,0)}
+function airDots(x1,y1,x2,y2,n=5,sp=1){for(let m=0;m<n;m++){const q=((T*.4*sp+m/n)%1);O(FLOW,mix(x1,x2,q),mix(y1,y2,q),.4,0)}}
+/* ---- blueprint world: the wing-design drawing board, white ink on blueprint blue ---- */
+const BPB='#1b4f8f',BPW='#eaf4ff',BPY='#ffd54a',BPR='#ff8a7a';
+function bpSheet(){BX(BPB,-80,-60,240,130,0);for(let i=-40;i<=80;i+=2){const b=i%10===0;L(b?'rgba(234,244,255,.16)':'rgba(234,244,255,.07)',b?.2:.12,i,-60,i,70)}for(let j=-60;j<=70;j+=2){const b=j%10===0;L(b?'rgba(234,244,255,.16)':'rgba(234,244,255,.07)',b?.2:.12,-80,j,160,j)}
+ g.strokeStyle='rgba(234,244,255,.5)';g.lineWidth=.3;g.strokeRect(6,8,42,40);BX('rgba(234,244,255,.05)',36,43,12,5,0);g.strokeRect(36,43,12,5);L('rgba(234,244,255,.5)',.2,36,45.5,48,45.5);L('rgba(234,244,255,.5)',.2,42,43,42,48)}
+function bl(pts,close=1,w=.4,c=BPW,dash){g.strokeStyle=c;g.lineWidth=w;if(dash)g.setLineDash(dash);g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();g.stroke();if(dash)g.setLineDash([])}
+function bfill(pts,c){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+function btxt(s,x,y,z=1.5,c=BPW){txt(s,x,y,z,c)}
+function dim(x1,y1,x2,y2,lab,c=BPY,off=1.6,tc=BPB){const a=atan2(y2-y1,x2-x1),nx=-sin(a)*off,ny=cos(a)*off;L(c,.25,x1,y1,x1+nx*1.2,y1+ny*1.2);L(c,.25,x2,y2,x2+nx*1.2,y2+ny*1.2);const ax=x1+nx,ay=y1+ny,bx=x2+nx,by=y2+ny;L(c,.3,ax,ay,bx,by);
+ for(const [px,py,d] of[[ax,ay,1],[bx,by,-1]])bfill([[px,py],[px+d*cos(a)*1.2-sin(a)*.45,py+d*sin(a)*1.2+cos(a)*.45],[px+d*cos(a)*1.2+sin(a)*.45,py+d*sin(a)*1.2-cos(a)*.45]],c);if(lab)pill(lab,(ax+bx)/2+nx*1.4,(ay+by)/2+ny*1.4,c,tc,1.4)}
+function tf(pts,x,y,s,a=0){const c=cos(a),sn=sin(a);return pts.map(([px,py])=>[x+(px*c-py*sn)*s,y+(px*sn+py*c)*s])}
+function bpFoil(x,y,s,o={}){const a=o.aoa||0,F=tf(foilPts(o),x,y,s,a);if(o.fill)bfill(F,o.fill);bl(F,1,o.w||.45,o.c||BPW);
+ if(o.chord){const A=tf([[-15,0],[15,0]],x,y,s,a);bl(A,0,.3,BPY,[1,.6])}
+ if(o.flap){const hx=9,F2=foilPts(o).filter(p=>p[0]>=hx);const R=F2.map(([px,py])=>{const dx=px-hx,dy=py;return [hx+dx*cos(o.flap)-dy*sin(o.flap),dy*cos(o.flap)+dx*sin(o.flap)]});bl(tf(R,x,y,s,a),1,.45,BPY)}
+ if(o.slat)bl(tf([[-16.8,-1.2],[-15,-2.8],[-12,-3.1],[-14.4,-1.7],[-15.6,.6]],x,y,s,a),1,.45,BPY);
+ if(o.slot)bl(tf([[-13.4,1.6],[-12.6,-.6],[-11,-3]],x,y,s,a),0,.6,BPY);
+ if(o.spoil)bl(tf([[1,-2.9],[1+7*cos(-.6),-2.9+7*sin(-.6)]],x,y,s,a),0,.7,BPY);
+ if(o.brake)bl(tf([[3,-2.6],[3,-8],[3.6,-8],[3.6,-2.6]],x,y,s,a),1,.45,BPY)}
+function bpFlow(x,y,s,o={}){/* thin streamlines with moving dots, turbulent eddies where o.turb starts */const a=o.aoa||0;for(let i=-3;i<=3;i++){if(!i)continue;const pts=[];for(let k=0;k<=30;k++){const xx=-22+k*44/30;let yy=i*3.2+(i<0?-1:1)*exp(-((xx/13)*(xx/13)))*(3.2/(abs(i)+.6));if(xx>14)yy+=(xx-14)*a*.5;pts.push([x+xx*s,y+(yy+xx*a*.1)*s])}
+ bl(pts,0,.2,'rgba(234,244,255,.45)');for(let m=0;m<4;m++){const q=((T*.25*(i<0?1.5:1)+m/4)%1),k=floor(q*30),f=q*30-k;if(k<30)O(BPW,mix(pts[k][0],pts[k+1][0],f),mix(pts[k][1],pts[k+1][1],f),.32*s,0)}}
+ if(o.turb!==undefined)for(let k=0;k<4;k++){const q=(T*.3+k/4)%1,cx=x+mix(o.turb,15,q)*s,cy=y+(-3.4-q*2)*s;g.strokeStyle=BPR;g.lineWidth=.3;g.beginPath();g.arc(cx,cy,1.3*s,T*5+k,T*5+k+4.4);g.stroke()}}
+const PLAN={rect:[[-2,-22],[6,-22],[6,22],[-2,22]],ellipse:null,delta:[[-12,-18],[-8,-18],[9,0],[-8,18],[-12,18]],taper:[[-2,-22],[3,-22],[7,0],[3,22],[-2,22]],glider:[[0,-26],[3,-26],[4,0],[3,26],[0,26]],stubby:[[-4,-12],[6,-12],[6,12],[-4,12]],sweep:[[-10,-22],[-6,-22],[7,-2.6],[7,2.6],[-6,22],[-10,22]]};
+function planPts(k){if(k==='ellipse'){const W=[];for(let i=0;i<=24;i++){const t=PI*i/24;W.push([2.5+4.5*sin(t),-22*cos(t)])}for(let i=24;i>=0;i--){const t=PI*i/24;W.push([2.5-4.5*sin(t),-22*cos(t)])}return W}return PLAN[k]}
+function bpPlan(x,y,s,k,o={}){/* top view, nose right */const F=[[-22,0],[-16,-1.2],[2,-2.6],[12,-2.4],[18,-1.4],[19.6,0],[18,1.4],[12,2.4],[2,2.6],[-16,1.2]];bl(tf(F,x,y,s),1,.4);bl(tf([[-15,-7.6],[-20,-7.6],[-20,7.6],[-15,7.6]],x,y,s),1,.35);
+ const Wp=planPts(k);if(o.hi)bfill(tf(Wp,x,y,s),'rgba(255,213,74,'+(.25+.15*sin(T*4))+')');bl(tf(Wp,x,y,s),1,.5,o.hi?BPY:BPW)}
+function bpSide(x,y,s,inc=.06){const F=[[-20,-2.6],[-12,-3.4],[0,-4.6],[5,-5.8],[11,-5.6],[16,-3.6],[19,-1.4],[19,1],[14,2.4],[0,2.4],[-12,.6],[-20,-.4]];bl(tf(F,x,y,s),1,.4);bl(tf([[-15,-3],[-20,-3],[-22.6,-11],[-19.8,-11]],x,y,s),1,.35);
+ bl(tf([[-26,0],[24,0]],x,y,s),0,.3,BPW,[1.2,.8]);bpFoil(x+3*s,y-5.4*s,s*.36,{aoa:-inc,chord:1})}
+function pencil(x,y,a=-.7){g.save();g.translate(x,y);g.rotate(a);P('#ffcf24',[[0,0],[1.4,-.7],[9,-.7],[9,.7],[1.4,.7]],.25);P('#f3d9b0',[[0,0],[1.4,-.7],[1.4,.7]],.2);O('#14161c',.2,0,.25,0);BX('#e88a8a',9,-.7,1.6,1.4,.2);g.restore()}
+function trace(pts,per=4){/* a pencil travelling along a drawn outline */const n=pts.length;let tot=0;const seg=[];for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];const l=hypot(b[0]-a[0],b[1]-a[1]);seg.push(l);tot+=l}let d=((T%per)/per)*tot;for(let i=0;i<n;i++){if(d<=seg[i]){const a=pts[i],b=pts[(i+1)%n],f=d/seg[i];pencil(mix(a[0],b[0],f),mix(a[1],b[1],f));return}d-=seg[i]}}
+/* ---- flight instruments: an inked cockpit with a working six-pack, the pitot-static system and the gyros ---- */
+const FACE='#16191e',TICK='#eef2f6',NEED='#ffffff',PANEL='#2b3038',HY='#ffcf24';
+function state(){const b=.32*sin(T*.35),p=.06*sin(T*.27);return{bank:b,pitch:p,spd:105+12*sin(T*.3),alt:3200+260*sin(T*.18),vs:470*cos(T*.18),hdg:(T*7)%360,turn:b*1.6,ball:.15*sin(T*.5)}}
+function ring(x,y,r,on){O(FACE,x,y,r,.5);g.strokeStyle='#5f6873';g.lineWidth=.5;g.beginPath();g.arc(x,y,r+.5,0,TAU);g.stroke();if(on){g.strokeStyle=HY;g.lineWidth=.6+.25*sin(T*5);g.beginPath();g.arc(x,y,r+1.2,0,TAU);g.stroke()}}
+function needle(x,y,r,a,w=.45,c=NEED){L(c,w,x,y,x+r*cos(a),y+r*sin(a));O(c,x,y,r*.09,0)}
+function ticks(x,y,r,a0,a1,n,len=.12,w=.25){for(let i=0;i<=n;i++){const a=mix(a0,a1,i/n);L(TICK,w,x+r*cos(a),y+r*sin(a),x+r*(1-len)*cos(a),y+r*(1-len)*sin(a))}}
+function arcC(x,y,r,a0,a1,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke()}
+const A0=-PI*1.25+PI/2,ASPAN=PI*1.7;/* airspeed dial: 0 at the bottom left, clockwise */
+function spdA(v){return -PI/2-PI*.85+ASPAN*min(1,v/200)+PI*.0}
+function asi(x,y,r,s,o={}){ring(x,y,r,o.on);const W=[spdA(40),spdA(85)],G=[spdA(50),spdA(128)],Y=[spdA(128),spdA(160)];const hi=o.hi;
+ const d=k=>hi&&hi!==k?.35:1;g.globalAlpha=d('w');arcC(x,y,r*.82,W[0],W[1],'#ffffff',r*.07);g.globalAlpha=d('g');arcC(x,y,r*.9,G[0],G[1],'#3fbf5a',r*.09);g.globalAlpha=d('y');arcC(x,y,r*.9,Y[0],Y[1],'#ffcf24',r*.09);g.globalAlpha=d('r');L('#e23a2a',r*.08,x+r*.98*cos(spdA(160)),y+r*.98*sin(spdA(160)),x+r*.72*cos(spdA(160)),y+r*.72*sin(spdA(160)));g.globalAlpha=1;
+ ticks(x,y,r,spdA(0),spdA(200),20);if(r>7)for(let v=0;v<=200;v+=40){const a=spdA(v);txt(String(v),x+r*.6*cos(a),y+r*.6*sin(a),r*.14,TICK)}txt('KNOTS',x,y+r*.42,r*.11,'#9aa3ad');needle(x,y,r*.85,spdA(s.spd))}
+function att(x,y,r,s,o={}){ring(x,y,r,o.on);g.save();g.beginPath();g.arc(x,y,r*.94,0,TAU);g.clip();g.translate(x,y);g.rotate(-s.bank);const py=s.pitch*r*2.4;BX('#3d8fd6',-r*2,-r*2+py,r*4,r*2,0);BX('#8a5a2e',-r*2,py,r*4,r*2,0);L('#fff',r*.05,-r*2,py,r*2,py);
+ for(const k of[-2,-1,1,2])L('#fff',r*.03,-r*.18*abs(k),py-k*r*.18,r*.18*abs(k),py-k*r*.18);g.restore();ticks(x,y,r,-PI/2-PI/3,-PI/2+PI/3,6,.14,.3);
+ L('#ff8a1a',r*.08,x-r*.55,y,x-r*.18,y);L('#ff8a1a',r*.08,x+r*.18,y,x+r*.55,y);O('#ff8a1a',x,y,r*.06,0);g.save();g.translate(x,y);g.rotate(-s.bank);P('#fff',[[0,-r*.94],[-r*.06,-r*.8],[r*.06,-r*.8]],0);g.restore()}
+function alti(x,y,r,s,o={}){ring(x,y,r,o.on);ticks(x,y,r,-PI/2,PI*1.5,50,.08,.15);ticks(x,y,r,-PI/2,PI*1.5,10,.16,.3);if(r>5)for(let i=0;i<10;i++){const a=-PI/2+i*TAU/10;txt(String(i),x+r*.68*cos(a),y+r*.68*sin(a),r*.17,TICK)}
+ BX('#0b0d10',x+r*.32,y-r*.1,r*.42,r*.2,0);if(r>7)txt(o.baro||'29.92',x+r*.53,y,r*.1,'#cfd6dd');needle(x,y,r*.55,-PI/2+TAU*((s.alt/1000)%10)/10,r*.08);needle(x,y,r*.85,-PI/2+TAU*((s.alt%1000)/1000),r*.05)}
+function vsi(x,y,r,s,o={}){ring(x,y,r,o.on);ticks(x,y,r,PI-PI*.9,PI+PI*.9,18);if(r>7){txt('UP',x+r*.3,y-r*.42,r*.13,TICK);txt('DN',x+r*.3,y+r*.42,r*.13,TICK);txt('0',x-r*.7,y,r*.15,TICK)}needle(x,y,r*.85,PI+PI*.9*Math.max(-1,Math.min(1,s.vs/2000)))}
+function headi(x,y,r,s,o={}){ring(x,y,r,o.on);g.save();g.translate(x,y);g.rotate(-s.hdg*PI/180);for(let i=0;i<36;i++){const a=i*TAU/36;L(TICK,i%3?.15:.3,r*.92*sin(a),-r*.92*cos(a),r*(i%3?.84:.78)*sin(a),-r*(i%3?.84:.78)*cos(a))}
+ ['N','E','S','W'].forEach((c,i)=>{g.save();g.rotate(i*PI/2);txt(c,0,-r*.62,r*.18,i?TICK:'#ffcf24');g.restore()});g.restore();P('#ff8a1a',[[x,y-r*.4],[x+r*.08,y],[x+r*.32,y+r*.08],[x+r*.08,y+r*.12],[x+r*.06,y+r*.3],[x-r*.06,y+r*.3],[x-r*.08,y+r*.12],[x-r*.32,y+r*.08],[x-r*.08,y]],0);L('#ff8a1a',r*.04,x,y-r*.95,x,y-r*.8)}
+function turnc(x,y,r,s,o={}){ring(x,y,r,o.on);L(TICK,.3,x-r*.86,y,x-r*.7,y);L(TICK,.3,x+r*.86,y,x+r*.7,y);for(const sd of[-1,1]){const a=sd*.32;L(TICK,.3,x+sd*r*.86*cos(a),y+r*.86*sin(a),x+sd*r*.7*cos(a),y+r*.7*sin(a))}if(r>7){txt('L',x-r*.62,y+r*.42,r*.14,TICK);txt('R',x+r*.62,y+r*.42,r*.14,TICK)}
+ g.save();g.translate(x,y);g.rotate(s.turn*.6);L('#fff',r*.08,-r*.62,0,r*.62,0);O('#fff',0,0,r*.1,0);L('#fff',r*.06,0,0,0,-r*.18);g.restore();
+ g.strokeStyle='#c9ced4';g.lineWidth=r*.16;g.beginPath();g.arc(x,y-r*.6,r*1.08,PI*.37,PI*.63);g.stroke();const ba=PI/2-s.ball*.8;O('#14161c',x+r*1.08*cos(ba),y-r*.6+r*1.08*sin(ba),r*.07,0);L('#14161c',.15,x-r*.12,y+r*.42,x-r*.12,y+r*.55);L('#14161c',.15,x+r*.12,y+r*.42,x+r*.12,y+r*.55)}
+const INST={asi,att,alti,turnc,headi,vsi},SIX=['asi','att','alti','turnc','headi','vsi'];
+function sixpack(x,y,sp,r,o={}){const s=o.s||state();SIX.forEach((k,i)=>{const ix=x+(i%3-1)*sp,iy=y+floor(i/3)*sp;const on=o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k)));al(o.hi&&!on?.45:1,()=>INST[k](ix,iy,r,s,{on}))})}
+function cockpitBG(mood='day',s){s=s||state();const ev=mood==='evening';g.save();g.beginPath();g.rect(-80,-60,240,82);g.clip();g.translate(28,16);g.rotate(-s.bank);const py=s.pitch*40;BX(lg(0,-40,0,0,ev?'#e8945a':'#5aa8e6',ev?'#ffd29a':'#cfe9fa'),-120,-80+py,240,80,0);BX(ev?'#6a5a4a':'#7aa860',-120,py,240,80,0);
+ for(let k=0;k<6;k++){const cx=((k*29-T*5)%120+120)%120-60;O('#fff',cx,-12+py+(k%3)*3,2.2,0);O('#fff',cx+2.4,-12.6+py+(k%3)*3,1.8,0)}for(let k=0;k<8;k++)BX(ev?'#5a4a3a':'#5f8f4a',((k*23-T*3)%140+140)%140-70,py+2+(k%3)*2.6,6,.8,0);g.restore();
+ /* windscreen frame and glare shield */P(PANEL,[[-80,20],[160,20],[160,70],[-80,70]],0);P('#1d2127',[[-80,19],[160,19],[160,22.6],[-80,22.6]],0);for(let k=0;k<4;k++)O('#4a515c',8+k*14,46.6,.4,0)}
+function pitotTube(x,y,s,heat){g.save();g.translate(x,y);g.scale(s,s);BX('#9aa3ad',-1,-4,2,4,.3);RR(heat?'#ff7a3a':'#c9ced4',-1,-5,9,2,.6,.35);O('#14161c',8,-4,.5,0);g.restore()}
+function gyroRotor(x,y,r,tilt=0,spin=1,frame=0){g.save();g.translate(x,y);g.rotate(frame);g.strokeStyle='#5f6873';g.lineWidth=.6;g.beginPath();g.arc(0,0,r*1.3,0,TAU);g.stroke();L('#5f6873',.6,-r*1.3,0,r*1.3,0);g.restore();g.save();g.translate(x,y);g.rotate(tilt);
+ g.beginPath();g.ellipse(0,0,r,r*.32,0,0,TAU);g.fillStyle='#c9a548';g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();for(let k=0;k<6;k++){const a=T*8*spin+k*TAU/6;O('#7a5a20',r*.8*cos(a),r*.26*sin(a),.3,0)}L(DARK,.6,0,-r*1.1,0,r*1.1);g.restore()}
+/* ===== a bush flight north across Canada: one stop of the journey per idea about the magnetic compass ===== */
+const GY=42,SW=46,GAP=46,STR=SW+GAP;
+const PANS=['title','why','earth','rose','chk1','lubber','bowl','liquid','chk2','poles','variation','lines','rhyme','chk3','deviation','swing','card','dip','turn','accel','chk4','end'];
+const ORDERS=['title','why','earth','rose','chk1','lubber','bowl','liquid','chk2','poles','variation','lines','rhyme','chk3','deviation','swing','card','dip','turn','accel','chk4','end'];
+const pxx=id=>PANS.indexOf(id)*STR;
+let CURID='title';
+function stOf(id){const a=ORDERS.indexOf(CURID),b=ORDERS.indexOf(id);if(a>b)return 9;if(a<b)return 0;return W.ST}
+const live=id=>CURID===id;
+function ap(id,i){const st=stOf(id);if(st<=i)return 0;if(live(id)&&W.ST===i+1)return sm(clamp(W.SE*1.6));return 1}
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+const CW='NORTH EAST SOUTH WEST'.split(' ').map(w=>w[0]);
+const NAV='#14213a',SNOW='#f4f7fa',ICE='#dbe9f2',SPR='#2f5a3a',SPR2='#3f7a4a',BRASS='#c9a24a',BRASS2='#a8842f',MAGN='#c2338a',CONC='#c9cdd2';
+const KC=(m,lk,k,o={})=>Object.assign({mouth:m,look:lk,skin:CSK[k%5],hair:CHR[(k+2)%5],ph:k},o);
+function lab(t,x,y,c='#1d3f7a',sz=1.5){pill(t,x,y,c,'#fff',sz)}
+const h3=n=>String(((Math.round(n)%360)+360)%360).padStart(3,'0');
+const angD=(a,b)=>{let d=((a-b)%360+540)%360-180;return d};
+function arrow(x1,y1,x2,y2,c,w=.6,hd=1){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.45)*hd*2.2,y2-sin(a-.45)*hd*2.2],[x2-cos(a+.45)*hd*2.2,y2-sin(a+.45)*hd*2.2]],.2)}
+function spruce(x,y,h,c=SPR){P(c,[[x,y-h],[x-h*.22,y-h*.55],[x-h*.12,y-h*.55],[x-h*.3,y-h*.15],[x+h*.3,y-h*.15],[x+h*.12,y-h*.55],[x+h*.22,y-h*.55]],.3);BX('#5a3a22',x-h*.04,y-h*.15,h*.08,h*.15,.2)}
+function cloud(x,y,s=1,c='#fff'){O(c,x,y,3*s,.3,1.6*s);O(c,x+2.6*s,y-.8*s,2.4*s,.3,1.8*s);O(c,x+5*s,y,2.6*s,.3,1.4*s)}
+function stars(n,x0,y0,w,h){for(let k=0;k<n;k++){const a=.4+.6*abs(sin(T*1.3+k*2.1));al(a,()=>O('#fff',x0+R(k)*w,y0+R(k+50)*h,.18+.14*R(k+9),0))}}
+function bush(o={}){light({body:o.body||'#d42a20',stripe:'#ffffff',tail:o.body||'#d42a20',tdrag:o.ski?0:1,fly:o.fly});if(o.ski){strut(5,-2,-1);strut(-1,-2.4,-1);RR('#e9edf1',-3,-1.2,11,.9,.4,.3);RR('#e9edf1',-11,-.9,3,.6,.3,.25)}}
+/* the classic cockpit compass, seen from the pilot's seat: the card moves behind the lubber line, numbers increasing to the left */
+function compF(cx,cy,w,hdg,o={}){const h=w*.62;RR('#1b1f27',cx-w/2,cy-h/2,w,h,w*.12,.5);O('#2a2f36',cx-w*.36,cy+h*.3,w*.05,.2);O('#2a2f36',cx+w*.36,cy+h*.3,w*.05,.2);
+ const ww=w*.74,wh=h*.56,x0=cx-ww/2,y0=cy-wh/2;BX('#0d1016',x0,y0,ww,wh,.35);g.save();g.beginPath();g.rect(x0,y0,ww,wh);g.clip();
+ const k=ww/2/42;for(let a=0;a<360;a+=5){const d=angD(a,hdg);if(abs(d)>46)continue;const x=cx-d*k,sh=1-abs(d)/60;
+  L('rgba(255,255,255,'+(.4+.6*sh)+')',a%10?.14*w/20:.22*w/20,x,y0+wh*.08,x,y0+wh*(a%10?.24:.34));
+  if(a%30===0){const t=a===0?CW[0]:a===90?CW[1]:a===180?CW[2]:a===270?CW[3]:String(a/10);txt(t,x,y0+wh*.66,wh*.42,a%90?'#fff':'#ffcf24')}}
+ g.fillStyle=lg(x0,0,x0+ww,0,'rgba(0,0,0,.7)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,.7)');g.fillRect(x0,y0,ww,wh);g.restore();
+ L(o.hiL?'#ffcf24':'#fff',w*.025,cx,y0-wh*.06,cx,y0+wh*1.06);if(o.hiL)al(.5+.5*sin(T*5),()=>L('#ffcf24',w*.05,cx,y0-wh*.06,cx,y0+wh*1.06));
+ if(o.hiW){g.strokeStyle='#ffcf24';g.lineWidth=.5;g.setLineDash([.8,.6]);g.strokeRect(x0-.6,y0-.6,ww+1.2,wh+1.2);g.setLineDash([])}
+ if(o.read!==false){RR('#fff',cx-w*.14,cy+h/2+.3,w*.28,w*.1,.4,.25);txt(h3(hdg)+'°',cx,cy+h/2+.3+w*.05,w*.075,'#14161c')}}
+/* a compass rose seen from above */
+function roseTop(cx,cy,r,o={}){const c=o.c||'#fff',lc=o.lc||'#14161c';O(null,cx,cy,r,.5);g.strokeStyle=c;g.lineWidth=r*.04;g.beginPath();g.arc(cx,cy,r*.96,0,TAU);g.stroke();
+ for(let a=0;a<360;a+=10){const t=(a-90)*PI/180,l=a%30?.9:.82;L(c,a%30?r*.015:r*.025,cx+cos(t)*r*.96,cy+sin(t)*r*.96,cx+cos(t)*r*l,cy+sin(t)*r*l)}
+ const C=o.cs||[1,1,1],cards=[[CW[0],0],[CW[1],90],[CW[2],180],[CW[3],270]],inter=[['NE',45],['SE',135],['SW',225],['NW',315]];
+ al(C[1],()=>inter.forEach(([t,a])=>{const q=(a-90)*PI/180;P(o.ic||'#1f6fb5',[[cx,cy],[cx+cos(q-.12)*r*.3,cy+sin(q-.12)*r*.3],[cx+cos(q)*r*.6,cy+sin(q)*r*.6],[cx+cos(q+.12)*r*.3,cy+sin(q+.12)*r*.3]],.3);txt(t,cx+cos(q)*r*.7,cy+sin(q)*r*.7+.2,r*.11,o.ic||'#1f6fb5')}));
+ al(C[0],()=>cards.forEach(([t,a])=>{const q=(a-90)*PI/180;P(a?o.cc||'#d42a20':'#d42a20',[[cx,cy],[cx+cos(q-.2)*r*.22,cy+sin(q-.2)*r*.22],[cx+cos(q)*r*.74,cy+sin(q)*r*.74],[cx+cos(q+.2)*r*.22,cy+sin(q+.2)*r*.22]],.35);txt(t,cx+cos(q)*r*.84,cy+sin(q)*r*.84+.3,r*.16,lc)}));
+ O('#fff',cx,cy,r*.05,.3)}
+/* the Earth, magnetic axis tilted */
+const TILT=-.2;
+function earthBall(cx,cy,r,o={}){O('#2e74b8',cx,cy,r,.6);g.save();g.beginPath();g.arc(cx,cy,r,0,TAU);g.clip();
+ const sp=T*.06;for(let k=0;k<7;k++){const a=((k*.9+sp)%TAU),x=cx+sin(a)*r*.9,v=cos(a);if(v<-.1)continue;g.save();g.translate(x,cy-r*.5+R(k)*r);g.scale(.5+.5*v,1);O('#5f9a4a',0,0,r*(.22+.12*R(k+3)),.3,r*(.15+.1*R(k+6)));O('#7fb05a',r*.1,-r*.05,r*.08,0);g.restore()}
+ O(SNOW,cx,cy-r*1.02,r*.55,.3,r*.22);O(SNOW,cx,cy+r*1.02,r*.6,.3,r*.22);BX('rgba(10,20,40,.28)',cx+r*.25,cy-r,r,2*r,0);g.restore();O(null,cx,cy,r,.6);
+ if(o.cut){const a0=o.cut;g.save();g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a0,a0+PI/2);g.closePath();g.fillStyle='#e2733a';g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();g.clip();
+  O('#f2a43a',cx,cy,r*.62,.35);for(let k=0;k<5;k++){const rr=r*(.22+k*.08),aa=T*.8*(k%2?1:-1.2)+k;g.strokeStyle='rgba(255,236,150,.9)';g.lineWidth=.35;g.beginPath();g.arc(cx,cy,rr,aa,aa+1.2);g.stroke()}O('#ffe07a',cx,cy,r*.22,.35);g.restore()}}
+/* dipole lines of force around the Earth; returns nothing; dots flow from south to north outside */
+function field(cx,cy,r,o={}){const Ls=o.L||[1.35,1.8,2.5,3.6],c=o.c||'rgba(255,214,90,.9)';g.save();g.translate(cx,cy);g.rotate(o.tilt===undefined?TILT:o.tilt);
+ for(const Lm of Ls)for(const sd of[-1,1]){g.beginPath();let first=1;const pts=[];for(let i=0;i<=80;i++){const th=.02+i*(PI-.04)/80,rr=r*Lm*sin(th)**2;if(rr<r*.99)continue;const p=[sd*rr*sin(th),-rr*cos(th)];pts.push(p);if(first){g.moveTo(p[0],p[1]);first=0}else g.lineTo(p[0],p[1])}
+  g.strokeStyle=c;g.lineWidth=o.w||.35;g.setLineDash(o.dash||[]);g.stroke();g.setLineDash([]);
+  if(o.flow&&pts.length>4)for(let k=0;k<3;k++){const q=((T*.18+k/3+Lm*.13)%1),idx=floor((1-q)*(pts.length-1));const p=pts[idx];O('#fff3b0',p[0],p[1],.35,0)}}
+ g.restore()}
+function needleC(x,y,a,len,o={}){g.save();g.translate(x,y);g.rotate(a);P('#d42a20',[[0,-len],[len*.22,0],[-len*.22,0]],.3);P('#f4f4f4',[[0,len],[len*.22,0],[-len*.22,0]],.3);O(BRASS,0,0,len*.14,.25);g.restore()}
+function panelFrame(id){const x=pxx(id);BX(null,x+.6,-7,SW-1.2,GY+8,.7)}
+function airfieldBG(){BX(lg(0,-7,0,14,'#6fb8ea','#d6eefb'),0,-7,SW,30,0);O('#fff3b0',40,-2,2.4,0);for(let k=0;k<4;k++){const x=((k*17+T*.8)%70)-12;cloud(x,-3+k%2*3,.6)}
+ for(let k=0;k<26;k++)spruce(k*1.9-1,13+R(k)*.6,4+R(k+4)*2.6,k%3?SPR:SPR2)}
+function apronTop(){BX('#c3c8cd',0,-7,SW,GY+8,0);for(let k=0;k<6;k++)L('rgba(0,0,0,.12)',.2,k*8,-7,k*8,GY+1);for(let k=0;k<7;k++)L('rgba(0,0,0,.12)',.2,0,-6+k*8,SW,-6+k*8);for(let k=0;k<30;k++)O('rgba(0,0,0,.08)',R(k)*SW,-6+R(k+30)*48,.25,0)}
+function cockpitWin(sky=1){BX(lg(0,-7,0,12,sky?'#6fb8ea':'#3a4a6a','#d6eefb'),0,-7,SW,24,0);for(let k=0;k<3;k++){const x=((k*19+T*1.4)%62)-10;cloud(x,-2+k*2.4,.5)}BX('#4f7a8a',0,8,SW,4,0);for(let k=0;k<30;k++)spruce(k*1.6,9.5,1.6+R(k)*1.4,SPR)}
+function glare(y){P('#22262e',[[0,y],[SW,y],[SW,GY+1],[0,GY+1]],.5);BX('#2b3038',0,y,SW,2.2,.4)}
+const S={},FIT={},MOOD={};
+const PAN={
+ title(st){airfieldBG();BX('#b9bec3',0,16,SW,30,0);g.save();g.translate(23,31);g.scale(1,.3);roseTop(0,0,20,{c:'#fff',lc:'#fff',cc:'#fff',ic:'rgba(255,255,255,.7)'});g.restore();
+  BX('#e9e4da',2,4,13,12.4,.45);P('#9a3a2a',[[1,4.4],[8.5,0],[16,4.4]],.45);BX('#5a5f66',4,9,9,7.4,.35);windsock(40,16);
+  AC(24,34,1.55,()=>bush({}));al(.9,()=>{O('#fff',30,3.4,8.4,.5);g.save();g.beginPath();g.arc(30,3.4,8,0,TAU);g.clip();BX('#2a2f36',21,-5,18,17,0);compF(30,2.2,13,90+8*sin(T*.4),{read:false});g.restore()});L('rgba(20,22,28,.6)',.3,25,10,22,21)},
+ why(st){cockpitWin();glare(14);compF(22,8.6,15,250+6*sin(T*.5));L('#8d97a3',.6,22,13.2,22,14);
+  const H=250+6*sin(T*.5);for(let i=0;i<3;i++){O(FACE,7+i*15,23.5,5.4,.45)}asi(7,23.5,5,{v:100});att(22,23.5,5,{pitch:0,roll:0});alti(37,23.5,5,{alt:3500});
+  headi(22,36,5.4,{hdg:H});O(FACE,7,36,5.4,.45);O(FACE,37,36,5.4,.45);turnc(7,36,5,{});vsi(37,36,5,{});
+  if(st>=0){arrow(29,8.6,32,32,'#ffcf24',.6);lab('REFERENCE',38,14,'#1f6fb5',1.3)}},
+ earth(st){BX(NAV,0,-7,SW,GY+8,0);stars(40,0,-7,SW,GY+8);const cx=23,cy=17,r=11;
+  al(.35+.65*ap('earth',1),()=>field(cx,cy,r,{flow:ap('earth',1)>0,c:ap('earth',1)?'rgba(255,214,90,.95)':'rgba(255,214,90,.25)'}));earthBall(cx,cy,r,{cut:ap('earth',1)?.1:0});
+  const mt=TILT;const mN=[cx+sin(mt)*r,cy-cos(mt)*r],mS=[cx-sin(mt)*r,cy+cos(mt)*r];
+  al(ap('earth',0),()=>{O('#d42a20',mN[0],mN[1],1.1,.3);O('#1f6fb5',mS[0],mS[1],1.1,.3);lab('NORTH',mN[0]-5,mN[1]-3,'#d42a20',1.3);lab('SOUTH',mS[0]+5,mS[1]+3,'#1f6fb5',1.3)});
+  al(ap('earth',1),()=>{lab('MOLTEN IRON',cx+9,cy+9,'#e2733a',1.2);lab('LINES OF FORCE',cx,-5,'#a87a10',1.2)});
+  al(ap('earth',2),()=>{const a=PI*1.12,sx=cx+cos(a)*r,sy=cy+sin(a)*r;O('#fff',sx-2.6,sy+1,2.6,.35);needleC(sx-2.6,sy+1,.15+.08*sin(T*2),2.1);lab('MAGNETIC NORTH',10,36,'#d42a20',1.3)})},
+ rose(st){apronTop();BX('#8cc46a',0,-7,SW,4,0);BX('#8cc46a',0,GY-3,SW,4,0);for(let k=0;k<8;k++){O('#ffcf24',2+k*6,-4.6,.4,.2);O('#ffcf24',2+k*6,GY-1.4,.4,.2)}
+  roseTop(23,18,16,{cs:[ap('rose',0)*.85+.15,ap('rose',1)*.85+.15]});
+  const H=(T*14)%360;bigTop(23,18,.27,{},(H-90)*PI/180);
+  al(ap('rose',2),()=>{[[0,'0°'],[90,'90°'],[180,'180°'],[270,'270°'],[45,'45°']].forEach(([a,t])=>{const q=(a-90)*PI/180,rr=a===45?9.6:18.6;lab(t,23+cos(q)*rr,18+sin(q)*rr,a===45?'#1f6fb5':'#14161c',1.25)})})},
+ lubber(st){cockpitWin();glare(24);const H=62+10*sin(T*.45);L('#5f6873',1,22,20,22,25);BX('#3a3f4a',16,23.4,12,1.6,.3);compF(22,8.4,34,H,{hiL:ap('lubber',0)>0&&live('lubber')&&W.ST===1,hiW:ap('lubber',2)>0});
+  al(ap('lubber',0),()=>{lab('LUBBER LINE',22,-4.6,'#d42a20',1.4);L('#d42a20',.3,22,-3.4,22,-.6)});
+  al(ap('lubber',1),()=>{lab('COMPASS CARD',9,30,'#1f6fb5',1.4);L('#1f6fb5',.3,9,28.6,12,13)});
+  al(ap('lubber',2),()=>{lab('WINDOW',35,30,'#2f8a3a',1.4);L('#2f8a3a',.3,35,28.6,33,13.6)});
+  /* the airplane from above: the lubber line sits on its longitudinal axis */
+  bigTop(22,36,.16,{},-PI/2);al(ap('lubber',0),()=>{g.setLineDash([.8,.6]);L('#d42a20',.35,22,29,22,42);g.setLineDash([])})},
+ bowl(st){BX('#cbb48c',0,-7,SW,GY+8,0);for(let i=0;i<9;i++)for(let j=0;j<10;j++)O('rgba(60,40,20,.25)',2+i*5,-5+j*5,.3,0);BX('#8a6238',0,34,SW,10,.5);for(let k=0;k<5;k++)L('rgba(0,0,0,.15)',.2,0,36+k*1.5,SW,36+k*1.5);
+  [[4,-3,'#d42a20'],[9,-4,'#1f6fb5']].forEach(([x,y,c])=>{L('#5f6873',.5,x,y,x,y+8);RR(c,x-1,y+6,2,4,.5,.3)});BX('#3a3f4a',36,-4,7,4,.3);txt('A-2',39.5,-2,1.2,'#ffcf24');
+  const hi=i=>live('bowl')&&W.ST===i+1;const cx=23,cy=15,wob=sin(T*.9)*18;
+  /* the brass bowl, cut open */P(BRASS,[[6,3],[38,3],[40,7],[40,27],[37,31],[9,31],[6,27]],.6);P('rgba(150,205,235,.55)',[[8,5],[36,5],[38,8],[38,26],[35.6,29],[10.4,29],[8,26]],.3);
+  BX('#2a2f36',3.6,6,3,20,.4);BX('rgba(190,230,250,.6)',4.2,7,1.8,18,.2);
+  L('#6a6f7a',.8,cx,29,cx,15.8);O('#ffcf24',cx,15.6,.6,.25);
+  /* the card: a band seen from the side, turning on the pivot */BX('#f4f4f4',cx-11,8,22,7,.4);g.save();g.beginPath();g.rect(cx-11,8,22,7);g.clip();for(let a=0;a<360;a+=30){const d=angD(a,wob*4);if(abs(d)>80)continue;const x=cx-sin(d*PI/180)*10;txt(a===0?CW[0]:a===90?CW[1]:a===180?CW[2]:a===270?CW[3]:String(a/10),x,11.8,2.6*cos(d*PI/180)+.4,'#14161c')}g.restore();
+  BX('#d42a20',cx-9,16.4,8,1.6,.3);BX('#d42a20',cx+1,16.4,8,1.6,.3);P(BRASS2,[[cx-1.4,15],[cx+1.4,15],[cx+.6,17],[cx-.6,17]],.3);
+  if(hi(0))al(.5+.5*sin(T*5),()=>{g.strokeStyle='#ffcf24';g.lineWidth=1.2;g.beginPath();g.moveTo(6,3);g.lineTo(38,3);g.lineTo(40,7);g.lineTo(40,27);g.lineTo(37,31);g.lineTo(9,31);g.lineTo(6,27);g.closePath();g.stroke()});
+  al(ap('bowl',0),()=>{lab('BRASS BOWL',23,-1,BRASS2,1.4);lab('NON-MAGNETIC',23,34.6,'#14161c',1.2)});
+  al(ap('bowl',1),()=>{lab('PIVOT',31,23,'#1f6fb5',1.3);L('#1f6fb5',.3,28.4,23,cx+.8,22)});
+  al(ap('bowl',2),()=>{lab('MAGNETIC NEEDLE',13,22.6,'#d42a20',1.25);arrow(cx+10,17.2,cx+16,17.2,'#d42a20',.5,.7)})},
+ liquid(st){BX(lg(0,-7,0,30,'#5a6a86','#a9b8c8'),0,-7,SW,40,0);for(let k=0;k<4;k++){const x=((k*15+T*3)%66)-10;cloud(x,-4+k*3,.8,'#dfe4ea')}
+  BX('#3a3f4a',0,32,SW,12,.4);const sh=ap('liquid',2)?.6*sin(T*23)+.4*sin(T*31):0;g.save();g.translate(sh,sh*.6);
+  P(BRASS,[[6,3],[34,3],[36,7],[36,27],[33,31],[9,31],[6,27]],.6);P('rgba(150,205,235,.65)',[[8,5],[32,5],[34,8],[34,26],[31.6,29],[10.4,29],[8,26]],.3);g.restore();
+  L('#6a6f7a',.8,21,29,21,15.8);const lift=ap('liquid',1)?.6+.3*sin(T*2):0;BX('#f4f4f4',11,8-lift,20,7,.4);txt('N',21,11.8-lift,2.6,'#14161c');txt('3',15,11.8-lift,2,'#14161c');txt('33',27,11.8-lift,2,'#14161c');BX('#d42a20',13,16.4-lift,6,1.4,.3);BX('#d42a20',23,16.4-lift,6,1.4,.3);
+  al(ap('liquid',0),()=>{O('#ffcf24',21,15.6,.9+.2*sin(T*6),.25);lab('PIVOT',21,22.6,'#1f6fb5',1.25)});
+  al(ap('liquid',1),()=>{arrow(9,15,9,9,'#2f8a3a',.5,.7);arrow(33,15,33,9,'#2f8a3a',.5,.7);lab('LIGHTER',21,1,'#2f8a3a',1.25)});
+  al(ap('liquid',2),()=>{for(let k=0;k<3;k++)L('#fff',.4,1+k*1.4,-5+k*3,4+k*1.4,-7+k*3,7,-5+k*3);lab('STEADY CARD',16,35.4,'#1d3f7a',1.25)});
+  al(ap('liquid',3),()=>{[[39,'ALCOHOL','#e9f2f8'],[41,'WHITE KEROSENE','#f4f1e0']].forEach(([x,t,c],i)=>{RR(c,x-2+i*0,14+i*9,4,7,.6,.35);BX('#3a3f4a',x-1,13+i*9,2,1.2,.25)});lab('ALCOHOL',40.4,11.4,'#1f6fb5',1.1);lab('WHITE KEROSENE',36,35.4,'#e2733a',1.1)})},
+ poles(st){BX('#cfe6f2',0,-7,SW,GY+8,0);const px=24,py=2;for(let k=1;k<6;k++){g.strokeStyle='rgba(40,70,110,.35)';g.lineWidth=.25;g.setLineDash([.8,.8]);g.beginPath();g.arc(px,py,k*8,0,TAU);g.stroke()}g.setLineDash([]);for(let k=0;k<12;k++){const a=k*PI/6;L('rgba(40,70,110,.3)',.2,px,py,px+cos(a)*60,py+sin(a)*60)}
+  const isl=[[12,31,6],[28,21,5.4],[38,33,5],[8,14,3.6],[22,40,4.6],[40,10,3.2],[34,42,3]];isl.forEach(([x,y,r],j)=>{const pts=[],p2=[];for(let i=0;i<16;i++){const a=i*TAU/16,q=r*(.7+.5*R(j*16+i));pts.push([x+cos(a)*q,y+sin(a)*q*.8]);p2.push([x+cos(a)*q*.55-r*.1,y+sin(a)*q*.45-r*.1])}P('#b9c7a8',pts,.4);P('#e8efe0',p2,0);O('#8fa77e',x+r*.3,y+r*.2,r*.18,0)});
+  for(let k=0;k<10;k++){const x=R(k)*SW,y=-6+R(k+3)*10;O(SNOW,x,y,1.4,.2,.8)}
+  al(ap('poles',0),()=>{L('#5a3a22',.4,px,py,px,py-6);P('#d42a20',[[px,py-6],[px+4,py-5],[px,py-4]],.25);O('#14161c',px,py,.5,0);lab('TRUE NORTH',px,py+3,'#14161c',1.3)});
+  const path=[[17,38],[18,34],[19.6,30],[21,26],[21.6,22],[22.4,17],[23.4,12]];const q=live('poles')&&W.ST>=3?(W.SE*.12)%1:.999,ni=q*(path.length-1),i0=floor(ni),f=ni-i0,p0=path[i0],p1=path[min(i0+1,path.length-1)],mp=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
+  al(ap('poles',2),()=>{path.forEach(([x,y],i)=>{if(i<=ni+.01)O('#c2338a',x,y,.45,.15)});lab('KEEPS MOVING',36,21,'#c2338a',1.2)});
+  al(ap('poles',1),()=>{const m=ap('poles',2)?mp:path[path.length-1];O('#fff',m[0],m[1],1.6,.35);needleC(m[0],m[1],0,1.3);lab('MAGNETIC NORTH',m[0]-7,m[1]+3.6,'#d42a20',1.25)})},
+ variation(st){BX('#b8c4a0',0,-7,SW,GY+8,0);for(let k=0;k<16;k++)O('#6f9fc4',R(k)*SW,-6+R(k+7)*48,1+R(k+2)*2.4,.25,.6+R(k+5)*1.2);for(let k=0;k<12;k++)O('#9aac84',R(k+20)*SW,-6+R(k+40)*48,1.4,0,.5);
+  for(let k=0;k<3;k++){const y=((k*16+T*2)%60)-10;al(.75,()=>cloud(4+k*13,y,.9))}
+  const ox=22,oy=30;bigTop(ox,oy,.3,{},-PI/2);const va=-.38*ap('variation',0);
+  al(.5+.5*ap('variation',0),()=>{arrow(ox,oy-6,ox,-2,'#14161c',.7,1.2);lab('TRUE NORTH',ox-7,-4,'#14161c',1.25)});
+  al(ap('variation',0),()=>{arrow(ox,oy-6,ox-sin(va)*30,oy-6-cos(va)*30,'#d42a20',.7,1.2);lab('MAGNETIC NORTH',ox-sin(va)*33+2,oy-6-cos(va)*33+1,'#d42a20',1.25);g.strokeStyle='#ffcf24';g.lineWidth=.9;g.beginPath();g.arc(ox,oy-6,16,-PI/2,-PI/2-va);g.stroke();lab('VARIATION',ox+9,8,'#a87a10',1.3)});
+  al(ap('variation',1),()=>lab('MAGNETIC DECLINATION',ox+4,12.4,'#1d3f7a',1.15));
+  al(ap('variation',2),()=>{g.save();g.translate(37,32);g.rotate(.12);BX('#fdf8ea',-6,-5,12,9,.35);for(let k=0;k<3;k++)L(MAGN,.3,-5,-3+k*3,5,-2.4+k*3);L('#1f6fb5',.3,-4,3,4,-4);g.restore();lab('FLIGHT PLANNING',35,39.4,'#2f8a3a',1.15)})},
+ lines(st){BX('#efe6cf',0,-7,SW,GY+8,0);for(let k=0;k<8;k++)O('#a9d3ec',4+R(k)*38,-4+R(k+9)*44,1+R(k+4)*2.6,.25,.8+R(k+1)*1.4);g.strokeStyle='#6fa8d0';g.lineWidth=.35;g.beginPath();g.moveTo(0,10);g.bezierCurveTo(12,6,20,18,46,12);g.stroke();
+  for(let k=0;k<6;k++)L('rgba(20,22,28,.25)',.2,3+k*8,-7,3+k*8,GY+1);for(let k=0;k<6;k++)L('rgba(20,22,28,.25)',.2,0,-4+k*9,SW,-4+k*9);
+  const V=['10° '+CW[3],'5° '+CW[3],'0°','5° '+CW[1]];V.forEach((t,i)=>{const x0=4+i*11,ag=i===2;const on=ag?ap('lines',0):(i===1?ap('lines',1):.5*ap('lines',1));g.strokeStyle=ag?'#d42a20':MAGN;g.lineWidth=ag&&on?.8:.45;g.setLineDash([1.2,.8]);g.beginPath();g.moveTo(x0,-6);g.bezierCurveTo(x0+6,8,x0-4,24,x0+3,42);g.stroke();g.setLineDash([]);
+   al(.4+.6*on,()=>lab(t,x0+1.2,2+i*4,ag?'#d42a20':MAGN,1.1))});
+  al(ap('lines',0),()=>lab('AGONIC: ZERO',33,-4,'#d42a20',1.2));
+  al(ap('lines',1),()=>{const u=(T*.12)%1,b=(t,p0,p1,p2,p3)=>(1-t)**3*p0+3*(1-t)**2*t*p1+3*(1-t)*t*t*p2+t**3*p3;const x=b(u,15,21,11,18),y=b(u,-6,8,24,42);g.save();g.translate(x+3,y);g.scale(.12,.12);bigTop(0,0,1,{},PI/2);g.restore();lab('ISOGONIC: EQUAL',32,36,MAGN,1.2)})},
+ rhyme(st){BX('#3a4a5a',0,-7,SW,GY+8,0);BX(lg(0,-7,0,8,'#6fb8ea','#d6eefb'),24,-6,20,13,.5);cloud(((T*1.5)%30)+20,0,.5);BX('#2b3038',0,8,SW,2,.4);
+  P('#26406e',[[0,44],[4,24],[20,20],[44,26],[46,44]],.5);
+  g.save();g.translate(23,22);g.rotate(-.04);BX('#8a6238',-17,-14,34,30,.45);BX('#fdf8ea',-15.6,-12,31.2,27,.3);BX('#8d97a3',-5,-15.6,10,3,.35);
+  const H=['TRUE','VAR','MAG'];H.forEach((t,i)=>txt(t,-10+i*10.4,-8.6,1.8,'#1d3f7a'));L('#1d3f7a',.3,-14,-7,14,-7);
+  const rows=[['120°','8° '+CW[3],'128°','+'],['270°','2° '+CW[1],'268°','−']];rows.forEach((r,j)=>{const a=ap('rhyme',j),y=-2+j*9;al(.25+.75*a,()=>{txt(r[0],-10,y,2.2,'#14161c');txt(r[1],.4,y,2.2,j?'#2f8a3a':'#d42a20')});al(a,()=>{txt(r[2],10.8,y,2.4,'#14161c');txt(r[3],5.5,y-.1,2.4,j?'#2f8a3a':'#d42a20')});L('rgba(20,22,28,.2)',.2,-14,y+3,14,y+3)});
+  g.restore();const pj=live('rhyme')?min(W.ST,2)-1:1;if(pj>=0){const px=34+sin(T*6)*.8,py=20+pj*9+cos(T*5)*.3;L('#e2a83a',1,px,py,px+6,py-5);P('#3a3f4a',[[px,py],[px+.4,py-1.2],[px-.6,py-.4]],0)}
+  al(ap('rhyme',0),()=>lab('WEST: ADD',12,36,'#d42a20',1.3));al(ap('rhyme',1),()=>lab('EAST: SUBTRACT',33,36,'#2f8a3a',1.3))},
+ deviation(st){cockpitWin();BX('#3a3f4a',0,14,SW,30,.4);
+  /* the engine behind the panel and the radio stack: metal and electrics */BX('#8d97a3',2,16,12,10,.45);for(let k=0;k<3;k++)O('#5f6873',5+k*3.4,21,1.3,.3);txt('ENGINE',8,17.8,1,'#14161c');
+  BX('#1b1f27',33,16,11,10,.45);for(let k=0;k<3;k++){BX('#2a3a5a',34,17+k*3,9,2.4,.25);O(sin(T*4+k)>0?'#2fbf4f':'#1a5a2a',42,18.2+k*3,.3,0)}txt('RADIO',38.5,27.4,1,'#ffcf24');
+  const pull=ap('deviation',0);if(pull)for(let k=0;k<4;k++){const q=(T*.6+k/4)%1;al(pull*(1-q),()=>{g.strokeStyle='#ffcf24';g.lineWidth=.35;g.beginPath();g.arc(14,21,2+q*8,-.6,.6);g.stroke();g.beginPath();g.arc(33,21,2+q*8,PI-.6,PI+.6);g.stroke()})}
+  const cx=23,cy=30,r=10;O('#2a2f36',cx,cy,r+1.2,.5);O('#f4f4f4',cx,cy,r,.4);roseTop(cx,cy,r*.92,{c:'#14161c',cs:[1,.35],ic:'#9aa4aa'});
+  const dv=.32*ap('deviation',1)+.04*sin(T*1.5)*ap('deviation',1);g.setLineDash([.9,.6]);L('#1f6fb5',.6,cx,cy,cx,cy-r*1.6);g.setLineDash([]);
+  needleC(cx,cy,dv,r*.8);al(ap('deviation',1),()=>{L('#d42a20',.4,cx,cy,cx+sin(dv)*r*1.6,cy-cos(dv)*r*1.6);lab('COMPASS NORTH',cx+12,cy-r*1.5,'#d42a20',1.15)});lab('MAGNETIC NORTH',cx-10,cy-r*1.62,'#1f6fb5',1.15);
+  al(ap('deviation',2),()=>{g.strokeStyle='#ffcf24';g.lineWidth=1;g.beginPath();g.arc(cx,cy,r*1.25,-PI/2,-PI/2+dv);g.stroke();lab('DEVIATION',cx+9,cy-r*.9,'#a87a10',1.25)});
+  al(ap('deviation',0),()=>{lab('METAL',8,30,'#5f6873',1.15);lab('ELECTRICS',39,30,'#1d3f7a',1.15)})},
+ swing(st){apronTop();BX('#8cc46a',0,-7,SW,6,0);for(let k=0;k<12;k++)spruce(k*4+1,-1,4+R(k)*2);
+  const cx=18,cy=19,r=15;O('#b0b6bc',cx,cy,r+1.6,.4);roseTop(cx,cy,r,{c:'#fff',lc:'#fff',cc:'#fff',ic:'rgba(255,255,255,.75)'});
+  const KN=[0,30,60,90,120,150],RD=[359,30,60,88,120,152];const n=live('swing')?(W.ST>=1?floor(W.SE/2.2)%6:0):5,f=live('swing')&&W.ST>=1?sm(clamp((W.SE%2.2)/1)):1;
+  const hd=live('swing')&&W.ST>=1?KN[(n+5)%6]+(n?30:-150)*f:KN[n];bigTop(cx,cy,.26,{spin:ap('swing',1)?1:0},(hd-90)*PI/180);
+  al(ap('swing',1),()=>{O(sin(T*8)>0?'#d42a20':'#5a1a1a',cx,cy,.5,.15)});
+  BX('#8a6238',32,1,13,37,.45);BX('#fdf8ea',33,3,11,34,.3);BX('#8d97a3',36,.2,5,2,.3);txt('KNOWN',35.8,5.6,1.05,'#1d3f7a');txt('READ',41,5.6,1.05,'#d42a20');L('#1d3f7a',.25,33.6,7,43.4,7);
+  const rows=ap('swing',1)?(live('swing')&&W.ST===2?n+(f>.9?1:0):6):0;for(let i=0;i<min(rows,6);i++){txt(h3(KN[i])+'°',35.8,9.4+i*4,1.3,'#14161c');txt(h3(RD[i])+'°',41,9.4+i*4,1.3,'#d42a20')}
+  al(ap('swing',0),()=>lab('KNOWN HEADING',cx,cy+r+4,'#1d3f7a',1.3));al(ap('swing',1),()=>lab('ENGINE RUNNING',cx,-4,'#d42a20',1.2));
+  al(ap('swing',2),()=>{BX('#fff',33.6,32.6,9.8,3.4,.3);txt('CORRECTION CARD',38.5,34.4,.82,'#14161c');lab('PLACED IN THE AIRCRAFT',22,39.6,'#2f8a3a',1.2)})},
+ card(st){cockpitWin();glare(12);compF(23,4.4,20,90+3*sin(T*.4),{read:false});L('#5f6873',.8,23,8.6,23,12.4);
+  const F=[0,30,60,90,120,150,180,210,240,270,300,330],ST=[359,30,60,88,120,152,183,212,240,268,300,329];BX('#fdf8ea',2,14.6,42,20,.45);
+  for(let b=0;b<2;b++){const y=16.2+b*9.4;txt('FOR',5.4,y+1.6,1.25,'#1d3f7a');txt('STEER',5.4,y+5.2,1.25,'#d42a20');for(let i=0;i<6;i++){const j=b*6+i,x=13+i*5.3;
+   const hi=(j===3&&ap('card',0))||((j===5||j===6)&&ap('card',1));if(hi)BX('rgba(255,207,36,.55)',x-2.5,y,5,7.2,0);txt(String(F[j])+'°',x,y+1.6,1.3,'#14161c');txt(String(ST[j])+'°',x,y+5.2,1.3,'#14161c');L('rgba(20,22,28,.25)',.15,x-2.65,y,x-2.65,y+7.2)}L('rgba(20,22,28,.3)',.2,3,y+3.4,43,y+3.4)}
+  al(ap('card',0),()=>{lab('FOR 090°, STEER 088°',23,37,'#d42a20',1.25)});
+  al(ap('card',1),()=>{const p=live('card')&&W.ST===2?sm(clamp(W.SE*.8)):1;lab('161°',14,40.6,'#1d3f7a',1.25);arrow(17.6,40.6,23,40.6,'#14161c',.4,.6);al(p,()=>lab('ABOUT 163°',30,40.6,'#2f8a3a',1.25))})},
+ dip(st){BX(NAV,0,-7,SW,GY+8,0);stars(36,0,-7,SW,GY+8);for(let k=0;k<5;k++){const x=10+k*6,y=-4+sin(T*.7+k)*.8;al(.25+.15*sin(T*1.1+k),()=>{g.fillStyle=lg(0,y-3,0,y+5,'rgba(80,255,170,0)','rgba(80,255,170,.8)','rgba(80,255,170,0)');g.fillRect(x-2.4,y-3,4.8,8)})}
+  const cx=20,cy=19,r=11;al(.4+.6*ap('dip',0),()=>field(cx,cy,r,{tilt:0,L:[1.4,2,2.9],flow:1}));earthBall(cx,cy,r);
+  L('rgba(255,255,255,.6)',.25,cx-r,cy,cx+r,cy);
+  /* needles on stands at the equator, mid-latitude and near the pole, each lying along the line of force */
+  const N=[[0,'EQUATOR'],[.75,''],[1.25,'POLE']];N.forEach(([lat,t],i)=>{const sx=cx+cos(lat)*r,sy=cy-sin(lat)*r,dp=ap('dip',1)*(i===0?0:i===1?.75:1.25)*(1+.04*sin(T*2+i));
+   const ox=sx+cos(lat)*4.4,oy=sy-sin(lat)*4.4;L('#9aa4aa',.4,sx,sy,ox,oy);g.save();g.translate(ox,oy);g.rotate(-PI/2+dp);P('#d42a20',[[0,-3.6],[.7,0],[-.7,0]],.3);P('#f4f4f4',[[0,3.6],[.7,0],[-.7,0]],.3);O(BRASS,0,0,.55,.2);g.restore()});
+  al(ap('dip',0),()=>{lab('LEVEL AT THE EQUATOR',33,23.6,'#1f6fb5',1.1);lab('DOWN INTO THE POLES',13,-2.8,'#a87a10',1.1)});
+  al(ap('dip',1),()=>lab('NEEDLE DIPS',38,4.6,'#d42a20',1.2));
+  al(ap('dip',2),()=>{lab('MORE NEAR THE POLES',22,35.2,'#14161c',1.2);lab('REDUCED, NOT ELIMINATED',22,39.4,'#2f8a3a',1.1)})},
+ turn(st){BX('#b8c4a0',0,-7,SW,GY+8,0);for(let k=0;k<14;k++)O('#6f9fc4',R(k+3)*SW,-6+R(k+11)*48,1+R(k+2)*2,.25,.6+R(k+5));for(let k=0;k<3;k++){const y=((k*17+T*2)%60)-10;al(.7,()=>cloud(30+k*5,y,.8))}
+  g.strokeStyle='#6f9fc4';g.lineWidth=1.1;g.beginPath();g.moveTo(-2,30);g.bezierCurveTo(8,24,12,40,22,32);g.bezierCurveTo(28,27,30,22,48,20);g.stroke();for(let k=0;k<16;k++)O('#8fa77e',R(k+60)*SW,-4+R(k+70)*46,.8,0,.4);
+  const mode=live('turn')?(W.ST>=2?1:0):(stOf('turn')>=9?1:0);const u=((T*.25)%1),ang=sm(clamp(u*1.25))*90,act=(mode?180:0)+ang,cmp=mode?act+ang*.45:act-ang*.55;
+  const cx=20,cy=10,rr=11;g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.6;g.setLineDash([1,.8]);g.beginPath();if(!mode)g.arc(cx,cy,rr,PI,PI*1.5);else g.arc(cx,cy,rr,0,PI*.5);g.stroke();g.setLineDash([]);
+  const pa=mode?ang*PI/180:PI+ang*PI/180,ppx=cx+cos(pa)*rr,ppy=cy+sin(pa)*rr;bigTop(ppx,ppy,.26,{},(act-90)*PI/180);L('rgba(255,255,255,.5)',.3,ppx,ppy,ppx-cos((act-90)*PI/180)*4,ppy-sin((act-90)*PI/180)*4);
+  O('#fff',5,-2.4,2.2,.35);arrow(5,-.6,5,-4.2,'#d42a20',.45,.6);txt('N',5,1.2,1.2,'#14161c');
+  compF(33,29,18,cmp,{read:false});RR('#fff',25,35,16,4.6,.5,.3);txt('ACTUAL '+h3(act)+'°',33,36.4,1.25,'#14161c');txt('COMPASS '+h3(cmp)+'°',33,38.4,1.25,'#d42a20');
+  if(st>=1||!live('turn'))al(ap('turn',0),()=>lab(mode?'FROM SOUTH: LEADS':'FROM NORTH: LAGS',33,21.4,mode?'#2f8a3a':'#d42a20',1.3));
+  al(ap('turn',2),()=>{O('#2e74b8',8,36,4,.35);O(SNOW,8,32.4,2,.2,.8);L('#fff',.25,4,36,12,36);lab('POLES: MOST',10,29,'#14161c',1);lab('EQUATOR: LEAST',10,41.4,'#14161c',1)})},
+ accel(st){BX(lg(0,-7,0,30,'#6fb8ea','#d6eefb'),0,-7,SW,34,0);BX('#b8c4a0',0,27,SW,17,.3);for(let k=0;k<10;k++)O('#6f9fc4',R(k)*SW,30+R(k+3)*12,1.2+R(k+1)*2,.2,.5);
+  const ph=live('accel')?W.ST:3;const sp=ph===1?2.4:ph===2?.5:1.2;for(let k=0;k<5;k++){const x=((k*12-T*14*sp)%60+60)%60-8;cloud(x,-2+k%3*3,.6)}
+  for(let k=0;k<12;k++){const x=((k*5-T*20*sp)%50+50)%50-2;L('rgba(255,255,255,.7)',.3,x,20+k%4*1.6,x+3*sp,20+k%4*1.6)}
+  AC(24+(ph===1?2*sm(clamp(W.SE)):ph===2?-2*sm(clamp(W.SE)):0),24,1.6,()=>bush({fly:1}));lab('EAST',40,15,'#14161c',1.2);
+  const e=ph===1?-18*sm(clamp(W.SE*.8)):ph===2?18*sm(clamp(W.SE*.8)):0;compF(23,4.6,20,90+e,{read:true});
+  al(ap('accel',0),()=>{if(ph===1||ph>2)lab(ph===1?'SPEED UP: TURN TOWARD NORTH':'',23,38.6,'#d42a20',1.15)});
+  if(ph===2)lab('SLOW DOWN: TURN TOWARD SOUTH',23,38.6,'#1f6fb5',1.15);if(ph>=3)lab('STEADY: READS CORRECTLY',23,38.6,'#2f8a3a',1.2)},
+ end(st){BX(NAV,0,-7,SW,GY+8,0);stars(50,0,-7,SW,30);for(let k=0;k<7;k++){const x=4+k*6.2,y=-2+sin(T*.6+k*.8)*1.4;g.fillStyle=lg(0,y-4,0,y+9,'rgba(80,255,170,0)','rgba(80,255,170,.75)','rgba(120,90,255,0)');g.beginPath();g.moveTo(x-3,y-4);g.quadraticCurveTo(x+sin(T+k)*2,y+2,x-2,y+9);g.lineTo(x+3,y+9);g.quadraticCurveTo(x+2+sin(T+k)*2,y+2,x+3,y-4);g.fill()}
+  P('#c9d6e2',[[0,22],[8,18],[14,21],[22,16],[30,20],[38,17],[46,21],[46,30],[0,30]],.4);BX(ICE,0,26,SW,18,.3);for(let k=0;k<6;k++)L('rgba(255,255,255,.7)',.3,k*8,30+k%2*4,k*8+6,30+k%2*4);
+  for(let k=0;k<5;k++){O(sin(T*3+k)>0?'#ffcf24':'#a88a20',3+k*5,34,.35,0)}
+  AC(16,34,1.3,()=>bush({ski:1}));/* an inukshuk on the ridge */[[36,24,3,1.4],[36.6,21.4,1.4,1.2],[35.4,21.4,1.4,1.2],[34,19.6,5.6,1],[35.4,17.4,1.6,1.2],[35.6,15.6,1.2,1]].forEach(([x,y,w,h])=>BX('#8d97a3',x-w/2+1,y,w,h,.3));
+  O('#fff',8,-1,2.2,.3);needleC(8,-1,.1*sin(T),1.6)}
+};
+function gapBG(id,i){const x1=pxx(id),x0=x1-GAP-(i?0:80),nt=MOOD[id]==='night';if(nt){BX(lg(0,-60,0,60,'#0e1830','#22345a'),x0,-120,x1-x0+1,260,0);g.save();g.translate(x0,-40);for(let k=0;k<26;k++){const a=.3+.4*abs(sin(T*1.3+k*2.1+i));al(a,()=>O('#fff',R(k+i*40)*(x1-x0),R(k+i*40+9)*90,.2,0))}g.restore();return}
+ const north=i/PANS.length;BX(lg(0,-60,0,40,'#bfe2f7','#e3f2fb'),x0,-120,x1-x0+1,260,0);
+ P(north>.6?'#d6e1ea':'#b7d2a6',[[x0,36],[x0+14,32.6],[x0+28,35],[x1,31.6],[x1,140],[x0,140]],0);BX(north>.6?'#eef3f7':'#a6cf8c',x0,40,x1-x0,100,0);
+ if(north<.7)for(let k=0;k<14;k++)al(.55,()=>spruce(x0+k*(x1-x0)/14+1,41,2.6+R(k+i)*1.8,SPR2))}
+/* a quick check stop: three small views of the part just taught, each lighting up when its answer is shown */
+const CHKV={chk1:[['earth',23,17,1.05],['rose',9,18,1.5],['rose',28,10,1.2]],chk2:[['lubber',22,9,1.25],['lubber',22,9,1.7],['liquid',23,20,1]],chk3:[['variation',22,14,1],['lines',22,14,1],['rhyme',23,22,1]],chk4:[['card',23,24,1],['turn',24,22,1],['accel',23,13,1]]};
+const MINI=[[1.6,-6,21,23],[23.4,-6,21,23],[1.6,18.4,42.8,23]];
+function chkPan(id){BX('#2a3346',0,-7,SW,GY+8,0);for(let k=0;k<12;k++)L('rgba(255,255,255,.05)',.3,0,-7+k*4.4,SW,-7+k*4.4);const n=live(id)?W.ST:3;
+ CHKV[id].forEach(([src,cx,cy,z],i)=>{const [x,y,w,h]=MINI[i],on=i<n;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x+w/2,y+h/2);g.scale(z*w/46*(i===2?1:1),z*w/46);g.translate(-cx,-cy);PAN[src](9);g.restore();
+  if(!on)BX('rgba(20,26,40,.62)',x,y,w,h,0);BX(null,x,y,w,h,.5);O(on?'#2f8a3a':'#ffcf24',x+2.6,y+2.6,1.9,.35);txt(String(i+1),x+2.6,y+2.8,2.4,on?'#fff':'#14161c');
+  if(on&&live(id)&&W.ST===i+1){const q=clamp(W.SE*2);al(1-q,()=>{g.strokeStyle='#ffcf24';g.lineWidth=1.2;g.strokeRect(x-q*2,y-q*2,w+q*4,h+q*4)})}})}
+PAN.chk1=()=>chkPan('chk1');PAN.chk2=()=>chkPan('chk2');PAN.chk3=()=>chkPan('chk3');PAN.chk4=()=>chkPan('chk4');
+function scene(){BX('#bfe2f7',-120,-140,PANS.length*STR+260,320,0);PANS.forEach((id,i)=>gapBG(id,i));PANS.forEach(id=>{const x=pxx(id);BX('rgba(0,0,0,.22)',x+1.6,-6,SW-1.2,GY+8,0);g.save();g.beginPath();g.rect(x+.6,-7,SW-1.2,GY+8);g.clip();g.translate(x,0);PAN[id](stOf(id));g.restore();panelFrame(id)})}
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};if(PANS.includes(id))FIT[id]=fitR([pxx(id),-7,pxx(id)+SW,GY+1])});
+MOOD.earth='night';MOOD.dip='night';MOOD.end='night';
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
