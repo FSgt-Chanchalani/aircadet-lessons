@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M331.01 Décrire la stabilité d'un aéronef</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M331.01, décrire la stabilité de l’aéronef. La veine d’essai d’une soufflerie : un modèle d’aéronef sur son dard dans des filets de fumée est poussé et revient, reste ou s’éloigne; la stabilité positive, neutre et négative sur un écran de données; les trois axes, le roulis, le tangage et le lacet; le plan fixe horizontal comme contrepoids, le centre de gravité trop à l’avant ou trop à l’arrière, le dièdre et le dièdre négatif, la flèche, l’effet de quille et la dérive qui fait l’effet girouette.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly flight-test engineer at the wind tunnel: short, exact, delighted when a model comes back by itself.
+   IDEA: a wind tunnel test section. A model aircraft on its sting sits in smoke streams; a pink push hits it and it comes back, stays or runs away. Side, front and top views show pitch, roll and yaw, the stabilizer, the centre of gravity, dihedral, sweepback, keel effect and the fin, with a data screen tracing the motion.
+   PICTURE: thick glass in a steel frame, dashed white smoke streams flowing left to right, a contraction cone and diffuser, pipes along a ribbed wall, a yellow walkway railing, a blinking AIR ON light; inked cartoon cadets at the console for the checks.
+   COLOUR and TYPE: tunnel greys, glass blue-white, safety yellow, push pink, lift green, model cream and red. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the tunnel right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#d9dfe5;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M331.01 · 60 min</p><h1 class="lt">Décrire la stabilité d'un aéronef</h1><p class="big">Écarté de sa route, il <b>revient</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Décrire la stabilité de l’aéronef.</p><p>À la fin de cette leçon, vous aurez décrit la stabilité de l’aéronef.</p></aside></section>
+
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Pourquoi les avions ont cette allure</h2><p class="big">Le <b>mauvais temps</b></p><p class="big">Les <b>manœuvres</b> brusques</p></div><aside class="say" hidden><p>Il est important de décrire la stabilité de l’aéronef pour comprendre pourquoi les aéronefs sont conçus avec certaines caractéristiques.</p><p>Vous comprendrez aussi comment un aéronef réagit quand il vole dans de la turbulence ou quand il est soumis à des manœuvres brusques.</p></aside></section>
+
+<section class="slide" data-id="stab" data-steps="1"><div class="col"><p class="k">Stabilité · 15 min</p><h2>Stabilité</h2><p class="big">Reste droit, en palier, <b>à l’endroit</b></p><p class="big" data-s="1">Poussé? Il <b>revient</b> sans l’aide du pilote</p></div><aside class="say" hidden><p>Stabilité : la tendance d’un aéronef en vol à rester en vol rectiligne, en palier et à l’endroit, et à revenir à cette assiette, s’il en est écarté, sans mesure corrective du pilote.</p></aside></section>
+
+<section class="slide" data-id="statdyn" data-steps="2"><div class="col"><p class="k">Stabilité</p><h2>Statique et dynamique</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Statique</strong>Le <b>premier</b> mouvement de retour</li>
+<li class="big" data-s="2"><strong>Dynamique</strong>Le retour <b>global</b></li></ul></div><aside class="say" hidden><p>Stabilité statique : la tendance initiale d’un aéronef à revenir à son assiette d’origine, s’il en est écarté.</p><p>Stabilité dynamique : la tendance globale d’un aéronef à revenir à son assiette d’origine.</p></aside></section>
+
+<section class="slide" data-id="pnn" data-steps="3"><div class="col"><p class="k">Stabilité</p><h2>Positive, neutre, négative</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><strong>Positive</strong><b>Revient</b> d’elle-même</li>
+<li class="big" data-s="2"><strong>Neutre</strong><b>Reste</b> là où on l’a poussé</li>
+<li class="big" data-s="3"><strong>Négative</strong>Continue de s’<b>éloigner</b></li></ul></div><aside class="say" hidden><p>Stabilité positive : l’aéronef peut revenir à son assiette d’origine sans aucune mesure corrective.</p><p>Stabilité neutre : l’aéronef reste dans la nouvelle assiette de vol après avoir été écarté, sans revenir à son assiette d’origine ni continuer à s’en éloigner.</p><p>Stabilité négative : l’aéronef continue de s’éloigner de son assiette d’origine après avoir été écarté.</p></aside></section>
+
+<section class="slide" data-id="act"><div class="col"><p class="k">Activité · 10 min</p><h2>Quatre stations</h2><p class="big">Visitez <b>chaque</b> station</p><p class="big">Ensuite : qu’avez-vous <b>vu</b>?</p></div><aside class="say" hidden><p>Activité, 10 minutes : une façon pratique de montrer les différents types de stabilité de l’aéronef. Ressources : une balle de tennis, trois billes, une table, du ruban adhésif et deux bols, installés en quatre stations comme le décrit l’annexe A du guide.</p><p>Divisez les cadets en quatre groupes de taille égale. Assignez chaque groupe à une station. Demandez à chaque groupe de faire l’activité à chaque station.</p><p>Une fois que les cadets sont passés à toutes les stations, demandez-leur ce qu’ils ont observé.</p></aside></section>
+
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Stabilité statique?</span><div class="ans" data-s="1"><span><span>La tendance <b>initiale</b> à revenir</span></span></div></li>
+<li><span class="q">Stabilité dynamique?</span><div class="ans" data-s="2"><span><span>La tendance <b>globale</b> à revenir</span></span></div></li>
+<li><span class="q">Reste dans la nouvelle assiette?</span><div class="ans" data-s="3"><span><span>Stabilité <b>neutre</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la stabilité statique? La tendance initiale d’un aéronef à revenir à son assiette d’origine, s’il en est écarté.</p><p>Q2. Qu’est-ce que la stabilité dynamique? La tendance globale d’un aéronef à revenir à son assiette d’origine.</p><p>Q3. Quelle stabilité veut dire que l’aéronef reste dans la nouvelle assiette, sans revenir ni s’éloigner? La stabilité neutre.</p><p>La participation des cadets à l’activité sur la stabilité sert de confirmation de ce point d’enseignement.</p></aside></section>
+
+<section class="slide" data-id="axes" data-steps="1"><div class="col"><p class="k">Axes · 10 min</p><h2>Trois axes</h2><p class="big">Des <b>lignes droites</b> imaginaires</p><p class="big" data-s="1">Toutes se croisent au <b>centre de gravité</b></p></div><aside class="say" hidden><p>Présentez la diapositive des axes (annexe B) et montrez chaque axe avec le modèle d’aéronef.</p><p>Chaque axe est une ligne droite imaginaire qui traverse l’aéronef dans une direction particulière. Les trois axes se croisent au centre de gravité.</p><p>Demandez : quels sont les trois axes d’un aéronef?</p></aside></section>
+
+<section class="slide" data-id="roll" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Axe longitudinal</h2><p class="big">Du nez à la <b>queue</b></p><p class="big" data-s="1">Mouvement : <b>roulis</b></p></div><aside class="say" hidden><p>Axe longitudinal et roulis : cet axe parcourt la longueur de l’aéronef, du bout du nez à l’extrémité de l’empennage. Le mouvement autour de cet axe est le roulis.</p><p>Demandez : quelle gouverne contrôle le roulis? (Les ailerons.)</p></aside></section>
+
+<section class="slide" data-id="pitch" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Axe latéral</h2><p class="big">D’un bout d’aile à <b>l’autre</b></p><p class="big" data-s="1">Mouvement : <b>tangage</b></p></div><aside class="say" hidden><p>Axe latéral et tangage : cet axe traverse les ailes de l’aéronef, d’un bout d’aile à l’autre. Le mouvement autour de cet axe est le tangage.</p><p>Demandez : quelle gouverne contrôle le tangage? (La gouverne de profondeur.)</p></aside></section>
+
+<section class="slide" data-id="yaw" data-steps="1"><div class="col"><p class="k">Axes</p><h2>Axe normal (vertical)</h2><p class="big">Du haut vers le <b>bas</b></p><p class="big" data-s="1">Mouvement : <b>lacet</b></p></div><aside class="say" hidden><p>Axe normal (vertical) et lacet : cet axe traverse l’aéronef verticalement, du haut vers le bas. Le mouvement autour de cet axe est le lacet.</p><p>Demandez : quelle gouverne contrôle le lacet? (La gouverne de direction.)</p></aside></section>
+
+<section class="slide" data-id="paper"><div class="col"><p class="k">Activité</p><h2>Avion en papier</h2><p class="big">Marquez les <b>trois axes</b></p><p class="big">Montrez le mouvement annoncé</p></div><aside class="say" hidden><p>Demandez aux cadets de fabriquer un avion en papier et d’y marquer chacun des axes.</p><p>Demandez-leur de tenir leur avion en l’air pendant que vous annoncez un mouvement (par exemple, le roulis), qu’ils montrent individuellement avec leur avion.</p><p>La participation des cadets à l’activité de l’avion en papier sert de confirmation de ce point d’enseignement.</p></aside></section>
+
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Où les axes se croisent-ils?</span><div class="ans" data-s="1"><span><span>Au <b>centre de gravité</b></span></span></div></li>
+<li><span class="q">Axe du nez à la queue?</span><div class="ans" data-s="2"><span><span><b>Longitudinal</b> : roulis</span></span></div></li>
+<li><span class="q">D’un bout d’aile à l’autre?</span><div class="ans" data-s="3"><span><span><b>Latéral</b> : tangage</span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Où les trois axes se croisent-ils? Au centre de gravité.</p><p>Q2. Quel axe va du bout du nez à l’extrémité de l’empennage, et quel mouvement se fait autour de lui? L’axe longitudinal : le roulis.</p><p>Q3. Quel axe va d’un bout d’aile à l’autre, et quel mouvement se fait autour de lui? L’axe latéral : le tangage.</p></aside></section>
+
+<section class="slide" data-id="long" data-steps="2"><div class="col"><p class="k">Stabilité longitudinale · 10 min</p><h2>Stabilité en tangage</h2><p class="big">Autour de l’axe <b>latéral</b></p><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Plan fixe</b> horizontal</li>
+<li class="big" data-s="2">Centre de <b>gravité</b></li></ul></div><aside class="say" hidden><p>La stabilité longitudinale est la stabilité autour de l’axe latéral; on l’appelle stabilité en tangage. Pour obtenir la stabilité longitudinale, les aéronefs sont conçus pour être lourds du nez s’ils sont chargés correctement.</p><p>Deux facteurs principaux influencent la stabilité longitudinale : le plan fixe horizontal,</p><p>et le centre de gravité.</p></aside></section>
+
+<section class="slide" data-id="stabz" data-steps="2"><div class="col"><p class="k">Stabilité longitudinale</p><h2>Le plan fixe horizontal</h2><p class="big" data-s="1">Un <b>contrepoids</b> sur un levier</p><p class="big" data-s="2">Nez en haut, queue en bas : <b>plus de portance</b></p></div><aside class="say" hidden><p>Le plan fixe horizontal est situé à l’arrière de l’aéronef. Son rôle ressemble à celui d’un contrepoids au bout d’un levier.</p><p>Quand le nez de l’aéronef est poussé vers le haut, cela force la queue vers le bas. Comme le plan fixe rencontre maintenant l’écoulement d’air à un angle d’attaque plus grand, il produit plus de portance. Cette portance supplémentaire contre la perturbation initiale. Utilisez le modèle d’avion pour le démontrer.</p></aside></section>
+
+<section class="slide" data-id="cg" data-steps="2"><div class="col"><p class="k">Stabilité longitudinale</p><h2>Le centre de gravité</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><strong>Trop à l’avant</strong>Nez en bas : <b>accélère</b>, perd de l’altitude</li>
+<li class="big" data-s="2"><strong>Trop à l’arrière</strong>Nez en haut : <b>ralentit</b>, puis décroche</li></ul></div><aside class="say" hidden><p>Chaque aéronef a un centre de gravité naturel, propre à sa conception. À mesure que l’aéronef est chargé, le centre de gravité peut changer. Un changement important peut nuire à la stabilité.</p><p>Utilisez le modèle d’avion pour montrer un centre de gravité trop à l’avant. Trop à l’avant : une tendance à piquer du nez. Le pilote doit tirer excessivement sur les commandes pour maintenir un vol normal. Sans correction, l’aéronef accélère et perd de l’altitude.</p><p>Utilisez le modèle d’avion pour montrer un centre de gravité trop à l’arrière. Trop à l’arrière : une tendance à cabrer. Le pilote doit pousser excessivement sur les commandes. Sans correction, l’aéronef ralentit et finit par décrocher.</p></aside></section>
+
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Stabilité longitudinale?</span><div class="ans" data-s="1"><span><span>Autour de l’axe <b>latéral</b></span></span></div></li>
+<li><span class="q">Le plan fixe agit comme?</span><div class="ans" data-s="2"><span><span>Un <b>contrepoids</b> sur un levier</span></span></div></li>
+<li><span class="q">Danger d’un CG trop à l’arrière?</span><div class="ans" data-s="3"><span><span><b>Décrochage</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la stabilité longitudinale? La stabilité autour de l’axe latéral.</p><p>Q2. À quoi ressemble le rôle du plan fixe horizontal? À un contrepoids au bout d’un levier.</p><p>Q3. Quel est le danger d’un centre de gravité trop à l’arrière? Le décrochage.</p></aside></section>
+
+<section class="slide" data-id="lat" data-steps="3"><div class="col"><p class="k">Stabilité latérale · 10 min</p><h2>Stabilité en roulis</h2><p class="big">Autour de l’axe <b>longitudinal</b></p><ul class="ls" data-steps="3">
+<li class="big" data-s="1"><b>Dièdre</b></li>
+<li class="big" data-s="2"><b>Flèche</b></li>
+<li class="big" data-s="3">Effet de <b>quille</b></li></ul></div><aside class="say" hidden><p>La stabilité latérale est la stabilité autour de l’axe longitudinal; on l’appelle stabilité en roulis. Pour obtenir la stabilité latérale, certaines caractéristiques de conception sont intégrées à l’aéronef. Trois de ces caractéristiques sont :</p><p>le dièdre,</p><p>la flèche,</p><p>et l’effet de quille.</p></aside></section>
+
+<section class="slide" data-id="dihedral" data-steps="2"><div class="col"><p class="k">Stabilité latérale</p><h2>Dièdre</h2><p class="big">Bouts d’aile <b>plus hauts</b> que l’emplanture</p><p class="big" data-s="1">L’aile basse obtient <b>plus de portance</b></p><p class="big" data-s="2"><b>Dièdre négatif</b> : moins stable</p></div><aside class="say" hidden><p>Le dièdre est l’angle que font les ailes avec le plan horizontal. Vues de face, les ailes s’éloignent graduellement du sol, de sorte que le bout d’aile est plus haut que l’emplanture. Cela aide la stabilité latérale en changeant l’angle que fait le bord d’attaque avec l’écoulement d’air.</p><p>Quand un aéronef à ailes en dièdre est forcé en glissade, l’aile qui descend rencontre l’écoulement d’air à angle droit. Cela augmente la portance produite par cette aile, ce qui la ramène en place. Utilisez le modèle d’avion pour montrer le dièdre.</p><p>Certains aéronefs sont conçus avec un dièdre négatif, aussi appelé anhédral. Le dièdre négatif agit à l’opposé du dièdre, ce qui donne moins de stabilité. On le trouve habituellement sur des aéronefs qui ont à la fois de la flèche et un effet de quille.</p></aside></section>
+
+<section class="slide" data-id="sweep" data-steps="1"><div class="col"><p class="k">Stabilité latérale</p><h2>Flèche</h2><p class="big">Les ailes sont inclinées vers l’<b>arrière</b></p><p class="big" data-s="1">L’aile basse rencontre l’air de face : <b>plus de portance</b></p></div><aside class="say" hidden><p>Comme le dièdre, la flèche est une caractéristique de conception où les ailes sont inclinées vers l’arrière au lieu de sortir tout droit du fuselage. Cela aide la stabilité latérale en changeant l’angle que fait le bord d’attaque avec l’écoulement d’air.</p><p>Quand un aéronef à ailes en flèche est forcé en glissade, l’aile qui descend rencontre l’écoulement d’air à angle droit. Cela augmente la portance produite par cette aile, ce qui la ramène en place. Utilisez le modèle d’avion pour montrer la flèche.</p></aside></section>
+
+<section class="slide" data-id="keel" data-steps="1"><div class="col"><p class="k">Stabilité latérale</p><h2>Effet de quille</h2><p class="big">Aile haute : le fuselage pend <b>en dessous</b></p><p class="big" data-s="1">Il revient comme un <b>pendule</b></p></div><aside class="say" hidden><p>Alors que le dièdre et la flèche se trouvent habituellement sur les aéronefs à aile basse, les aéronefs à aile haute ont une stabilité intégrée. Comme la plus grande partie de l’aéronef est sous le plan des ailes, elle agit comme une quille.</p><p>Quand une aile est soulevée par une perturbation, le fuselage agit comme un pendule et ramène l’aéronef en position. Utilisez le modèle d’avion pour montrer l’effet de quille.</p></aside></section>
+
+<section class="slide" data-id="chk4" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Stabilité latérale?</span><div class="ans" data-s="1"><span><span>Autour de l’axe <b>longitudinal</b></span></span></div></li>
+<li><span class="q">Trois caractéristiques de conception?</span><div class="ans" data-s="2"><span><span>Dièdre, flèche, <b>effet de quille</b></span></span></div></li>
+<li><span class="q">Comment fonctionne l’effet de quille?</span><div class="ans" data-s="3"><span><span>Le fuselage revient comme un <b>pendule</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la stabilité latérale? La stabilité autour de l’axe longitudinal.</p><p>Q2. Quelles sont trois caractéristiques de conception qui procurent la stabilité latérale? Le dièdre, la flèche et l’effet de quille.</p><p>Q3. Comment fonctionne l’effet de quille? Quand une aile est soulevée par une perturbation, le fuselage agit comme un pendule et ramène l’aéronef en position.</p></aside></section>
+
+<section class="slide" data-id="dir" data-steps="2"><div class="col"><p class="k">Stabilité directionnelle · 5 min</p><h2>Stabilité en lacet : la dérive</h2><p class="big">L’air frappe la <b>dérive</b>, le nez revient</p><p class="big" data-s="1">C’est l’<b>effet girouette</b></p><p class="big" data-s="2">Plus de surface latérale <b>derrière</b> le CG</p></div><aside class="say" hidden><p>La stabilité directionnelle est la stabilité autour de l’axe vertical ou normal. Le principal facteur qui influence la stabilité directionnelle est la surface verticale de l’empennage, ou dérive.</p><p>Les avions ont tendance à toujours voler face à l’écoulement d’air relatif. Cette tendance, appelée effet girouette, est le résultat direct de la dérive verticale. Si l’aéronef fait un lacet et s’écarte de sa route, l’écoulement d’air frappe la dérive de côté et la ramène en position. Utilisez le modèle d’avion pour le démontrer.</p><p>Cela fonctionne seulement si la surface latérale de l’aéronef est plus grande derrière le centre de gravité que devant le centre de gravité.</p></aside></section>
+
+<section class="slide" data-id="chk5" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Stabilité directionnelle?</span><div class="ans" data-s="1"><span><span>Autour de l’axe <b>normal</b> (vertical)</span></span></div></li>
+<li><span class="q">Facteur principal?</span><div class="ans" data-s="2"><span><span>La surface verticale de l’empennage, ou <b>dérive</b></span></span></div></li>
+<li><span class="q">Effet de la dérive?</span><div class="ans" data-s="3"><span><span>L’air la frappe de côté et la <b>ramène</b></span></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que la stabilité directionnelle? La stabilité autour de l’axe vertical ou normal.</p><p>Q2. Quel est le principal facteur qui influence la stabilité directionnelle? La surface verticale de l’empennage, ou dérive.</p><p>Q3. Quel est l’effet de la dérive? Si l’avion fait un lacet et s’écarte de sa route, l’écoulement d’air frappe la dérive de côté et le ramène en position.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#1c2d6b,#2456c8,#ff4fa3" data-fx="planes" data-qs="note"><ul class="fin-sum"><li><b>Stabilité</b> : écarté, il revient sans l’aide du pilote.</li><li><b>Tangage</b> : plan fixe et CG. <b>Roulis</b> : dièdre, flèche, effet de quille.</li><li><b>Lacet</b> : la dérive ramène le nez face à l’écoulement d’air.</li></ul><p class="fin-close">Tous les avions sont conçus avec de la stabilité.</p><p class="fin-note">Demandez : qu’est-ce que la stabilité dynamique? Le danger d’un CG trop à l’arrière? Trois caractéristiques pour la stabilité latérale?</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M331.01: a wind tunnel test section with a model aircraft in the smoke streams ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+const exp=Math.exp;
+/* ---- the world: a wind tunnel test section, smoke streams and a model aircraft on its sting ---- */
+const DARK='#2a2f36',STEEL='#8d97a3',STEEL2='#5f6873',ROOM='#d9dfe5',ROOM2='#c4ccd4',GLASS='#e9f4fb',SMOKE='rgba(255,255,255,.95)',MODEL='#f4f1ea',MRED='#d42a20',MBLU='#1f6fb5',PUSH='#e0357a',LIFT='#2fa24f';
+function tunnel(mood,o={}){/* scene units: the glass test section x -4..48, y -15..33; floor 40.6 */const off=mood==='off';
+ BX(lg(0,-60,0,40,off?'#3a3f48':ROOM,off?'#2f343b':ROOM2),-60,-60,180,101,0);
+ /* ribbed concrete wall and pipes */for(let k=0;k<18;k++)L(off?'rgba(255,255,255,.04)':'rgba(40,50,60,.07)',.5,-60+k*10,-60,-60+k*10,40);L(STEEL2,1.2,-60,-20,120,-20);L('#c98a1a',.9,-60,-22.4,120,-22.4);for(let k=0;k<6;k++)BX(STEEL2,-50+k*26,-23.6,1.4,4.8,.2);
+ /* the test section: steel frame, thick glass, a contraction cone on the left and diffuser on the right */
+ P(off?'#4a5058':'#9aa3ad',[[-60,-26],[-4,-15],[-4,33],[-60,44]],.5);P(off?'#4a5058':'#9aa3ad',[[48,-15],[120,-24],[120,42],[48,33]],.5);
+ RR(off?'#1e2228':'#3a4048',-5.6,-16.6,55.2,51.2,1.6,.6);BX(off?'#2a3340':GLASS,-4,-15,52,48,.4);
+ if(!off){/* smoke streams from the rake, carried left to right */for(let r=0;r<10;r++){const y=-12+r*4.8;g.setLineDash([2.6,1.6]);g.lineDashOffset=-W.T*14-r;L(SMOKE,.55,-4,y,48,y);g.setLineDash([]);O('#fff',-3.4,y,.5,.15)}
+  for(let k=0;k<10;k++){const q=(W.T*.55+R(k))%1;al(.55*(1-abs(q*2-1)),()=>O('#ffffff',-4+q*52,-13+R(k+9)*44,.35,0))}}
+ for(let k=0;k<6;k++)O('#4a5058',-4.8+k*0,-14+k*9,.35,.1);for(let k=0;k<6;k++)O('#4a5058',48.8,-14+k*9,.35,.1);
+ L('rgba(255,255,255,.55)',.5,0,-13,6,-7);L('rgba(255,255,255,.4)',.4,2,-13,8,-7);
+ /* walkway, railing and floor */BX(off?'#30353c':'#a7afb7',-60,40.6,180,8,0);BX('#6d757e',-60,33,180,1.6,.3);for(let k=0;k<16;k++)L('rgba(0,0,0,.12)',.3,-60+k*10,40.6,-64+k*10.6,48);
+ if(o.rail!==false){L(YEL,.6,-60,36.4,120,36.4);for(let k=0;k<12;k++)L(YEL,.5,-58+k*12,36.4,-58+k*12,40.6)}
+ /* status light */O(off?'#3a2020':(W.T%1.2<.6?'#ff4a3a':'#a03028'),39.4,-18.6,.8,.25);txt(off?'SOUFFLERIE ARRÊTÉE':'AIR EN MARCHE',34.4,-18.6,1.3,off?'#888':DARK,'center',700)}
+function cgMark(x,y,r=1.1){O('#fff',x,y,r,.3);g.beginPath();g.moveTo(x,y);g.arc(x,y,r,-PI/2,0);g.closePath();ink(K,0);g.beginPath();g.moveTo(x,y);g.arc(x,y,r,PI/2,PI);g.closePath();ink(K,0);O(null,x,y,r,.3)}
+function sting(x,y){BX(STEEL2,x-.5,y,1,33-y,.25);BX('#4a5058',x-3,32,6,1.4,.3)}
+/* side view, nose left, pivot at the centre of gravity (x,y); a = pitch (+ nose up); o.hi: 'stab' | 'wing' | 'fin' */
+function side(x,y,s,a,o={}){g.save();g.translate(x,y);g.scale(s,s);g.rotate(-a);g.translate(1,0);
+ const H=c=>o.hi===c?YEL:null;
+ P(H('fin')||MRED,[[9,-1.4],[13.6,-1.4],[14.6,-7.6],[12.2,-7.6]],.35);
+ P(MODEL,[[-14,0],[-12,-2.2],[-6,-2.8],[4,-2.2],[14,-.8],[14.4,.4],[4,1.8],[-8,2.2],[-13,1.4]],.45);
+ RR('#a9d3ec',-9,-2.6,4.6,1.6,.6,.25);L(MRED,.5,-12,.2,14,.2);
+ P(H('wing')||'#e6e1d6',[[-6,.2],[-4.6,-.6],[1,-.2],[1.6,.2],[-4.6,.8]],.35);
+ P(H('stab')||'#e6e1d6',[[10,-.6],[11,-1.1],[15,-.9],[15.2,-.5],[11,-.2]],.35);
+ BX(DARK,-15,-1.1,1,2.2,.25);if(!o.still){const pa=W.T*30;L('rgba(40,40,45,.7)',.7,-15.4,-5*cos(pa),-15.4,5*cos(pa));al(.12,()=>O(DARK,-15.4,0,.5,0,5))}
+ g.restore();if(o.cg!==false)cgMark(x,y,1*s)}
+/* front view (the nose toward you), pivot at the centre of gravity; a = roll (+ right wing down); d = dihedral angle; o.high: high wing */
+function front(x,y,s,a,d=.08,o={}){g.save();g.translate(x,y);g.scale(s,s);g.rotate(a);const wy=o.high?-2.4:o.low?2:0;
+ P(MRED,[[-.5,-2],[.5,-2],[.4,-8.4],[-.4,-8.4]],.3);L('#cfcabe',.8,-6,-1.4,6,-1.4);
+ for(const sd of[-1,1]){const ex=sd*16*cos(d),ey=wy-16*sin(d);P(o.hi==='wing'?YEL:'#e6e1d6',[[sd*2,wy-.5],[ex,ey-.45],[ex,ey+.45],[sd*2,wy+.5]],.35);O(MRED,ex,ey,.5,.15)}
+ O(MODEL,0,0,2.6,.45);O('#a9d3ec',0,-.6,1.2,.2,.8);if(!o.still){al(.18,()=>O(DARK,0,0,5.6,0));const pa=W.T*30;L('rgba(40,40,45,.6)',.6,-5.4*cos(pa),-5.4*sin(pa),5.4*cos(pa),5.4*sin(pa))}O(DARK,0,0,.6,.2);
+ if(o.leg!==false){L(DARK,.4,-1.4,2.2,-3,5);L(DARK,.4,1.4,2.2,3,5);O(DARK,-3,5.4,.8,.25);O(DARK,3,5.4,.8,.25)}
+ g.restore();if(o.cg)cgMark(x,y+(o.high?1.4:0)*s*0,.9*s)}
+/* top view, nose left, pivot at the centre of gravity; a = yaw (+ nose turns up the page); sw = sweepback of the wing tips */
+function top(x,y,s,a,o={}){g.save();g.translate(x,y);g.scale(s,s);g.rotate(-a);g.translate(1,0);const sw=o.sw||0;
+ P(o.hi==='wing'?YEL:'#e6e1d6',[[-4.6,0],[-4.6-sw*0+sw,-16],[-1.6+sw,-16],[2,0],[-1.6+sw,16],[-4.6+sw,16]],.4);
+ P(o.hi==='stab'?YEL:'#e6e1d6',[[10.6,0],[11.4,-6],[13.6,-6],[14,0],[13.6,6],[11.4,6]],.35);
+ P(MODEL,[[-14,0],[-12,-1.6],[-4,-2],[8,-1.2],[14.4,-.5],[14.4,.5],[8,1.2],[-4,2],[-12,1.6]],.45);
+ if(o.side){al(.45,()=>P(PUSH,[[1,-1.6],[14.4,-.6],[14.4,.6],[1,1.6]],0))}
+ L(o.hi==='fin'?YEL:MRED,1.1,10,0,15,0);RR('#a9d3ec',-9,-1.1,4,2.2,.6,.25);
+ if(!o.still){const pa=W.T*30;L('rgba(40,40,45,.7)',.7,-15,-5*cos(pa),-15,5*cos(pa))}BX(DARK,-15,-.6,1,1.2,.2);g.restore();if(o.cg!==false)cgMark(x,y,1*s)}
+/* a push, then the model's answer: kind 'pos' returns, 'neu' stays, 'neg' runs away. Returns the angle */
+function osc(kind,A=.32,per=7,ph=0){const t=(W.T+ph)%per,u=t-1;if(u<0)return 0;if(kind==='neu')return A*min(1,u*3);if(kind==='neg')return min(A*4,A*min(1,u*3)*exp(.5*u));return A*exp(-.75*u)*cos(2.6*u)}
+function gust(x,y,ang,per=7,ph=0,len=8){/* a pink push arrow that arrives just before the model is disturbed */const t=(W.T+ph)%per;if(t>1.3)return;const q=clamp(t/1);al(min(1,(1.3-t)*3),()=>{g.save();g.translate(x,y);g.rotate(ang);arrowR(-len-6+q*6,0,-1.6+q*1.2,0,PUSH,.9);g.restore()})}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function arc(x,y,r,a0,a1,c,w=.6){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();const ex=x+cos(a1)*r,ey=y+sin(a1)*r,ta=a1+(a1>a0?PI/2:-PI/2);P(c,[[ex+cos(ta)*w*2.4,ey+sin(ta)*w*2.4],[ex+cos(ta+2.3)*w*2.4,ey+sin(ta+2.3)*w*2.4],[ex+cos(ta-2.3)*w*2.4,ey+sin(ta-2.3)*w*2.4]],0)}
+function monitor(x,y,w,h,f,lab){/* a data screen on a stand in front of the glass */BX(DARK,x-.6,y+h/2,1.2,40.6-y-h/2,.2);RR('#1b1f25',x-w/2-.8,y-h/2-.8,w+1.6,h+1.6,.8,.4);BX('#0f1a14',x-w/2,y-h/2,w,h,.2);g.save();g.beginPath();g.rect(x-w/2,y-h/2,w,h);g.clip();
+ for(let k=1;k<6;k++)L('rgba(80,200,120,.12)',.2,x-w/2+k*w/6,y-h/2,x-w/2+k*w/6,y+h/2);L('rgba(80,200,120,.35)',.25,x-w/2,y,x+w/2,y);f();g.restore();if(lab)txt(lab,x-w/2+.6,y-h/2+1.2,1.2,'#7fe0a0','left',700)}
+function trace(x0,y0,w,amp,fn,col='#5ff08f',t1=1){/* plot fn(t) for t in 0..1 */g.strokeStyle=col;g.lineWidth=.4;g.beginPath();for(let i=0;i<=80*t1;i++){const t=i/80;const v=fn(t);i?g.lineTo(x0+t*w,y0-v*amp):g.moveTo(x0+t*w,y0-v*amp)}g.stroke()}
+function console_(x){/* the control console along the bottom: desk, screens, a QUICK CHECK screen */BX('#4a5058',x-26,33.6,52,7,.4);BX('#5f6873',x-27,32.6,54,1.4,.35);for(let k=0;k<8;k++){O(['#2fa24f','#e0a020','#d42a20','#1f6fb5'][k%4],x-22+k*2.2,36.4,.5,.15)}
+ RR('#1b1f25',x-3,14,28,15,.8,.45);BX('#f5f7f9',x-2,15,26,13,.2);txt('VÉRIFICATION RAPIDE',x+11,21.4,3.4,K);BX(DARK,x+10,29,2,3.6,.2)}
+function sticker(s,x,y,c=K,z=2){pill(s,x,y,c,'#fff',z)}
+const MX=22,MY=8;
+function visit(list){list.forEach(([x,s,o],i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+2)%5],long:i%2===1,look:[0,-1],...(o||{})}))}
+function chkScene(){tunnel('day');sting(MX,-1);side(MX,-3,.9,osc('pos',.2,8));console_(20);visit([[1.5,.68],[8.5,.62,{look:[1,-.6]}]])}
+const S={
+ title:{d(){tunnel('day');sting(MX,MY+1);side(MX,MY,1.3,osc('pos',.24,7));gust(4,18,-.7)}},
+ why:{d(){tunnel('day');const b=sin(W.T*2.3)*.08+sin(W.T*3.7)*.05;sting(MX,MY+1);side(MX,MY,1.3,b);
+  for(let k=0;k<3;k++){const q=(W.T*.6+k/3)%1;al(1-q,()=>{g.strokeStyle=PUSH;g.lineWidth=.45;g.beginPath();for(let i=0;i<=20;i++){const xx=-2+i*1.2+q*20,yy=22+k*3+sin(i*.9+W.T*4)*1.2;i?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()})}
+  pill('LE MAUVAIS TEMPS',11,-10,PUSH);pill('LES MANŒUVRES BRUSQUES',34,-10,MBLU)}},
+ stab:{d(){tunnel('day');sting(MX,MY+1);side(MX,MY,1.3,osc('pos',.3,7));gust(4,18,-.7);if(W.ST>=1)pill('REVIENT : SANS L’AIDE DU PILOTE',MX,27,LIFT)}},
+ statdyn:{d(){const st=W.ST;tunnel('day');sting(MX,-2);side(MX,-4,1,osc('pos',.3,8));gust(6,4,-.7,8);
+  monitor(MX,23,40,13,()=>{const f=t=>{const u=t*7;return u<.3?u/.3:exp(-.75*(u-.3))*cos(2.6*(u-.3))};trace(MX-19,23,38,5,f,'#5ff08f');if(st>=1){g.lineWidth=1.1;trace(MX-19,23,38,5,f,YEL,.13)}if(st>=2)trace(MX-19,23,38,5,f,'#ff8ab8')},'ANGLE DE TANGAGE');
+  if(st>=1)pill('STATIQUE : PREMIER RETOUR',8.4,12.4,st===1?RED:DARK);if(st>=2)pill('DYNAMIQUE : RETOUR GLOBAL',34,12.4,PUSH)}},
+ pnn:{d(){const st=W.ST;tunnel('day');const K3=[['pos','POSITIF',LIFT],['neu','NEUTRE',MBLU],['neg','NÉGATIF',RED]];
+  K3.forEach(([kd,lab,c],i)=>{const x=5.5+i*16.5,on=st>i;sting(x,5);side(x,4,.5,on?osc(kd,.22,7):0,{cg:false});if(on){gust(x-9,9,-.7,7,0,4);pill(lab,x,-9,c)}});
+  monitor(MX,25,46,12,()=>{K3.forEach(([kd,,c],i)=>{if(st>i){const f=t=>{const u=t*6-1;if(u<0)return 0;return kd==='neu'?min(1,u*3):kd==='neg'?min(4,min(1,u*3)*exp(.5*u)):exp(-.75*u)*cos(2.6*u)};trace(MX-23+i*15.6,27,14.6,2.2,f,c==RED?'#ff6a5a':c==MBLU?'#6ab4ff':'#5ff08f')}})},'')}},
+ act:{d(){tunnel('day');sting(MX,1);side(MX,0,1.05,osc('pos',.2,8));for(let k=0;k<4;k++){O(YEL,3+k*13,20,2,.35);txt(String(k+1),3+k*13,20.1,2.4,K)}pill('QUATRE STATIONS',MX,-10,DARK);
+  visit([[3,.6],[16,.56],[29,.6],[42,.56]])}},
+ chk1:{d(){chkScene()}},
+ axes:{d(){const st=W.ST;tunnel('day');const s=1.15,a=sin(W.T*.6)*.04;top(MX,MY,s,a,{cg:false});
+  L(MBLU,.5,-3,MY,47,MY);L(LIFT,.5,MX,-14,MX,30);al(.5+.5*sin(W.T*3),()=>O(null,MX,MY,2.4,.6));O(RED,MX,MY,.9,.3);
+  pill('LONGITUDINAL',8,MY-3.6,MBLU);pill('LATÉRAL',MX+6.4,-11,LIFT);pill('NORMAL (VERTICAL)',MX+11,MY+5,RED);if(st>=1){cgMark(MX,MY,1.4);pill('TOUS SE CROISENT AU CG',MX,28,DARK)}}},
+ roll:{d(){tunnel('day');const a=osc('pos',.4,6);sting(MX,MY+6.6);front(MX,MY,1.35,a,.08);arc(MX,MY,9,-PI*.72,-PI*.28,MBLU,.7);O(MBLU,MX,MY,.7,.2);if(W.ST>=1)pill('ROULIS',MX,-10,MBLU)}},
+ pitch:{d(){tunnel('day');const a=osc('pos',.3,6);sting(MX,MY+1);side(MX,MY,1.3,a);arc(MX,MY,9,-PI*.1,-PI*.45,LIFT,.7);if(W.ST>=1)pill('TANGAGE',MX+12,-9,LIFT)}},
+ yaw:{d(){tunnel('day');const a=osc('pos',.3,6);top(MX,MY,1.15,a);arc(MX,MY,9,PI*.12,PI*.45,RED,.7);if(W.ST>=1)pill('LACET',MX+12,26,RED)}},
+ paper:{d(){tunnel('day');const b=sin(W.T*.9)*.06;L('#888',.15,MX,-15,MX,MY);g.save();g.translate(MX,MY);g.rotate(b);P('#ffffff',[[-16,0],[12,-15],[8,0],[12,15]],.45);L('#bbb',.3,-16,0,12,0);
+  g.setLineDash([1,.8]);L(MBLU,.45,-18,0,16,0);L(LIFT,.45,0,-14,0,14);g.setLineDash([]);O(RED,0,0,.8,.25);g.restore();pill('MARQUEZ LES TROIS AXES',MX,27,DARK)}},
+ chk2:{d(){chkScene()}},
+ long:{d(){const st=W.ST;tunnel('day');sting(MX,MY+1);side(MX,MY,1.3,osc('pos',.2,7),{hi:st>=1?'stab':''});
+  if(st>=1){pill('PLAN FIXE HORIZONTAL',MX+14,-6,st===1?RED:DARK);L(st===1?RED:DARK,.3,MX+16,-4.4,MX+18,MY-1.6)}if(st>=2){pill('CENTRE DE GRAVITÉ',MX-9,22,RED);L(RED,.3,MX-5,20.4,MX-.6,MY+1.4)}}},
+ stabz:{d(){const st=W.ST;tunnel('day');const a=st>=2?.18+sin(W.T*1.4)*.03:osc('pos',.12,7);sting(MX,MY+1);side(MX,MY,1.3,a,{hi:'stab'});
+  if(st>=1){g.save();g.translate(MX,MY);g.rotate(-a);L(DARK,.45,-20,0,22,0);P(DARK,[[0,1.4],[-2,4.6],[2,4.6]],.2);arrowR(19,-2,19,6,PUSH,.8);g.restore();pill('CONTREPOIDS',MX+15,23,PUSH)}
+  if(st>=2){g.save();g.translate(MX,MY);g.rotate(-a);arrowR(19,-1,19,-10,LIFT,1);g.restore();pill('PLUS DE PORTANCE',MX+16,-10,LIFT);pill('NEZ EN HAUT, QUEUE EN BAS',MX-12,-10,DARK)}}},
+ cg:{d(){const st=W.ST;tunnel('day');let a=osc('pos',.15,7),cx=0;if(st===1){a=-.22+sin(W.T)*.02;cx=-6}if(st===2){a=.34+sin(W.T*3)*.03}
+  sting(MX,MY+1);side(MX,MY,1.3,a,{cg:false});const ca=-a;cgMark(MX+cx*cos(ca)*1.3+(st===2?6*1.3:0),MY+cx*sin(ca)*1.3+(st===2?-6*1.3*sin(a):0),1.4);
+  if(st===1){pill('TROP À L’AVANT',MX,-10,RED);for(let k=0;k<3;k++){const q=(W.T*.8+k/3)%1;arrowR(MX-12+q*6,MY+6+q*4,MX-10+q*6,MY+7.4+q*4,'rgba(31,111,181,.6)',.4)}pill('ACCÉLÈRE, PERD DE L’ALTITUDE',MX,27,MBLU)}
+  if(st===2){pill('TROP À L’ARRIÈRE',MX,-10,RED);al(.6+.4*sin(W.T*8),()=>pill('DÉCROCHAGE',MX,27,RED,'#fff',2.6))}}},
+ chk3:{d(){chkScene()}},
+ lat:{d(){const st=W.ST;tunnel('day');const a=osc('pos',.35,7);sting(MX,MY+6.6);front(MX,MY,1.35,a,.12,{high:true});gust(4,18,-.9);
+  if(st>=1)pill('DIÈDRE',6,-4,st===1?RED:DARK);if(st>=2)pill('FLÈCHE',38,-4,st===2?RED:DARK);if(st>=3)pill('EFFET DE QUILLE',MX,26,RED)}},
+ dihedral:{d(){const st=W.ST;tunnel('day');const an=st>=2,d=an?-.12:.14,a=an?osc('pos',.35,9)*.5+osc('neu',.18,9):osc('pos',.35,7);sting(MX,MY+6.6);front(MX,MY,1.35,a,d,{hi:'wing'});
+  if(st>=1&&!an){const lx=MX+cos(a)*12,ly=MY+sin(a)*12;arrowR(lx,ly-1,lx+sin(a)*0,ly-6-a*12,LIFT,.8);arrowR(MX-cos(a)*12,MY-sin(a)*12-1,MX-cos(a)*12,MY-sin(a)*12-6+a*6,LIFT,.6);pill('AILE BASSE : PLUS DE PORTANCE',MX+8,24,LIFT)}
+  if(st>=1&&!an)pill('BOUTS PLUS HAUTS QUE L’EMPLANTURE',MX,-10,DARK);if(an)pill('DIÈDRE NÉGATIF : MOINS STABLE',MX,-10,RED)}},
+ sweep:{d(){tunnel('day');const a=.16+sin(W.T*.8)*.03;top(MX,MY,1.1,a,{sw:6,hi:'wing'});for(let k=0;k<6;k++){const q=(W.T*.7+k/6)%1,y=-12+k*7;arrowR(-4+q*8,y+q*3,-1+q*8,y+q*3+1.2,'rgba(224,53,122,.55)',.4)}
+  if(W.ST>=1){pill('RENCONTRE L’AIR DE FACE : PLUS DE PORTANCE',MX,28,LIFT)}}},
+ keel:{d(){tunnel('day');const a=osc('pos',.4,7);sting(MX,MY-2.2);g.save();g.translate(MX,MY-2.4*1.35);g.rotate(a);g.translate(-MX,-(MY-2.4*1.35));front(MX,MY,1.35,0,.02,{high:true});g.restore();
+  al(.5,()=>{g.setLineDash([1,1]);L(DARK,.35,MX,MY-3.2,MX+sin(a)*9,MY-3.2+cos(a)*9);g.setLineDash([])});arc(MX,MY-3.2,11,PI*.38,PI*.62,MBLU,.6);if(W.ST>=1)pill('IL REVIENT COMME UN PENDULE',MX,27,MBLU)}},
+ chk4:{d(){chkScene()}},
+ dir:{d(){const st=W.ST;tunnel('day');const a=osc('pos',.32,7);top(MX,MY,1.15,a,{hi:'fin',side:st>=2});gust(MX+16,MY+12,-PI/2+.2,7,0,5);
+  if(st>=1)pill('L’AIR FRAPPE LA DÉRIVE',MX+15,-10,st===1?RED:DARK);if(st>=2)pill('PLUS DE SURFACE LATÉRALE DERRIÈRE LE CG',MX,27,PUSH)}},
+ chk5:{d(){chkScene()}},
+ end:{d(){tunnel('off');sting(MX,MY+1);side(MX,MY,1.3,0,{still:1})}}
+};
+const FIT={};const MOOD={end:'off'};
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#d9dfe5','#d9dfe5','#c4ccd4'],hill:['#c4ccd4','#c4ccd4'],ground:['#a7afb7','#9aa2aa'],deco:'#d9dfe5'},off:{sky:['#2f343b','#353a42','#2f343b'],hill:['#2f343b','#2f343b'],ground:['#30353c','#2a2f36'],deco:'#2f343b',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
