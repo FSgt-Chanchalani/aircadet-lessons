@@ -100,7 +100,7 @@ def extract(id_):
 
 def auto(t):
     """Guide headers every handout has: translated without listing them."""
-    r = re.sub(r'Attachment ([A-Z]) to EO (\S+)', r'Annexe \1 de l’OCOM \2', t)
+    r = re.sub(r'(?:Attachment|Annex) ([A-Z]) to EO (\S+)', r'Annexe \1 de l’OCOM \2', t)
     r = r.replace('Instructional Guide', 'Guide pédagogique')
     left = re.sub(r'A-CR-CCP-\S+|Annexe [A-Z] de l’OCOM \S+|Guide pédagogique|¶|\s', '', r)
     return r if not left else None
