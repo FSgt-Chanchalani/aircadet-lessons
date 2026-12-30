@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M160.01 Jeu de révision : Identifier les principaux éléments d'un aérodrome</title>
+<meta name="claude:search" content="Jeu de révision pour la leçon des cadets de l’Air OCOM M160.01, identifier les principales composantes d’un aérodrome. Chaque équipe fait rouler son propre avion d’entraînement hors du hangar en passant les arrêts de la voie de circulation A à H jusqu’à la piste; une bonne réponse l’avance d’un arrêt, une mauvaise le fait attendre avant la piste. Les manches comprennent un tir rapide vrai ou faux, une manche d’association et un défi du T d’atterrissage et de la manche à air.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm ground controller giving taxi clearances: short, clear, friendly.
+   IDEA: the lesson's lakeside aerodrome. Each team taxis its own trainer from the hangar to the runway; every question is a moment on the field that needs the right call.
+   PICTURE: the same sky, spruce tree line, tower and hangar as the slides. Each team's lane has a taxiway with lettered stops A to H and blue lights that switch on; a wrong call shows HOLD SHORT; after eight stops the trainer takes off.
+   COLOUR and TYPE: sky blue, spruce green, asphalt grey, taxi yellow, trainer white with red or blue. Barlow Condensed for labels, Barlow for questions.
+   LAYOUT: question and answers on the left; the taxi lanes on the right; on a phone they sit between them. */
+:root{--panel:#e2f1fa;--inset:#ffffff;--txt:#14161c;--eng:#5b6570;--ok:#1f6fb5;--amb:#d6342b;--no:#d6342b;--edge:#14161c}
+*{box-sizing:border-box;border-radius:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--panel);color:var(--txt);font:400 18px/1.4 Barlow,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:600 17px/1.2 Barlow,sans-serif;color:var(--txt);cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:.95;margin:0;text-wrap:balance}
+.box{border:2px solid #2b3035;background:#fff;box-shadow:5px 5px 0 rgba(255,194,28,.55)}
+.lab{font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--eng);margin:0 0 10px}
+.go{background:var(--ok);color:#fff;padding:14px 28px;min-height:50px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go:hover{background:#174f8a}.go:disabled{background:#dcdcd6;color:var(--eng)}
+.alt{border:1px solid var(--edge);padding:13px 22px;min-height:50px}.alt:hover{border-color:var(--txt)}
+.full{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+#menu .box{width:min(600px,100%);padding:clamp(22px,3.4vw,38px)}
+#menu h1{font-size:clamp(58px,10vw,104px)}#menu p{margin:.6em 0 1.2em;color:var(--eng)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr}.seg label{position:relative}.seg label+label span{border-left:0}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px;border:1px solid var(--edge);font:600 16px Barlow,sans-serif}
+.seg span::before{content:"";width:10px;height:10px;background:#e8e8e4;border:1px solid var(--edge)}
+.seg input:checked+span{border-color:var(--ok)}.seg input:checked+span::before{background:var(--ok);border-color:var(--ok)}
+#menu small{display:block;margin-top:12px;color:var(--eng);font-size:14px}
+#play{position:fixed;inset:0;z-index:2;pointer-events:none}#play>*{pointer-events:auto}
+#qb{position:absolute;left:3vw;top:4vh;width:min(42vw,640px);padding:18px 22px 20px}
+#qb h2{font-size:clamp(24px,min(2.8vw,4.8vh),42px);text-transform:none;letter-spacing:.01em;line-height:1.05}
+#qb .who{margin:10px 0 0;font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+#tm{height:4px;background:#e8e8e4;margin-top:12px}#tm b{display:block;height:100%;background:var(--amb);transform-origin:left}
+#pass{margin-top:12px;border:1px solid var(--edge);padding:8px 14px;min-height:42px;font-size:15px}#pass:hover{border-color:var(--amb);color:var(--amb)}
+#opts,#task{position:absolute;left:3vw;width:min(42vw,640px);top:calc(4vh + var(--qh,200px) + 12px);display:grid;gap:6px}
+.opt{position:relative;text-align:left;min-height:62px;padding:12px 16px 12px 60px;border:1px solid var(--edge);background:#fff;font-size:clamp(17px,min(1.7vw,3vh),24px)}
+.opt::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;background:#e8e8e4;border:1px solid var(--edge);font:700 16px "Barlow Condensed",sans-serif;color:var(--eng)}
+.opt:hover:not(:disabled){border-color:var(--txt)}.opt:hover:not(:disabled)::before{color:var(--txt)}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.ok::before{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--amb)}.opt.no::before{background:var(--amb);border-color:var(--amb);color:#fff}.opt:disabled{cursor:default}
+#task .piece{position:relative;text-align:left;min-height:54px;padding:10px 14px 10px 56px;border:1px solid var(--edge);background:#fff}
+#task .piece::before{content:attr(data-n);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;display:grid;place-items:center;background:#e8e8e4;border:1px solid var(--edge);color:var(--eng);font:700 15px "Barlow Condensed",sans-serif}
+#task .piece.in{border-color:var(--ok)}#task .piece.in::before{background:var(--ok);border-color:var(--ok);color:#fff}
+#task .check{margin-top:8px;justify-self:start;background:var(--ok);color:#fff;padding:12px 26px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}#task .check:disabled{background:#dcdcd6;color:var(--eng)}
+#scores{display:none}
+#fb{position:fixed;z-index:4;left:3vw;bottom:5vh;width:min(42vw,640px);padding:16px 22px;border-left:6px solid var(--ok)}
+#fb.bad{border-left-color:var(--amb)}#fb h2{font-size:30px}#fb p{margin:6px 0 14px;color:var(--eng)}
+#end .box{width:min(860px,100%);padding:clamp(22px,3.4vw,38px)}#end h1{font-size:clamp(40px,6vw,66px)}#end h2{font-size:20px;margin:24px 0 10px;color:var(--eng);letter-spacing:.14em}#sum{color:var(--eng)}
+.res{display:grid;gap:8px}.res div{display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:12px;align-items:center}.res i{height:10px;background:#e8e8e4}.res i b{display:block;height:100%;background:var(--ok)}.res span:last-child{text-align:right}
+#miss{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--eng)}#miss b{display:block;color:var(--txt)}#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-aspect-ratio:105/100){
+ #qb{left:3vw;right:3vw;width:auto;top:2vh;padding:14px 16px}#opts,#task{left:3vw;right:3vw;width:auto;top:auto;bottom:3vh;gap:4px}
+ #fb{left:3vw;right:3vw;width:auto;bottom:3vh}.opt{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<form id="menu" class="full"><div class="box">
+ <p class="lab">OCOM M160.01 · Jeu de révision</p>
+ <h1 style="text-transform:none;font-size:clamp(28px,4.2vw,48px);line-height:1.05">Identifier les principaux éléments d'un aérodrome</h1>
+ <p>Votre équipe pilote un avion d’entraînement depuis l’aérodrome du lac. Chaque question est un moment sur le terrain : une bonne réponse <b>fait rouler votre avion jusqu’au prochain arrêt</b>; une mauvaise le fait attendre avant la piste. Huit arrêts du hangar à la piste, puis le décollage. Bloqués? Passez à l’autre équipe.</p>
+ <fieldset><legend class="lab">Équipes</legend><div class="seg"><label><input type="radio" name="pl" value="1" checked><span>Solo</span></label><label><input type="radio" name="pl" value="2"><span>Deux équipes</span></label></div></fieldset>
+ <fieldset><legend class="lab">Temps par question</legend><div class="seg"><label><input type="radio" name="tm" value="20" checked><span>20 secondes</span></label><label><input type="radio" name="tm" value="0"><span>Sans limite</span></label></div></fieldset>
+ <button class="go" id="start" type="submit">Commencez à rouler</button>
+ <small>Touchez une réponse ou appuyez sur 1, 2 ou 3. Appuyez sur P pour passer.</small>
+ <small>Powered by FSgt Chanchalani</small>
+</div></form>
+<main id="play" hidden>
+ <div id="qb" class="box"><h2></h2><p class="who"></p><div id="tm"><b></b></div><button id="pass" type="button"></button></div>
+ <div id="scores"></div>
+ <div id="opts"></div><div id="task"></div>
+</main>
+<div id="fb" class="box" role="status" hidden><h2></h2><p></p><button class="go" type="button">Suivant</button></div>
+<div id="end" class="full" hidden><div class="box"><h1></h1><p id="sum"></p><h2>Bonnes réponses par section</h2><div class="res"></div><div id="mw"><h2>À revoir</h2><ul id="miss"></ul></div><div id="acts"><button class="go" id="again" type="button">Nouvel escadron</button><button class="alt" id="prac" type="button">Refaire les questions manquées</button></div></div></div>
+<script src="../../../assets/teamgame.js"></script>
+<script>
+{
+const cv=document.getElementById('c');let g=cv.getContext('2d'),T=0;
+const {sin,cos,PI,min,max,floor,abs,random,exp,atan2,hypot,pow}=Math,TAU=PI*2,clamp=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,p)=>a+(b-a)*p,sm=v=>{v=clamp(v);return v*v*(3-2*v)};
+let w,h,dpr,wide;function size(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;wide=w/h>1.05}addEventListener('resize',size);size();
+const lg=(x0,y0,x1,y1,...cs)=>{const q=g.createLinearGradient(x0,y0,x1,y1);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q};
+/* ---- the comic ink kit from the lesson decks (EO M309.03 and M403.06) ---- */
+const K='#14161c',RED='#d6342b',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}
+ if(o.set){g.beginPath();g.arc(0,-r*.1,r*1.12,PI*1.05,PI*1.95);g.strokeStyle='#2a2d33';g.lineWidth=r*.18;g.stroke();RR('#2a2d33',-r*1.32,-r*.25,r*.42,r*.7,r*.15,lw*.6);RR('#2a2d33',r*.9,-r*.25,r*.42,r*.7,r*.15,lw*.6);L('#2a2d33',r*.1,-r*1.1,r*.3,-r*.5,r*.62)}
+ g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; c sets the jacket; vest adds a hi-vis vest */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s*(o.flip?-1:1),s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=o.leg||(c===OFF?'#232833':'#26406e');
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);
+ if(o.vest){P('#f2b10c',[[-5.6,-26.6],[-1.8,-26.6],[-1.4,-13.4],[-5.4,-13.4]],.5);P('#f2b10c',[[1.8,-26.6],[5.6,-26.6],[5.4,-13.4],[1.4,-13.4]],.5);BX('#e8eef2',-5.5,-19,3.9,1,0);BX('#e8eef2',1.6,-19,3.9,1,0)}
+ else if(o.suit){L('#1d2530',.5,0,-27,0,-13.4);BX('#1d2530',-5.6,-24,3,2.4,.4);O(YEL,-4.1,-22.8,.6,0)}
+ else{P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(YEL,-1.1,-20.6+i*2.5,.55,.25);BX('#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35)}
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+function pill(s,x,y,c=K,fg='#fff',z=2.4){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12);return w}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function bubble(s,x,y,z=1.9,tx){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);const px=tx===undefined?x:tx;P(WH,[[px-1,y+z*1.05],[px+1,y+z*1.05],[px+(tx===undefined?-.6:0),y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+
+/* ---- aerodrome palette ---- */
+const ASP='#565b63',ASP2='#474b52',CON='#cfcbc0',CON2='#bdb8ab',TAXI='#ffc21c',ORG='#f06a1f',GLASS='#a9d6ee',GLASS2='#6fa7c9',STEEL='#8ea2b5',STEEL2='#6a7f93',WOOD='#9a6a3c',SPR='#2f5a3c',SPR2='#24472f',LAKE='#4f8fb8',LAKE2='#3b779f',RUST='#b5523a';
+const HZ=4,D0=20,YB=56;
+const pj=(gx,t,vx=22)=>{const z=D0/(D0+t);return[vx+gx*z,HZ+(YB-HZ)*z,z]};
+const quad=(c,gx0,t0,gx1,t1,vx,lw=0)=>{const a=pj(gx0,t0,vx),b=pj(gx1,t0,vx),cc=pj(gx1,t1,vx),d=pj(gx0,t1,vx);P(c,[a,b,cc,d].map(p=>[p[0],p[1]]),lw)};
+function spruce(x,y,h,c=SPR,sw=0){const s=sin(T*1.3+x*.7)*sw;P(c,[[x+s,y-h],[x+h*.32,y-h*.3],[x+h*.16,y-h*.32],[x+h*.38,y],[x-h*.38,y],[x-h*.16,y-h*.32],[x-h*.32,y-h*.3]],0)}
+function cloud(x,y,s,a=1){al(a,()=>{O('rgba(255,255,255,.92)',x,y,s*1.25,0,s*.55);O('rgba(255,255,255,.92)',x-s*.8,y+s*.12,s*.75,0,s*.4);O('rgba(255,255,255,.95)',x+s*.3,y-s*.3,s*.7,0,s*.5);O('rgba(255,255,255,.9)',x+s*1,y+s*.1,s*.6,0,s*.35);O('rgba(160,180,205,.22)',x,y+s*.3,s*1.3,0,s*.18)})}
+function birds(n,y0,sp=4){for(let i=0;i<n;i++){const x=((R(i+40)*220+T*sp*(1+R(i+41)*.4))%220)-130,y=y0+R(i+42)*8+sin(T*.8+i)*1.2,f=sin(T*8+i*2)*.9;L('rgba(40,45,60,.55)',.32,x-1.3,y-f,x,y,x+1.3,y-f)}}
+/* the shared sky and land: far ridges, a spruce tree line, clouds, birds and distant traffic */
+function bg(o={}){const night=o.m==='night';
+ BX(lg(0,-70,0,HZ,W.mc(0),W.mc(1),W.mc(2)),-150,-70,260,HZ+70,0);
+ if(night){for(let i=0;i<90;i++){const x=-140+R(i+500)*250,y=-60+R(i+600)*56;al(.4+.5*sin(T*(1+R(i))+i),()=>O('#fff',x,y,.12+R(i+700)*.22,0))}O('#f3f0dc',-2,-34,3.2,0);O(W.mc(0),-.6,-35,2.8,0)}
+ else{const sx=o.sun||[-10,-26];al(.5,()=>O(o.m==='dawn'||o.m==='dusk'?'rgba(255,214,150,.55)':'rgba(255,250,220,.5)',sx[0],sx[1],9,0));O(o.m==='dawn'?'#ffd9a0':o.m==='dusk'?'#ffc07a':'#fff6d2',sx[0],sx[1],4,0)}
+ for(let i=0;i<13;i++){const x=((R(i)*260+T*(.9+R(i+1)*.8))%260)-150,y=-40+R(i+2)*28,s=3+R(i+3)*5;cloud(x,y,s,night?.12:.95)}
+ if(!night){birds(6,-30);const px=((T*7)%300)-160;g.save();g.translate(px,-36+sin(T*.3)*2);g.scale(.16,.16);plane(0,0,1,{});g.restore()}
+ g.fillStyle=W.mc(3);g.beginPath();g.moveTo(-150,HZ);for(let x=-150;x<=110;x+=4)g.lineTo(x,HZ-6-3*sin(x*.06+1)-2*sin(x*.17));g.lineTo(110,HZ);g.fill();
+ g.fillStyle=W.mc(4);g.beginPath();g.moveTo(-150,HZ);for(let x=-150;x<=110;x+=3)g.lineTo(x,HZ-2.4-1.6*sin(x*.11+2)-1*sin(x*.31));g.lineTo(110,HZ);g.fill();
+ if(o.lake)lake(o.lake);
+ for(let i=0;i<120;i++){const x=-150+i*2.2+R(i+90)*1.6,h=2.4+R(i+91)*3.2;spruce(x,HZ+.6,h,night?'#121c18':i%3?SPR2:SPR,.15)}
+ if(o.far)o.far.forEach(([x,k,sc])=>{al(.85,()=>k==='t'?tower(x,HZ+1,sc,{}):hangarB(x,HZ+1,sc,{open:.5}))});
+ BX(lg(0,HZ,0,70,W.mc(5),W.mc(6)),-150,HZ+.8,260,70,0);
+ for(let k=0;k<7;k++){const y0=HZ+pow(k/7,1.7)*60,y1=HZ+pow((k+.5)/7,1.7)*60;BX(night?'rgba(255,255,255,.015)':'rgba(255,255,255,.07)',-150,y0,260,y1-y0,0)}
+ if(o.beacon!==0){/* the aerodrome's rotating beacon, far away on the tree line */const bx=o.bx===undefined?-60:o.bx,f=(T*.8)%1;L('#3a3f48',.3,bx,HZ,bx,HZ-7);O(f<.5?'#ffffff':'#2fd36b',bx,HZ-7.4,.5,0);al(.4*abs(sin(f*TAU)),()=>O(f<.5?'rgba(255,255,255,.6)':'rgba(47,211,107,.6)',bx,HZ-7.4,2,0))}}
+function lake(o){const [x0,x1]=o;g.fillStyle=lg(0,HZ-1,0,HZ+4,LAKE,LAKE2);g.fillRect(x0,HZ-.8,x1-x0,4.4);for(let i=0;i<14;i++){const x=x0+((R(i+70)*(x1-x0)+T*1.5)%(x1-x0)),y=HZ+R(i+71)*3.5;L('rgba(255,255,255,.5)',.18,x,y,x+1.4,y)}}
+function grassTufts(y0,y1,n=40,seed=0){for(let i=0;i<n;i++){const x=-40+R(i+seed)*100,y=y0+R(i+seed+1)*(y1-y0),h=.8+R(i+seed+2)*1.2,s=sin(T*2+i)*.35;L('rgba(40,80,30,.45)',.22,x,y,x-.4+s,y-h);L('rgba(40,80,30,.45)',.22,x+.3,y,x+.6+s,y-h*.8)}}
+
+/* ---- aircraft ---- */
+/* a high-wing trainer from the side, facing right; feet (wheels) at (x,y), about 27 long at s=1 */
+function plane(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s*(o.dir||1),s);g.rotate(o.a||0);const lw=.35,c=o.c||'#f7f7f2',c2=o.c2||RED;
+ if(o.floats){L(K,.5,-1,-4.4,-2,-1.6);L(K,.5,7,-4.4,8,-1.6);P('#e8e2d0',[[-8,-1.8],[11,-1.8],[13.4,-3],[13,-1],[11,.4],[-6,.4],[-8,-.6]],lw)}
+ else if(!o.up){L(K,.6,2,-4.6,1.4,-1.4);O('#2a2d33',1.4,-1.2,1.3,lw);O('#9aa0a6',1.4,-1.2,.5,0);L(K,.5,9.6,-4.6,9.8,-1.2);O('#2a2d33',9.8,-1,1,lw)}
+ P(c2,[[-9,-8.4],[-12.4,-14.2],[-14.4,-14.2],[-13.8,-8]],lw);
+ P(c,[[12.4,-7.8],[12,-9.2],[8.4,-9.8],[6.2,-12.4],[-3,-12.4],[-5.2,-10.2],[-13.6,-8.8],[-14,-7.2],[-4,-4.6],[8,-4.3],[12.2,-5.6]],lw);
+ P(c2,[[11.9,-7.4],[-13.8,-8.3],[-13.9,-7.6],[-4,-5.7],[12,-6.3]],0);
+ P(GLASS,[[6.2,-12],[3.2,-12],[3.2,-9.8],[7.8,-9.8]],.25);P(GLASS,[[2.6,-12],[-2.6,-12],[-4,-10],[2.6,-9.8]],.25);
+ O('#d9dcde',-12.6,-8.1,3,.25,.6);
+ P(c,[[-5.6,-13.7],[8.4,-13.7],[8.8,-12.9],[-5.8,-12.5]],lw);L(K,.45,1.5,-12.6,3.2,-5.4);
+ if(o.cowl)P('#bfc5cb',[[12.4,-7.8],[12,-9.2],[9,-9.6],[9,-4.4],[12.2,-5.6]],lw);
+ O('#3a3d44',12.7,-6.8,.8,lw);if(o.spin!==0)al(.35,()=>O('#c9ced6',13,-6.8,.5,0,4.6));else L('#3a3d44',.9,13,-10.6,13,-3);
+ if(o.lit)al(.6+.4*sin(T*9),()=>O('#fff6c8',13.4,-5.4,.8,0));
+ g.restore()}
+/* the trainer seen from the front (front=1) or from behind (front=0); wheels at (x,y); wingspan 24 at s=1 */
+function planeFace(x,y,s,front=1,o={}){g.save();g.translate(x,y);g.scale(s,s);g.rotate(o.bank||0);const lw=.35,lr=front?1:-1;
+ BX('#d9dbd6',-6,-6.6,12,1,lw);
+ P(front?'#e0e0da':(o.c2||RED),[[-.45,-9.6],[.45,-9.6],[.35,-15],[-.35,-15]],lw);
+ if(!o.up){L(K,.5,-2,-3.4,-4.6,-1.2);L(K,.5,2,-3.4,4.6,-1.2);BX('#2a2d33',-5.4,-2.4,1.6,2.4,lw);BX('#2a2d33',3.8,-2.4,1.6,2.4,lw);if(front){L(K,.5,0,-3,0,-1.2);BX('#2a2d33',-.6,-2,1.2,2,lw)}}
+ RR('#f7f7f2',-2.8,-10.2,5.6,7.4,1.8,lw);BX(o.c2||RED,-2.7,-6.6,5.4,.8,0);
+ L(K,.4,-2.4,-4.6,-6.6,-8.8);L(K,.4,2.4,-4.6,6.6,-8.8);
+ RR('#f7f7f2',-12,-10.4,24,1.3,.6,lw);O(RED,11.4*lr,-9.75,.45,0);O(GRN,-11.4*lr,-9.75,.45,0);
+ if(front){P(GLASS,[[-2.2,-9.7],[2.2,-9.7],[1.8,-7.6],[-1.8,-7.6]],.25);O('#3a3d44',0,-5,.7,lw);if(o.spin!==0)al(.3,()=>O('#c9ced6',0,-5,4.4,0));if(o.lit)al(.7,()=>{O('rgba(255,246,200,.35)',0,-4,3,0);O('#fff6c8',0,-4,.7,0)})}
+ else O(WH,0,-15.2,.35,0);
+ g.restore()}
+/* a twin turboprop airliner from the side, facing right, wheels at (x,y); about 57 long at s=1 */
+function liner(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const lw=.4;
+ L(K,.8,-4,-6,-4,-1.6);O('#2a2d33',-4,-1.4,1.6,lw);O('#2a2d33',-7.4,-1.4,1.6,lw);L(K,.7,22,-6,22,-1.4);O('#2a2d33',22,-1.2,1.2,lw);
+ P('#f7f7f2',[[-20,-12],[-25,-26],[-29.5,-26],[-28,-12]],lw);P(RED,[[-24.6,-25],[-29.3,-25],[-28.9,-21.6],[-23.3,-21.6]],0);BX('#f7f7f2',-31,-27.2,9,1.4,lw);
+ P('#f7f7f2',[[26,-8.5],[25,-11.6],[21,-13.8],[-14,-13.8],[-28,-12.4],[-31,-11],[-30,-9.6],[-16,-5.4],[22,-5.2],[25.4,-6.4]],lw);
+ P(RED,[[25.4,-7.9],[-29.6,-10.6],[-29.4,-9.9],[-16,-6.8],[25.2,-6.9]],0);
+ P('#2b3f55',[[24.9,-11.3],[22.4,-12.9],[21.2,-11]],0);
+ for(let i=0;i<13;i++)RR(GLASS2,14.6-i*2.4,-12.2,1.1,1.6,.5,.2);
+ RR(o.door?'#2a2d33':'#eceae2',17,-13,2.8,6.4,.4,.3);
+ RR(o.hold?'#2a2d33':'#eceae2',-11.6,-10.6,3.4,3.8,.3,.3);
+ P('#e9eae6',[[-3,-15.4],[9,-15.4],[10,-14.4],[-4,-14]],lw);
+ RR('#e3e4e0',3,-16.2,8,3.2,1.4,lw);O('#3a3d44',11.2,-14.6,.6,lw);if(o.spin)al(.3,()=>O('#c9ced6',11.6,-14.6,.6,0,5.4));else L('#3a3d44',.7,11.4,-18.6,11.4,-10.6);
+ g.restore()}
+
+/* ---- buildings and things on the field ---- */
+function tower(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const lw=.45;
+ P(lg(-4,0,4,0,'#efe9de','#cfc7b8'),[[-4,0],[4,0],[3,-40],[-3,-40]],lw);
+ for(let i=0;i<5;i++)RR(GLASS2,-.8,-12-i*6.4,1.6,2.8,.3,.2);
+ BX('#ddd5c6',-10,-9,20,9,lw);BX('#b9ae9b',-10.6,-10,21.2,1.4,lw);for(let i=0;i<4;i++)RR(GLASS,-8.6+i*4.4,-7,2.8,3.2,.3,.25);RR('#5d4632',-1.2,-4.8,2.4,4.8,.2,.3);
+ P('#cfc7b8',[[-6,-40],[6,-40],[8,-42.6],[-8,-42.6]],lw);
+ P(lg(0,-49,0,-42.6,'#244058','#3e6584'),[[-8.6,-42.6],[8.6,-42.6],[7.2,-49.4],[-7.2,-49.4]],lw);
+ if(o.ppl){[-4,3].forEach((cx,i)=>{head(cx,-45.6,1.9,{skin:CSK[i?3:0],hair:CHR[i?1:4],set:1,mouth:o.talk===i?'talk':'smile',look:[i?.5:-.6,0],ph:i,long:i===0});P(i?'#2c3340':'#3a5f8f',[[cx-2.4,-42.6],[cx+2.4,-42.6],[cx+1.8,-43.6],[cx-1.8,-43.6]],0)})}
+ for(let i=0;i<5;i++)L('rgba(20,30,40,.6)',.3,-7.6+i*3.8,-42.6,-6.6+i*3.3,-49.4);
+ al(.35,()=>P('#ffffff',[[-6.4+((T*.5)%3),-49],[-5.2+((T*.5)%3),-49],[-6.6+((T*.5)%3),-43],[-7.8+((T*.5)%3),-43]],0));
+ P('#b23a30',[[-8.8,-49.4],[8.8,-49.4],[6.8,-51.8],[-6.8,-51.8]],lw);L(K,.4,0,-51.8,0,-57);L(K,.3,-2,-55,2,-55);
+ const f=(T*.7)%1;O(f<.5?'#ffffff':'#2fd36b',0,-57.6,.7,.25);al(.5*abs(sin(f*TAU)),()=>O(f<.5?'rgba(255,255,255,.5)':'rgba(47,211,107,.5)',0,-57.6,3,0));
+ g.restore()}
+function windsock(x,y,s,ext=1,lean=0){g.save();g.translate(x,y);g.scale(s,s);
+ L('#7d848c',.9,0,0,0,-18);L('#7d848c',.4,-2,0,0,-10);L('#7d848c',.4,2,0,0,-10);O('#9aa0a6',0,-18,.6,.3);
+ const n=5,droop=(1-ext)*1.35,len=2.1;let px=.4,py=-18,a=-.05+droop*.15;const pts=[[px,py]];
+ for(let i=0;i<n;i++){a+=droop*.28+sin(T*(4+ext*5)-i*.9)*(.05+ext*.05)+lean;px+=cos(a)*len;py+=sin(a)*len;pts.push([px,py])}
+ for(let i=0;i<n;i++){const r0=1.9-i*.25,r1=1.9-(i+1)*.25,[x0,y0]=pts[i],[x1,y1]=pts[i+1],an=atan2(y1-y0,x1-x0),nx=-sin(an),ny=cos(an);P(i%2?'#ffffff':ORG,[[x0+nx*r0,y0+ny*r0],[x1+nx*r1,y1+ny*r1],[x1-nx*r1,y1-ny*r1],[x0-nx*r0,y0-ny*r0]],.3)}
+ L(K,.5,.4,-19.9,.4,-16.1);g.restore()}
+function hangarB(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const lw=.5,op=o.open===undefined?1:o.open;
+ P(lg(0,-36,0,0,'#9fb2c4','#7c90a4'),[[-32,0],[-32,-22],[-26,-29],[-14,-33.4],[0,-35],[14,-33.4],[26,-29],[32,-22],[32,0]],lw);
+ for(let i=0;i<22;i++){const xx=-31+i*3;L('rgba(40,55,70,.18)',.25,xx,0,xx,-22-min(13,abs(12-abs(xx))*.0+13-abs(xx)*.42))}
+ BX(lg(0,-22,0,0,o.night?'#1d2a38':'#33414e','#4b5966'),-25,-22,50,22,lw);
+ for(let i=0;i<4;i++){const lx=-18+i*12;L('#dfe8ee',.3,lx,-22,lx,-20);O('#fff6d0',lx,-19.6,1,0);al(.12,()=>P('#fff6d0',[[lx-1,-19.6],[lx+1,-19.6],[lx+6,0],[lx-6,0]],0))}
+ if(o.inside)o.inside();
+ const dw=12.5*(1-op);for(const sd of[-1,1]){const x0=sd<0?-25:25-dw-12.5*0;}
+ BX(lg(-25,0,-12,0,'#a8b9ca','#8ea2b5'),-25,-22,dw+.01,22,dw>0?lw:0);BX(lg(12,0,25,0,'#8ea2b5','#a8b9ca'),25-dw,-22,dw+.01,22,dw>0?lw:0);
+ for(let i=0;i<8;i++){if(dw>1){L('rgba(40,55,70,.25)',.25,-25+dw*i/8,-22,-25+dw*i/8,0);L('rgba(40,55,70,.25)',.25,25-dw*i/8,-22,25-dw*i/8,0)}}
+ BX('#5b6d7e',-26,-23.4,52,1.6,lw);g.restore()}
+function terminalB(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const lw=.5;
+ BX(lg(0,-26,0,0,'#e9e1d2','#d6cbb8'),-40,-22,80,22,lw);
+ BX('#3c5168',-40,-26,80,4.2,lw);for(let i=0;i<20;i++)L('rgba(255,255,255,.12)',.3,-39+i*4,-25.6,-39+i*4,-22.2);
+ for(let i=0;i<11;i++){const wx=-37+i*7;BX(lg(0,-19,0,-3,GLASS,GLASS2),wx,-19,5.6,15,.35);al(.35,()=>L('#fff',.5,wx+1+((T*.4+i*.3)%4),-18,wx+.2+((T*.4+i*.3)%4),-5))}
+ if(o.door!==0){BX('#2b3f55',-3,-12,6,12,lw);L('#9fb2c4',.3,0,-12,0,0)}
+ BX('#b9ae9b',-41,-1,82,1.2,.3);g.restore()}
+function fuelTruck(x,y,s){g.save();g.translate(x,y);g.scale(s,s);const lw=.4;
+ RR('#e9e6dc',-12,-9,16,6.4,2.6,lw);BX(RED,-12,-6.2,16,1,0);txt('CARBURANT',-4,-7.8,1.6,'#2a2d33');
+ P('#2f6fa8',[[4,-3],[4,-9.4],[8.6,-9.4],[10.8,-5.6],[10.8,-3]],lw);P(GLASS,[[5,-8.6],[8,-8.6],[9.6,-5.8],[5,-5.8]],.25);
+ BX('#3a3f48',-13,-3.4,24.4,1.4,lw);[-9,-5,7.4].forEach(wx=>{O('#2a2d33',wx,-1.6,1.7,lw);O('#9aa0a6',wx,-1.6,.6,0)});g.restore()}
+function spark(x,y,s=1,c=YEL){for(let i=0;i<6;i++){const a=i*PI/3+T*2,r=s*(1+.4*sin(T*8+i));L(c,.3,x+cos(a)*r*.4,y+sin(a)*r*.4,x+cos(a)*r,y+sin(a)*r)}}
+/* a side-view strip of runway across the scene: asphalt, dashed centre line, white edge lights */
+function stripSide(y0,y1,x0=-150,x1=110,lights=1){BX(lg(0,y0,0,y1,'#62676e','#4d5158'),x0,y0,x1-x0,y1-y0,0);BX('rgba(255,255,255,.5)',x0,y0,x1-x0,.25,0);
+ for(let x=x0;x<x1;x+=8)BX('#f4f2ea',x,(y0+y1)/2-.2,4,.45,0);
+ if(lights)for(let x=x0+2;x<x1;x+=6){O('#fffbe6',x,y0-.2,.35,0);O('#fffbe6',x,y1+.2,.42,0)}}
+
+
+const sections=[
+ {name:'Aérodrome et aéroport',k:3,questions:[
+  ['Votre hydravion amerrit sur un lac et roule jusqu’à un quai. Le lac est-il un aérodrome?',['Oui : un aérodrome est toute surface de terre ou d’eau pour les aéronefs','Non : les aérodromes sont seulement sur terre','Seulement s’il a une tour de contrôle'],'Un aérodrome est toute surface de terre ou d’eau conçue pour l’arrivée, le départ et le déplacement des aéronefs.',0,'a1'],
+  ['Qu’est-ce qui distingue un aéroport des autres aérodromes?',['Son certificat : il respecte toutes les normes de sécurité des aéroports','Il est construit sur un lac','Il a une école de pilotage'],'Un aéroport est un aérodrome agréé qui possède un certificat attestant qu’il respecte toutes les normes de sécurité des aéroports.',0,'a2'],
+  ['Un aéroport est un aérodrome…',['Agréé','Flottant','Fermée'],'Un aéroport est un aérodrome agréé.',0,'a2'],
+  ['Un aérodrome est conçu pour que les aéronefs puissent…',['Arriver, partir et circuler','Seulement stationner','Seulement être réparés'],'Un aérodrome est conçu pour l’arrivée, le départ et le déplacement des aéronefs.',0,'a3']]},
+ {name:'Le côté piste',k:5,questions:[
+  ['Vous vous alignez et poussez la manette des gaz pour décoller. Où êtes-vous?',['Sur la piste','Sur la voie de circulation','Sur l’aire de trafic'],'La piste est l’endroit où les aéronefs décollent et atterrissent.',0,'r1'],
+  ['Lors d’une approche de nuit, vous voyez des feux blancs de chaque côté. Vous regardez…',['Une piste','Une voie de circulation','L’aire de trafic'],'Les pistes sont identifiées par des numéros et par les feux blancs de chaque côté.',0,'r2'],
+  ['Les pistes sont identifiées par…',['Des numéros','Des lettres','Des couleurs'],'Les pistes sont identifiées par des numéros. Les voies de circulation sont normalement désignées par des lettres.',0,'r2'],
+  ['Une piste peut être faite…',['D’asphalte, d’herbe, de gravier, de terre ou de neige','Seulement d’asphalte','Seulement d’herbe'],'Une piste peut être en asphalte, en herbe, en gravier, en terre ou en neige, entre autres.',0,'r3'],
+  ['Vous roulez avec des feux bleus de chaque côté. Vous êtes sur…',['Une voie de circulation','Une piste','Le circuit'],'Aux aérodromes éclairés, les voies de circulation sont délimitées par des feux bleus de chaque côté.',0,'t1'],
+  ['La tour dit : « Circulez par Alpha. » Alpha est…',['Une voie de circulation : elles sont nommées par des lettres','Une piste : elles sont nommées par des lettres','Le hangar'],'Des lettres désignent normalement les voies de circulation.',0,'t2'],
+  ['À quoi sert la voie de circulation?',['À se déplacer entre l’aire de trafic et la piste','À décoller','À stationner pour la nuit'],'Les aéronefs utilisent la voie de circulation pour manœuvrer entre les aires de trafic et les pistes.',0,'t3'],
+  ['Des passagers sortent et montent l’escalier vers votre aéronef. Vous êtes stationné sur…',['Aire de trafic','Piste','Voie de circulation'],'L’aire de trafic sert à l’embarquement et au débarquement des passagers et du fret.',0,'p1'],
+  ['Un autre nom de l’aire de trafic est…',['Le tarmac ou l’aire de stationnement','Le circuit','Le T d’atterrissage'],'L’aire de trafic est aussi appelée tarmac ou aire de stationnement.',0,'p2'],
+  ['Le camion-citerne s’arrête près de votre aile. Où êtes-vous?',['Sur l’aire de trafic','Sur la piste','Dans le circuit'],'L’aire de trafic sert au ravitaillement, à l’entretien et au stationnement des aéronefs.',0,'p3']]},
+ {name:'Composantes de l’aérodrome',k:5,questions:[
+  ['Qui s’occupe des procédures de décollage, d’atterrissage, de circuit et au sol?',['Les contrôleurs de la circulation aérienne de la tour de contrôle','Les instructeurs de l’école de pilotage','Le personnel de l’aérogare'],'Les contrôleurs de la circulation aérienne de la tour sont responsables des procédures de décollage et d’atterrissage, de circuit et de manœuvres au sol.',0,'c1'],
+  ['La tour de contrôle est là pour assurer…',['Le déplacement sûr et efficace des aéronefs','Le chargement des bagages','La réparation des aéronefs'],'Certains aérodromes ont une tour de contrôle pour assurer le déplacement sûr et efficace des aéronefs.',0,'c1'],
+  ['Vous atterrissez et allez chercher vos bagages. Quel bâtiment?',['L’aérogare','Le hangar','La tour de contrôle'],'Les aérogares servent aux passagers à l’arrivée et au départ, et à la manutention des bagages et du fret.',0,'c2'],
+  ['La manche à air est entièrement déployée. Qu’est-ce que cela vous dit?',['Le vent est fort','Il n’y a pas de vent','La piste est fermée'],'La vitesse approximative du vent est indiquée par le degré de déploiement de la manche à air.',0,'c3'],
+  ['Avant le décollage, vous vérifiez la manche à air. Elle indique…',['La direction et la vitesse du vent','La température','Le numéro de piste'],'Les pilotes utilisent la manche à air pour connaître la direction et la vitesse du vent.',0,'c3'],
+  ['Le petit bout du T d’atterrissage pointe…',['Face au vent','Dos au vent','Vers la tour de contrôle'],'Le T d’atterrissage est conçu comme une flèche dont le petit bout pointe face au vent.',0,'c4'],
+  ['Un cadet veut apprendre à piloter. Où se fait cette formation?',['Dans une école de pilotage','À l’aérogare','À la manche à air'],'Les écoles de pilotage sont des installations de formation pour les pilotes actuels et ceux qui veulent apprendre à piloter.',0,'c5'],
+  ['On prévoit de la grêle. Où les aéronefs doivent-ils être?',['Dans le hangar','Sur la piste','Sur la voie de circulation'],'Les hangars abritent les aéronefs pour les protéger des conditions météo qui pourraient endommager leurs composants.',0,'c6'],
+  ['Un moteur a besoin d’entretien. Le meilleur endroit pour y travailler est…',['Hangar','L’aérogare','Tour de contrôle'],'Les hangars servent aussi à faciliter les travaux d’entretien des aéronefs.',0,'c7'],
+  ['Où sont situées les aérogares?',['Sur l’aire de trafic','À côté de la piste','Dans le hangar'],'Les aérogares sont situées sur l’aire de trafic.',0,'c8'],
+  ['Tout aérodrome a au moins…',['Une manche à air ou un T d’atterrissage','Tour de contrôle','École de pilotage'],'Tous les aérodromes ont au moins une manche à air ou un T d’atterrissage. Seuls certains ont une tour de contrôle.',0,'c9']]}
+];
+sections[1].task=()=>({q:'Votre avion d’entraînement quitte l’aérodrome. Placez les endroits dans l’ordre où il les utilise.',order:['Aire de trafic','Voie de circulation','Piste'],why:'La voie de circulation mène les aéronefs de l’aire de trafic à la piste, où ils décollent.'});
+sections[2].task=()=>({q:'Un passager part en avion. Placez les étapes dans l’ordre.',order:['S’enregistrer à l’aérogare','Monter à bord de l’aéronef sur l’aire de trafic','Rouler sur la voie de circulation','Décoller de la piste'],why:'Les aérogares sont sur l’aire de trafic, la voie de circulation relie l’aire de trafic à la piste, et les aéronefs décollent de la piste.'});
+sections[0].rounds=[{type:'rapid',make:()=>({q:'Vrai ou faux? Vite!',items:[['Un lac peut être un aérodrome',true],['Tout aérodrome est un aéroport',false],['Un aéroport a un certificat',true],['Un aéroport est un aérodrome agréé',true],['Les aérodromes sont seulement sur terre',false],['Les aérodromes servent à l’arrivée, au départ et au déplacement des aéronefs',true]],secs:25,why:'Aérodromes et aéroports.'})}];
+sections[2].rounds=[{type:'match',make:()=>({q:'Associez chaque partie de l’aérodrome à son rôle.',pairs:[['Piste','Là où les aéronefs décollent et atterrissent'],['Voie de circulation','Nommée par des lettres'],['Aire de trafic','Ravitaillement, entretien et stationnement'],['Manche à air','La direction et la vitesse du vent'],['Hangar','Protège les aéronefs des éléments']],why:'Le corrigé de l’activité d’association.'})},
+ {type:'custom',make:()=>{const dirs=['north','east','south','west'],D=floor(random()*4),S=floor(random()*2),SP=['light','strong'],SK=['Molle','Entièrement déployée'];return{q:'Le vent est '+SP[S]+' et souffle du '+dirs[D]+'. Set the wind-T and the windsock.',why:'Le petit bout du T d’atterrissage pointe face au vent. La manche à air indique la vitesse par son degré de déploiement.',answer:'Petit bout du T : '+dirs[D].toUpperCase()+'. Windsock: '+SK[S].toUpperCase(),stop(){},
+  mount(box,done){box.style.gridTemplateColumns='1fr 1fr';const st=[0,0];const bs=[0,1].map(i=>{const b=document.createElement('button');b.type='button';b.className='piece';b.onclick=()=>{st[i]=(st[i]+1)%(i?2:4);draw()};return b});
+   const go=document.createElement('button');go.type='button';go.className='check';go.textContent='Vérifier';go.style.gridColumn='1 / -1';
+   const draw=()=>{bs[0].textContent='Petit bout du T : '+dirs[st[0]].toUpperCase();bs[0].dataset.n=['↑','→','↓','←'][st[0]];bs[1].textContent='Manche à air : '+SK[st[1]];bs[1].dataset.n=st[1]?'▶':'▼';CW.t=st[0];CW.s=st[1]};
+   go.onclick=()=>{const ok=st[0]===D&&st[1]===S;CW.on=0;done(ok,ok?1:(st[0]===D||st[1]===S)?.5:0)};CW.on=1;box.replaceChildren(...bs,go);draw()}}}}];
+const CW={on:0,t:0,s:0};
+const N=8,STEP=100;let lt=0;const fx=[],pos=[0,0];
+TeamGame.init({sections,right:STEP,wrong:-50,taskPts:150,unit:n=>n<STEP?(n>0?'un demi-arrêt':'0 arrêt'):min(N,max(0,floor(n/STEP)))+' sur '+N+' arrêts',scoreName:'Arrêts',teamNames:['Avion rouge','Avion bleu'],
+ on:{answer(ok,team,gain,item,gave){CW.on=0;if(!gave)fx.push({t:T,ok,team})},show(){fit()},end(){},menu(){fx.length=0;pos[0]=pos[1]=0;CW.on=0}}});
+function fit(){const q=document.getElementById('qb');document.documentElement.style.setProperty('--qh',q.offsetHeight+'px')}addEventListener('resize',fit);
+/* the aerodrome behind everything, as in the slides */
+function world(){const sc=h/90;g.save();g.scale(sc,sc);const W2=w/sc;
+ BX(lg(0,0,0,58,'#5aa2da','#a7d2ef','#e2f1fa'),0,0,W2,58,0);O('rgba(255,250,220,.5)',W2*.8,12,9,0);O('#fff6d2',W2*.8,12,4,0);
+ for(let i=0;i<12;i++){const x=((R(i)*(W2+40)+T*(.9+R(i+1)*.8))%(W2+40))-20,y=6+R(i+2)*30;cloud(x,y,3+R(i+3)*4,.95)}
+ for(let i=0;i<6;i++){const x=((R(i+40)*(W2+20)+T*4)%(W2+20))-10,y=14+R(i+42)*8,f=sin(T*8+i*2)*.9;L('rgba(40,45,60,.55)',.32,x-1.3,y-f,x,y,x+1.3,y-f)}
+ {const px=((T*6)%(W2+60))-30;g.save();g.translate(px,20+sin(T*.3)*2);g.scale(.2,.2);plane(0,0,1,{});g.restore()}
+ g.fillStyle='#97b1c4';g.beginPath();g.moveTo(0,58);for(let x=0;x<=W2+4;x+=4)g.lineTo(x,52-3*sin(x*.06+1)-2*sin(x*.17));g.lineTo(W2,58);g.fill();
+ tower(W2*.12,58.6,.32,{});hangarB(W2*.3,58.6,.28,{open:.5});
+ for(let x=0;x<W2;x+=2.2)spruce(x+R(x)*1.4,58.6,2.4+R(x+1)*3,floor(x/2.2)%3?SPR2:SPR,.15);
+ BX(lg(0,58,0,90,'#97c06a','#6fa04a'),0,58,W2,32,0);stripSide(66,72,0,W2);
+ for(let k=0;k<5;k++)BX('rgba(255,255,255,.06)',0,73+k*4,W2,2,0);g.restore()}
+/* one team's taxi route: hangar, taxiway stops A to H, runway; u units, ground at 0, 100 wide */
+function lane(i,t,x0,y0,Wd,Hd,act,col){const sc2=t.score||0,tgt=min(N,max(0,sc2/STEP));const dt=.016;pos[i]+=(tgt-pos[i])*(1-exp(-dt*2.2));const P0=pos[i],f=fx.filter(e=>e.team===i).pop(),age=f?T-f.t:9,bad=f&&!f.ok&&age<1.6,done=floor(tgt+.001)>=N;
+ g.save();g.beginPath();g.rect(x0,y0,Wd,Hd);g.clip();const u=min(Wd/88,Hd/30);g.translate(x0+(Wd-88*u)/2,y0+Hd*.74);g.scale(u,u);
+ BX(lg(0,-60,0,0,'rgba(226,241,250,.7)','rgba(226,241,250,.3)'),-30,-60,150,60,0);
+ for(let k=0;k<4;k++){const cx=((R(k+i*5)*130+T*(1+R(k)))%130)-20;cloud(cx,-24+R(k+2)*8,2.4+R(k+3)*1.6,.9)}
+ for(let k=0;k<70;k++)spruce(-20+k*1.9+R(k+i*9)*1.2,-.2,2+R(k+3)*2.6,k%3?SPR2:SPR,.2);
+ BX(lg(0,0,0,20,'#a2c66e','#7aa652'),-30,0,150,20,0);for(let k=0;k<30;k++){const gx=-10+R(k+30)*100,gy=7+R(k+31)*5,sw=sin(T*2+k)*.3;L('rgba(40,80,30,.5)',.2,gx,gy,gx+sw,gy-1)}
+ hangarB(7,1,.34,{open:1,inside:()=>{}});
+ BX(ASP,15,1,62,4.6,.3);L(TAXI,.45,15,3.3,77,3.3);BX(ASP,74,0,18,6.4,.3);for(let k=0;k<5;k++)BX('#f4f2ea',75.4+k*2.6,1.6,1.4,3.2,0);
+ for(let k=0;k<=N;k++){const x=18+k*6.9,on=k<=floor(P0+.001);O(on?'#3d8bff':'#b8c4d6',x,6.3,.6,.15);if(on)al(.4+.2*sin(T*4+k),()=>O('rgba(61,139,255,.5)',x,6.3,1.6,0));
+  if(k<N){L('#555',.25,x+3.45,1,x+3.45,-1.6);BX('#14161c',x+2,-4.4,2.9,2.8,.2);txt('ABCDEFGH'[k],x+3.45,-3,2.1,TAXI)}}
+ windsock(70,-.4,.3,.6);
+ let px=18+P0*6.9,py=1.4,a=0;if(done){const k=clamp((T-(t._done||(t._done=T)))*.35);px+=k*26;py-=max(0,k-.3)*36;a=-min(.3,k*.6)}else t._done=0;
+ g.save();if(bad){g.translate(px,py);g.rotate(sin(age*14)*.05*(1.6-age));g.translate(-px,-py)}plane(px-2,py,.56,{c2:col,up:done&&py<-4,spin:1,a});g.restore();
+ if(bad)al(min(1,(1.6-age)*2),()=>{BX('#d6342b',px-8.6,-21,17.2,5.4,.35);txt('ATTENDEZ AVANT LA PISTE',px,-18.3,3,'#fff')});
+ if(done)al(clamp((T-t._done)*.8),()=>{BX(col,20,-27,46,6.4,.35);txt('AUTORISÉ AU DÉCOLLAGE',43,-23.8,3.4,'#fff')});
+ g.restore();
+ g.strokeStyle=act?col:'rgba(20,22,28,.35)';g.lineWidth=act?3:1.5;g.strokeRect(x0+.5,y0+.5,Wd-1,Hd-1);
+ const fs=max(12,min(17,Hd*.07));g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;g.textBaseline='top';const lab=(TeamGame.teams.length===2?t.name:'Votre avion').toUpperCase()+(act?'  ·  À VOUS':''),r2=min(N,floor(tgt+.001))+' / '+N+' ARRÊTS';
+ g.textAlign='left';const lw=g.measureText(lab).width;g.fillStyle=act?col:K;g.fillRect(x0+8,y0+8,lw+12,fs*1.4);g.fillStyle='#fff';g.fillText(lab,x0+14,y0+8+fs*.2);
+ g.textAlign='right';const rw=g.measureText(r2).width;g.fillStyle=K;g.fillRect(x0+Wd-rw-20,y0+8,rw+12,fs*1.4);g.fillStyle=TAXI;g.fillText(r2,x0+Wd-14,y0+8+fs*.2)}
+/* the custom challenge: a big wind-T and windsock, set live */
+function windPanel(x0,y0,Wd,Hd){g.save();g.beginPath();g.rect(x0,y0,Wd,Hd);g.clip();g.fillStyle='rgba(255,255,255,.85)';g.fillRect(x0,y0,Wd,Hd);const u=min(Wd/60,Hd/40);g.translate(x0+Wd/2,y0+Hd/2);g.scale(u,u);
+ txt('N',-12,-16,3,K);O('rgba(160,200,120,.6)',-12,2,13,.3);g.save();g.translate(-12,2);g.rotate([-PI/2,0,PI/2,PI][CW.t]+PI);P(ORG,[[-9,0],[-6,-1.2],[-4,-1.2],[-4,-6.4],[-2.4,-6.4],[-2.4,-1],[6,-.8],[6,-3],[8,-3],[8,3],[6,3],[6,.8],[-2.4,1],[-2.4,6.4],[-4,6.4],[-4,1.2],[-6,1.2]],.4);g.restore();
+ txt('T D’ATTERRISSAGE (VU D’EN HAUT)',-12,17,2.2,K);windsock(16,12,1.2,CW.s?1:.12);txt('MANCHE À AIR',16,17,2.2,K);g.restore();g.strokeStyle=K;g.lineWidth=1.5;g.strokeRect(x0+.5,y0+.5,Wd-1,Hd-1)}
+function frame(ms){const now=ms/1000;lt=now;T=now;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#e2f1fa';g.fillRect(0,0,w,h);world();
+ const G=TeamGame;if(G.phase&&G.phase!=='menu'&&G.teams.length){const qh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--qh'))||170;
+  let ax,ay,aw,ah;if(wide){ax=w*.5;aw=w*.47;ay=h*.07;ah=h*.86}else{ax=w*.03;aw=w*.94;ay=h*.02+qh+10;const ob=document.getElementById('opts').offsetHeight||document.getElementById('task').offsetHeight||200;ah=max(120,h-h*.03-ob-10-ay)}
+  if(CW.on&&G.phase==='q'){windPanel(ax+6,ay+6,aw-12,ah-12)}else{const n=G.teams.length,rh=ah/n;G.teams.forEach((t,i)=>lane(i,t,ax+6,ay+rh*i+6,aw-12,rh-12,n===2&&G.cur===i&&G.phase==='q',i===0?RED:BLU))}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
