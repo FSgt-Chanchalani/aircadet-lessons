@@ -180,6 +180,10 @@ def page_strings(s):
             before = s[max(a0, a - 12):a - 1]; after = s[b + 1:b + 12]
             if re.search(r'(===|!==|==|!=|\bcase|\.includes\(|\.indexOf\(|[\w\)\]]\[)\s*$', before) or re.match(r'\s*(===|!==|==|!=|in\b)', after):
                 keys.add(t)
+        body = s[a0:b0]
+        for a, b, t, q in lits:
+            if re.fullmatch(r'[A-Za-z_$][\w$]*', t) and re.search(r"[{,]\s*(?:'" + re.escape(t) + r"'|\"" + re.escape(t) + r"\"|" + re.escape(t) + r")\s*:", body):
+                keys.add(t)  # an object key: used for lookups
         for a, b, t, q in lits:
             if t in keys: continue
             if shown(js_decode(t)): segs.append((a, b, js_decode(t), 'j' + q))
