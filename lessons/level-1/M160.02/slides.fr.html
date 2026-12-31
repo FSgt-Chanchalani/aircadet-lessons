@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M160.02 Identifier les caractéristiques d'une piste</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M160.02, identifier les caractéristiques d’une piste. Une nuit dans un grand aéroport : l’équipe termine une nouvelle piste, les feux blancs de bord et les feux rouges et verts d’extrémité s’allument, le camion de peinture peint le numéro de piste selon la direction magnétique, les pistes parallèles reçoivent L et R, puis l’axe, le seuil, la zone de toucher des roues et les marques de danger, les feux d’obstacle et la manche à air éclairée, et un avion de ligne atterrit à l’aube.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a friendly flight line crew chief talking to first-year cadets.
+   IDEA: one night at a big airport, the crew finishes a new runway: the white edge lights and the double-sided red / green end lights switch on, the painting truck paints the number from the magnetic direction on a compass rose, parallel runways get L and R, then the centreline, threshold, landing zone and danger markings, obstruction lights and a lit windsock, and an airliner lands at dawn.
+   PICTURE: inked runways in perspective from the approach and from above, glowing lights, a yellow line-painting truck, compass roses painted on the grass, airliners seen from behind and from above, a radio mast, a windsock, a flipchart sheet for the activity.
+   COLOUR and TYPE: asphalt grey, paint white, night navy and dusk violet skies, runway light white, red and green, truck yellow. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left over a soft wash, the runway right; on a phone the picture is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M160.02 · 30 min</p><h1 class="lt">Identifier les caractéristiques d'une piste</h1><p class="big">Feux, numéros et <b>marques</b></p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Identifier les caractéristiques d’une piste.</p><p>À la fin de cette leçon, vous aurez identifié les caractéristiques d’une piste.</p></aside></section>
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Lire la piste</h2><p class="big">Utile pendant les <b>visites</b> et les <b>vols de familiarisation</b></p><p class="big">Les <b>pilotes</b> et les <b>contrôleurs</b> en ont besoin</p></div><aside class="say" hidden><p>Comprendre les caractéristiques d’une piste sera utile pendant les visites et les vols de familiarisation.</p><p>Dans l’industrie de l’aviation, les pilotes et les contrôleurs de la circulation aérienne ont besoin de cette information pour faire leur travail.</p></aside></section>
+<section class="slide" data-id="edge" data-steps="2"><div class="col"><p class="k">Feux de piste · 4 min</p><h2>Feux blancs</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Des <b>deux côtés</b></li>
+<li class="big" data-s="2">Ils marquent les <b>bords</b></li></ul></div><aside class="say" hidden><p>Les deux côtés d’une piste sont marqués par des feux blancs.</p><p>Ces feux servent à indiquer les bords de la piste.</p></aside></section>
+<section class="slide" data-id="ends" data-steps="3"><div class="col"><p class="k">Feux de piste</p><h2>Feux rouges / verts</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Aux <b>extrémités</b>, à deux faces</li>
+<li class="big" data-s="2">Le <b>rouge</b> fait face à la piste : la fin</li>
+<li class="big" data-s="3">Le <b>vert</b> fait face à l’extérieur : le début</li></ul></div><aside class="say" hidden><p>Les pistes ont aussi des feux rouges / verts à leurs extrémités. Ces feux sont à deux faces : rouge d’un côté et vert de l’autre.</p><p>Le côté rouge des feux fait face à la piste, ou côté départ, et indique la fin de la piste.</p><p>Le côté vert fait face à l’extérieur de la piste, ou côté arrivée, et indique le début de la piste aux aéronefs qui atterrissent.</p></aside></section>
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Feux de chaque côté?</span><div class="ans" data-s="1"><span>Des feux <b>blancs</b></span></div></li>
+<li><span class="q">Pourquoi les feux rouges / verts?</span><div class="ans" data-s="2"><span>Rouge : la <b>fin</b>. Vert : le <b>début</b></span></div></li>
+<li><span class="q">Quel côté fait face aux aéronefs qui atterrissent?</span><div class="ans" data-s="3"><span>Le côté <b>vert</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. De quelle couleur sont les feux qui délimitent la piste de chaque côté? Des feux blancs.</p><p>Q2. Quelle est l’importance des feux rouges / verts? Ils indiquent la fin de la piste (côté rouge) et le début de la piste pour les aéronefs qui se préparent à atterrir (côté vert).</p><p>Q3. Quel côté fait face aux aéronefs qui atterrissent? Le côté vert, qui fait face à l’extérieur de la piste, du côté arrivée.</p></aside></section>
+<section class="slide" data-id="num" data-steps="2"><div class="col"><p class="k">Numérotation des pistes · 8 min</p><h2>Le numéro de piste</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Deux chiffres</b>, en grand, à l’extrémité</li>
+<li class="big" data-s="2">Selon sa <b>direction magnétique</b></li></ul></div><aside class="say" hidden><p>Le numéro de piste est indiqué en gros caractères, sous forme de nombre à deux chiffres, à l’extrémité de la piste.</p><p>Les pistes sont numérotées selon leur direction magnétique.</p></aside></section>
+<section class="slide" data-id="round" data-steps="3"><div class="col"><p class="k">Numérotation des pistes</p><h2>Des degrés à un numéro</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Orientée à <b>266°</b> magnétique</li>
+<li class="big" data-s="2">Arrondir à la <b>dizaine</b> la plus proche : 270°</li>
+<li class="big" data-s="3">Garder les <b>centaines et dizaines</b> : 27</li></ul></div><aside class="say" hidden><p>Par exemple, prenons une piste orientée à 266 degrés magnétiques.</p><p>La direction des pistes est arrondie à la dizaine de degrés la plus proche : 266 devient 270.</p><p>Une fois l’arrondi fait, on utilise les chiffres des centaines et des dizaines pour numéroter la piste. La piste porte donc le numéro 27.</p></aside></section>
+<section class="slide" data-id="top" data-steps="2"><div class="col"><p class="k">Numérotation des pistes</p><h2>Le numéro le plus élevé</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Le nord est <b>360°</b></li>
+<li class="big" data-s="2">Le numéro le plus élevé est <b>36</b></li></ul></div><aside class="say" hidden><p>Les directions font tout le tour du compas, jusqu’à 360 degrés.</p><p>Le numéro de piste le plus élevé possible est 36 (360 degrés).</p></aside></section>
+<section class="slide" data-id="par" data-steps="3"><div class="col"><p class="k">Numérotation des pistes</p><h2>Pistes parallèles</h2><ul class="ls" data-steps="3">
+<li class="big" data-s="1">Ajouter <b>L</b> ou <b>R</b></li>
+<li class="big" data-s="2"><b>36L</b> : celle de gauche</li>
+<li class="big" data-s="3"><b>36R</b> : celle de droite</li></ul></div><aside class="say" hidden><p>Si deux pistes sont parallèles, on les identifie comme gauche ou droite en ajoutant un L ou un R à côté du numéro de piste.</p><p>Deux pistes parallèles orientées nord / sud porteraient les numéros 36L (gauche)</p><p>et 36R (droite).</p></aside></section>
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Comment numérote-t-on les pistes?</span><div class="ans" data-s="1"><span>Selon la <b>direction magnétique</b></span></div></li>
+<li><span class="q">Une piste est orientée à 176°. Son numéro?</span><div class="ans" data-s="2"><span><b>18</b> (176 s’arrondit à 180)</span></div></li>
+<li><span class="q">Pistes parallèles?</span><div class="ans" data-s="3"><span>Ajouter <b>L</b> et <b>R</b> au numéro</span></div></li></ol></div><aside class="say" hidden><p>Q1. Comment numérote-t-on les pistes? Selon leur direction magnétique.</p><p>Q2. Si une piste est orientée à 176 degrés magnétiques, quel serait son numéro? 18. On arrondit 176 à 180 et on n’utilise que les chiffres des centaines et des dizaines.</p><p>Q3. Comment numérote-t-on les pistes parallèles? En ajoutant L et R à côté du numéro de piste.</p></aside></section>
+<section class="slide" data-id="cl" data-steps="2"><div class="col"><p class="k">Marques et feux de piste · 5 min</p><h2>Axe de piste</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Lignes <b>blanches pointillées</b></li>
+<li class="big" data-s="2">S’aligner au <b>centre</b> pour atterrir</li></ul></div><aside class="say" hidden><p>Les pistes ont d’autres marques importantes qui ont des buts précis. Axe de piste : des lignes blanches pointillées désignent le centre de la piste.</p><p>Les pilotes utilisent ces marques pour aligner l’aéronef au centre de la piste pendant l’atterrissage.</p></aside></section>
+<section class="slide" data-id="thr" data-steps="2"><div class="col"><p class="k">Marques et feux de piste</p><h2>Seuil et zone de toucher des roues</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1"><b>Seuil</b> : lignes blanches au début et à la fin</li>
+<li class="big" data-s="2"><b>Zone de toucher des roues</b> : où se poser</li></ul></div><aside class="say" hidden><p>Les marques de seuil indiquent le début et la fin de la piste, à l’aide de lignes blanches au seuil.</p><p>Les marques de zone de toucher des roues donnent au pilote une zone générale où il est souhaitable de se poser.</p></aside></section>
+<section class="slide" data-id="dang" data-steps="2"><div class="col"><p class="k">Marques et feux de piste</p><h2>Marques de danger</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Grands <b>X blancs</b></li>
+<li class="big" data-s="2">Piste ou voie de circulation <b>inutilisable</b></li></ul></div><aside class="say" hidden><p>Les marques de danger indiquent les zones qui peuvent être dangereuses ou inutilisables. Ces zones sont signalées par de grands X blancs</p><p>sur les pistes ou les voies de circulation inutilisables : une piste fermée, ou une voie de circulation fermée.</p></aside></section>
+<section class="slide" data-id="obs" data-steps="2"><div class="col"><p class="k">Marques et feux de piste</p><h2>Obstacles et manches à air</h2><ul class="ls" data-steps="2">
+<li class="big" data-s="1">Les <b>feux d’obstacle</b> montrent ce qui gêne</li>
+<li class="big" data-s="2">Les <b>manches à air</b> sont éclairées la nuit</li></ul></div><aside class="say" hidden><p>Les feux d’obstacle identifient les structures qui pourraient gêner un avion qui tente de décoller ou d’atterrir.</p><p>Les manches à air sont éclairées pour que les pilotes puissent les utiliser la nuit.</p></aside></section>
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérifier</p><ol class="qc">
+<li><span class="q">Début et fin de la piste?</span><div class="ans" data-s="1"><span>Les marques de <b>seuil</b></span></div></li>
+<li><span class="q">Un grand X blanc?</span><div class="ans" data-s="2"><span><b>Dangereux</b> ou <b>inutilisable</b></span></div></li>
+<li><span class="q">Les feux d’obstacle?</span><div class="ans" data-s="3"><span>Montrer les structures qui <b>gênent</b> le décollage ou l’atterrissage</span></div></li></ol></div><aside class="say" hidden><p>Q1. Quelles marques indiquent le début et la fin de la piste? Les marques de seuil.</p><p>Q2. Que signifie un grand X blanc sur une piste ou une voie de circulation? Des zones qui peuvent être dangereuses ou inutilisables.</p><p>Q3. À quoi servent les feux d’obstacle? Les feux d’obstacle servent à identifier les structures qui pourraient gêner un avion qui tente de décoller ou d’atterrir.</p></aside></section>
+<section class="slide" data-id="act" data-steps="4"><div class="col"><p class="k">Activité · 5 min</p><h2>Construire une piste</h2><ul class="ls" data-steps="4">
+<li class="big" data-s="1">Groupes de <b>quatre</b></li>
+<li class="big" data-s="2"><b>Papier de tableau</b> et marqueurs</li>
+<li class="big" data-s="3">Les <b>sept caractéristiques</b></li>
+<li class="big" data-s="4"><b>Cinq minutes</b></li></ul></div><aside class="say" hidden><p>Divisez les cadets en groupes de quatre.</p><p>Donnez à chaque groupe une feuille de papier de tableau à feuilles mobiles et des marqueurs.</p><p>Demandez à chaque groupe de créer une piste. Elle doit comprendre : les marques de seuil, les feux rouges / verts, les numéros de piste, l’axe de piste, les marques d’atterrissage de l’aérodrome, les marques de danger et les feux blancs.</p><p>Les groupes ont cinq minutes. Puis confirmez que chaque groupe a inclus toutes les caractéristiques. La participation à l’activité confirme ce point d’enseignement et la leçon.</p></aside></section>
+<section class="slide" data-id="end"><div class="fin" data-fx="planes" data-pal="#16213a,#ffd27a,#8fd3cf" data-qs="sign"><ul class="fin-sum"><li>Feux <b>blancs</b> sur les côtés; <b>rouge</b> pour la fin, <b>vert</b> pour le début.</li><li>Le numéro est la <b>direction magnétique</b> arrondie : 266° donne <b>27</b>; ajouter <b>L</b> ou <b>R</b>.</li><li><b>Axe</b>, <b>seuil</b>, <b>zone de toucher des roues</b>, <b>X</b> pour le danger.</li></ul><p class="fin-close">Connaître les caractéristiques des pistes enrichit vos connaissances sur les aérodromes, le décollage et l’atterrissage.</p><p class="fin-note">Fin de la leçon : feux, numéros, marques.</p></div></section>
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M160.02: one night at a big airport, the crew finishes a new runway ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+/* ---- inked side views of real aircraft types, nose to the right, local y 0 = the ground ---- */
+const GREY='#9aa3ad',GREY2='#7d8792',CAMO='#5c6a4c',CAMO2='#46543a',SARY='#ffcf24',SARR='#d42a20',CADY='#ffcf24',CADB='#1f4fa8',GLASS='#bfe0f2';
+function AC(x,y,s,fn,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);fn();g.restore()}
+function blur(x,y,rx,ry){g.save();g.globalAlpha=.45;g.beginPath();g.ellipse(x,y,rx*1.4,ry,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const q=sin(T*30);L('#3a4048',.35,x,y-ry*q,x,y+ry*q)}
+function wheel(x,y=-1.1,r=1.1){O('#22262c',x,y,r,.3);O('#9aa3ad',x,y,r*.4,0)}
+function strut(x,y1,y2=-1.1){L(DARK,.45,x,y1,x,y2)}
+function rotor(x,y,R){g.save();g.globalAlpha=.25;g.beginPath();g.ellipse(x,y,R,.55,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const c=cos(T*14);L('#2a2f36',.45,x-R*c,y,x+R*c,y)}
+/* airliner / transport family */
+function liner(o={}){const b=o.body||'#f2f2f2',t=o.tail||b,h=o.fat?1.5:1,top=-6-2*h,bot=-6+2*h;
+ if(o.wing==='low')P(o.wingc||GREY2,[[-5,bot-.6],[5,bot-.6],[-1,bot+1.4],[-8,bot+1.4]],.35);
+ P(b,[[-20,-6-1.4*h],[-14,top],[14,top],[18,top+.8*h],[21,-6],[18.6,bot-.5],[12,bot],[-12,bot],[-20,-6+.6*h]],.45);
+ if(o.belly)P(o.belly,[[-12,bot-.9],[12,bot-.9],[18.6,bot-.5],[12,bot],[-12,bot]],0);
+ if(o.stripe)BX(o.stripe,-17,-6.2,34,.7,0);
+ if(o.win)for(let k=0;k<12;k++)O('#3b4a5a',-11+k*2,-6.9,.35,0);
+ P('#3b4a5a',[[16.4,top+.7],[18.6,top+1.3],[19.4,-6.4],[16.8,-6.4]],.2);
+ if(o.boom){const c=o.boomOn?(sin(T*6)>0?'#ffcf24':b):b;P(c,[[-20,-6.6],[-26,-6.2],[-26,-5.6],[-20,-5.4]],.35)}
+ P(t,[[-14,top],[-20.4,top-8],[-17,top-8],[-9,top]],.45);
+ if(o.ttail)RR(t,-22,top-8.6,7,1.2,.4,.35);else P(t,[[-17,-6.6],[-22,-7.2],[-21,-5.8],[-15,-5.6]],.35);
+ if(o.wing==='high')P(o.wingc||GREY2,[[-4,top+.2],[7,top+.2],[3,top-1.2],[-6,top-1.2]],.35);
+ const ne=o.eng||0;for(let k=0;k<(ne>2?2:1);k++){const ex=2-k*5.4,ey=o.wing==='high'?top+.8:bot+.6;
+  if(o.prop){RR(o.wingc||GREY2,ex,ey-.9,5.2,1.8,.7,.35);blur(ex+5.6,ey,.4,3.2)}else RR(o.engc||'#d8dce0',ex,ey-1,6,2.2,1,.35)}
+ if(!o.fly){strut(-2,bot);strut(15,bot);wheel(-2);wheel(-.2);wheel(15)}}
+function herc(){/* CC-130 Hercules: chunky high-wing body, four turboprops, upswept tail, tall fin */
+ P(GREY,[[-5,-10.4],[-14,-21],[-18.4,-21],[-19.6,-9]],.45);P(GREY,[[-15,-9.4],[-22.4,-10],[-22,-8.6],[-13,-8.4]],.35);
+ P(GREY,[[-20,-9],[-12,-10.6],[13,-10.6],[17,-9.8],[19.6,-7.6],[18.8,-5],[15,-3.6],[-6,-3.6],[-14,-6.6],[-20,-8.2]],.45);
+ P('#3b4a5a',[[14.8,-10],[17.4,-9.4],[18.6,-7.8],[15.2,-7.8]],.2);RR(GREY2,-4,-5.4,10,2,1,.35);
+ for(const [ex,ey] of [[-1,-10.6],[5,-10]]){RR(GREY2,ex,ey-.4,6.4,2.4,1,.35);blur(ex+7,ey+.8,.55,3.8)}
+ RR(GREY2,-4,-12,15,1.4,.6,.4);strut(14,-3.8);wheel(-1);wheel(3.4);wheel(14)}
+function globemaster(){liner({body:GREY2,tail:GREY2,wing:'high',ttail:1,eng:4,fat:1,engc:'#6b747e'})}
+function polaris(){liner({body:'#f2f2f2',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#3a4a5a'})}
+function b737(){liner({body:'#f4f4f4',tail:'#2aa59a',belly:'#2aa59a',wing:'low',eng:2,win:1})}
+function a320(){liner({body:'#f4f4f4',tail:'#1d1f24',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#d42a20'})}
+function aurora(on){liner({body:GREY,wing:'low',eng:4,prop:1,boom:1,boomOn:on})}
+/* light aircraft family */
+function light(o={}){const b=o.body||'#f4f4f4',w=o.wingc||b;
+ if(o.hull){P(o.belly||SARR,[[-9,-3.4],[6,-3.4],[10,-2],[7,-.4],[-6,-1.6]],.4)}
+ P(b,[[-10,-4.4],[-4,-4.8],[2,-5.6],[6.6,-5.2],[9,-4],[9,-2.4],[6,-1.8],[-4,-2.8],[-10,-3.8]],.45);
+ if(o.stripe)P(o.stripe,[[-10,-4],[9,-3.3],[9,-2.7],[-10,-3.6]],0);
+ BX(GLASS,1.4,-5,4.4,1.6,.25);if(o.rear)BX(GLASS,-2.4,-4.8,2.6,1.4,.25);
+ P(o.tail||b,[[-10,-4.4],[-12,-9],[-9.6,-9],[-6.4,-4.6]],.4);P(o.tail||b,[[-9,-4.2],[-12.6,-4.6],[-12.6,-3.6],[-9,-3.6]],.3);
+ if(o.wing==='low')RR(w,-1,-2.8,9,1.1,.5,.3);else{RR(w,-1.6,-6.8,10,1.2,.5,.35);L(DARK,.35,4.6,-5.6,2.6,-2.8)}
+ if(o.twin){RR(w,3,-6.6,4.4,1.6,.7,.3);blur(7.8,-5.8,.35,2.6)}else{O('#d8dce0',9.3,-3.2,.8,.3);blur(9.8,-3.2,.35,3.4)}
+ if(o.fly)return;if(o.hull){O(DARK,8,-.9,.3,0);return}
+ if(o.tdrag){strut(5,-2,-1);wheel(5,-1);wheel(-9.6,-.5,.5);L(DARK,.3,-9.6,-.5,-10,-3.8)}else{strut(6,-2);strut(0,-2.4);wheel(6,-.9,.9);wheel(0,-.9,.9)}}
+function cessna172(){light({body:'#f4f4f4',stripe:'#d42a20',tail:'#f4f4f4'})}
+function piper(){light({wing:'low',body:'#f4f4f4',stripe:'#1f4fa8'})}
+function twinotter(){light({body:GREY,twin:1})}
+function waterbomber(){light({body:SARY,belly:SARR,hull:1,twin:1,tail:SARY})}
+function scout(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1})}
+function birddog(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1,rear:1})}
+function c182(){light({body:CADY,stripe:CADB,tail:CADB})}
+function glider233(fly){/* two-seat training glider: long thin high wing */P(CADY,[[-13,-3.6],[-4,-4.2],[3,-5],[7,-4.2],[8.4,-3],[6,-2],[-4,-2.4],[-13,-3.2]],.4);BX(GLASS,1.6,-4.8,4,1.4,.25);
+ P(CADB,[[-13,-3.6],[-14.6,-8.4],[-12.6,-8.4],[-10,-3.8]],.4);RR(CADY,-4,-6.4,15,1,.5,.35);L(DARK,.3,3,-5.4,1.6,-3);P(CADB,[[-4,-6.4],[2,-6.4],[2,-5.4],[-4,-5.4]],0);if(!fly){wheel(2,-.9,.9);L(DARK,.3,2,-1.6,2,-2.2);O(DARK,11,-5.6,.3,0)}}
+/* jets */
+function hornet(){P(GREY2,[[-6,-2.6],[4,-2.6],[-2,-.8],[-9,-.8]],.3);P(GREY,[[-14,-3.6],[-6,-4],[6,-4.4],[16,-2.8],[6,-1.8],[-14,-2]],.45);O(GLASS,7,-4.4,1.6,.25);BX(GREY,5,-4.4,4,.6,0);
+ P(GREY2,[[-10,-3.8],[-14,-9],[-12,-9],[-7,-3.8]],.35);P(GREY,[[-12,-3.8],[-16,-9.6],[-14,-9.6],[-9,-3.8]],.4);strut(10,-2);strut(-4,-1.8);wheel(10,-.9,.9);wheel(-4,-.9,.9)}
+function tutor(){P('#f4f4f4',[[-11,-3.4],[-4,-4],[5,-4.4],[11,-2.8],[5,-1.8],[-11,-2.2]],.45);P('#d42a20',[[-11,-3],[11,-2.9],[11,-2.6],[-11,-2.5]],0);O(GLASS,4,-4.4,1.8,.25);BX('#f4f4f4',2.4,-4.4,4,.6,0);
+ P('#d42a20',[[-9,-3.6],[-11.6,-8.4],[-9.4,-8.4],[-6,-3.8]],.4);RR('#d42a20',-13,-9,6,1,.4,.3);RR('#1f4fa8',-3,-2.6,8,1,.4,.3);strut(7,-2);strut(-3,-2);wheel(7,-.9,.9);wheel(-3,-.9,.9)}
+function harvard2(){P('#f4f4f4',[[-10,-3.4],[-4,-4],[5,-4.6],[9,-3.8],[10,-2.4],[5,-1.8],[-10,-2.2]],.45);P('#1f4fa8',[[-10,-2.8],[10,-2.8],[10,-2.4],[5,-1.8],[-10,-2.2]],0);P(GLASS,[[-1,-4.2],[0,-5.8],[5,-5.6],[6,-4.6]],.3);L(DARK,.3,2.4,-5.7,2.4,-4.4);
+ P('#1f4fa8',[[-8,-3.6],[-11,-8.6],[-9,-8.6],[-5,-3.8]],.4);RR('#f4f4f4',-2,-2.4,9,1,.4,.3);O('#d8dce0',10.4,-3,.8,.3);blur(10.8,-3,.35,3.4);strut(6,-2);strut(-1,-2);wheel(6,-.9,.9);wheel(-1,-.9,.9)}
+/* helicopters */
+function heli(o={}){const b=o.body||CAMO;
+ P(b,[[-5,-5.6],[-17,-5.4],[-17,-4.6],[-5,-3.4]],.4);P(o.fin||b,[[-15.6,-5.2],[-18,-8.6],[-16.4,-8.6],[-14.6,-5.2]],.35);g.save();g.globalAlpha=.3;O('#4d5560',-17.2,-6.4,2,0);g.restore();
+ P(b,[[-5,-7],[3,-7.4],[7,-6],[8.6,-3.6],[7,-2],[-5,-2.4]],.45);P(GLASS,[[4,-6.6],[6.8,-5.8],[8,-3.8],[5,-3.8]],.25);BX(GLASS,-2,-5.6,3,2,.25);
+ if(o.band)BX(o.band,-5,-4.6,12.4,.9,0);BX(b,-1.6,-8.4,4.6,1.4,.35);L(DARK,.5,.6,-8.4,.6,-9.6);rotor(.6,-9.8,14);
+ if(o.wheels){strut(5,-2);strut(-3,-2.2);wheel(5,-.9,.9);wheel(-3,-.9,.9)}else{L(DARK,.6,-5,-.4,7,-.4);L(DARK,.35,-3,-.4,-3,-2.4);L(DARK,.35,4,-.4,4,-2)}}
+function griffon(){heli({body:CAMO})}
+function cyclone(){heli({body:GREY,wheels:1})}
+function cormorant(){heli({body:SARY,fin:SARR,band:SARR,wheels:1})}
+function chinook(){P(CAMO,[[-15,-6.6],[10,-7],[13.6,-4.6],[12,-1.8],[-15,-1.8]],.45);P(GLASS,[[9.6,-6.6],[12.6,-5],[12.6,-4],[9.6,-4]],.25);for(let k=0;k<5;k++)BX(GLASS,-8+k*3.4,-5.6,1.6,1.4,.2);
+ P(CAMO2,[[-15,-6.6],[-15,-11],[-11,-11],[-9,-6.8]],.4);BX(CAMO2,6,-8.6,4,1.8,.35);rotor(-13,-11.6,11);rotor(8,-9.2,11);strut(8,-1.8);strut(-11,-1.8);wheel(8,-.9,.9);wheel(-11,-.9,.9);wheel(-8.4,-.9,.9)}
+const TYPES={herc,globemaster,polaris,b737,a320,aurora,cessna172,piper,twinotter,waterbomber,scout,birddog,c182,glider233,hornet,tutor,harvard2,griffon,cyclone,cormorant,chinook};
+const WIDE={herc:43,globemaster:42,polaris:42,b737:42,a320:42,aurora:48,chinook:30,griffon:34,cyclone:34,cormorant:34,hornet:32,tutor:25,harvard2:22,glider233:26,cessna172:22,piper:22,twinotter:22,waterbomber:22,scout:22,birddog:22,c182:22};
+function park(k,x,y,w,a){/* draw type k centred at x on ground y, about w scene units long */const s=w/(WIDE[k]||30);AC(x,y,s,()=>TYPES[k](a))}
+function apron(mood='day'){outdoors(mood);BX('#a3a8ad',-80,29,220,22,0);BX('#b4b9be',-80,29,220,1.2,0);for(let k=0;k<14;k++)BX('#ffcf24',-60+k*10,37.2,5,.5,0);
+ /* crowd line at the back of the apron */L('#d8dce0',.35,-80,29,140,29);for(let k=0;k<20;k++){L(DARK,.3,-60+k*7,29,-60+k*7,26.6)}L('#e8eaec',.4,-80,26.8,140,26.8)}
+function flyby(k,y,sp,w,ph=0){const q=((T*sp+ph)%1);park(k,mix(6,80,q),y+5,w);return q}
+const DARK='#2a2f36',STEEL='#8d97a3';
+/* ---- the world: one night at a big airport, the runway crew finishes a new runway (EO M160.02) ---- */
+const NAVY='#16213a',ASPH='#3c424c',ASPH2='#333840',PAINT='#f4f4ee',AMB='#ffb020',GLO='#fff6c8',GRNL='#38d86a',REDL='#ff3b2f';
+const SKY={dusk:['#2a3560','#7a5a86','#f0a070'],night:['#0f1830','#16213a','#2a3a5c'],dawn:['#7fa6d6','#f3c9a4','#ffe2b0'],day:['#7fc0ec','#b5ddf5','#e3f2fb']};
+const GRS={dusk:['#4f6a48','#3c5638'],night:['#1f3324','#16261b'],dawn:['#7da86a','#638f52'],day:['#8cc46a','#6fa955']};
+const isDk=m=>m==='night'||m==='dusk';
+function glow(x,y,r,c,a=1){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');al(a,()=>{g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()})}
+function vgrad(c,y0,y1,x0=-104,x1=64){const q=g.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));g.fillStyle=q;g.fillRect(x0,y0,x1-x0,y1-y0)}
+/* far skyline: terminal, control tower, hangars, trees; lights blink, a plane crosses the sky */
+function skyline(m,hz,sh=0){const dk=isDk(m),far=dk?'#26324e':'#8fa3b8',mid=dk?'#2f3b58':'#a9b7c6',win=dk?'#ffd27a':'#d8e6f2';
+ const ox=-((T*.6+sh)%40);for(let i=-4;i<7;i++){const x=ox+i*40;P(far,[[x-6,hz],[x-2,hz-3.5],[x+3,hz-2.4],[x+9,hz-4.2],[x+15,hz-2],[x+20,hz-3.8],[x+28,hz-1.6],[x+34,hz]],0)}
+ BX(mid,-70,hz-5,30,5,.35);for(let i=0;i<10;i++)BX(win,-68+i*2.8,hz-3.6,1.6,1.4,0);
+ BX(mid,-36,hz-4,14,4,.35);P(mid,[[-36,hz-4],[-29,hz-7],[-22,hz-4]],.35);
+ BX(mid,32,hz-4.6,16,4.6,.35);P(mid,[[32,hz-4.6],[40,hz-7.4],[48,hz-4.6]],.35);
+ const tx=-12;BX(mid,tx-1,hz-15,2,15,.35);P(mid,[[tx-3.2,hz-15],[tx+3.2,hz-15],[tx+2.4,hz-18.4],[tx-2.4,hz-18.4]],.35);BX(dk?'#7fb3d9':'#cfe6f5',tx-2.2,hz-17.8,4.4,2,.2);L(K,.3,tx,hz-18.4,tx,hz-20.6);
+ const bl=(T*1.3)%1<.5;O(bl?'#2fd06a':'#fff',tx,hz-20.8,.45,0);if(dk)glow(tx,hz-20.8,2.4,bl?'rgba(60,230,120,.9)':'rgba(255,255,255,.9)',.8);
+ for(let i=0;i<14;i++){const x=-92+i*11+R(i)*4;O(dk?'#1c2a22':'#5f8a4e',x,hz-1.4,1.8+R(i+3),.25,1.6)}
+ const q=(T*.05+sh*.01)%1,px=mix(-90,60,q),py=hz-26-sin(q*PI)*6;if(dk){O(REDL,px,py,.35,0);if(sin(T*7)>0)glow(px,py,1.6,'rgba(255,80,60,.9)')}else AC(px,py,.16,()=>liner({body:'#fff',tail:'#d42a20',wing:'low',eng:2,fly:1}))}
+function bg(m,hz=-6){vgrad(SKY[m],-70,hz+1);if(isDk(m)){for(let i=0;i<70;i++){const x=-95+R(i)*145,y=-62+R(i+40)*(hz+50);O('#fff',x,y,.12+.18*R(i+9)*(.6+.4*sin(T*2+i)),0)}if(m==='night'){O('#f4efd8',30,-50,3.2,.3);O('#16213a',31.4,-50.8,2.8,0)}}
+ else{for(let i=0;i<5;i++){const x=-95+((R(i)*150+T*(.6+R(i)*.5))%160),y=-52+R(i+7)*20;for(const [a,b,r] of [[0,0,3.4],[3.2,.6,2.6],[-3,.8,2.4],[1.2,-1.8,2.4]])O(m==='dawn'?'#fbe7d2':'#fff',x+a,y+b,r,.3)}}
+ if(m==='dawn')glow(-50,hz,30,'rgba(255,220,150,.8)');
+ skyline(m,hz);vgrad(GRS[m],hz,66);for(let i=0;i<90;i++){const x=-100+R(i+100)*162,y=hz+2+R(i+200)*(64-hz);const s=.4+(y-hz)/40;L(isDk(m)?'rgba(150,190,140,.25)':'rgba(40,80,30,.35)',.25*s,x,y,x-.4*s,y-1.2*s,x+.4*s,y-1.6*s)}}
+/* ---------- perspective runway: u across (-1 left edge .. 1 right edge), d along (0 = near end) ---------- */
+let PV={vx:10,hz:-6,yb:52,hw:30};
+const fz=d=>1/(1+d),px=(u,d)=>PV.vx+(u+(PV.u0||0))*PV.hw*fz(d),py=d=>PV.hz+(PV.yb-PV.hz)*fz(d);
+function rq(c,u1,u2,d1,d2,lw=0){P(c,[[px(u1,d1),py(d1)],[px(u2,d1),py(d1)],[px(u2,d2),py(d2)],[px(u1,d2),py(d2)]],lw)}
+function ptext(s,u,d1,d2,c=PAINT,wu=.9){const h=py(d1)-py(d2),w=PV.hw*fz((d1+d2)/2)*wu,cx=px(u,(d1+d2)/2);g.save();g.font='800 10px "Barlow Condensed",sans-serif';const mw=g.measureText(s).width;g.translate(cx,py((d1+d2)/2));g.scale(w/mw*1.0,h/8);g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,0);g.restore()}
+function lamp(x,y,r,c,on,a=1){O(on?c:'#5a606a',x,y,r,r>.3?.18:0);if(on)glow(x,y,r*4.5,c==='#fff'?'rgba(255,250,215,.95)':c===GRNL?'rgba(60,230,110,.9)':c===REDL?'rgba(255,70,50,.9)':'rgba(80,140,255,.9)',.7*a)}
+/* o: {len, edge:0..1 (fraction of edge lights lit), ends, th, num, cl, lz, xs, dark, hl} */
+function persp(o={}){const len=o.len||30,dk=o.dark;
+ P(dk?'#2a2e36':ASPH,[[px(-1.12,0),py(0)],[px(1.12,0),py(0)],[px(1.12,len),py(len)],[px(-1.12,len),py(len)]],.5);
+ rq(dk?'#30343d':ASPH2,-1.12,-.98,0,len);rq(dk?'#30343d':ASPH2,.98,1.12,0,len);
+ for(let d=.2;d<len;d+=.7){const x1=px(-.6+.5*R(d*7),d),x2=x1+PV.hw*fz(d)*.2;L('rgba(0,0,0,.12)',.4*fz(d)*3,x1,py(d),x2,py(d))}
+ const pc=dk?'#d9dcd6':PAINT;
+ if(o.th){const n=6,k=o.th===true?1:o.th;for(let j=0;j<2;j++){const d1=j?len-.9:.12,d2=j?len-.12:.9;for(let i=0;i<n;i++){if(i/n>k)continue;const u=-.88+i*.3+(i>=n/2?.18:0);rq(pc,u,u+.16,d1,d2)}}}
+ if(o.num)ptext(o.num,0,1.05,2.3,pc,o.num.length>2?.85:.62);
+ if(o.lz){for(const d of [3.2,4.6]){rq(pc,-.6,-.32,d,d+.6);rq(pc,.32,.6,d,d+.6)}}
+ if(o.cl){const off=o.clm?(T*.8)%1.4:0;for(let d=2.6-off;d<len-1.2;d+=1.4){if(d<2.5)continue;rq(o.clh?'#ffe36a':pc,-.035,.035,d,d+.8)}}
+ if(o.xs)for(const d of o.xs){const w=.55,a=d-.6,b=d+.6;L(pc,PV.hw*fz(d)*.09,px(-w,a),py(a),px(w,b),py(b));L(pc,PV.hw*fz(d)*.09,px(w,a),py(a),px(-w,b),py(b))}
+ const ne=o.edge===undefined?1:o.edge;for(let d=0,i=0;d<len;d+=.8,i++){const r=max(.12,.9*fz(d)),on=i/(len/.8)<ne;for(const s of[-1,1])lamp(px(s*1.2,d),py(d),r,'#fff',on&&dk,o.hl&&on?1.4:1)}
+ if(o.ends){const nb=9;for(let i=0;i<nb;i++){const u=-1+i*2/(nb-1);lamp(px(u,-.05),py(-.05),.95,o.ends==='red'?REDL:GRNL,dk,1);lamp(px(u,len),py(len),max(.15,.9*fz(len)),REDL,dk)}}
+ return len}
+/* ---------- plan view (seen from above) ---------- */
+function ground(m){vgrad(GRS[m].slice().reverse(),-70,66);for(let i=0;i<220;i++){const x=-100+R(i+300)*162,y=-66+R(i+500)*130;L(isDk(m)?'rgba(150,190,140,.22)':'rgba(40,80,30,.3)',.3,x,y,x-.5,y-.9,x+.5,y-1.2)}
+ for(let i=0;i<7;i++){const y=-66+i*22;BX(isDk(m)?'rgba(255,255,255,.03)':'rgba(255,255,255,.08)',-104,y,168,11,0)}}
+/* runway along local x from -l to l, half-width w; light lamps when dk */
+function plan(x,y,a,o={}){const l=o.l||40,w=o.w||7,dk=o.dark,pc=dk?'#dfe1dc':PAINT;g.save();g.translate(x,y);g.rotate(a);
+ if(o.taxi)for(const t of o.taxi){BX(dk?'#30343d':'#4a5059',t-3,w,6,o.tl||14,.45);L('#ffcf24',.3,t,w,t,w+(o.tl||14))}
+ BX(dk?'#2a2e36':ASPH,-l,-w,2*l,2*w,.55);BX(ASPH2,-l,-w,2*l,.6,0);BX(ASPH2,-l,w-.6,2*l,.6,0);
+ for(let i=0;i<40;i++){const xx=-l+R(i+700)*2*l,yy=-w+R(i+800)*2*w;L('rgba(0,0,0,.14)',.25,xx,yy,xx+1.4,yy)}
+ const th=o.th===undefined?1:o.th;for(const s of[-1,1]){if(!th)break;for(let i=0;i<8;i++){if(i/8>=th)continue;const yy=-w+1.2+i*(2*w-2.4)/8+(i>=4?.4:0);BX(pc,s*l-(s>0?4.8:-.8),yy,4,(2*w-2.4)/8*.55,0)}}
+ if(o.num)for(const [s,t] of o.num){if(!t)continue;g.save();g.translate(s*(l-8),0);g.rotate(s<0?PI/2:-PI/2);txt(t,0,0,o.nz||5.2,o.numc||pc,'center',800);g.restore()}
+ if(o.lz!==0)for(const s of[-1,1])for(const dx of [13,18]){BX(pc,s*(l-dx)-1.5,-w*.62,3,1.1,0);BX(pc,s*(l-dx)-1.5,w*.62-1.1,3,1.1,0)}
+ if(o.cl!==0){const off=o.clm?(T*2)%4:0;for(let xx=-l+11+off;xx<l-11;xx+=4)BX(o.clh?'#ffe36a':pc,xx,-.25,2.2,.5,0)}
+ if(o.xs)for(const xx of o.xs){L(pc,1.3,xx-3.6,-w*.75,xx+3.6,w*.75);L(pc,1.3,xx+3.6,-w*.75,xx-3.6,w*.75)}
+ if(o.edge!==0)for(let xx=-l,i=0;xx<=l+.01;xx+=4,i++)for(const s of[-1,1])lamp(xx,s*(w+.9),.5,'#fff',dk&&(o.edge===undefined||i/(2*l/4)<o.edge));
+ if(o.ends!==0)for(const s of[-1,1])for(let i=0;i<7;i++){const yy=-w+1+i*(2*w-2)/6;split(s*(l+.9),yy,.75,s,dk,o.endg)}
+ g.restore()}
+/* one double-sided end light: red half toward the runway (inward), green half away */
+function split(x,y,r,s,on,big){g.save();g.translate(x,y);const inw=-s;g.beginPath();g.arc(0,0,r,inw>0?-PI/2:PI/2,inw>0?PI/2:PI*1.5);g.closePath();ink(REDL,0);g.beginPath();g.arc(0,0,r,inw>0?PI/2:-PI/2,inw>0?PI*1.5:PI/2);g.closePath();ink(GRNL,0);O(null,0,0,r,.18);L(K,.15,0,-r,0,r);
+ if(on){glow(inw*r*1.2,0,r*4,'rgba(255,70,50,.85)',big?1:.6);glow(-inw*r*1.2,0,r*4,'rgba(60,230,110,.85)',big?1:.6)}g.restore()}
+/* top view airliner, nose to +x */
+function aTop(x,y,s,a,o={}){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);O('rgba(0,0,0,.18)',2,2.4,15,.0,3);
+ P('#cfd6de',[[2,-1],[-4,-14],[-7,-14],[-3,-1]],.4);P('#cfd6de',[[2,1],[-4,14],[-7,14],[-3,1]],.4);
+ RR('#d8dce0',-2,-8.6,4.4,2,.9,.3);RR('#d8dce0',-2,6.6,4.4,2,.9,.3);
+ P('#cfd6de',[[-11,-.6],[-15,-6],[-16.6,-6],[-14.4,-.6]],.35);P('#cfd6de',[[-11,.6],[-15,6],[-16.6,6],[-14.4,.6]],.35);
+ g.beginPath();g.moveTo(15,0);g.bezierCurveTo(15,-2,12,-2.2,9,-2.2);g.lineTo(-13,-1.6);g.lineTo(-16.4,0);g.lineTo(-13,1.6);g.lineTo(9,2.2);g.bezierCurveTo(12,2.2,15,2,15,0);ink('#f4f4f4',.45);
+ L(o.c||'#d42a20',.6,-15.4,0,-10,0);P('#3b4a5a',[[12.6,-1],[14.2,-.6],[14.2,.6],[12.6,1]],0);
+ if(o.lights){const b=sin(T*8)>0;O(REDL,-6,-14,.4,0);O(GRNL,-6,14,.4,0);if(b)glow(-14,0,2,'rgba(255,255,255,.9)')}g.restore()}
+/* rear view airliner on the runway (for perspective scenes), centred at x, wheels at y */
+function aRear(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);O('rgba(0,0,0,.25)',0,.4,14,0,1.4);
+ P('#cfd6de',[[-1,-5],[-17,-4.2],[-17,-3.4],[-1,-3.2]],.4);P('#cfd6de',[[1,-5],[17,-4.2],[17,-3.4],[1,-3.2]],.4);
+ O('#d8dce0',-6.5,-2.8,1.5,.35);O('#d8dce0',6.5,-2.8,1.5,.35);O('#3a3f46',-6.5,-2.8,.7,0);O('#3a3f46',6.5,-2.8,.7,0);
+ if(!o.fly){L(DARK,.45,-2,-3,-2,-.6);L(DARK,.45,2,-3,2,-.6);O('#22262c',-2,-.6,.6,0);O('#22262c',2,-.6,.6,0)}
+ O('#f4f4f4',0,-5,2.8,.45);P('#cfd6de',[[-.5,-7.4],[.5,-7.4],[.3,-14],[-.3,-14]],.35);P('#cfd6de',[[-.4,-7.8],[-5.6,-7.4],[-5.6,-6.8],[-.4,-6.9]],.3);P('#cfd6de',[[.4,-7.8],[5.6,-7.4],[5.6,-6.8],[.4,-6.9]],.3);
+ BX(o.c||'#d42a20',-.35,-13.4,.7,3,0);if(o.lights){O(REDL,-17,-3.8,.4,0);O(GRNL,17,-3.8,.4,0);glow(-17,-3.8,1.8,'rgba(255,70,50,.9)');glow(17,-3.8,1.8,'rgba(60,230,110,.9)');if(sin(T*7)>0)glow(0,-14.4,2,'rgba(255,255,255,.95)')}g.restore()}
+/* the line-painting truck, top view, nose to +x; paints a line behind it */
+function truckTop(x,y,a,s=1){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);O('rgba(0,0,0,.2)',0,1,6,0,3);
+ BX('#ffcf24',-5,-2.4,7,4.8,.45);BX('#e0a800',-4.2,-1.6,5.4,3.2,.3);for(let i=0;i<3;i++)O('#f4f4ee',-3+i*1.8,0,.6,.2);BX('#ffcf24',2.4,-2.2,3,4.4,.45);BX('#3b4a5a',4,-1.8,1,3.6,.2);
+ const b=(T*4)%1;O(AMB,.8,-2.6,.55,.25);glow(.8,-2.6,2.6+b,'rgba(255,170,30,.8)',.8);BX('#8d97a3',-6.4,-.5,1.4,1,.25);g.restore()}
+function truckSide(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);O('rgba(0,0,0,.2)',0,0,8,0,1);BX('#ffcf24',-7,-6,9,4.6,.45);for(let i=0;i<3;i++)BX('#f4f4ee',-6.2+i*2.6,-5.2,2,3,.25);
+ P('#ffcf24',[[2,-1.4],[2,-6.4],[5.6,-6.4],[7.4,-3.6],[7.4,-1.4]],.45);P('#bfe0f2',[[3,-5.8],[5.2,-5.8],[6.6,-3.6],[3,-3.6]],.25);BX('#3a3f46',-7.4,-1.6,15,.9,.3);
+ for(const wx of [-4.4,4.6]){O('#22262c',wx,-.4,1.5,.3);O('#9aa3ad',wx,-.4,.6,0)}const b=(T*4)%1;O(AMB,3.6,-6.9,.6,.25);glow(3.6,-6.9,3+b,'rgba(255,170,30,.85)',.8);
+ L('#8d97a3',.4,-7,-2.4,-9,-.6);g.restore()}
+/* a compass rose painted on the ground, heading h in degrees clockwise from north (up) */
+const hd=h=>[sin(h*PI/180),-cos(h*PI/180)];
+function rose(x,y,r,o={}){O(o.fill||'rgba(255,255,255,.88)',x,y,r,.55);O(null,x,y,r*.82,.3);
+ for(let k=0;k<36;k++){const [a,b]=hd(k*10),l=k%9===0?r*.2:k%3===0?r*.13:r*.07;L(K,k%9===0?.5:.3,x+a*r,y+b*r,x+a*(r-l),y+b*(r-l))}
+ for(const [t,h] of [['N',0],['E',90],['S',180],['W',270]]){const [a,b]=hd(h);txt(t,x+a*r*.66,y+b*r*.66,r*.14,t==='N'?RED:K,'center',800)}
+ if(o.deg)for(const h of [90,180,270,360]){const [a,b]=hd(h);txt(h+'°',x+a*(r+3.4),y+b*(r+2.6),2.4,K,'center',800)}}
+function arrowH(x,y,r,h,c,lw=.9){const [a,b]=hd(h);L(c,lw,x,y,x+a*r,y+b*r);const [pa,pb]=hd(h+150),[qa,qb]=hd(h-150);P(c,[[x+a*r,y+b*r],[x+a*r+pa*2.4,y+b*r+pb*2.4],[x+a*r+qa*2.4,y+b*r+qb*2.4]],.3)}
+/* obstruction: a tall radio mast with red lights */
+function mast(x,y,h,dk){for(let i=0;i<h/4;i++){const y1=y-i*4,w1=2.2*(1-i*4/h)+.5,w2=2.2*(1-(i+1)*4/h)+.5;BX(i%2?'#f4f4f4':'#d42a20',x-w1/2,y1-4,w1,4,.3);L(K,.15,x-w1/2,y1,x+w2/2,y1-4)}
+ for(let i=1;i<=3;i++){const yy=y-h*i/3,on=dk&&((T*1.2+i*.3)%1)<.6;O(on?REDL:'#7a2a24',x,yy,.55,.15);if(on)glow(x,yy,4,'rgba(255,60,40,.95)')}}
+function sock(x,y,dk,lit=1){if(dk&&lit){g.save();g.globalAlpha=.25;P('#fff6c8',[[x-1,y],[x+1,y],[x+9,y-14],[x-6,y-14]],0);g.restore()}L(DARK,.7,x,y,x,y-12);
+ const a=.15*sin(T*1.6),sw=sin(T*3)*.4;g.save();g.translate(x,y-12);g.rotate(a);for(let i=0;i<5;i++){const x1=i*2,x2=x1+2,h1=1.6-i*.22,h2=1.6-(i+1)*.22;P(i%2?'#fff':'#ff6a1a',[[x1,-h1+sw*i*.1],[x2,-h2+sw*(i+1)*.1],[x2,h2+sw*(i+1)*.1],[x1,h1+sw*i*.1]],.3)}g.restore();
+ if(dk&&lit){O(GLO,x-1.2,y-13.4,.5,.2);glow(x+4,y-12,7,'rgba(255,240,190,.6)')}}
+function tag(s,x,y,c=K){pill(s,x,y,c,'#fff',2.1)}
+const DECK={"title": {"h": "Identifier les caractéristiques d'une piste", "k": "OCOM M160.02 · 30 min", "t": "Identifier les caractéristiques d’une piste OCOM M160.02 · 30 min FEUX, NUMÉROS ET…", "l": ["FEUX, NUMÉROS ET…"], "qc": false, "s": 0, "i": 0}, "why": {"h": "Lire la piste", "k": "Pourquoi c’est important", "t": "Lire la piste Pourquoi c’est important UTILE PENDANT LES VISITES… LES PILOTES ET LES CONTRÔLEURS…", "l": ["UTILE PENDANT LES…", "LES PILOTES ET LES…"], "qc": false, "s": 0, "i": 1}, "edge": {"h": "Feux blancs", "k": "Feux de piste · 4 min", "t": "Feux blancs Feux de piste · 4 min DEUX CÔTÉS BORDS", "l": ["DEUX CÔTÉS", "BORDS"], "qc": false, "s": 2, "i": 2}, "ends": {"h": "Feux rouges / verts", "k": "Feux de piste", "t": "Feux rouges / verts Feux de piste EXTRÉMITÉS ROUGE VERT", "l": ["EXTRÉMITÉS", "ROUGE", "VERT"], "qc": false, "s": 3, "i": 3}, "chk1": {"h": "", "k": "Vérifier", "t": " Vérifier BLANCS FIN VERT", "l": ["BLANCS", "FIN", "VERT"], "qc": true, "s": 3, "i": 4}, "num": {"h": "Le numéro de piste", "k": "Numérotation des pistes · 8 min", "t": "Le numéro de piste Numérotation des pistes · 8 min DEUX CHIFFRES DIRECTION MAGNÉTIQUE", "l": ["DEUX CHIFFRES", "DIRECTION MAGNÉTIQUE"], "qc": false, "s": 2, "i": 5}, "round": {"h": "Des degrés à un numéro", "k": "Numérotation des pistes", "t": "Des degrés à un numéro Numérotation des pistes 266° DIZAINE CENTAINES ET DIZAINES", "l": ["266\u00b0", "DIZAINE", "CENTAINES ET DIZAINES"], "qc": false, "s": 3, "i": 6}, "top": {"h": "Le numéro le plus élevé", "k": "Numérotation des pistes", "t": "Le numéro le plus élevé Numérotation des pistes 360° 36", "l": ["360\u00b0", "36"], "qc": false, "s": 2, "i": 7}, "par": {"h": "Pistes parallèles", "k": "Numérotation des pistes", "t": "Pistes parallèles Numérotation des pistes L 36L 36R", "l": ["L", "36L", "36R"], "qc": false, "s": 3, "i": 8}, "chk2": {"h": "", "k": "Vérifier", "t": " Vérifier DIRECTION MAGNÉTIQUE 18 L", "l": ["DIRECTION MAGNÉTIQUE", "18", "L"], "qc": true, "s": 3, "i": 9}, "cl": {"h": "Axe de piste", "k": "Marques et feux de piste · 5 min", "t": "Axe de piste Marques et feux de piste · 5 min BLANCHES POINTILLÉES CENTRE", "l": ["BLANCHES POINTILLÉES", "MILIEU"], "qc": false, "s": 2, "i": 10}, "thr": {"h": "Seuil et zone de toucher des roues", "k": "Marques et feux de piste", "t": "Seuil et zone de toucher des roues Marques et feux de piste SEUIL ZONE DE TOUCHER", "l": ["SEUIL", "ZONE DE TOUCHER"], "qc": false, "s": 2, "i": 11}, "dang": {"h": "Marques de danger", "k": "Marques et feux de piste", "t": "Marques de danger Marques et feux de piste X BLANCS INUTILISABLE", "l": ["X BLANCS", "INUTILISABLE"], "qc": false, "s": 2, "i": 12}, "obs": {"h": "Obstacles et manches à air", "k": "Marques et feux de piste", "t": "Obstacles et manches à air Marques et feux de piste FEUX D’OBSTACLE MANCHES À AIR", "l": ["FEUX D’OBSTACLE", "MANCHES À AIR"], "qc": false, "s": 2, "i": 13}, "chk3": {"h": "", "k": "Vérifier", "t": " Vérifier SEUIL DANGEREUX GÊNENT", "l": ["SEUIL", "DANGEREUX", "GÊNENT"], "qc": true, "s": 3, "i": 14}, "act": {"h": "Construire une piste", "k": "Activité · 5 min", "t": "Construire une piste Activité · 5 min QUATRE PAPIER DE TABLEAU SEPT CARACTÉRISTIQUES CINQ MINUTES", "l": ["QUATRE", "PAPIER DE TABLEAU À FEUILLES MOBILES", "SEPT CARACTÉRISTIQUES", "CINQ MINUTES"], "qc": false, "s": 4, "i": 15}, "end": {"h": "", "k": "", "t": "  BLANCS DIRECTION MAGNÉTIQUE AXE", "l": ["BLANCS", "DIRECTION MAGNÉTIQUE", "AXE DE PISTE"], "qc": false, "s": 0, "i": 16}};
+
+function tags(d,st,A){if(!A||d.qc)return;if(typeof TAGCOL!=='undefined')A=d.l.map((_,i)=>[TAGCOL[0],TAGCOL[1]+i*TAGCOL[2]]);const n=d.s?min(st,d.l.length):d.l.length;for(let i=0;i<n&&i<A.length;i++){const [x,y,px,py]=A[i];if(px!==undefined){g.setLineDash([.8,.6]);L('rgba(20,22,28,.6)',.25,x,y,px,py);g.setLineDash([])}pill(d.l[i],x,y,i===n-1&&d.s?'#d42a20':'#14161c','#fff',1.7)}}
+function pickView(id){const d=DECK[id];for(const [re,v] of ROUTE)if(new RegExp(re,'i').test(d.t))return v;return ORDER[d.i%ORDER.length]}
+function gen(id){const d=DECK[id],st=W.ST;const v=pickView(id);const A=VIEWS[v](d,st);tags(d,st,A)}
+const DEFFIT=[1.17,12.2,11.2];
+const VIEWS={x:()=>null};const ROUTE=[];const ORDER=['x'];
+const FIT={end:[1.17,12.2,11.2]};
+const MOOD={title:'dusk',why:'dawn',edge:'night',ends:'night',chk1:'night',num:'dusk',round:'day',top:'dusk',par:'dawn',chk2:'dusk',cl:'dusk',thr:'day',dang:'day',obs:'night',chk3:'dawn',act:'day',end:'dawn'};
+const ST=()=>W.ST,SE=()=>W.SE;
+/* the approach: an airliner coming down the centreline, seen from behind */
+function approach(q,u=0,dk=1){const d=mix(18,1.2,sm(q)),h=mix(5,0,clamp(q*1.4)),s=fz(d)*2.6;aRear(px(u,d),py(d)-h*PV.hw*fz(d)*.2,s,{fly:h>.3,lights:dk})}
+function tower(x,y,s,dk){g.save();g.translate(x,y);g.scale(s,s);P('#d9dde2',[[-3,0],[3,0],[2.2,-30],[-2.2,-30]],.5);for(let i=0;i<5;i++)BX(dk?'#ffd27a':'#9fc6e6',-1,-6-i*5,2,2.4,.25);
+ P('#c3c9d0',[[-6.5,-30],[6.5,-30],[5.4,-33],[-5.4,-33]],.5);P(dk?'#7fb3d9':'#bfe0f2',[[-7.6,-33],[7.6,-33],[6.4,-38.6],[-6.4,-38.6]],.5);for(const xx of [-3.4,0,3.4])L(K,.3,xx,-33,xx*.92,-38.6);
+ P('#8d97a3',[[-6.8,-38.6],[6.8,-38.6],[5,-40.4],[-5,-40.4]],.45);L(K,.4,0,-40.4,0,-44);const b=(T*1.3)%1<.5;O(b?GRNL:'#fff',0,-44.4,.8,.25);if(dk)glow(0,-44.4,4,b?'rgba(60,230,110,.9)':'rgba(255,255,255,.9)');
+ for(const xx of [-3.4,2.2]){O(CSK[1],xx,-35.2,.9,.2);BX(UNI,xx-1,-34.4,2,1.4,.2)}g.restore()}
+const S={
+ title:{d(){bg('dusk',-4);PV={vx:12,hz:-4,yb:58,hw:34};persp({len:40,dark:1,th:1,num:'27',cl:1,lz:1,ends:'green'});approach((T/9)%1);}},
+ why:{d(){bg('dawn',6);const hz=6;BX('#9fa6ae',-104,14,168,7,.4);for(let x=-104;x<64;x+=6)BX(PAINT,x,17.2,3,.6,0);for(let x=-104;x<64;x+=4){O('#fff',x,13.6,.35,.15);O('#fff',x,21.4,.35,.15)}
+  BX('#b8bec5',-104,28,168,10,.4);L('#ffcf24',.35,-104,33,64,33);tower(36,30,1,0);
+  const q=(T*.04)%1,ax=mix(-40,6,sm(clamp(q*1.6)));AC(ax,20.6,.95,()=>a320());tag('PILOTES',ax+16,1,BLU);tag('CONTRÔLEURS',36,-21,RED);
+  for(let i=0;i<4;i++){const x=-24+i*7.6;cad(x,45,.36,{skin:CSK[i],hair:CHR[i],ph:i,R:i===1?[8,-30]:undefined,look:[1,0]})}
+  for(let x=-40;x<62;x+=5){L('#8d97a3',.4,x,38,x,45)}L('#8d97a3',.35,-40,39,62,39);L('#8d97a3',.35,-40,42.5,62,42.5)}},
+ edge:{d(){bg('night',-6);PV={vx:12,hz:-6,yb:58,hw:34};const st=ST(),e=st===0?0:st===1?clamp(SE()/2.2):1;
+  persp({len:40,dark:1,th:1,num:'27',cl:1,lz:1,edge:e,hl:st>=2});
+  if(st===0){const q=(T*.08)%1,d=mix(1,14,q);truckTop(px(1.5,d),py(d),-PI/2,fz(d)*2.2)}
+  if(st>=2){g.setLineDash([1.4,1]);for(const s of[-1,1])L('rgba(255,250,215,.9)',.5,px(s*1.3,0),py(0),px(s*1.3,40),py(40));g.setLineDash([])}
+  if(st>=1)tag('FEUX BLANCS',-12,30,K);if(st>=2)tag('BORD',38,30,RED)}},
+ ends:{d(){ground('night');const st=ST();plan(40,10,0,{l:44,w:9,dark:1,num:[[-1,'27']],endg:st>=2});
+  if(st===2){const q=(T*.12)%1;aTop(mix(32,4,sm(q)),10,.7,PI,{lights:1});L(REDL,.6,-2,10,2,10)}
+  if(st>=3){const q=(T*.1)%1;aTop(mix(-26,-12,q),mix(4,8,q),mix(.8,.7,q),.28,{lights:1})}
+  const cx=18,cy=-15,r=11;L('rgba(255,255,255,.7)',.4,-4.9,1.9,cx-r*.7,cy+r*.7);O('#0f1830',cx,cy,r,.6);O('#222832',cx,cy+6,r*.75,0,r*.3);L(DARK,1.6,cx,cy+4,cx,cy+9);
+  g.save();g.translate(cx,cy);BX('#3a3f46',-6,-3,12,7,.5);g.beginPath();g.rect(-5,-2,5,5);ink(st===3?'#1d6b3a':GRNL,.3);g.beginPath();g.rect(0,-2,5,5);ink(st===3?'#7a2a24':REDL,.3);
+  if(st!==3)glow(2.5,.5,7,'rgba(255,70,50,.8)',st===2?1:.5);if(st!==2)glow(-2.5,.5,7,'rgba(60,230,110,.8)',st===3?1:.5);g.restore();
+  if(st>=1)tag('À DEUX FACES',cx,cy-r-2.6,K);if(st===2)tag('ROUGE : LA FIN',32,26,RED);if(st>=3)tag('VERT : LE DÉBUT',-12,26,GRN)}},
+ chk1:{d(){bg('night',-8);PV={vx:12,hz:-8,yb:58,hw:30};persp({len:40,dark:1,th:1,num:'09',cl:1,lz:1,ends:'green'});
+  const q=(T*.07)%1,d=mix(2,30,q*q);aRear(px(0,d),py(d)-(q>.7?(q-.7)*30*fz(d)*5:0),fz(d)*2.6,{lights:1,fly:q>.75})}},
+ num:{d(){bg('dusk',-16);PV={vx:12,hz:-16,yb:62,hw:46};const st=ST();persp({len:30,dark:1,th:1,num:st>=1?'27':'2',cl:1,lz:1});
+  if(st===0||st===1&&SE()<1.5){const d=1.6;truckTop(px(st?0.5:0.15,d),py(d)+(st?0:0),0,2.2)}
+  if(st>=1)tag('DEUX CHIFFRES',-16,22,K);
+  if(st>=2){const a=clamp(SE()*1.5);al(a,()=>{L('#ffcf24',1,px(0,3),py(3),px(0,12),py(12));P('#ffcf24',[[px(0,14),py(14)],[px(-.5,10),py(10)],[px(.5,10),py(10)]],.3)});tag('DIRECTION MAGNÉTIQUE 266°',px(0,14),py(14)-6,RED)}}},
+ round:{d(){ground('day');const st=ST(),cx=12,cy=8,r=30;rose(cx,cy,r);const [ax,ay]=hd(266);plan(cx,cy,atan2(ay,ax),{l:30,w:5,num:st>=3?[[-1,'27']]:[],nz:4.6,lz:0,ends:0,edge:0});
+  if(st>=1)arrowH(cx,cy,r-4,266,RED,1);if(st>=1)tag('266°',-25,4,RED);
+  if(st>=2){const a=clamp(SE()*1.2);al(st===2?a:1,()=>{g.setLineDash([.8,.6]);g.beginPath();g.arc(cx,cy,r-2,(266-90)*PI/180,(270-90)*PI/180);g.strokeStyle=BLU;g.lineWidth=.8;g.stroke();g.setLineDash([]);arrowH(cx,cy,r-4,270,BLU,1)});tag('270°',-25,-3,BLU)}
+  if(st>=3){const [bx,by]=hd(86);tag('27',cx+bx*24,cy+by*24-9,K);if(SE()<2)truckTop(cx+bx*30,cy+by*30+3,PI,1)}}},
+ top:{d(){ground('dusk');const st=ST(),cx=12,cy=10,r=29;rose(cx,cy,r,{deg:1});plan(cx,cy,-PI/2,{l:28,w:5,num:st>=2?[[-1,'36']]:[],nz:5,lz:0,ends:0,edge:0});
+  if(st>=1){arrowH(cx,cy,r-4,0,RED,1);glow(cx,cy-r,6,'rgba(255,220,90,.8)')}
+  if(st>=2)tag('LE PLUS ÉLEVÉ : 36',cx+13,cy+17,RED);if(st===2&&SE()<2.2)truckTop(cx-3,cy+24,0,1.1)}},
+ par:{d(){ground('dawn');const st=ST();BX('#4a5059',0,5,28,6,.45);L('#ffcf24',.3,0,8,28,8);
+  plan(0,8,-PI/2,{l:34,w:5,num:[[-1,st>=2?'36L':st>=1?'L':'']],nz:3.8,numc:st>=2?'#ffe36a':PAINT});plan(28,8,-PI/2,{l:34,w:5,num:[[-1,st>=3?'36R':st>=1?'R':'']],nz:3.8,numc:st>=3?'#ffe36a':PAINT});
+  if(st>=2){const q=(T*.09)%1;aTop(0,mix(56,-10,q),mix(.62,.5,clamp(q*2)),-PI/2,{c:BLU})}if(st>=3){const q=(T*.09+.45)%1;aTop(28,mix(56,-10,q),mix(.62,.5,clamp(q*2)),-PI/2,{c:RED})}
+  if(st>=1){tag(st>=2?'36L : GAUCHE':'L',-13,36,st>=2?BLU:K);tag(st>=3?'36R : DROITE':'R',41,36,st>=3?RED:K)}}},
+ chk2:{d(){bg('dusk',-6);PV={vx:12,hz:-6,yb:58,hw:24,u0:-1.4};persp({len:40,dark:1,th:1,num:'36L',cl:1,lz:1});PV.u0=1.4;persp({len:40,dark:1,th:1,num:'36R',cl:1,lz:1});PV.u0=0}},
+ cl:{d(){bg('dusk',-8);PV={vx:12,hz:-8,yb:58,hw:34};const st=ST();persp({len:40,dark:1,th:1,num:'27',cl:1,lz:1,clh:st>=1,clm:1});
+  const u=st>=2?mix(-.45,0,sm(SE()*.6)):-.45+.08*sin(T),d=6;aRear(px(u,d),py(d)-5+sin(T*1.5)*.4,fz(d)*3.6,{fly:1,lights:1});
+  if(st>=1)tag('AXE DE PISTE',px(1.5,3.5),py(3.5),'#b8860b');if(st>=2)tag('LE CENTRE',px(u,d),py(d)-16,GRN)}},
+ thr:{d(){ground('day');const st=ST();plan(32,8,0,{l:48,w:11,num:[[-1,'27']],nz:7,th:st>=1?1:.5,taxi:[18,40],tl:20,lz:1});
+  if(st>=1){g.setLineDash([1,.8]);RR(null,-17.6,-4,6,24,1,.0);g.strokeStyle=RED;g.lineWidth=.6;g.strokeRect(-17.4,-3.6,5.8,23.2);g.setLineDash([]);tag('SEUIL',-14,-8,RED)}
+  if(st>=2){g.setLineDash([1,.8]);g.strokeStyle=BLU;g.lineWidth=.6;g.strokeRect(-4.4,-3.6,11,23.2);g.setLineDash([]);tag('ZONE DE TOUCHER',2,26,BLU);
+   const q=(T*.1)%1,x=mix(2,44,q),air=clamp(1-(x-2)/6);aTop(x,8-air*3,.72+air*.12,0,{c:BLU});if(x>0&&x<10)for(let i=0;i<3;i++)O('rgba(255,255,255,.7)',x-14-i*2,8+(i-1)*1.4,1+i*.4,0)}}},
+ dang:{d(){ground('day');const st=ST();BX('#4a5059',17,1,6,26,.45);plan(20,-6,0,{l:38,w:7,num:[[-1,'25']],nz:4.4,xs:st>=1?[-22,-6,10,26]:[],lz:1});plan(20,34,0,{l:40,w:6,num:[[-1,'25']],nz:4});
+  if(st>=2){L(PAINT,1.1,17.5,10,22.5,17);L(PAINT,1.1,22.5,10,17.5,17)}for(const bx of [14,26])for(let i=0;i<3;i++)BX(i%2?'#fff':RED,bx-2+i*1.4,20,1.4,1.6,.2);
+  if(st===1&&SE()<2.5)truckTop(mix(-10,30,SE()/2.5),-6,0,1.2);if(st>=1)tag('PISTE FERMÉE',20,-18,RED);if(st>=2)tag('VOIE FERMÉE',38,14,RED)}},
+ obs:{d(){bg('night',12);const st=ST();BX('#2a2e36',-104,18,168,6,.4);for(let x=-104;x<64;x+=6)BX('#d9dcd6',x,20.8,3,.5,0);for(let x=-104;x<64;x+=4){lamp(x,17.6,.35,'#fff',1);lamp(x,24.4,.35,'#fff',1)}
+  mast(40,18,26,1);for(let i=0;i<5;i++)BX('#26324e',-90+i*14,12-2-R(i)*3,8,2+R(i)*3+8,.3);
+  const q=(T*.07)%1,x=mix(-36,40,q),y=q<.2?18:18-(q-.2)*78;AC(x,y,.5,()=>a320({}),-clamp((q-.2)*3)*.35);if(sin(T*8)>0)glow(x-10,y-8,1.6,'rgba(255,255,255,.95)');
+  g.save();g.translate(4,43);g.scale(1.5,1.5);sock(0,0,1,st>=2);g.restore();if(st>=1)tag('FEUX D’OBSTACLE',40,-14,RED);if(st>=2)tag('MANCHE À AIR ÉCLAIRÉE',-14,38,'#b8860b')}},
+ chk3:{d(){ground('dawn');BX('#4a5059',14,12,6,18,.45);L(PAINT,1,15,18,19,24);L(PAINT,1,19,18,15,24);plan(12,4,0,{l:36,w:8,num:[[-1,'25']],nz:5,lz:1});const q=(T*.06)%1;truckTop(mix(-20,44,q),40,0,1.3)}},
+ act:{d(){ground('day');const st=ST();BX('rgba(0,0,0,.18)',-25,-23,72,66,0);BX('#fbfaf4',-26,-25,72,66,.5);for(let i=0;i<14;i++)L('rgba(31,111,181,.12)',.2,-26,-21+i*4.6,46,-21+i*4.6);
+  const n=st>=3?1+floor((T*.7)%8):7;const f=k=>n>k;
+  plan(10,-6,0,{l:28,w:6,th:f(0)?1:0,ends:f(1)?undefined:0,num:f(2)?[[-1,'25']]:[],nz:4,cl:f(3)?undefined:0,lz:f(4)?undefined:0,xs:f(5)?[16]:[],edge:f(6)?undefined:0});
+  const items=['SEUIL','FEUX ROUGES / VERTS','NUMÉROS','AXE DE PISTE','MARQUES D’ATTERRISSAGE','MARQUES DE DANGER','FEUX BLANCS'];
+  if(st>=3)items.forEach((t,i)=>{const x=i<4?-8:25,y=12+(i%4)*6;tag(t,x,y,f(i)?K:'#9aa3ad');if(f(i))tick(i<4?x-13:42.5,y-.3,1.1)});
+  for(let i=0;i<3;i++){g.save();g.translate(30+i*4,-19);g.rotate(-.6+i*.2);BX([BLU,RED,GRN][i],-.8,-4,1.6,7,.3);BX('#fff',-.8,-4,1.6,1.4,.2);g.restore()}
+  if(st>=1)tag('GROUPES DE QUATRE',-8,-30,BLU);if(st>=2)tag('PAPIER DE TABLEAU À FEUILLES MOBILES',24,-30,K);
+  if(st>=4){const cx=38,cy=34,a=(T%60)/60*TAU;O('#fff',cx,cy,5,.5);O(null,cx,cy,4,.2);L(RED,.5,cx,cy,cx+sin(a)*3.6,cy-cos(a)*3.6);BX('#8d97a3',cx-1,cy-6.6,2,1.4,.3);tag('5 MIN',cx,cy+8,RED)}}},
+ end:{d(){bg('dawn',-6);PV={vx:12,hz:-6,yb:58,hw:34};persp({len:40,th:1,num:'27',cl:1,lz:1});const q=(T*.05)%1,d=mix(3,24,sm(q));aRear(px(0,d),py(d),fz(d)*2.8,{})}}
+};
+
+Object.keys(DECK).forEach(k=>{if(!S[k])S[k]={d(){gen(k)}};if(typeof DEFFIT!=='undefined'&&!FIT[k]&&k!=='end')FIT[k]=DEFFIT});
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'dusk';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-150,-80,230,160);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{dusk:{sky:['#2a3560','#7a5a86','#f0a070'],hill:['#3c5638','#3c5638'],ground:['#4f6a48','#3c5638'],deco:'#2a3560',dk:1},night:{sky:['#0f1830','#16213a','#2a3a5c'],hill:['#16261b','#16261b'],ground:['#1f3324','#16261b'],deco:'#16213a',dk:1},dawn:{sky:['#7fa6d6','#f3c9a4','#ffe2b0'],hill:['#638f52','#638f52'],ground:['#7da86a','#638f52'],deco:'#f3c9a4'},day:{sky:['#7fc0ec','#b5ddf5','#e3f2fb'],hill:['#6fa955','#6fa955'],ground:['#8cc46a','#6fa955'],deco:'#b5ddf5'}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
