@@ -14,7 +14,7 @@
    prefers-reduced-motion: he stays still and only changes pose.
    GLASS (January 2027): a soft light-blue halo sits behind him on its own element (his sprite is never filtered, so
    he stays pixel-sharp), and a quick tap sends a small clear-glass ripple out around him (see RIPPLE).
-   TIPS (January 2027): a double tap (or double click) on him opens a frosted-glass bubble that says what to do on
+   TIPS (January 2027): a double tap (or double click) on him opens a black bubble with white text that says what to do on
    the page you are on, in English or French (see TIPS near PLACES). Three or more quick taps stay a tickle.
    PAGES: each page type has its own behaviour (see PLACES at the bottom), all read from the page, none of the
    page's own code is changed. window.Orbit = {play(name), say(text), hide(), show(), moves} for pages and demos. */
@@ -170,7 +170,7 @@
 #orbit-x{position:fixed;z-index:2147482992;width:22px;height:22px;border-radius:50%;border:2px solid #16132e;background:#fff;color:#16132e;font:700 14px/16px "Helvetica Neue",Arial,sans-serif;text-align:center;padding:0;cursor:pointer;display:none;box-shadow:0 1px 0 #16132e}
 #orbit-x:hover{background:#16132e;color:#fff}
 #orbit-x.on{display:block}
-#orbit-b{position:fixed;left:0;top:0;z-index:2147482989;max-width:220px;background:#fff;color:#16132e;border:2px solid #16132e;padding:7px 10px;font:600 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:3px 3px 0 #16132e;pointer-events:none;opacity:0;transition:opacity .15s}
+#orbit-b{position:fixed;left:0;top:0;z-index:2147482989;max-width:220px;background:#000;color:#fff;border:0;padding:8px 11px;font:600 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .15s}
 #orbit-b.on{opacity:1}
 #orbit-back{position:fixed;z-index:2147482988;bottom:max(6px,env(safe-area-inset-bottom));width:34px;height:22px;border:2px solid #16132e;background:#fff;padding:0;cursor:pointer;opacity:.45;display:none}
 #orbit-back:hover,#orbit-back:focus-visible{opacity:1}
@@ -179,13 +179,12 @@
 #orbit-halo{position:fixed;left:0;top:0;z-index:2147482987;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(143,211,255,.5),rgba(143,211,255,.22) 55%,rgba(143,211,255,0) 100%);will-change:transform}
 .orbit-ripple{position:fixed;z-index:2147482986;pointer-events:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px)}
 .orbit-ripple.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
-#orbit-t{position:fixed;left:0;top:0;z-index:2147482993;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 14px 12px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px) saturate(120%);backdrop-filter:blur(24px) saturate(120%);border:1px solid #000;color:#000;font:400 15px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(20,40,80,.12);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
+#orbit-t{position:fixed;left:0;top:0;z-index:2147482993;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 14px 12px;background:#000;border:0;color:#fff;font:400 15px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
 #orbit-t.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
 #orbit-t b{display:block;font-weight:700;font-size:13px;margin:0 0 3px}
-#orbit-t i{position:absolute;left:var(--tx,50%);width:9px;height:9px;margin-left:-5px;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg);background:#fff}
-#orbit-t.up i{bottom:-5.5px}
-#orbit-t.dn i{top:-5.5px;transform:rotate(225deg)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#orbit-t{background:rgba(255,255,255,.97)}}
+#orbit-t i{position:absolute;left:var(--tx,50%);width:9px;height:9px;margin-left:-5px;transform:rotate(45deg);background:#000}
+#orbit-t.up i{bottom:-4px}
+#orbit-t.dn i{top:-4px}
 @media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-t,#orbit-back,#orbit-halo,.orbit-ripple{display:none!important}}`;
   document.head.appendChild(css);
 
@@ -211,7 +210,7 @@
   const xb = document.createElement('button'); xb.id = 'orbit-x'; xb.type = 'button'; xb.textContent = '×';
   xb.setAttribute('aria-label', T('Hide Orbit', 'Cacher Orbit')); xb.title = T('Hide Orbit', 'Cacher Orbit');
   const bub = document.createElement('div'); bub.id = 'orbit-b'; bub.setAttribute('role', 'status');
-  /* the tip bubble a double tap opens (frosted glass like the site's filter bar) */
+  /* the tip bubble a double tap opens (black with white text, like his speech bubble) */
   const tipEl = document.createElement('div'); tipEl.id = 'orbit-t'; tipEl.setAttribute('role', 'status'); tipEl.setAttribute('aria-live', 'polite');
   /* a soft light-blue halo behind him, on its own layer so his pixels are never filtered (January 2027) */
   const halo = document.createElement('div'); halo.id = 'orbit-halo'; halo.setAttribute('aria-hidden', 'true');
