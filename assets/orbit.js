@@ -388,10 +388,13 @@
     return { P, x: r.x | 0, y: r.y | 0 };
   }
 
+  function applyScale() {
+    const ns = scale();
+    if (ns !== s) { const b = box(); s = ns; cv.width = CW * s; cv.height = CH * s; cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px'; lastKey = ''; st.x = b.cx - AX * s; st.y = b.cy - AY * s }
+  }
   function draw(t, changed) {
     if (st.hidden && !st.gone) return;
-    const ns = scale();
-    if (ns !== s) { s = ns; cv.width = CW * s; cv.height = CH * s; cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px'; lastKey = '' }
+    applyScale();
     const { P, x, y } = currentPose(t);
     /* every move snaps to his grid */
     const gx = Math.round(st.x / s) * s + x * s, gy = Math.round((st.y + st.scrollLag) / s) * s + y * s;
@@ -556,7 +559,7 @@
     clearTimeout(scrT); scrT = setTimeout(() => avoid(), 350);
     if (PLACE.scroll) PLACE.scroll(dy);
   }, { passive: true });
-  addEventListener('resize', () => { if (!st.userPlaced) { const [x, y] = dockSpot(); st.x = x; st.y = y } else { [st.x, st.y] = clamp(st.x, st.y) } setTimeout(() => avoid(), 200) });
+  addEventListener('resize', () => { applyScale(); st.fly = null; st.tuck = false; if (!st.userPlaced) { const [x, y] = dockSpot(); st.x = x; st.y = y } else { [st.x, st.y] = clamp(st.x, st.y) } setTimeout(() => avoid(), 200) });
   addEventListener('keydown', () => { st.lastInput = performance.now(); if (st.move === 'doze') play('jolt') }, true);
 
   /* idle life: looks around, stretches, dozes when nobody is there */
