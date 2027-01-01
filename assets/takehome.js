@@ -203,7 +203,9 @@ ${miss.length ? `<p class="count">${T.missed}</p><ul class="miss">${miss.map(m =
     const jobs = [];
     if ('caches' in window) jobs.push(caches.open('acl-takehome-v1').then(c => Promise.all([pageEn, pageFr].concat(files).map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null)))));
     if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.register(new URL('sw.js', base).href, { scope: new URL('lessons/', base).href }).then(r => r));
-    if (jobs.length === 2) Promise.all(jobs).then(() => { offReady = true; offlineStatus() }).catch(() => {});
+    const dbg = /[?&]thdebug/.test(location.search);
+    if (jobs.length === 2) Promise.all(jobs).then(() => { offReady = true; offlineStatus() }).catch(e => { if (dbg) { const el = root.querySelector('#offst'); if (el) el.textContent += ' [' + (e && e.message || e) + ']' } });
+    else if (dbg) setTimeout(() => { const el = root.querySelector('#offst'); if (el) el.textContent += ' [caches:' + ('caches' in window) + ' sw:' + ('serviceWorker' in navigator) + ']' }, 50);
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) {}
   }
   async function download() {
