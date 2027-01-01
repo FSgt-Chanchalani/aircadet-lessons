@@ -136,7 +136,10 @@
   };
 
   /* ---------------------------------------------------------------- setup */
-  if (window.top !== window && !document.documentElement.hasAttribute('data-orbit-frame')) { window.Orbit = { pose, MOVES, CW, CH, AX, AY, COL }; return }
+  /* the site's Full screen button (assets/fs.js) shows every page inside one full-screen frame: Orbit runs there too,
+     but not in frames inside it (the presenter's slide previews) */
+  let shellFrame = false; try { shellFrame = window.parent === window.top && !!window.top.__aclShell } catch (e) {}
+  if (window.top !== window && !shellFrame && !document.documentElement.hasAttribute('data-orbit-frame')) { window.Orbit = { pose, MOVES, CW, CH, AX, AY, COL }; return }
   const FR = !!window.ACL_FR || document.documentElement.lang === 'fr';
   const T = (en, fr) => FR ? fr : en;
   const RM = { get matches() { return mq.matches || !!window.ORBIT_STILL || /[?&]orbit=still\b/.test(location.search) } }, mq = matchMedia('(prefers-reduced-motion: reduce)');
