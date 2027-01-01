@@ -201,7 +201,7 @@ ${miss.length ? `<p class="count">${T.missed}</p><ul class="miss">${miss.map(m =
   /* ---------- offline: cache this page and its files, and a download ---------- */
   const here = new URL(location.href); here.search = ''; here.hash = '';
   const base = new URL('../../../', here), pageEn = new URL('takehome.html', here).href, pageFr = new URL('takehome.fr.html', here).href;
-  const files = ['assets/takehome.js', 'assets/takehome.css', 'assets/lang.js'].map(f => new URL(f, base).href);
+  const files = ['assets/takehome.js', 'assets/takehome.css', 'assets/lang.js', 'assets/orbit.js'].map(f => new URL(f, base).href);
   let offReady = false;
   function offlineStatus() {
     const el = root.querySelector('#offst'); if (!el || FILE) return;

@@ -3,7 +3,7 @@
    few files they use; every other request goes to the network as usual. With a connection it always
    fetches the newest copy (and keeps it); with no connection it serves the copy kept on the device. */
 const CACHE = 'acl-takehome-v1';
-const MINE = /\/(takehome(\.fr)?\.html|assets\/(takehome\.js|takehome\.css|fonts\.css|lang\.js))$/;
+const MINE = /\/(takehome(\.fr)?\.html|assets\/(takehome\.js|takehome\.css|fonts\.css|lang\.js|orbit\.js))$/;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
