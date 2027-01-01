@@ -160,7 +160,7 @@
 
   const css = document.createElement('style');
   css.textContent = `
-#orbit{position:fixed;left:0;top:0;z-index:2147482990;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;will-change:transform;contain:strict}
+#orbit{position:fixed;left:0;top:0;z-index:2147482990;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;contain:strict}
 #orbit-k{position:fixed;z-index:2147482991;width:10px;height:10px;opacity:0;pointer-events:none;border:0;padding:0;margin:0;background:none}
 #orbit-k:focus-visible{opacity:1;outline:3px solid #ffcf24;outline-offset:2px;background:transparent}
 #orbit-x{position:fixed;z-index:2147482992;width:22px;height:22px;border-radius:50%;border:2px solid #16132e;background:#fff;color:#16132e;font:700 14px/16px "Helvetica Neue",Arial,sans-serif;text-align:center;padding:0;cursor:pointer;display:none;box-shadow:0 1px 0 #16132e}
@@ -392,9 +392,12 @@
     return { P, x: r.x | 0, y: r.y | 0 };
   }
 
+  /* the canvas holds one pixel per device pixel, and he moves in whole device pixels, so phones never blur him */
+  const DPR = () => Math.max(1, window.devicePixelRatio || 1);
+  function sizeCanvas() { const d = DPR(); cv.width = Math.round(CW * s * d); cv.height = Math.round(CH * s * d); cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px'; cv._d = d; lastKey = '' }
   function applyScale() {
     const ns = scale();
-    if (ns !== s) { const b = box(); s = ns; cv.width = CW * s; cv.height = CH * s; cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px'; lastKey = ''; st.x = b.cx - AX * s; st.y = b.cy - AY * s }
+    if (ns !== s || cv._d !== DPR()) { const b = box(); s = ns; sizeCanvas(); st.x = b.cx - AX * s; st.y = b.cy - AY * s }
   }
   function draw(t, changed) {
     if (st.hidden && !st.gone) return;
@@ -403,8 +406,8 @@
     /* every move snaps to his grid */
     const gx = Math.round(st.x / s) * s + x * s, gy = Math.round((st.y + st.scrollLag) / s) * s + y * s;
     const key = JSON.stringify(P);
-    if (key !== lastKey) { const sp = sprite(P); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.cv, 0, 0, CW * s, CH * s); lastKey = key; cur = sp }
-    if (gx !== ox || gy !== oy) { cv.style.transform = `translate(${gx}px,${gy}px)`; ox = gx; oy = gy; kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
+    if (key !== lastKey) { const sp = sprite(P); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.cv, 0, 0, cv.width, cv.height); lastKey = key; cur = sp }
+    if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
   }
   let cur = null;
 
@@ -729,7 +732,7 @@
   /* ---------------------------------------------------------------- start */
   function start() {
     KIND = kind();
-    s = scale(); cv.width = CW * s; cv.height = CH * s; cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px';
+    s = scale(); sizeCanvas();
     document.body.append(cv, kb, xb, bub, back);
     (PLACES[KIND] || PLACES.other).call(PLACE);
     const h = PLACE.home && PLACE.home();
