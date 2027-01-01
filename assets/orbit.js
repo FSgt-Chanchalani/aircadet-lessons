@@ -177,7 +177,8 @@
 #orbit-back canvas{display:block;margin:auto;image-rendering:pixelated}
 #orbit-back.on{display:block}
 #orbit-halo{position:fixed;left:0;top:0;z-index:2147482987;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(143,211,255,.5),rgba(143,211,255,.22) 55%,rgba(143,211,255,0) 100%);will-change:transform}
-.orbit-ripple{position:fixed;z-index:2147482986;pointer-events:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 1px rgba(255,255,255,.45),0 0 0 1px rgba(22,19,46,.08)}
+.orbit-ripple{position:fixed;z-index:2147482986;pointer-events:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px)}
+.orbit-ripple.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
 #orbit-t{position:fixed;left:0;top:0;z-index:2147482993;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 14px 12px;background:#000;border:0;color:#fff;font:400 15px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
 #orbit-t.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
 #orbit-t b{display:block;font-weight:700;font-size:13px;margin:0 0 3px}
@@ -568,8 +569,7 @@
 
   /* RIPPLE (January 2027): a quick tap or poke (never a hold or drag) sends a small ring of clear glass out around
      him, like a drop on a glassy puddle. In Chromium browsers it bends what is beneath it (an SVG displacement
-     ring in backdrop-filter); elsewhere it is a clear ring with a thin bright rim. Never frosted or blurred
-     (Laksh: it must look like clear glass). Off with reduced motion. */
+     ring in backdrop-filter); elsewhere it is a faint frosted ring. Off with reduced motion. */
   const LG = /Chrome\/\d+/.test(navigator.userAgent) && !/CriOS|EdgiOS/.test(navigator.userAgent);
   let ringURL = null, ripN = 0, ripDefs = null;
   function ringMap() {
@@ -606,7 +606,7 @@
       el.style.opacity = String(t < .7 ? 1 : 1 - (t - .7) / .3);
       if (f) {
         for (const n of [f, img]) { n.setAttribute('x', 0); n.setAttribute('y', 0); n.setAttribute('width', z); n.setAttribute('height', z) }
-        dm.setAttribute('scale', (34 * (1 - e) + 4).toFixed(1));
+        dm.setAttribute('scale', (26 * (1 - e) + 4).toFixed(1));
         const v = 'url(#' + id + ')' + ((++flip) & 1 ? ' saturate(100%)' : '');   /* a new value makes the browser read the changed filter */
         el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
       }
