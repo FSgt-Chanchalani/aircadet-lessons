@@ -242,8 +242,12 @@
     if (KIND === 'presenter') { x = 24 - 6 * s; y = h - ch + 6 * s - 12 }   /* under Back and Next, watching the slide */
     return clamp(x, y);
   }
+  /* RULE (Laksh): he is always fully on screen, unless he has been closed with the ×. These are the
+     limits for the top-left of his canvas that keep every pixel he draws (panels, flame, signs) inside. */
+  const lim = () => [-2 * s, VW() - 30 * s, -1 * s, VH() - 25 * s];
   function clamp(x, y, free) {
-    if (free) return [x, y];
+    if (free && st.gone) return [x, y];
+    const [x0, x1, y0, y1] = lim(); return [Math.max(x0, Math.min(x1, x)), Math.max(y0, Math.min(y1, y))];
     const cw = CW * s, ch = CH * s;
     return [Math.max(-6 * s, Math.min(VW() - cw + 6 * s, x)), Math.max(-4 * s, Math.min(VH() - ch + 5 * s, y))];
   }
@@ -274,7 +278,7 @@
     return null;
   }
   let avoidT = 0;
-  /* his spot at the side: he always goes back there on his own, and moves aside (or peeks in from the edge)
+  /* his spot at the side: he always goes back there on his own, and moves aside (always fully on screen)
      only while text or a button is under it */
   function avoid(force) {
     if (st.drag || st.phys || st.fly || st.hidden || st.gone || performance.now() < (st.holdUntil || 0)) return;
@@ -288,11 +292,9 @@
       if (Math.hypot(sp[0] - st.x, sp[1] - st.y) > 8) { if (st.tuck) { st.tuck = false; setBase(st.preTuck || 'idle') } flyTo(sp[0], sp[1], { speed: 600 }) }
       return;
     }
-    /* nowhere clear (a phone page full of text): tuck behind his own side edge and peek in */
-    const right = hx + AX * s > VW() / 2, x = right ? VW() - (AX - 1) * s : -(AX + 1) * s;
-    if (st.tuck && Math.abs(st.x - x) < 4 && Math.abs(st.y - hy) < 8) return;
-    if (!st.tuck) { st.tuck = true; st.preTuck = st.base === 'peek' ? 'idle' : st.base }
-    flyTo(x, hy, { speed: 600, free: true, then: () => setBase('peek', { dir: right ? -1 : 1 }) });
+    /* nowhere clear (a phone page full of text): he sits in his corner, fully on screen (never half off the edge) */
+    if (st.tuck) { st.tuck = false; setBase(st.preTuck || 'idle') }
+    if (Math.hypot(hx - st.x, hy - st.y) > 8) flyTo(hx, hy, { speed: 600 });
   }
 
   /* ---------------------------------------------------------------- travel */
@@ -340,7 +342,7 @@
       const k = dt / 1000;
       st.x += st.vx * k; st.y += st.vy * k;
       const fr = Math.pow(.18, k); st.vx *= fr; st.vy *= fr;
-      const minX = -6 * s, maxX = VW() - CW * s + 6 * s, minY = -4 * s, maxY = VH() - CH * s + 5 * s;
+      const [minX, maxX, minY, maxY] = lim();
       let hit = false;
       if (st.x < minX) { st.x = minX; st.vx = Math.abs(st.vx) * .55; hit = true }
       if (st.x > maxX) { st.x = maxX; st.vx = -Math.abs(st.vx) * .55; hit = true }
@@ -404,7 +406,8 @@
     applyScale();
     const { P, x, y } = currentPose(t);
     /* every move snaps to his grid */
-    const gx = Math.round(st.x / s) * s + x * s, gy = Math.round((st.y + st.scrollLag) / s) * s + y * s;
+    let gx = Math.round(st.x / s) * s + x * s, gy = Math.round((st.y + st.scrollLag) / s) * s + y * s;
+    if (!st.gone) { const [x0, x1, y0, y1] = lim(); gx = Math.max(Math.ceil(x0 / s) * s, Math.min(Math.floor(x1 / s) * s, gx)); gy = Math.max(Math.ceil(y0 / s) * s, Math.min(Math.floor(y1 / s) * s, gy)) }
     const key = JSON.stringify(P);
     if (key !== lastKey) { const sp = sprite(P); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.cv, 0, 0, cv.width, cv.height); lastKey = key; cur = sp }
     if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
