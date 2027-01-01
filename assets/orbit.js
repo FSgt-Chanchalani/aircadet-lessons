@@ -233,7 +233,8 @@
   function dockSpot() {
     const w = VW(), h = VH(), cw = CW * s, ch = CH * s;
     const leftSide = KIND === 'slides' || KIND === 'game';
-    let x = leftSide ? 4 - 6 * s : w - cw + 6 * s - 10, y = h - ch + 6 * s - 14;
+    let x = leftSide ? 10 - 6 * s : w - cw + 6 * s - 10, y = h - ch + 6 * s - 14;
+    if (KIND === 'slides') y -= 34;          /* above the slide dots */
     if (KIND === 'presenter') y = h - ch + 6 * s - 10;
     if (store.spot && store.spot[KIND] && KIND !== 'slides') { const sp = store.spot[KIND]; x = sp[0] * w - cw / 2; y = sp[1] * h - ch / 2 }
     return clamp(x, y);
@@ -568,6 +569,13 @@
   const watchText = (el, cb) => { if (!el) return; let v = el.textContent; new MutationObserver(() => { if (el.textContent !== v) { v = el.textContent; cb(v) } }).observe(el, { childList: true, subtree: true, characterData: true }) };
   const look = (el, ms) => { st.lookAt = el; st.lookUntil = performance.now() + (ms || 1500) };
   const pointAt = el => { if (!el || st.hidden) return; const r = el.getBoundingClientRect(), b = box(); look(el, 2500); play('point', { dir: (r.left + r.width / 2) < b.cx ? -1 : 1, up: (r.top + r.height / 2) < b.t }) };
+  /* fly over beside something, point at it, then go back home */
+  const visit = (el, ms) => {
+    if (!el || st.hidden || st.drag || st.phys) return;
+    const r = el.getBoundingClientRect(), hx = st.x, hy = st.y, left = r.left > CW * s + 20;
+    const x = left ? r.left - 22 * s : r.right - 4 * s, y = r.top + r.height / 2 - AY * s;
+    flyTo(x, y, { speed: 700, then: () => { look(el, ms || 2600); st.after = null; play('point', { dir: left ? 1 : -1 }, () => { play('point', { dir: left ? 1 : -1 }, () => flyTo(hx, hy, { speed: 600 })) }) } });
+  };
   const react = (name, args) => { if (!st.hidden && !st.drag && !st.phys) play(name, args) };
   const PLACES = {
     home() {
@@ -615,7 +623,7 @@
         if (Dk.i !== li) {
           const fwd = Dk.i > li, firstRun = li < 0; li = Dk.i; ls = Dk.step;
           if (firstRun) return;
-          if (Dk.i === Dk.n - 1) { react('celebrate'); setTimeout(() => { const qr = document.querySelector('section.slide.on [class*="qr"], section.slide.on canvas, section.slide.on img'); if (qr) pointAt(qr); else react('point', { dir: 1 }) }, 2300) }
+          if (Dk.i === Dk.n - 1) { react('celebrate'); setTimeout(() => { const qr = document.querySelector('section.slide.on .qr') || document.querySelector('.qr'); if (qr) visit(qr); else react('point', { dir: 1 }) }, 2300) }
           else if (!busy()) { const x0 = st.x; flyTo(x0 + (fwd ? 10 : -10) * s, st.y, { speed: 500, quiet: true, then: () => flyTo(x0, st.y, { speed: 400 }) }) }
         } else if (Dk.step !== ls) { ls = Dk.step; if (!busy()) { look(document.querySelector('section.slide.on') || document.body, 1200); react('nod') } }
       }, 200);
