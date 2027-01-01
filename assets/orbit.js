@@ -12,6 +12,8 @@
    pokes), drags and throws. On phones, tap to poke and hold-and-drag to carry him. Hover or long-press shows the
    hide button. Hidden is remembered on this device (localStorage "acl-orbit"); a small tab brings him back.
    prefers-reduced-motion: he stays still and only changes pose.
+   GLASS (January 2027): a soft light-blue halo sits behind him on its own element (his sprite is never filtered, so
+   he stays pixel-sharp), and a quick tap sends a small clear-glass ripple out around him (see RIPPLE).
    PAGES: each page type has its own behaviour (see PLACES at the bottom), all read from the page, none of the
    page's own code is changed. window.Orbit = {play(name), say(text), hide(), show(), moves} for pages and demos. */
 (function () {
@@ -172,7 +174,10 @@
 #orbit-back:hover,#orbit-back:focus-visible{opacity:1}
 #orbit-back canvas{display:block;margin:auto;image-rendering:pixelated}
 #orbit-back.on{display:block}
-@media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-back{display:none!important}}`;
+#orbit-halo{position:fixed;left:0;top:0;z-index:2147482987;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(143,211,255,.5),rgba(143,211,255,.22) 55%,rgba(143,211,255,0) 100%);will-change:transform}
+.orbit-ripple{position:fixed;z-index:2147482986;pointer-events:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px)}
+.orbit-ripple.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-back,#orbit-halo,.orbit-ripple{display:none!important}}`;
   document.head.appendChild(css);
 
   const VW = () => document.documentElement.clientWidth || window['inner' + 'Width'], VH = () => document.documentElement.clientHeight || window['inner' + 'Height'];
@@ -197,6 +202,8 @@
   const xb = document.createElement('button'); xb.id = 'orbit-x'; xb.type = 'button'; xb.textContent = '×';
   xb.setAttribute('aria-label', T('Hide Orbit', 'Cacher Orbit')); xb.title = T('Hide Orbit', 'Cacher Orbit');
   const bub = document.createElement('div'); bub.id = 'orbit-b'; bub.setAttribute('role', 'status');
+  /* a soft light-blue halo behind him, on its own layer so his pixels are never filtered (January 2027) */
+  const halo = document.createElement('div'); halo.id = 'orbit-halo'; halo.setAttribute('aria-hidden', 'true');
   const back = document.createElement('button'); back.id = 'orbit-back'; back.type = 'button';
   back.setAttribute('aria-label', T('Bring Orbit back', 'Ramener Orbit')); back.title = T('Bring Orbit back', 'Ramener Orbit');
   [cv, kb, xb, back].forEach(e => e.setAttribute('data-noclick', ''));
@@ -396,6 +403,7 @@
 
   /* the canvas holds one pixel per device pixel, and he moves in whole device pixels, so phones never blur him */
   const DPR = () => Math.max(1, window.devicePixelRatio || 1);
+  function placeHalo(gx, gy) { const z = Math.round(CW * s * .78); halo.style.width = halo.style.height = z + 'px'; halo.style.transform = `translate(${Math.round(gx + AX * s - z / 2)}px,${Math.round(gy + AY * s - z / 2)}px)` }
   function sizeCanvas() { const d = DPR(); cv.width = Math.round(CW * s * d); cv.height = Math.round(CH * s * d); cv.style.width = CW * s + 'px'; cv.style.height = CH * s + 'px'; cv._d = d; lastKey = '' }
   function applyScale() {
     const ns = scale();
@@ -410,7 +418,7 @@
     if (!st.gone) { const [x0, x1, y0, y1] = lim(); gx = Math.max(Math.ceil(x0 / s) * s, Math.min(Math.floor(x1 / s) * s, gx)); gy = Math.max(Math.ceil(y0 / s) * s, Math.min(Math.floor(y1 / s) * s, gy)) }
     const key = JSON.stringify(P);
     if (key !== lastKey) { const sp = sprite(P); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.cv, 0, 0, cv.width, cv.height); lastKey = key; cur = sp }
-    if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
+    if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; placeHalo(gx, gy); kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
   }
   let cur = null;
 
@@ -515,6 +523,7 @@
     }
     if (d.long) { suppressClick = performance.now(); return }
     suppressClick = performance.now();
+    if (performance.now() - d.t < 250 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) ripple();
     poke(d.part);
   }, true);
   addEventListener('pointercancel', () => { if (down && st.drag) { st.drag = false; play('brake') } down = null }, true);
@@ -525,9 +534,57 @@
   addEventListener('touchmove', e => { if (st.drag) e.preventDefault(); if (touchOn) e.stopPropagation() }, { passive: false, capture: true });
   addEventListener('touchend', e => { if (touchOn) { e.stopPropagation(); touchOn = false } }, { passive: true, capture: true });
 
+  /* RIPPLE (January 2027): a quick tap or poke (never a hold or drag) sends a small ring of clear glass out around
+     him, like a drop on a glassy puddle. In Chromium browsers it bends what is beneath it (an SVG displacement
+     ring in backdrop-filter); elsewhere it is a faint frosted ring. Off with reduced motion. */
+  const LG = /Chrome\/\d+/.test(navigator.userAgent) && !/CriOS|EdgiOS/.test(navigator.userAgent);
+  let ringURL = null, ripN = 0, ripDefs = null;
+  function ringMap() {
+    if (ringURL) return ringURL;
+    const N = 192, c = document.createElement('canvas'); c.width = c.height = N;
+    const x = c.getContext('2d'); if (!x) return null;
+    const im = x.createImageData(N, N), h = N / 2;
+    for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+      const nx = (px + .5 - h) / h, ny = (py + .5 - h) / h, r = Math.hypot(nx, ny);
+      const a = r > 0 && r < 1 ? Math.exp(-(((r - .74) / .14) ** 2)) * Math.min(1, (1 - r) * 6) : 0, k = (py * N + px) * 4;
+      im.data[k] = 128 + Math.round(127 * a * (r ? nx / r : 0)); im.data[k + 1] = 128 + Math.round(127 * a * (r ? ny / r : 0)); im.data[k + 2] = 128; im.data[k + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); ringURL = c.toDataURL('image/png'); return ringURL;
+  }
+  function ripple() {
+    if (RM.matches || st.hidden) return;
+    const NS = 'http://www.w3.org/2000/svg', cx = st.x + AX * s, cy = st.y + AY * s;
+    const max = Math.max(CW * s * 2.4, 170), min = max * .18, dur = 650, el = document.createElement('div'), id = 'orbit-rip' + (++ripN);
+    el.className = 'orbit-ripple';
+    let f = null, img = null, dm = null, flip = 0;
+    if (LG && ringMap()) {
+      if (!ripDefs) { const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('aria-hidden', 'true'); sv.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; ripDefs = document.createElementNS(NS, 'defs'); sv.appendChild(ripDefs); document.body.appendChild(sv) }
+      f = document.createElementNS(NS, 'filter'); f.id = id;
+      f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
+      img = document.createElementNS(NS, 'feImage'); img.setAttribute('href', ringURL); img.setAttribute('preserveAspectRatio', 'none'); img.setAttribute('result', 'm');
+      dm = document.createElementNS(NS, 'feDisplacementMap'); dm.setAttribute('in', 'SourceGraphic'); dm.setAttribute('in2', 'm'); dm.setAttribute('xChannelSelector', 'R'); dm.setAttribute('yChannelSelector', 'G');
+      f.append(img, dm); ripDefs.appendChild(f); el.classList.add('lg');
+    }
+    document.body.appendChild(el);
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - (1 - t) ** 3, z = Math.round(min + (max - min) * e);
+      el.style.width = el.style.height = z + 'px'; el.style.left = (cx - z / 2) + 'px'; el.style.top = (cy - z / 2) + 'px';
+      el.style.opacity = String(t < .7 ? 1 : 1 - (t - .7) / .3);
+      if (f) {
+        for (const n of [f, img]) { n.setAttribute('x', 0); n.setAttribute('y', 0); n.setAttribute('width', z); n.setAttribute('height', z) }
+        dm.setAttribute('scale', (26 * (1 - e) + 4).toFixed(1));
+        const v = 'url(#' + id + ')' + ((++flip) & 1 ? ' saturate(100%)' : '');   /* a new value makes the browser read the changed filter */
+        el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
+      }
+      if (t < 1) requestAnimationFrame(step); else { el.remove(); if (f) f.remove() }
+    };
+    requestAnimationFrame(step);
+  }
+
   /* keyboard: the invisible button that sits on him */
   kb.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); poke(['face', 'dish', 'panelL', 'panelR', 'thruster'][Math.floor(Math.random() * 5)]) }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); ripple(); poke(['face', 'dish', 'panelL', 'panelR', 'thruster'][Math.floor(Math.random() * 5)]) }
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); hide() }
   });
 
@@ -542,14 +599,14 @@
   function hide() {
     hideX(); bub.classList.remove('on');
     store.hidden = true; save();
-    const done = () => { st.hidden = true; st.gone = false; cv.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() };
+    const done = () => { st.hidden = true; st.gone = false; cv.style.display = 'none'; halo.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() };
     if (RM.matches) return done();
     st.gone = true;
     play('wave', null, () => flyTo(st.x, -CH * s - 40, { speed: 900, quiet: true, free: true, then: done }));
   }
   function show() {
     store.hidden = false; save();
-    st.hidden = false; back.classList.remove('on'); cv.style.display = ''; kb.style.display = '';
+    st.hidden = false; back.classList.remove('on'); cv.style.display = ''; halo.style.display = ''; kb.style.display = '';
     const [hx, hy] = dockSpot(); st.x = hx; st.y = VH() + 20; lastKey = '';
     flyTo(hx, hy, { speed: 800, then: () => { play('wave'); setTimeout(() => avoid(), 900) } });
   }
@@ -736,12 +793,12 @@
   function start() {
     KIND = kind();
     s = scale(); sizeCanvas();
-    document.body.append(cv, kb, xb, bub, back);
+    document.body.append(halo, cv, kb, xb, bub, back);
     (PLACES[KIND] || PLACES.other).call(PLACE);
     const h = PLACE.home && PLACE.home();
     const [dx, dy] = h ? clamp(h[0], h[1]) : dockSpot();
     st.hx = dx; st.hy = dy; st.x = dx; st.y = dy;
-    if (st.hidden) { cv.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() }
+    if (st.hidden) { cv.style.display = 'none'; halo.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() }
     running = true; requestAnimationFrame(frame);
     if (!st.hidden) { if (PLACE.start) PLACE.start(); setTimeout(() => avoid(), 600) }
     setInterval(() => { if (!busy()) avoid() }, 2500);

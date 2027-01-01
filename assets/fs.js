@@ -7,6 +7,10 @@
   var framed=false;try{framed=w.top!==w&&!!w.top.__aclShell}catch(e){}
   var canFs=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled);
   if(!framed&&!canFs)return;
+  /* the button is a square icon (January 2027): expand, or collapse while in full screen */
+  var ICON_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+  var ICON_OUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg>';
+  function T(en,fr){return window.ACL_FR?fr:en}
   function fsEl(doc){return doc.fullscreenElement||doc.webkitFullscreenElement}
   function exitFs(doc){(doc.exitFullscreen||doc.webkitExitFullscreen).call(doc)}
   /* the shell lives on the top page */
@@ -39,7 +43,7 @@
     var top=d.querySelector('header.top');if(!top||top.querySelector('.fsb'))return;
     var b=d.createElement('button');b.type='button';b.className='fsb';
     function on(){return framed||!!fsEl(d)}
-    function label(){var o=on();var F_=window.ACL_FR;b.textContent=o?(F_?'Quitter le plein écran':'Exit full screen'):(F_?'Plein écran':'Full screen');b.setAttribute('aria-pressed',o?'true':'false')}
+    function label(){var o=on();var t=o?T('Exit full screen','Quitter le plein écran'):T('Full screen','Plein écran');b.innerHTML=o?ICON_OUT:ICON_IN;b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-pressed',o?'true':'false')}
     b.onclick=function(){
       if(framed){try{exitFs(w.top.document)}catch(e){}return}
       if(fsEl(d))exitFs(d);else open();
