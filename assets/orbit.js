@@ -279,7 +279,7 @@
       return;
     }
     if (!blocked(st.x, st.y)) {          /* moved aside earlier: go back to his corner once it is clear again */
-      if (!st.userPlaced && !force) { const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); if (Math.hypot(hx - st.x, hy - st.y) > 8 && !blocked(hx, hy)) flyTo(hx, hy, { speed: 500 }) }
+      if (!st.userPlaced && !force && !PLACE.noHome) { const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); if (Math.hypot(hx - st.x, hy - st.y) > 8 && !blocked(hx, hy)) flyTo(hx, hy, { speed: 500 }) }
       return;
     }
     const spot = clearSpot(st.x, st.y);
@@ -699,7 +699,7 @@
       watchText($('.msg'), v => { if (v.trim()) react('celebrate') });
     },
     '404'() {
-      setBase('search');
+      setBase('search'); this.noHome = true;
       const link = $('a[data-orbit-go]') || $('main a');
       let found = false;
       this.poked = () => { if (found) return; found = true; play('startled', null, () => { say(T('Found it! This way.', 'Trouvé! Par ici.'), 3000); pointAt(link); setBase('idle') }) };
