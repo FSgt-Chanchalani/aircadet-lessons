@@ -153,6 +153,7 @@
   const params = new URLSearchParams(location.search);
   if (params.get('orbit') === 'off') return;
   if (params.get('orbit') === 'on') { store.hidden = false; save() }
+  if (store.spot) { delete store.spot; save() }     /* older test copies remembered drop spots */
 
   const css = document.createElement('style');
   css.textContent = `
@@ -214,7 +215,7 @@
     vx: 0, vy: 0, phys: false,
     drag: null, hidden: !!store.hidden, gone: false,
     blinkAt: 0, lastInput: performance.now(), pokes: [], px: -1, py: -1, ptT: 0,
-    over: false, lookAt: null, lookUntil: 0, scrollLag: 0, base: 'idle', baseArgs: null, userPlaced: false
+    over: false, lookAt: null, lookUntil: 0, scrollLag: 0, base: 'idle', baseArgs: null
   };
   let ox = 0, oy = 0, lastKey = '';
 
@@ -236,7 +237,6 @@
     let x = leftSide ? 10 - 6 * s : w - cw + 6 * s - 10, y = h - ch + 6 * s - 14;
     if (KIND === 'slides') y -= 34;          /* above the slide dots */
     if (KIND === 'presenter') { x = 24 - 6 * s; y = h - ch + 6 * s - 12 }   /* under Back and Next, watching the slide */
-    if (store.spot && store.spot[KIND] && KIND !== 'slides') { const sp = store.spot[KIND]; x = sp[0] * w - cw / 2; y = sp[1] * h - ch / 2 }
     return clamp(x, y);
   }
   function clamp(x, y, free) {
@@ -271,24 +271,25 @@
     return null;
   }
   let avoidT = 0;
+  /* his spot at the side: he always goes back there on his own, and moves aside (or peeks in from the edge)
+     only while text or a button is under it */
   function avoid(force) {
-    if (st.drag || st.phys || st.fly || st.hidden || st.gone) return;
-    if (st.tuck) {            /* peeking from the edge: come back out when the corner is clear again */
-      const [hx, hy] = dockSpot(); const sp = blocked(hx, hy) ? clearSpot(hx, hy) : [hx, hy];
-      if (sp) { st.tuck = false; setBase(st.preTuck || 'idle'); flyTo(sp[0], sp[1], { speed: 600 }) }
+    if (st.drag || st.phys || st.fly || st.hidden || st.gone || performance.now() < (st.holdUntil || 0)) return;
+    if (PLACE.noHome) {                     /* the lost-signal page: he roams, and only moves off content */
+      if (!blocked(st.x, st.y)) return;
+      const sp = clearSpot(st.x, st.y); if (sp) flyTo(sp[0], sp[1], { speed: 700 }); return;
+    }
+    const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot();
+    let sp = !blocked(hx, hy) ? [hx, hy] : clearSpot(hx, hy);
+    if (sp) {
+      if (Math.hypot(sp[0] - st.x, sp[1] - st.y) > 8) { if (st.tuck) { st.tuck = false; setBase(st.preTuck || 'idle') } flyTo(sp[0], sp[1], { speed: 600 }) }
       return;
     }
-    if (!blocked(st.x, st.y)) {          /* moved aside earlier: go back to his corner once it is clear again */
-      if (!st.userPlaced && !force && !PLACE.noHome) { const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); if (Math.hypot(hx - st.x, hy - st.y) > 8 && !blocked(hx, hy)) flyTo(hx, hy, { speed: 500 }) }
-      return;
-    }
-    const spot = clearSpot(st.x, st.y);
-    if (spot) { if (force || Math.hypot(spot[0] - st.x, spot[1] - st.y) > 4) flyTo(spot[0], spot[1], { speed: 700 }); return }
-    /* nowhere clear (a phone full of text): tuck behind the nearest side edge and peek out */
-    const right = box().cx > VW() / 2;
-    const x = right ? VW() - (AX - 1) * s : -(AX + 1) * s;
-    st.tuck = true; st.preTuck = st.base === 'peek' ? 'idle' : st.base;
-    flyTo(x, st.y, { speed: 600, free: true, then: () => setBase('peek', { dir: right ? -1 : 1 }) });
+    /* nowhere clear (a phone page full of text): tuck behind his own side edge and peek in */
+    const right = hx + AX * s > VW() / 2, x = right ? VW() - (AX - 1) * s : -(AX + 1) * s;
+    if (st.tuck && Math.abs(st.x - x) < 4 && Math.abs(st.y - hy) < 8) return;
+    if (!st.tuck) { st.tuck = true; st.preTuck = st.base === 'peek' ? 'idle' : st.base }
+    flyTo(x, hy, { speed: 600, free: true, then: () => setBase('peek', { dir: right ? -1 : 1 }) });
   }
 
   /* ---------------------------------------------------------------- travel */
@@ -346,7 +347,7 @@
       if (Math.hypot(st.vx, st.vy) < 60) {
         st.phys = false; st.vx = st.vy = 0;
         remember();
-        play('shakeoff', null, () => { play('nod'); setTimeout(() => avoid(true), 300) });
+        play('shakeoff', null, () => play('nod'));
       }
     }
     /* poses on twos: 15 per second */
@@ -445,12 +446,8 @@
     const y = Math.max(40, Math.min(VH() - CH * s, st.y - VH() * .15));
     flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { backToBase(); avoid() } }, 2600) } }, 350) } });
   }
-  function remember() {
-    if (KIND === 'slides') return;
-    const b = box();
-    store.spot = store.spot || {}; store.spot[KIND] = [+(b.cx / VW()).toFixed(3), +(b.cy / VH()).toFixed(3)]; save();
-    st.userPlaced = true;
-  }
+  function remember() { st.holdUntil = performance.now() + 2500; setTimeout(() => avoid(), 2600) }   /* after a drop or a throw he flies back to his side spot */
+
 
   let down = null, lpT = 0;
   addEventListener('pointerdown', e => {
@@ -498,7 +495,7 @@
       if (d.hist.length > 1) { const a = d.hist[0], b = d.hist[d.hist.length - 1], dt = Math.max(16, b[0] - a[0]); if (performance.now() - b[0] < 90) { vx = (b[1] - a[1]) / dt * 1000; vy = (b[2] - a[2]) / dt * 1000 } }
       const sp = Math.hypot(vx, vy);
       if (!RM.matches && sp > 700) { st.vx = vx; st.vy = vy; st.phys = true; st.move = 'tumble'; st.k = 0 }
-      else { play('brake', null, () => { remember(); setTimeout(() => avoid(), 200) }); remember() }
+      else { play('brake'); remember() }
       suppressClick = performance.now();
       return;
     }
@@ -559,7 +556,7 @@
     clearTimeout(scrT); scrT = setTimeout(() => avoid(), 350);
     if (PLACE.scroll) PLACE.scroll(dy);
   }, { passive: true });
-  addEventListener('resize', () => { applyScale(); st.fly = null; st.tuck = false; if (!st.userPlaced) { const [x, y] = dockSpot(); st.x = x; st.y = y } else { [st.x, st.y] = clamp(st.x, st.y) } setTimeout(() => avoid(), 200) });
+  addEventListener('resize', () => { applyScale(); st.fly = null; st.tuck = false; { const [x, y] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); st.x = x; st.y = y } setTimeout(() => avoid(), 200) });
   addEventListener('keydown', () => { st.lastInput = performance.now(); if (st.move === 'doze') play('jolt') }, true);
 
   /* idle life: looks around, stretches, dozes when nobody is there */
@@ -728,7 +725,7 @@
     document.body.append(cv, kb, xb, bub, back);
     (PLACES[KIND] || PLACES.other).call(PLACE);
     const h = PLACE.home && PLACE.home();
-    const [dx, dy] = h && !(store.spot && store.spot[KIND]) ? clamp(h[0], h[1]) : dockSpot();
+    const [dx, dy] = h ? clamp(h[0], h[1]) : dockSpot();
     st.hx = dx; st.hy = dy; st.x = dx; st.y = dy;
     if (st.hidden) { cv.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() }
     running = true; requestAnimationFrame(frame);
