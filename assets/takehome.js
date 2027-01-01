@@ -24,7 +24,7 @@
     offFile: 'Fichier hors ligne : votre progression est enregistrée dans ce navigateur.', dl: 'Télécharger le fichier', dlBusy: 'Préparation…',
     saved: 'Votre progression et vos résultats restent sur cet appareil. Rien n’est envoyé.', credit: 'Powered by FSgt Chanchalani',
     lic: 'Fait pour les Cadets royaux de l’Aviation canadienne. Licence CC BY-NC-ND 4.0.', lvl: 'Niveau', mins: 'min', reset: 'Tout effacer',
-    resetQ: 'Effacer vos cartes apprises et vos résultats pour cette leçon ?', none: 'Aucun'
+    resetQ: 'Effacer vos cartes apprises et vos résultats pour cette leçon ?', below: 'Votre preuve apparaît ci-dessous après les étapes 1 et 2.'
   } : {
     tag: 'Take-home', lead: 'Go through the flashcards, then the short quiz. About 10 minutes. Everything stays on this device.',
     name: 'Your name', namePh: 'e.g. Cdt Smith', s1: 'Flashcards', s2: 'Quiz', s3: 'Show your instructor',
@@ -42,7 +42,7 @@
     offFile: 'Offline file: your progress is saved in this browser.', dl: 'Download the file', dlBusy: 'Getting it ready…',
     saved: 'Your progress and results stay on this device. Nothing is sent anywhere.', credit: 'Powered by FSgt Chanchalani',
     lic: 'Made for the Royal Canadian Air Cadets. Licence CC BY-NC-ND 4.0.', lvl: 'Level', mins: 'min', reset: 'Clear everything',
-    resetQ: 'Clear your learned cards and results for this lesson?', none: 'None'
+    resetQ: 'Clear your learned cards and results for this lesson?', below: 'Your record shows below after steps 1 and 2.'
   };
   const QUIZ_N = 8, KEY = 'acl-th-' + D.id, NKEY = 'acl-th-name', eoTag = (FR ? 'OCOM ' : 'EO ') + D.eo;
   const root = document.getElementById('th');
@@ -75,7 +75,7 @@
  <ol class="steps">
   <li class="step${nl >= nc ? ' ok' : ''}"><span class="n">${nl >= nc ? '✓' : '1'}</span><h2>${T.s1}</h2><button type="button" class="b go${nl < nc ? ' main' : ''}" data-go="cards">${nl === 0 ? T.start : nl < nc ? T.keep : T.again}</button><p>${nl ? T.cardsOf(nl, nc) : T.cardsN(nc)}</p><div class="bar" aria-hidden="true"><i style="width:${Math.round(100 * nl / nc)}%"></i></div></li>
   <li class="step${tries ? ' ok' : ''}"><span class="n">${tries ? '✓' : '2'}</span><h2>${T.s2}</h2><button type="button" class="b go${nl >= nc && !tries ? ' main' : ''}" data-go="quiz">${tries ? T.retry : T.quiz}</button><p>${tries ? T.best(b, last.n, tries) : T.quizN(Math.min(QUIZ_N, D.mc.length + D.tf.length))}</p></li>
-  <li class="step${done ? ' ok' : ''}"><span class="n">${done ? '✓' : '3'}</span><h2>${T.s3}</h2><p>${done ? T.doneT : T.notYet}</p></li>
+  <li class="step${done ? ' ok' : ''}"><span class="n">${done ? '✓' : '3'}</span><h2>${T.s3}</h2><p>${done ? T.doneT : T.below}</p></li>
  </ol>
  <section class="rec${done ? '' : ' off'}" aria-live="polite">
   <div class="st"><span class="tk" aria-hidden="true">${done ? '✓' : '…'}</span><h3>${done ? T.doneT : T.notYet}</h3></div>

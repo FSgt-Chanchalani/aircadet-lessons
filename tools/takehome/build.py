@@ -39,10 +39,8 @@ def palette(slides):
     if m:
         c0, c1, c2 = m.groups()
         if contrast(c0, "#ffffff") >= 7: deep = c0
-        best = max((c2, c1, "#ffcf24", "#ffffff"), key=lambda c: contrast(c, deep) + (0.8 if c in (c2, c1) else 0))
-        if contrast(best, deep) >= 4.5: acc = best
-        elif contrast("#ffcf24", deep) >= 4.5: acc = "#ffcf24"
-        else: acc = "#ffffff"
+        own = sorted((c for c in (c2, c1) if contrast(c, deep) >= 4.5), key=lambda c: -contrast(c, deep))
+        acc = own[0] if own else ("#ffcf24" if contrast("#ffcf24", deep) >= 4.5 else "#ffffff")
     return deep, acc
 
 
