@@ -298,7 +298,7 @@
     if (RM.matches || d < 2) { st.x = x; st.y = y; if (o.then) o.then(); return }
     const dur = Math.max(180, Math.min(1600, d / (o.speed || 520) * 1000));
     st.fly = { x0: st.x, y0: st.y, x1: x, y1: y, t0: performance.now(), dur, then: o.then, quiet: o.quiet };
-    st.move = 'boost'; st.args = { dir: Math.abs(x - st.x) > 20 ? x - st.x : 0, up: y < st.y - 20, down: y > st.y + 20 }; st.k = 0;
+    if (o.pose) { st.move = o.pose; st.args = null } else { st.move = 'boost'; st.args = { dir: Math.abs(x - st.x) > 20 ? x - st.x : 0, up: y < st.y - 20, down: y > st.y + 20 } } st.k = 0;
   }
   const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 
@@ -703,7 +703,14 @@
       const link = $('a[data-orbit-go]') || $('main a');
       let found = false;
       this.poked = () => { if (found) return; found = true; play('startled', null, () => { say(T('Found it! This way.', 'Trouvé! Par ici.'), 3000); pointAt(link); setBase('idle') }) };
-      this.start = () => say(T('Lost signal…', 'Signal perdu…'), 2500);
+      this.start = () => {
+        say(T('Lost signal…', 'Signal perdu…'), 2500);
+        setInterval(() => {            /* drifts around the empty part of the page, searching */
+          if (found || busy() || st.hidden || RM.matches) return;
+          const x = VW() * (.45 + Math.random() * .4) - AX * s, y = VH() * (.35 + Math.random() * .45) - AY * s;
+          if (!blocked(x, y)) flyTo(x, y, { speed: 90, quiet: true, pose: 'search' });
+        }, 5000);
+      };
       this.dozeAfter = 1e9;
     },
     demo() { this.dozeAfter = 1e9 },
