@@ -77,7 +77,7 @@
   <li class="step${tries ? ' ok' : ''}"><span class="n">${tries ? '✓' : '2'}</span><h2>${T.s2}</h2><button type="button" class="b go${nl >= nc && !tries ? ' main' : ''}" data-go="quiz">${tries ? T.retry : T.quiz}</button><p>${tries ? T.best(b, last.n, tries) : T.quizN(Math.min(QUIZ_N, D.mc.length + D.tf.length))}</p></li>
   <li class="step${done ? ' ok' : ''}"><span class="n">${done ? '✓' : '3'}</span><h2>${T.s3}</h2><p>${done ? T.doneT : T.below}</p></li>
  </ol>
- <section class="rec${done ? '' : ' off'}" aria-live="polite">
+ <section class="rec${done ? '' : ' off'}" id="rec" aria-live="polite">
   <div class="st"><span class="tk" aria-hidden="true">${done ? '✓' : '…'}</span><h3>${done ? T.doneT : T.notYet}</h3></div>
   ${done ? `<p class="nm" id="recname">${name ? esc(name) : `<span style="color:var(--no)">${T.noName}</span>`}</p>
   <dl><dt>${T.lesson}</dt><dd>${esc(eoTag)} · ${esc(D.title)}</dd>
@@ -93,6 +93,7 @@
  <div class="sv"><span id="offst"><span class="dot"></span>${FILE ? T.offFile : T.offNo}</span>${FILE ? '' : `<button type="button" class="b" id="dl">${T.dl}</button>`}<button type="button" class="b" id="rst">${T.reset}</button></div>
  <p>${T.credit} · ${T.lic}</p>
 </footer>`;
+    if (done) { const rec = root.querySelector('#rec'), w = root.querySelector('.wrap'); w.insertBefore(rec, w.firstChild); rec.style.margin = '0 0 24px' }
     const nm = root.querySelector('#nm');
     nm.addEventListener('input', () => { store.set(NKEY, nm.value.trim()); const r = root.querySelector('#recname'); if (r) r.innerHTML = nm.value.trim() ? esc(nm.value.trim()) : `<span style="color:var(--no)">${T.noName}</span>` });
     const dl = root.querySelector('#dl'); if (dl) dl.addEventListener('click', download);
