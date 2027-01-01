@@ -203,7 +203,7 @@
     const w = VW(), h = VH(), m = Math.min(w, h);
     if (KIND === 'slides') return Math.max(2, Math.round(h / 240));
     if (KIND === 'demo') return 4;
-    return m < 520 ? 2 : m < 900 ? 3 : 4;
+    return m < 520 ? 2 : (w >= 1000 && h >= 640) ? 4 : 3;
   }
   /* state */
   const st = {
