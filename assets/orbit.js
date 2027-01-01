@@ -432,6 +432,7 @@
     st.lastInput = t;
     st.pokes = st.pokes.filter(p => t - p < 1800); st.pokes.push(t);
     const n = st.pokes.length;
+    if (st.holdUntil && away()) remember();
     if (st.move === 'doze') { play('jolt'); return }
     if (RM.matches) { play({ panelL: 'flipL', panelR: 'flipR', dish: 'bonk', thruster: 'hotfoot' }[part] || 'boop'); return }
     if (n >= 6) { st.pokes = []; play('dizzy', null, flee); return }
@@ -444,9 +445,13 @@
     const b = box(), left = b.cx > VW() / 2;
     const x = left ? 8 - 6 * s : VW() - CW * s + 6 * s - 8;
     const y = Math.max(40, Math.min(VH() - CH * s, st.y - VH() * .15));
-    flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { backToBase(); avoid() } }, 2600) } }, 350) } });
+    flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { backToBase(); remember() } }, 2600) } }, 350) } });
   }
-  function remember() { st.holdUntil = performance.now() + 2500; setTimeout(() => avoid(), 2600) }   /* after a drop or a throw he flies back to his side spot */
+  /* after a drop, a throw or a trip he hangs around for about 9 seconds, then flies back to his side spot.
+     Another poke or drag while he is away starts the wait again. */
+  const LINGER = 9000;
+  const away = () => { const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); return Math.hypot(hx - st.x, hy - st.y) > 8 };
+  function remember() { st.holdUntil = performance.now() + LINGER; clearTimeout(remember.t); remember.t = setTimeout(() => avoid(), LINGER + 100) }
 
 
   let down = null, lpT = 0;
@@ -463,7 +468,7 @@
     if (st.move === 'doze' && !down) play('jolt');
     if (down && e.pointerId === down.id) {
       const d = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      if (!st.drag && d > 6) { st.drag = true; st.tuck = false; st.fly = null; st.phys = false; clearTimeout(lpT); hideX(); bub.classList.remove('on'); try { cv.setPointerCapture && document.documentElement.setPointerCapture(e.pointerId) } catch (x) {} }
+      if (!st.drag && d > 6) { st.holdUntil = performance.now() + 60000; st.drag = true; st.tuck = false; st.fly = null; st.phys = false; clearTimeout(lpT); hideX(); bub.classList.remove('on'); try { cv.setPointerCapture && document.documentElement.setPointerCapture(e.pointerId) } catch (x) {} }
       if (st.drag) {
         e.preventDefault();
         const nx = e.clientX - down.ox, ny = e.clientY - down.oy;
@@ -565,8 +570,8 @@
     const idle = performance.now() - st.lastInput;
     const dozeAfter = PLACE.dozeAfter || 45000;
     if (idle > dozeAfter && st.move !== 'doze' && st.base !== 'nervous') { st.move = 'doze'; st.args = null; st.k = 0; return }
-    if (st.move === st.base && st.base === 'idle' && Math.random() < .06) play(['shakeoff', 'nod', 'wave'][Math.floor(Math.random() * 3)]);
-  }, 4000);
+    if (st.move === st.base && st.base === 'idle' && Math.random() < (performance.now() < (st.holdUntil || 0) ? .35 : .03)) play(['shakeoff', 'nod', 'wave'][Math.floor(Math.random() * 3)]);
+  }, 2000);
 
   /* ---------------------------------------------------------------- PLACES: what he does on each kind of page */
   const $ = q => document.querySelector(q);
