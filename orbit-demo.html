@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit demos – Air Cadet Lessons</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/lang.js"></script>
+<style>
+.dh{padding:clamp(32px,6vh,64px) 0 20px;border-bottom:1px solid var(--rule)}
+.dh h1{margin:0 0 10px;font:500 clamp(44px,7vw,96px)/.9 var(--font);letter-spacing:-.05em}
+.dh p{margin:0;max-width:62ch;color:var(--ink-2);font-size:17px}
+.tag{display:inline-block;border:1px solid #000;padding:2px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:40px 0 12px}
+.try{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.try li{border:1px solid var(--rule);padding:12px 14px;font-size:14px}
+.try b{display:block;font-size:15px;margin-bottom:2px}
+.moves{display:flex;flex-wrap:wrap;gap:6px}
+.moves button{appearance:none;border:1px solid #000;background:#fff;padding:6px 11px;font-size:13px;cursor:pointer}
+.moves button:hover{background:#000;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+td:first-child{font-weight:500;white-space:nowrap}
+td a{text-decoration:underline;text-underline-offset:3px;margin-right:10px;white-space:nowrap}
+.sheet{max-width:100%;border:1px solid var(--rule);image-rendering:pixelated}
+@media (max-width:700px){table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--rule);padding:10px 0}}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="top"><a class="brand" href="index.html">Air Cadet Lessons</a><nav><a href="lessons.html">All lessons</a></nav></header>
+ <section class="dh">
+  <span class="tag">Test branch · not live</span>
+  <h1>Orbit demos</h1>
+  <p>Orbit is on every page of this preview. He is pure pixel art drawn in the page, with no server and no AI. Try him here, then open each place below. Nothing here is on the real site yet.</p>
+ </section>
+
+ <h2>Poke and prod him (he is in the bottom right corner)</h2>
+ <ul class="try">
+  <li><b>Move the mouse</b>His eyes follow you. Come close and he leans in; sit on him and he wiggles.</li>
+  <li><b>Poke his face</b>Boop: he squashes, blinks and pops back.</li>
+  <li><b>Poke his dish</b>Bonk: little stars circle his dish.</li>
+  <li><b>Poke a solar panel</b>That panel flips and he swings away from your finger.</li>
+  <li><b>Poke his thruster</b>Hot foot: he shoots up with a big flame.</li>
+  <li><b>Poke 4 times quickly</b>Tickled: he giggles and flaps. Keep going and he gets dizzy, then scoots off and peeks back at you.</li>
+  <li><b>Drag him</b>He dangles from your cursor. Drop him anywhere and he stays there on that kind of page.</li>
+  <li><b>Throw him</b>Drag and let go fast: he tumbles, bounces off the screen edges, shakes it off.</li>
+  <li><b>Leave him alone</b>After 45 seconds with no mouse, keys or scrolling he dozes off. Any move wakes him with a jolt.</li>
+  <li><b>Hide him</b>Hover on him (or hold your finger on him on a phone) and press ×. He waves and flies off. The small tab at the bottom brings him back.</li>
+  <li><b>Phones</b>Tap to poke, hold and drag to carry him. On pages full of text he tucks behind the edge and peeks out, so he never covers the lesson.</li>
+  <li><b>Keyboard</b>Tab to him, Enter to poke, Delete to hide. People who ask for less motion get a still Orbit who only changes pose (try it: <a href="orbit-demo.html?orbit=still" style="text-decoration:underline">still mode</a>).</li>
+ </ul>
+
+ <h2>Every move (press to play it on Orbit)</h2>
+ <div class="moves" id="mv"></div>
+ <p class="hint" style="margin-top:12px"><button type="button" class="ln" id="reset">Reset Orbit on this device</button> (forgets where you dropped him and brings him back if hidden).</p>
+
+ <h2>Every place on the site</h2>
+ <table>
+  <thead><tr><th>Place</th><th>What Orbit does there</th><th>Open</th></tr></thead>
+  <tbody id="places"></tbody>
+ </table>
+ <p class="hint" style="margin-top:12px">French links switch the whole site to French on this device; press EN at the top of any page to switch back.</p>
+
+ <h2>Sprite sheets</h2>
+ <p class="hint">Every pose he uses, drawn on his own grid. Rows alternate white and night sky so you can see the ink outline that keeps his white body visible on white pages.</p>
+ <a href="orbit-demo/orbit-sheets-all.png"><img class="sheet" src="orbit-demo/orbit-sheets-all.png" alt="Sprite sheet of every Orbit move" loading="lazy"></a>
+ <footer class="foot"><p>Powered by FSgt Chanchalani</p></footer>
+</div>
+<script>
+const MV = ['boop','bonk','flipL','flipR','hotfoot','giggle','dizzy','startled','shakeoff','celebrate','wave','salute','nod','point','shrug','jolt','brake','bump','hover','curious','think','read','nervous','relaxed','doze','search','peek','dangle','tumble'];
+const LOOP = {hover:1,curious:1,think:1,read:1,nervous:1,relaxed:1,doze:1,search:1,peek:1,dangle:1,tumble:1};
+const mv = document.getElementById('mv');
+MV.forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = e => { e.stopPropagation(); if (!window.Orbit) return; if (LOOP[n]) { Orbit.setBase(n, n === 'peek' ? {dir:-1} : null); clearTimeout(window._lt); window._lt = setTimeout(() => Orbit.setBase('idle'), 4000) } else Orbit.play(n, n === 'point' ? {dir:-1, up:true} : null) }; mv.appendChild(b) });
+document.getElementById('reset').onclick = () => { localStorage.removeItem('acl-orbit'); sessionStorage.removeItem('acl-orbit-hi'); location.reload() };
+const L2 = 'lessons/level-2/M203.06/';
+const P = [
+ ['Home page', 'First visit in a session: he boosts up from the bottom, says hi, waves and points at Enter. He watches the lesson count climb and nods when it lands. Hovering Enter makes him point at it.', [['index.html', 'EN'], ['index.html?lang=fr', 'FR']]],
+ ['All lessons', 'Thinks while the list loads. While you type a search he thinks (dots over his dish), then nods at results or shrugs with a question mark at none. Glances at a level tab or filter you press.', [['lessons.html', 'EN'], ['lessons.html?lang=fr', 'FR']]],
+ ['Lesson page', 'Thinks while the lesson loads, then points at the Present button. Reads along (eyes scanning the lines) while you scroll the plan. Nods when you tick a material, shrugs when you untick one. Hidden when printing.', [['lesson.html?id=M203.06', 'EN'], ['lesson.html?id=M203.06&lang=fr', 'FR']]],
+ ['Slides (projector)', 'Small, in the bottom left corner, clear of the words and the corner buttons. Each new slide he hops forward and back (back when you go back); each click step he nods at the slide. On the last slide he celebrates and points at the take-home QR code. Pokes never change the slide. Dozes only after 5 minutes on one slide.', [[L2 + 'slides.html', 'EN'], [L2 + 'slides.fr.html?lang=fr', 'FR']]],
+ ['Presenter view', 'Pace buddy in the bottom right of the notes. On time: calm. Running late: nervous, with a sweat drop, glancing at the clock. Ahead: relaxed. He nods at the preview when the slide changes. He is never on the slide preview itself.', [['presenter.html?id=M203.06', 'EN'], ['presenter.html?id=M203.06&lang=fr', 'FR']]],
+ ['Review game', 'Game show host in the bottom left. Thinks while a question is up, gets nervous in the last 5 seconds of the timer, celebrates a right answer, is startled by a wrong one and shakes it off. Celebrates the winner, shrugs at a tie.', [[L2 + 'game.html', 'EN'], [L2 + 'game.fr.html?lang=fr', 'FR']]],
+ ['Take-home cards and quiz', 'Reads the card when you flip it, nods at Got it, waves you on at Again. Celebrates right quiz answers, startled then brave at wrong ones, big celebration for a perfect score. Salutes when the take-home is done. Works offline with the page.', [[L2 + 'takehome.html', 'EN'], [L2 + 'takehome.fr.html?lang=fr', 'FR']]],
+ ['Reviews', 'Reads along as you scroll the reviews, looks at the stars you hover, celebrates a 4 or 5 star pick and nods at lower ones. (Please don\u2019t send a test review: the form is real.)', [['reviews.html', 'EN'], ['reviews.html?lang=fr', 'FR']]],
+ ['Page not found (new)', 'A new "Lost signal" page for broken addresses. He drifts searching, with a question mark. Poke him and he finds the way and points at All lessons.', [['404.html', 'EN'], ['404.html?lang=fr', 'FR']]],
+ ['Loading', 'Wherever a page says it is loading (the lesson list, a lesson), he thinks until it is ready.', [['lessons.html', 'EN']]],
+ ['French pages', 'Everything above on the French pages too; his hello, hide button and labels are in French.', [['index.html?lang=fr', 'FR home']]]
+];
+const tb = document.getElementById('places');
+P.forEach(([a, b, c]) => { const tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td><td></td>'; tr.children[0].textContent = a; tr.children[1].textContent = b; c.forEach(([h, t]) => { const x = document.createElement('a'); x.href = h; x.textContent = t; tr.children[2].appendChild(x) }); tb.appendChild(tr) });
+</script>
+</body>
+</html>
