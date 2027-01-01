@@ -5,18 +5,18 @@ and do at home, in English and French.
   python3 tools/takehome/build.py M403.06      one lesson
   python3 tools/takehome/build.py all          every ready lesson
 
-It reads the lesson's own review game (game.html and game.fr.html, through tools/takehome/extract.js,
-so it needs Node) and writes takehome.html and takehome.fr.html in the lesson folder. The page itself
-is drawn by assets/takehome.js and assets/takehome.css; progress and quiz results stay on the cadet's
-device (localStorage), and sw.js keeps the page working offline once it has opened.
-Facts come only from the game, which comes only from the official guide: never add your own here.
+The cards and questions come from the lesson itself, never from the review game: each lesson folder has a
+`takehome.json` written from the official guide (source/<level>/<ID>.txt) and the lesson plan, in English and
+French (see tools/takehome/README.md for how to write it). This script checks that file and writes
+takehome.html and takehome.fr.html. The page is drawn by assets/takehome.js and assets/takehome.css;
+progress and quiz results stay on the cadet's device (localStorage), and sw.js keeps it working offline.
 """
-import html, json, os, re, subprocess, sys
+import html, json, os, re, subprocess, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXTRACT = os.path.join(ROOT, "tools", "takehome", "extract.js")
-MAX_CARDS, MAX_PAIRS, MAX_ORDERS, MAX_TERMS = 16, 8, 2, 4
-MIN_CARDS, MIN_QUIZ = 8, 8
+MIN_CARDS, MAX_CARDS, MIN_QUIZ = 12, 18, 10
+LIM = {"f": 110, "b": 240, "n": 200, "q": 160, "a": 90, "why": 260, "l": 90}
 
 
 def lum(h):
@@ -33,7 +33,7 @@ def contrast(a, b):
 
 
 def palette(slides):
-    """The lesson's colours, from the end slide: a deep colour for the band and the brightest readable accent on it."""
+    """The lesson's colours, from the end slide: a deep colour for the band and a readable accent on it."""
     m = re.search(r'data-pal="\s*(#[0-9a-fA-F]{3,6})\s*,\s*(#[0-9a-fA-F]{3,6})\s*,\s*(#[0-9a-fA-F]{3,6})', slides or "")
     deep, acc = "#1b2340", "#ffcf24"
     if m:
@@ -44,35 +44,71 @@ def palette(slides):
     return deep, acc
 
 
-def extract(path):
+def norm(t):
+    t = unicodedata.normalize("NFKD", str(t)).lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def game_texts(path):
+    """Every question, answer and statement of the review game, to make sure the take-home does not copy it."""
+    if not os.path.exists(path): return set()
     r = subprocess.run(["node", EXTRACT, path], capture_output=True, text=True)
-    if r.returncode: raise SystemExit(f"Could not read the questions in {path}: {r.stderr.strip()}")
-    return json.loads(r.stdout)
+    if r.returncode: return set()
+    out = set()
+    for s in json.loads(r.stdout)["sections"]:
+        for q in s["questions"]: out.add(norm(q["q"]))
+        for f in s["facts"]: out.add(norm(f["s"]))
+    return {t for t in out if len(t) > 25}
 
 
-def build_data(game):
-    secs = game["sections"]
-    cards = []  # (section index, order, card)
-    n = 0
-    def add(si, card):
-        nonlocal n; cards.append((si, n, card)); n += 1
-    pairs = [(si, p) for si, s in enumerate(secs) for p in s["pairs"]][:MAX_PAIRS]
-    for si, p in pairs: add(si, {"k": "term", "h": p["q"], "f": p["left"], "b": p["right"]})
-    terms = [(si, q) for si, s in enumerate(secs) for q in s["questions"] if q["pic"]][:MAX_TERMS]
-    for si, q in terms: add(si, {"k": "term", "h": secs[si]["name"], "f": q["a"][0], "b": q["why"]})
-    orders = [(si, o) for si, s in enumerate(secs) for o in s["orders"]][:MAX_ORDERS]
-    for si, o in orders: add(si, {"k": "order", "h": secs[si]["name"], "f": o["q"], "l": o["order"], "b": o["why"]})
-    qs = [[q for q in s["questions"] if not q["pic"]] for s in secs]
-    i = 0
-    while len(cards) < MAX_CARDS and any(qs):
-        si = i % len(qs); i += 1
-        if qs[si]:
-            q = qs[si].pop(0)
-            add(si, {"k": "q", "h": secs[si]["name"], "f": q["q"], "a": q["a"][0], "b": q["why"]})
-    cards.sort(key=lambda c: (c[0], c[1]))
-    mc = [{"s": si, "q": q["q"], "a": q["a"], "why": q["why"]} for si, s in enumerate(secs) for q in s["questions"] if not q["pic"] and len(q["a"]) >= 2]
-    tf = [{"s": si, "q": f["s"], "t": f["t"]} for si, s in enumerate(secs) for f in s["facts"]]
-    return {"sections": [s["name"] for s in secs], "cards": [c[2] for c in cards], "mc": mc, "tf": tf}
+def check_lang(d, lang, problems):
+    secs = d.get("sections")
+    if not isinstance(secs, list) or not secs or not all(isinstance(x, str) and x.strip() for x in secs):
+        problems.append(f"{lang}: 'sections' must be a list of section names"); secs = secs if isinstance(secs, list) else []
+    ns = len(secs)
+    cards, quiz, tf = d.get("cards") or [], d.get("quiz") or [], d.get("tf") or []
+    if not MIN_CARDS <= len(cards) <= MAX_CARDS: problems.append(f"{lang}: {len(cards)} cards (want {MIN_CARDS} to {MAX_CARDS})")
+    if len(quiz) < MIN_QUIZ: problems.append(f"{lang}: {len(quiz)} quiz questions (want at least {MIN_QUIZ})")
+    def txt(where, k, v):
+        if not isinstance(v, str) or not v.strip(): problems.append(f"{lang} {where}: '{k}' is empty"); return
+        if len(v) > LIM[k]: problems.append(f"{lang} {where}: '{k}' is {len(v)} characters (max {LIM[k]})")
+        if re.search(r"<|>|https?://", v): problems.append(f"{lang} {where}: no HTML or links")
+    for i, c in enumerate(cards):
+        w = f"card {i + 1}"
+        if not isinstance(c.get("s"), int) or not 0 <= c["s"] < max(ns, 1): problems.append(f"{lang} {w}: bad section number")
+        txt(w, "f", c.get("f"))
+        if "l" in c:
+            if not isinstance(c["l"], list) or not 2 <= len(c["l"]) <= 10: problems.append(f"{lang} {w}: 'l' must list 2 to 10 items")
+            else: [txt(w, "l", x) for x in c["l"]]
+        else: txt(w, "b", c.get("b"))
+        if c.get("n") is not None: txt(w, "n", c["n"])
+    for i, q in enumerate(quiz):
+        w = f"quiz {i + 1}"
+        if not isinstance(q.get("s"), int) or not 0 <= q["s"] < max(ns, 1): problems.append(f"{lang} {w}: bad section number")
+        txt(w, "q", q.get("q")); txt(w, "why", q.get("why"))
+        a = q.get("a")
+        if not isinstance(a, list) or len(a) != 3: problems.append(f"{lang} {w}: 'a' must have 3 choices, the right one first"); continue
+        [txt(w, "a", x) for x in a]
+        if len({norm(x) for x in a}) < 3: problems.append(f"{lang} {w}: two choices are the same")
+    for i, t in enumerate(tf):
+        w = f"true/false {i + 1}"
+        txt(w, "q", t.get("q"))
+        if not isinstance(t.get("t"), bool): problems.append(f"{lang} {w}: 't' must be true or false")
+        if not isinstance(t.get("s"), int) or not 0 <= t["s"] < max(ns, 1): problems.append(f"{lang} {w}: bad section number")
+    return secs
+
+
+def to_data(d):
+    """takehome.json (one language) -> the data the page uses."""
+    secs = d["sections"]
+    cards = []
+    for c in d["cards"]:
+        h = secs[c["s"]]
+        if c.get("l"): cards.append({"k": "order", "h": h, "f": c["f"], "l": c["l"], "b": c.get("n", "")})
+        else: cards.append({"k": "q", "h": h, "f": c["f"], "a": c["b"], "b": c.get("n", "")})
+    mc = [{"s": q["s"], "q": q["q"], "a": q["a"], "why": q["why"]} for q in d["quiz"]]
+    tf = [{"s": t["s"], "q": t["q"], "t": t["t"]} for t in d.get("tf") or []]
+    return {"sections": secs, "cards": cards, "mc": mc, "tf": tf}
 
 
 PAGE = """<!DOCTYPE html>
@@ -116,23 +152,36 @@ def write_page(entry, lang, data, deep, acc):
 
 def build(entry):
     base = os.path.join(ROOT, entry["path"])
-    en_game, fr_game = os.path.join(base, "game.html"), os.path.join(base, "game.fr.html")
-    if not os.path.exists(en_game): raise SystemExit(f"{entry['id']}: game.html is missing")
+    src = os.path.join(base, "takehome.json")
+    if not os.path.exists(src):
+        return [], [f"takehome.json is missing (write it from the guide and the plan: tools/takehome/README.md)"], 0, 0
+    problems = []
+    try: th = json.load(open(src, encoding="utf-8"))
+    except Exception as e: return [], [f"takehome.json is not valid JSON: {e}"], 0, 0
+    if th.get("id") != entry["id"]: problems.append(f"takehome.json says id {th.get('id')!r}")
+    en, fr = th.get("en") or {}, th.get("fr") or {}
+    check_lang(en, "en", problems)
+    if fr: check_lang(fr, "fr", problems)
+    else: problems.append("no French ('fr') in takehome.json")
+    if fr and en:
+        for k in ("sections", "cards", "quiz", "tf"):
+            if len(en.get(k) or []) != len(fr.get(k) or []): problems.append(f"French has {len(fr.get(k) or [])} {k}, English has {len(en.get(k) or [])}")
+        for k in ("cards", "quiz", "tf"):
+            for i, (a, b) in enumerate(zip(en.get(k) or [], fr.get(k) or [])):
+                if a.get("s") != b.get("s"): problems.append(f"{k} {i + 1}: French section number differs")
+                if k == "tf" and a.get("t") != b.get("t"): problems.append(f"true/false {i + 1}: French answer differs")
+                if k == "cards" and ("l" in a) != ("l" in b): problems.append(f"card {i + 1}: French list differs")
+    same = 0
+    for lang, d, g in (("en", en, "game.html"), ("fr", fr, "game.fr.html")):
+        gt = game_texts(os.path.join(base, g))
+        same += sum(norm(c.get(f, "")) in gt for k, f in (("cards", "f"), ("quiz", "q"), ("tf", "q")) for c in d.get(k) or [])
+    if same: print(f"  note: {same} line(s) match the review game word for word. That is fine for a plain question from the guide, "
+                   "but make sure none depends on the game (its characters, story or scene).")
+    if problems: return [], problems, len(en.get("cards") or []), len(en.get("quiz") or []) + len(en.get("tf") or [])
     slides = open(os.path.join(base, "slides.html"), encoding="utf-8").read() if os.path.exists(os.path.join(base, "slides.html")) else ""
     deep, acc = palette(slides)
-    en = build_data(extract(en_game))
-    problems = []
-    if len(en["cards"]) < MIN_CARDS: problems.append(f"only {len(en['cards'])} flashcards")
-    if len(en["mc"]) + len(en["tf"]) < MIN_QUIZ: problems.append(f"only {len(en['mc']) + len(en['tf'])} quiz questions")
-    files = [write_page(entry, "en", en, deep, acc)]
-    if os.path.exists(fr_game):
-        fr = build_data(extract(fr_game))
-        for k in ("cards", "mc", "tf"):
-            if len(fr[k]) != len(en[k]): problems.append(f"French {k} count {len(fr[k])} is not the English {len(en[k])}")
-        files.append(write_page(entry, "fr", fr, deep, acc))
-    else:
-        problems.append("game.fr.html is missing, so there is no French take-home page")
-    return files, problems, len(en["cards"]), len(en["mc"]) + len(en["tf"])
+    files = [write_page(entry, "en", to_data(en), deep, acc), write_page(entry, "fr", to_data(fr), deep, acc)]
+    return files, problems, len(en["cards"]), len(en["quiz"]) + len(en.get("tf") or [])
 
 
 def main():
