@@ -376,6 +376,7 @@
       if (tx != null) {
         const b = box(), dx = tx - b.cx, dy = ty - b.cy;
         if (st.move !== 'read') { P.fx = Math.abs(dx) > 30 ? Math.sign(dx) : 0; P.fy = Math.abs(dy) > 30 ? Math.sign(dy) : 0 }
+        else if (dy < -60) P.fy = -1;     /* reading something above him */
         if (st.move !== 'peek') P.turn = Math.abs(dx) > 260 && Math.abs(dx) > 1.6 * Math.abs(dy) ? Math.sign(dx) : 0;
       }
     }
