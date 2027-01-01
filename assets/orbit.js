@@ -421,7 +421,7 @@
   function poke(part) {
     const t = performance.now();
     st.lastInput = t;
-    st.pokes = st.pokes.filter(p => t - p < 2200); st.pokes.push(t);
+    st.pokes = st.pokes.filter(p => t - p < 1800); st.pokes.push(t);
     const n = st.pokes.length;
     if (st.move === 'doze') { play('jolt'); return }
     if (RM.matches) { play({ panelL: 'flipL', panelR: 'flipR', dish: 'bonk', thruster: 'hotfoot' }[part] || 'boop'); return }
