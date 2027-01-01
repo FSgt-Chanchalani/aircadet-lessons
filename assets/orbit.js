@@ -232,10 +232,10 @@
   const safeB = () => 8 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0);
   function dockSpot() {
     const w = VW(), h = VH(), cw = CW * s, ch = CH * s;
-    const leftSide = KIND === 'slides' || KIND === 'game';
+    const leftSide = KIND === 'slides' || KIND === 'game' || KIND === 'presenter';
     let x = leftSide ? 10 - 6 * s : w - cw + 6 * s - 10, y = h - ch + 6 * s - 14;
     if (KIND === 'slides') y -= 34;          /* above the slide dots */
-    if (KIND === 'presenter') y = h - ch + 6 * s - 10;
+    if (KIND === 'presenter') { x = 24 - 6 * s; y = h - ch + 6 * s - 12 }   /* under Back and Next, watching the slide */
     if (store.spot && store.spot[KIND] && KIND !== 'slides') { const sp = store.spot[KIND]; x = sp[0] * w - cw / 2; y = sp[1] * h - ch / 2 }
     return clamp(x, y);
   }
@@ -539,7 +539,7 @@
     flyTo(hx, hy, { speed: 800, then: () => { play('wave'); setTimeout(() => avoid(), 900) } });
   }
   function placeBack() {
-    const leftSide = KIND === 'slides' || KIND === 'game';
+    const leftSide = KIND === 'slides' || KIND === 'game' || KIND === 'presenter';
     back.style.left = leftSide ? '6px' : 'auto'; back.style.right = leftSide ? 'auto' : '6px';
   }
   back.addEventListener('click', e => { e.stopPropagation(); show() });
