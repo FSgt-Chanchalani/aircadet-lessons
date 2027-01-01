@@ -2,8 +2,23 @@
 <style>html,body{margin:0;height:100%}body{background:repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 12px),#fff}
 #info{position:fixed;left:8px;top:8px;background:#fff;font:14px monospace;padding:6px;z-index:5}</style></head>
 <body class="x"><div id="info">ripple test</div>
+<div id="st" style="position:fixed;left:200px;top:150px;width:240px;height:240px;border-radius:50%;box-shadow:inset 0 0 0 1px #f00"></div>
+<div id="st2" style="position:fixed;left:600px;top:150px;width:240px;height:240px;border-radius:50%;box-shadow:inset 0 0 0 1px #0f0"></div>
 <script src="assets/orbit.js?v=test1"></script>
 <script>
+window.addEventListener('load',function(){
+ var NS='http://www.w3.org/2000/svg',N=192,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d'),im=x.createImageData(N,N),h=N/2;
+ for(var py=0;py<N;py++)for(var px=0;px<N;px++){var nx=(px+.5-h)/h,ny=(py+.5-h)/h,r=Math.hypot(nx,ny),a=r>0&&r<1?Math.exp(-Math.pow((r-.74)/.14,2))*Math.min(1,(1-r)*6):0,k=(py*N+px)*4;im.data[k]=128+Math.round(127*a*(r?nx/r:0));im.data[k+1]=128+Math.round(127*a*(r?ny/r:0));im.data[k+2]=128;im.data[k+3]=255}
+ x.putImageData(im,0,0);var url=c.toDataURL('image/png');
+ var sv=document.createElementNS(NS,'svg');sv.style.cssText='position:absolute;width:0;height:0;overflow:hidden';var d=document.createElementNS(NS,'defs');sv.appendChild(d);document.body.appendChild(sv);
+ function mk(id,units){var f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('color-interpolation-filters','sRGB');
+  if(units){f.setAttribute('filterUnits','userSpaceOnUse');f.setAttribute('primitiveUnits','userSpaceOnUse');['x','y'].forEach(a=>f.setAttribute(a,0));['width','height'].forEach(a=>f.setAttribute(a,240))}
+  var i=document.createElementNS(NS,'feImage');i.setAttribute('href',url);i.setAttribute('preserveAspectRatio','none');i.setAttribute('result','m');
+  if(units){['x','y'].forEach(a=>i.setAttribute(a,0));['width','height'].forEach(a=>i.setAttribute(a,240))}
+  var m=document.createElementNS(NS,'feDisplacementMap');m.setAttribute('in','SourceGraphic');m.setAttribute('in2','m');m.setAttribute('scale','30');m.setAttribute('xChannelSelector','R');m.setAttribute('yChannelSelector','G');f.append(i,m);d.appendChild(f)}
+ mk('fa',true);mk('fb',false);
+ document.getElementById('st').style.backdropFilter='url(#fa)';document.getElementById('st2').style.backdropFilter='url(#fb)';
+});
 setTimeout(function loop(){
   var c=document.getElementById('orbit'); if(!c){return setTimeout(loop,300)}
   var r=c.getBoundingClientRect(), x=r.left+r.width*16/32, y=r.top+r.height*14/28;
