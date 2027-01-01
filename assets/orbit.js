@@ -573,7 +573,7 @@
   const visit = (el, ms) => {
     if (!el || st.hidden || st.drag || st.phys) return;
     const r = el.getBoundingClientRect(), hx = st.x, hy = st.y, left = r.left > CW * s + 20;
-    const x = left ? r.left - 22 * s : r.right - 4 * s, y = r.top + r.height / 2 - AY * s;
+    const x = left ? r.left - 28 * s : r.right - 3 * s, y = r.top + r.height / 2 - AY * s;
     flyTo(x, y, { speed: 700, then: () => { look(el, ms || 2600); st.after = null; play('point', { dir: left ? 1 : -1 }, () => { play('point', { dir: left ? 1 : -1 }, () => flyTo(hx, hy, { speed: 600 })) }) } });
   };
   const react = (name, args) => { if (!st.hidden && !st.drag && !st.phys) play(name, args) };
