@@ -162,7 +162,7 @@
 #orbit-x{position:fixed;z-index:2147482992;width:22px;height:22px;border-radius:50%;border:2px solid #16132e;background:#fff;color:#16132e;font:700 14px/16px "Helvetica Neue",Arial,sans-serif;text-align:center;padding:0;cursor:pointer;display:none;box-shadow:0 1px 0 #16132e}
 #orbit-x:hover{background:#16132e;color:#fff}
 #orbit-x.on{display:block}
-#orbit-b{position:fixed;z-index:2147482989;max-width:220px;background:#fff;color:#16132e;border:2px solid #16132e;padding:7px 10px;font:600 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:3px 3px 0 #16132e;pointer-events:none;opacity:0;transition:opacity .15s}
+#orbit-b{position:fixed;left:0;top:0;z-index:2147482989;max-width:220px;background:#fff;color:#16132e;border:2px solid #16132e;padding:7px 10px;font:600 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:3px 3px 0 #16132e;pointer-events:none;opacity:0;transition:opacity .15s}
 #orbit-b.on{opacity:1}
 #orbit-back{position:fixed;z-index:2147482988;bottom:max(6px,env(safe-area-inset-bottom));width:34px;height:22px;border:2px solid #16132e;background:#fff;padding:0;cursor:pointer;opacity:.45;display:none}
 #orbit-back:hover,#orbit-back:focus-visible{opacity:1}
@@ -595,8 +595,9 @@
       this.homeSpot = () => { const h = this.home(); return h ? clamp(h[0], h[1]) : dockSpot() };
       this.home = () => {
         if (!enter) return null; const r = enter.getBoundingClientRect(), cw = CW * s, ch = CH * s;
-        const x = r.right + 18 - 6 * s, y = r.top + r.height / 2 - AY * s;
-        return x + cw < VW() - 8 ? [x, y] : null;
+        const y = r.top + r.height / 2 - AY * s, xr = r.right + 18 - 6 * s;
+        if (xr + 26 * s < VW() - 8) return [xr, y];
+        const xl = r.left - 30 * s; return xl > 0 ? [xl, y] : null;
       };
     },
     list() {
