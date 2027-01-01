@@ -254,7 +254,7 @@
       for (const el of els) {
         if (el === cv || el === document.body || el === document.documentElement) continue;
         if (el.id && el.id.indexOf('orbit') === 0) continue;
-        const m = el.closest(BLOCK);
+        const m = el.closest(BLOCK) || ([...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) ? el : null);
         if (m && !m.closest('#orbit-b')) { const r = m.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(m).visibility !== 'hidden') return m }
         break;
       }
