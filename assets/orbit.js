@@ -546,10 +546,10 @@
   addEventListener('touchend', e => { if (touchOn) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); touchOn = false } }, { passive: false, capture: true });
 
   /* DOUBLE TAP (January 2027): quick taps close together make a run. The first tap is the usual poke and ripple.
-     A second one within DBL ms waits a moment: if no third tap comes, he opens the page's tip (no poke, no second
+     A second one within DBL ms waits a moment (330 ms): if no third tap comes, he opens the page's tip (no poke, no second
      ripple). A third or later tap makes it a tickle again, with the poke the second tap held back. A hold or a drag
      is never a tap, so it never counts. */
-  const DBL = 380;
+  const DBL = 450;
   let taps = null, tipT = 0;
   function tap(part) {
     const now = performance.now();
@@ -558,7 +558,7 @@
     if (taps.n === 1) { taps.part = part; if (tipOn()) hideTip(); ripple(); poke(part); return }
     if (taps.n === 2) {
       const run = taps; clearTimeout(tipT);
-      tipT = setTimeout(() => { if (taps === run && run.n === 2) { taps = null; st.pokes.pop(); showTip() } }, DBL - 60);
+      tipT = setTimeout(() => { if (taps === run && run.n === 2) { taps = null; st.pokes.pop(); showTip() } }, 330);
       return;
     }
     clearTimeout(tipT); hideTip();
@@ -830,8 +830,8 @@
       'Appuyez sur Entrer pour voir toutes les leçons. Chacune a un plan minuté, une présentation, un jeu de révision et le guide officiel.', '.sp-enter'],
     list: ['Pick a level at the top, or search by EO number or topic. Turn on Mandatory only or Ready to teach only to shorten the list, then choose a lesson to open it.',
       'Choisissez un niveau en haut, ou cherchez par OCOM ou par sujet. Activez Obligatoires seulement ou Prêtes à enseigner seulement pour raccourcir la liste, puis choisissez une leçon pour l’ouvrir.', '#q'],
-    lesson: ['Read Get ready, then tick off the Materials as you pack them. When it’s time to teach, open the presentation or the review game and follow the Run sheet.',
-      'Lisez Préparez-vous, puis cochez le Matériel au fur et à mesure. Au moment d’enseigner, ouvrez la présentation ou le jeu de révision et suivez le Déroulement.', '#do .b.main,#do a'],
+    lesson: ['Read Get ready, and untick any Materials you don’t have so the plan adjusts. When it’s time to teach, open the presentation or the review game and follow the Run sheet.',
+      'Lisez Préparez-vous, et décochez le Matériel que vous n’avez pas pour que le plan s’adapte. Au moment d’enseigner, ouvrez la présentation ou le jeu de révision et suivez le Déroulement.', '#do .b.main,#do a'],
     slides: ['Press the right arrow or space, or tap the slide, to go on. Tap the left edge to go back, and press F for full screen.',
       'Appuyez sur la flèche droite ou la barre d’espace, ou touchez la diapositive, pour avancer. Touchez le bord gauche pour reculer et appuyez sur F pour le plein écran.'],
     presenter: ['Open the slides window, drag it to the projector and press F. Press Start when you begin, and the timer shows if you’re ahead or behind.',
