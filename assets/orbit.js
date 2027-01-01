@@ -278,7 +278,10 @@
       if (sp) { st.tuck = false; setBase(st.preTuck || 'idle'); flyTo(sp[0], sp[1], { speed: 600 }) }
       return;
     }
-    if (!blocked(st.x, st.y)) return;
+    if (!blocked(st.x, st.y)) {          /* moved aside earlier: go back to his corner once it is clear again */
+      if (!st.userPlaced && !force) { const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); if (Math.hypot(hx - st.x, hy - st.y) > 8 && !blocked(hx, hy)) flyTo(hx, hy, { speed: 500 }) }
+      return;
+    }
     const spot = clearSpot(st.x, st.y);
     if (spot) { if (force || Math.hypot(spot[0] - st.x, spot[1] - st.y) > 4) flyTo(spot[0], spot[1], { speed: 700 }); return }
     /* nowhere clear (a phone full of text): tuck behind the nearest side edge and peek out */
@@ -436,7 +439,7 @@
     const b = box(), left = b.cx > VW() / 2;
     const x = left ? 8 - 6 * s : VW() - CW * s + 6 * s - 8;
     const y = Math.max(40, Math.min(VH() - CH * s, st.y - VH() * .15));
-    flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { remember(); avoid(); backToBase() } }, 2600) } }, 350) } });
+    flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { backToBase(); avoid() } }, 2600) } }, 350) } });
   }
   function remember() {
     if (KIND === 'slides') return;
@@ -589,6 +592,7 @@
       };
       if (n) { let t = 0; watchText(n, () => { look(n, 900); clearTimeout(t); t = setTimeout(() => react('nod'), 600) }) }
       if (enter) { enter.addEventListener('mouseenter', () => pointAt(enter)); enter.addEventListener('focus', () => pointAt(enter)) }
+      this.homeSpot = () => { const h = this.home(); return h ? clamp(h[0], h[1]) : dockSpot() };
       this.home = () => {
         if (!enter) return null; const r = enter.getBoundingClientRect(), cw = CW * s, ch = CH * s;
         const x = r.right + 18 - 6 * s, y = r.top + r.height / 2 - AY * s;
