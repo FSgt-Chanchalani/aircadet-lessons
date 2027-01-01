@@ -19,31 +19,6 @@ MIN_CARDS, MAX_CARDS, MIN_QUIZ = 12, 18, 10
 LIM = {"f": 110, "b": 240, "n": 200, "q": 160, "a": 90, "why": 260, "l": 90}
 
 
-def lum(h):
-    h = h.lstrip("#")
-    if len(h) == 3: h = "".join(c * 2 for c in h)
-    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
-    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
-
-
-def contrast(a, b):
-    la, lb = sorted((lum(a), lum(b)), reverse=True)
-    return (la + .05) / (lb + .05)
-
-
-def palette(slides):
-    """The lesson's colours, from the end slide: a deep colour for the band and a readable accent on it."""
-    m = re.search(r'data-pal="\s*(#[0-9a-fA-F]{3,6})\s*,\s*(#[0-9a-fA-F]{3,6})\s*,\s*(#[0-9a-fA-F]{3,6})', slides or "")
-    deep, acc = "#1b2340", "#ffcf24"
-    if m:
-        c0, c1, c2 = m.groups()
-        if contrast(c0, "#ffffff") >= 7: deep = c0
-        own = sorted((c for c in (c2, c1) if contrast(c, deep) >= 4.5), key=lambda c: -contrast(c, deep))
-        acc = own[0] if own else ("#ffcf24" if contrast("#ffcf24", deep) >= 4.5 else "#ffffff")
-    return deep, acc
-
-
 def norm(t):
     t = unicodedata.normalize("NFKD", str(t)).lower()
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
@@ -118,11 +93,9 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
-<meta name="theme-color" content="{deep}">
+<meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="{id} take-home flashcards quiz">
-<link rel="stylesheet" href="../../../assets/fonts.css">
 <link rel="stylesheet" href="../../../assets/takehome.css">
-<style>:root{{--deep:{deep};--acc:{acc}}}</style>
 <script src="../../../assets/lang.js"></script>
 </head>
 <body>
@@ -134,7 +107,7 @@ PAGE = """<!DOCTYPE html>
 """
 
 
-def write_page(entry, lang, data, deep, acc):
+def write_page(entry, lang, data):
     fr = lang == "fr"
     name = entry.get("title_fr") if fr and entry.get("title_fr") else entry["title"]
     meta = {"id": entry["id"], "eo": entry["eo"], "title": name, "minutes": entry.get("minutes"), "level": entry["level"],
@@ -144,7 +117,7 @@ def write_page(entry, lang, data, deep, acc):
     noscript = ("Cette page a besoin de JavaScript pour afficher les cartes et le quiz." if fr
                 else "This page needs JavaScript to show the flashcards and quiz.")
     out = PAGE.format(lang=lang, frattr="" if fr else ' data-fr="1"', id=html.escape(entry["id"]), title=html.escape(title),
-                      deep=deep, acc=acc, noscript=noscript, data=blob)
+                      noscript=noscript, data=blob)
     fn = os.path.join(ROOT, entry["path"], "takehome.fr.html" if fr else "takehome.html")
     open(fn, "w", encoding="utf-8").write(out)
     return fn
@@ -178,9 +151,7 @@ def build(entry):
     if same: print(f"  note: {same} line(s) match the review game word for word. That is fine for a plain question from the guide, "
                    "but make sure none depends on the game (its characters, story or scene).")
     if problems: return [], problems, len(en.get("cards") or []), len(en.get("quiz") or []) + len(en.get("tf") or [])
-    slides = open(os.path.join(base, "slides.html"), encoding="utf-8").read() if os.path.exists(os.path.join(base, "slides.html")) else ""
-    deep, acc = palette(slides)
-    files = [write_page(entry, "en", to_data(en), deep, acc), write_page(entry, "fr", to_data(fr), deep, acc)]
+    files = [write_page(entry, "en", to_data(en)), write_page(entry, "fr", to_data(fr))]
     return files, problems, len(en["cards"]), len(en["quiz"]) + len(en.get("tf") or [])
 
 

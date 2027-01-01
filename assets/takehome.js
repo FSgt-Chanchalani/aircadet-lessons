@@ -24,7 +24,7 @@
     offFile: 'Fichier hors ligne : votre progression est enregistrée dans ce navigateur.', dl: 'Télécharger le fichier', dlBusy: 'Préparation…',
     saved: 'Votre progression et vos résultats restent sur cet appareil. Rien n’est envoyé.', credit: 'Powered by FSgt Chanchalani',
     lic: 'Fait pour les Cadets royaux de l’Aviation canadienne. Licence CC BY-NC-ND 4.0.', lvl: 'Niveau', mins: 'min', reset: 'Tout effacer',
-    resetQ: 'Effacer vos cartes apprises et vos résultats pour cette leçon ?', below: 'Votre preuve apparaît ci-dessous après les étapes 1 et 2.'
+    resetQ: 'Effacer vos cartes apprises et vos résultats pour cette leçon ?', site: 'Leçons des cadets de l’Air', all: 'Toutes les leçons', thisL: 'Cette leçon', below: 'Votre preuve apparaît ci-dessous après les étapes 1 et 2.'
   } : {
     tag: 'Take-home', lead: 'Go through the flashcards, then the short quiz. About 10 minutes. Everything stays on this device.',
     name: 'Your name', namePh: 'e.g. Cdt Smith', s1: 'Flashcards', s2: 'Quiz', s3: 'Show your instructor',
@@ -42,7 +42,7 @@
     offFile: 'Offline file: your progress is saved in this browser.', dl: 'Download the file', dlBusy: 'Getting it ready…',
     saved: 'Your progress and results stay on this device. Nothing is sent anywhere.', credit: 'Powered by FSgt Chanchalani',
     lic: 'Made for the Royal Canadian Air Cadets. Licence CC BY-NC-ND 4.0.', lvl: 'Level', mins: 'min', reset: 'Clear everything',
-    resetQ: 'Clear your learned cards and results for this lesson?', below: 'Your record shows below after steps 1 and 2.'
+    resetQ: 'Clear your learned cards and results for this lesson?', site: 'Air Cadet Lessons', all: 'All lessons', thisL: 'This lesson', below: 'Your record shows below after steps 1 and 2.'
   };
   const QUIZ_N = 8, KEY = 'acl-th-' + D.id, NKEY = 'acl-th-name', eoTag = (FR ? 'OCOM ' : 'EO ') + D.eo;
   const root = document.getElementById('th');
@@ -59,7 +59,13 @@
   const best = () => S.attempts.reduce((m, a) => a.s > m ? a.s : m, -1);
   const fmt = iso => { try { return new Date(iso).toLocaleString(FR ? 'fr-CA' : 'en-CA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) } catch (e) { return iso } };
   function checkDone() { if (!S.done && nLearned() >= D.cards.length && S.attempts.length) { S.done = new Date().toISOString(); save() } }
-  const top = where => `<div class="top"><button type="button" class="back" data-go="home">${T.back}</button><span class="where">${esc(where)}</span></div>`;
+  const SITE = FILE ? 'https://fsgt-chanchalani.github.io/aircadet-lessons/' : new URL('../../../', location.href).href;
+  const head = () => `<header class="top"><a class="brand" href="${SITE}">${T.site}</a><nav><a href="${SITE}lessons.html">${T.all}</a><a href="${SITE}lesson.html?id=${encodeURIComponent(D.id)}">${T.thisL}</a></nav></header>`;
+  const top = where => head() + `<div class="bar2"><button type="button" class="back" data-go="home">${T.back}</button><span class="where">${esc(where)}</span></div>`;
+  /* the site's EN/FR switch (assets/lang.js) sits in the header, as on the other pages */
+  function placeSwitch() { const sw = document.getElementById('acl-lang'), h = root.querySelector('header.top'); if (sw && h && sw.parentNode !== h) { sw.classList.remove('fx'); h.appendChild(sw) } }
+  function paint(html) { const sw = document.getElementById('acl-lang'); if (sw && root.contains(sw)) document.body.appendChild(sw); root.innerHTML = html; placeSwitch() }
+  document.addEventListener('DOMContentLoaded', () => setTimeout(placeSwitch, 0)); setTimeout(placeSwitch, 300);
   const go = v => { (V[v] || V.home)(); window.scrollTo(0, 0); const h = root.querySelector('h1,h2,.qq,.card'); if (h && v !== 'home') { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }) } };
   root.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go) });
 
@@ -69,7 +75,7 @@
     keys = null; checkDone();
     const nl = nLearned(), nc = D.cards.length, b = best(), tries = S.attempts.length, done = !!S.done, name = store.get(NKEY, '');
     const last = S.attempts[S.attempts.length - 1];
-    root.innerHTML = `<header class="band"><p class="eo">${esc(eoTag)} · ${T.tag}</p><h1>${esc(D.title)}</h1><p class="lead">${T.lead}</p></header>
+    paint(head() + `<header class="lh"><p class="crumb">${esc(eoTag)} · ${T.tag}</p><h1>${esc(D.title)}</h1><p class="lead">${T.lead}</p></header>
 <div class="wrap">
  <div class="who"><label for="nm">${T.name}</label><input id="nm" autocomplete="name" maxlength="60" placeholder="${esc(T.namePh)}" value="${esc(name)}"></div>
  <ol class="steps">
@@ -78,7 +84,7 @@
   <li class="step${done ? ' ok' : ''}"><span class="n">${done ? '✓' : '3'}</span><h2>${T.s3}</h2><p>${done ? T.doneT : T.below}</p></li>
  </ol>
  <section class="rec${done ? '' : ' off'}" id="rec" aria-live="polite">
-  <div class="st"><span class="tk" aria-hidden="true">${done ? '✓' : '…'}</span><h3>${done ? T.doneT : T.notYet}</h3></div>
+  <div class="st"><span class="tk" aria-hidden="true">${done ? '✓' : '·'}</span><h3>${done ? T.doneT : T.notYet}</h3></div>
   ${done ? `<p class="nm" id="recname">${name ? esc(name) : `<span style="color:var(--no)">${T.noName}</span>`}</p>
   <dl><dt>${T.lesson}</dt><dd>${esc(eoTag)} · ${esc(D.title)}</dd>
   <dt>${T.when}</dt><dd>${esc(fmt(S.done))}</dd>
@@ -90,9 +96,10 @@
 </div>
 <footer class="foot">
  <p>${T.saved}</p>
- <div class="sv"><span id="offst"><span class="dot"></span>${FILE ? T.offFile : T.offNo}</span>${FILE ? '' : `<button type="button" class="b" id="dl">${T.dl}</button>`}<button type="button" class="b" id="rst">${T.reset}</button></div>
+ <p id="offst"><span class="dot"></span>${FILE ? T.offFile : T.offNo}</p>
+ <div class="sv">${FILE ? '' : `<button type="button" class="ln" id="dl">${T.dl}</button>`}<button type="button" class="ln" id="rst">${T.reset}</button></div>
  <p>${T.credit} · ${T.lic}</p>
-</footer>`;
+</footer>`);
     if (done) { const rec = root.querySelector('#rec'), w = root.querySelector('.wrap'); w.insertBefore(rec, w.firstChild); rec.style.margin = '0 0 24px' }
     const nm = root.querySelector('#nm');
     nm.addEventListener('input', () => { store.set(NKEY, nm.value.trim()); const r = root.querySelector('#recname'); if (r) r.innerHTML = nm.value.trim() ? esc(nm.value.trim()) : `<span style="color:var(--no)">${T.noName}</span>` });
@@ -110,7 +117,7 @@
     let flipped = false;
     function draw() {
       if (!queue.length) {
-        root.innerHTML = top(T.s1) + `<div class="prog"><i style="width:100%"></i></div><div class="view"><div class="done-card"><h2>${T.allDone}</h2><p>${T.allDoneP(nc)}</p></div><div class="row"><button type="button" class="b main" data-go="quiz">${T.toQuiz}</button><button type="button" class="b" data-go="home">${T.home}</button></div></div>`;
+        paint(top(T.s1) + `<div class="prog"><i style="width:100%"></i></div><div class="view"><div class="done-card"><h2>${T.allDone}</h2><p>${T.allDoneP(nc)}</p></div><div class="row"><button type="button" class="b main" data-go="quiz">${T.toQuiz}</button><button type="button" class="b" data-go="home">${T.home}</button></div></div>`);
         return;
       }
       const i = queue[0], c = D.cards[i], have = review ? seenNow.size : nLearned();
@@ -119,13 +126,13 @@
       if (c.k === 'order') back = `<ol>${c.l.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${c.b ? `<p class="w">${esc(c.b)}</p>` : ''}`;
       else if (c.k === 'q') back = `<p class="a${longA ? ' long' : ''}">${esc(c.a)}</p>${c.b ? `<p class="w">${esc(c.b)}</p>` : ''}`;
       else back = `<p class="a${c.b.length > 60 ? ' long' : ''}" style="${c.b.length > 110 ? 'font-family:var(--font);font-weight:500;font-size:20px;line-height:1.35' : ''}">${esc(c.b)}</p>`;
-      root.innerHTML = top(T.s1) + `<div class="prog" aria-hidden="true"><i style="width:${Math.round(100 * have / nc)}%"></i></div>
+      paint(top(T.s1) + `<div class="prog" aria-hidden="true"><i style="width:${Math.round(100 * have / nc)}%"></i></div>
 <div class="view"><p class="count">${T.card} ${Math.min(have + 1, nc)} ${T.of} ${nc}</p>
 <button type="button" class="card${flipped ? ' flip' : ''}" id="card" aria-live="polite"><div class="in">
  <div class="face fr" aria-hidden="${flipped}"><p class="h">${esc(c.h || '')}</p><p class="f${longF ? ' long' : ''}">${esc(c.f)}</p><p class="tap">${T.tap} ↻</p></div>
  <div class="face bk" aria-hidden="${!flipped}"><p class="h">${esc(c.k === 'term' ? c.f : T.answer)}</p>${back}<p class="tap">${T.tapBack} ↻</p></div>
 </div></button>
-<div class="pair"><button type="button" class="b again" id="ag">${T.againB}</button><button type="button" class="b got" id="gt">${T.gotB}</button></div></div>`;
+<div class="pair"><button type="button" class="b again" id="ag">${T.againB}</button><button type="button" class="b got" id="gt">${T.gotB}</button></div></div>`);
       const card = root.querySelector('#card');
       card.addEventListener('click', () => { flipped = !flipped; card.classList.toggle('flip', flipped); card.querySelector('.fr').setAttribute('aria-hidden', flipped); card.querySelector('.bk').setAttribute('aria-hidden', !flipped) });
       root.querySelector('#ag').addEventListener('click', () => { queue.push(queue.shift()); flipped = false; draw() });
@@ -157,10 +164,10 @@
     function draw() {
       if (ix >= items.length) return result();
       const it = items[ix]; answered = false;
-      root.innerHTML = top(T.s2) + `<div class="prog" aria-hidden="true"><i style="width:${Math.round(100 * ix / items.length)}%"></i></div>
+      paint(top(T.s2) + `<div class="prog" aria-hidden="true"><i style="width:${Math.round(100 * ix / items.length)}%"></i></div>
 <div class="view"><p class="count">${T.q} ${ix + 1} ${T.of} ${items.length}</p>${it.tf ? `<p class="tfl">${T.tf}</p>` : ''}<h2 class="qq">${esc(it.q)}</h2>
 <div class="opts">${it.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span class="k">${it.tf ? (k ? 'F' : (FR ? 'V' : 'T')) : 'ABC'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-<div id="fb" aria-live="polite"></div></div>`;
+<div id="fb" aria-live="polite"></div></div>`);
       root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.k)));
     }
     function answer(k) {
@@ -175,10 +182,10 @@
     function result() {
       S.attempts.push({ d: new Date().toISOString(), s: ok, n: items.length }); checkDone(); save();
       const n = items.length, msg = ok === n ? T.perfect : ok >= Math.ceil(n * .6) ? T.good : T.low;
-      root.innerHTML = top(T.s2) + `<div class="prog"><i style="width:100%"></i></div><div class="view"><p class="count">${T.yourScore}</p>
+      paint(top(T.s2) + `<div class="prog"><i style="width:100%"></i></div><div class="view"><p class="count">${T.yourScore}</p>
 <div class="score"><b>${ok}</b><span>/ ${n}</span></div><p class="big">${msg}</p>
 ${miss.length ? `<p class="count">${T.missed}</p><ul class="miss">${miss.map(m => `<li><b>${esc(m.q)}</b><span>${esc(m.right)}</span>${m.why ? ` · ${esc(m.why)}` : ''}</li>`).join('')}</ul>` : ''}
-<div class="row"><button type="button" class="b main" data-go="home">${S.done ? T.s3 : T.home}</button><button type="button" class="b" data-go="quiz">${T.retry}</button></div></div>`;
+<div class="row"><button type="button" class="b main" data-go="home">${S.done ? T.s3 : T.home}</button><button type="button" class="b" data-go="quiz">${T.retry}</button></div></div>`);
     }
     keys = e => {
       if (e.target.tagName === 'INPUT') return;
@@ -194,7 +201,7 @@ ${miss.length ? `<p class="count">${T.missed}</p><ul class="miss">${miss.map(m =
   /* ---------- offline: cache this page and its files, and a download ---------- */
   const here = new URL(location.href); here.search = ''; here.hash = '';
   const base = new URL('../../../', here), pageEn = new URL('takehome.html', here).href, pageFr = new URL('takehome.fr.html', here).href;
-  const files = ['assets/takehome.js', 'assets/takehome.css', 'assets/fonts.css', 'assets/lang.js'].map(f => new URL(f, base).href);
+  const files = ['assets/takehome.js', 'assets/takehome.css', 'assets/lang.js'].map(f => new URL(f, base).href);
   let offReady = false;
   function offlineStatus() {
     const el = root.querySelector('#offst'); if (!el || FILE) return;
@@ -212,11 +219,10 @@ ${miss.length ? `<p class="count">${T.missed}</p><ul class="miss">${miss.map(m =
   async function download() {
     const b = root.querySelector('#dl'); if (!b) return; const label = b.textContent; b.textContent = T.dlBusy; b.disabled = true;
     try {
-      const [css, fonts, js] = await Promise.all(['assets/takehome.css', 'assets/fonts.css', 'assets/takehome.js'].map(f => fetch(new URL(f, base)).then(r => { if (!r.ok) throw 0; return r.text() })));
-      const vars = [...document.querySelectorAll('head style')].map(s => s.textContent).join('\n');
+      const [css, js] = await Promise.all(['assets/takehome.css', 'assets/takehome.js'].map(f => fetch(new URL(f, base)).then(r => { if (!r.ok) throw 0; return r.text() })));
       const safe = s => s.replace(/<\/(script|style)/gi, '<\\/$1');
       const out = `<!DOCTYPE html>\n<!-- ${T.credit}. Made for the Royal Canadian Air Cadets. Licence: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Keep this credit with the file; do not remove it or share edited versions. -->\n<html lang="${D.lang}" data-lang="${D.lang}" data-th="${esc(D.id)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(document.title)}</title>
-<style>${safe(fonts)}</style><style>${safe(css)}</style><style>${safe(vars)}</style></head><body><main id="th"></main>
+<style>${safe(css)}</style></head><body><main id="th"></main>
 <script id="th-data" type="application/json">${safe(document.getElementById('th-data').textContent)}</script><script>window.TH_FILE=true</script><script>${safe(js)}</script></body></html>`;
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'text/html' }));
       a.download = `${D.eo}-${FR ? 'a-la-maison' : 'take-home'}${FR ? '-fr' : ''}.html`; document.body.appendChild(a); a.click();
