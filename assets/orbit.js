@@ -14,6 +14,8 @@
    prefers-reduced-motion: he stays still and only changes pose.
    GLASS (January 2027): a soft light-blue halo sits behind him on its own element (his sprite is never filtered, so
    he stays pixel-sharp), and a quick tap sends a small clear-glass ripple out around him (see RIPPLE).
+   TIPS (January 2027): a double tap (or double click) on him opens a frosted-glass bubble that says what to do on
+   the page you are on, in English or French (see TIPS near PLACES). Three or more quick taps stay a tickle.
    PAGES: each page type has its own behaviour (see PLACES at the bottom), all read from the page, none of the
    page's own code is changed. window.Orbit = {play(name), say(text), hide(), show(), moves} for pages and demos. */
 (function () {
@@ -177,7 +179,14 @@
 #orbit-halo{position:fixed;left:0;top:0;z-index:2147482987;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(143,211,255,.5),rgba(143,211,255,.22) 55%,rgba(143,211,255,0) 100%);will-change:transform}
 .orbit-ripple{position:fixed;z-index:2147482986;pointer-events:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px)}
 .orbit-ripple.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
-@media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-back,#orbit-halo,.orbit-ripple{display:none!important}}`;
+#orbit-t{position:fixed;left:0;top:0;z-index:2147482993;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 14px 12px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);border:1px solid #000;color:#000;font:400 15px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(20,40,80,.12);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
+#orbit-t.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
+#orbit-t b{display:block;font-weight:700;font-size:13px;margin:0 0 3px}
+#orbit-t i{position:absolute;left:var(--tx,50%);width:9px;height:9px;margin-left:-5px;background:inherit;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg);-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.92)}
+#orbit-t.up i{bottom:-6px}
+#orbit-t.dn i{top:-6px;transform:rotate(225deg)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#orbit-t{background:rgba(255,255,255,.97)}}
+@media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-t,#orbit-back,#orbit-halo,.orbit-ripple{display:none!important}}`;
   document.head.appendChild(css);
 
   const VW = () => document.documentElement.clientWidth || window['inner' + 'Width'], VH = () => document.documentElement.clientHeight || window['inner' + 'Height'];
@@ -198,10 +207,12 @@
   const cv = document.createElement('canvas'); cv.id = 'orbit'; cv.setAttribute('aria-hidden', 'true');
   const ctx = cv.getContext('2d');
   const kb = document.createElement('button'); kb.id = 'orbit-k'; kb.type = 'button';
-  kb.setAttribute('aria-label', T('Orbit, the lesson helper. Press Enter to poke him, Delete to hide him.', 'Orbit, l’assistant des leçons. Appuyez sur Entrée pour le toucher, sur Supprimer pour le cacher.'));
+  kb.setAttribute('aria-label', T('Orbit, the lesson helper. Press Enter to poke him, Enter twice or the question mark for a tip about this page, Delete to hide him.', 'Orbit, l’assistant des leçons. Appuyez sur Entrée pour le toucher, deux fois sur Entrée ou sur le point d’interrogation pour un conseil sur cette page, sur Supprimer pour le cacher.'));
   const xb = document.createElement('button'); xb.id = 'orbit-x'; xb.type = 'button'; xb.textContent = '×';
   xb.setAttribute('aria-label', T('Hide Orbit', 'Cacher Orbit')); xb.title = T('Hide Orbit', 'Cacher Orbit');
   const bub = document.createElement('div'); bub.id = 'orbit-b'; bub.setAttribute('role', 'status');
+  /* the tip bubble a double tap opens (frosted glass like the site's filter bar) */
+  const tipEl = document.createElement('div'); tipEl.id = 'orbit-t'; tipEl.setAttribute('role', 'status'); tipEl.setAttribute('aria-live', 'polite');
   /* a soft light-blue halo behind him, on its own layer so his pixels are never filtered (January 2027) */
   const halo = document.createElement('div'); halo.id = 'orbit-halo'; halo.setAttribute('aria-hidden', 'true');
   const back = document.createElement('button'); back.id = 'orbit-back'; back.type = 'button';
@@ -318,7 +329,7 @@
   /* ---------------------------------------------------------------- speech bubble */
   let bubT = 0;
   function say(text, ms) {
-    if (!text || st.hidden) return;
+    if (!text || st.hidden || tipOn()) return;
     bub.textContent = text; bub.classList.add('on'); placeBubble();
     clearTimeout(bubT); bubT = setTimeout(() => bub.classList.remove('on'), ms || 2600);
   }
@@ -418,7 +429,7 @@
     if (!st.gone) { const [x0, x1, y0, y1] = lim(); gx = Math.max(Math.ceil(x0 / s) * s, Math.min(Math.floor(x1 / s) * s, gx)); gy = Math.max(Math.ceil(y0 / s) * s, Math.min(Math.floor(y1 / s) * s, gy)) }
     const key = JSON.stringify(P);
     if (key !== lastKey) { const sp = sprite(P); ctx.clearRect(0, 0, cv.width, cv.height); ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.cv, 0, 0, cv.width, cv.height); lastKey = key; cur = sp }
-    if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; placeHalo(gx, gy); kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble() }
+    if (gx !== ox || gy !== oy) { const d = cv._d || 1; cv.style.left = Math.round(gx * d) / d + 'px'; cv.style.top = Math.round(gy * d) / d + 'px'; ox = gx; oy = gy; placeHalo(gx, gy); kb.style.left = (gx + AX * s - 5) + 'px'; kb.style.top = (gy + AY * s - 5) + 'px'; placeX(); placeBubble(); placeTip() }
   }
   let cur = null;
 
@@ -475,7 +486,7 @@
   addEventListener('pointerdown', e => {
     if (st.hidden || e.button > 0) return;
     const part = hit(e.clientX, e.clientY, e.pointerType === 'touch' ? 2 : 0);
-    if (!part) return;
+    if (!part) { hideTip(); return }
     e.stopPropagation(); if (e.pointerType !== 'touch') e.preventDefault();
     down = { x: e.clientX, y: e.clientY, t: performance.now(), part, id: e.pointerId, ox: e.clientX - st.x, oy: e.clientY - st.y, hist: [] };
     if (e.pointerType === 'touch') { clearTimeout(lpT); lpT = setTimeout(() => { if (down && !st.drag) { showX(3000); down.long = true } }, 550) }
@@ -485,7 +496,7 @@
     if (st.move === 'doze' && !down) play('jolt');
     if (down && e.pointerId === down.id) {
       const d = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      if (!st.drag && d > 6) { st.holdUntil = performance.now() + 60000; st.drag = true; st.tuck = false; st.fly = null; st.phys = false; clearTimeout(lpT); hideX(); bub.classList.remove('on'); try { cv.setPointerCapture && document.documentElement.setPointerCapture(e.pointerId) } catch (x) {} }
+      if (!st.drag && d > 6) { st.holdUntil = performance.now() + 60000; st.drag = true; st.tuck = false; st.fly = null; st.phys = false; clearTimeout(lpT); hideX(); bub.classList.remove('on'); hideTip(); taps = null; clearTimeout(tipT); try { cv.setPointerCapture && document.documentElement.setPointerCapture(e.pointerId) } catch (x) {} }
       if (st.drag) {
         e.preventDefault();
         const nx = e.clientX - down.ox, ny = e.clientY - down.oy;
@@ -523,8 +534,8 @@
     }
     if (d.long) { suppressClick = performance.now(); return }
     suppressClick = performance.now();
-    if (performance.now() - d.t < 250 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) ripple();
-    poke(d.part);
+    if (performance.now() - d.t < 250 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) tap(d.part);
+    else { taps = null; poke(d.part) }
   }, true);
   addEventListener('pointercancel', () => { if (down && st.drag) { st.drag = false; play('brake') } down = null }, true);
   let suppressClick = 0;
@@ -532,7 +543,28 @@
   let touchOn = false;
   addEventListener('touchstart', e => { const t = e.touches[0]; touchOn = !!(t && hit(t.clientX, t.clientY, 2)); if (touchOn) e.stopPropagation() }, { passive: true, capture: true });
   addEventListener('touchmove', e => { if (st.drag) e.preventDefault(); if (touchOn) e.stopPropagation() }, { passive: false, capture: true });
-  addEventListener('touchend', e => { if (touchOn) { e.stopPropagation(); touchOn = false } }, { passive: true, capture: true });
+  addEventListener('touchend', e => { if (touchOn) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); touchOn = false } }, { passive: false, capture: true });
+
+  /* DOUBLE TAP (January 2027): quick taps close together make a run. The first tap is the usual poke and ripple.
+     A second one within DBL ms waits a moment: if no third tap comes, he opens the page's tip (no poke, no second
+     ripple). A third or later tap makes it a tickle again, with the poke the second tap held back. A hold or a drag
+     is never a tap, so it never counts. */
+  const DBL = 380;
+  let taps = null, tipT = 0;
+  function tap(part) {
+    const now = performance.now();
+    if (taps && now - taps.t < DBL) taps.n++; else taps = { n: 1 };
+    taps.t = now;
+    if (taps.n === 1) { taps.part = part; if (tipOn()) hideTip(); ripple(); poke(part); return }
+    if (taps.n === 2) {
+      const run = taps; clearTimeout(tipT);
+      tipT = setTimeout(() => { if (taps === run && run.n === 2) { taps = null; st.pokes.pop(); showTip() } }, DBL - 60);
+      return;
+    }
+    clearTimeout(tipT); hideTip();
+    if (taps.n === 3) poke(taps.part);
+    ripple(); poke(part);
+  }
 
   /* RIPPLE (January 2027): a quick tap or poke (never a hold or drag) sends a small ring of clear glass out around
      him, like a drop on a glassy puddle. In Chromium browsers it bends what is beneath it (an SVG displacement
@@ -584,7 +616,9 @@
 
   /* keyboard: the invisible button that sits on him */
   kb.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); ripple(); poke(['face', 'dish', 'panelL', 'panelR', 'thruster'][Math.floor(Math.random() * 5)]) }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (e.repeat) return; const part = ['face', 'dish', 'panelL', 'panelR', 'thruster'][Math.floor(Math.random() * 5)]; tap(part) }
+    if (e.key === '?') { e.preventDefault(); e.stopPropagation(); tipOn() ? hideTip() : showTip() }
+    if (e.key === 'Escape' && tipOn()) { e.stopPropagation(); hideTip() }
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); hide() }
   });
 
@@ -597,7 +631,7 @@
   xb.addEventListener('click', e => { e.stopPropagation(); hide() });
 
   function hide() {
-    hideX(); bub.classList.remove('on');
+    hideX(); bub.classList.remove('on'); hideTip();
     store.hidden = true; save();
     const done = () => { st.hidden = true; st.gone = false; cv.style.display = 'none'; halo.style.display = 'none'; kb.style.display = 'none'; back.classList.add('on'); placeBack() };
     if (RM.matches) return done();
@@ -627,8 +661,8 @@
     clearTimeout(scrT); scrT = setTimeout(() => avoid(), 350);
     if (PLACE.scroll) PLACE.scroll(dy);
   }, { passive: true });
-  addEventListener('resize', () => { applyScale(); st.fly = null; st.tuck = false; { const [x, y] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); st.x = x; st.y = y } setTimeout(() => avoid(), 200) });
-  addEventListener('keydown', () => { st.lastInput = performance.now(); if (st.move === 'doze') play('jolt') }, true);
+  addEventListener('resize', () => { placeTip(); applyScale(); st.fly = null; st.tuck = false; { const [x, y] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot(); st.x = x; st.y = y } setTimeout(() => avoid(), 200) });
+  addEventListener('keydown', e => { st.lastInput = performance.now(); if (st.move === 'doze') play('jolt'); if (e.key === 'Escape' && tipOn()) hideTip() }, true);
 
   /* idle life: looks around, stretches, dozes when nobody is there */
   setInterval(() => {
@@ -789,11 +823,64 @@
   };
   const PLACE = {};
 
+  /* ---------------------------------------------------------------- TIPS: what a double tap tells you on each page
+     [English, French, what he points at]. Plain instructions in Orbit's own friendly voice. */
+  const TIPS = {
+    home: ['Press Enter to see every lesson. Each one comes with a timed plan, slides, a review game and the official guide.',
+      'Appuyez sur Entrer pour voir toutes les leçons. Chacune a un plan minuté, une présentation, un jeu de révision et le guide officiel.', '.sp-enter'],
+    list: ['Pick a level at the top, or search by EO number or topic. Turn on Mandatory only or Ready to teach only to shorten the list, then choose a lesson to open it.',
+      'Choisissez un niveau en haut, ou cherchez par OCOM ou par sujet. Activez Obligatoires seulement ou Prêtes à enseigner seulement pour raccourcir la liste, puis choisissez une leçon pour l’ouvrir.', '#q'],
+    lesson: ['Read Get ready, then tick off the Materials as you pack them. When it’s time to teach, open the presentation or the review game and follow the Run sheet.',
+      'Lisez Préparez-vous, puis cochez le Matériel au fur et à mesure. Au moment d’enseigner, ouvrez la présentation ou le jeu de révision et suivez le Déroulement.', '#do .b.main,#do a'],
+    slides: ['Press the right arrow or space, or tap the slide, to go on. Tap the left edge to go back, and press F for full screen.',
+      'Appuyez sur la flèche droite ou la barre d’espace, ou touchez la diapositive, pour avancer. Touchez le bord gauche pour reculer et appuyez sur F pour le plein écran.'],
+    presenter: ['Open the slides window, drag it to the projector and press F. Press Start when you begin, and the timer shows if you’re ahead or behind.',
+      'Ouvrez la fenêtre des diapositives, glissez-la vers le projecteur et appuyez sur F. Appuyez sur Démarrer quand vous commencez; la minuterie indique si vous êtes en avance ou en retard.'],
+    game: ['Choose one team or two, then read each question out loud. If a team gets stuck, pass it to the other team for a steal.',
+      'Choisissez une équipe ou deux, puis lisez chaque question à voix haute. Si une équipe bloque, passez la question à l’autre équipe pour un vol.'],
+    takehome: ['Flip each card, then press Got it or Again. Once you know them all, take the quiz and show your instructor your result next class.',
+      'Retournez chaque carte, puis appuyez sur Je la sais ou À revoir. Quand vous les savez toutes, faites le quiz et montrez votre résultat à votre instructeur au prochain cours.'],
+    reviews: ['Read what other instructors think, or leave your own review: pick your stars, write a comment and press Send review.',
+      'Lisez ce que les autres instructeurs en pensent, ou laissez votre avis : choisissez vos étoiles, écrivez un commentaire et appuyez sur Envoyer l’avis.', 'form.rv'],
+    '404': ['This page drifted off into space. Press All lessons and we’ll get you back on course.',
+      'Cette page est partie dans l’espace. Appuyez sur Toutes les leçons pour reprendre le bon cap.', 'a[data-orbit-go],main a'],
+    other: ['Press All lessons at the top to find the lesson you want.', 'Appuyez sur Toutes les leçons en haut pour trouver la leçon voulue.']
+  };
+  let tipHide = 0;
+  const tipOn = () => tipEl.classList.contains('on');
+  function showTip() {
+    if (st.hidden) return;
+    const t = TIPS[KIND] || TIPS.other;
+    tipEl.innerHTML = '';
+    const h = document.createElement('b'); h.textContent = T('On this page', 'Sur cette page');
+    const p = document.createElement('span'); p.textContent = FR ? t[1] : t[0];
+    tipEl.append(h, p, document.createElement('i'));
+    bub.classList.remove('on'); hideX();
+    tipEl.classList.add('on'); placeTip();
+    clearTimeout(tipHide); tipHide = setTimeout(hideTip, Math.max(7000, Math.min(15000, 2500 + p.textContent.split(/\s+/).length * 330)));
+    const at = t[2] && document.querySelector(t[2]);
+    const r = at && at.getBoundingClientRect();
+    if (r && r.width && r.bottom > 0 && r.top < VH() && !st.drag && !st.phys) pointAt(at);
+    else react('wave');
+  }
+  function hideTip() { clearTimeout(tipHide); tipEl.classList.remove('on') }
+  function placeTip() {
+    if (!tipOn()) return;
+    const b = box(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    let x = b.cx - w / 2, y = b.t - h - 12, up = true;
+    if (y < 8) { y = b.b + 12; up = false }
+    if (y + h > VH() - 8) y = Math.max(8, VH() - 8 - h);
+    x = Math.max(8, Math.min(VW() - w - 8, x));
+    tipEl.classList.toggle('up', up); tipEl.classList.toggle('dn', !up);
+    tipEl.style.setProperty('--tx', Math.round(Math.max(14, Math.min(w - 14, b.cx - x))) + 'px');
+    tipEl.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+
   /* ---------------------------------------------------------------- start */
   function start() {
     KIND = kind();
     s = scale(); sizeCanvas();
-    document.body.append(halo, cv, kb, xb, bub, back);
+    document.body.append(halo, cv, kb, xb, bub, tipEl, back);
     (PLACES[KIND] || PLACES.other).call(PLACE);
     const h = PLACE.home && PLACE.home();
     const [dx, dy] = h ? clamp(h[0], h[1]) : dockSpot();
@@ -805,7 +892,7 @@
   }
   window.Orbit = {
     pose, MOVES, CW, CH, AX, AY, COL,
-    play: (n, a) => { if (!st.hidden) play(n, a) }, say, hide, show, flyTo, pointAt, look, setBase,
+    play: (n, a) => { if (!st.hidden) play(n, a) }, say, hide, show, flyTo, pointAt, look, setBase, tip: showTip, hideTip, TIPS,
     get state() { return st }, get kind() { return KIND },
     /* demos: switch Orbit to another kind of page without reloading (the page's markup must already be there) */
     setPlace(k) {
