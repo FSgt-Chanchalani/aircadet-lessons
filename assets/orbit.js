@@ -583,7 +583,7 @@
   const PLACES = {
     home() {
       const enter = $('.sp-enter'), n = $('#n');
-      const first = !sessionStorage.getItem('acl-orbit-hi');
+      const first = !sessionStorage.getItem('acl-orbit-hi') || params.get('orbit') === 'hello';
       try { sessionStorage.setItem('acl-orbit-hi', '1') } catch (e) {}
       this.start = () => {
         if (!first || RM.matches) { play('wave'); return }
