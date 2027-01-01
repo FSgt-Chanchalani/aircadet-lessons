@@ -136,10 +136,10 @@
   };
 
   /* ---------------------------------------------------------------- setup */
-  if (window.top !== window) { window.Orbit = { pose, MOVES, CW, CH, AX, AY, COL }; return }
+  if (window.top !== window && !document.documentElement.hasAttribute('data-orbit-frame')) { window.Orbit = { pose, MOVES, CW, CH, AX, AY, COL }; return }
   const FR = !!window.ACL_FR || document.documentElement.lang === 'fr';
   const T = (en, fr) => FR ? fr : en;
-  const RM = { get matches() { return mq.matches || /[?&]orbit=still\b/.test(location.search) } }, mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const RM = { get matches() { return mq.matches || !!window.ORBIT_STILL || /[?&]orbit=still\b/.test(location.search) } }, mq = matchMedia('(prefers-reduced-motion: reduce)');
   const path = location.pathname;
   let KIND = 'other';
   const kind = () => document.documentElement.getAttribute('data-orbit') || (document.body && document.body.getAttribute('data-orbit')) ||
@@ -589,8 +589,8 @@
   const PLACES = {
     home() {
       const enter = $('.sp-enter'), n = $('#n');
-      const first = !sessionStorage.getItem('acl-orbit-hi') || params.get('orbit') === 'hello';
-      try { sessionStorage.setItem('acl-orbit-hi', '1') } catch (e) {}
+      let first = params.get('orbit') === 'hello' || !!window.ORBIT_HELLO;
+      try { first = first || !sessionStorage.getItem('acl-orbit-hi'); sessionStorage.setItem('acl-orbit-hi', '1') } catch (e) {}
       this.start = () => {
         if (!first || RM.matches) { play('wave'); return }
         st.y = VH() + 30;
@@ -711,7 +711,7 @@
       this.start = () => {
         say(T('Lost signal…', 'Signal perdu…'), 2500);
         setInterval(() => {            /* drifts around the empty part of the page, searching */
-          if (found || busy() || st.hidden || RM.matches) return;
+          if (found || busy() || st.hidden || RM.matches || KIND !== '404') return;
           const x = VW() * (.45 + Math.random() * .4) - AX * s, y = VH() * (.35 + Math.random() * .45) - AY * s;
           if (!blocked(x, y)) flyTo(x, y, { speed: 90, quiet: true, pose: 'search' });
         }, 5000);
@@ -740,7 +740,16 @@
   window.Orbit = {
     pose, MOVES, CW, CH, AX, AY, COL,
     play: (n, a) => { if (!st.hidden) play(n, a) }, say, hide, show, flyTo, pointAt, look, setBase,
-    get state() { return st }, get kind() { return KIND }
+    get state() { return st }, get kind() { return KIND },
+    /* demos: switch Orbit to another kind of page without reloading (the page's markup must already be there) */
+    setPlace(k) {
+      Object.keys(PLACE).forEach(x => delete PLACE[x]); KIND = k; st.tuck = false; st.holdUntil = 0; st.lookAt = null;
+      setBase('idle'); (PLACES[k] || PLACES.other).call(PLACE);
+      const [hx, hy] = PLACE.homeSpot ? PLACE.homeSpot() : dockSpot();
+      st.hx = hx; st.hy = hy;
+      if (k === 'home' && PLACE.start) { st.x = hx; st.y = hy; PLACE.start() }
+      else flyTo(hx, hy, { speed: 900, then: () => { if (PLACE.start) PLACE.start() } });
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
