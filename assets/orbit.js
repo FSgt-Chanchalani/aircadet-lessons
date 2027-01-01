@@ -182,9 +182,9 @@
 #orbit-t{position:fixed;left:0;top:0;z-index:2147482993;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:11px 14px 12px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);border:1px solid #000;color:#000;font:400 15px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(20,40,80,.12);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
 #orbit-t.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
 #orbit-t b{display:block;font-weight:700;font-size:13px;margin:0 0 3px}
-#orbit-t i{position:absolute;left:var(--tx,50%);width:9px;height:9px;margin-left:-5px;background:inherit;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg);-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.92)}
-#orbit-t.up i{bottom:-6px}
-#orbit-t.dn i{top:-6px;transform:rotate(225deg)}
+#orbit-t i{position:absolute;left:var(--tx,50%);width:9px;height:9px;margin-left:-5px;border:solid #000;border-width:0 1px 1px 0;transform:rotate(45deg);background:#fff}
+#orbit-t.up i{bottom:-5.5px}
+#orbit-t.dn i{top:-5.5px;transform:rotate(225deg)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#orbit-t{background:rgba(255,255,255,.97)}}
 @media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-t,#orbit-back,#orbit-halo,.orbit-ripple{display:none!important}}`;
   document.head.appendChild(css);
