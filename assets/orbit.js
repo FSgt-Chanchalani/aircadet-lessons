@@ -171,6 +171,7 @@
 @media print{#orbit,#orbit-k,#orbit-x,#orbit-b,#orbit-back{display:none!important}}`;
   document.head.appendChild(css);
 
+  const VW = () => document.documentElement.clientWidth || window['inner' + 'Width'], VH = () => document.documentElement.clientHeight || window['inner' + 'Height'];
   /* ---------------------------------------------------------------- drawing */
   const cache = new Map();
   function sprite(P) {
@@ -199,7 +200,7 @@
   /* size: 1 grid pixel = s screen pixels */
   let s = 4;
   function scale() {
-    const w = innerWidth, h = innerHeight, m = Math.min(w, h);
+    const w = VW(), h = VH(), m = Math.min(w, h);
     if (KIND === 'slides') return Math.max(2, Math.round(h / 240));
     if (KIND === 'demo') return 4;
     return m < 520 ? 2 : m < 900 ? 3 : 4;
@@ -230,7 +231,7 @@
   /* ---------------------------------------------------------------- home spots and keeping clear of content */
   const safeB = () => 8 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0);
   function dockSpot() {
-    const w = innerWidth, h = innerHeight, cw = CW * s, ch = CH * s;
+    const w = VW(), h = VH(), cw = CW * s, ch = CH * s;
     const leftSide = KIND === 'slides' || KIND === 'game';
     let x = leftSide ? 4 - 6 * s : w - cw + 6 * s - 10, y = h - ch + 6 * s - 14;
     if (KIND === 'presenter') y = h - ch + 6 * s - 10;
@@ -240,14 +241,14 @@
   function clamp(x, y, free) {
     if (free) return [x, y];
     const cw = CW * s, ch = CH * s;
-    return [Math.max(-6 * s, Math.min(innerWidth - cw + 6 * s, x)), Math.max(-4 * s, Math.min(innerHeight - ch + 5 * s, y))];
+    return [Math.max(-6 * s, Math.min(VW() - cw + 6 * s, x)), Math.max(-4 * s, Math.min(VH() - ch + 5 * s, y))];
   }
   const BLOCK = 'a,button,input,select,textarea,label,summary,[role=button],h1,h2,h3,h4,p,li,td,th,dt,dd,figcaption,img,video,iframe,blockquote,pre,.opt,.piece,.card,.qr,#qb,#fb';
   function blocked(x, y) {
     const S = [[AX, AY], [8, AY], [24, AY], [AX, 8], [AX, 19], [10, 16], [22, 16]];
     for (const [gx, gy] of S) {
       const px = x + gx * s, py = y + gy * s;
-      if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) continue;
+      if (px < 0 || py < 0 || px >= VW() || py >= VH()) continue;
       const els = document.elementsFromPoint(px, py);
       for (const el of els) {
         if (el === cv || el === document.body || el === document.documentElement) continue;
@@ -262,8 +263,8 @@
   /* find the nearest clear spot: up the same side, then the other side */
   function clearSpot(x, y) {
     if (!blocked(x, y)) return null;
-    const step = 8 * s, sides = [x, innerWidth - x - CW * s];
-    for (const sx of sides) for (let dy = 0; dy < innerHeight * .6; dy += step) {
+    const step = 8 * s, sides = [x, VW() - x - CW * s];
+    for (const sx of sides) for (let dy = 0; dy < VH() * .6; dy += step) {
       const c = clamp(sx, y - dy); if (!blocked(c[0], c[1])) return c;
     }
     return null;
@@ -280,8 +281,8 @@
     const spot = clearSpot(st.x, st.y);
     if (spot) { if (force || Math.hypot(spot[0] - st.x, spot[1] - st.y) > 4) flyTo(spot[0], spot[1], { speed: 700 }); return }
     /* nowhere clear (a phone full of text): tuck behind the nearest side edge and peek out */
-    const right = box().cx > innerWidth / 2;
-    const x = right ? innerWidth - (AX - 1) * s : -(AX + 1) * s;
+    const right = box().cx > VW() / 2;
+    const x = right ? VW() - (AX - 1) * s : -(AX + 1) * s;
     st.tuck = true; st.preTuck = st.base === 'peek' ? 'idle' : st.base;
     flyTo(x, st.y, { speed: 600, free: true, then: () => setBase('peek', { dir: right ? -1 : 1 }) });
   }
@@ -309,7 +310,7 @@
     const b = box(), bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = b.cx - bw / 2, y = b.t - bh - 10;
     if (y < 6) y = b.b + 8;
-    x = Math.max(6, Math.min(innerWidth - bw - 6, x));
+    x = Math.max(6, Math.min(VW() - bw - 6, x));
     bub.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
   }
 
@@ -331,7 +332,7 @@
       const k = dt / 1000;
       st.x += st.vx * k; st.y += st.vy * k;
       const fr = Math.pow(.18, k); st.vx *= fr; st.vy *= fr;
-      const minX = -6 * s, maxX = innerWidth - CW * s + 6 * s, minY = -4 * s, maxY = innerHeight - CH * s + 5 * s;
+      const minX = -6 * s, maxX = VW() - CW * s + 6 * s, minY = -4 * s, maxY = VH() - CH * s + 5 * s;
       let hit = false;
       if (st.x < minX) { st.x = minX; st.vx = Math.abs(st.vx) * .55; hit = true }
       if (st.x > maxX) { st.x = maxX; st.vx = -Math.abs(st.vx) * .55; hit = true }
@@ -431,15 +432,15 @@
   }
   /* after too many pokes he scoots to the other side of the screen and peeks back */
   function flee() {
-    const b = box(), left = b.cx > innerWidth / 2;
-    const x = left ? 8 - 6 * s : innerWidth - CW * s + 6 * s - 8;
-    const y = Math.max(40, Math.min(innerHeight - CH * s, st.y - innerHeight * .15));
+    const b = box(), left = b.cx > VW() / 2;
+    const x = left ? 8 - 6 * s : VW() - CW * s + 6 * s - 8;
+    const y = Math.max(40, Math.min(VH() - CH * s, st.y - VH() * .15));
     flyTo(x, y, { speed: 900, then: () => { setTimeout(() => { if (!busy()) { st.move = 'peek'; st.args = { dir: left ? 1 : -1 }; st.k = 0; setTimeout(() => { if (st.move === 'peek') { remember(); avoid(); backToBase() } }, 2600) } }, 350) } });
   }
   function remember() {
     if (KIND === 'slides') return;
     const b = box();
-    store.spot = store.spot || {}; store.spot[KIND] = [+(b.cx / innerWidth).toFixed(3), +(b.cy / innerHeight).toFixed(3)]; save();
+    store.spot = store.spot || {}; store.spot[KIND] = [+(b.cx / VW()).toFixed(3), +(b.cy / VH()).toFixed(3)]; save();
     st.userPlaced = true;
   }
 
@@ -515,7 +516,7 @@
   let xT = 0;
   function showX(ms) { if (st.hidden) return; xb.classList.add('on'); placeX(); clearTimeout(xT); if (ms) xT = setTimeout(hideX, ms) }
   function hideX() { xb.classList.remove('on') }
-  function placeX() { if (!xb.classList.contains('on')) return; const b = box(); xb.style.left = Math.round(Math.min(innerWidth - 26, b.r - 4)) + 'px'; xb.style.top = Math.round(Math.max(4, b.t - 14)) + 'px' }
+  function placeX() { if (!xb.classList.contains('on')) return; const b = box(); xb.style.left = Math.round(Math.min(VW() - 26, b.r - 4)) + 'px'; xb.style.top = Math.round(Math.max(4, b.t - 14)) + 'px' }
   xb.addEventListener('mouseleave', () => { xT = setTimeout(hideX, 600) });
   xb.addEventListener('click', e => { e.stopPropagation(); hide() });
 
@@ -530,7 +531,7 @@
   function show() {
     store.hidden = false; save();
     st.hidden = false; back.classList.remove('on'); cv.style.display = ''; kb.style.display = '';
-    const [hx, hy] = dockSpot(); st.x = hx; st.y = innerHeight + 20; lastKey = '';
+    const [hx, hy] = dockSpot(); st.x = hx; st.y = VH() + 20; lastKey = '';
     flyTo(hx, hy, { speed: 800, then: () => { play('wave'); setTimeout(() => avoid(), 900) } });
   }
   function placeBack() {
@@ -575,7 +576,7 @@
       try { sessionStorage.setItem('acl-orbit-hi', '1') } catch (e) {}
       this.start = () => {
         if (!first || RM.matches) { play('wave'); return }
-        st.y = innerHeight + 30;
+        st.y = VH() + 30;
         flyTo(st.hx, st.hy, { speed: 650, then: () => { say(T('Hi! I’m Orbit. I help with the lessons.', 'Salut! Je suis Orbit. J’aide avec les leçons.'), 3200); play('wave', null, () => pointAt(enter)) } });
       };
       if (n) { let t = 0; watchText(n, () => { look(n, 900); clearTimeout(t); t = setTimeout(() => react('nod'), 600) }) }
@@ -583,7 +584,7 @@
       this.home = () => {
         if (!enter) return null; const r = enter.getBoundingClientRect(), cw = CW * s, ch = CH * s;
         const x = r.right + 18 - 6 * s, y = r.top + r.height / 2 - AY * s;
-        return x + cw < innerWidth - 8 ? [x, y] : null;
+        return x + cw < VW() - 8 ? [x, y] : null;
       };
     },
     list() {
