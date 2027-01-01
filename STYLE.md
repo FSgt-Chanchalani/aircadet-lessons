@@ -176,7 +176,7 @@ Every deck ends on `data-id="end"` with the shared finale (`assets/finale.js`, l
 `<div class="fin" data-pal="#deep,#mid,#accent" data-fx="leaves" data-qs="sign"><ul class="fin-sum"><li>…</li><li>…</li><li>…</li></ul><p class="fin-close">…</p><p class="fin-note">(optional instructor note)</p></div>`.
 The lesson's own end scene keeps drawing behind it, so make that scene a strong final picture of the lesson's world. Pick `data-fx` (confetti, leaves, snow, rain, bubbles, balloons, lanterns, sparks, stars, planes, feathers, notes, qmarks) and `data-qs` (bubble, sign, cloud, screen, banner, note) to fit the theme. Three summary points, one closing line; no separate closing slide.
 
-The final slide also shows a QR code to the lesson's review game (drawn by `assets/finale.js` with `assets/qr.js`), so cadets can play on their phones. Keep the bottom right of the end scene clear for it. Every slides.html loads, in this order before `</body>`: `assets/present.js`, `assets/qr.js`, `assets/finale.js` (`tools/world/build.py` adds them).
+The final slide also shows a QR code to the lesson's take-home page (drawn by `assets/finale.js` with `assets/qr.js`), so cadets can do the flashcards and quiz at home on their phones. The review game is for the instructor's big screen and stays on the lesson page. Keep the bottom right of the end scene clear for it. Every slides.html loads, in this order before `</body>`: `assets/present.js`, `assets/qr.js`, `assets/finale.js` (`tools/world/build.py` adds them).
 
 ## Presenter view
 
@@ -208,3 +208,12 @@ The background is part of the world, not a plain colour behind it. A flat wall, 
 - **The words stay readable:** keep the busy layers a little softer (lower contrast) behind the words column, and the strongest detail around the picture.
 
 Check it: on the contact sheet no slide should be mostly one flat colour, and two screenshots a second apart should differ across much of the frame.
+
+## Take-home flashcards and quiz (`takehome.html`)
+
+Every lesson has a take-home page for cadets, in English and French (`takehome.html`, `takehome.fr.html`), reached from the QR code on the last slide and from the lesson page. It has 16 flashcards (tap to flip; "Again" puts a card back in the pile, "Got it" marks it learned) and an 8-question quiz picked at random from the lesson's questions each try, with the explanation after every answer. When every card is learned and the quiz is done, the page shows a "Done" record with the cadet's name, the lesson, the date and time, and the best quiz score, for the instructor to check next class.
+
+- **Built, not written:** `python3 tools/takehome/build.py <ID>` makes both files from the lesson's review game, so the facts are the game's facts (from the guide). Change the game, then rebuild; never edit the take-home files by hand.
+- **On the device only:** progress and results are kept in the browser's local storage on that device (`acl-th-<ID>`, and the name in `acl-th-name`). Nothing is sent anywhere and there is no account. Clearing the browser's data, or Safari not opening the site for a week, can erase it, so the page suggests a screenshot of the record.
+- **Offline:** once the page has opened with internet, `sw.js` (scope `lessons/`) and the browser cache keep it, in both languages, so it opens again with no connection. The "Download the file" button saves one self-contained HTML file for a computer.
+- **Look:** the site's look (white, black type, square and sharp) with the lesson's colours from the end slide's `data-pal`. Phone first.

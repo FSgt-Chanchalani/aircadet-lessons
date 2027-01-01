@@ -10,6 +10,7 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 - `assets/deck.js` and `assets/teamgame.js`: shared navigation and game rules (function only, no look).
 - `tools/contact_sheet.py`: screenshots of every slide in one picture, to review the design.
 - `tools/check.py`: the quality check.
+- `tools/takehome/build.py`: builds each lesson's take-home page (`takehome.html` and `takehome.fr.html`: flashcards and a short quiz that cadets scan from the last slide and do at home). Its look and rules are in `assets/takehome.js` and `assets/takehome.css`; `sw.js` keeps it working offline.
 - **Never add QSP documents or QSP text to this repository.**
 
 ## Steps
@@ -29,7 +30,8 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
    6. Run `python3 tools/check.py <ID>`. Fix every problem and run it again until it says PASS. Also run `python3 tools/contact_sheet.py <ID>` and `python3 tools/contact_sheet.py <ID> phone`. Look at those sheets and the screenshots in `/tmp/check/<ID>/` with the Read tool and fix overlaps, cut-off text and unreadable labels.
    7. In `lessons.json`, set that entry's `status` to `"ready"`, `review` to `true`, and `theme` to a one-line description of the world you used (e.g. "top-down river trip; canoe race game"), and set the top-level `updated` to today's date (YYYY-MM-DD). If the lesson is about summer training (CSTC/CTC courses or the glider and power pilot scholarships), also make sure the entry has `"dated": "summer"`: the lesson page then shows a notice that the content may be out of date.
    8. **Make the French version (required: every lesson is released in English and French together).** Follow "French version" below. Do not commit the lesson until its French files exist and `sheet.py` shows no errors.
-   9. Commit just that lesson: `git add <path> lessons.json tools/fr && git commit -m "Add <ID> <title> (English and French)"`, then push (see below). Pushing after each lesson means a later problem never loses earlier work.
+   9. **Build the take-home flashcards and quiz (required for every lesson).** Once `game.html` and `game.fr.html` are final, run `python3 tools/takehome/build.py <ID>` (it needs Node). It reads the game's question bank and writes `<path>/takehome.html` and `<path>/takehome.fr.html`: 16 flashcards and an 8-question quiz drawn from that bank, in the lesson's own colours. It must say PASS; if it lists a problem (too few questions, English and French counts that differ), fix the game and run it again. Never edit the take-home files by hand: change the game and rebuild. The last slide's QR code (`assets/finale.js`) points cadets here, so a lesson without it sends them to a missing page. If you change a ready lesson's game later, run the build again for that lesson.
+  10. Commit just that lesson: `git add <path> lessons.json tools/fr && git commit -m "Add <ID> <title> (English and French)"`, then push (see below). Pushing after each lesson means a later problem never loses earlier work.
 3. **If a lesson fails** and you cannot fix it after two honest tries, leave its status as `todo`, add `"note": "<what went wrong>"` to its entry, commit that, and move on to the next one.
 4. **Finish** with a short report: which lessons were published (EO and title), any that failed and why, and how many mandatory lessons remain.
 

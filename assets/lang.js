@@ -1,7 +1,7 @@
 /* English / French switch for the whole site.
    The choice is kept on this device (localStorage "acl-lang") and can be set with ?lang=fr or ?lang=en.
    Pages read window.ACL_FR and window.L(english, french).
-   Lesson pages: slides.html <-> slides.fr.html and game.html <-> game.fr.html when <html data-fr="1"> says a French version exists. */
+   Lesson pages: slides.html <-> slides.fr.html, game.html <-> game.fr.html and takehome.html <-> takehome.fr.html when <html data-fr="1"> says a French version exists. */
 (function () {
   var K = 'acl-lang', q = new URLSearchParams(location.search).get('lang'), v = 'en';
   try { if (q === 'fr' || q === 'en') localStorage.setItem(K, q); v = localStorage.getItem(K) || 'en'; } catch (e) { v = q || 'en'; }
@@ -9,7 +9,7 @@
   window.ACL_FR = FR;
   window.L = function (en, fr) { return FR && fr != null && fr !== '' ? fr : en; };
   var root = document.documentElement, path = location.pathname;
-  var m = path.match(/\/(slides|game)(\.fr)?\.html$/);
+  var m = path.match(/\/(slides|game|takehome)(\.fr)?\.html$/);
   var onFr = !!(m && m[2]), hasFr = root.getAttribute('data-fr') === '1';
   /* lesson pages: go to the version in the chosen language */
   if (m) {
@@ -61,7 +61,7 @@
       var u = new URL(location.href); u.searchParams.delete('lang');
       if (lesson) {
         if (to === 'fr' && !hasFr) { toast('Cette leçon n’est pas encore traduite en français. Les autres pages du site sont en français.'); FR = true; setPressed(); return; }
-        u.pathname = u.pathname.replace(/(slides|game)(\.fr)?\.html$/, '$1' + (to === 'fr' ? '.fr' : '') + '.html');
+        u.pathname = u.pathname.replace(/(slides|game|takehome)(\.fr)?\.html$/, '$1' + (to === 'fr' ? '.fr' : '') + '.html');
       }
       location.href = u.toString();
     });
