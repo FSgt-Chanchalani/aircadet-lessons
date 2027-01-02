@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../../../assets/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCOM M337.01 Mesurer une distance le long d'un itinéraire</title>
+<meta name="claude:search" content="Présentation animée pour la leçon des cadets de l’Air OCOM M337.01, mesurer une distance le long d’un itinéraire. Un vol de navigation d’entraînement le long d’une vallée : le sol vu de l’aéronef et la même vallée sur une VNC, le canevas, la latitude et la longitude sur un globe, les milles marins et terrestres, l’échelle, la VNC, le pilotage, la navigation à l’estime, par inertie et par satellite, la règle de l’OACI, l’échelle de la carte avec une bande de papier et le compte des minutes de latitude.">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+/* VOICE: a calm flight instructor with senior cadets at the planning table before a cross-country flight.
+   IDEA: a cross-country training flight down a river valley: one stop per idea, where the land seen from the aircraft (fields, river, bridge, town, lake, grain elevators, two airports) is also drawn as its VNC, so cadets see that the chart is the land to scale; the globe for the terms, the four ways to navigate over the same valley, then the ICAO ruler, the map scale and minutes of latitude measured on that chart.
+   PICTURE: inked panels: a patchwork valley from above with a light aircraft and its shadow, a cream VNC with graticule ticks and a red route, a night globe with its graticule, a kneeboard on the pilot's leg, a gyro and a GPS in the panel, satellites over the Earth, a clear ICAO ruler with four scales, a paper strip and pencil, the flying club's planning table.
+   COLOUR and TYPE: sky blue, field greens and wheat, river blue, chart cream with magenta airports and a red route, night navy for the globe. Barlow Condensed for labels, Barlow for text.
+   LAYOUT: words left, the journey right; on a phone it is on top. Full text for every slide is in the presenter notes. */
+:root{--bg:#e3f2fb;--ink:#14161c;--inkdk:#ffffff;--acc:#d42a20;--accdk:#ffb3a8;--lab:#1f6fb5;--labdk:#a9cdf5}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 18px/1.45 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;transition:color .8s}
+body.dk{color:var(--inkdk)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.slide{position:fixed;inset:0;pointer-events:none;visibility:hidden}.slide.on{visibility:visible}
+.col{position:absolute;left:4.5vw;top:8vh;bottom:11vh;width:min(38vw,640px);display:flex;flex-direction:column}
+.col>*{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}.slide.on .col>*{opacity:1;transform:none;transition:opacity .6s .5s,transform .6s .5s}
+.slide.on .col>*:nth-child(2){transition-delay:.6s}.slide.on .col>*:nth-child(3){transition-delay:.72s}.slide.on .col>*:nth-child(4){transition-delay:.84s}
+.k{margin:0 0 .8em;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+body.dk .k{color:var(--labdk)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(38px,min(4.3vw,7.6vh),70px)}
+.col p{margin:.25em 0;font-size:clamp(21px,min(2.5vw,4.4vh),40px);text-wrap:pretty}
+.col p.s{font-size:clamp(16px,min(1.6vw,2.8vh),24px);opacity:.75}
+b{font-weight:700}
+.ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:clamp(7px,1.5vh,18px);font-size:clamp(20px,min(2.25vw,4vh),35px)}
+.ls li{position:relative;padding-left:1.4em;transition:opacity .35s}
+.ls li::before{content:"";position:absolute;left:0;top:.42em;width:.8em;height:.36em;background:currentColor;opacity:.3}
+.ls li.in::before{background:var(--acc);opacity:1}body.dk .ls li.in::before{background:var(--accdk)}
+.ls[data-steps] li{opacity:.3}.ls[data-steps] li.in{opacity:1}
+.ls li strong{display:block;font:700 1.1em/1.15 "Barlow Condensed",sans-serif}
+.qc{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qc li{border-top:1.5px solid currentColor;padding-top:8px;counter-increment:q}
+.qc .q{display:block;font:700 clamp(23px,min(2.5vw,4.4vh),40px)/1.1 "Barlow Condensed",sans-serif}
+.qc .q::before{content:counter(q) "  ";color:var(--acc)}body.dk .qc .q::before{color:var(--accdk)}
+.qc .ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s,opacity .45s;font-size:clamp(18px,min(2vw,3.5vh),30px)}
+.qc .ans>span{overflow:hidden}.qc .ans.in{grid-template-rows:1fr;opacity:1}
+.col p>b:not([class]),.col li>b:not([class]),.qc .ans b{color:var(--acc);font-size:1.08em}
+body.dk .col p>b:not([class]),body.dk .col li>b:not([class]),body.dk .qc .ans b{color:var(--accdk)}
+#nav{position:fixed;left:4.5vw;right:4.5vw;bottom:3.4vh;display:flex;gap:5px;z-index:5}
+#nav button{appearance:none;flex:0 0 16px;height:6px;border:0;padding:0;background:currentColor;opacity:.25;cursor:pointer}
+#nav button.done{opacity:.55}#nav button.cur{opacity:1;background:var(--acc)}body.dk #nav button.cur{background:var(--accdk)}
+#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/*LT*/h1.lt,h2.lt{font-size:clamp(38px,min(4.8vw,8.2vh),84px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.04!important;max-width:100%;text-wrap:balance}
+@media (max-aspect-ratio:105/100){
+ .col{left:5vw;right:5vw;width:auto;top:auto;bottom:7vh;height:auto;max-height:42vh;overflow:hidden}
+ .ls{font-size:clamp(16px,4.4vw,21px);gap:6px}.col p{font-size:clamp(17px,4.8vw,23px)}h2{font-size:clamp(28px,7.6vw,40px)}#nav{bottom:2.6vh;gap:3px}#nav button{flex-basis:10px}
+}
+@media (prefers-reduced-motion:reduce){.col>*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section class="slide" data-id="title"><div class="col"><p class="k">OCOM M337.01 · 30 min</p><h1>Mesurer une distance le long d'un itinéraire</h1><p class="big">Une compétence pour <b>tous les types</b> de navigation.</p><p class="s" style="margin-top:auto">Powered by FSgt Chanchalani</p></div><aside class="say" hidden><p>Mesurer une distance le long d’un itinéraire.</p><p>À la fin de cette leçon, vous aurez mesuré une distance le long d’un itinéraire.</p></aside></section>
+
+<section class="slide" data-id="why"><div class="col"><p class="k">Pourquoi c’est important</p><h2>Chaque trajet a une distance</h2><p class="big">Utile dans <b>tous les types</b> de navigation</p><p class="big">Fait partie de la <b>planification du vol</b></p></div><aside class="say" hidden><p>Mesurer une distance le long d’un itinéraire est une compétence importante dans tous les types de navigation.</p><p>Les cadets peuvent voyager, et savoir trouver la distance entre deux points est important.</p><p>Un cadet qui poursuit une formation de pilote utilisera cette compétence pour planifier ses vols.</p></aside></section>
+
+<section class="slide" data-id="grat" data-steps="2"><div class="col"><p class="k">Partie 1 · 5 min · Termes de navigation aérienne</p><h2>Canevas</h2><ul class="ls">
+<li class="big" data-s="1">Un motif de <b>cercles qui se croisent</b></li>
+<li class="big" data-s="2">Comme les <b>lignes noires</b> d’un ballon de basket</li></ul></div><aside class="say" hidden><p>Montrez la diapositive des termes (l’annexe A du guide n’est pas dans le fichier du guide; ces diapositives montrent les mêmes termes).</p><p>Canevas : un motif géométrique tridimensionnel de cercles qui se croisent.</p><p>Imaginez les lignes noires d’un ballon de basket, ou un globe avec seulement les lignes noires.</p></aside></section>
+
+<section class="slide" data-id="lat" data-steps="3"><div class="col"><p class="k">Partie 1 · Termes de navigation aérienne</p><h2>Latitude</h2><ul class="ls">
+<li class="big" data-s="1">Des cercles <b>parallèles</b> à l’équateur</li>
+<li class="big" data-s="2"><b>90°</b> nord et <b>90°</b> sud</li>
+<li class="big" data-s="3">Degrés <b>°</b>, minutes <b>′</b>, secondes <b>″</b></li></ul></div><aside class="say" hidden><p>Les parallèles de latitude sont des cercles imaginaires à la surface de la Terre, parallèles à l’équateur.</p><p>La latitude mesure 90 degrés au nord et 90 degrés au sud de l’équateur. Les parallèles de latitude forment la moitié du canevas terrestre.</p><p>La latitude se mesure en degrés, minutes et secondes.</p></aside></section>
+
+<section class="slide" data-id="lon" data-steps="3"><div class="col"><p class="k">Partie 1 · Termes de navigation aérienne</p><h2>Longitude</h2><ul class="ls">
+<li class="big" data-s="1">Les méridiens relient les <b>pôles</b></li>
+<li class="big" data-s="2"><b>0°</b> à Greenwich, en Angleterre</li>
+<li class="big" data-s="3"><b>180°</b> est et <b>180°</b> ouest</li></ul></div><aside class="say" hidden><p>Les méridiens de longitude sont des cercles imaginaires à la surface de la Terre qui se croisent aux pôles vrais, ou géographiques, et relient les pôles entre eux.</p><p>Le méridien d’origine, 0 degré, passe par Greenwich, en Angleterre.</p><p>La longitude mesure 180 degrés à l’ouest et 180 degrés à l’est du méridien d’origine. Les méridiens forment l’autre moitié du canevas. La longitude se mesure aussi en degrés, minutes et secondes.</p></aside></section>
+
+<section class="slide" data-id="miles" data-steps="2"><div class="col"><p class="k">Partie 1 · Termes de navigation aérienne</p><h2>Milles marins et terrestres</h2><ul class="ls">
+<li class="big" data-s="1">Mille marin : <b>6 080 pi</b>, une minute de latitude</li>
+<li class="big" data-s="2">Mille terrestre : <b>5 280 pi</b></li></ul></div><aside class="say" hidden><p>Un mille marin (NM) mesure 6 080 pi. C’est la longueur moyenne d’une minute de latitude.</p><p>Un mille terrestre mesure 5 280 pi.</p></aside></section>
+
+<section class="slide" data-id="scale" data-steps="2"><div class="col"><p class="k">Partie 1 · Termes de navigation aérienne</p><h2>Échelle</h2><ul class="ls">
+<li class="big" data-s="1">Distance sur la carte <b>par rapport à</b> la distance sur la Terre</li>
+<li class="big" data-s="2">1 : 250 veut dire <b>1 po</b> = <b>250 po</b></li></ul></div><aside class="say" hidden><p>L’échelle d’une carte est le rapport entre une unité de distance sur la carte et la distance sur la Terre que cette unité représente.</p><p>Par exemple, une échelle de 1 : 250 veut dire qu’un pouce sur la carte égale 250 pouces au sol.</p></aside></section>
+
+<section class="slide" data-id="vnc" data-steps="3"><div class="col"><p class="k">Partie 1 · Termes de navigation aérienne</p><h2>La VNC</h2><ul class="ls">
+<li class="big" data-s="1">Une carte pour la navigation <b>à vue</b></li>
+<li class="big" data-s="2">Sous <b>18 000 pi</b>, moins de <b>300 nœuds</b></li>
+<li class="big" data-s="3">Échelle <b>1 : 500 000</b>, 1 po pour 8 milles</li></ul></div><aside class="say" hidden><p>Une carte de navigation VFR (VNC) est une carte des règles de vol à vue, utilisée surtout pour la navigation à vue.</p><p>Elle sert à basse altitude, sous 18 000 pi, et à vitesse réduite, moins de 300 nœuds.</p><p>Une VNC a une échelle de 1 : 500 000, soit un pouce pour huit milles.</p></aside></section>
+
+<section class="slide" data-id="chk1" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Qu’est-ce qu’un canevas?</span><div class="ans" data-s="1"><span>Un motif de <b>cercles qui se croisent</b></span></div></li>
+<li><span class="q">Combien de NM dans une minute de latitude?</span><div class="ans" data-s="2"><span><b>Un</b></span></div></li>
+<li><span class="q">Combien de pieds dans un mille terrestre?</span><div class="ans" data-s="3"><span><b>5 280</b> pi</span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce qu’un canevas? Un motif géométrique tridimensionnel de cercles qui se croisent.</p><p>Q2. Combien de milles marins y a-t-il dans une minute de latitude? Un.</p><p>Q3. Combien de pieds y a-t-il dans un mille terrestre? 5 280 pi.</p></aside></section>
+
+<section class="slide" data-id="pilot" data-steps="2"><div class="col"><p class="k">Partie 2 · 5 min · Types de navigation</p><h2>Pilotage</h2><ul class="ls">
+<li class="big" data-s="1">À l’aide de <b>points de repère</b> seulement</li>
+<li class="big" data-s="2">Comme la <b>course d’orientation</b></li></ul></div><aside class="say" hidden><p>Les pilotes utilisent plusieurs méthodes pour se rendre d’un endroit à l’autre. Quatre méthodes courantes sont le pilotage, la navigation à l’estime, la navigation par inertie et la navigation par satellite.</p><p>Le pilotage est la navigation à l’aide de points de repère seulement.</p><p>C’est semblable à la course d’orientation.</p></aside></section>
+
+<section class="slide" data-id="dr" data-steps="3"><div class="col"><p class="k">Partie 2 · Types de navigation</p><h2>Navigation à l’estime</h2><ul class="ls">
+<li class="big" data-s="1"><b>Vent</b> et <b>vitesse vraie</b>, calculés d’avance</li>
+<li class="big" data-s="2"><b>Cap</b>, <b>vitesse sol</b> et <b>ETA</b> prévus</li>
+<li class="big" data-s="3">La plus utilisée par les <b>pilotes privés</b></li></ul></div><aside class="say" hidden><p>La navigation à l’estime utilise des vecteurs de vent et de vitesse vraie déterminés d’avance,</p><p>un cap et une vitesse sol calculés d’avance et une heure d’arrivée prévue (ETA).</p><p>C’est la méthode la plus utilisée par les pilotes privés.</p></aside></section>
+
+<section class="slide" data-id="ins" data-steps="2"><div class="col"><p class="k">Partie 2 · Types de navigation</p><h2>Navigation par inertie</h2><ul class="ls">
+<li class="big" data-s="1"><b>Gyroscopes</b> et <b>ordinateurs</b></li>
+<li class="big" data-s="2">Affiche la position <b>en tout temps</b></li></ul></div><aside class="say" hidden><p>La navigation par inertie utilise de l’équipement gyroscopique et des ordinateurs électroniques</p><p>pour afficher la position en continu. L’équipement est intégré à l’aéronef.</p></aside></section>
+
+<section class="slide" data-id="sat" data-steps="2"><div class="col"><p class="k">Partie 2 · Types de navigation</p><h2>Navigation par satellite</h2><ul class="ls">
+<li class="big" data-s="1">Des signaux vers et depuis des <b>satellites en orbite</b></li>
+<li class="big" data-s="2"><b>GPS</b> : le plus utilisé</li></ul></div><aside class="say" hidden><p>La navigation par satellite utilise des systèmes de position et de guidage qui envoient des données à des satellites en orbite et en reçoivent.</p><p>Le système de positionnement global (GPS) est le système par satellite le plus utilisé. Beaucoup de nouveaux aéronefs ont des appareils complexes intégrés au tableau de bord.</p></aside></section>
+
+<section class="slide" data-id="chk2" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Qu’est-ce que le pilotage?</span><div class="ans" data-s="1"><span>Navigation à l’aide de <b>points de repère</b> seulement</span></div></li>
+<li><span class="q">Quelle méthode la plupart des pilotes privés utilisent-ils?</span><div class="ans" data-s="2"><span><b>La navigation à l’estime</b></span></div></li>
+<li><span class="q">Le système par satellite le plus utilisé?</span><div class="ans" data-s="3"><span><b>Le GPS</b></span></div></li></ol></div><aside class="say" hidden><p>Q1. Qu’est-ce que le pilotage? La navigation à l’aide de points de repère seulement.</p><p>Q2. Quelle est la méthode de navigation la plus utilisée par les pilotes privés? La navigation à l’estime.</p><p>Q3. Quel est le système de navigation par satellite le plus utilisé? Le GPS.</p></aside></section>
+
+<section class="slide" data-id="ruler" data-steps="3"><div class="col"><p class="k">Partie 3 · 13 min · Mesurer la distance</p><h2>La règle de l’OACI</h2><ul class="ls">
+<li class="big" data-s="1">Une règle droite avec <b>quatre échelles</b></li>
+<li class="big" data-s="2">Sur une VNC : l’échelle <b>1 : 500 000</b></li>
+<li class="big" data-s="3">Distances en aviation : <b>milles marins</b></li></ul></div><aside class="say" hidden><p>Donnez une VNC et une règle de l’OACI à chaque paire de cadets.</p><p>La règle de l’Organisation de l’aviation civile internationale (OACI) est une simple règle droite avec quatre échelles de mesure gravées. L’échelle à utiliser dépend du type de carte et de l’unité voulue.</p><p>Pour une VNC, l’échelle est 1 : 500 000. Toutes les distances en aviation sont données en milles marins : c’est donc l’unité que nous utilisons.</p></aside></section>
+
+<section class="slide" data-id="measure" data-steps="3"><div class="col"><p class="k">Partie 3 · Mesurer la distance</p><h2>Mesurer avec la règle</h2><ul class="ls">
+<li class="big" data-s="1">Point de départ à <b>zéro</b></li>
+<li class="big" data-s="2">Destination sur le <b>même bord</b></li>
+<li class="big" data-s="3">Lire l’<b>échelle NM</b></li></ul></div><aside class="say" hidden><p>Faites une démonstration avec deux points choisis d’avance. Placez la règle sur la carte avec le point de départ à zéro. Assurez-vous d’utiliser le côté 1 : 500 000 et l’échelle NM.</p><p>Ajustez la règle pour que la destination soit sur le même bord que le point de départ, et mesurez.</p><p>La valeur lue sur l’échelle NM est la distance entre les deux points.</p></aside></section>
+
+<section class="slide" data-id="strip" data-steps="3"><div class="col"><p class="k">Partie 3 · Mesurer la distance</p><h2>Utiliser l’échelle de la carte</h2><ul class="ls">
+<li class="big" data-s="1">Placer du <b>papier</b> entre les points</li>
+<li class="big" data-s="2"><b>Marquer</b> les deux points au crayon</li>
+<li class="big" data-s="3">Lire sur la <b>ligne NM</b></li></ul></div><aside class="say" hidden><p>On peut aussi mesurer avec l’échelle de la carte. Au verso de la légende de la carte se trouve une échelle graduée pour cette carte. Elle donne les NM, les milles terrestres et les km.</p><p>Placez une feuille de papier sur la carte entre les deux points. Marquez au crayon l’endroit des deux points sur la feuille.</p><p>Alignez la feuille sur l’échelle graduée, sur la ligne NM, et lisez la distance.</p></aside></section>
+
+<section class="slide" data-id="long" data-steps="2"><div class="col"><p class="k">Partie 3 · Mesurer la distance</p><h2>Plus long que l’échelle</h2><ul class="ls">
+<li class="big" data-s="1">Marquer la <b>fin</b> de l’échelle</li>
+<li class="big" data-s="2">Ramener à <b>zéro</b>, remesurer, <b>additionner</b></li></ul></div><aside class="say" hidden><p>Si la distance sur la carte est plus longue que l’échelle graduée, marquez la fin de l’échelle graduée sur la feuille.</p><p>Déplacez la feuille pour que la nouvelle marque soit à zéro et mesurez encore. Selon la longueur de l’itinéraire, un peu de calcul peut être nécessaire, car il faudra peut-être déplacer la feuille plus d’une fois.</p></aside></section>
+
+<section class="slide" data-id="ns" data-steps="2"><div class="col"><p class="k">Partie 3 · Mesurer la distance</p><h2>Directement au nord ou au sud</h2><ul class="ls">
+<li class="big" data-s="1">Compter les <b>minutes de latitude</b></li>
+<li class="big" data-s="2">Chaque minute vaut <b>1 NM</b></li></ul></div><aside class="say" hidden><p>Rappelez-vous que la distance entre deux minutes de latitude est d’un NM.</p><p>Donc, si deux points sont directement au nord ou au sud l’un de l’autre, comptez les minutes de latitude entre eux. Ce nombre est la distance en NM.</p></aside></section>
+
+<section class="slide" data-id="act" data-steps="3"><div class="col"><p class="k">Partie 3 · Activité en paires</p><h2>Mesurer un itinéraire</h2><ul class="ls">
+<li class="big" data-s="1">Mesurer avec la <b>règle de l’OACI</b></li>
+<li class="big" data-s="2">S’exercer sur <b>deux autres</b> itinéraires</li>
+<li class="big" data-s="3">Vérifier avec l’<b>échelle de la carte</b></li></ul></div><aside class="say" hidden><p>Les cadets travaillent en paires avec une VNC et une règle de l’OACI par paire. Donnez-leur une deuxième série de points choisis d’avance et demandez-leur de mesurer la distance avec la règle de l’OACI.</p><p>Donnez-leur deux autres séries de points pour s’exercer.</p><p>Si le temps le permet, montrez l’échelle de la carte, puis demandez aux cadets de mesurer les mêmes séries de points avec l’échelle de la carte pour confirmer les résultats de la règle.</p></aside></section>
+
+<section class="slide" data-id="chk3" data-steps="3"><div class="col"><p class="k">Vérification rapide</p><ol class="qc">
+<li><span class="q">Sur une VNC, quelle échelle de la règle?</span><div class="ans" data-s="1"><span><b>1 : 500 000</b>, NM</span></div></li>
+<li><span class="q">Où va le point de départ?</span><div class="ans" data-s="2"><span>À <b>zéro</b></span></div></li>
+<li><span class="q">Plein nord, 20 minutes de latitude : quelle distance?</span><div class="ans" data-s="3"><span><b>20 NM</b></span></div></li></ol></div><aside class="say" hidden><p>La participation des cadets à l’activité de mesure confirme ce PE. Ces trois questions font un bref rappel.</p><p>Q1. Quelle échelle de la règle de l’OACI utilisez-vous sur une VNC? Le côté 1 : 500 000 et l’échelle NM.</p><p>Q2. Où placez-vous le point de départ? À zéro.</p><p>Q3. Deux points sont directement au nord et au sud l’un de l’autre, à 20 minutes de latitude. Quelle distance les sépare? 20 NM.</p></aside></section>
+
+<section class="slide" data-id="end"><div class="fin" data-pal="#1d3f7a,#2f8a7a,#ffcf24" data-fx="planes" data-qs="sign"><ul class="fin-sum"><li>Connaître les termes : canevas, latitude, longitude, <b>NM</b>, échelle, VNC.</li><li>Pilotage, navigation à l’estime, par inertie et par <b>satellite</b>.</li><li>Mesurer avec la <b>règle de l’OACI</b> ou l’échelle de la carte.</li></ul><p class="fin-close">Connaître l’échelle rend la planification des trajets efficace.</p><p class="fin-note">Pratique supplémentaire : OCOM C337.02, S’exercer aux habiletés de navigation aérienne.</p></div></section>
+
+
+<nav id="nav" aria-label="Slides"></nav>
+<script src="../../../assets/adapt.js"></script>
+<script src="../../../assets/deck.js"></script>
+<script src="../../../assets/world.js"></script>
+<script>
+{
+/* ================= EO M337.01: a cross-country training flight down a river valley, one stop per idea about measuring distance ================= */
+const {mix,clamp,lg}=W;const sm=v=>{v=clamp(v);return v*v*(3-2*v)};let g=null,T=0;const TAU=Math.PI*2,PI=Math.PI,{sin,cos,max,min,abs,floor,atan2,hypot}=Math;
+const pr=(d=1.2,o=0)=>clamp((W.E-o)/d),stp=(i,sp=2)=>W.ST>i?clamp((W.ST===i+1?W.SE:9)*sp):0;
+/* ---- the comic ink kit from the lesson decks (EO M309.03) ---- */
+const K='#14161c',RED='#d42a20',YEL='#ffcf24',BLU='#1f6fb5',WH='#ffffff',GRN='#3a9a4a',UNI='#3a68a8',UNI2='#2f5a94',OFF='#2c3340',CSK=['#f0c09a','#b97a50','#e3a57c','#7d4e30','#f3cfae'],CHR=['#3a2418','#15110f','#7a4a1e','#1c1512','#b5793a'];
+const ink=(c,lw)=>{if(c){g.fillStyle=c;g.fill()}if(lw){g.strokeStyle=K;g.lineWidth=lw;g.lineJoin='round';g.stroke()}};
+const P=(c,p,lw=.8)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();ink(c,lw)};
+const BX=(c,x,y,a,b,lw=.8)=>P(c,[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],lw);
+const RR=(c,x,y,a,b,r,lw=.8)=>{g.beginPath();g.roundRect(x,y,a,b,r);ink(c,lw)};
+const O=(c,x,y,r,lw=.8,ry)=>{g.beginPath();g.ellipse(x,y,max(0,r),max(0,ry===undefined?r:ry),0,0,TAU);ink(c,lw)};
+const L=(c,lw,...p)=>{g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const limb=(c,w,...p)=>{L(K,w+1.3,...p);L(c,w,...p)};
+const al=(a,f)=>{const o=g.globalAlpha;g.globalAlpha=o*clamp(a);f();g.globalAlpha=o};
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-floor(x)};
+const head=(x,y,r,o={})=>{const sk=o.skin||CSK[0],hr=o.hair||CHR[0],lw=max(.5,r*.13),lk=o.look||[0,0];g.save();g.translate(x,y);
+ if(o.long)P(hr,[[-r*1.08,-r*.2],[-r*1.2,r*1.25],[-r*.5,r*1.1],[r*.5,r*1.1],[r*1.2,r*1.25],[r*1.08,-r*.2]],lw);
+ O(sk,-r*.98,r*.08,r*.24,lw);O(sk,r*.98,r*.08,r*.24,lw);O(sk,0,0,r,lw);
+ g.beginPath();g.moveTo(-r*1.02,-r*.05);g.bezierCurveTo(-r*1.1,-r*1.15,r*1.1,-r*1.15,r*1.02,-r*.05);g.bezierCurveTo(r*.7,-r*.62,-r*.2,-r*.7,-r*1.02,-r*.05);ink(hr,lw);
+ const blink=(T*.7+(o.ph||0)*.37)%4<.08,ex=lk[0]*r*.12,ey=lk[1]*r*.1;
+ for(const s of[-1,1]){if(blink)L(K,lw,s*r*.38-r*.13,r*.02,s*r*.38+r*.13,r*.02);else{O(WH,s*r*.38,r*.02,r*.19,lw*.7,r*.22);O(K,s*r*.38+ex,r*.04+ey,r*.1,0)}
+  const by=o.brow==='up'?-r*.36:-r*.28;L(K,lw,s*r*.22,by,s*r*.55,by-(o.brow==='up'?r*.05:0))}
+ O('rgba(230,110,110,.35)',-r*.62,r*.36,r*.14,0);O('rgba(230,110,110,.35)',r*.62,r*.36,r*.14,0);
+ const m=o.mouth||'smile',my=r*.48;if(m==='smile'){g.beginPath();g.arc(0,my-r*.1,r*.26,.2,PI-.2);g.strokeStyle=K;g.lineWidth=lw;g.stroke()}
+ if(m==='grin'){g.beginPath();g.arc(0,my-r*.12,r*.32,0,PI);g.closePath();ink('#7a1c1c',lw)}if(m==='flat')L(K,lw,-r*.2,my,r*.2,my);
+ if(m==='o')O('#7a1c1c',0,my,r*.13,lw);if(m==='talk'){const q=abs(sin(T*9+(o.ph||0)));O('#7a1c1c',0,my,r*(.3-.06*q),lw*.8,r*(.06+.2*q))}g.restore()};
+/* a cadet: feet at (x,y), 40 units tall at s=1. L and R are hand positions; pl4 adds sergeant chevrons; c=OFF is an officer */
+const cad=(x,y,s,o={})=>{const c=o.c||UNI,ph=o.walk,sk=o.skin||CSK[0];g.save();g.translate(x,y);g.scale(s,s);const st=ph===undefined?0:sin(ph)*4;
+ const bob=ph===undefined?sin(T*2+x)*.25:-abs(cos(ph))*.8,leg=c===OFF?'#232833':'#26406e';
+ O('rgba(0,0,0,.18)',0,.2,8,0,1.4);limb(leg,3.6,-2.2,-14,-2.2-st*.5,-7,-2.4-st,-1.4);limb(leg,3.6,2.2,-14,2.2+st*.5,-7,2.4+st,-1.4);O(K,-2.9-st,-.8,2.6,0,1.4);O(K,2.9+st,-.8,2.6,0,1.4);g.translate(0,bob);
+ const arm=(sx,h)=>{const ax=sx*5.2,ay=-25.6,d=hypot(h[0]-ax,h[1]-ay),a=atan2(h[1]-ay,h[0]-ax),l=7.4,k=min(1,d/(2*l)),b=Math.acos(k)*(h[1]>-18?-sx:sx),ex=ax+cos(a+b)*l,ey=ay+sin(a+b)*l,hx=d>2*l?ax+cos(a)*2*l:h[0],hy=d>2*l?ay+sin(a)*2*l:h[1];limb(c,3.2,ax,ay,ex,ey,hx,hy);
+  if(o.pl4&&sx<0){g.save();g.translate((ax+ex)/2,(ay+ey)/2);g.rotate(atan2(ey-ay,ex-ax));for(let i=0;i<3;i++)L(YEL,.55,-1.2+i*.9,-1.3,-.4+i*.9,0,-1.2+i*.9,1.3);g.restore()}O(sk,hx,hy,1.9,.6)};
+ const Lh=o.L||[-6.4,-11.6],Rh=o.R||[6.4,-11.6];
+ P(c,[[-6,-27.4],[6,-27.4],[5.6,-13],[-5.6,-13]],.9);P('#cfe2f5',[[-2.6,-27.6],[2.6,-27.6],[0,-22]],.5);P(K,[[-.7,-27],[.7,-27],[.9,-23.4],[0,-22.2],[-.9,-23.4]],0);L(K,.5,0,-22,0,-13.2);for(let i=0;i<3;i++)O(c===OFF?'#d9c27a':YEL,-1.1,-20.6+i*2.5,.55,.25);BX(c===OFF?'#1b1f27':'#26406e',-5.8,-16.2,11.6,1.8,.5);O(YEL,0,-15.3,1,.35);
+ arm(-1,Lh);arm(1,Rh);if(o.hold)o.hold();
+ head(0,-33.4,5.6,{...o,skin:sk});g.restore()};
+
+function pill(s,x,y,c=K,fg='#fff',z=2.2){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.4;RR(c,x-w/2,y-z*.95,w,z*1.6,z*.8,.35);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-z*.12)}
+function card(s,x,y,w,c=WH,fg=K,z=1.9){RR(c,x-w/2,y-z*1.2,w,z*2.4,.6,.45);g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function tick(x,y,s=1,c=GRN){O(c,x,y,1.4*s,.4);L('#fff',.5*s,x-.6*s,y,x-.1*s,y+.5*s,x+.7*s,y-.5*s)}
+function star(x,y,r,c=YEL){g.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.45:r;g.lineTo(x+cos(a)*rr,y+sin(a)*rr)}g.closePath();ink(c,.4)}
+function bubble(s,x,y,z=1.7){g.font=`700 ${z}px "Barlow Condensed",sans-serif`;const w=g.measureText(s).width+z*1.6;RR(WH,x-w/2,y-z*1.1,w,z*2.2,z*.7,.45);P(WH,[[x-1,y+z*1.05],[x+1,y+z*1.05],[x-.6,y+z*2]],.45);g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function txt(s,x,y,z,c=K,a='center',w=800){g.fillStyle=c;g.font=`${w} ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+
+const exp=Math.exp,DARK='#2a2f36',STEEL='#8d97a3',MK=['#1f4fa8','#d42a20','#1f8a3a','#14161c'];
+function btxt(s,x,y,z=3,c=MK[0],a='center'){g.fillStyle=c;g.font=`700 ${z}px "Barlow Condensed",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)}
+function bline(c,w,...p){g.lineCap='round';L(c,w,...p)}
+function tickB(x,y,c=MK[2]){bline(c,.7,x-1,y,x-.2,y+.9,x+1.4,y-1)}
+function arrowR(x1,y1,x2,y2,c,w=.6){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.5)*w*3,y2-sin(a-.5)*w*3],[x2-cos(a+.5)*w*3,y2-sin(a+.5)*w*3]],0)}
+function sheet(x,y,w=6,h=8,a=0){g.save();g.translate(x,y);g.rotate(a);BX('#fff',-w/2,-h/2,w,h,.3);for(let k=0;k<4;k++)L('#b8c4d0',.2,-w/2+.8,-h/2+1.6+k*1.6,w/2-.8,-h/2+1.6+k*1.6);g.restore()}
+function badge(n,x,y,c='#d42a20'){O(c,x,y,1.3,.3);txt(String(n),x,y+.1,1.5,'#fff')}
+/* the squadron's rolling whiteboard on its stand: content drawn in a box x 16..44, y -14..12 */
+function wb(board,x0=16,x1=44){L(DARK,.8,x0+3,12,x0+1,40.4);L(DARK,.8,x1-3,12,x1-1,40.4);L(DARK,.6,x0+2,30,x1-2,30);O(DARK,x0+1,40.4,.8,.25);O(DARK,x1-1,40.4,.8,.25);BX('#a9b2bc',x0-1,-15,x1-x0+2,28,.5);BX('#fff',x0,-14,x1-x0,26,.3);BX('#8d97a3',x0+2,12.4,x1-x0-4,1,.3);g.save();g.beginPath();g.rect(x0,-14,x1-x0,26);g.clip();g.translate((x0+x1)/2-24,0);board();g.restore()}
+function lead(x=6,s=.8,o={}){cad(x,40.4,s,{mouth:o.mouth||'talk',look:o.look||[.4,0],R:o.R||[9,-26],L:o.L,pl4:o.pl4!==false,ph:3,skin:o.skin||CSK[1],hair:o.hair||CHR[2],long:o.long,c:o.c,walk:o.walk,hold:o.hold})}
+function backs(list,y=47){list.forEach(([x,s,o],i)=>back(x,y,s||1,{hair:CHR[(i+1)%5],skin:CSK[(i+2)%5],long:i%2===1,...(o||{})}))}
+function crew(xs,s=.66,o={}){xs.forEach((x,i)=>cad(x,40.4,s,{mouth:'smile',ph:i,skin:CSK[(i+1)%5],hair:CHR[(i+3)%5],long:i%2===1,look:[0,0],...o}))}
+/* ---- the world: the drill hall ---- */
+function maple(x,y,s,c=RED){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();const p=[[0,-5],[1,-3],[2.2,-3.6],[1.8,-1],[3.6,-2],[3.2,-.6],[4.6,0],[2.6,1.4],[3,2.4],[.6,2],[.4,4.4],[-.4,4.4],[-.6,2],[-3,2.4],[-2.6,1.4],[-4.6,0],[-3.2,-.6],[-3.6,-2],[-1.8,-1],[-2.2,-3.6],[-1,-3]];p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();g.restore()}
+/* a flag on its pole, waving; kind 'ca' = Canada, 'sq' = squadron banner */
+function flag(x,y,len,kind='ca',wave=1,ph=0){L('#8a6a3a',.9,x,y,x,y-len);O('#d8b23a',x,y-len-.9,1.1,.4);const fw=len*.55,fh=fw*.5,top=y-len+.8,n=14;
+ const pt=(u,v)=>[x+u*fw,top+v*fh+sin(T*3.2+ph-u*4)*u*fh*.16*wave];
+ const quad=(u0,u1,c)=>{g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(mix(u0,u1,i/n),0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(mix(u0,u1,i/n),1);g.lineTo(a,b)}g.closePath();g.fillStyle=c;g.fill()};
+ if(kind==='ca'){quad(0,1,'#fff');quad(0,.25,RED);quad(.75,1,RED);const [mx,my]=pt(.5,.5);maple(mx,my,fh*.1)}
+ else{quad(0,1,'#1d3f7a');const [mx,my]=pt(.5,.5);O(YEL,mx,my,fh*.2,0);L(YEL,.5,mx-fh*.42,my,mx+fh*.42,my)}
+ g.beginPath();for(let i=0;i<=n;i++){const [a,b]=pt(i/n,0);i?g.lineTo(a,b):g.moveTo(a,b)}for(let i=n;i>=0;i--){const [a,b]=pt(i/n,1);g.lineTo(a,b)}g.closePath();g.strokeStyle=K;g.lineWidth=.45;g.stroke()}
+function hall(mood){/* drawn in scene units: floor at y 40.6; back wall above with high windows, trusses and pennants */
+ const night=mood==='night',eve=mood==='eve';
+ BX(lg(0,-40,0,40,night?'#1c2333':eve?'#ecd3b2':'#ece4d3',night?'#283044':eve?'#dcbc98':'#ddd2bd'),-60,-60,180,101,0);
+ for(let r=0;r<22;r++)for(let c=0;c<40;c++){const x=-60+c*4.6+(r%2)*2.3,y=-56+r*2.4;BX(night?'rgba(255,255,255,.04)':'rgba(120,90,50,.085)',x,y,4.3,2.15,0)}
+ for(let i=0;i<9;i++){const x=-34+i*13;RR('#8c8170',x-.6,-15.6,9.2,10.2,.7,0);RR(night?'#34466b':eve?'#f4c98e':'#bfe0f2',x,-15,8,9,.6,.4);O(night?'rgba(255,255,255,.5)':'rgba(255,255,255,.85)',x+2+((T*.6+i)%6),-12,1.1,0);L('#8c8170',.4,x+4,-15,x+4,-6);L('#8c8170',.4,x,-10.5,x+8,-10.5);if(!night)al(.12+.05*sin(T*.7+i),()=>P(eve?'#ffd9a0':'#fff6d8',[[x,-6],[x+8,-6],[x+20,40.6],[x+7,40.6]],0))}
+ /* honour boards and a long squadron banner on the wall */for(let i=0;i<4;i++){const x=-27+i*26;RR('#5a3d24',x,4,9,12,.4,.35);for(let l=0;l<5;l++)L('rgba(255,207,36,.55)',.25,x+1.5,6.4+l*2,x+7.5,6.4+l*2)}BX('rgba(29,63,122,.85)',-60,19,180,2.2,0);for(let k=0;k<30;k++)O(YEL,-58+k*6,20.1,.35,0);
+ L('#6d6658',.4,-60,-18.6,120,-18.6);for(let k=0;k<44;k++){const x=-56+k*3.8,sw=sin(T*1.5+k*.7)*.5;P(['#d42a20','#ffffff','#1f6fb5','#ffcf24'][k%4],[[x,-18.4],[x+3,-18.4],[x+1.5+sw,-15.8]],.22)}
+ BX(night?'#1a1f2c':'#7a5a3c',-60,39.6,180,1,0);BX(lg(0,40,0,60,night?'#3a3226':'#c9945e',night?'#2c261d':'#a8743f'),-60,40.6,180,30,0);
+ for(let k=0;k<30;k++)L('rgba(80,45,15,.18)',.2,-60+k*6.4,40.6,-60+k*6.4-(k-13)*3.4,70);L(YEL,.35,-60,45,120,45);
+ for(let i=0;i<50;i++){const x=-40+((R(i)*110+T*(1+R(i+7))*.8)%110),y=-20+((R(i+3)*60+T*.4*(1+R(i+5)))%60);O(night?'rgba(255,255,255,.14)':'rgba(255,250,230,.8)',x,y,.15+R(i+11)*.2,0)}}
+/* a cadet seen from behind, at a desk in the foreground: shoulders and the back of the head */
+function back(x,y,s,o={}){g.save();g.translate(x,y);g.scale(s,s);const hr=o.hair||CHR[0],sk=o.skin||CSK[0];
+ if(o.hand){const hy=-16-sin(W.T*3+x)*.6;limb(UNI,2.2,o.hand>0?3.6:-3.6,-7,o.hand>0?5.4:-5.4,hy);O(sk,o.hand>0?5.4:-5.4,hy-1,1.3,.35)}
+ P(UNI,[[-6,0],[-5.4,-6.6],[-2.4,-8],[2.4,-8],[5.4,-6.6],[6,0]],.5);O(sk,0,-9,1.4,.35);
+ if(o.long)P(hr,[[-3.6,-11],[3.6,-11],[3.4,-6.4],[-3.4,-6.4]],.4);O(hr,0,-11.4,3.6,.45);O('rgba(255,255,255,.12)',-1,-12.6,1.2,0);g.restore()}
+/* ---- the world: a cadet summer training centre ---- */
+const GRASS='#8cc46a',GRASS2='#74ad55',ROOF='#3f7a4a',HUT='#efe6cf',ASPH='#9aa0a6';
+function outdoors(mood='day'){const ev=mood==='evening',nt=mood==='night';
+ BX(lg(0,-40,0,30,nt?'#16203a':ev?'#f2b880':'#7fc4f0',nt?'#2c3a5a':ev?'#f7d9a8':'#cfeaf9'),-80,-60,220,100,0);
+ if(!nt)O(ev?'#ffd58a':'#fff3b0',40,-22,3.4,0);else for(let k=0;k<18;k++)O('#fff',-20+k*4.3,-26+((k*7)%9)*1.6,.18,0);
+ for(let k=0;k<4;k++){const x=((k*23+T*1.2)%110)-30,y=-24+k*3;['#fff'].forEach(c=>{O(c,x,y,2.6,0);O(c,x+2.6,y-.8,2.2,0);O(c,x+5,y,2,0)})}
+ P(nt?'#2a3a40':'#9fbf8a',[[-80,18],[-40,12],[-10,15],[20,10],[50,14],[90,9],[140,16],[140,24],[-80,24]],0);
+ for(let k=0;k<30;k++){const x=-60+k*6.4,h=4+((k*5)%4);P(nt?'#1f3030':'#4f8a4a',[[x,22],[x+2,22-h],[x+4,22]],0)}
+ BX(lg(0,20,0,48,nt?'#2f4a30':GRASS,nt?'#22381f':GRASS2),-80,21.6,220,30,0)}
+function hut(x,y=40.4,w=18,lab){/* an H-hut barrack block */BX(HUT,x,y-10,w,10,.5);P(ROOF,[[x-1,y-10],[x+w/2,y-14.4],[x+w+1,y-10]],.5);for(let k=0;k<3;k++)BX('#bfe0f2',x+2+k*(w-4)/3,y-7.6,3,3,.35);BX('#8a6a3a',x+w-4.4,y-6,2.6,6,.35);if(lab)pill(lab,x+w/2,y-16.8,'#1d3f7a','#fff',1.6)}
+function square(x0=-4,x1=50,y=40.4){P(ASPH,[[x0,y+.2],[x1,y+.2],[x1+4,y+7],[x0-4,y+7]],0);for(let k=0;k<6;k++)L('rgba(255,255,255,.55)',.25,x0+k*10,y+1,x0+k*10-2,y+6.6)}
+function gate(x,y=40.4){L(DARK,1,x-10,y,x-10,y-16);L(DARK,1,x+10,y,x+10,y-16);RR('#1d3f7a',x-12,y-21,24,6,1,.5);txt('CENTRE D’INSTRUCTION DES CADETS',x,y-18,1.7,'#fff');maple(x-10,y-23,.5);maple(x+10,y-23,.5)}
+function bus(x,y=40.4){RR('#ffcf24',x,y-9,20,7.6,1.2,.5);for(let k=0;k<5;k++)BX('#bfe0f2',x+1.6+k*3.6,y-7.6,2.8,2.6,.3);O(DARK,x+4,y-1,1.6,.4);O(DARK,x+16,y-1,1.6,.4);txt('CADETS',x+10,y-3.4,1.3,'#14161c')}
+function tent(x,y=40.4,s=1,c='#3f7a4a'){g.save();g.translate(x,y);g.scale(s,s);P(c,[[-6,0],[0,-7],[6,0]],.5);P('#2b5534',[[-1.4,0],[0,-3.6],[1.4,0]],.3);L(DARK,.4,0,-7,0,-8.4);g.restore()}
+function fire(x,y=40.4){for(let k=0;k<3;k++)L('#7a4a1e',.9,x-2.4+k*1.2,y,x+1.6-k*1.6,y-1.4);const f=1+.15*sin(T*9);P('#ff8a1a',[[x-1.6,y-.6],[x,y-4.6*f],[x+1.6,y-.6]],0);P('#ffcf24',[[x-.8,y-.6],[x,y-2.6*f],[x+.8,y-.6]],0);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>O('#c9c9c9',x+sin(q*6+k)*1.2,y-6-q*10,.8+q,0))}}
+function goal(x,y=40.4){g.strokeStyle='#fff';g.lineWidth=.6;g.strokeRect(x,y-6,10,6);for(let k=1;k<5;k++)L('rgba(255,255,255,.5)',.15,x+k*2,y-6,x+k*2,y)}
+function ball(x,y){O('#fff',x,y,1.1,.3);O(DARK,x,y,.4,0)}
+function gliderS(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('#ffcf24',[[-12,0],[-2,-1.4],[8,-.8],[10,0],[8,.8],[-2,1.2]],.4);P('#1f4fa8',[[-11,0],[-12.6,-4],[-10.6,-4],[-9,-.4]],.35);P('#ffcf24',[[-3,-.6],[2,-.6],[3,0],[-3,0]],.3);BX('#bfe0f2',4,-1.2,3,1,.2);g.restore();g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P('rgba(255,207,36,.95)',[[-1,-.4],[1,-.4],[-6,-.8],[-7,-.8]],.2);g.restore()}
+function wingTop(x,y,s){g.save();g.translate(x,y);g.scale(s,s);P('#ffcf24',[[-14,-1],[14,-1],[14,1],[-14,1]],.35);g.restore()}
+function windsock(x,y=40.4){L(DARK,.6,x,y,x,y-10);const a=sin(T)*.1;g.save();g.translate(x,y-10);g.rotate(a);P('#ff7a1a',[[0,-1],[6,-.5],[6,.5],[0,1]],.3);BX('#fff',2,-.8,1.4,1.6,0);g.restore()}
+function target(x,y=40.4){L('#8a6a3a',.6,x-2,y,x-2,y-8);L('#8a6a3a',.6,x+2,y,x+2,y-8);BX('#f6f4ee',x-3,y-12,6,6,.4);[2.2,1.4,.6].forEach((r,i)=>O(i%2?'#fff':'#14161c',x,y-9,r,i?0:.2))}
+function drum(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);BX('#d42a20',-2.6,-2.4,5.2,4.2,.4);O('#f6f4ee',0,-2.4,2.6,.35,.8);for(let k=0;k<4;k++)L('#ffcf24',.25,-2.2+k*1.5,-1.8,-1.4+k*1.5,1.4);g.restore()}
+function signpost(x,list,y=40.4){L('#8a6a3a',1,x,y,x,y-22);list.forEach((s,i)=>{const r=i%2,yy=y-20+i*3.4,w=s.length*1.05+3;g.save();g.translate(x,yy);P(['#1d3f7a','#d42a20','#1f8a3a','#7a3fa0','#b06a1a'][i%5],r?[[-w,-1.3],[0,-1.3],[0,1.3],[-w,1.3],[-w-1.4,0]]:[[0,-1.3],[w,-1.3],[w+1.4,0],[w,1.3],[0,1.3]],.3);txt(s,r?-w/2:w/2,.1,1.3,'#fff');g.restore()})}
+function squadMarch(x0,n,s=.56,walk=1){for(let i=0;i<n;i++){const x=x0+i*6.4;cad(x,40.4,s,{walk:walk?T*4+i*0:undefined,look:[1,0],mouth:'smile',ph:i,skin:CSK[i%5],hair:CHR[(i+2)%5],long:i%2===1})}}
+/* ---- inked side views of real aircraft types, nose to the right, local y 0 = the ground ---- */
+const GREY='#9aa3ad',GREY2='#7d8792',CAMO='#5c6a4c',CAMO2='#46543a',SARY='#ffcf24',SARR='#d42a20',CADY='#ffcf24',CADB='#1f4fa8',GLASS='#bfe0f2';
+function AC(x,y,s,fn,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);fn();g.restore()}
+function blur(x,y,rx,ry){g.save();g.globalAlpha=.45;g.beginPath();g.ellipse(x,y,rx*1.4,ry,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const q=sin(T*30);L('#3a4048',.35,x,y-ry*q,x,y+ry*q)}
+function wheel(x,y=-1.1,r=1.1){O('#22262c',x,y,r,.3);O('#9aa3ad',x,y,r*.4,0)}
+function strut(x,y1,y2=-1.1){L(DARK,.45,x,y1,x,y2)}
+function rotor(x,y,R){g.save();g.globalAlpha=.25;g.beginPath();g.ellipse(x,y,R,.55,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore();const c=cos(T*14);L('#2a2f36',.45,x-R*c,y,x+R*c,y)}
+/* airliner / transport family */
+function liner(o={}){const b=o.body||'#f2f2f2',t=o.tail||b,h=o.fat?1.5:1,top=-6-2*h,bot=-6+2*h;
+ if(o.wing==='low')P(o.wingc||GREY2,[[-5,bot-.6],[5,bot-.6],[-1,bot+1.4],[-8,bot+1.4]],.35);
+ P(b,[[-20,-6-1.4*h],[-14,top],[14,top],[18,top+.8*h],[21,-6],[18.6,bot-.5],[12,bot],[-12,bot],[-20,-6+.6*h]],.45);
+ if(o.belly)P(o.belly,[[-12,bot-.9],[12,bot-.9],[18.6,bot-.5],[12,bot],[-12,bot]],0);
+ if(o.stripe)BX(o.stripe,-17,-6.2,34,.7,0);
+ if(o.win)for(let k=0;k<12;k++)O('#3b4a5a',-11+k*2,-6.9,.35,0);
+ P('#3b4a5a',[[16.4,top+.7],[18.6,top+1.3],[19.4,-6.4],[16.8,-6.4]],.2);
+ if(o.boom){const c=o.boomOn?(sin(T*6)>0?'#ffcf24':b):b;P(c,[[-20,-6.6],[-26,-6.2],[-26,-5.6],[-20,-5.4]],.35)}
+ P(t,[[-14,top],[-20.4,top-8],[-17,top-8],[-9,top]],.45);
+ if(o.ttail)RR(t,-22,top-8.6,7,1.2,.4,.35);else P(t,[[-17,-6.6],[-22,-7.2],[-21,-5.8],[-15,-5.6]],.35);
+ if(o.wing==='high')P(o.wingc||GREY2,[[-4,top+.2],[7,top+.2],[3,top-1.2],[-6,top-1.2]],.35);
+ const ne=o.eng||0;for(let k=0;k<(ne>2?2:1);k++){const ex=2-k*5.4,ey=o.wing==='high'?top+.8:bot+.6;
+  if(o.prop){RR(o.wingc||GREY2,ex,ey-.9,5.2,1.8,.7,.35);blur(ex+5.6,ey,.4,3.2)}else RR(o.engc||'#d8dce0',ex,ey-1,6,2.2,1,.35)}
+ if(!o.fly){strut(-2,bot);strut(15,bot);wheel(-2);wheel(-.2);wheel(15)}}
+function herc(){/* CC-130 Hercules: chunky high-wing body, four turboprops, upswept tail, tall fin */
+ P(GREY,[[-5,-10.4],[-14,-21],[-18.4,-21],[-19.6,-9]],.45);P(GREY,[[-15,-9.4],[-22.4,-10],[-22,-8.6],[-13,-8.4]],.35);
+ P(GREY,[[-20,-9],[-12,-10.6],[13,-10.6],[17,-9.8],[19.6,-7.6],[18.8,-5],[15,-3.6],[-6,-3.6],[-14,-6.6],[-20,-8.2]],.45);
+ P('#3b4a5a',[[14.8,-10],[17.4,-9.4],[18.6,-7.8],[15.2,-7.8]],.2);RR(GREY2,-4,-5.4,10,2,1,.35);
+ for(const [ex,ey] of [[-1,-10.6],[5,-10]]){RR(GREY2,ex,ey-.4,6.4,2.4,1,.35);blur(ex+7,ey+.8,.55,3.8)}
+ RR(GREY2,-4,-12,15,1.4,.6,.4);strut(14,-3.8);wheel(-1);wheel(3.4);wheel(14)}
+function globemaster(){liner({body:GREY2,tail:GREY2,wing:'high',ttail:1,eng:4,fat:1,engc:'#6b747e'})}
+function polaris(){liner({body:'#f2f2f2',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#3a4a5a'})}
+function b737(){liner({body:'#f4f4f4',tail:'#2aa59a',belly:'#2aa59a',wing:'low',eng:2,win:1})}
+function a320(){liner({body:'#f4f4f4',tail:'#1d1f24',belly:'#b8c0c8',wing:'low',eng:2,win:1,stripe:'#d42a20'})}
+function aurora(on){liner({body:GREY,wing:'low',eng:4,prop:1,boom:1,boomOn:on})}
+/* light aircraft family */
+function light(o={}){const b=o.body||'#f4f4f4',w=o.wingc||b;
+ if(o.hull){P(o.belly||SARR,[[-9,-3.4],[6,-3.4],[10,-2],[7,-.4],[-6,-1.6]],.4)}
+ P(b,[[-10,-4.4],[-4,-4.8],[2,-5.6],[6.6,-5.2],[9,-4],[9,-2.4],[6,-1.8],[-4,-2.8],[-10,-3.8]],.45);
+ if(o.stripe)P(o.stripe,[[-10,-4],[9,-3.3],[9,-2.7],[-10,-3.6]],0);
+ BX(GLASS,1.4,-5,4.4,1.6,.25);if(o.rear)BX(GLASS,-2.4,-4.8,2.6,1.4,.25);
+ P(o.tail||b,[[-10,-4.4],[-12,-9],[-9.6,-9],[-6.4,-4.6]],.4);P(o.tail||b,[[-9,-4.2],[-12.6,-4.6],[-12.6,-3.6],[-9,-3.6]],.3);
+ if(o.wing==='low')RR(w,-1,-2.8,9,1.1,.5,.3);else{RR(w,-1.6,-6.8,10,1.2,.5,.35);L(DARK,.35,4.6,-5.6,2.6,-2.8)}
+ if(o.twin){RR(w,3,-6.6,4.4,1.6,.7,.3);blur(7.8,-5.8,.35,2.6)}else{O('#d8dce0',9.3,-3.2,.8,.3);blur(9.8,-3.2,.35,3.4)}
+ if(o.fly)return;if(o.hull){O(DARK,8,-.9,.3,0);return}
+ if(o.tdrag){strut(5,-2,-1);wheel(5,-1);wheel(-9.6,-.5,.5);L(DARK,.3,-9.6,-.5,-10,-3.8)}else{strut(6,-2);strut(0,-2.4);wheel(6,-.9,.9);wheel(0,-.9,.9)}}
+function cessna172(){light({body:'#f4f4f4',stripe:'#d42a20',tail:'#f4f4f4'})}
+function piper(){light({wing:'low',body:'#f4f4f4',stripe:'#1f4fa8'})}
+function twinotter(){light({body:GREY,twin:1})}
+function waterbomber(){light({body:SARY,belly:SARR,hull:1,twin:1,tail:SARY})}
+function scout(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1})}
+function birddog(){light({body:CADY,stripe:CADB,tail:CADB,tdrag:1,rear:1})}
+function c182(){light({body:CADY,stripe:CADB,tail:CADB})}
+function glider233(fly){/* two-seat training glider: long thin high wing */P(CADY,[[-13,-3.6],[-4,-4.2],[3,-5],[7,-4.2],[8.4,-3],[6,-2],[-4,-2.4],[-13,-3.2]],.4);BX(GLASS,1.6,-4.8,4,1.4,.25);
+ P(CADB,[[-13,-3.6],[-14.6,-8.4],[-12.6,-8.4],[-10,-3.8]],.4);RR(CADY,-4,-6.4,15,1,.5,.35);L(DARK,.3,3,-5.4,1.6,-3);P(CADB,[[-4,-6.4],[2,-6.4],[2,-5.4],[-4,-5.4]],0);if(!fly){wheel(2,-.9,.9);L(DARK,.3,2,-1.6,2,-2.2);O(DARK,11,-5.6,.3,0)}}
+/* jets */
+function hornet(){P(GREY2,[[-6,-2.6],[4,-2.6],[-2,-.8],[-9,-.8]],.3);P(GREY,[[-14,-3.6],[-6,-4],[6,-4.4],[16,-2.8],[6,-1.8],[-14,-2]],.45);O(GLASS,7,-4.4,1.6,.25);BX(GREY,5,-4.4,4,.6,0);
+ P(GREY2,[[-10,-3.8],[-14,-9],[-12,-9],[-7,-3.8]],.35);P(GREY,[[-12,-3.8],[-16,-9.6],[-14,-9.6],[-9,-3.8]],.4);strut(10,-2);strut(-4,-1.8);wheel(10,-.9,.9);wheel(-4,-.9,.9)}
+function tutor(){P('#f4f4f4',[[-11,-3.4],[-4,-4],[5,-4.4],[11,-2.8],[5,-1.8],[-11,-2.2]],.45);P('#d42a20',[[-11,-3],[11,-2.9],[11,-2.6],[-11,-2.5]],0);O(GLASS,4,-4.4,1.8,.25);BX('#f4f4f4',2.4,-4.4,4,.6,0);
+ P('#d42a20',[[-9,-3.6],[-11.6,-8.4],[-9.4,-8.4],[-6,-3.8]],.4);RR('#d42a20',-13,-9,6,1,.4,.3);RR('#1f4fa8',-3,-2.6,8,1,.4,.3);strut(7,-2);strut(-3,-2);wheel(7,-.9,.9);wheel(-3,-.9,.9)}
+function harvard2(){P('#f4f4f4',[[-10,-3.4],[-4,-4],[5,-4.6],[9,-3.8],[10,-2.4],[5,-1.8],[-10,-2.2]],.45);P('#1f4fa8',[[-10,-2.8],[10,-2.8],[10,-2.4],[5,-1.8],[-10,-2.2]],0);P(GLASS,[[-1,-4.2],[0,-5.8],[5,-5.6],[6,-4.6]],.3);L(DARK,.3,2.4,-5.7,2.4,-4.4);
+ P('#1f4fa8',[[-8,-3.6],[-11,-8.6],[-9,-8.6],[-5,-3.8]],.4);RR('#f4f4f4',-2,-2.4,9,1,.4,.3);O('#d8dce0',10.4,-3,.8,.3);blur(10.8,-3,.35,3.4);strut(6,-2);strut(-1,-2);wheel(6,-.9,.9);wheel(-1,-.9,.9)}
+/* helicopters */
+function heli(o={}){const b=o.body||CAMO;
+ P(b,[[-5,-5.6],[-17,-5.4],[-17,-4.6],[-5,-3.4]],.4);P(o.fin||b,[[-15.6,-5.2],[-18,-8.6],[-16.4,-8.6],[-14.6,-5.2]],.35);g.save();g.globalAlpha=.3;O('#4d5560',-17.2,-6.4,2,0);g.restore();
+ P(b,[[-5,-7],[3,-7.4],[7,-6],[8.6,-3.6],[7,-2],[-5,-2.4]],.45);P(GLASS,[[4,-6.6],[6.8,-5.8],[8,-3.8],[5,-3.8]],.25);BX(GLASS,-2,-5.6,3,2,.25);
+ if(o.band)BX(o.band,-5,-4.6,12.4,.9,0);BX(b,-1.6,-8.4,4.6,1.4,.35);L(DARK,.5,.6,-8.4,.6,-9.6);rotor(.6,-9.8,14);
+ if(o.wheels){strut(5,-2);strut(-3,-2.2);wheel(5,-.9,.9);wheel(-3,-.9,.9)}else{L(DARK,.6,-5,-.4,7,-.4);L(DARK,.35,-3,-.4,-3,-2.4);L(DARK,.35,4,-.4,4,-2)}}
+function griffon(){heli({body:CAMO})}
+function cyclone(){heli({body:GREY,wheels:1})}
+function cormorant(){heli({body:SARY,fin:SARR,band:SARR,wheels:1})}
+function chinook(){P(CAMO,[[-15,-6.6],[10,-7],[13.6,-4.6],[12,-1.8],[-15,-1.8]],.45);P(GLASS,[[9.6,-6.6],[12.6,-5],[12.6,-4],[9.6,-4]],.25);for(let k=0;k<5;k++)BX(GLASS,-8+k*3.4,-5.6,1.6,1.4,.2);
+ P(CAMO2,[[-15,-6.6],[-15,-11],[-11,-11],[-9,-6.8]],.4);BX(CAMO2,6,-8.6,4,1.8,.35);rotor(-13,-11.6,11);rotor(8,-9.2,11);strut(8,-1.8);strut(-11,-1.8);wheel(8,-.9,.9);wheel(-11,-.9,.9);wheel(-8.4,-.9,.9)}
+const TYPES={herc,globemaster,polaris,b737,a320,aurora,cessna172,piper,twinotter,waterbomber,scout,birddog,c182,glider233,hornet,tutor,harvard2,griffon,cyclone,cormorant,chinook};
+const WIDE={herc:43,globemaster:42,polaris:42,b737:42,a320:42,aurora:48,chinook:30,griffon:34,cyclone:34,cormorant:34,hornet:32,tutor:25,harvard2:22,glider233:26,cessna172:22,piper:22,twinotter:22,waterbomber:22,scout:22,birddog:22,c182:22};
+function park(k,x,y,w,a){/* draw type k centred at x on ground y, about w scene units long */const s=w/(WIDE[k]||30);AC(x,y,s,()=>TYPES[k](a))}
+function apron(mood='day'){outdoors(mood);BX('#a3a8ad',-80,29,220,22,0);BX('#b4b9be',-80,29,220,1.2,0);for(let k=0;k<14;k++)BX('#ffcf24',-60+k*10,37.2,5,.5,0);
+ /* crowd line at the back of the apron */L('#d8dce0',.35,-80,29,140,29);for(let k=0;k<20;k++){L(DARK,.3,-60+k*7,29,-60+k*7,26.6)}L('#e8eaec',.4,-80,26.8,140,26.8)}
+function flyby(k,y,sp,w,ph=0){const q=((T*sp+ph)%1);park(k,mix(6,80,q),y+5,w);return q}
+/* ---- aerodynamics world: big inked light aircraft (side, top, front) with moving control surfaces, an airfoil with live airflow, open sky ---- */
+const AW='#f4f4f4',AR='#d42a20',HI='#ffcf24',FLOW='#1f6fb5';
+function skyBG(mood='day',flow=1,ground=1){const ev=mood==='evening';BX(lg(0,-30,0,60,ev?'#f2b880':'#6fb8ea',ev?'#f7dcae':'#d6eefb'),-80,-60,240,130,0);
+ if(!ev)O('#fff3b0',44,-6,3,0);for(let k=0;k<7;k++){const x=(((k*31-T*6*flow)%140)+140)%140-40,y=4+((k*13)%34);al(.95,()=>{O('#fff',x,y,2.6,0);O('#fff',x+2.8,y-.9,2.2,0);O('#fff',x+5.2,y,1.9,0);BX('#fff',x-2,y,9.4,1.8,0)})}
+ if(ground){P(ev?'#c9a77a':'#a9c98e',[[-80,52],[-20,50],[40,51],[160,49],[160,70],[-80,70]],0);for(let k=0;k<12;k++){const x=(((k*17-T*2*flow)%200)+200)%200-60;BX('#8fb877',x,51,6,.8,0)}}}
+function speedLines(n=6,y0=14,dy=6,sp=1){for(let i=0;i<n;i++){const q=((T*1.2*sp+i*.37)%1);al(.5,()=>L('#fff',.35,60-q*90,y0+i*dy,52-q*90,y0+i*dy))}}
+function rot(px,py,a,fn){g.save();g.translate(px,py);g.rotate(a);fn();g.restore()}
+function HC(o,k,c){if(o.cols&&o.cols[k])return o.cols[k];return (o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k))))?(sin(T*5)>-.3?HI:c):c}
+/* side view, nose right, local ground y 5.6. o: elev (+ up), flap (+ down), trim, rud (swing shading), hi, spin */
+function bigSide(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(-a);g.scale(s,s);const e=o.elev||0,f=o.flap||0;
+ P(HC(o,'fin',AW),[[-15,-3],[-20,-3],[-22.6,-11],[-19.8,-11]],.4);
+ const rw=1-.55*abs(sin(o.rud||0));P(HC(o,'rud',AR),[[-22.6,-11],[-22.6-2.2*rw,-10.8],[-20-3*rw,-1.4],[-20,-3]],.4);
+ if(o.rud)al(.7,()=>txt(o.rud>0?'▸':'◂',-23,-6.4,1.6,DARK));
+ P(AW,[[-20,-2.6],[-12,-3.4],[0,-4.6],[5,-5.8],[11,-5.6],[16,-3.6],[19,-1.4],[19,1],[14,2.4],[0,2.4],[-12,.6],[-20,-.4]],.45);
+ P(AR,[[-20,-1.4],[19,-.2],[19,.6],[-20,-.8]],0);P(GLASS,[[4.6,-5.2],[10.6,-5.2],[13.4,-3.4],[4.6,-3.4]],.3);L(DARK,.3,8,-5.2,8,-3.4);
+ P(HC(o,'stab',AW),[[-14,-1.4],[-20.4,-1.8],[-20.4,-.6],[-14,-.4]],.35);
+ rot(-20.4,-1.2,e,()=>{P(HC(o,'elev',AR),[[0,-.6],[-3.6,-.2],[-3.6,.2],[0,.6]],.35);if(o.trim!==undefined)rot(-3.4,0,o.trim,()=>P(HC(o,'trim',HI),[[0,-.25],[-1.4,0],[0,.25]],.25))});
+ if(o.bal)P(HC(o,'bal',AR),[[-20.4,-1.8],[-19.4,-2.2],[-19.4,-.2],[-20.4,-.6]],.3);
+ P(HC(o,'wing',AW),[[-2,-6.4],[8,-6.4],[8.8,-5.6],[8,-5],[-2,-5.2]],.4);rot(-2,-5.8,-f,()=>P(HC(o,'flap',AW),[[0,-.55],[-3.4,-.1],[-3.4,.2],[0,.6]],.35));
+ L(DARK,.4,4,-5.2,1.6,1.8);if(o.gear!==0){strut(4,2.4,4.4);wheel(4,4.4,1.3);strut(15,2.2,4.6);wheel(15,4.6,1)}
+ O('#d8dce0',19.6,-.2,1,.35);if(o.spin!==0)blur(20.2,-.2,.5,5.4);else L(DARK,.6,20.2,-5,20.2,4.6);g.restore()}
+/* top view, nose right. o: ailL/ailR (+ = trailing edge down: darker), flap, elev, rud (rad), hi, sw (sweep), plan: 'rect'|'taper'|'ellipse'|'delta', wl winglets, fence */
+function bigTop(x,y,s,o={},a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);const sh=v=>v>0?'#b9c0c8':v<0?'#ffffff':AW;
+ const pl=o.plan||'rect';let W2;
+ if(pl==='taper')W2=[[-2,-22],[3,-22],[7,-3],[7,3],[3,22],[-2,22]];else if(pl==='ellipse'){W2=[];for(let i=0;i<=24;i++){const t=PI*i/24,yy=-22*cos(t),c=sin(t);W2.push([2.5+4.5*c,yy])}for(let i=24;i>=0;i--){const t=PI*i/24;W2.push([2.5-4.5*sin(t),-22*cos(t)])}}else if(pl==='delta')W2=[[-12,-18],[-8,-18],[9,-2],[9,2],[-8,18],[-12,18]];else if(pl==='sweep')W2=[[-10,-22],[-6,-22],[7,-2.6],[7,2.6],[-6,22],[-10,22]];else W2=[[-2,-22],[6,-22],[7,-3],[7,3],[6,22],[-2,22]];
+ P(HC(o,'wing',AW),W2,.45);
+ if(pl==='rect'||pl==='taper'){for(const sd of[-1,1]){const v=sd<0?o.ailL:o.ailR;P(HC(o,'ail',sh(v||0)),[[-2,sd*12],[.8,sd*12],[.8,sd*21.4],[-2,sd*21.4]],.35);P(HC(o,'flap',o.flap?'#b9c0c8':AW),[[-2,sd*3],[.8,sd*3],[.8,sd*11],[-2,sd*11]],.35);
+  if(v)al(.8,()=>txt(v>0?'BAS':'HAUT',-.6,sd*16.6,1.1,DARK))}}
+ if(o.wl)for(const sd of[-1,1])BX(AR,-2,sd*22-(sd<0?1:0),8,1,.3);if(o.fence)for(const sd of[-1,1])L(DARK,.5,-2.6,sd*9,7.6,sd*9);
+ P(AW,[[-22,0],[-16,-1.2],[2,-2.6],[12,-2.4],[18,-1.4],[19.6,0],[18,1.4],[12,2.4],[2,2.6],[-16,1.2]],.45);P(GLASS,[[6,-1.8],[12,-1.8],[13.4,0],[12,1.8],[6,1.8]],.3);
+ P(HC(o,'stab',AW),[[-15,-7.6],[-19.4,-7.6],[-19.4,7.6],[-15,7.6]],.4);P(HC(o,'elev',sh(o.elev?-o.elev:0)),[[-19.4,-7.4],[-21.6,-7],[-21.6,7],[-19.4,7.4]],.35);
+ L(HC(o,'fin',DARK),.9,-14,0,-20,0);rot(-20,0,o.rud||0,()=>L(HC(o,'rud',AR),1,0,0,-3.4,0));
+ O('#d8dce0',19.8,0,.9,.3);if(o.spin!==0){g.save();g.globalAlpha=.4;g.beginPath();g.ellipse(20.6,0,.6,5.6,0,0,TAU);g.fillStyle='#4d5560';g.fill();g.restore()}g.restore()}
+/* front view: roll angle a (+ right wing down from the pilot's seat). o.ail: aileron split */
+function bigFront(x,y,s,a=0,o={}){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+ P(HC(o,'fin',AW),[[-.6,-3],[.6,-3],[.4,-11],[-.4,-11]],.35);P(AW,[[-7,-3.2],[7,-3.2],[7,-2.2],[-7,-2.2]],.35);
+ for(const sd of[-1,1]){P(HC(o,'wing',AW),[[sd*2,-5.6],[sd*22,-6.4],[sd*22,-5.2],[sd*2,-4.8]],.4);if(o.ail){const up=(sd>0)===(o.ail>0);P(HC(o,'ail',AR),[[sd*13,-5.8],[sd*21,-6.2],[sd*21,up?-8:-3.8],[sd*13,up?-7.4:-4]],.3)}}
+ L(DARK,.4,-5,-5,-2.4,1.8);L(DARK,.4,5,-5,2.4,1.8);O(AW,0,-1.6,3.4,.45);O(GLASS,0,-3,1.6,.25);
+ g.save();g.globalAlpha=.3;O('#4d5560',0,-.6,6,0);g.restore();const pa=T*30;L(DARK,.5,-6*cos(pa),-.6-6*sin(pa),6*cos(pa),-.6+6*sin(pa));O('#d8dce0',0,-.6,.9,.3);
+ strut(-3,1.6,4.4);strut(3,1.6,4.4);wheel(-3.4,4.4,1.1);wheel(3.4,4.4,1.1);g.restore()}
+/* airfoil section, chord 30, leading edge left (air comes from the left). o: aoa, sym, flap, slat, slot, spoiler, stall, thick */
+function foilPts(o){const t=o.thick||.13,c=o.sym?0:.05,up=[],lo=[];for(let i=0;i<=30;i++){const xx=i/30,yt=5*t*(.2969*Math.sqrt(xx)-.126*xx-.3516*xx*xx+.2843*xx*xx*xx-.1036*Math.pow(xx,4)),yc=c*4*xx*(1-xx);up.push([-15+30*xx,-(yc+yt)*30]);lo.push([-15+30*xx,-(yc-yt)*30])}return up.concat(lo.reverse())}
+function airfoil(x,y,s,o={}){const a=o.aoa||0;
+ /* the air: streamlines, faster dots above */
+ for(let i=-3;i<=3;i++){if(!i)continue;const y0=i*3.2,pts=[];const SP=o.span||32;for(let k=0;k<=40;k++){const xx=-SP+k*SP/20;let dy=0;const near=exp(-((xx/14)*(xx/14)));dy=(i<0?-1:1)*near*(3.2/(abs(i)+.6))*(o.sym&&!a?1:i<0?1.25:.7);if(xx>14)dy+=(xx-14)*a*.55*(o.stall&&i<0?0:1);const yy=y0+dy-(xx<14?xx*0:0)+xx*(-a*.0);pts.push([x+xx*s,y+(yy+xx*a*.12)*s])}
+  g.strokeStyle=i<0?'rgba(31,111,181,.55)':'rgba(31,111,181,.35)';g.lineWidth=.3;g.beginPath();pts.forEach(([px,py],k)=>k?g.lineTo(px,py):g.moveTo(px,py));g.stroke();
+  const n=i<0?6:4,sp=i<0?1.6:1;for(let m=0;m<n;m++){const q=((T*.22*sp+m/n)%1),idx=q*40,k0=floor(idx),f=idx-k0;if(k0<40){const [x1,y1]=pts[k0],[x2,y2]=pts[k0+1];O(FLOW,mix(x1,x2,f),mix(y1,y2,f),.38*s,0)}}}
+ if(o.stall)for(let k=0;k<4;k++){const q=(T*.3+k/4)%1,cx=x+(2+q*22)*s,cy=y+(-4-q*3)*s;g.strokeStyle='rgba(212,42,32,.7)';g.lineWidth=.35;g.beginPath();g.arc(cx,cy,1.6*s,T*5+k,T*5+k+4.4);g.stroke()}
+ g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);P(HC(o,'foil','#e9edf1'),foilPts(o),.5);
+ if(o.flap)rot(9,0,o.flap,()=>P(HC(o,'flap',AR),[[0,-1],[6.6,0],[0,1]],.4));
+ if(o.slat)P(HC(o,'slat',AR),[[-16.6,-1.4],[-14.8,-2.8],[-12,-3],[-14.6,-1.8],[-15.6,.4]],.35);
+ if(o.slot){g.strokeStyle='#cfeaf9';g.lineWidth=.6;g.beginPath();g.moveTo(-13.6,1.4);g.quadraticCurveTo(-12.6,-1,-11,-3.2);g.stroke()}
+ if(o.spoiler)rot(1,-2.9,-.6,()=>P(HC(o,'spoiler',AR),[[0,-.3],[7,-.3],[7,.3],[0,.3]],.3));
+ g.restore()}
+function vortex(x,y,r,dir=1){for(let k=0;k<3;k++){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.35;g.beginPath();const ph=T*4*dir+k*2.1;for(let u=0;u<=20;u++){const t=u/20,rr=r*(.3+t),an=ph+t*5;const px=x-t*8,py=y+rr*sin(an)*.45;u?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}}
+function axisLine(x1,y1,x2,y2,c,lab,lx,ly){g.setLineDash([1,.6]);L(c,.45,x1,y1,x2,y2);g.setLineDash([]);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
+function curl(x,y,r,a0,a1,c){g.strokeStyle=c;g.lineWidth=.6;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();const ex=x+r*cos(a1),ey=y+r*sin(a1),tx=-sin(a1),ty=cos(a1);P(c,[[ex+tx*1.4,ey+ty*1.4],[ex-ty*.8,ey+tx*.8],[ex+ty*.8,ey-tx*.8]],0)}
+function forceA(x1,y1,x2,y2,c,lab,lx,ly){arrowR(x1,y1,x2,y2,c,.8);if(lab)pill(lab,lx??x2,ly??y2,c,'#fff',1.5)}
+function birdApron(){BX('#a3a8ad',-80,-60,240,130,0);for(let k=0;k<12;k++)BX('#ffcf24',-60+k*12,45,6,.6,0);L('#ffcf24',.6,-80,9,160,9);for(let k=0;k<20;k++)BX('#9aa0a6',-70+k*9,-60,.3,130,0)}
+function pedals(x,y,s,push){/* rudder pedals seen from the pilot's seat */g.save();g.translate(x,y);g.scale(s,s);BX('#3b3f48',-12,4,24,3,.4);for(const sd of[-1,1]){const dn=push===sd?1.6:0;L(DARK,.8,sd*5,4,sd*5,-2+dn);RR(push===sd?HI:'#5f6873',sd*5-2.6,-4+dn,5.2,3,.6,.4);txt(sd<0?'GAUCHE':'DROITE',sd*5,9,1.6,DARK)}g.restore()}
+function stick(x,y,s,dx,dy){/* control column: dx side, dy back (+) */g.save();g.translate(x,y);g.scale(s,s);RR('#3b3f48',-5,6,10,2.4,.6,.4);L(DARK,1.2,0,6,dx*3,-6+dy*2.4);RR('#14161c',dx*3-3,-7+dy*2.4,6,1.6,.6,.3);g.restore()}
+function fan(x,y,s,on=1){g.save();g.translate(x,y);g.scale(s,s);RR('#5f6873',-1,4,2,8,.4,.35);RR('#3b3f48',-5,11.4,10,2,.6,.35);g.strokeStyle=DARK;g.lineWidth=.45;g.beginPath();g.arc(0,0,5.4,0,TAU);g.stroke();
+ for(let k=0;k<3;k++){const a=T*(on?14:0)+k*TAU/3;P('#a9d3ec',[[0,0],[4.6*cos(a-.3),4.6*sin(a-.3)],[4.6*cos(a+.3),4.6*sin(a+.3)]],.3)}O('#5f6873',0,0,1,.3);g.restore()}
+function balloon(x,y,c){g.save();g.beginPath();g.ellipse(x,y,3.2,4,0,0,TAU);g.fillStyle=c;g.fill();g.strokeStyle=K;g.lineWidth=.4;g.stroke();g.restore();O('#fff',x-1.2,y-1.6,.6,0)}
+function airDots(x1,y1,x2,y2,n=5,sp=1){for(let m=0;m<n;m++){const q=((T*.4*sp+m/n)%1);O(FLOW,mix(x1,x2,q),mix(y1,y2,q),.4,0)}}
+/* ---- blueprint world: the wing-design drawing board, white ink on blueprint blue ---- */
+const BPB='#1b4f8f',BPW='#eaf4ff',BPY='#ffd54a',BPR='#ff8a7a';
+function bpSheet(){BX(BPB,-80,-60,240,130,0);for(let i=-40;i<=80;i+=2){const b=i%10===0;L(b?'rgba(234,244,255,.16)':'rgba(234,244,255,.07)',b?.2:.12,i,-60,i,70)}for(let j=-60;j<=70;j+=2){const b=j%10===0;L(b?'rgba(234,244,255,.16)':'rgba(234,244,255,.07)',b?.2:.12,-80,j,160,j)}
+ g.strokeStyle='rgba(234,244,255,.5)';g.lineWidth=.3;g.strokeRect(6,8,42,40);BX('rgba(234,244,255,.05)',36,43,12,5,0);g.strokeRect(36,43,12,5);L('rgba(234,244,255,.5)',.2,36,45.5,48,45.5);L('rgba(234,244,255,.5)',.2,42,43,42,48)}
+function bl(pts,close=1,w=.4,c=BPW,dash){g.strokeStyle=c;g.lineWidth=w;if(dash)g.setLineDash(dash);g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();g.stroke();if(dash)g.setLineDash([])}
+function bfill(pts,c){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+function btxt(s,x,y,z=1.5,c=BPW){txt(s,x,y,z,c)}
+function dim(x1,y1,x2,y2,lab,c=BPY,off=1.6,tc=BPB){const a=atan2(y2-y1,x2-x1),nx=-sin(a)*off,ny=cos(a)*off;L(c,.25,x1,y1,x1+nx*1.2,y1+ny*1.2);L(c,.25,x2,y2,x2+nx*1.2,y2+ny*1.2);const ax=x1+nx,ay=y1+ny,bx=x2+nx,by=y2+ny;L(c,.3,ax,ay,bx,by);
+ for(const [px,py,d] of[[ax,ay,1],[bx,by,-1]])bfill([[px,py],[px+d*cos(a)*1.2-sin(a)*.45,py+d*sin(a)*1.2+cos(a)*.45],[px+d*cos(a)*1.2+sin(a)*.45,py+d*sin(a)*1.2-cos(a)*.45]],c);if(lab)pill(lab,(ax+bx)/2+nx*1.4,(ay+by)/2+ny*1.4,c,tc,1.4)}
+function tf(pts,x,y,s,a=0){const c=cos(a),sn=sin(a);return pts.map(([px,py])=>[x+(px*c-py*sn)*s,y+(px*sn+py*c)*s])}
+function bpFoil(x,y,s,o={}){const a=o.aoa||0,F=tf(foilPts(o),x,y,s,a);if(o.fill)bfill(F,o.fill);bl(F,1,o.w||.45,o.c||BPW);
+ if(o.chord){const A=tf([[-15,0],[15,0]],x,y,s,a);bl(A,0,.3,BPY,[1,.6])}
+ if(o.flap){const hx=9,F2=foilPts(o).filter(p=>p[0]>=hx);const R=F2.map(([px,py])=>{const dx=px-hx,dy=py;return [hx+dx*cos(o.flap)-dy*sin(o.flap),dy*cos(o.flap)+dx*sin(o.flap)]});bl(tf(R,x,y,s,a),1,.45,BPY)}
+ if(o.slat)bl(tf([[-16.8,-1.2],[-15,-2.8],[-12,-3.1],[-14.4,-1.7],[-15.6,.6]],x,y,s,a),1,.45,BPY);
+ if(o.slot)bl(tf([[-13.4,1.6],[-12.6,-.6],[-11,-3]],x,y,s,a),0,.6,BPY);
+ if(o.spoil)bl(tf([[1,-2.9],[1+7*cos(-.6),-2.9+7*sin(-.6)]],x,y,s,a),0,.7,BPY);
+ if(o.brake)bl(tf([[3,-2.6],[3,-8],[3.6,-8],[3.6,-2.6]],x,y,s,a),1,.45,BPY)}
+function bpFlow(x,y,s,o={}){/* thin streamlines with moving dots, turbulent eddies where o.turb starts */const a=o.aoa||0;for(let i=-3;i<=3;i++){if(!i)continue;const pts=[];for(let k=0;k<=30;k++){const xx=-22+k*44/30;let yy=i*3.2+(i<0?-1:1)*exp(-((xx/13)*(xx/13)))*(3.2/(abs(i)+.6));if(xx>14)yy+=(xx-14)*a*.5;pts.push([x+xx*s,y+(yy+xx*a*.1)*s])}
+ bl(pts,0,.2,'rgba(234,244,255,.45)');for(let m=0;m<4;m++){const q=((T*.25*(i<0?1.5:1)+m/4)%1),k=floor(q*30),f=q*30-k;if(k<30)O(BPW,mix(pts[k][0],pts[k+1][0],f),mix(pts[k][1],pts[k+1][1],f),.32*s,0)}}
+ if(o.turb!==undefined)for(let k=0;k<4;k++){const q=(T*.3+k/4)%1,cx=x+mix(o.turb,15,q)*s,cy=y+(-3.4-q*2)*s;g.strokeStyle=BPR;g.lineWidth=.3;g.beginPath();g.arc(cx,cy,1.3*s,T*5+k,T*5+k+4.4);g.stroke()}}
+const PLAN={rect:[[-2,-22],[6,-22],[6,22],[-2,22]],ellipse:null,delta:[[-12,-18],[-8,-18],[9,0],[-8,18],[-12,18]],taper:[[-2,-22],[3,-22],[7,0],[3,22],[-2,22]],glider:[[0,-26],[3,-26],[4,0],[3,26],[0,26]],stubby:[[-4,-12],[6,-12],[6,12],[-4,12]],sweep:[[-10,-22],[-6,-22],[7,-2.6],[7,2.6],[-6,22],[-10,22]]};
+function planPts(k){if(k==='ellipse'){const W=[];for(let i=0;i<=24;i++){const t=PI*i/24;W.push([2.5+4.5*sin(t),-22*cos(t)])}for(let i=24;i>=0;i--){const t=PI*i/24;W.push([2.5-4.5*sin(t),-22*cos(t)])}return W}return PLAN[k]}
+function bpPlan(x,y,s,k,o={}){/* top view, nose right */const F=[[-22,0],[-16,-1.2],[2,-2.6],[12,-2.4],[18,-1.4],[19.6,0],[18,1.4],[12,2.4],[2,2.6],[-16,1.2]];bl(tf(F,x,y,s),1,.4);bl(tf([[-15,-7.6],[-20,-7.6],[-20,7.6],[-15,7.6]],x,y,s),1,.35);
+ const Wp=planPts(k);if(o.hi)bfill(tf(Wp,x,y,s),'rgba(255,213,74,'+(.25+.15*sin(T*4))+')');bl(tf(Wp,x,y,s),1,.5,o.hi?BPY:BPW)}
+function bpSide(x,y,s,inc=.06){const F=[[-20,-2.6],[-12,-3.4],[0,-4.6],[5,-5.8],[11,-5.6],[16,-3.6],[19,-1.4],[19,1],[14,2.4],[0,2.4],[-12,.6],[-20,-.4]];bl(tf(F,x,y,s),1,.4);bl(tf([[-15,-3],[-20,-3],[-22.6,-11],[-19.8,-11]],x,y,s),1,.35);
+ bl(tf([[-26,0],[24,0]],x,y,s),0,.3,BPW,[1.2,.8]);bpFoil(x+3*s,y-5.4*s,s*.36,{aoa:-inc,chord:1})}
+function pencil(x,y,a=-.7){g.save();g.translate(x,y);g.rotate(a);P('#ffcf24',[[0,0],[1.4,-.7],[9,-.7],[9,.7],[1.4,.7]],.25);P('#f3d9b0',[[0,0],[1.4,-.7],[1.4,.7]],.2);O('#14161c',.2,0,.25,0);BX('#e88a8a',9,-.7,1.6,1.4,.2);g.restore()}
+function trace(pts,per=4){/* a pencil travelling along a drawn outline */const n=pts.length;let tot=0;const seg=[];for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];const l=hypot(b[0]-a[0],b[1]-a[1]);seg.push(l);tot+=l}let d=((T%per)/per)*tot;for(let i=0;i<n;i++){if(d<=seg[i]){const a=pts[i],b=pts[(i+1)%n],f=d/seg[i];pencil(mix(a[0],b[0],f),mix(a[1],b[1],f));return}d-=seg[i]}}
+/* ---- flight instruments: an inked cockpit with a working six-pack, the pitot-static system and the gyros ---- */
+const FACE='#16191e',TICK='#eef2f6',NEED='#ffffff',PANEL='#2b3038',HY='#ffcf24';
+function state(){const b=.32*sin(T*.35),p=.06*sin(T*.27);return{bank:b,pitch:p,spd:105+12*sin(T*.3),alt:3200+260*sin(T*.18),vs:470*cos(T*.18),hdg:(T*7)%360,turn:b*1.6,ball:.15*sin(T*.5)}}
+function ring(x,y,r,on){O(FACE,x,y,r,.5);g.strokeStyle='#5f6873';g.lineWidth=.5;g.beginPath();g.arc(x,y,r+.5,0,TAU);g.stroke();if(on){g.strokeStyle=HY;g.lineWidth=.6+.25*sin(T*5);g.beginPath();g.arc(x,y,r+1.2,0,TAU);g.stroke()}}
+function needle(x,y,r,a,w=.45,c=NEED){L(c,w,x,y,x+r*cos(a),y+r*sin(a));O(c,x,y,r*.09,0)}
+function ticks(x,y,r,a0,a1,n,len=.12,w=.25){for(let i=0;i<=n;i++){const a=mix(a0,a1,i/n);L(TICK,w,x+r*cos(a),y+r*sin(a),x+r*(1-len)*cos(a),y+r*(1-len)*sin(a))}}
+function arcC(x,y,r,a0,a1,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke()}
+const A0=-PI*1.25+PI/2,ASPAN=PI*1.7;/* airspeed dial: 0 at the bottom left, clockwise */
+function spdA(v){return -PI/2-PI*.85+ASPAN*min(1,v/200)+PI*.0}
+function asi(x,y,r,s,o={}){ring(x,y,r,o.on);const W=[spdA(40),spdA(85)],G=[spdA(50),spdA(128)],Y=[spdA(128),spdA(160)];const hi=o.hi;
+ const d=k=>hi&&hi!==k?.35:1;g.globalAlpha=d('w');arcC(x,y,r*.82,W[0],W[1],'#ffffff',r*.07);g.globalAlpha=d('g');arcC(x,y,r*.9,G[0],G[1],'#3fbf5a',r*.09);g.globalAlpha=d('y');arcC(x,y,r*.9,Y[0],Y[1],'#ffcf24',r*.09);g.globalAlpha=d('r');L('#e23a2a',r*.08,x+r*.98*cos(spdA(160)),y+r*.98*sin(spdA(160)),x+r*.72*cos(spdA(160)),y+r*.72*sin(spdA(160)));g.globalAlpha=1;
+ ticks(x,y,r,spdA(0),spdA(200),20);if(r>7)for(let v=0;v<=200;v+=40){const a=spdA(v);txt(String(v),x+r*.6*cos(a),y+r*.6*sin(a),r*.14,TICK)}txt('NŒUDS',x,y+r*.42,r*.11,'#9aa3ad');needle(x,y,r*.85,spdA(s.spd))}
+function att(x,y,r,s,o={}){ring(x,y,r,o.on);g.save();g.beginPath();g.arc(x,y,r*.94,0,TAU);g.clip();g.translate(x,y);g.rotate(-s.bank);const py=s.pitch*r*2.4;BX('#3d8fd6',-r*2,-r*2+py,r*4,r*2,0);BX('#8a5a2e',-r*2,py,r*4,r*2,0);L('#fff',r*.05,-r*2,py,r*2,py);
+ for(const k of[-2,-1,1,2])L('#fff',r*.03,-r*.18*abs(k),py-k*r*.18,r*.18*abs(k),py-k*r*.18);g.restore();ticks(x,y,r,-PI/2-PI/3,-PI/2+PI/3,6,.14,.3);
+ L('#ff8a1a',r*.08,x-r*.55,y,x-r*.18,y);L('#ff8a1a',r*.08,x+r*.18,y,x+r*.55,y);O('#ff8a1a',x,y,r*.06,0);g.save();g.translate(x,y);g.rotate(-s.bank);P('#fff',[[0,-r*.94],[-r*.06,-r*.8],[r*.06,-r*.8]],0);g.restore()}
+function alti(x,y,r,s,o={}){ring(x,y,r,o.on);ticks(x,y,r,-PI/2,PI*1.5,50,.08,.15);ticks(x,y,r,-PI/2,PI*1.5,10,.16,.3);if(r>5)for(let i=0;i<10;i++){const a=-PI/2+i*TAU/10;txt(String(i),x+r*.68*cos(a),y+r*.68*sin(a),r*.17,TICK)}
+ BX('#0b0d10',x+r*.32,y-r*.1,r*.42,r*.2,0);if(r>7)txt(o.baro||'29.92',x+r*.53,y,r*.1,'#cfd6dd');needle(x,y,r*.55,-PI/2+TAU*((s.alt/1000)%10)/10,r*.08);needle(x,y,r*.85,-PI/2+TAU*((s.alt%1000)/1000),r*.05)}
+function vsi(x,y,r,s,o={}){ring(x,y,r,o.on);ticks(x,y,r,PI-PI*.9,PI+PI*.9,18);if(r>7){txt('HAUT',x+r*.3,y-r*.42,r*.13,TICK);txt('DN',x+r*.3,y+r*.42,r*.13,TICK);txt('0',x-r*.7,y,r*.15,TICK)}needle(x,y,r*.85,PI+PI*.9*Math.max(-1,Math.min(1,s.vs/2000)))}
+function headi(x,y,r,s,o={}){ring(x,y,r,o.on);g.save();g.translate(x,y);g.rotate(-s.hdg*PI/180);for(let i=0;i<36;i++){const a=i*TAU/36;L(TICK,i%3?.15:.3,r*.92*sin(a),-r*.92*cos(a),r*(i%3?.84:.78)*sin(a),-r*(i%3?.84:.78)*cos(a))}
+ ['N','E','S','W'].forEach((c,i)=>{g.save();g.rotate(i*PI/2);txt(c,0,-r*.62,r*.18,i?TICK:'#ffcf24');g.restore()});g.restore();P('#ff8a1a',[[x,y-r*.4],[x+r*.08,y],[x+r*.32,y+r*.08],[x+r*.08,y+r*.12],[x+r*.06,y+r*.3],[x-r*.06,y+r*.3],[x-r*.08,y+r*.12],[x-r*.32,y+r*.08],[x-r*.08,y]],0);L('#ff8a1a',r*.04,x,y-r*.95,x,y-r*.8)}
+function turnc(x,y,r,s,o={}){ring(x,y,r,o.on);L(TICK,.3,x-r*.86,y,x-r*.7,y);L(TICK,.3,x+r*.86,y,x+r*.7,y);for(const sd of[-1,1]){const a=sd*.32;L(TICK,.3,x+sd*r*.86*cos(a),y+r*.86*sin(a),x+sd*r*.7*cos(a),y+r*.7*sin(a))}if(r>7){txt('L',x-r*.62,y+r*.42,r*.14,TICK);txt('R',x+r*.62,y+r*.42,r*.14,TICK)}
+ g.save();g.translate(x,y);g.rotate(s.turn*.6);L('#fff',r*.08,-r*.62,0,r*.62,0);O('#fff',0,0,r*.1,0);L('#fff',r*.06,0,0,0,-r*.18);g.restore();
+ g.strokeStyle='#c9ced4';g.lineWidth=r*.16;g.beginPath();g.arc(x,y-r*.6,r*1.08,PI*.37,PI*.63);g.stroke();const ba=PI/2-s.ball*.8;O('#14161c',x+r*1.08*cos(ba),y-r*.6+r*1.08*sin(ba),r*.07,0);L('#14161c',.15,x-r*.12,y+r*.42,x-r*.12,y+r*.55);L('#14161c',.15,x+r*.12,y+r*.42,x+r*.12,y+r*.55)}
+const INST={asi,att,alti,turnc,headi,vsi},SIX=['asi','att','alti','turnc','headi','vsi'];
+function sixpack(x,y,sp,r,o={}){const s=o.s||state();SIX.forEach((k,i)=>{const ix=x+(i%3-1)*sp,iy=y+floor(i/3)*sp;const on=o.hi&&(o.hi===k||(Array.isArray(o.hi)&&o.hi.includes(k)));al(o.hi&&!on?.45:1,()=>INST[k](ix,iy,r,s,{on}))})}
+function cockpitBG(mood='day',s){s=s||state();const ev=mood==='evening';g.save();g.beginPath();g.rect(-80,-60,240,82);g.clip();g.translate(28,16);g.rotate(-s.bank);const py=s.pitch*40;BX(lg(0,-40,0,0,ev?'#e8945a':'#5aa8e6',ev?'#ffd29a':'#cfe9fa'),-120,-80+py,240,80,0);BX(ev?'#6a5a4a':'#7aa860',-120,py,240,80,0);
+ for(let k=0;k<6;k++){const cx=((k*29-T*5)%120+120)%120-60;O('#fff',cx,-12+py+(k%3)*3,2.2,0);O('#fff',cx+2.4,-12.6+py+(k%3)*3,1.8,0)}for(let k=0;k<8;k++)BX(ev?'#5a4a3a':'#5f8f4a',((k*23-T*3)%140+140)%140-70,py+2+(k%3)*2.6,6,.8,0);g.restore();
+ /* windscreen frame and glare shield */P(PANEL,[[-80,20],[160,20],[160,70],[-80,70]],0);P('#1d2127',[[-80,19],[160,19],[160,22.6],[-80,22.6]],0);for(let k=0;k<4;k++)O('#4a515c',8+k*14,46.6,.4,0)}
+function pitotTube(x,y,s,heat){g.save();g.translate(x,y);g.scale(s,s);BX('#9aa3ad',-1,-4,2,4,.3);RR(heat?'#ff7a3a':'#c9ced4',-1,-5,9,2,.6,.35);O('#14161c',8,-4,.5,0);g.restore()}
+function gyroRotor(x,y,r,tilt=0,spin=1,frame=0){g.save();g.translate(x,y);g.rotate(frame);g.strokeStyle='#5f6873';g.lineWidth=.6;g.beginPath();g.arc(0,0,r*1.3,0,TAU);g.stroke();L('#5f6873',.6,-r*1.3,0,r*1.3,0);g.restore();g.save();g.translate(x,y);g.rotate(tilt);
+ g.beginPath();g.ellipse(0,0,r,r*.32,0,0,TAU);g.fillStyle='#c9a548';g.fill();g.strokeStyle=K;g.lineWidth=.45;g.stroke();for(let k=0;k<6;k++){const a=T*8*spin+k*TAU/6;O('#7a5a20',r*.8*cos(a),r*.26*sin(a),.3,0)}L(DARK,.6,0,-r*1.1,0,r*1.1);g.restore()}
+/* ---- the globe from the flight planning room (EO M437.01) ---- */
+const NA=[[70,-165],[72,-125],[75,-95],[70,-70],[60,-64],[52,-56],[47,-60],[44,-66],[40,-74],[35,-76],[30,-81],[25,-80],[25,-82],[30,-84],[29,-95],[26,-97],[20,-97],[16,-95],[18,-104],[23,-110],[32,-117],[40,-124],[48,-125],[55,-131],[59,-140],[60,-148],[57,-157],[62,-166],[66,-163]];
+const GL=[[60,-44],[66,-38],[76,-18],[82,-30],[83,-50],[78,-70],[70,-55],[65,-52]];
+const EU=[[36,-9],[43,-9],[48,-4],[51,2],[54,8],[58,6],[63,10],[70,20],[70,40],[60,40],[50,40],[42,28],[38,24],[36,15],[38,0]];
+function gp(lat,lon,lon0,lat0=18){const r=PI/180,l=(lon-lon0)*r,f=lat*r,f0=lat0*r;const c=Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(l);return [Math.cos(f)*Math.sin(l),-(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(l)),c>0]}
+function gline(x,y,R,pts,lon0,c,w,dash){g.strokeStyle=c;g.lineWidth=w;if(dash)g.setLineDash(dash);g.beginPath();let pen=false;for(const [la,lo] of pts){const [px,py,v]=gp(la,lo,lon0);if(v){pen?g.lineTo(x+px*R,y+py*R):g.moveTo(x+px*R,y+py*R);pen=true}else pen=false}g.stroke();if(dash)g.setLineDash([])}
+function gpoly(x,y,R,pts,lon0,c){g.save();g.beginPath();g.arc(x,y,R,0,TAU);g.clip();g.fillStyle=c;g.beginPath();let any=false;for(const [la,lo] of pts){const [px,py,v]=gp(la,lo,lon0);if(!v){continue}any?g.lineTo(x+px*R,y+py*R):g.moveTo(x+px*R,y+py*R);any=true}if(any){g.closePath();g.fill();g.strokeStyle='rgba(40,60,40,.6)';g.lineWidth=.25;g.stroke()}g.restore()}
+function globe(x,y,R,lon0,o={}){O('#4a90d0',x,y,R,.5);const land=pts=>{const vis=pts.filter(([a,b])=>gp(a,b,lon0)[2]).length;if(vis>pts.length*.6)gpoly(x,y,R,pts,lon0,'#8fbf6a')};land(NA);land(GL);land(EU);
+ if(o.zones)for(let z=-180;z<180;z+=30){const P2=[];for(let la=-80;la<=80;la+=10)P2.push([la,z]);for(let la=80;la>=-80;la-=10)P2.push([la,z+15]);g.save();g.globalAlpha=.18;gpoly(x,y,R,P2,lon0,'#ffcf24');g.restore()}
+ for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=5)pts.push([la,lo]);gline(x,y,R,pts,lon0,lo===0&&o.prime?'#d42a20':lo===-180&&o.date?'#8a3fc0':'rgba(255,255,255,.55)',(lo===0&&o.prime)||(lo===-180&&o.date)?.7:.22)}
+ for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=5)pts.push([la,lo]);gline(x,y,R,pts,lon0,la===0&&o.equator?'#ffcf24':'rgba(255,255,255,.55)',la===0&&o.equator?.7:.22)}
+ if(o.night!==undefined){g.save();g.beginPath();g.arc(x,y,R,0,TAU);g.clip();const P2=[];for(let la=-90;la<=90;la+=6)P2.push([la,o.night]);for(let la=90;la>=-90;la-=6)P2.push([la,o.night+180]);g.globalAlpha=.4;gpoly(x,y,R,P2,lon0,'#0a1030');g.restore()}
+ if(o.mark){const [px,py,v]=gp(o.mark[0],o.mark[1],lon0);if(v){O('#d42a20',x+px*R,y+py*R,.7,.2)}}
+ g.save();g.globalAlpha=.25;O('#fff',x-R*.35,y-R*.35,R*.3,0);g.restore();g.strokeStyle=K;g.lineWidth=.5;g.beginPath();g.arc(x,y,R,0,TAU);g.stroke()}
+function stand(x,y,R){g.strokeStyle='#8a6a3a';g.lineWidth=.8;g.beginPath();g.arc(x,y,R+1.2,PI*.6,PI*1.6);g.stroke();L('#8a6a3a',.9,x,y+R+1.2,x,y+R+4);P('#8a6a3a',[[x-4,y+R+4],[x+4,y+R+4],[x+3,y+R+5.4],[x-3,y+R+5.4]],.35)}
+/* ===== a cross-country training flight down a river valley: the land below and its VNC, one stop per idea about measuring distance ===== */
+const GY=42,SW=46,GAP=46,STR=SW+GAP;
+const PANS=['title','why','grat','lat','lon','miles','scale','vnc','chk1','pilot','dr','ins','sat','chk2','ruler','measure','strip','long','ns','act','chk3','end'];
+const ORDERS=PANS.slice();
+const pxx=id=>PANS.indexOf(id)*STR;
+let CURID='title';
+function stOf(id){const a=ORDERS.indexOf(CURID),b=ORDERS.indexOf(id);if(a>b)return 9;if(a<b)return 0;return W.ST}
+const live=id=>CURID===id;
+function ap(id,i){const st=stOf(id);if(st<=i)return 0;if(live(id)&&W.ST===i+1)return sm(clamp(W.SE*1.6));return 1}
+function fitR([x0,y0,x1,y1],pad=1){const w=x1-x0+pad*2,h=y1-y0+pad*2,s=min(78/w,80/h,2.4);return [s,(x0+x1)/2+3/s,(y0+y1)/2]}
+function lab(t,x,y,c='#1d3f7a',sz=1.5){pill(t,x,y,c,'#fff',sz)}
+function arrow(x1,y1,x2,y2,c,w=.6,hd=1){L(c,w,x1,y1,x2,y2);const a=atan2(y2-y1,x2-x1);P(c,[[x2,y2],[x2-cos(a-.45)*hd*2.2,y2-sin(a-.45)*hd*2.2],[x2-cos(a+.45)*hd*2.2,y2-sin(a+.45)*hd*2.2]],.2)}
+function cloud(x,y,s=1,c='#fff'){O(c,x,y,3*s,.3,1.6*s);O(c,x+2.6*s,y-.8*s,2.4*s,.3,1.8*s);O(c,x+5*s,y,2.6*s,.3,1.4*s)}
+function stars(n,x0,y0,w,h){for(let k=0;k<n;k++){const a=.4+.6*abs(sin(T*1.3+k*2.1));al(a,()=>O('#fff',x0+R(k)*w,y0+R(k+50)*h,.18+.14*R(k+9),0))}}
+const NAV='#14213a',MAGN='#c2338a',PAPER='#f4f0e0',LANDT='#e3ebcc',WATER='#a9d3ec',WATER2='#5fa8d8',ROAD='#8d939a',CHROUTE='#d42a20';
+/* ---- the valley: one geography, drawn as land (from the aircraft) or as the VNC (on paper). 1 unit = 1 nm ---- */
+const A_=[8,6],B_=[38,35],BR_=[24,28],TOWN_=[19,18],WT_=[23,13.4],EL_=[36,18.6],LAKE_=[40,3.6];
+const bz=(t,a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;
+const RIV=(()=>{const S=[[[-2,34],[10,26],[16,40],[24,28]],[[24,28],[30,19],[36,24],[49,12]]],out=[];S.forEach(s=>{for(let i=0;i<=20;i++){const t=i/20;out.push([bz(t,s[0][0],s[1][0],s[2][0],s[3][0]),bz(t,s[0][1],s[1][1],s[2][1],s[3][1])])}});return out})();
+const HWY=[[10,-8],[24,28],[30.8,45]],RAIL=y=>14+.12*y;
+const TREES=[[3,20],[5,23],[2,26],[31,10],[33,8],[29,12],[44,27],[42,30],[45,33],[12,38],[15,41],[6,41],[27,39],[44,20],[41,24]];
+const HOUSES=[[15.4,16],[16,19.6],[17.6,22],[21.6,15.4],[22.2,20],[14,19],[18,13.8],[21.4,22.8]];
+function pl(pts,c,w){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+function alongP(pts,u){let tot=0;const d=[];for(let i=1;i<pts.length;i++){const l=hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);d.push(l);tot+=l}let s=u*tot;for(let i=0;i<d.length;i++){if(s<=d[i]){const f=s/d[i];return [mix(pts[i][0],pts[i+1][0],f),mix(pts[i][1],pts[i+1][1],f),atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])]}s-=d[i]}const n=pts.length-1;return [pts[n][0],pts[n][1],0]}
+function fields(){const C=['#a9c98a','#c9d98a','#e3d28a','#9cc07a','#b8cf8e','#d9c486','#8fb877','#c4d69c'];for(let i=0;i<8;i++)for(let j=0;j<8;j++){const x=-3+i*6.6+(R(i*9+j)-.5)*1.2,y=-8+j*6.8+(R(j*7+i+3)-.5)*1.2,c=C[floor(R(i*13+j*5)*C.length)];BX(c,x,y,6.6,6.8,0);const a=R(i+j*3)>.5;g.save();g.beginPath();g.rect(x,y,6.6,6.8);g.clip();for(let k=0;k<6;k++)a?L('rgba(80,70,30,.13)',.18,x+k*1.2,y,x+k*1.2,y+6.8):L('rgba(80,70,30,.13)',.18,x,y+k*1.2,x+6.6,y+k*1.2);g.restore()}
+ for(let i=0;i<9;i++)L('rgba(110,90,50,.35)',.25,-3+i*6.6,-8,-3+i*6.6,46);for(let j=0;j<9;j++)L('rgba(110,90,50,.35)',.25,-3,-8+j*6.8,50,-8+j*6.8)}
+function treeTop(x,y,r=1.3){O('#3f7a4a',x,y,r,.3);O('#5a9a5a',x-r*.3,y-r*.3,r*.45,0)}
+function houseTop(x,y,c){BX(c,x-1,y-.8,2,1.6,.25);L('rgba(0,0,0,.35)',.15,x-1,y,x+1,y)}
+function airportTop(x,y,a,lab0){g.save();g.translate(x,y);g.rotate(a);BX('#6a7078',-5,-1,10,2,.3);for(let k=0;k<4;k++)BX('#fff',-3.6+k*2,-.12,1.1,.24,0);BX('#fff',-4.8,-.7,.3,1.4,0);BX('#fff',4.5,-.7,.3,1.4,0);BX('#9aa0a6',-1.6,1,3.2,1.6,.25);BX('#d8dce0',-3.6,1.6,1.8,1.2,.2);g.restore()}
+function landTop(o={}){fields();
+ /* lake, river, roads, rail */const lk=[];for(let i=0;i<18;i++){const a=i*TAU/18,q=.85+.25*R(i+70);lk.push([LAKE_[0]+cos(a)*5.6*q,LAKE_[1]+sin(a)*3.3*q])}P(WATER,lk,.4);
+ pl(RIV,K,3);pl(RIV,WATER2,2.3);for(let k=0;k<5;k++){const [x,y]=alongP(RIV,(T*.03+k/5)%1);L('rgba(255,255,255,.7)',.2,x-.6,y,x+.6,y)}
+ pl(HWY,K,1.7);pl(HWY,ROAD,1.2);g.setLineDash([.8,.8]);pl(HWY,'#ffe07a',.18);g.setLineDash([]);
+ BX('#8d939a',BR_[0]-1.6,BR_[1]-1.2,3.2,2.4,.3);
+ L('#5a4a3a',.5,-3,RAIL(-3),50,RAIL(50));for(let x=-3;x<50;x+=.9)L('#5a4a3a',.18,x,RAIL(x)-.5,x,RAIL(x)+.5);
+ TREES.forEach(([x,y],i)=>{treeTop(x,y,1.1+R(i)*.6);treeTop(x+1.3,y+.8,.9)});
+ HOUSES.forEach(([x,y],i)=>houseTop(x,y,['#d42a20','#f2f2f2','#1f6fb5','#e9c46a'][i%4]));
+ O('#d8dce0',WT_[0],WT_[1],1.2,.35);O('#8d97a3',WT_[0],WT_[1],.5,.2);
+ BX('#d9cbb0',EL_[0]-1.6,EL_[1]-2.6,1.4,2.4,.3);BX('#d9cbb0',EL_[0]+.2,EL_[1]-2.6,1.4,2.4,.3);BX('#c9b99a',EL_[0]-2,EL_[1]-.3,4,.9,.25);
+ airportTop(A_[0],A_[1],-.35);airportTop(B_[0],B_[1],.5);
+ /* life: a car on the highway, a train on the rail */const [cx,cy,ca]=alongP(HWY,(T*.04)%1);g.save();g.translate(cx,cy);g.rotate(ca);BX('#d42a20',-.6,-.35,1.2,.7,.15);g.restore();
+ const tx=((T*1.6)%70)-12;for(let k=0;k<5;k++){const x=tx-k*1.7;BX(k?'#1f6fb5':'#ffcf24',x-.75,RAIL(x)-.45,1.5,.9,.15)}
+ if(o.shadows!==false)for(let k=0;k<3;k++){const x=((k*23+T*1.2)%80)-18,y=-3+k*16;al(.14,()=>O('#1c2a3a',x,y,5,0,2.6))}}
+/* the VNC: the same valley as chart symbols */
+function chartTop(o={}){BX(PAPER,-4,-10,56,58,0);P(LANDT,[[-4,-10],[52,-10],[52,48],[-4,48]],0);for(let k=0;k<6;k++){const x=R(k+30)*46,y=-6+R(k+40)*46;al(.6,()=>O('#d4e0b4',x,y,4+R(k)*4,0,2+R(k+2)*3))}
+ for(let i=0;i<5;i++){const x=5.75+i*11.5;L('rgba(31,79,168,.55)',.22,x,-10,x,48);for(let y=-7;y<=43;y++)L('rgba(31,79,168,.55)',.15,x-(y%5?.35:.7),y,x+(y%5?.35:.7),y)}
+ for(let j=0;j<6;j++){const y=-7+j*10;L('rgba(31,79,168,.55)',.22,-4,y,52,y);for(let x=0;x<=46;x+=1)L('rgba(31,79,168,.4)',.12,x,y-(x%5?.3:.6),x,y+(x%5?.3:.6))}
+ const lk=[];for(let i=0;i<18;i++){const a=i*TAU/18,q=.85+.25*R(i+70);lk.push([LAKE_[0]+cos(a)*5.6*q,LAKE_[1]+sin(a)*3.3*q])}P('#bfe0f2',lk,0);pl(lk.concat([lk[0]]),'#3a7ab8',.3);
+ pl(RIV,'#3a7ab8',.9);pl(HWY,'#14161c',.55);pl(HWY,'#f4d06a',.25);L('#14161c',.3,-3,RAIL(-3),50,RAIL(50));for(let x=-3;x<50;x+=1.6)L('#14161c',.18,x,RAIL(x)-.4,x,RAIL(x)+.4);
+ TREES.forEach(([x,y])=>O('rgba(90,150,90,.5)',x,y,1.4,0));
+ const tw=[];for(let i=0;i<12;i++){const a=i*TAU/12,q=.8+.3*R(i+90);tw.push([TOWN_[0]+cos(a)*4.2*q,TOWN_[1]+sin(a)*3.8*q])}P('#f7d36a',tw,.25);
+ O(null,WT_[0],WT_[1],.5,.25);L(K,.25,WT_[0],WT_[1]-.5,WT_[0],WT_[1]-1.2);L(K,.3,EL_[0]-.8,EL_[1],EL_[0]+.8,EL_[1]);L(K,.3,EL_[0],EL_[1],EL_[0],EL_[1]-1.2);
+ [A_,B_].forEach(([x,y],i)=>{g.strokeStyle=MAGN;g.lineWidth=.35;g.beginPath();g.arc(x,y,1.8,0,TAU);g.stroke();g.save();g.translate(x,y);g.rotate(i?.5:-.35);BX(MAGN,-1.4,-.25,2.8,.5,0);g.restore()});
+ if(o.labels!==false){txt('A',A_[0]-3,A_[1]-1.6,1.6,MAGN);txt('B',B_[0]+3,B_[1]+1.2,1.6,MAGN)}
+ if(o.route){const u=o.route===true?1:o.route;L(CHROUTE,.6,A_[0],A_[1],mix(A_[0],B_[0],u),mix(A_[1],B_[1],u));O(null,A_[0],A_[1],2.6,.3);if(u>=1)O(null,B_[0],B_[1],2.6,.3)}}
+/* the plane from above, small, with its shadow */
+function planeTop(x,y,a,s=.18,sh=1){if(sh)al(.2,()=>{g.save();g.translate(x+2,y+2.4);g.rotate(a);g.scale(s,s);P('#1c2a3a',[[-14,-1],[14,-1],[14,1],[-14,1]],0);P('#1c2a3a',[[-20,-1.6],[18,-1.6],[18,1.6],[-20,1.6]],0);g.restore()});bigTop(x,y,s,{},a)}
+/* the ICAO ruler: zero at local x 0, 1 unit = 1 nm on the 1 : 500 000 nm edge */
+function ruler(x,y,len,a,o={}){g.save();g.translate(x,y);g.rotate(a);const h=3.4;
+ P('rgba(236,246,252,.86)',[[-2.4,-h],[len+2,-h],[len+2,h],[-2.4,h]],.4);L('rgba(255,255,255,.9)',.3,-2,-h+.5,len+1.6,-h+.5);
+ if(o.hi)al(.55+.25*sin(T*4),()=>BX('rgba(255,207,36,.8)',-2.3,-h,len+4.2,1.9,0));
+ const rows=[[-h,1,1,10,1],[-.15,-1,1/1.1508,10,.7],[.15,1,.5,20,.7],[h,-1,.5/1.1508,20,.7]];
+ rows.forEach(([ry,dir,sp,big,lw],ri)=>{L(K,.12,-.2,ry,len+.2,ry);for(let n=0;n*sp<=len+.01;n++){const xx=n*sp,l=n%big===0?1.1:n%5===0?.75:.4;L(K,(n%big?.08:.16)*(ri?1:1.4),xx,ry,xx,ry+dir*l);if(n%big===0&&n*sp<len-1)txt(String(n),xx+.1,ry+dir*(ri?1.55:1.75),ri?.62:.95,ri?'#5f6873':K)}});
+ txt('NM',len+.9,-h+1,.7,'#d42a20');txt('MT',len+.9,-.9,.6,'#5f6873');txt('NM',len+.9,.9,.6,'#5f6873');txt('MT',len+.9,h-1,.6,'#5f6873');
+ txt('1 : 500 000',len*.5,-.75,.75,'#1d3f7a',undefined,700);txt('1 : 1 000 000',len*.5,.78,.62,'#5f6873',undefined,700);
+ if(o.read!==undefined){const xx=o.read;L('#d42a20',.35,xx,-h-1,xx,-h+1.2)}g.restore()}
+function pencil(x,y,a=-.7){g.save();g.translate(x,y);g.rotate(a);P('#ffcf24',[[0,0],[1.4,-.7],[9,-.7],[9,.7],[1.4,.7]],.25);P('#f3d9b0',[[0,0],[1.4,-.7],[1.4,.7]],.2);O('#14161c',.2,0,.25,0);BX('#e88a8a',9,-.7,1.6,1.4,.2);g.restore()}
+/* a paper strip with pencil marks at the given distances */
+function strip(x,y,len,a,marks=[],o={}){g.save();g.translate(x,y);g.rotate(a);BX('#ffffff',-1.5,-1.3,len+3,2.6,.3);for(let k=0;k<4;k++)L('rgba(180,196,210,.5)',.1,-1.2,-.6+k*.45,len+1.2,-.6+k*.45);marks.forEach(([d,t,c])=>{L(c||'#14161c',.3,d,-1.3,d,.6);if(t)txt(t,d,1.05*-1+2.0,.8,c||'#14161c')});g.restore()}
+/* the graduated scale from the back of the legend: rows nm, statute miles, km */
+function scaleBar(x,y,n,k=1,o={}){const rows=[['NM',1,'#14161c'],['MT',1/1.1508,'#5f6873'],['KM',1/1.852,'#5f6873']];rows.forEach(([t,u,c],i)=>{const yy=y+i*4;const hl=o.hi===i;if(hl)BX('rgba(255,207,36,.55)',x-1,yy-1.2,n*k+2,2.4,0);
+ for(let m=0;m*u*k<n*k-.01;m+=(i?2:1)){const w=min((i?2:1)*u*k,n*k-m*u*k);BX((m/(i?2:1))%2?'#fff':c,x+m*u*k,yy-.35,w,.7,.15)}
+ for(let m=0;m*u*k<=n*k+.01;m+=(i?10:5)){L(c,.15,x+m*u*k,yy-.8,x+m*u*k,yy+.8);txt(String(m),x+m*u*k,i?yy-1.3:yy+1.45,i?.62:.8,c)}txt(t,x-2.2,yy,.8,c,undefined,700)})}
+/* backgrounds */
+function skyAbove(nt){BX(lg(0,-7,0,12,nt?'#16203a':'#6fb8ea',nt?'#2c3a5a':'#d6eefb'),0,-7,SW,24,0);if(nt)stars(30,0,-7,SW,20);else for(let k=0;k<3;k++){const x=((k*19+T*1.2)%62)-10;cloud(x,-3+k*2.6,.55)}}
+function desk(){BX('#a07444',0,-7,SW,GY+8,0);for(let k=0;k<10;k++)L('rgba(80,45,15,.16)',.25,0,-5+k*5+sin(k)*1.4,SW,-4+k*5);for(let k=0;k<20;k++)O('rgba(80,45,15,.12)',R(k)*SW,-6+R(k+9)*48,.6,0,.2)}
+function kneeboard(x,y,w,h,a=0,fn){g.save();g.translate(x,y);g.rotate(a);BX('#3a3f4a',-w/2-1,-h/2-1.4,w+2,h+2.4,.45);BX(PAPER,-w/2,-h/2,w,h,.3);g.save();g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();if(fn)fn();g.restore();BX('#9aa3ad',-3,-h/2-2,6,1.6,.35);L('#9aa3ad',.3,-w/2-1,h/2-.5,w/2+1,h/2-.5);g.restore()}
+function gyroBox(x,y){BX('#2b3038',x-6,y-6,12,12,.45);gyroRotor(x-1.6,y,2.8,.3,1.6,T*.25);BX('#1f6f4a',x+2.2,y-4.4,3.2,3.2,.3);for(let k=0;k<4;k++){L('#ffcf24',.15,x+2.6+k*.8,y-4.4,x+2.6+k*.8,y-5.2);L('#ffcf24',.15,x+2.6+k*.8,y-1.2,x+2.6+k*.8,y-.4)}O(sin(T*6)>0?'#2fbf4f':'#1a5a2a',x+4.6,y+4.6,.35,0)}
+function satellite(x,y,s=1,a=0){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);BX('#1f4fa8',-6.4,-1.1,4.4,2.2,.3);BX('#1f4fa8',2,-1.1,4.4,2.2,.3);for(let k=1;k<3;k++){L('#9ac0f0',.12,-6.4+k*1.46,-1.1,-6.4+k*1.46,1.1);L('#9ac0f0',.12,2+k*1.46,-1.1,2+k*1.46,1.1)}L(K,.25,-2,0,2,0);BX('#c9a24a',-1.4,-1.6,2.8,3.2,.35);L(K,.2,0,1.6,0,2.6);O('#d8dce0',0,2.8,.5,.2);g.restore()}
+function gpsUnit(x,y,w,h){RR('#1b1f27',x-w/2,y-h/2,w,h,.8,.45);BX('#2a4a3a',x-w/2+1,y-h/2+1,w-2,h-3,.3);g.save();g.beginPath();g.rect(x-w/2+1,y-h/2+1,w-2,h-3);g.clip();g.translate(x,y-1);const sx=(w-2)/46,sy=(h-3)/50;g.scale(sx*1.6,sy*1.6);g.translate(-23-((T*.6)%6),-18);
+ pl(RIV,'#4aa0e0',.9);pl(HWY,'#c9ced4',.5);L(MAGN,1,A_[0],A_[1],B_[0],B_[1]);g.restore();P('#fff',[[x,y-2.6],[x+.9,y-.4],[x,y-.9],[x-.9,y-.4]],.2);txt('LE GPS',x-w/2+2.4,y+h/2-1,1,'#ffcf24');for(let k=0;k<3;k++)O('#5f6873',x+w/2-2.4-k*1.8,y+h/2-1,.5,.2)}
+function orFlag(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);L(K,.3,0,0,0,-4);P('#fff',[[0,-4],[2.4,-4],[2.4,-1.6],[0,-1.6]],.25);P('#f07a1a',[[0,-4],[2.4,-1.6],[0,-1.6]],0);g.restore()}
+function clock(x,y,r,h,m){O('#fff',x,y,r,.4);for(let i=0;i<12;i++){const a=i*TAU/12;L(K,.18,x+r*.85*cos(a),y+r*.85*sin(a),x+r*.7*cos(a),y+r*.7*sin(a))}const ah=((h%12)+m/60)/12*TAU-PI/2,am=m/60*TAU-PI/2;L(K,.45,x,y,x+r*.5*cos(ah),y+r*.5*sin(ah));L('#d42a20',.3,x,y,x+r*.8*cos(am),y+r*.8*sin(am))}
+function basketball(x,y,r){O('#e8862a',x,y,r,.5);g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.clip();const sp=T*.8;L(K,.35,x-r,y,x+r,y);L(K,.35,x+r*.15*sin(sp),y-r,x+r*.15*sin(sp),y+r);g.strokeStyle=K;g.lineWidth=.35;g.beginPath();g.ellipse(x-r*.9,y,r*.55,r*1.1,0,-PI/2,PI/2);g.stroke();g.beginPath();g.ellipse(x+r*.9,y,r*.55,r*1.1,0,PI/2,PI*1.5);g.stroke();g.restore();O('rgba(255,255,255,.22)',x-r*.35,y-r*.4,r*.3,0)}
+/* ===== the panels ===== */
+const PAN={
+ title(st){landTop();const u=(T*.05)%1,px=mix(A_[0],B_[0],u),py=mix(A_[1],B_[1],u);g.setLineDash([1.2,.8]);L(CHROUTE,.55,A_[0],A_[1],B_[0],B_[1]);g.setLineDash([]);O(null,A_[0],A_[1],2.8,.35);O(null,B_[0],B_[1],2.8,.35);
+  planeTop(px,py,atan2(B_[1]-A_[1],B_[0]-A_[0]),.2);lab('A',A_[0]-4.2,A_[1]+2,'#c2338a',1.5);lab('B',B_[0]-4.4,B_[1]+.6,'#c2338a',1.5);lab('QUELLE DISTANCE?',30,8,'#d42a20',1.5)},
+ why(st){skyAbove();BX('#8fb877',0,10,SW,8,0);for(let k=0;k<10;k++)BX(['#c9d98a','#a9c98a','#e3d28a'][k%3],k*4.8-((T*.8)%4.8),11+(k%3),4.2,1.6,0);pl([[-2,16],[10,13.6],[24,15],[48,12.6]],WATER2,1.1);for(let k=0;k<6;k++)houseTop(30+k*1.7,10.6+(k%2)*.6,['#d42a20','#f2f2f2','#1f6fb5'][k%3]);BX('#d9cbb0',6,8.4,1.2,2.6,.25);BX('#d9cbb0',7.4,8.4,1.2,2.6,.25);P('#f4f4f4',[[14,17.2],[16,12.6],[30,12.6],[32,17.2]],.45);O('#d8dce0',23,12.4,1.2,.35);blur(23,12.4,8,.6);
+  P('#2b3038',[[0,17],[SW,17],[SW,GY+1],[0,GY+1]],.5);BX('#1d2127',0,17,SW,2.2,.4);
+  /* the pilot's leg and the kneeboard with the route measured */P('#26406e',[[4,43],[10,24],[34,22],[40,43]],.5);
+  kneeboard(23,31,26,17,-.05,()=>{g.save();g.translate(0,0);g.scale(.5,.38);g.translate(-23,-20);chartTop({route:1});ruler(A_[0],A_[1],46,atan2(B_[1]-A_[1],B_[0]-A_[0]),{read:hypot(B_[0]-A_[0],B_[1]-A_[1])});g.restore()});
+  pencil(37,28+sin(T*1.5)*.4,-.9);lab('42 NM',34,40,'#d42a20',1.3);lab('PLANIFICATION DU VOL',23,20.4,'#2f8a3a',1.25);for(let k=0;k<3;k++)O('#4a515c',8+k*14,19,.35,0)},
+ grat(st){BX(lg(0,-7,0,40,'#1c2a4a','#2c4470'),0,-7,SW,GY+8,0);stars(30,0,-7,SW,GY+8);const lon0=-80+T*5;
+  globe(17,13,13,lon0,{});if(ap('grat',0))al(ap('grat',0),()=>{for(let la=-60;la<=60;la+=30){const p=[];for(let lo=-180;lo<=180;lo+=5)p.push([la,lo]);gline(17,13,13,p,lon0,'#ffcf24',.35)}for(let lo=-180;lo<180;lo+=30){const p=[];for(let la=-90;la<=90;la+=5)p.push([la,lo]);gline(17,13,13,p,lon0,'#ffcf24',.35)}});
+  stand(17,13,13);const by=31-abs(sin(T*2.2))*6;O('rgba(0,0,0,.25)',36,38.6,4*(1-(31-by)/14),0,.8);basketball(36,by,6);
+  al(ap('grat',0),()=>lab('CERCLES QUI SE CROISENT',17,-4.4,'#a87a10',1.3));al(ap('grat',1),()=>lab('LIGNES D’UN BALLON DE BASKET',33,22,'#e2733a',1.2))},
+ lat(st){BX(lg(0,-7,0,40,'#1c2a4a','#2c4470'),0,-7,SW,GY+8,0);stars(30,0,-7,SW,GY+8);const lon0=-75,cx=20,cy=17,r=15;globe(cx,cy,r,lon0,{equator:1});
+  al(ap('lat',0),()=>{for(let la=-75;la<=75;la+=15){if(!la)continue;const p=[];for(let lo=-180;lo<=180;lo+=5)p.push([la,lo]);gline(cx,cy,r,p,lon0,'rgba(255,207,36,.9)',.35)}lab('ÉQUATEUR 0°',cx+r-2,cy+4,'#a87a10',1.2)});
+  al(ap('lat',1),()=>{const [nx,ny]=gp(90,0,lon0),[sx,sy]=gp(-90,0,lon0);O('#d42a20',cx+nx*r,cy+ny*r,.7,.2);lab('90° N',cx+9,cy-r+.6,'#d42a20',1.25);lab('90° S',cx+8,cy+r+1.2,'#1f6fb5',1.25);const q=(T*.25)%1,la=-90+180*q;const [px,py,v]=gp(la,-100,lon0);if(v)O('#fff',cx+px*r,cy+py*r,.55,.2)});
+  al(ap('lat',2),()=>{const [px,py]=gp(45.5,-75.7,lon0);O('#d42a20',cx+px*r,cy+py*r,.8,.25);L('#fff',.25,cx+px*r,cy+py*r,34,5);lab('45° 25′ 30″ N',37,3.6,'#14161c',1.3)})},
+ lon(st){BX(lg(0,-7,0,40,'#1c2a4a','#2c4470'),0,-7,SW,GY+8,0);stars(30,0,-7,SW,GY+8);const lon0=-35+8*sin(T*.3),cx=21,cy=17,r=15;globe(cx,cy,r,lon0,{prime:ap('lon',1)>0});
+  al(ap('lon',0),()=>{for(let lo=-165;lo<180;lo+=15){const p=[];for(let la=-90;la<=90;la+=5)p.push([la,lo]);gline(cx,cy,r,p,lon0,'rgba(255,207,36,.85)',.3)}const [nx,ny]=gp(90,0,lon0);O('#ffcf24',cx+nx*r,cy+ny*r,.8,.25);lab('PÔLE',cx+nx*r+5,cy+ny*r-1,'#a87a10',1.2)});
+  al(ap('lon',1),()=>{const [px,py,v]=gp(51.5,0,lon0);if(v){O('#d42a20',cx+px*r,cy+py*r,.7,.2);L('#fff',.25,cx+px*r,cy+py*r,39,4)}lab('0° : GREENWICH',38,2.6,'#d42a20',1.25)});
+  al(ap('lon',2),()=>{arrow(cx-3,cy+r+3.4,cx-13,cy+r+3.4,'#1f6fb5',.5,.7);arrow(cx+3,cy+r+3.4,cx+13,cy+r+3.4,'#2f8a3a',.5,.7);lab('180° W',cx-10,cy+r+6.6,'#1f6fb5',1.2);lab('180° E',cx+10,cy+r+6.6,'#2f8a3a',1.2)})},
+ miles(st){skyAbove();BX('#8fb877',0,12,SW,32,0);fields();BX('rgba(255,255,255,.35)',0,-7,SW,GY+8,0);skyAbove();
+  /* the curve of the earth with one minute of latitude on a meridian */g.save();g.beginPath();g.arc(23,62,52,0,TAU);g.clip();BX('#9cc07a',-10,0,70,50,0);for(let k=0;k<30;k++)BX(['#c9d98a','#a9c98a','#e3d28a'][k%3],R(k)*46,10+R(k+5)*10,3+R(k+2)*3,1.4,0);for(let k=-4;k<=4;k++){const a=PI*1.5+k*.05;L('rgba(31,79,168,.4)',.2,23+cos(a)*52,62+sin(a)*52,23+cos(a)*30,62+sin(a)*30)}for(let k=1;k<4;k++){g.strokeStyle='rgba(31,79,168,.3)';g.lineWidth=.2;g.beginPath();g.arc(23,62,52-k*3,PI*1.2,PI*1.8);g.stroke()}g.restore();g.strokeStyle='#3a7ab8';g.lineWidth=.8;g.beginPath();g.arc(23,62,52,PI*1.2,PI*1.8);g.stroke();
+  const a0=PI*1.47,a1=PI*1.53;al(ap('miles',0),()=>{g.strokeStyle='#d42a20';g.lineWidth=1.6;g.beginPath();g.arc(23,62,52,a0,a1);g.stroke();lab('1′ DE LATITUDE',23,5.6,'#d42a20',1.2)});
+  const gw=k=>live('miles')&&W.ST===k+1?sm(clamp(W.SE*.8)):ap('miles',k)?1:0;
+  BX('rgba(255,255,255,.92)',2,17,42,24,.45);const nm=36.5*gw(0),smi=31.7*gw(1);
+  txt('MILLE MARIN',4,20.6,1.4,'#1d3f7a','left');BX('#1f6fb5',4,22.4,max(.01,nm),3,.35);if(gw(0)>.98)lab('6 080 PI',4+36.5/2,27.6,'#1f6fb5',1.3);
+  txt('MILLE TERRESTRE',4,31,1.4,'#5f6873','left');BX('#ffcf24',4,32.8,max(.01,smi),3,.35);if(gw(1)>.98)lab('5 280 PI',4+31.7/2,38,'#a87a10',1.3);
+  planeTop(((T*3)%60)-8,1,0,.12,0)},
+ scale(st){landTop({shadows:false});BX('rgba(20,30,50,.18)',0,-7,SW,GY+8,0);
+  /* a stretch of ground measured, and the same stretch on a tiny chart card */const g0=[6,2],g1=[40,2];al(.9,()=>BX('rgba(255,255,255,.75)',3,-3,40,9,.35));arrow(g0[0]+3,g1[1],g1[0],g1[1],'#d42a20',.5,.7);arrow(g1[0]-3,g1[1],g0[0],g1[1],'#d42a20',.5,.7);
+  g.save();g.translate(23,30);g.rotate(-.04);BX('#3a3f4a',-9,-6.6,18,12.4,.45);BX(PAPER,-8,-5.6,16,10.4,.3);g.save();g.beginPath();g.rect(-8,-5.6,16,10.4);g.clip();g.scale(.34,.2);g.translate(-23,-18);chartTop({labels:false});g.restore();arrow(-5,-3.6,-3.2,-3.6,'#d42a20',.3,.35);arrow(-3.4,-3.6,-5.2,-3.6,'#d42a20',.3,.35);g.restore();
+  al(.6,()=>{g.setLineDash([.8,.8]);L('#fff',.3,18.6,26.4,6,6);L('#fff',.3,20.4,26.4,40,6);g.setLineDash([])});
+  al(ap('scale',0),()=>{lab('AU SOL',23,-1,'#14161c',1.3);lab('SUR LA CARTE',23,39.4,'#14161c',1.3)});
+  al(ap('scale',1),()=>{lab('250 POUCES',23,5.2,'#d42a20',1.35);lab('1 POUCE',12,27,'#d42a20',1.3);lab('1 : 250',34,20,'#1d3f7a',1.6)})},
+ vnc(st){desk();g.save();g.translate(1,1);g.rotate(-.03);BX('rgba(0,0,0,.2)',1,-4,36,44,0);g.save();g.beginPath();g.rect(0,-5,36,44);g.clip();g.translate(0,-5);g.scale(36/46,44/50);g.translate(0,7);chartTop({route:1});g.restore();g.strokeStyle=K;g.lineWidth=.45;g.strokeRect(0,-5,36,44);g.restore();
+  BX('#1d3f7a',3,30,14,8,.4);txt('VNC',10,32.6,2.4,'#fff');txt('1 : 500 000',10,35.8,1.2,'#ffcf24');
+  /* an altitude and speed gauge beside the chart */BX('#e9edf1',38.6,-5,6.4,44,.4);const lv=ap('vnc',1);for(let k=0;k<9;k++)L('#5f6873',.15,38.6,-3+k*5,40,-3+k*5);
+  al(lv,()=>{L('#d42a20',.5,38,6,45.6,6);txt('18 000 PI',41.8,4.6,1,'#d42a20',undefined,800);BX('rgba(47,138,58,.25)',38.8,6.3,6,31.5,0);AC(41.8,22+sin(T)*5,.24,()=>light({fly:1,body:'#fff',stripe:'#d42a20'}))});
+  al(ap('vnc',0),()=>{orFlag(B_[0]*36/46+1,(B_[1]+7)*44/50-4,.6);lab('VISUEL',18,-1.6,'#2f8a3a',1.3)});
+  al(lv,()=>lab('MOINS DE 300 NŒUDS',22,41.2,'#1f6fb5',1.2));
+  al(ap('vnc',2),()=>{BX('#fff',19,32,17,6,.35);for(let k=0;k<4;k++)BX(k%2?'#fff':'#14161c',20.5+k*3.5,35.2,3.5,.8,.15);txt('1 PO = 8 MILLES',27.5,33.6,1.05,'#14161c')})},
+ pilot(st){landTop();const u=(T*.045)%1,px=mix(A_[0],B_[0],u),py=mix(A_[1],B_[1],u);planeTop(px,py,atan2(B_[1]-A_[1],B_[0]-A_[0]),.2);
+  const lm=[[TOWN_[0]-1,TOWN_[1]+4,'VILLE'],[BR_[0],BR_[1],'PONT'],[LAKE_[0],LAKE_[1]+.4,'LAC'],[EL_[0],EL_[1],'SILOS À GRAIN']];
+  al(ap('pilot',0),()=>lm.forEach(([x,y,t],i)=>{const on=hypot(px-x,py-y)<9;g.strokeStyle=on?'#ffcf24':'rgba(255,255,255,.85)';g.lineWidth=on?.8:.45;g.beginPath();g.arc(x,y,3.2+(on?.5*sin(T*6):0),0,TAU);g.stroke();lab(t,x+(i==3?0:0),y+(i===2?5.6:-4.6),on?'#d42a20':'#14161c',1.1)}));
+  al(ap('pilot',1),()=>{lm.forEach(([x,y])=>orFlag(x+2.4,y+1.6,.55));BX('#fff',1,32.6,13,9,.4);orFlag(4,40,.8);O('#fff',10.6,37.2,2.4,.3);L('#d42a20',.35,10.6,37.2,10.6+sin(T)*1.6,37.2-cos(T)*1.6);lab('LA COURSE D’ORIENTATION',7.6,31.2,'#e2733a',1.15)})},
+ dr(st){chartTop();const hd=-.9,w=ap('dr',0),ga=atan2(B_[1]-A_[1],B_[0]-A_[0]);const H=[A_[0]+cos(ga-.28)*24,A_[1]+sin(ga-.28)*24],G=[A_[0]+cos(ga)*26,A_[1]+sin(ga)*26];
+  al(w,()=>{arrow(A_[0],A_[1],H[0],H[1],'#1f6fb5',.6,.8);arrow(H[0],H[1],G[0],G[1],'#2f8a3a',.6,.8);lab('VITESSE VRAIE',H[0]-1,H[1]-3,'#1f6fb5',1.15);lab('VENT',H[0]+5,H[1]+2.4,'#2f8a3a',1.15);for(let k=0;k<3;k++){const q=(T*.5+k/3)%1;al(1-q,()=>L('#2f8a3a',.3,8+k*8+q*6,-3+q*4,11+k*8+q*6,-2+q*4))}});
+  al(ap('dr',1),()=>{L(CHROUTE,.7,A_[0],A_[1],B_[0],B_[1]);const u=(T*.08)%1;planeTop(mix(A_[0],B_[0],u),mix(A_[1],B_[1],u),ga-.28,.13,0);lab('CAP',mix(A_[0],H[0],.45)+1,mix(A_[1],H[1],.45)-3,'#1f6fb5',1.1);lab('VITESSE SOL',30,24,'#d42a20',1.1);clock(9,34,4,10,(T*6)%60);lab('ETA',9,40.4,'#14161c',1.2)});
+  al(ap('dr',2),()=>{BX('#fff',30,-5,15,8.6,.4);AC(37.6,1.6,.42,()=>light({fly:1,body:'#fff',stripe:'#1f4fa8'}));lab('PILOTES PRIVÉS',37.6,5.4,'#1d3f7a',1.05)})},
+ ins(st){BX(lg(0,-7,0,12,'#6fb8ea','#d6eefb'),0,-7,SW,18,0);for(let k=0;k<3;k++){const x=((k*19+T*1.4)%62)-10;cloud(x,-2+k*2.4,.5)}BX('#8fb877',0,6,SW,6,0);for(let k=0;k<12;k++)BX(['#c9d98a','#a9c98a','#e3d28a'][k%3],((k*5-T*1.2)%60+60)%60-8,6.6+(k%3)*1.6,4.4,1.2,0);pl([[-2,10.6],[12,8.4],[26,9.8],[48,7.6]],WATER2,.9);for(let k=0;k<5;k++)houseTop(34+k*1.8,7.4+(k%2)*.5,['#d42a20','#f2f2f2','#1f6fb5'][k%3]);
+  BX('#2b3038',0,11,SW,GY-10,.5);BX('#1d2127',0,11,SW,2,.4);g.save();g.translate(11,24);g.scale(1.3,1.3);gyroBox(0,0);g.restore();
+  al(ap('ins',0),()=>{lab('GYROSCOPE',11,34.6,'#ffcf24',1.15);lab('ORDINATEUR',15,14.2,'#2f8a3a',1.1)});
+  RR('#1b1f27',22,16,21,17,.8,.45);BX('#0f2a2a',23.2,17.2,18.6,12.6,.3);g.save();g.beginPath();g.rect(23.2,17.2,18.6,12.6);g.clip();g.translate(23.2,17.2);g.scale(18.6/46,12.6/50);g.translate(0,7);pl(RIV,'#4aa0e0',1.6);pl(HWY,'#8d939a',1);L(MAGN,1.2,A_[0],A_[1],B_[0],B_[1]);const u=(T*.06)%1;const px=mix(A_[0],B_[0],u),py=mix(A_[1],B_[1],u);O('#fff',px,py,1.8,.3);g.restore();
+  al(ap('ins',1),()=>{const la=45+u2(),lo=75+u2()*.8;txt('N '+la.toFixed(3)+'°  W '+lo.toFixed(3)+'°',32.5,31.4,1.05,'#7fffb0');lab('POSITION EN TOUT TEMPS',32.5,14,'#d42a20',1.2);lab('INTÉGRÉ À L’AÉRONEF',23,39.6,'#1d3f7a',1.15)})},
+ sat(st){BX(lg(0,-7,0,30,'#0e1830','#3a5a8a'),0,-7,SW,GY+8,0);stars(34,0,-7,SW,22);g.save();g.beginPath();g.arc(23,88,62,0,TAU);g.clip();BX('#3a7ab8',-20,20,90,40,0);for(let k=0;k<6;k++)O('#5f9a4a',R(k+4)*46,30+R(k+9)*8,3+R(k)*3,0,1.4);g.restore();g.strokeStyle='#a9d3ec';g.lineWidth=.6;g.beginPath();g.arc(23,88,62,PI*1.2,PI*1.8);g.stroke();
+  const S3=[[7,0],[23,-3.6],[39,1]];S3.forEach(([x,y],i)=>{const xx=x+sin(T*.3+i*2)*2;satellite(xx,y,.8,.2*sin(T*.4+i));if(ap('sat',0))for(let k=0;k<3;k++){const q=(T*.6+k/3+i*.2)%1;al(ap('sat',0)*(1-q),()=>{g.strokeStyle='#ffcf24';g.lineWidth=.3;const tx=mix(xx,23,q),ty=mix(y+2,20,q);g.beginPath();g.arc(tx,ty,1.2,0,PI);g.stroke()})}});
+  AC(23,22,.9,()=>light({fly:1,body:'#fff',stripe:'#d42a20'}));al(ap('sat',0),()=>lab('SATELLITES EN ORBITE',23,6.6,'#a87a10',1.2));
+  al(ap('sat',1),()=>{BX('#2b3038',6,28,34,13.6,.45);gpsUnit(23,34.6,16,10.6);lab('LE GPS',35.6,30.4,'#d42a20',1.3);lab('AU TABLEAU DE BORD',12.4,39.8,'#1d3f7a',1.05)})},
+ ruler(st){chartTop({labels:false});BX('rgba(244,240,224,.55)',-4,-10,56,58,0);g.save();g.translate(4,10);g.scale(1.02,1.02);ruler(0,0,38,0,{hi:ap('ruler',1)>0});g.restore();
+  al(ap('ruler',0),()=>{const ys=[6.6,9.8,10.2,13.4];['','','',''].forEach(()=>0);[6.8,10,10.4,13.6].forEach((y,i)=>{L('rgba(20,22,28,.5)',.2,37,18.8,40.6,y)});lab('QUATRE ÉCHELLES',36,20,'#14161c',1.25)});
+  /* a magnifier on the zero end */const mx=14,my=29;g.save();g.beginPath();g.arc(mx,my,8.4,0,TAU);g.clip();BX(PAPER,mx-9,my-9,18,18,0);g.translate(mx,my);g.scale(2.6,2.6);g.translate(-4-2.4,-10+1);ruler(4,10,38,0,{hi:ap('ruler',1)>0});g.restore();O(null,mx,my,8.4,.6);L('#5a3a22',1.4,mx+6,my+6,mx+10,my+10);
+  al(ap('ruler',0),()=>lab('ZÉRO',mx,my+10.6,'#14161c',1.2));al(ap('ruler',1),()=>lab('1 : 500 000',32,26,'#1d3f7a',1.35));al(ap('ruler',2),()=>{lab('MILLES MARINS',31,31,'#d42a20',1.3);lab('NM',40.6,3.6,'#d42a20',1.1);L('#d42a20',.25,40.6,4.6,41.6,6.6)})},
+ measure(st){chartTop({route:ap('measure',2)>0});const ga=atan2(B_[1]-A_[1],B_[0]-A_[0]),D=hypot(B_[0]-A_[0],B_[1]-A_[1]);const s1=live('measure')&&W.ST===1?sm(clamp(W.SE*.7)):ap('measure',0)?1:0;
+  const s2=live('measure')&&W.ST===2?sm(clamp(W.SE*.6)):ap('measure',1)?1:0;const a=mix(.05,ga,s2),ox=mix(-8,A_[0],s1),oy=mix(14,A_[1],s1);
+  /* the ruler's nm edge (local y -3.4) is the measuring edge: shift it so that edge passes through A */const nx=-sin(a),ny=cos(a);ruler(ox+nx*3.4,oy+ny*3.4,46,a,{read:ap('measure',2)?D:undefined,hi:ap('measure',2)>0});
+  al(s1,()=>{g.strokeStyle='#ffcf24';g.lineWidth=.6;g.beginPath();g.arc(A_[0],A_[1],1.6+.4*sin(T*5),0,TAU);g.stroke();lab('ZÉRO SUR A',A_[0]+1,A_[1]-4.8,'#14161c',1.2)});
+  al(s2,()=>{g.strokeStyle='#ffcf24';g.lineWidth=.6;g.beginPath();g.arc(B_[0],B_[1],1.6+.4*sin(T*5),0,TAU);g.stroke();lab('B SUR LE MÊME BORD',32,41,'#14161c',1.15)});
+  al(ap('measure',2),()=>lab('42 NM',B_[0]-1,B_[1]-7,'#d42a20',1.6));pencil(6,30+sin(T)*.3,-1.9)},
+ strip(st){desk();g.save();g.beginPath();g.rect(1,-6,44,23);g.clip();g.translate(0,-2);chartTop({labels:false});g.restore();BX(null,1,-6,44,23,.45);
+  const C=[7,3],D=[37,8];O('#c2338a',C[0],C[1],.8,.25);O('#c2338a',D[0],D[1],.8,.25);txt('C',C[0]-2,C[1]-1.6,1.4,'#c2338a');txt('D',D[0]+2,D[1]-1.6,1.4,'#c2338a');
+  BX('#fdfaf0',1,20,44,20,.45);txt('ÉCHELLE GRADUÉE',23,22.2,1.1,'#1d3f7a',undefined,800);scaleBar(5,27,38,1,{hi:ap('strip',2)?0:undefined});
+  const dd=hypot(D[0]-C[0],D[1]-C[1]),ca=atan2(D[1]-C[1],D[0]-C[0]);const mv=live('strip')&&W.ST===3?sm(clamp(W.SE*.6)):ap('strip',2)?1:0;
+  const sx=mix(C[0],5,mv),sy=mix(C[1],27-1.7,mv),sa=mix(ca,0,mv);if(ap('strip',0))al(ap('strip',0),()=>strip(sx,sy,dd,sa,ap('strip',1)?[[0,'C','#c2338a'],[dd,'D','#c2338a']]:[]));
+  if(live('strip')&&W.ST===2)pencil(C[0]+(W.SE%2<1?0:dd*cos(ca)),C[1]+(W.SE%2<1?0:dd*sin(ca))-.4,-1);
+  al(ap('strip',0),()=>lab('PAPIER',22,12.4,'#14161c',1.2));al(ap('strip',2)*(mv>.95?1:0),()=>lab('30 NM',39.5,22.6,'#d42a20',1.4))},
+ long(st){desk();BX('#fdfaf0',1,-5,44,20,.45);txt('ÉCHELLE GRADUÉE : 0 À 15 NM',23,-2.4,1.1,'#1d3f7a',undefined,800);scaleBar(8,2.6,15,1.6,{hi:0});
+  /* the strip: marks at 0 and 36 nm, shown at 1.6 units per nm */const K2=1.6,len=36*K2;const s1=ap('long',0),shp=live('long')&&W.ST===2?clamp(W.SE*.35):ap('long',1)?1:0;
+  const shift=shp<.5?sm(clamp(shp*2))*15:15+sm(clamp(shp*2-1))*15;const x0=8-shift*K2;
+  g.save();g.beginPath();g.rect(1,-6,44,30);g.clip();strip(x0,.9,len,0,[[0,'C','#c2338a'],[len,'D','#c2338a']].concat(s1?[[15*K2,'15','#1f6fb5']]:[]).concat(shp>.5?[[30*K2,'30','#1f6fb5']]:[]));g.restore();
+  /* the same strip, drawn whole below: each 15 nm piece measured */BX('#fff',3,17,40,6,.35);const K3=1.05;strip(5,19.4,36*K3,0,[[0,'C','#c2338a'],[15*K3,'15','#1f6fb5'],[30*K3,'30','#1f6fb5'],[36*K3,'D','#c2338a']]);[[0,15,'#1f6fb5'],[15,30,'#1f6fb5'],[30,36,'#2f8a3a']].forEach(([a,b,c],i)=>{const on=i===0?s1:i===1?(shp>.5?1:0):(shp>.98?1:0);al(on,()=>{g.strokeStyle=c;g.lineWidth=.5;g.beginPath();g.moveTo(5+a*K3,21.6);g.quadraticCurveTo(5+(a+b)/2*K3,23.6,5+b*K3,21.6);g.stroke()})});
+  BX('#fff',5,26,36,13,.45);txt('15',10,30,2.2,ap('long',0)?'#1f6fb5':'#c9ced4');txt('+ 15',17.6,30,2.2,shp>.5?'#1f6fb5':'#c9ced4');txt('+ 6',25.6,30,2.2,shp>.98?'#2f8a3a':'#c9ced4');txt('= 36 NM',34.6,30,2.2,shp>.98?'#d42a20':'#c9ced4');
+  al(ap('long',0),()=>lab('MARQUER LA FIN',14,36,'#1f6fb5',1.2));al(ap('long',1),()=>lab('RAMENER À ZÉRO, ADDITIONNER',31,36,'#d42a20',1.2))},
+ ns(st){chartTop({labels:false});const mx=23,E=[mx,33],F=[mx,3];BX('rgba(255,255,255,.35)',mx-1.6,-7,3.2,50,0);L('#1f4fa8',.5,mx,-7,mx,43);
+  ['45°30′ N','45°20′ N','45°10′ N','45°00′ N'].forEach((t,i)=>{lab(t,39,3+i*10,'#1d3f7a',1.05)});
+  O('#c2338a',E[0],E[1],1,.3);O('#c2338a',F[0],F[1],1,.3);txt('E',E[0]-2.4,E[1],1.5,'#c2338a');txt('F',F[0]-2.4,F[1],1.5,'#c2338a');
+  const n=live('ns')&&W.ST>=1?min(30,floor(W.SE*14)):ap('ns',0)?30:0;for(let i=1;i<=n;i++){const y=E[1]-i;L(i%10?'#ffcf24':'#d42a20',i%10?.4:.6,mx-1.4,y,mx+1.4,y)}
+  al(ap('ns',0),()=>{lab(String(n)+'′',mx-8,E[1]-n/2,'#a87a10',1.4)});al(ap('ns',1),()=>lab('30′ = 30 NM',mx+10,18,'#d42a20',1.5));
+  planeTop(mx+15,43-((T*2.4)%52),-PI/2,.13)},
+ act(st){/* the flying club's planning table: two cadets measure together */BX(lg(0,-7,0,20,'#d9d2c0','#ece6d6'),0,-7,SW,30,0);BX('#bfe0f2',4,-4,17,10,.4);BX('#bfe0f2',25,-4,17,10,.4);L('#8c8170',.4,12.5,-4,12.5,6);L('#8c8170',.4,33.5,-4,33.5,6);
+  BX('#8fb877',4.2,2.6,16.6,3.2,0);BX('#8fb877',25.2,2.6,16.6,3.2,0);g.save();g.beginPath();g.rect(4,-4,17,10);g.rect(25,-4,17,10);g.clip();AC(((T*2)%44)-1,2.4,.22,()=>cessna172());for(let k=0;k<2;k++){const x=((k*19+T*1.4)%44)+1;cloud(x,-1.6,.35)}g.restore();BX('#a87a4a',13,9,20,10.6,.4);BX('#c9a06a',13.8,9.8,18.4,9,.2);g.save();g.translate(19,14.6);g.rotate(-.05);BX(PAPER,-4.4,-3.4,8.8,6.8,.25);L(CHROUTE,.3,-3,-2,3,2);O(MAGN,-3,-2,.5,.15);O(MAGN,3,2,.5,.15);g.restore();sheet(28.4,14.4,5,6.6,.06);O('#d42a20',19,11.4,.35,.15);O('#1f6fb5',28.4,11.2,.35,.15);clock(38,12.6,2.6,(T/60)%12,(T*3)%60)
+  crew([10,36],.62,{L:[-3,-14],R:[5,-15]});
+  /* the table seen from the front, with the chart, ruler and strip on top */P('#8a6238',[[-2,25],[48,25],[46,30],[0,30]],.45);BX('#6a4a2a',0,30,46,2,.4);L('#5a3a22',1,3,32,3,43);L('#5a3a22',1,43,32,43,43);
+  g.save();g.translate(23,27.4);g.scale(1,.32);BX(PAPER,-17,-8,34,16,.3);g.save();g.beginPath();g.rect(-17,-8,34,16);g.clip();g.scale(.74,.32);g.translate(-23,-18);chartTop({route:1});g.restore();
+  if(ap('act',0))ruler(-11,-3,22,.35,{});if(ap('act',1)){L('#1f6fb5',.5,-12,4,6,-6);L('#2f8a3a',.5,-4,6,13,1)}g.restore();
+  al(ap('act',0),()=>lab('RÈGLE DE L’OACI',23,22,'#14161c',1.2));al(ap('act',1),()=>lab('DEUX AUTRES ITINÉRAIRES',23,35.6,'#1f6fb5',1.15));al(ap('act',2),()=>{BX('#fff',30,34,14,7,.35);for(let k=0;k<2;k++)BX(k%2?'#fff':'#14161c',32+k*4,37,4,.7,.15);tick(41.6,37.4,.8);lab('VÉRIFIER',37,40.4,'#2f8a3a',1.1)})},
+ end(st){BX(lg(0,-7,0,20,'#f2b880','#f7dcae'),0,-7,SW,30,0);O('#ffd58a',36,6,3.4,0);for(let k=0;k<3;k++){const x=((k*19+T*.8)%62)-10;cloud(x,-2+k*3,.6,'#fde9cf')}
+  P('#b9a27a',[[0,14],[10,11],[22,13],[34,10],[46,13],[46,20],[0,20]],.35);BX('#c9b98a',0,19,SW,25,0);for(let k=0;k<8;k++)L('rgba(110,90,50,.25)',.3,-6+k*8,19,-16+k*10,44);
+  HOUSES.slice(0,5).forEach(([x,y],i)=>{const hx=4+i*3.4;BX(['#d42a20','#f2f2f2','#1f6fb5','#e9c46a','#f2f2f2'][i],hx,15.6,2.6,3.2,.25);P('#5a4a3a',[[hx-.3,15.6],[hx+1.3,14.2],[hx+2.9,15.6]],.2)});
+  P('#6a7078',[[14,24],[40,24],[46,32],[8,32]],.35);for(let k=0;k<5;k++)BX('#fff',16+k*5.4,27.6,2.6,.5,0);
+  const q=(T*.08)%1;AC(mix(6,30,q),mix(14,26,sm(q)),.9,()=>cessna172(),.12*(1-q));BX('#8d97a3',40,17,5,7,.35);P('#1f6fb5',[[39.6,17],[42.5,15],[45.4,17]],.3)}
+};
+function u2(){return .12+.18*((T*.02)%1)}
+function gapBG(id,i){const x1=pxx(id),x0=x1-GAP-(i?0:80),ev=MOOD[id]==='eve';if(MOOD[id]==='night'){BX(lg(0,-60,0,60,'#0e1830','#22345a'),x0,-120,x1-x0+1,260,0);g.save();g.translate(x0,-40);for(let k=0;k<26;k++){const a=.3+.4*abs(sin(T*1.3+k*2.1+i));al(a,()=>O('#fff',R(k+i*40)*(x1-x0),R(k+i*40+9)*90,.2,0))}g.restore();return}BX(lg(0,-60,0,40,ev?'#f2b880':'#bfe2f7',ev?'#f7dcae':'#e3f2fb'),x0,-120,x1-x0+1,260,0);
+ P('#b7d2a6',[[x0,36],[x0+14,32.6],[x0+28,35],[x1,31.6],[x1,140],[x0,140]],0);BX('#a6cf8c',x0,40,x1-x0,100,0);for(let k=0;k<6;k++)BX(['#c9d98a','#e3d28a','#9cc07a'][k%3],x0+k*(x1-x0)/6,41+k%2*2,(x1-x0)/6-.6,2,0);
+}
+const CHKV={chk1:[['grat',17,13,1.2],['miles',23,14,1],['miles',23,30,1.3]],chk2:[['pilot',23,18,1.1],['dr',23,18,1],['sat',23,18,1]],chk3:[['ruler',23,14,1.1],['measure',18,16,1.2],['ns',23,18,1]]};
+const MINI=[[1.6,-6,21,23],[23.4,-6,21,23],[1.6,18.4,42.8,23]];
+function chkPan(id){BX('#2a3346',0,-7,SW,GY+8,0);for(let k=0;k<12;k++)L('rgba(255,255,255,.05)',.3,0,-7+k*4.4,SW,-7+k*4.4);const n=live(id)?W.ST:3;
+ CHKV[id].forEach(([src,cx,cy,z],i)=>{const [x,y,w,h]=MINI[i],on=i<n;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x+w/2,y+h/2);g.scale(z*w/46,z*w/46);g.translate(-cx,-cy);PAN[src](9);g.restore();
+  if(!on)BX('rgba(20,26,40,.62)',x,y,w,h,0);BX(null,x,y,w,h,.5);O(on?'#2f8a3a':'#ffcf24',x+2.6,y+2.6,1.9,.35);txt(String(i+1),x+2.6,y+2.8,2.4,on?'#fff':'#14161c');
+  if(on&&live(id)&&W.ST===i+1){const q=clamp(W.SE*2);al(1-q,()=>{g.strokeStyle='#ffcf24';g.lineWidth=1.2;g.strokeRect(x-q*2,y-q*2,w+q*4,h+q*4)})}})}
+PAN.chk1=()=>chkPan('chk1');PAN.chk2=()=>chkPan('chk2');PAN.chk3=()=>chkPan('chk3');
+function panelFrame(id){const x=pxx(id);BX(null,x+.6,-7,SW-1.2,GY+8,.7)}
+function scene(){BX('#bfe2f7',-120,-140,PANS.length*STR+260,320,0);PANS.forEach((id,i)=>gapBG(id,i));PANS.forEach(id=>{const x=pxx(id);BX('rgba(0,0,0,.22)',x+1.6,-6,SW-1.2,GY+8,0);g.save();g.beginPath();g.rect(x+.6,-7,SW-1.2,GY+8);g.clip();g.translate(x,0);PAN[id](stOf(id));g.restore();panelFrame(id)})}
+const S={},FIT={},MOOD={};
+ORDERS.forEach(id=>{S[id]={d(){CURID=id;scene()}};FIT[id]=fitR([pxx(id),-7,pxx(id)+SW,GY+1])});
+MOOD.grat='night';MOOD.lat='night';MOOD.lon='night';MOOD.sat='night';MOOD.end='eve';
+
+Object.keys(S).forEach(k=>{const d0=S[k].d,[kk,cx,cy]=FIT[k]||[1.38,22,18];S[k].m=MOOD[k]||'day';S[k].d=function(){g=W.g;T=W.T;g.save();g.beginPath();g.rect(-95,-62,145,118);g.clip();g.translate(12,8);g.scale(kk,kk);g.translate(-cx,-cy);try{d0.call(this)}finally{g.restore()}}});
+W.init({
+ moods:{day:{sky:['#cfeaf9','#e3f2fb','#cfeaf9'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#e3f2fb'},eve:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},evening:{sky:['#f7d9a8','#f7e4c4','#f7d9a8'],hill:['#9fbf8a','#9fbf8a'],ground:['#8cc46a','#74ad55'],deco:'#f7e4c4'},night:{sky:['#1c2333','#1c2333','#283044'],hill:['#283044','#283044'],ground:['#2f4a30','#22381f'],deco:'#1c2333',dk:1}},
+ scenes:S,
+ deco(s,k,c){},
+ traveller(x,y,s,dir,p){}
+});
+const nb=document.getElementById('nav');[...document.querySelectorAll('section.slide')].forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositive '+(i+1));b.onclick=e=>{e.stopPropagation();Deck.go(i)};nb.appendChild(b)});
+Deck.init({onChange(i){[...nb.children].forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)})}});
+}
+</script>
+<script src="../../../assets/present.js"></script>
+<script src="../../../assets/qr.js"></script>
+<script src="../../../assets/finale.js"></script>
+</body>
+</html>
