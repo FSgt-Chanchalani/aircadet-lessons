@@ -55,7 +55,7 @@
   var Q = [], timer = 0, sent = 0;
   function add(ev, detail, val, extra) {
     if (sent > 300) return; sent++;
-    var d = new Date(), o = { ev: ev, page: page, lesson: lesson, detail: detail == null ? '' : String(detail).slice(0, 120), val: val == null ? null : Math.round(val), lang: lang(), hr: d.getHours(), wd: d.getDay() };
+    var d = new Date(), o = { ev: ev, page: page, lesson: lesson, detail: detail == null ? '' : String(detail).slice(0, 120), val: val == null || isNaN(val) ? undefined : Math.round(val), lang: lang(), hr: d.getHours(), wd: d.getDay() };
     if (extra) for (var k in extra) o[k] = extra[k];
     Q.push(o);
     clearTimeout(timer); timer = setTimeout(flush, 3000);

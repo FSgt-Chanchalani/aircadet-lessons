@@ -86,7 +86,7 @@
   /* Orbit, the pixel helper (assets/orbit.js), on every page that loads this file */
   try { var me = document.currentScript; if (me && me.src && !document.getElementById('orbit-js')) { var ob = document.createElement('script'); ob.id = 'orbit-js'; ob.src = me.src.replace(/lang\.js(\?.*)?$/, 'orbit.js?v=9'); ob.async = true; (document.head || root).appendChild(ob) } } catch (e) {}
   /* anonymous site counts (assets/stats.js: no cookies, no IDs), on every page that loads this file */
-  try { var me2 = document.currentScript; if (me2 && me2.src && !document.getElementById('stats-js')) { var st = document.createElement('script'); st.id = 'stats-js'; st.src = me2.src.replace(/lang\.js(\?.*)?$/, 'stats.js?v=1'); st.async = true; (document.head || root).appendChild(st) } } catch (e) {}
+  try { var me2 = document.currentScript; if (me2 && me2.src && !document.getElementById('stats-js')) { var st = document.createElement('script'); st.id = 'stats-js'; st.src = me2.src.replace(/lang\.js(\?.*)?$/, 'stats.js?v=2'); st.async = true; (document.head || root).appendChild(st) } } catch (e) {}
   window.ACLApply = apply;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();
