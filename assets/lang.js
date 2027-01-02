@@ -6,6 +6,7 @@
   var K = 'acl-lang', q = new URLSearchParams(location.search).get('lang'), v = 'en';
   try { if (q === 'fr' || q === 'en') localStorage.setItem(K, q); v = localStorage.getItem(K) || 'en'; } catch (e) { v = q || 'en'; }
   var FR = v === 'fr';
+  var base = ''; try { base = (document.currentScript && document.currentScript.src || '').replace(/assets\/lang\.js(\?.*)?$/, ''); } catch (e) {}
   window.ACL_FR = FR;
   window.L = function (en, fr) { return FR && fr != null && fr !== '' ? fr : en; };
   var root = document.documentElement, path = location.pathname;
@@ -32,6 +33,16 @@
       var t = document.querySelector('meta[name="title-fr"]'); if (t) document.title = t.content;
     }
     addSwitch();
+    addPrivacy();
+  }
+
+  /* a Privacy link in the footer of every site page (privacy.html says what the site counts) */
+  function addPrivacy() {
+    if (m || !base || document.getElementById('acl-privacy')) return;
+    var f = document.querySelector('footer.foot, footer.sp-foot'); if (!f) return;
+    var a = document.createElement('a'); a.id = 'acl-privacy'; a.href = base + 'privacy.html';
+    a.textContent = FR ? 'Confidentialité' : 'Privacy'; a.style.textDecoration = 'underline';
+    var at = f.querySelector('p') || f; at.appendChild(document.createTextNode(' · ')); at.appendChild(a);
   }
 
   function addSwitch() {
@@ -74,6 +85,8 @@
   }
   /* Orbit, the pixel helper (assets/orbit.js), on every page that loads this file */
   try { var me = document.currentScript; if (me && me.src && !document.getElementById('orbit-js')) { var ob = document.createElement('script'); ob.id = 'orbit-js'; ob.src = me.src.replace(/lang\.js(\?.*)?$/, 'orbit.js?v=9'); ob.async = true; (document.head || root).appendChild(ob) } } catch (e) {}
+  /* anonymous site counts (assets/stats.js: no cookies, no IDs), on every page that loads this file */
+  try { var me2 = document.currentScript; if (me2 && me2.src && !document.getElementById('stats-js')) { var st = document.createElement('script'); st.id = 'stats-js'; st.src = me2.src.replace(/lang\.js(\?.*)?$/, 'stats.js?v=1'); st.async = true; (document.head || root).appendChild(st) } } catch (e) {}
   window.ACLApply = apply;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();

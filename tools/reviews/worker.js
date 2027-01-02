@@ -5,6 +5,11 @@
 //   GET  /admin                the approval page (asks for the password)
 //   GET  /admin/list           all reviews            (header X-Key)
 //   POST /admin/set            {id, status: approved|hidden|delete}  (header X-Key)
+// Site stats (D1 database "aircadet-stats", binding STATS; tables made by tools/reviews/stats.sql):
+//   POST /e                    anonymous counts from assets/stats.js (text/plain JSON, sent with sendBeacon)
+//   GET  /stats                the stats page, tools/reviews/stats.html as published on the site (asks for the same password as /admin)
+//   GET  /stats/data?days=30   the numbers for that page (header X-Key)
+const STATS_PAGE = 'https://fsgt-chanchalani.github.io/aircadet-lessons/tools/reviews/stats.html';
 const ORIGINS = ['https://fsgt-chanchalani.github.io'];
 const cors = req => {
   const o = req.headers.get('Origin') || '';
@@ -27,10 +32,69 @@ async function admin(req, env) {
   return 'bad';
 }
 
+/* ---------- site stats ---------- */
+// Only counts: no cookies, no IDs, no IP address kept. Cloudflare adds the country (and province or state for Canada and the US).
+const EVENTS = new Set(['view', 'time', 'download', 'outbound', 'go', 'language', 'orbit', 'search', 'filter', 'click', 'print', 'fullscreen', 'error', 'slides', 'game']);
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|preview|python|curl|wget|httpclient|scrapy|phantom|puppeteer|playwright/i;
+const DAY_CAP = 40000;   // most events kept in one day, so a flood can't use up the free plan
+const word = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, n);
+const num = (v, lo, hi) => { v = Number(v); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : null; };
+async function ingest(req, env, ctx) {
+  const done = new Response(null, { status: 204, headers: cors(req) });
+  if ((req.headers.get('Origin') || '') !== ORIGINS[0] || !env.STATS) return done;
+  let b; try { b = JSON.parse(await req.text()); } catch { return done; }
+  const test = b && b.test ? 1 : 0, ua = req.headers.get('User-Agent') || '';
+  if (!test && BOT.test(ua)) return done;
+  const list = (Array.isArray(b.e) ? b.e : []).slice(0, 60).filter(x => x && EVENTS.has(x.ev));
+  if (!list.length) return done;
+  const day = new Date().toISOString().slice(0, 10);
+  const d = await env.STATS.prepare('INSERT INTO daily (day, n) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET n = n + excluded.n RETURNING n').bind(day, list.length).first();
+  if (d && d.n > DAY_CAP) return done;
+  const cf = req.cf || {}, country = word(cf.country, 2), region = country === 'CA' || country === 'US' ? word(cf.region, 40) : '';
+  const dev = word(b.dev, 12), br = word(b.br, 12), os = word(b.os, 12), ref = word(b.ref, 60).toLowerCase(), t = Math.floor(Date.now() / 1000);
+  const ins = env.STATS.prepare('INSERT INTO ev (t, day, ev, page, lesson, detail, val, lang, hr, wd, entry, dev, br, os, ref, country, region, test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  const rows = list.map(x => ins.bind(t, day, x.ev, word(x.page, 24).replace(/[^\w.-]/g, ''), /^[MC]\d{3}\.\d{2}$/.test(x.lesson) ? x.lesson : '', word(x.detail, 120),
+    num(x.val, -1e6, 1e7), x.lang === 'fr' ? 'fr' : 'en', num(x.hr, 0, 23), num(x.wd, 0, 6), x.entry ? 1 : 0, dev, br, os, ref, country, region, test));
+  ctx.waitUntil(env.STATS.batch(rows).then(() => Math.random() < 0.01 &&
+    env.STATS.batch([env.STATS.prepare("DELETE FROM ev WHERE day < date('now','-400 days')"), env.STATS.prepare("DELETE FROM daily WHERE day < date('now','-400 days')")])).catch(() => {}));
+  return done;
+}
+async function statsData(req, env, url) {
+  const days = Math.max(1, Math.min(5000, Number(url.searchParams.get('days')) || 30));
+  const from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10), test = url.searchParams.get('test') === '1' ? 1 : 0;
+  const W = 'FROM ev WHERE test = ?2 AND day >= ?1';
+  const Q = {
+    totals: `SELECT ev, COUNT(*) n, SUM(val) s, COUNT(val) c ${W} GROUP BY ev`,
+    daily: `SELECT day, ev, COUNT(*) n, SUM(entry) v ${W} AND ev IN ('view','download','game','slides') GROUP BY day, ev`,
+    pages: `SELECT ev, page, COUNT(*) n, SUM(entry) v, SUM(val) s, COUNT(val) c ${W} AND ev IN ('view','time') GROUP BY ev, page`,
+    lessons: `SELECT lesson, page, ev, detail, lang, COUNT(*) n, SUM(val) s, COUNT(val) c ${W} AND lesson != '' GROUP BY lesson, page, ev, detail, lang`,
+    details: `SELECT ev, detail, COUNT(*) n, SUM(val) s, COUNT(val) c ${W} AND ev NOT IN ('view','time','slides') AND detail != '' GROUP BY ev, detail ORDER BY n DESC LIMIT 800`,
+    lost: `SELECT detail, COUNT(*) n ${W} AND ev = 'view' AND page = '404' GROUP BY detail ORDER BY n DESC LIMIT 60`,
+    refs: `SELECT ref, COUNT(*) n ${W} AND ev = 'view' AND entry = 1 GROUP BY ref ORDER BY n DESC LIMIT 80`,
+    geo: `SELECT country, region, COUNT(*) n, SUM(entry) v ${W} AND ev = 'view' GROUP BY country, region ORDER BY n DESC LIMIT 150`,
+    tech: `SELECT dev, br, os, lang, COUNT(*) n, SUM(entry) v ${W} AND ev = 'view' GROUP BY dev, br, os, lang`,
+    when: `SELECT wd, hr, COUNT(*) n ${W} AND ev = 'view' GROUP BY wd, hr`
+  };
+  const keys = Object.keys(Q), res = await env.STATS.batch(keys.map(k => env.STATS.prepare(Q[k]).bind(from, test)));
+  const out = { from, days, test }; keys.forEach((k, i) => out[k] = res[i].results || []);
+  const first = await env.STATS.prepare('SELECT MIN(day) d FROM daily').first(); out.since = first && first.d;
+  return json(req, out);
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
+    if (p === '/e' && req.method === 'POST') return ingest(req, env, ctx);
+    if (p === '/stats' && req.method === 'GET') {
+      const r = await fetch(STATS_PAGE, { cf: { cacheTtl: 300, cacheEverything: true } }).catch(() => null);
+      const html = r && r.ok ? await r.text() : '<!DOCTYPE html><meta charset="utf-8"><title>Site stats</title><p>The stats page could not load from the site just now. Try again in a minute.</p>';
+      return new Response(html, { status: r && r.ok ? 200 : 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });
+    }
+    if (p === '/stats/data' && req.method === 'GET') {
+      const a = await admin(req, env); if (a !== 'ok') return json(req, { error: a }, a === 'locked' ? 429 : 401);
+      return statsData(req, env, url);
+    }
     if (p === '/reviews' && req.method === 'GET') {
       const r = await env.DB.prepare("SELECT id, stars, comment, name, squadron, lang, created FROM reviews WHERE status='approved' ORDER BY created DESC LIMIT 200").all();
       const list = r.results || [];
@@ -77,7 +141,7 @@ button.ok{background:#1f7a4d;color:#fff;border-color:#1f7a4d}button.no{backgroun
 .pending .tag{background:#d1462f;color:#fff}.approved .tag{background:#1f7a4d;color:#fff}p.c{white-space:pre-wrap;margin:8px 0}</style></head>
 <body><main><h1>Site reviews</h1>
 <form id="lg"><label for="pw">Password</label><br><input type="password" id="pw" autocomplete="current-password" style="font:inherit;padding:8px 10px;border:2px solid #1d2433;border-radius:4px;margin:6px 8px 0 0"><button class="ok">Open</button><p class="m" id="lm"></p></form>
-<p class="m" id="sum" hidden></p><div id="list"></div></main>
+<p class="m" id="sum" hidden></p><div id="list"></div><p class="m"><a href="/stats">Site stats</a></p></main>
 <script>
 history.replaceState(null,'',location.pathname);
 let K=sessionStorage.getItem('acl-k')||'';const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

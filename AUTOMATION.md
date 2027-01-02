@@ -7,6 +7,7 @@ This is the procedure the scheduled task follows. Read all of it, then `STYLE.md
 - `lessons.json`: the master list. One entry per EO, already in build order (`order`). `status` is `todo` or `ready`. `review: true` means not yet checked by a person.
 - `source/<level>/<ID>.txt`: the text of the official instructional guide for that EO. Your only source of facts.
 - `lessons/<level>/<ID>/` (the entry's `path`): the lesson folder. `official-guide.pdf` is already there; you add `plan.json`, `slides.html` and `game.html`.
+- `assets/stats.js` (loaded by `assets/lang.js`): anonymous site counts and the footer's Privacy link come from `lang.js` on every page. Lessons add nothing for them; don't add other analytics or trackers. See `tools/reviews/README.md`.
 - `assets/deck.js` and `assets/teamgame.js`: shared navigation and game rules (function only, no look).
 - `tools/contact_sheet.py`: screenshots of every slide in one picture, to review the design.
 - `tools/check.py`: the quality check.

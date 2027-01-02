@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site stats · Air Cadet Lessons</title>
+<style>
+:root{--ink:#111;--ink2:#5b6270;--line:#e3e3e0;--bar:#2457c5;--bg:#fff;--soft:#f6f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:30px;letter-spacing:-.02em;margin:6px 0 2px;font-weight:600}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.m{color:var(--ink2);font-size:13px}
+a{color:inherit}
+#lg input{font:inherit;padding:9px 11px;border:1px solid #000;margin:6px 8px 0 0;width:min(320px,100%)}
+button,select{font:inherit;padding:8px 14px;border:1px solid #000;background:#fff;cursor:pointer;border-radius:0}
+button.main{background:#000;color:#fff}
+.bar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px;padding:12px 0;border-top:1px solid #000;border-bottom:1px solid var(--line)}
+.bar-top label{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.tile{background:#fff;padding:14px 14px 12px}
+.tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.tile span{font-size:13px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px 30px}
+section{min-width:0}
+section.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:#000}th.on{color:#000}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.w{width:34%}
+.hb{height:10px;background:var(--bar);border-radius:0 3px 3px 0;min-width:2px}
+.scroll{overflow-x:auto}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid #000;padding-top:8px}
+.chart div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.chart div:hover{background:#000}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px}
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;font-size:11px;color:var(--ink2)}
+.heat i{display:block;height:18px;border-radius:2px;background:#eef2fb}
+.heat span{text-align:center}
+tr.lrow{cursor:pointer}tr.lrow:hover td{background:var(--soft)}
+tr.more td{background:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);margin-left:4px;color:var(--ink2)}
+.none{color:var(--ink2);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:#111;color:#fff;font-size:12px;padding:5px 8px;border-radius:3px;display:none;z-index:9;white-space:nowrap}
+.note{font-size:13px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:6px 0 20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Site stats</h1>
+<p class="m">Air Cadet Lessons · anonymous counts, no cookies, no IDs · <a href="/admin">Reviews</a></p>
+
+<form id="lg"><label for="pw">Password (the same one as the reviews page)</label><br><input type="password" id="pw" autocomplete="current-password"><button class="main">Open</button><p class="m" id="lm"></p></form>
+
+<div id="app" hidden>
+ <div class="bar-top">
+  <label>Show <select id="days"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option><option value="5000">Everything</option></select></label>
+  <label><input type="checkbox" id="tst"> Only test counts</label>
+  <button type="button" id="rl">Refresh</button>
+  <button type="button" id="csv">Download lessons as CSV</button>
+  <span class="m" id="info"></span>
+ </div>
+ <div class="tiles" id="tiles"></div>
+ <div class="grid">
+  <section class="wide"><h2>Pages opened per day</h2><div class="chart" id="cView"></div><div class="axis" id="aView"></div></section>
+  <section><h2>Downloads per day</h2><div class="chart" id="cDl" style="height:110px"></div><div class="axis" id="aDl"></div></section>
+  <section><h2>Games played per day</h2><div class="chart" id="cGm" style="height:110px"></div><div class="axis" id="aGm"></div></section>
+  <section class="wide"><h2>Lessons</h2><p class="m">Click a column to sort, click a lesson for its details.</p><div class="scroll"><table id="tL"></table></div></section>
+  <section><h2>Downloads</h2><table id="tDl"></table></section>
+  <section><h2>Pages</h2><table id="tPg"></table></section>
+  <section><h2>Where visits come from</h2><table id="tRef"></table></section>
+  <section><h2>Countries and provinces</h2><table id="tGeo"></table></section>
+  <section><h2>Devices</h2><table id="tDev"></table></section>
+  <section><h2>Browsers and systems</h2><table id="tBr"></table></section>
+  <section><h2>Language</h2><table id="tLang"></table></section>
+  <section><h2>Buttons people use</h2><table id="tGo"></table></section>
+  <section class="wide"><h2>When people use the site <span class="m">(their own local time)</span></h2><div class="heat" id="heat"></div></section>
+  <section><h2>Searches on the lessons list</h2><table id="tSr"></table></section>
+  <section><h2>Outside links clicked</h2><table id="tOut"></table></section>
+  <section><h2>Orbit</h2><table id="tOrb"></table></section>
+  <section><h2>Other actions</h2><table id="tOth"></table></section>
+  <section><h2>Slides: how far people get</h2><table id="tSl"></table></section>
+  <section><h2>Missing pages people tried</h2><table id="tLost"></table></section>
+  <section class="wide"><h2>Errors on pages</h2><table id="tErr"></table></section>
+ </div>
+ <p class="note">Counting started with this page. Take-home pages are not counted, because they tell cadets nothing is sent. Presenter view counts as one page, and automated browsers and bots are left out. Visit counts before this are in Cloudflare Web Analytics.</p>
+</div>
+<div id="tip"></div>
+</main>
+<script>
+if(location.hash!=='#demo')history.replaceState(null,'',location.pathname);
+var K=sessionStorage.getItem('acl-k')||'',LS={},DATA=null,sortBy='slides',sortDir=-1,open={};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var fmt=function(n){return n==null||isNaN(n)?'–':Math.round(n).toLocaleString('en-CA')};
+var pct=function(a,b){return b?Math.round(a/b*100)+'%':'–'};
+var mins=function(s){if(!s&&s!==0)return '–';s=Math.round(s);return s<60?s+' s':Math.floor(s/60)+' min '+(s%60?s%60+' s':'')};
+var region=null;try{region=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+var DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+fetch('https://fsgt-chanchalani.github.io/aircadet-lessons/lessons.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){d.lessons.forEach(function(l){LS[l.id]=l});if(DATA)draw()}).catch(function(){});
+$('lg').onsubmit=function(e){e.preventDefault();K=$('pw').value;load()};
+$('days').onchange=load;$('tst').onchange=load;$('rl').onclick=load;
+/* #demo (used for checking the layout): made-up numbers, nothing is fetched */
+function demo(){var R=function(n){return Math.floor(Math.random()*n)},ids=['M403.06','M230.02','M130.01','M409.03','M309.01','M432.02'],pg=['slides','lesson','game','presenter'],d={from:new Date(Date.now()-29*864e5).toISOString().slice(0,10),days:30,test:0,since:'2027-01-02',totals:[{ev:'view',n:2400},{ev:'download',n:310},{ev:'outbound',n:45},{ev:'search',n:60}],daily:[],pages:[],lessons:[],details:[],lost:[{detail:'/aircadet-lessons/lessons/level-9/',n:3}],refs:[{ref:'instagram',n:140},{ref:'direct',n:90},{ref:'google',n:40}],geo:[{country:'CA',region:'Ontario',n:900,v:200},{country:'CA',region:'Quebec',n:400,v:90},{country:'US',region:'Texas',n:20,v:5}],tech:[{dev:'computer',br:'Chrome',os:'Windows',lang:'en',n:900,v:200},{dev:'phone',br:'Safari',os:'iOS',lang:'fr',n:300,v:120},{dev:'big screen',br:'Edge',os:'Windows',lang:'en',n:200,v:20}],when:[]};
+ for(var i=0;i<30;i++){var day=new Date(Date.now()-i*864e5).toISOString().slice(0,10);d.daily.push({day:day,ev:'view',n:40+R(90),v:10+R(30)},{day:day,ev:'download',n:R(20)},{day:day,ev:'game',n:R(12)})}
+ ['home','lessons','lesson','slides','game','presenter','reviews','privacy'].forEach(function(p){d.pages.push({ev:'view',page:p,n:50+R(600),v:R(200),s:(50+R(600))*900,c:50+R(600)},{ev:'time',page:p,n:40+R(300),s:(40+R(300))*(30+R(500))})});
+ ids.forEach(function(id){pg.forEach(function(p){d.lessons.push({lesson:id,page:p,ev:'view',detail:'',lang:'en',n:10+R(120)},{lesson:id,page:p,ev:'view',detail:'',lang:'fr',n:R(40)})});['25%','50%','75%','100%'].forEach(function(q,k){d.lessons.push({lesson:id,page:'slides',ev:'slides',detail:q,lang:'en',n:40-k*8})});d.lessons.push({lesson:id,page:'game',ev:'game',detail:'started: solo',lang:'en',n:R(30)},{lesson:id,page:'game',ev:'game',detail:'finished: solo',lang:'en',n:R(15),s:900,c:12},{lesson:id,page:'lesson',ev:'download',detail:'lesson pack (.zip)',lang:'en',n:R(30)},{lesson:id,page:'slides',ev:'time',detail:'',lang:'en',n:30,s:30*(200+R(900))},{lesson:id,page:'lesson',ev:'go',detail:'takehome',lang:'en',n:R(20)})});
+ [['download','lesson pack (.zip)',120],['download','handout: Attachment A.pdf',80],['download','official guide (.pdf)',60],['outbound','youtube.com (search)',30],['go','slides',200],['go','takehome',40],['orbit','tapped',90],['orbit','hidden',4],['search','drill',20,12,20],['search','gliding',6,0,6],['game','started: two teams',50],['game','finished: two teams',30,2200,30],['print','lesson',25],['fullscreen','slides',70],['language','switched to French',18],['filter','level: Level 2',22],['error','ResizeObserver loop @ deck.js:12',2]].forEach(function(x){d.details.push({ev:x[0],detail:x[1],n:x[2],s:x[3]||null,c:x[4]||0})});
+ for(var w=0;w<7;w++)for(var h=7;h<23;h++)d.when.push({wd:w,hr:h,n:R(w===2&&h>17?60:20)});return d}
+async function load(){if(location.hash==='#demo'){$('lg').hidden=true;$('app').hidden=false;DATA=demo();draw();return}
+ if(!K)return;
+ $('info').textContent='Loading…';
+ var r=await fetch('/stats/data?days='+$('days').value+'&test='+($('tst').checked?1:0),{headers:{'X-Key':K},cache:'no-store'});
+ if(!r.ok){K='';sessionStorage.removeItem('acl-k');$('lg').hidden=false;$('app').hidden=true;$('lm').textContent=r.status===429?'Too many wrong passwords. Try again in an hour.':'Wrong password.';return}
+ sessionStorage.setItem('acl-k',K);$('lg').hidden=true;$('app').hidden=false;
+ DATA=await r.json();draw();
+}
+function tip(el,text){el.onmousemove=function(e){var t=$('tip');t.textContent=text;t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=(e.clientY-34)+'px'};el.onmouseleave=function(){$('tip').style.display='none'}}
+function days(){var out=[],d=new Date(DATA.from+'T00:00:00Z'),end=new Date(new Date().toISOString().slice(0,10)+'T00:00:00Z');if(DATA.since&&DATA.days>=5000)d=new Date(DATA.since+'T00:00:00Z');while(d<=end){out.push(d.toISOString().slice(0,10));d=new Date(+d+864e5)}return out}
+function chart(id,aid,map,label){var ds=days(),mx=1;ds.forEach(function(d){mx=Math.max(mx,map[d]||0)});var c=$(id);c.innerHTML='';ds.forEach(function(d){var v=map[d]||0,b=document.createElement('div');b.style.height=(v/mx*100)+'%';tip(b,d+': '+fmt(v)+' '+label(d,v));c.appendChild(b)});$(aid).innerHTML='<span>'+(ds[0]||'')+'</span><span>highest '+fmt(mx)+'</span><span>'+(ds[ds.length-1]||'')+'</span>'}
+function table(id,head,rows,opt){opt=opt||{};var t=$(id);if(!rows.length){t.innerHTML='<tr><td class="none">Nothing counted yet.</td></tr>';return}
+ var mx=0;rows.forEach(function(r){mx=Math.max(mx,r[opt.barCol==null?1:opt.barCol]||0)});
+ t.innerHTML='<tr>'+head.map(function(h,i){return '<th'+(i?' class="n"':'')+'>'+h+'</th>'}).join('')+(opt.bar!==false?'<th></th>':'')+'</tr>'+rows.slice(0,opt.max||40).map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="n"':'')+'>'+(i&&typeof c==='number'?fmt(c):esc(c))+'</td>'}).join('')+(opt.bar!==false?'<td class="w"><div class="hb" style="width:'+((r[opt.barCol==null?1:opt.barCol]||0)/mx*100)+'%"></div></td>':'')+'</tr>'}).join('');
+}
+function sum(list,f,k){var o={};list.forEach(function(r){var key=f(r);if(key==null)return;o[key]=(o[key]||0)+(k?r[k]:r.n)});return o}
+function pairs(o){return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function lessonRows(){var L={};
+ DATA.lessons.forEach(function(r){var x=L[r.lesson]||(L[r.lesson]={id:r.lesson,lesson:0,slides:0,fr:0,presenter:0,end:0,half:0,plays:0,fin:0,accS:0,accC:0,dl:0,home:0,timeS:0,slideTime:0,gameTime:0,files:{}});
+  if(r.ev==='view'){if(r.page==='lesson')x.lesson+=r.n;if(r.page==='slides'){x.slides+=r.n;if(r.lang==='fr')x.fr+=r.n}if(r.page==='presenter')x.presenter+=r.n;if(r.page==='game'&&r.lang==='fr')x.fr+=r.n;if(r.page==='game')x.gv=(x.gv||0)+r.n}
+  if(r.ev==='slides'&&r.detail==='100%')x.end+=r.n;if(r.ev==='slides'&&r.detail==='50%')x.half+=r.n;
+  if(r.ev==='game'&&/^started/.test(r.detail))x.plays+=r.n;if(r.ev==='game'&&/^finished/.test(r.detail)){x.fin+=r.n;x.accS+=r.s||0;x.accC+=r.c}
+  if(r.ev==='download'){x.dl+=r.n;x.files[r.detail]=(x.files[r.detail]||0)+r.n}
+  if(r.ev==='go'&&r.detail==='takehome')x.home+=r.n;
+  if(r.ev==='time'&&r.page==='slides')x.slideTime+=r.s||0;if(r.ev==='time'&&r.page==='game')x.gameTime+=r.s||0;
+ });
+ return Object.keys(L).map(function(k){var x=L[k];x.acc=x.accC?x.accS/x.accC:null;x.endP=x.slides?x.end/x.slides:null;x.avgSlide=x.slides?x.slideTime/x.slides:null;x.total=x.lesson+x.slides+x.presenter+(x.gv||0)+x.dl;return x});
+}
+var COLS=[['id','Lesson'],['total','All use'],['lesson','Lesson page'],['slides','Slides opened'],['presenter','Presenter view'],['endP','Reached last slide'],['avgSlide','Time on slides'],['plays','Games started'],['fin','Games finished'],['acc','Game accuracy'],['dl','Downloads'],['home','Take-home link'],['fr','In French']];
+function drawLessons(){var rows=lessonRows().sort(function(a,b){var x=a[sortBy],y=b[sortBy];if(sortBy==='id')return sortDir*(x<y?-1:x>y?1:0);return sortDir*((x==null?-1:x)-(y==null?-1:y))});
+ var t=$('tL');if(!rows.length){t.innerHTML='<tr><td class="none">Nothing counted yet.</td></tr>';return}
+ t.innerHTML='<tr>'+COLS.map(function(c,i){return '<th class="s'+(i?' n':'')+(c[0]===sortBy?' on':'')+'" data-k="'+c[0]+'">'+c[1]+(c[0]===sortBy?(sortDir<0?' ↓':' ↑'):'')+'</th>'}).join('')+'</tr>'+rows.map(function(x){var l=LS[x.id]||{};
+  var h='<tr class="lrow" data-id="'+x.id+'"><td><b>'+x.id+'</b><br><span class="m">'+esc((l.title||'').slice(0,60))+'</span></td><td class="n">'+fmt(x.total)+'</td><td class="n">'+fmt(x.lesson)+'</td><td class="n">'+fmt(x.slides)+'</td><td class="n">'+fmt(x.presenter)+'</td><td class="n">'+(x.endP==null?'–':pct(x.end,x.slides))+'</td><td class="n">'+mins(x.avgSlide)+'</td><td class="n">'+fmt(x.plays)+'</td><td class="n">'+fmt(x.fin)+'</td><td class="n">'+(x.acc==null?'–':Math.round(x.acc)+'%')+'</td><td class="n">'+fmt(x.dl)+'</td><td class="n">'+fmt(x.home)+'</td><td class="n">'+pct(x.fr,x.slides+(x.gv||0))+'</td></tr>';
+  if(open[x.id]){var f=pairs(x.files);h+='<tr class="more"><td colspan="'+COLS.length+'">'+(l.level?'Level '+esc(l.level)+' · ':'')+'Slides: '+fmt(x.slides)+' opened, '+fmt(x.half)+' got halfway, '+fmt(x.end)+' reached the last slide. Game page opened '+fmt(x.gv||0)+' times, average time in the game '+mins(x.gv?x.gameTime/x.gv:null)+'.<br>'+(f.length?'Downloads: '+f.map(function(p){return esc(p[0])+' <b>'+fmt(p[1])+'</b>'}).join(' · '):'No downloads yet.')+(l.path?' · <a href="https://fsgt-chanchalani.github.io/aircadet-lessons/lesson.html?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">Open the lesson page</a>':'')+'</td></tr>'}
+  return h}).join('');
+}
+$('tL').onclick=function(e){var th=e.target.closest('th.s');if(th){var k=th.dataset.k;if(k===sortBy)sortDir=-sortDir;else{sortBy=k;sortDir=k==='id'?1:-1}drawLessons();return}var tr=e.target.closest('tr.lrow');if(tr&&!e.target.closest('a')){open[tr.dataset.id]=!open[tr.dataset.id];drawLessons()}};
+$('csv').onclick=function(){if(!DATA)return;var rows=lessonRows(),q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ var out=[['Lesson','Title','Level','All use','Lesson page','Slides opened','Presenter view','Reached halfway','Reached last slide','Avg seconds on slides','Game page opened','Games started','Games finished','Game accuracy %','Downloads','Take-home link clicks','French opens']];
+ rows.forEach(function(x){var l=LS[x.id]||{};out.push([x.id,l.title||'',l.level||'',x.total,x.lesson,x.slides,x.presenter,x.half,x.end,x.avgSlide==null?'':Math.round(x.avgSlide),x.gv||0,x.plays,x.fin,x.acc==null?'':Math.round(x.acc),x.dl,x.home,x.fr])});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv'}));a.download='lesson-stats-'+DATA.from+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},2000)};
+var PAGE={home:'Home',lessons:'All lessons',lesson:'Lesson page',presenter:'Presenter view',reviews:'Reviews',slides:'Slides',game:'Review game','404':'Missing page',privacy:'Privacy',licence:'Licence',other:'Other'};
+function draw(){var D=DATA,T={};D.totals.forEach(function(r){T[r.ev]=r});
+ var views=D.pages.filter(function(r){return r.ev==='view'}),visits=views.reduce(function(a,r){return a+(r.v||0)},0);
+ var pv=sum(views,function(r){return r.page});
+ var det=function(ev){return D.details.filter(function(r){return r.ev===ev})};
+ var games=det('game'),started=games.filter(function(r){return /^started/.test(r.detail)}).reduce(function(a,r){return a+r.n},0),fin=games.filter(function(r){return /^finished/.test(r.detail)});
+ var finN=fin.reduce(function(a,r){return a+r.n},0),acc=fin.reduce(function(a,r){return a+(r.s||0)},0)/Math.max(1,fin.reduce(function(a,r){return a+r.c},0));
+ var tm=D.pages.filter(function(r){return r.ev==='time'}),ts=sum(tm,function(r){return r.page},'s');
+ var orbit=det('orbit').filter(function(r){return r.detail==='tapped'}).reduce(function(a,r){return a+r.n},0);
+ var tiles=[['Pages opened',T.view&&T.view.n],['Visits',visits],['Downloads',T.download&&T.download.n],['Slide decks opened',pv.slides],['Presenter view opened',pv.presenter],['Review games started',started],['Review games finished',finN],['Average game accuracy',finN?Math.round(acc)+'%':'–'],['Average time on slides',pv.slides?mins((ts.slides||0)/pv.slides):'–'],['Orbit taps',orbit],['Outside links clicked',T.outbound&&T.outbound.n],['Searches',T.search&&T.search.n]];
+ $('tiles').innerHTML=tiles.map(function(t){return '<div class="tile"><b>'+(typeof t[1]==='string'?t[1]:fmt(t[1]||0))+'</b><span>'+t[0]+'</span></div>'}).join('');
+ $('info').textContent='From '+D.from+(D.since?' · counting since '+D.since:'')+' · updated '+new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'});
+ var dv=sum(D.daily.filter(function(r){return r.ev==='view'}),function(r){return r.day}),dvis=sum(D.daily.filter(function(r){return r.ev==='view'}),function(r){return r.day},'v');
+ chart('cView','aView',dv,function(d){return 'pages, '+fmt(dvis[d]||0)+' visits'});
+ chart('cDl','aDl',sum(D.daily.filter(function(r){return r.ev==='download'}),function(r){return r.day}),function(){return 'downloads'});
+ var gd={};D.daily.filter(function(r){return r.ev==='game'}).forEach(function(r){gd[r.day]=(gd[r.day]||0)+r.n});
+ // daily game rows count starts and finishes; halve is wrong, so use lesson data only when needed: show all game events as plays+finishes
+ chart('cGm','aGm',gd,function(){return 'game starts and finishes'});
+ drawLessons();
+ table('tDl',['File','Downloads'],det('download').map(function(r){return[r.detail,r.n]}));
+ var load=sum(views,function(r){return r.page},'s'),lc=sum(views,function(r){return r.page},'c'),vv=sum(views,function(r){return r.page},'v');
+ $('tPg').innerHTML='<tr><th>Page</th><th class="n">Opened</th><th class="n">Visits began here</th><th class="n">Avg time</th><th class="n">Load</th></tr>'+pairs(pv).map(function(p){var k=p[0];return '<tr><td>'+esc(PAGE[k]||k)+'</td><td class="n">'+fmt(p[1])+'</td><td class="n">'+fmt(vv[k]||0)+'</td><td class="n">'+mins((ts[k]||0)/p[1])+'</td><td class="n">'+(lc[k]?(load[k]/lc[k]/1000).toFixed(1)+' s':'–')+'</td></tr>'}).join('');
+ var REF={direct:'Typed in, bookmark or app (no link)',site:'Another page on the site',instagram:'Instagram',google:'Google',facebook:'Facebook'};
+ table('tRef',['Source','Visits'],D.refs.map(function(r){return[REF[r.ref]||r.ref,r.n]}));
+ table('tGeo',['Place','Pages','Visits'],D.geo.map(function(r){var c=r.country?(region?region.of(r.country):r.country):'Unknown';return[(r.region?r.region+', ':'')+c,r.n,r.v||0]}));
+ table('tDev',['Device','Pages'],pairs(sum(D.tech,function(r){return r.dev})));
+ table('tBr',['Browser on system','Pages'],pairs(sum(D.tech,function(r){return r.br+' on '+r.os})));
+ table('tLang',['Language','Pages'],pairs(sum(D.tech,function(r){return r.lang==='fr'?'French':'English'})));
+ var GO={slides:'Open the presentation',presenter:'Presenter view',game:'Play the review game',takehome:'Take-home cards and quiz',lesson:'A lesson page',lessons:'All lessons',home:'Home',reviews:'Reviews',privacy:'Privacy page',LICENSE:'Licence'};
+ table('tGo',['Button or link','Clicks'],det('go').map(function(r){return[GO[r.detail]||r.detail,r.n]}).concat(det('click').map(function(r){return[r.detail,r.n]}),det('filter').map(function(r){return['Filter: '+r.detail,r.n]}),det('language').map(function(r){return['Language '+r.detail,r.n]})).sort(function(a,b){return b[1]-a[1]}));
+ var H={},mx=1;D.when.forEach(function(r){if(r.wd==null||r.hr==null)return;H[r.wd+'-'+r.hr]=r.n;mx=Math.max(mx,r.n)});
+ var h='<span></span>';for(var i=0;i<24;i++)h+='<span>'+(i%3?'':i)+'</span>';
+ [1,2,3,4,5,6,0].forEach(function(d){h+='<span>'+DAYN[d]+'</span>';for(var i=0;i<24;i++){var v=H[d+'-'+i]||0,a=v/mx;h+='<i data-t="'+DAYN[d]+' '+i+':00 · '+v+' pages" style="background:'+(v?'rgba(36,87,197,'+(0.12+a*0.88).toFixed(2)+')':'#f1f1ee')+'"></i>'}});
+ $('heat').innerHTML=h;$('heat').querySelectorAll('i').forEach(function(c){tip(c,c.dataset.t)});
+ $('tSr').innerHTML=det('search').length?'<tr><th>Words</th><th class="n">Times</th><th class="n">Found nothing</th></tr>'+det('search').slice(0,40).map(function(r){return '<tr><td>'+esc(r.detail)+'</td><td class="n">'+fmt(r.n)+'</td><td class="n">'+fmt(r.c-(r.s||0))+'</td></tr>'}).join(''):'<tr><td class="none">Nothing counted yet.</td></tr>';
+ table('tOut',['Site','Clicks'],det('outbound').map(function(r){return[r.detail,r.n]}));
+ table('tOrb',['What','Times'],det('orbit').map(function(r){return['Orbit '+r.detail,r.n]}));
+ table('tOth',['What','Times'],det('print').map(function(r){return['Printed: '+(PAGE[r.detail]||r.detail),r.n]}).concat(det('fullscreen').map(function(r){return['Full screen: '+(PAGE[r.detail]||r.detail),r.n]}),games.map(function(r){return['Game '+r.detail+(/^finished/.test(r.detail)&&r.c?' (avg '+Math.round(r.s/r.c)+'% right)':''),r.n]})).sort(function(a,b){return b[1]-a[1]}));
+ var sl=sum(D.lessons.filter(function(r){return r.ev==='slides'}),function(r){return r.detail});
+ table('tSl',['Reached','Decks'],[['Opened',pv.slides||0],['A quarter',sl['25%']||0],['Halfway',sl['50%']||0],['Three quarters',sl['75%']||0],['The last slide',sl['100%']||0]]);
+ table('tLost',['Address','Times'],D.lost.map(function(r){return[r.detail,r.n]}));
+ table('tErr',['Error','Times'],det('error').map(function(r){return[r.detail,r.n]}),{bar:false});
+}
+load();
+</script>
+</body>
+</html>
