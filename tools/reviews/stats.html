@@ -19,9 +19,9 @@ button,select{font:inherit;padding:8px 14px;border:1px solid #000;background:#ff
 button.main{background:#000;color:#fff}
 .bar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px;padding:12px 0;border-top:1px solid #000;border-bottom:1px solid var(--line)}
 .bar-top label{display:inline-flex;gap:6px;align-items:center;font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
-.tile{background:#fff;padding:14px 14px 12px}
-.tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:26px}
+.tile{background:#fff;padding:14px 14px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile b{display:block;white-space:nowrap;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
 .tile span{font-size:13px;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px 30px}
 section{min-width:0}
@@ -68,7 +68,7 @@ tr.more td{background:var(--soft);font-size:13px}
  <div class="grid">
   <section class="wide"><h2>Pages opened per day</h2><div class="chart" id="cView"></div><div class="axis" id="aView"></div></section>
   <section><h2>Downloads per day</h2><div class="chart" id="cDl" style="height:110px"></div><div class="axis" id="aDl"></div></section>
-  <section><h2>Games played per day</h2><div class="chart" id="cGm" style="height:110px"></div><div class="axis" id="aGm"></div></section>
+  <section><h2>Review game starts and finishes per day</h2><div class="chart" id="cGm" style="height:110px"></div><div class="axis" id="aGm"></div></section>
   <section class="wide"><h2>Lessons</h2><p class="m">Click a column to sort, click a lesson for its details.</p><div class="scroll"><table id="tL"></table></div></section>
   <section><h2>Downloads</h2><table id="tDl"></table></section>
   <section><h2>Pages</h2><table id="tPg"></table></section>
@@ -177,7 +177,7 @@ function draw(){var D=DATA,T={};D.totals.forEach(function(r){T[r.ev]=r});
  var REF={direct:'Typed in, bookmark or app (no link)',site:'Another page on the site',instagram:'Instagram',google:'Google',facebook:'Facebook'};
  table('tRef',['Source','Visits'],D.refs.map(function(r){return[REF[r.ref]||r.ref,r.n]}));
  table('tGeo',['Place','Pages','Visits'],D.geo.map(function(r){var c=r.country?(region?region.of(r.country):r.country):'Unknown';return[(r.region?r.region+', ':'')+c,r.n,r.v||0]}));
- table('tDev',['Device','Pages'],pairs(sum(D.tech,function(r){return r.dev})));
+ table('tDev',['Device','Pages'],pairs(sum(D.tech,function(r){return r.dev?r.dev[0].toUpperCase()+r.dev.slice(1):'Unknown'})));
  table('tBr',['Browser on system','Pages'],pairs(sum(D.tech,function(r){return r.br+' on '+r.os})));
  table('tLang',['Language','Pages'],pairs(sum(D.tech,function(r){return r.lang==='fr'?'French':'English'})));
  var GO={slides:'Open the presentation',presenter:'Presenter view',game:'Play the review game',takehome:'Take-home cards and quiz',lesson:'A lesson page',lessons:'All lessons',home:'Home',reviews:'Reviews',privacy:'Privacy page',LICENSE:'Licence'};
